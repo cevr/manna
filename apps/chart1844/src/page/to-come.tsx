@@ -29,16 +29,10 @@ const rowsOf = (each: { readonly row: number; readonly to: number }) => ({
   'grid-row': `${String(each.row)} / ${String(each.to + 1)}`,
 });
 
-/** The rows of an event's box: all it runs beside where it has a lane to itself, else its own. */
-const boxRows = (event: DrawnEvent) => {
-  if (event.lane === 'side') return rowsOf(event);
-  return rowsOf({ row: event.row, to: event.row });
-};
-
-/** Whether an event runs on down a phone as a bar beside the rows. */
-const runsDown = (event: DrawnEvent) => event.lane !== 'side' && event.to > event.row;
-
-const BARS = Math.max(0, ...braid.events.filter(runsDown).map((event) => event.slot + 1));
+const BARS = Math.max(
+  0,
+  ...braid.events.filter(({ runs }) => runs.length > 0).map((event) => event.slot + 1),
+);
 
 const nameOf = (line: DrawnEvent['lines'][number]) =>
   braid.strands.filter((strand) => strand.line === line).map((strand) => strand.name);
@@ -57,13 +51,11 @@ const StationOf = (props: {
   <li
     class="station"
     data-open={String(props.open === props.event.id)}
-    data-over={String(props.event.over)}
-    data-runs={String(props.event.over || props.event.holds)}
+    data-runs={String(props.event.holds)}
     data-passes={String(props.event.passes)}
-    data-lane={props.event.lane}
-    style={boxRows(props.event)}
+    style={rowsOf({ row: props.event.row, to: props.event.row })}
   >
-    <Show when={props.event.over || props.event.holds}>
+    <Show when={props.event.holds}>
       <span
         class="station-bar"
         aria-hidden="true"
@@ -154,6 +146,7 @@ const Strands = () => (
         </>
       )}
     </For>
+    <For each={braid.threads}>{(path) => <path class="knot-thread" d={path} />}</For>
     <For each={braid.knots}>
       {(knot) => (
         <>
@@ -207,7 +200,11 @@ const Rails = () => (
     </For>
     <For each={braid.events}>
       {(event) => (
-        <span class="rail-dots" data-lane={event.lane} style={boxRows(event)} aria-hidden="true">
+        <span
+          class="rail-dots"
+          style={rowsOf({ row: event.row, to: event.row })}
+          aria-hidden="true"
+        >
           <Show
             when={Option.getOrUndefined(knotAt(event.row))}
             fallback={
@@ -276,14 +273,19 @@ export const Procession = (props: {
           <h2 id="to-come-head">What is to come</h2>
           <p class="procession-how">
             Four strands leave the 1844 rule. They part where events run side by side and meet at
-            two knots: the close of probation, and the coming of Christ. An event the pioneers place
-            differently against a knot runs on over it, and what they differ on stands in red. A
-            strand from one event to another means before. An event with others within it runs on
-            beside them; where it ends past them is not stated. A strand passes a knot by where no
-            order to it is stated, or to reach an event within it.{' '}
+            two knots: the close of probation, and the coming of Christ. A strand from one event to
+            another means before. An event with others within it is a bar beside them, and beside no
+            event that is not within it; where it ends past them is not stated. What the pioneers
+            differ on stands in red
+            <span class="procession-across">
+              , and a red dotted line joins an event to a knot they place it differently against
+            </span>
+            . A strand passes a knot by where no order to it is stated, or to reach an event within
+            it.{' '}
             <span class="procession-down">
               Down the page the events stand in the order they are read. A dot marks the strands an
-              event is on, and a bar at the side how far one runs on.{' '}
+              event is on, and a bar at the side, broken where an event is not within it, the events
+              within one.{' '}
             </span>
             The lengths mean nothing: no years, no scale.
           </p>
@@ -320,14 +322,19 @@ export const Procession = (props: {
                 />
               )}
             </For>
-            <For each={braid.events.filter(runsDown)}>
+            <For each={braid.events}>
               {(event) => (
-                <span
-                  class="runs-on"
-                  aria-hidden="true"
-                  data-line={event.lines[0]}
-                  style={{ ...rowsOf(event), '--slot': String(event.slot) }}
-                />
+                <For each={event.runs}>
+                  {(run) => (
+                    <span
+                      class="runs-on"
+                      aria-hidden="true"
+                      data-id={event.id}
+                      data-line={event.lines[0]}
+                      style={{ ...rowsOf(run), '--slot': String(event.slot) }}
+                    />
+                  )}
+                </For>
               )}
             </For>
             <ol class="stations" role="list">

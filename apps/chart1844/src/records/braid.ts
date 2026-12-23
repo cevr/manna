@@ -3,7 +3,7 @@ import { Array as Arr, Option } from 'effect';
 import type { LineId, Relation, ToComeEvent } from '../schema.ts';
 import { boxName, KNOTS, midSentence, STRANDS } from './braid-names.ts';
 import { braidOrder } from './braid-order.ts';
-import type { BoxAt, Lane } from './drawn-types.ts';
+import type { BoxAt, Rows as RowSpan } from './drawn-types.ts';
 
 /** Where a strand starts, before the first event: the rule at 1844. */
 export const ROOT = '1844';
@@ -21,11 +21,11 @@ const KNOT_CLEAR = 10;
 const PASS_HEIGHT = 26;
 const LANE = 14;
 const PORT = 8;
+const THREAD_BELOW = 14;
 const NAME = { size: 7.7, line: 19 } as const;
 const SMALL = { size: 6.1, line: 17 } as const;
 const PLAIN_WIDTH = 158;
 const TOLD_WIDTH = 204;
-const LONG_WIDTH = 480;
 const NOTE_WIDTH = 460;
 const WORDS_WIDTH = 640;
 
@@ -48,11 +48,11 @@ export interface Placed {
   readonly lines: ReadonlyArray<LineId>;
   /** The events the pioneers place differently against it, a knot first. */
   readonly differs: ReadonlyArray<string>;
-  /** Whether it runs on over a knot, since the pioneers place it both ways against it. */
-  readonly over: boolean;
-  /** Whether it runs on beside the events the bearings have within it, as far as they reach. */
+  /** Whether it is a bar: beside the events the bearings have within it, as far as they reach, and beside no other. */
   readonly holds: boolean;
-  /** Which of the bars beside the rows down a phone is its own, if it runs on. */
+  /** The rows down a phone its bar stands beside, broken at each event not within it. */
+  readonly runs: ReadonlyArray<RowSpan>;
+  /** Which of the bars beside the rows down a phone is its own, if it has one. */
   readonly slot: number;
   /** Whether its strand passes a knot by, since no order between the two is stated. */
   readonly passes: boolean;
@@ -63,8 +63,6 @@ export interface Placed {
   readonly noteBox: Option.Option<BoxAt>;
   readonly askedBox: Option.Option<BoxAt>;
   readonly row: number;
-  readonly to: number;
-  readonly lane: Lane;
 }
 
 /** Events side by side, with what the bearings say of them, in a frame. */
@@ -88,6 +86,16 @@ export interface Knot {
   readonly joins: ReadonlyArray<LineId>;
 }
 
+/** What joins an event to a knot the pioneers place it differently against: level from its box, then down to the knot's. */
+export interface Thread {
+  readonly from: string;
+  readonly to: string;
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
 export interface Braid {
   readonly width: number;
   readonly height: number;
@@ -97,6 +105,7 @@ export interface Braid {
   readonly groups: ReadonlyArray<Group>;
   readonly knots: ReadonlyArray<Knot>;
   readonly links: ReadonlyArray<Link>;
+  readonly threads: ReadonlyArray<Thread>;
 }
 
 type Order = ReturnType<typeof braidOrder>;
@@ -123,14 +132,20 @@ const linesIn = (event: ToComeEvent) => event.lines.map((each) => each.line);
 
 /**
  * The events cut into groups that follow one another: every event of one group opens before every
- * event of the next and holds none of them within it, and no group can be cut so again.
+ * event of the next, holds none of them within it and has no order to one that the pioneers differ on, and
+ * no group can be cut so again.
  */
 const seriesOf = (
   events: ReadonlyArray<ToComeEvent>,
   order: Order,
 ): ReadonlyArray<ReadonlyArray<ToComeEvent>> => {
   const apart = (a: ReadonlyArray<ToComeEvent>, b: ReadonlyArray<ToComeEvent>) =>
-    a.every((x) => b.every((y) => order.opensFirst(x.id, y.id) && !order.within(y.id, x.id)));
+    a.every((x) =>
+      b.every(
+        (y) =>
+          order.opensFirst(x.id, y.id) && !order.within(y.id, x.id) && !order.differ(x.id, y.id),
+      ),
+    );
   const settle = (
     groups: ReadonlyArray<ReadonlyArray<ToComeEvent>>,
   ): ReadonlyArray<ReadonlyArray<ToComeEvent>> => {
@@ -161,8 +176,6 @@ interface Card {
   readonly passes: Option.Option<string>;
   /** Every event within it, and within those. */
   readonly holds: ReadonlyArray<string>;
-  /** The width its words are set to. */
-  readonly head: number;
   readonly width: number;
   readonly height: number;
   readonly asked: { readonly w: number; readonly h: number };
@@ -232,9 +245,7 @@ const cardsOf = (
     const questions = askedSize(asked(id));
     const told = differs.length + questions.w > 0;
     const width = [PLAIN_WIDTH, TOLD_WIDTH][Number(told)] ?? PLAIN_WIDTH;
-    const long = KNOTS.some((knot) => knot.event !== id && order.differ(id, knot.event));
-    const head = [width, LONG_WIDTH][Number(long)] ?? width;
-    const measure = head - 20;
+    const measure = width - 20;
     const red = differs
       .slice(0, 1)
       .map(() => heightOf(DIFFER + differs.join(', '), measure, SMALL) + 2);
@@ -252,7 +263,6 @@ const cardsOf = (
         (knot) => knot.event,
       ),
       holds: events.filter((other) => order.within(other.id, id)).map((other) => other.id),
-      head,
       width,
       height: Math.max(40, 14 + heightOf(name, measure, NAME) + sum(red)),
       asked: questions,
@@ -260,24 +270,49 @@ const cardsOf = (
   });
 };
 
+/**
+ * Whether one event of a stage stands in a column left of another: it opens first, or a bar would
+ * else lie beside an event not within its holder. What lies within a holder stands before what comes
+ * after it, and an event with no order to a holder stands before the holder begins.
+ */
+const leftOf =
+  (group: ReadonlyArray<Card>, order: Order) =>
+  (a: Card, b: Card): boolean => {
+    if (order.opensFirst(a.id, b.id)) return true;
+    if (order.opensFirst(b.id, a.id)) return false;
+    const clear = b.holds.length > 0 && !order.inside(a.id, b.id);
+    return (
+      clear ||
+      group.some(
+        (holder) =>
+          holder.holds.length > 0 &&
+          order.inside(a.id, holder.id) &&
+          order.opensFirst(holder.id, b.id) &&
+          !order.inside(b.id, holder.id),
+      )
+    );
+  };
+
 const stageOf = (
-  group: ReadonlyArray<string>,
+  group: ReadonlyArray<Card>,
+  ids: ReadonlyArray<string>,
   cards: ReadonlyArray<Card>,
   over: ReadonlySet<string>,
   order: Order,
 ): ReadonlyArray<Stage> => {
   if (cards.length === 0) return [];
-  const level = new Map<string, number>();
-  for (const card of cards) {
-    const before = cards.filter(
-      (other) => level.has(other.id) && order.opensFirst(other.id, card.id),
+  const isLeft = leftOf(group, order);
+  const levelOf = (card: Card, seen: ReadonlyArray<Card>): number =>
+    greatest(
+      cards
+        .filter((other) => other !== card && !seen.includes(other) && isLeft(other, card))
+        .map((other) => levelOf(other, [...seen, card]) + 1),
     );
-    level.set(card.id, greatest(before.map((other) => (level.get(other.id) ?? 0) + 1)));
-  }
+  const level = new Map(cards.map((card) => [card.id, levelOf(card, [])] as const));
   const columns = Array.from({ length: greatest([...level.values()]) + 1 }, (_, at) =>
     greatest(cards.filter((card) => level.get(card.id) === at).map((card) => card.width)),
   );
-  return [{ kind: 'stage', group, cards, over, level, columns }];
+  return [{ kind: 'stage', group: ids, cards, over, level, columns }];
 };
 
 /** A group as it runs across: what comes before its knot, the knot with what goes with it, and what comes after. */
@@ -294,7 +329,7 @@ const partsOf = (
     ),
   );
   return Option.match(tied, {
-    onNone: () => stageOf(ids, group, new Set(), order),
+    onNone: () => stageOf(group, ids, group, new Set(), order),
     onSome: ({ knot, card }): ReadonlyArray<Part> => {
       const over = group.filter((each) => order.differ(each.id, card.id));
       const beside = group.filter((each) => order.together(each.id, card.id));
@@ -305,9 +340,9 @@ const partsOf = (
       const under = passing.filter((each) => Option.contains(each.passes, card.id));
       const wide = greatest([card, ...beside, ...under].map((each) => each.width));
       return [
-        ...stageOf(ids, rest, new Set(over.map((each) => each.id)), order),
+        ...stageOf(group, ids, rest, new Set(over.map((each) => each.id)), order),
         { kind: 'knot', group: ids, name: knot.name, card, beside, under, half: wide / 2 + 14 },
-        ...stageOf(ids, after, new Set(), order),
+        ...stageOf(group, ids, after, new Set(), order),
       ];
     },
   });
@@ -370,7 +405,7 @@ const togetherIn = (
 
 /**
  * The words over a group: whether its events go together, which lie within which, each order stated
- * in it that no strand of the drawing shows, and which are at the same time.
+ * in it that no strand of the drawing shows, which are at the same time, and which some pioneers set at the knot itself.
  */
 const wordsOf = (
   group: ReadonlyArray<ToComeEvent>,
@@ -419,12 +454,27 @@ const wordsOf = (
       ),
     ),
   );
+  const atKnot = group
+    .filter((event) => KNOTS.some((knot) => knot.event === event.id))
+    .flatMap((knot) =>
+      spoken(
+        `At the same time as ${headName(knot)}, though the pioneers differ`,
+        namesOf(
+          group.filter(
+            (event) =>
+              order.differ(event.id, knot.id) &&
+              (states(event, 'at the same time', knot) || states(knot, 'at the same time', event)),
+          ),
+        ),
+      ),
+    );
   return [
     ...['Side by side, in no one stated order.'].filter(() => open),
     ...unstated,
     ...inside,
     ...earlier,
     ...togetherIn(group, new Set(), order),
+    ...atKnot,
   ].join(' ');
 };
 
@@ -516,8 +566,8 @@ const rowOfCard = (card: Card): Row => ({
 });
 
 /**
- * The rows of a stage. An event that runs on over the knot stands above it, clear of the knot's own
- * boxes; those that hold others come next, in the order they open; the rest stand by their strands
+ * The rows of a stage. An event the pioneers place both ways against the knot stands above it, clear of the
+ * knot's own boxes; those that hold others come next, in the order they open; the rest stand by their strands
  * from heaven down, about the knots' level and no higher than `highest`; and a strand that
  * does not join the knot goes under all that hangs from it.
  */
@@ -613,6 +663,8 @@ interface Plan {
   readonly passing: ReadonlyArray<Card>;
   readonly rows: ReadonlyMap<Part, Rows>;
   readonly boxes: ReadonlyMap<string, BoxAt>;
+  /** The holders drawn as bars. */
+  readonly bars: ReadonlySet<string>;
   readonly detours: ReadonlyMap<Part, ReadonlyArray<LineId>>;
   readonly level: (part: Part) => number;
   readonly rootY: (line: LineId) => number;
@@ -648,13 +700,10 @@ const bendAfter = (
   const inner = Option.flatMap(Arr.get(across, at), (place) => {
     const edges = columnsIn(place);
     const column = columnOf(place, card);
-    return Option.filter(
-      Option.zipWith(
-        Arr.get(edges, column),
-        Arr.get(edges, column + 1),
-        ([, right], [left]) => [right, left] as const,
-      ),
-      () => !isOver(place.part, card),
+    return Option.zipWith(
+      Arr.get(edges, column),
+      Arr.get(edges, column + 1),
+      ([, right], [left]) => [right, left] as const,
     );
   });
   return Option.getOrElse(inner, () => across[at + 1]?.gap ?? [0, 0]);
@@ -772,26 +821,12 @@ const strandOf = (plan: Plan, line: LineId): ReadonlyArray<Link> => {
   return links;
 };
 
-/** Where an event stands down a phone: its first row, the last it runs to, and its lane. */
-type Stand = Pick<Placed, 'row' | 'to' | 'lane'>;
-
-/** The rows of the braid read down a phone: each event's, each group's words, and the spans of those that run on over a knot. */
+/** The rows of the braid read down a phone: each event's, each group's words, and those each bar stands beside. */
 const readDown = (
   cards: ReadonlyArray<Card>,
   groups: ReadonlyArray<ReadonlyArray<string>>,
-  parts: ReadonlyArray<Part>,
   order: Order,
 ) => {
-  const ties = parts.filter((part) => part.kind === 'knot');
-  const over = parts.flatMap((part) =>
-    [part]
-      .filter((each) => each.kind === 'stage')
-      .flatMap((stage) => stage.cards.filter((card) => stage.over.has(card.id))),
-  );
-  const aside = over.filter((card, at) => {
-    const group = groups.find((ids) => ids.includes(card.id));
-    return over.findIndex((each) => group?.includes(each.id)) === at;
-  });
   const heads = new Map(
     groups
       .filter((ids) => ids.length > 1)
@@ -805,50 +840,30 @@ const readDown = (
       words.set(card.id, next);
       next += 1;
     }
-    if (!aside.includes(card)) {
-      row.set(card.id, next);
-      next += 1;
-    }
+    row.set(card.id, next);
+    next += 1;
   }
-  const heldTo = (card: Card) => greatest(card.holds.map((id) => row.get(id) ?? 0));
-  const spanOf = (card: Card) => {
-    const group = groups.find((ids) => ids.includes(card.id)) ?? [];
-    const beside = group.flatMap((id) =>
-      [row.get(id) ?? 0].filter(
-        (at) => at > 0 && !order.opensFirst(id, card.id) && !order.opensFirst(card.id, id),
-      ),
-    );
-    return { row: Math.min(...beside), to: greatest(beside) };
+  const rowOf = (id: string) => row.get(id) ?? 0;
+  const runsOf = (card: Card): ReadonlyArray<RowSpan> => {
+    const [from, end] = [rowOf(card.id), greatest(card.holds.map(rowOf))];
+    const breaks = cards
+      .filter((other) => other !== card && !order.inside(other.id, card.id))
+      .map((other) => rowOf(other.id))
+      .filter((at) => at > from && at < end);
+    return [from - 1, ...breaks]
+      .map((at, index) => ({ row: at + 1, to: (breaks[index] ?? end + 1) - 1 }))
+      .filter((run) => run.to >= run.row && end > from);
   };
-  const asides = aside.map((card) => ({ id: card.id, ...spanOf(card) }));
-  const knotRow = (id: string) => {
-    const tie = ties.find((each) => each.group.includes(id));
-    return row.get(tie?.card.id ?? '') ?? 0;
-  };
-  const mainLane = (at: number): Lane => {
-    if (asides.some((each) => at >= each.row && at <= each.to)) return 'main';
-    return 'full';
-  };
-  const placeOf = (card: Card): Stand =>
-    Option.match(
-      Arr.findFirst(asides, (each) => each.id === card.id),
-      {
-        onSome: ({ row: from, to }): Stand => ({ row: from, to, lane: 'side' }),
-        onNone: (): Stand => {
-          const at = row.get(card.id) ?? 0;
-          const knot = [at, knotRow(card.id)][Number(over.includes(card))] ?? at;
-          const to = Math.max(at, knot, heldTo(card));
-          return { row: at, to, lane: mainLane(at) };
-        },
-      },
-    );
+  const running = cards.flatMap((card) => {
+    const runs = runsOf(card);
+    return runs
+      .slice(0, 1)
+      .map(({ row: from }) => ({ id: card.id, from, to: greatest(runs.map((run) => run.to)) }));
+  });
   const slots = new Map<string, number>();
-  const running = cards
-    .map((card) => ({ id: card.id, ...placeOf(card) }))
-    .filter((each) => each.lane !== 'side' && each.to > each.row);
   for (const each of running) {
     const taken = running
-      .filter((other) => other.row <= each.to && each.row <= other.to)
+      .filter((other) => other.from <= each.to && each.from <= other.to)
       .flatMap((other) => Option.toArray(Option.fromUndefinedOr(slots.get(other.id))));
     slots.set(
       each.id,
@@ -857,15 +872,9 @@ const readDown = (
   }
   const headOf = (ids: ReadonlyArray<string>) => {
     const at = greatest(ids.map((id) => words.get(id) ?? 0));
-    return { row: at, to: greatest(ids.map((id) => row.get(id) ?? 0)) };
+    return { row: at, to: greatest(ids.map(rowOf)) };
   };
-  return {
-    rows: next - 1,
-    placeOf,
-    headOf,
-    slotOf: (id: string) => slots.get(id) ?? 0,
-    rowOf: (id: string) => row.get(id) ?? 0,
-  };
+  return { rows: next - 1, runsOf, headOf, slotOf: (id: string) => slots.get(id) ?? 0, rowOf };
 };
 
 /** Whether a strand of the drawing itself shows one event before the other: it links them, or leads the one to the knot the other stands at. */
@@ -880,15 +889,18 @@ const shownBy =
     );
   };
 
-/** Where each stage's rows and each knot's boxes stand, once the level of each part is known. */
+/**
+ * Where each stage's rows and each knot's boxes stand, once the level of each part is known, and which
+ * holders are bars. A bar runs to the end of the furthest event within it, which is the knot for one
+ * that some pioneers set at the knot; a holder that could not run so far beside those alone has none.
+ */
 const boxesOf = (
   across: ReadonlyArray<Across>,
   rows: ReadonlyMap<Part, Rows>,
   level: (part: Part) => number,
+  order: Order,
 ) => {
   const boxes = new Map<string, BoxAt>();
-  const reach = (group: ReadonlyArray<string>) =>
-    greatest(across.filter(({ part }) => part.group === group).map((each) => each.right));
   for (const place of across) {
     const { part } = place;
     if (part.kind === 'stage') {
@@ -896,9 +908,12 @@ const boxesOf = (
       for (const card of part.cards) {
         const [from, to] = edges[columnOf(place, card)] ?? [0, 0];
         const y = level(part) + (rows.get(part)?.at.get(card.id) ?? 0) - card.height / 2;
-        const box = { x: from + (to - from - card.width) / 2, y, w: card.width, h: card.height };
-        const long = { ...box, x: from, w: reach(part.group) - from };
-        boxes.set(card.id, [box, long][Number(part.over.has(card.id))] ?? box);
+        boxes.set(card.id, {
+          x: from + (to - from - card.width) / 2,
+          y,
+          w: card.width,
+          h: card.height,
+        });
       }
     } else {
       const middle = (place.left + place.right) / 2;
@@ -912,29 +927,37 @@ const boxesOf = (
       }
     }
   }
-  const rightOf = (id: string) => {
-    const own = across.flatMap((place) =>
-      cardsIn(place.part)
-        .filter((card) => card.id === id && isOver(place.part, card))
-        .map((card) => columnsIn(place)[columnOf(place, card)]?.[1] ?? 0),
-    );
-    const box = boxes.get(id);
-    return own[0] ?? (box?.x ?? 0) + (box?.w ?? 0);
+  const boxAt = (id: string) => boxes.get(id) ?? { x: 0, y: 0, w: 0, h: 0 };
+  const placed = across.flatMap(({ part }) => cardsIn(part).map((card) => ({ part, card })));
+  const reachOf = (id: string) => {
+    const knot = placed.flatMap(({ part, card }) => {
+      if (card.id !== id || !isOver(part, card)) return [];
+      return across.flatMap(({ part: tie }) => {
+        if (tie.kind === 'stage' || tie.group !== part.group) return [];
+        return [boxAt(tie.card.id).x];
+      });
+    });
+    return knot[0] ?? boxAt(id).x + boxAt(id).w;
   };
-  const ends = across.flatMap(({ part }) =>
-    cardsIn(part)
-      .filter((card) => card.holds.length > 0)
-      .map((card) => [card.id, greatest(card.holds.map(rightOf))] as const),
-  );
-  for (const [id, end] of ends)
-    for (const box of Option.toArray(Option.fromUndefinedOr(boxes.get(id))))
-      boxes.set(id, { ...box, w: Math.max(box.w, end - box.x) });
-  return boxes;
+  const bars = placed.flatMap(({ card }) => {
+    const box = boxAt(card.id);
+    const end = greatest(card.holds.map(reachOf));
+    const beside = placed.filter(({ card: { id } }) => {
+      const { x, w } = boxAt(id);
+      return id !== card.id && x < end && x + w > box.x;
+    });
+    const claims = beside.every(({ card: { id } }) => order.inside(id, card.id));
+    return [[card.id, { ...box, w: Math.max(box.w, end - box.x) }] as const].filter(
+      () => card.holds.length > 0 && claims,
+    );
+  });
+  for (const [id, bar] of bars) boxes.set(id, bar);
+  return { boxes, bars: new Set(bars.map(([id]) => id)) };
 };
 
 /**
  * The events to come as a braid, from their relations alone: which events follow, which stand side
- * by side, which run on over a knot or beside what lies within them, and which pass a knot by. The data's order is only the order they
+ * by side, which are bars beside what lies within them, and which pass a knot by. The data's order is only the order they
  * are read in. The lengths mean nothing.
  */
 export const braidOf = (
@@ -995,7 +1018,7 @@ export const braidOf = (
     passing,
     rows,
     detours,
-    boxes: boxesOf(across, rows, level),
+    ...boxesOf(across, rows, level, order),
     level,
     rootY: (line) => rootsAt(level) + (rankOf(line) - 1.5) * ROOTS_APART,
   });
@@ -1071,9 +1094,23 @@ export const braidOf = (
     });
     floor += card.height + 12 + h + ROW_GAP;
   }
-  const down = readDown(cards, groups, parts, order);
+  const down = readDown(cards, groups, order);
   const boxOf = (id: string) => boxes.get(id) ?? { x: 0, y: 0, w: 0, h: 0 };
-  const isLong = (card: Card) => parts.some((part) => isOver(part, card));
+  const threads = parts.flatMap((part): ReadonlyArray<Thread> => {
+    if (part.kind === 'stage') return [];
+    const to = boxOf(part.card.id);
+    const joined = cards
+      .filter((card) => parts.some((each) => each.group === part.group && isOver(each, card)))
+      .toSorted((a, b) => boxOf(b.id).y - boxOf(a.id).y);
+    return joined.map(({ id }, at) => ({
+      from: id,
+      to: part.card.id,
+      x0: boxOf(id).x + boxOf(id).w,
+      y0: boxOf(id).y + boxOf(id).h / 2 + THREAD_BELOW,
+      x1: to.x + (to.w * (at + 1)) / (joined.length + 1),
+      y1: to.y,
+    }));
+  });
   const askedAt = (card: Card): Option.Option<BoxAt> => {
     if (card.asked.h === 0) return Option.none();
     const box = boxOf(card.id);
@@ -1097,16 +1134,16 @@ export const braidOf = (
       name: card.name,
       lines: card.lines,
       differs: card.differs,
-      over: isLong(card),
-      holds: card.holds.length > 0,
+      holds: plan.bars.has(card.id),
+      runs: down.runsOf(card).filter(() => plan.bars.has(card.id)),
       slot: down.slotOf(card.id),
       passes: Option.isSome(card.passes),
       note: notes.get(card.id) ?? '',
       box: boxOf(card.id),
-      head: Math.min(card.head, boxOf(card.id).w),
+      head: card.width,
       noteBox: Option.fromUndefinedOr(noteBoxes.get(card.id)),
       askedBox: askedAt(card),
-      ...down.placeOf(card),
+      row: down.rowOf(card.id),
     })),
     groups: groups
       .filter((group) => group.length > 1)
@@ -1149,5 +1186,6 @@ export const braidOf = (
       joins: STRANDS.map((each) => each.line).filter((line) => joinsKnot(tie, line)),
     })),
     links: linksOf({ ...plan, boxes }),
+    threads,
   };
 };

@@ -83,8 +83,11 @@ export interface BoxAt {
   readonly h: number;
 }
 
-/** Where an event stands down a phone: across the page, beside those with no order to it, or in what that leaves. */
-export type Lane = 'full' | 'side' | 'main';
+/** Rows of the braid down a phone, the first and the last. */
+export interface Rows {
+  readonly row: number;
+  readonly to: number;
+}
 
 /** An event to come as the braid draws it: its name, what is said of its order before it is opened, and the questions asked from it. */
 export interface DrawnEvent {
@@ -92,9 +95,10 @@ export interface DrawnEvent {
   readonly name: string;
   readonly lines: ReadonlyArray<LineId>;
   readonly differs: string;
-  readonly over: boolean;
-  /** Whether it runs on beside the events within it. */
+  /** Whether it is a bar beside the events within it. */
   readonly holds: boolean;
+  /** The rows its bar stands beside down a phone. */
+  readonly runs: ReadonlyArray<Rows>;
   readonly slot: number;
   readonly passes: boolean;
   readonly note: string;
@@ -107,8 +111,6 @@ export interface DrawnEvent {
   /** Whether the pioneers name a place for it. */
   readonly placed: boolean;
   readonly row: number;
-  readonly to: number;
-  readonly lane: Lane;
 }
 
 /** Events side by side, in a frame under what the bearings say of their order. */
@@ -146,6 +148,8 @@ export interface DrawnBraid {
   readonly height: number;
   readonly rows: number;
   readonly strands: ReadonlyArray<DrawnStrand>;
+  /** What joins an event to a knot the pioneers place it differently against, as paths. */
+  readonly threads: ReadonlyArray<string>;
   readonly knots: ReadonlyArray<DrawnKnot>;
   readonly groups: ReadonlyArray<DrawnGroup>;
   readonly events: ReadonlyArray<DrawnEvent>;

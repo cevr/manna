@@ -2,7 +2,7 @@ import { Option } from 'effect';
 
 import { questions, story, toCome } from '../data/index.ts';
 import { STRANDS } from './braid-names.ts';
-import { braidOf, type Link, type Placed } from './braid.ts';
+import { braidOf, type Link, type Placed, type Thread } from './braid.ts';
 import {
   shortName,
   type BoxAt,
@@ -73,13 +73,19 @@ const pathOf = (links: ReadonlyArray<Link>): string =>
     })
     .join('');
 
+const THREAD_TURN = 16;
+
+/** A thread as a path: level, one round corner, and down. */
+const threadOf = ({ x0, y0, x1, y1 }: Thread): string =>
+  `M${tenth(x0)} ${tenth(y0)}H${tenth(x1 - THREAD_TURN)}Q${tenth(x1)} ${tenth(y0)} ${tenth(x1)} ${tenth(y0 + THREAD_TURN)}V${tenth(y1)}`;
+
 const drawnEvent = (event: Placed): DrawnEvent => ({
   id: event.id,
   name: event.name,
   lines: event.lines,
   differs: event.differs.join(', '),
-  over: event.over,
   holds: event.holds,
+  runs: event.runs,
   slot: event.slot,
   passes: event.passes,
   note: event.note,
@@ -100,8 +106,6 @@ const drawnEvent = (event: Placed): DrawnEvent => ({
   }),
   placed: toCome.some((each) => each.id === event.id && Object.hasOwn(each, 'places')),
   row: event.row,
-  to: event.to,
-  lane: event.lane,
 });
 
 const braid: DrawnBraid = {
@@ -117,6 +121,7 @@ const braid: DrawnBraid = {
       ...plan.events.filter((event) => event.lines.includes(line)).map((event) => event.row),
     ),
   })),
+  threads: plan.threads.map(threadOf),
   knots: plan.knots.map(({ name, x, y, nameY, row, joins }) => ({
     name,
     x: tenth(x),

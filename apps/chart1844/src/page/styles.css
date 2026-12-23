@@ -1123,7 +1123,7 @@ button {
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
 }
 
@@ -2108,6 +2108,14 @@ button {
   stroke-dasharray: 9 7;
 }
 
+.knot-thread {
+  fill: none;
+  stroke: var(--ink-rule);
+  stroke-width: 2.5;
+  stroke-dasharray: 0.1 6;
+  stroke-linecap: round;
+}
+
 .strand-name,
 .knot-name,
 .braid-1844 {
@@ -2286,6 +2294,7 @@ button {
   }
 
   .corner-map,
+  .procession-across,
   .station-bar,
   .strands {
     display: none;
@@ -2309,7 +2318,7 @@ button {
 
   .braid-track {
     display: grid;
-    grid-template-columns: 58px minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: 58px minmax(0, 1fr);
     width: auto;
     height: auto;
     padding-right: calc(5px + var(--bars) * 7px);
@@ -2347,15 +2356,6 @@ button {
     padding: 5px 0;
   }
 
-  .station[data-lane='side'] {
-    grid-column: 2;
-    padding-right: 8px;
-  }
-
-  .station[data-lane='main'] {
-    grid-column: 3;
-  }
-
   .station-btn {
     flex: 1 0 auto;
     min-height: 44px;
@@ -2363,12 +2363,6 @@ button {
     border-color: var(--line);
     border-left: 5px solid var(--strand);
     text-align: left;
-  }
-
-  .station[data-lane='side'] .station-btn {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
   }
 
   .station[data-passes='true'] .station-btn {
@@ -2424,10 +2418,6 @@ button {
     translate: -50% -50%;
   }
 
-  .rail-dots[data-lane='side'] i {
-    top: 12px;
-  }
-
   .rail-dots .rail-knot {
     width: 32px;
     height: 16px;
@@ -2436,7 +2426,7 @@ button {
 
   .runs-on {
     display: block;
-    grid-column: 3;
+    grid-column: 2;
     justify-self: end;
     width: 5px;
     margin-right: calc((var(--slot) + 1) * -7px - 2px);

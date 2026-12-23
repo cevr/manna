@@ -81,6 +81,69 @@ const WITHIN = [
   ['millennial-judgment', 'earth-desolate'],
 ] as const;
 
+/** The data with one bearing more on `inner`: that it lies within `outer`. */
+const adding = (inner: string, outer: string) =>
+  toCome.map((event) => {
+    const extra = event.bearings
+      .slice(0, 1)
+      .map((bearing) => ({ ...bearing, relation: 'during' as const, event: outer }));
+    return { ...event, bearings: [...event.bearings, ...extra.filter(() => event.id === inner)] };
+  });
+
+/**
+ * Whether the bearings put one event within another, read here from the data alone: by a "during" no
+ * other bearing on the pair differs from, by a chain of them, or because it opens after the holder and
+ * comes before, or is at the same time as, what lies within it.
+ */
+const readerOf = (events: ReadonlyArray<ToComeEvent>) => {
+  const stated = openingOrder(events);
+  const heldBy = (id: string): ReadonlyArray<string> =>
+    (events.find((event) => event.id === id)?.bearings ?? [])
+      .filter((bearing) => relationsOf(bearing).includes('during'))
+      .filter((bearing) => !stated.differ(id, bearing.event))
+      .flatMap((bearing) => [bearing.event, ...heldBy(bearing.event)]);
+  const isWithin = (inner: string, outer: string) =>
+    heldBy(inner).includes(outer) ||
+    (stated.opensFirst(outer, inner) &&
+      events.some(
+        ({ id }) =>
+          heldBy(id).includes(outer) &&
+          (stated.opensFirst(inner, id) || stated.together(inner, id)),
+      ));
+  return { isWithin, together: stated.together };
+};
+
+/** What a drawing claims and the bearings do not: each event beside a bar, or beside a box run on past its name, that is not within it and does not hold it. */
+const falseClaims = (events: ReadonlyArray<ToComeEvent>) => {
+  const on = drawnOf(events);
+  const { isWithin, together } = readerOf(events);
+  return on.events.flatMap((bar) => {
+    const allows = (id: string) => isWithin(id, bar.id) || (!bar.holds && together(id, bar.id));
+    const others = on.events.filter(
+      (other) => other.id !== bar.id && !allows(other.id) && !isWithin(bar.id, other.id),
+    );
+    const across = others.filter(
+      ({ box }) =>
+        (bar.holds || bar.box.w > bar.head) &&
+        box.x < bar.box.x + bar.box.w &&
+        bar.box.x < box.x + box.w,
+    );
+    const down = others.filter(({ row }) =>
+      bar.runs.some((run) => row >= run.row && row <= run.to),
+    );
+    return [
+      ...across.map(({ id }) => `across: ${id} beside ${bar.id}`),
+      ...down.map(({ id }) => `down: ${id} beside ${bar.id}`),
+    ];
+  });
+};
+
+const DISPUTED = [
+  ['voice-of-god', 'sixth-plague'],
+  ['fire-destroys-wicked', 'great-white-throne'],
+  ['michael-stands-up', 'king-of-the-north'],
+] as const;
+
 /** The list in an order of its own for each seed. */
 const shuffled = <A>(list: ReadonlyArray<A>, seed: number): ReadonlyArray<A> =>
   list
@@ -156,36 +219,71 @@ describe('the braid of the events to come', () => {
     expect(during).toEqual(expect.arrayContaining(WITHIN.map(([a, b]) => [a, b])));
     const wrong = during.flatMap(([inner, outer]) => {
       const [held, holder] = [placed(inner), placed(outer)];
-      const end = holder.box.x + holder.box.w;
-      const inside =
-        held.box.x >= holder.box.x &&
-        (held.over || held.box.x + held.box.w <= end) &&
-        held.box.x < end;
-      const down = held.lane === 'side' || (held.row > holder.row && held.row <= holder.to);
+      const across =
+        held.box.x >= holder.box.x && held.box.x + held.box.w <= holder.box.x + holder.box.w;
+      const down = holder.runs.some((run) => held.row >= run.row && held.row <= run.to);
+      const inside = holder.holds && across && down;
+      const disputed = order.differ(inner, outer);
       const linked = drawing.links.some((link) => link.from === outer && link.to === inner);
       return [
         ...['a strand'].filter(() => linked),
-        ...['outside'].filter(() => !inside || !down || !holder.holds),
+        ...['outside'].filter(() => !disputed && !inside),
+        ...['a bar'].filter(() => disputed && (across || down)),
+        ...['not in red'].filter(() => disputed && !held.differs.includes(nameIn(outer))),
         ...['unsaid'].filter(() => !saidWithin(inner, outer)),
       ].map((each) => `${inner} within ${outer}: ${each}`);
     });
     expect(wrong).toEqual([]);
+    expect(during.filter(([a, b]) => order.differ(a, b))).toEqual([
+      ['special-resurrection', 'sixth-plague'],
+    ]);
   });
 
-  test('runs a holder on only as far as the events within it reach', () => {
-    const ends = drawing.events
-      .filter((event) => event.holds)
-      .map((event) => {
-        const reach = drawing.events
-          .filter((other) => other.id !== event.id && !other.over)
-          .map(({ box }) => box.x + box.w);
-        return reach.includes(event.box.x + event.box.w);
-      });
-    expect(ends.length).toBeGreaterThan(5);
-    expect(ends.every(Boolean)).toBe(true);
-    expect(placed('investigative-judgment').box.w).toBeLessThan(
-      placed(CLOSE).box.x - placed('investigative-judgment').box.x,
-    );
+  test('lays no bar beside an event the bearings do not put within its holder, across or down', () => {
+    expect(falseClaims(toCome)).toEqual([]);
+    expect(drawing.events.filter((event) => event.holds).map((event) => event.id)).toEqual([
+      'investigative-judgment',
+      'time-of-trouble',
+      'seven-last-plagues',
+      'voice-of-god',
+      ADVENT,
+      'earth-desolate',
+    ]);
+  });
+
+  test.each(DISPUTED)(
+    'gives %s no place under a bar of %s where only one side of a difference has it within',
+    (inner, outer) => {
+      const events = adding(inner, outer);
+      const told = drawnOf(events);
+      expect(openingOrder(events).differ(inner, outer)).toBe(true);
+      expect(falseClaims(events)).toEqual([]);
+      expect([placed(outer, told).holds, placed(outer, told).runs]).toEqual([false, []]);
+      expect(placed(inner, told).differs).toContain(nameIn(outer));
+      expect(saidWithin(inner, outer, told)).toBe(true);
+    },
+  );
+
+  test('gives a holder no bar, only its words, where the bar could not run clear of an event after it', () => {
+    const [king, judgment] = ['king-of-the-north', 'investigative-judgment'] as const;
+    const events = reset(king, judgment, 'after');
+    const told = drawnOf(events);
+    expect(falseClaims(events)).toEqual([]);
+    expect([placed(judgment, told).holds, placed(judgment, told).runs]).toEqual([false, []]);
+    expect(saidWithin(SEALING, judgment, told)).toBe(true);
+    expect(saidWithin(king, judgment, told)).toBe(false);
+  });
+
+  test('runs a holder on only as far as the events within it reach, the judgment to the knot', () => {
+    const { isWithin } = readerOf(toCome);
+    const endOf = (id: string) => placed(id).box.x + placed(id).box.w;
+    const judgment = 'investigative-judgment';
+    for (const holder of drawing.events.filter((event) => event.holds && event.id !== judgment)) {
+      const held = drawing.events.filter((event) => isWithin(event.id, holder.id));
+      expect(endOf(holder.id)).toBe(Math.max(...held.map((event) => endOf(event.id))));
+    }
+    expect(endOf(judgment)).toBe(placed(CLOSE).box.x);
+    expect(placed(judgment).runs.at(-1)?.to).toBe(placed(CLOSE).row - 1);
   });
 
   test.each(WITHIN)(
@@ -260,20 +358,24 @@ describe('the braid of the events to come', () => {
     );
   });
 
-  test('draws a bearing read two ways with no order, and runs the event on over the knot', () => {
-    const knot = drawing.knots.find((each) => each.event === CLOSE);
-    const { box, over, differs } = placed(SEALING);
-    expect(over).toBe(true);
+  test('joins an event the pioneers place both ways against a knot to it by a thread, and runs it no farther', () => {
+    const { box, head, differs } = placed(SEALING);
+    const close = placed(CLOSE).box;
     expect(differs[0]).toBe(nameIn(CLOSE));
     expect(placed(CLOSE).differs).toContain(nameIn(SEALING));
-    expect(box.x).toBeLessThan(knot?.x ?? 0);
-    expect(box.x + box.w).toBeGreaterThan((knot?.x ?? 0) + placed(CLOSE).box.w / 2);
+    expect(box.w).toBe(head);
     expect(drawing.links.filter((link) => link.from === SEALING && link.to === CLOSE)).toEqual([]);
-    expect(placed(SEALING).to).toBeGreaterThanOrEqual(placed(CLOSE).row);
-    expect(drawing.events.filter((event) => event.over).map((event) => event.id)).toEqual(
-      drawing.events
-        .filter((event) => event.id !== CLOSE && order.differ(event.id, CLOSE))
-        .map((event) => event.id),
+    const joined = drawing.events.filter(({ id }) => id !== CLOSE && order.differ(id, CLOSE));
+    expect(drawing.threads.map(({ from, to }) => [from, to]).toSorted()).toEqual(
+      joined.map(({ id }) => [id, CLOSE]).toSorted(),
+    );
+    for (const { from, x0, x1, y1 } of drawing.threads) {
+      expect(x0).toBe(placed(from).box.x + placed(from).box.w);
+      expect(x0).toBeLessThan(close.x);
+      expect([x1 > close.x, x1 < close.x + close.w, y1]).toEqual([true, true, close.y]);
+    }
+    expect(groupOf(SEALING)?.words).toContain(
+      'At the same time as the close of probation, though the pioneers differ: the sealing; the latter rain and the loud cry.',
     );
   });
 
@@ -316,7 +418,7 @@ describe('the braid of the events to come', () => {
 
   test('is another drawing with one bearing out of the data', () => {
     const settled = drawnOf(without(SEALING, CLOSE));
-    expect(placed(SEALING, settled).over).toBe(false);
+    expect(settled.threads.map(({ from }) => from)).toEqual(['loud-cry']);
     expect(placed(SEALING, settled).differs).not.toContain(nameIn(CLOSE));
     const unplaced = drawnOf(without('fire-destroys-wicked', 'earth-made-new'));
     expect(unplaced).not.toEqual(drawing);
@@ -342,11 +444,8 @@ describe('the braid of the events to come', () => {
   });
 
   test('gives each event a row of its own down a phone, in the order they are read', () => {
-    const rows = drawing.events.filter((event) => event.lane !== 'side').map((event) => event.row);
+    const rows = drawing.events.map((event) => event.row);
     expect(rows).toEqual([...new Set(rows)].toSorted((a, b) => a - b));
-    expect(
-      drawing.events.filter((event) => event.lane === 'side').map((event) => event.id),
-    ).toEqual([SEALING]);
   });
 
   test('calls each event by its title where the box has no shorter name for it', () => {
