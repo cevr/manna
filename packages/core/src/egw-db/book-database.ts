@@ -30,6 +30,8 @@ import * as SqlClient from 'effect/sql/SqlClient';
 import type { SqlError } from 'effect/sql/SqlError';
 import type * as Statement from 'effect/sql/Statement';
 
+import { kjvChapterEnds } from '../bible/chapter-ends.js';
+import type { Bible } from '../bible/quoted.js';
 import { EGW_SCOPE_AUTHORS, type CorpusScope } from '../writings/corpus-scope.js';
 import {
   APPARATUS_AUTHORS,
@@ -53,6 +55,7 @@ import { Node, nodesToText } from '../egw/ast.js';
 import { readerFor } from '../egw/commentary-links.js';
 import { extractScriptureRefs } from '../egw/extract.js';
 import { headingLevel, isChapterHeading, isFurniture } from '../egw/parse.js';
+import { kjvQuotations } from './kjv-text.js';
 import {
   type ArchiveChapter,
   collectPublication,
@@ -2463,7 +2466,10 @@ export class EGWParagraphDatabase extends Context.Service<
           .unsafe(`INSERT INTO paragraphs_fts(paragraphs_fts) VALUES('rebuild')`)
           .pipe(Effect.asVoid);
 
-        const relinkBook = (book: { readonly book_id: number; readonly book_code: string }) =>
+        const relinkBook = (
+          book: { readonly book_id: number; readonly book_code: string },
+          bible: Bible,
+        ) =>
           Effect.gen(function* () {
             const rows = yield* sql<ParagraphRow>`
             SELECT * FROM paragraphs WHERE book_id = ${book.book_id} ORDER BY puborder
@@ -2479,7 +2485,7 @@ export class EGWParagraphDatabase extends Context.Service<
               paragraphs,
               book.book_id,
               (paragraph) => refCodes.get(paragraph) ?? '',
-              readerFor(book.book_code),
+              readerFor(book.book_code, kjvChapterEnds, bible),
             );
             yield* sql.withTransaction(
               Effect.gen(function* () {
@@ -2507,9 +2513,10 @@ export class EGWParagraphDatabase extends Context.Service<
             if (codes.length > 0)
               named = Effect.map(Effect.forEach(codes, getBooksByCode), (found) => found.flat());
             const books = yield* named;
+            const bible = yield* kjvQuotations(sql);
             const report = { books: 0, paragraphs: 0, links: 0 };
             for (const book of books) {
-              const relinked = yield* relinkBook(book);
+              const relinked = yield* relinkBook(book, bible);
               report.books += 1;
               report.paragraphs += relinked.paragraphs;
               report.links += relinked.links;

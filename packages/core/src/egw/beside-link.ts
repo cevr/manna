@@ -1,0 +1,131 @@
+/**
+ * What the words right after a citation's link say of its place: whether they
+ * put its verses in another chapter or book than its title does ("verses 4
+ * and 5" and then "of chapter 12"). The library titles such a link with the
+ * chapter it stands in, and only the text beside it tells.
+ */
+
+import { Option } from 'effect';
+
+import { parseBibleQuery } from '../bible/parse.js';
+import type { Bible } from '../bible/quoted.js';
+
+/** A book and chapter of the canon. */
+interface ChapterPlace {
+  readonly book: number;
+  readonly chapter: number;
+}
+
+const UNITS: readonly string[] =
+  'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(
+    ' ',
+  );
+const TENS: readonly string[] = 'twent thirt fort fift sixt sevent eight ninet'.split(' ');
+
+/** The number an ordinal says: "8th", "seventh", "twenty-first", "fortieth". */
+const ordinalValue = (word: string): Option.Option<number> => {
+  const digits = /^(\d+)(?:st|nd|rd|th|d)?$/.exec(word);
+  if (digits) return Option.some(Number(digits[1]));
+  const unit = UNITS.indexOf(word) + 1;
+  if (unit > 0) return Option.some(unit);
+  const tens = /^([a-z]+?)(?:ieth|y[- ]([a-z]+))$/.exec(word);
+  const ten = TENS.indexOf(tens?.[1] ?? '') + 2;
+  if (ten < 2) return Option.none();
+  const rest = tens?.[2];
+  if (!rest) return Option.some(ten * 10);
+  return Option.map(
+    Option.filter(Option.some(UNITS.indexOf(rest) + 1), (last) => last > 0 && last < 10),
+    (last) => ten * 10 + last,
+  );
+};
+
+/** "of chapter 12", "in chap. 3": the chapter by its number. */
+const CHAPTER_NUMBER = /^[\s,(]*(?:of|in|from)\s+(?:the\s+)?ch(?:ap(?:ter)?)?\.?\s*(\d+)/i;
+/** "of the next chapter", "in the seventh chapter", "of the 90th Psalm": the words that say
+ *  which chapter. */
+const CHAPTER_WORDS =
+  /^[\s,(]*(?:of|in|from)\s+(?:the\s+|an?\s+)?(?!the\s)((?:[a-z\d-]+\s+){1,3}?)(?:chap(?:ter)?\b\.?|psalm\b)/i;
+/** "of the eighth of Romans": a chapter by its ordinal alone, before its book. */
+const CHAPTER_OF = /^[\s,(]*(?:of|in|from)\s+the\s+([a-z\d-]+)(?=\s+of\s+(?:[1-3]\s*)?[A-Z])/i;
+/** Words that say the chapter is the one the text stands in ("of this very chapter"). */
+const SAME_CHAPTER = /\b(?:this|same|that|present)\b/i;
+/** "of Genesis 4", "in 2 Corinthians 3": a book's name and any chapter after it. */
+const BOOK_NAMED =
+  /^[\s,(]*(?:of|in|from)\s+(?:the\s+)?((?:(?:[1-3]|I{1,3})\s*)?[A-Z][a-z]+)\.?(?:\s+(\d+))?/;
+
+/** ", compared with Daniel 8:16": a verse set beside the link's, its own book and chapter
+ *  printed. */
+const COMPARED = /^,?\s*(?:as\s+)?compared with\s+((?:[1-3]\s*)?[A-Z][a-z]+\.?\s+\d+):\d/;
+
+const bookElsewhere = (after: string, place: ChapterPlace): boolean => {
+  const found = BOOK_NAMED.exec(after);
+  if (!found) return false;
+  const parsed = parseBibleQuery(`${found[1] ?? ''} ${found[2] ?? '1'}`);
+  if (parsed._tag !== 'chapter') return false;
+  return (
+    parsed.ref.book !== place.book || (Boolean(found[2]) && parsed.ref.chapter !== place.chapter)
+  );
+};
+
+const comparedWith = (after: string, place: ChapterPlace): boolean => {
+  const parsed = parseBibleQuery(COMPARED.exec(after)?.[1] ?? '');
+  return (
+    parsed._tag === 'chapter' &&
+    parsed.ref.book === place.book &&
+    parsed.ref.chapter === place.chapter
+  );
+};
+
+/** Whether the words opening `after` show the link's verses are of another chapter or book than
+ *  `place`: they name a chapter by another number, one said only by where it stands ("the next
+ *  chapter") or another book, or set the verses beside one of `place` with its book and chapter
+ *  printed, as no text does within one chapter. */
+export const namesAnotherPlace = (after: string, place: ChapterPlace): boolean => {
+  const numbered = CHAPTER_NUMBER.exec(after);
+  const worded = CHAPTER_WORDS.exec(after);
+  const ofBook = CHAPTER_OF.exec(after);
+  const ordinal = Option.filter(Option.fromNullOr(ofBook), (found) =>
+    Option.isSome(ordinalValue((found[1] ?? '').toLowerCase())),
+  );
+  const said = numbered ?? worded ?? Option.getOrNull(ordinal);
+  if (!said) return comparedWith(after, place) || bookElsewhere(after, place);
+  const words = (said[1] ?? '').trim().toLowerCase();
+  const number = ordinalValue(words);
+  const another = Option.match(number, {
+    onNone: () => said === worded && !SAME_CHAPTER.test(words),
+    onSome: (chapter) => chapter !== place.chapter,
+  });
+  return another || bookElsewhere(after.slice(said[0].length), place);
+};
+
+const QUOTATION = /[“"]([^“”"]+)/g;
+/** How far after a link a quotation may open and still be of what it cites. */
+const QUOTATION_REACH = 200;
+
+/** The quotations that follow a link closely, before any number that could cite them. */
+const quotationsAfter = (after: string): readonly string[] =>
+  [...(/^\D*/.exec(after)?.[0] ?? '').matchAll(QUOTATION)]
+    .filter((found) => found.index <= QUOTATION_REACH)
+    .map((found) => found[1] ?? '');
+
+interface NumberedVerse extends ChapterPlace {
+  readonly verse: number;
+}
+
+/** Whether the quotations that follow a link are of the same verses of another chapter: they
+ *  quote none of `verses`, and one whose number is among theirs. A quotation the KJV's words
+ *  do not hold says nothing. */
+export const quotesAnotherPlace = (
+  bible: Bible,
+  after: string,
+  verses: readonly NumberedVerse[],
+): boolean => {
+  const quoted = quotationsAfter(after).flatMap((text) => bible.quotedIn(text));
+  const own = quoted.some((found) =>
+    verses.some(
+      (cited) =>
+        cited.book === found.book && cited.chapter === found.chapter && cited.verse === found.verse,
+    ),
+  );
+  return !own && quoted.some((found) => verses.some((cited) => cited.verse === found.verse));
+};
