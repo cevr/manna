@@ -147,13 +147,14 @@ moved lines, a refrain line counted once in each set:
 
 |                 | First | Second | Third |
 | --------------- | ----- | ------ | ----- |
-| Wrong to right  | 134   | 155    | 684   |
+| Wrong to right  | 134   | 155    | 685   |
 | Wrong both ways | 2     | 11     | 6     |
 | Right to wrong  | 0     | 0      | 0     |
 
 No stanza or refrain changes level. `HELD` pins each line now right, but for 51
 whose words already started on the right notes and only gained the held one (6,
-5 and 40). The splitter cuts some of their words away from the page's hyphen
+5 and 40), and 150's refrain line 5, which was wrong only in its later
+singings, where a pin does not read. The splitter cuts some of their words away from the page's hyphen
 (re-verence for rev-erence in 480, pro-mised for prom-ised in 620, cau-ses for
 caus-es in 158); the pins hold ticks, not cuts.
 
