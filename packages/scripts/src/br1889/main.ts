@@ -138,9 +138,17 @@ const run = (command: string, args: readonly string[], env: Record<string, strin
   );
 
 /** A copy of `from` at `to` (a clone where the file system makes one), with
- *  its write-ahead log; the original is only read. */
+ *  its write-ahead log; the original is only read. Refused, before anything is
+ *  deleted, when both are one file, since the old copy is deleted first. */
 const copyDatabase = Effect.fn('br1889.copyDatabase')(function* (from: string, to: string) {
   const fs = yield* FileSystem.FileSystem;
+  const real = (path: string) => fs.realPath(path).pipe(Effect.option);
+  const given = yield* real(from);
+  const old = yield* real(to);
+  if (Option.isSome(given) && Option.isSome(old) && given.value === old.value)
+    return yield* SourceError.make({
+      message: `${from} is the check's own scratch copy, which it deletes and copies anew: give it another database`,
+    });
   for (const suffix of ['', '-wal', '-shm'])
     yield* fs.remove(`${to}${suffix}`, { force: true }).pipe(Effect.orDie);
   for (const suffix of ['', '-wal']) {

@@ -918,25 +918,30 @@ export const referencesPoint = (input: {
   };
 };
 
-/** What two readings of a book's link rows disagree on, empty when each stored
- *  the rows the other did and as many as it reported. */
+/** What two readings of a book's link rows disagree on, empty when each printed
+ *  the count the other did and as many as it stored, and both stored the same
+ *  rows in the same order, each as often. */
 const linkRowsApart = (added: LinkRows, relinked: LinkRows): readonly string[] => {
   const only = (own: LinkRows, other: LinkRows, name: string) => {
-    const others = new Set(other.rows);
-    return own.rows.filter((row) => !others.has(row)).map((row) => `${row} (${name} only)`);
+    const left = Map.groupBy(other.rows, (row) => row);
+    return own.rows
+      .filter((row) => Option.isNone(Option.fromUndefinedOr(left.get(row)?.pop())))
+      .map((row) => `${row} (${name} only)`);
   };
-  const miscounted = (rows: LinkRows, name: string) =>
-    Option.toArray(
-      Option.map(
-        Option.liftPredicate(rows, (held) => held.reported !== held.rows.length),
-        (held) => `${name} stored ${String(held.rows.length)}`,
-      ),
-    );
+  const when = (apart: boolean, line: string) =>
+    Option.toArray(Option.liftPredicate(line, () => apart));
+  const surplus = [...only(added, relinked, 'the add'), ...only(relinked, added, 'the relink')];
+  const reordered =
+    surplus.length === 0 && added.rows.some((row, index) => row !== relinked.rows[index]);
   return [
-    ...miscounted(added, 'the add'),
-    ...miscounted(relinked, 'the relink'),
-    ...only(added, relinked, 'the add'),
-    ...only(relinked, added, 'the relink'),
+    ...when(added.reported !== relinked.reported, 'the printed counts differ'),
+    ...when(added.reported !== added.rows.length, `the add stored ${String(added.rows.length)}`),
+    ...when(
+      relinked.reported !== relinked.rows.length,
+      `the relink stored ${String(relinked.rows.length)}`,
+    ),
+    ...surplus,
+    ...when(reordered, 'the same rows in another order'),
   ];
 };
 
