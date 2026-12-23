@@ -302,13 +302,20 @@ const stageOf = (
 ): ReadonlyArray<Stage> => {
   if (cards.length === 0) return [];
   const isLeft = leftOf(group, order);
-  const levelOf = (card: Card, seen: ReadonlyArray<Card>): number =>
-    greatest(
-      cards
-        .filter((other) => other !== card && !seen.includes(other) && isLeft(other, card))
-        .map((other) => levelOf(other, [...seen, card]) + 1),
-    );
-  const level = new Map(cards.map((card) => [card.id, levelOf(card, [])] as const));
+  const lefts = cards.map((card) => ({
+    id: card.id,
+    before: cards.filter((other) => other !== card && isLeft(other, card)).map(({ id }) => id),
+  }));
+  const level = cards.reduce<ReadonlyMap<string, number>>(
+    (at) =>
+      new Map(
+        lefts.map(({ id, before }) => [
+          id,
+          greatest(before.map((each) => (at.get(each) ?? 0) + 1)),
+        ]),
+      ),
+    new Map(),
+  );
   const columns = Array.from({ length: greatest([...level.values()]) + 1 }, (_, at) =>
     greatest(cards.filter((card) => level.get(card.id) === at).map((card) => card.width)),
   );

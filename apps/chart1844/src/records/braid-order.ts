@@ -71,12 +71,17 @@ export const braidOrder = (events: ReadonlyArray<ToComeEvent>) => {
     !opening.differ(first, then) &&
     strict.opensFirst(first, then);
 
-  const inside = (inner: string, outer: string) =>
-    within(inner, outer) ||
-    (opening.opensFirst(outer, inner) &&
-      events.some(
-        ({ id }) => within(id, outer) && (before(inner, id) || opening.together(inner, id)),
-      ));
+  const insides = new Map(
+    events.map(({ id: outer }) => {
+      const held = events.filter(({ id }) => within(id, outer)).map(({ id }) => id);
+      const beside = events
+        .map(({ id }) => id)
+        .filter((id) => held.length > 0 && !held.includes(id) && opening.opensFirst(outer, id))
+        .filter((id) => held.some((each) => before(id, each) || opening.together(id, each)));
+      return [outer, new Set([...held, ...beside])];
+    }),
+  );
+  const inside = (inner: string, outer: string) => insides.get(outer)?.has(inner) === true;
 
   return {
     ...opening,

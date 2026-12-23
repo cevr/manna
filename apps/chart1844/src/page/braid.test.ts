@@ -97,11 +97,13 @@ const adding = (inner: string, outer: string) =>
  */
 const readerOf = (events: ReadonlyArray<ToComeEvent>) => {
   const stated = openingOrder(events);
-  const heldBy = (id: string): ReadonlyArray<string> =>
+  const holdersOf = (id: string): ReadonlyArray<string> =>
     (events.find((event) => event.id === id)?.bearings ?? [])
       .filter((bearing) => relationsOf(bearing).includes('during'))
       .filter((bearing) => !stated.differ(id, bearing.event))
-      .flatMap((bearing) => [bearing.event, ...heldBy(bearing.event)]);
+      .flatMap((bearing) => [bearing.event, ...holdersOf(bearing.event)]);
+  const holders = new Map(events.map(({ id }) => [id, holdersOf(id)]));
+  const heldBy = (id: string) => holders.get(id) ?? [];
   const isWithin = (inner: string, outer: string) =>
     heldBy(inner).includes(outer) ||
     (stated.opensFirst(outer, inner) &&
