@@ -13,6 +13,7 @@ import type { Book as EGWBook } from '../egw/schemas.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { readLocalBook, type LocalBook, type LocalParagraph } from './format.js';
 import platformRefs from './fixtures/platform-scripture-refs.json';
+import { noBible } from '../bible/quoted.js';
 import {
   addLocalBook,
   listLocalBooks,
@@ -177,19 +178,22 @@ describe('local books', () => {
   plainTest(
     'links a relative citation only from its own paragraph, and reports the rest unlinked',
     () => {
-      const plan = planLocalBook({
-        meta: generatedBook(1).meta,
-        paragraphs: [
-          { page: 1, kind: 'answer', text: '“Of brass.” Dan. 2:39.' },
-          {
-            page: 1,
-            kind: 'note',
-            text: 'As in “all faint because of you.” Joshua 2:9. Verse 10.',
-          },
-          { page: 1, kind: 'note', text: 'And verse 11.' },
-          { page: 1, kind: 'answer', text: '“Strong as iron.” Verse 40.' },
-        ],
-      });
+      const plan = planLocalBook(
+        {
+          meta: generatedBook(1).meta,
+          paragraphs: [
+            { page: 1, kind: 'answer', text: '“Of brass.” Dan. 2:39.' },
+            {
+              page: 1,
+              kind: 'note',
+              text: 'As in “all faint because of you.” Joshua 2:9. Verse 10.',
+            },
+            { page: 1, kind: 'note', text: 'And verse 11.' },
+            { page: 1, kind: 'answer', text: '“Strong as iron.” Verse 40.' },
+          ],
+        },
+        noBible,
+      );
       expect(plan.rows.map((row) => refTitles(row.nodes))).toEqual([
         ['Daniel 2:39'],
         ['Joshua 2:9'],
@@ -207,12 +211,19 @@ describe('local books', () => {
   );
 
   plainTest('links the citations in each row of a table, a line break between rows', () => {
-    const plan = planLocalBook({
-      meta: generatedBook(1).meta,
-      paragraphs: [
-        { page: 1, kind: 'table', text: 'Kingdoms\nBabylon: Dan. 2:38\nRome: Dan. 2:40; Luke 2:1' },
-      ],
-    });
+    const plan = planLocalBook(
+      {
+        meta: generatedBook(1).meta,
+        paragraphs: [
+          {
+            page: 1,
+            kind: 'table',
+            text: 'Kingdoms\nBabylon: Dan. 2:38\nRome: Dan. 2:40; Luke 2:1',
+          },
+        ],
+      },
+      noBible,
+    );
     const [row] = plan.rows;
     expect(refTitles(row?.nodes ?? [])).toEqual(['Daniel 2:38', 'Daniel 2:40', 'Luke 2:1']);
     expect(row?.content_text).toBe('Kingdoms Babylon: Dan. 2:38 Rome: Dan. 2:40; Luke 2:1');
@@ -225,7 +236,7 @@ describe('local books', () => {
       { page: 1, kind: 'answer', text: '"They found none." Verse 27.', place: 'Exodus 16' },
       { page: 1, kind: 'answer', text: '"He rested." Verse 2.' },
     ];
-    const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs });
+    const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs }, noBible);
     const titles = plan.rows.map((row) => refTitles(row.nodes));
     expect(titles).toEqual([['Exodus 16:4', 'Genesis 2:3'], ['Exodus 16:27'], []]);
     expect(plan.unlinked.map((entry) => entry.printed)).toEqual(['Verse 2']);
@@ -242,7 +253,7 @@ describe('local books', () => {
           placed: [{ printed: 'verse 35', place: 'Daniel 11' }],
         },
       ];
-      const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs });
+      const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs }, noBible);
       const titles = plan.rows.map((row) => refTitles(row.nodes));
       expect(titles).toEqual([['Revelation 13:5', 'Daniel 11:35', 'Daniel 11:3']]);
       expect(plan.unread).toEqual([]);
