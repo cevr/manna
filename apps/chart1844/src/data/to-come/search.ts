@@ -213,7 +213,7 @@ export const excludedBy = (term: SearchTerm): ReadonlyArray<string> =>
 export const isSearchedBy = (term: SearchTerm, word: string): boolean =>
   word.startsWith(term.stem) && !excludedBy(term).includes(word);
 
-const WHOLE_ENDINGS = 's ed eth est edst en er ers ing ings ly ness hood ary'.split(' ');
+const WHOLE_ENDINGS = 's ed eth est edst en er ers ing ings ly ness iness hood ary'.split(' ');
 const CUT_ENDINGS = 'e es ed eth est er ers or ors ing ings ion ions ory'.split(' ');
 
 /** The endings that make a form of a stem's own word: after a whole word, after one that ends in “e”, or after one cut short. */

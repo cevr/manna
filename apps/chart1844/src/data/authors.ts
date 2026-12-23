@@ -17,7 +17,7 @@ export const authorSigns: ReadonlyArray<AuthorSign> = [
   { work: 'trmc', author: 'Samuel S. Snow', id: '1086.1220', printed: 'S.S.Snow' },
   { work: 'awlf', author: 'Ellen G. White', id: '1998.8', printed: 'Ellen G. White' },
   { work: 'awlf', author: 'Joseph Bates', id: '1998.8', printed: 'Joseph Bates' },
-  { work: 'review-1850', author: JAMES_WHITE, id: '1659.578', printed: 'JAMES WHITE' },
+  { work: 'review-1850', author: JAMES_WHITE, id: '926.219', printed: 'James White' },
   { work: 'review-1852', author: JAMES_WHITE, id: '1645.12', printed: 'JAMES WHITE' },
   { work: 'review-1854', author: JAMES_WHITE, id: '1642.12', printed: 'JAMES WHITE' },
   { work: 'review-1854-winter', author: JAMES_WHITE, id: '1644.292', printed: 'JAMES WHITE' },
@@ -30,6 +30,7 @@ export const authorSigns: ReadonlyArray<AuthorSign> = [
     printed: 'HIRAM EDSON',
   },
   { work: 'jubilee-standard', author: 'S. S. Snow', id: '1637.251', printed: 'S. S. Snow' },
+  { work: 'jubilee-standard', author: 'B. Matthias', id: '1637.251', printed: 'B. Matthias' },
   { work: 'review-1860', author: 'Uriah Smith', id: '1687.13', printed: 'Uriah Smith' },
 ];
 
@@ -39,18 +40,21 @@ export interface CorpusRecord {
   readonly signs: ReadonlyMap<string, string>;
 }
 
+const OFFICE = /\beditors?$/i;
+const EDITED_BY = /\bBy (.+), Editors?\b/;
+
 /** The authors, editors and periodicals an author's line names, without the office and the volume. */
-const namedIn = (author: string): ReadonlyArray<string> =>
+export const namedIn = (author: string): ReadonlyArray<string> =>
   author
     .split(/, with |, | and (?=\p{Lu}\p{L}*\.? (?:\p{Lu}|and))/u)
-    .filter((part) => part !== 'editor' && !/^vol\. \d+$/.test(part));
+    .filter((part) => !OFFICE.test(part) && !/^vol\. \d+$/.test(part));
 
 const lettersOf = (text: string) => text.toLowerCase().match(/\p{L}+/gu) ?? [];
 
 /**
  * What is wrong with who a work is said to be by: a person the corpus' record of the book does not name, whom no
- * signature and no paragraph of the corpus names either; a periodical or body that is not the book's; or one who
- * signs it, by either, left out.
+ * signature and no paragraph of the corpus names either; a periodical or body that is not the book's; one who
+ * signs it, by either, or edits it by that paragraph, left out; or an editor whose paragraph does not call him one.
  */
 export const authorProblems = (
   works: ReadonlyArray<Work>,
@@ -81,8 +85,11 @@ export const authorProblems = (
     };
     const named = namedIn(work.author);
     if (named.length === 0) return [`${work.id}: by no one`];
+    const own = signs.filter((sign) => sign.work === work.id);
+    const paragraphs = own.map((sign) => record.signs.get(sign.id) ?? '');
+    const editors = paragraphs.flatMap((text) => EDITED_BY.exec(text)?.[1]?.split(' and ') ?? []);
     const signers = [
-      ...signs.filter((sign) => sign.work === work.id).map((sign) => sign.author),
+      ...own.map((sign) => sign.author),
       ...pieces.filter((piece) => piece.work === work.id).map((piece) => piece.by),
     ];
     return [
@@ -92,5 +99,13 @@ export const authorProblems = (
       ...[...new Set(signers)]
         .filter((signer) => !named.includes(signer))
         .map((signer) => `${work.id}: signed by ${signer}, who is not named`),
+      ...[...new Set(editors)]
+        .filter((editor) => !named.some((author) => isNameOf(editor, author)))
+        .map((editor) => `${work.id}: edited by ${editor}, who is not named`),
+      ...own
+        .filter(
+          (_, index) => OFFICE.test(work.author) && !/\beditors?\b/i.test(paragraphs[index] ?? ''),
+        )
+        .map((sign) => `${work.id}: ${sign.id} does not call ${sign.author} editor`),
     ];
   });

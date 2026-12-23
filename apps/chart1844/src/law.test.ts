@@ -4,10 +4,18 @@ import { describe, expect, test } from 'bun:test';
 
 import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
-import { authorProblems, authorSigns } from './data/authors.ts';
+import { authorProblems, authorSigns, namedIn } from './data/authors.ts';
 import { EDSON } from './data/cite.ts';
 import corpusAuthors from './data/corpus-authors.json' with { type: 'json' };
 import { unsaid } from './data/lives/said.ts';
+import { historyQuotes } from './data/history/index.ts';
+import { livesQuotes } from './data/lives/cited.ts';
+import { quotesIn } from './data/lives/quoted.ts';
+import { claims } from './data/sky/claims.ts';
+import { differences } from './data/sky/differences.ts';
+import { observations } from './data/sky/observations.ts';
+import { regnals } from './data/sky/regnals.ts';
+import { rules } from './data/sky/rules.ts';
 import { openingOrder, relationsOf } from './data/to-come/order.ts';
 import { orderWords } from './data/to-come/order-words.ts';
 import {
@@ -913,6 +921,28 @@ describe('who the works are by', () => {
     ]);
   });
 
+  test('an editor his paragraph prints left out of the line, or one it does not call editor, is caught', () => {
+    const [jubilee] = works.filter((work) => work.id === 'jubilee-standard');
+    const [review] = works.filter((work) => work.id === 'review-1850');
+    expect(jubilee && review).toBeTruthy();
+    if (!jubilee || !review) return;
+    for (const [kept, left] of [
+      ['S. S. Snow', 'B. Matthias'],
+      ['B. Matthias', 'S. S. Snow'],
+    ]) {
+      const one = { ...jubilee, author: `The Jubilee Standard, ${kept}, editor` };
+      const signs = authorSigns.filter((sign) => sign.author !== left);
+      expect(authorProblems([one], corpusRecord, signs, [])).toEqual([
+        `jubilee-standard: edited by ${left}, who is not named`,
+      ]);
+    }
+    const directed = 'communications relating to the paper, should be directed to James White';
+    const record = { ...corpusRecord, signs: new Map([['926.219', directed]]) };
+    expect(authorProblems([review], record, authorSigns, [])).toEqual([
+      'review-1850: 926.219 does not call James White editor',
+    ]);
+  });
+
   test('every sign is needed: it names an author of its work that the record of the book does not', () => {
     const unsigned = authorProblems(works, corpusRecord, [], signedPieces);
     expect(unsigned.map((each) => each.replace(/: .*, not /, ': ')).toSorted()).toEqual(
@@ -1132,13 +1162,46 @@ describe('the events to come after 1844', () => {
 
   const readNames = namesReader([
     ...new Set([
-      ...works.map((work) => work.author),
-      ...toCome.flatMap((event) => [
-        ...ownQuotes(event).map((quote) => quote.by),
-        ...event.bearings.map((bearing) => bearing.by),
-      ]),
+      ...works.flatMap((work) => namedIn(work.author)),
+      ...[
+        ...quotesIn({ periods, witnesses, chartElements, toCome, questions, story }),
+        ...quotesIn({ claims, observations, regnals, rules, differences }),
+        ...livesQuotes,
+        ...historyQuotes,
+      ].map((quote) => quote.by),
+      ...toCome.flatMap((event) => event.bearings.map((bearing) => bearing.by)),
+      ...periods.map((period) => period.reckonedBy),
+      ...claims.flatMap((claim) => claim.authorities),
     ]),
   ]);
+
+  test.each([
+    ['S. N. Haskell', 'Haskell:', 'Nichols:'],
+    ['S. N. Haskell', 'Haskell:', 'Otis Nichols:'],
+    ['S. N. Haskell', 'Haskell:', 'Himes:'],
+    ['S. N. Haskell', 'Haskell:', 'Prescott:'],
+    ['J. H. Waggoner', 'Waggoner:', 'Cornell:'],
+    ['J. H. Waggoner', 'Waggoner:', 'Crosier:'],
+    ['S. N. Haskell', 'Haskell:', 'Thornbury:'],
+    ['J. H. Waggoner', 'J. H. Waggoner, in The Atonement:', 'Thornbury, in The Atonement:'],
+    ['S. N. Haskell', 'Haskell:', 'Haskell and Thornbury:'],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Loughborough says,'],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Matthias says,'],
+  ])('over the words of %s, a note may say “%s” and not “%s”', (by, own, other) => {
+    const [bearing] = toCome.flatMap((event) => event.bearings.filter((each) => each.by === by));
+    const [first] = toCome;
+    expect(first && bearing).toBeTruthy();
+    if (!first || !bearing) return;
+    const { differs: _differs, ...event } = first;
+    const problemsWith = (opening: string) =>
+      strangerProblems(
+        [{ ...event, bearings: [{ ...bearing, note: `${opening} the plagues fall.` }] }],
+        works,
+        readNames,
+      );
+    expect(problemsWith(own)).toEqual([]);
+    expect(problemsWith(other)).not.toEqual([]);
+  });
 
   test('a name in the note of a bearing or a difference is its writer’s, or the writer’s of a quotation it cites', () => {
     expect(strangerProblems(toCome, works, readNames)).toEqual([]);
@@ -1184,7 +1247,7 @@ describe('the events to come after 1844', () => {
     expect(problemsWith('', '')).toEqual([]);
     expect(problemsWith('on Ellen White’s', 'on Haskell’s')).toHaveLength(told.length);
     expect(problemsWith('Smith, on Ellen White’s', 'Ellen White, on the')).toHaveLength(
-      told.length,
+      2 * told.length,
     );
   });
 
@@ -1335,7 +1398,14 @@ describe('the events to come after 1844', () => {
       )
       .map(({ word }) => word);
     expect(forms).toEqual(
-      expect.arrayContaining(['sealeth', 'probationers', 'stationer', 'ceaseth', 'stepped']),
+      expect.arrayContaining([
+        'sealeth',
+        'probationers',
+        'stationer',
+        'ceaseth',
+        'stepped',
+        'filthiness',
+      ]),
     );
   });
 

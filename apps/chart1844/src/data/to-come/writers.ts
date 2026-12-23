@@ -29,22 +29,25 @@ export const isNameOf = (printed: string, person: string): boolean => {
   return said.family === known.family && standIn(said.given, known.given);
 };
 
-const PERSON = /^(?:\p{Lu}\p{L}*\.? )+\p{Lu}\p{L}+$/u;
+const PERSON = /^(?!The )(?:\p{Lu}\p{L}*\.? )+\p{Lu}\p{L}+$/u;
 const PERIODICAL = /\b(?:Review|Herald|Signs|Standard|Conference|Committee)\b/;
+
+/** A person given by his family name alone. */
+const FAMILY = /^\p{Lu}\p{L}+$/u;
 
 /** Whether a byline is one person's name, and not a periodical's or a body's. */
 export const isPerson = (by: string): boolean => PERSON.test(by) && !PERIODICAL.test(by);
 
 /** Reads the names of a set of writers in a text: a person by his family name with what given names stand before it, a body by its whole name. */
 export const namesReader = (writers: ReadonlyArray<string>) => {
-  const people = writers.filter(isPerson);
+  const people = writers.filter((writer) => isPerson(writer) || FAMILY.test(writer));
   const families = new Set(people.flatMap((person) => person.match(/\p{L}+$/u) ?? []));
   const given = new Set(people.flatMap((person) => person.match(/\p{L}{2,}(?= )/gu) ?? []));
   const person = new RegExp(
     `(?<!\\p{L})(?:(?:\\p{Lu}\\.|${[...given].join('|')})\\s*)*(?:${[...families].join('|')})(?!\\p{L})`,
     'gu',
   );
-  const bodies = [...new Set(writers.filter((writer) => !isPerson(writer)))];
+  const bodies = [...new Set(writers.filter((writer) => !people.includes(writer)))];
   return (text: string): ReadonlyArray<string> => [
     ...(text.match(person) ?? []),
     ...bodies.filter((body) => text.includes(body)),
@@ -78,7 +81,34 @@ const strangersIn = (
   return read(own).filter((name) => !writers.some((by) => isWriter(name, by)));
 };
 
-/** The names in the notes of bearings and differences that are not the bearing's writer or the writer of a quotation it cites. */
+const OPENING = /^(?:\p{Lu}\p{L}*\.?(?: |(?=[:,]|$)))+/u;
+/** An opening that gives what follows to someone: “Name:”, “Name, in …”, “Name has …”. */
+const NAMED_FIRST = /^(?:\p{Lu}\p{L}*\.?(?: |(?=[:,])))+(?::|, (?:in|on|of) |has )/u;
+const GOES_ON = /^(?:[:,] |)(?!and\b)[\p{Ll}“]|^: /u;
+
+/**
+ * How a note opens where it opens with no writer of its quotations: whoever is named there, known to the data or not.
+ * It may open with the title of a work it quotes, and nobody is joined to the writer it opens with.
+ */
+const openingProblems = (
+  note: string,
+  writers: ReadonlyArray<string>,
+  titles: ReadonlyArray<string>,
+): ReadonlyArray<string> => {
+  const [opening = ''] = OPENING.exec(note) ?? [];
+  const name = opening.trim();
+  const isTitle = titles.some((title) =>
+    `${title} `.replace(/^The /, '').startsWith(`${name.replace(/^The /, '')} `),
+  );
+  if (
+    (isTitle || writers.some((by) => isWriter(name, by))) &&
+    GOES_ON.test(note.slice(opening.length))
+  )
+    return [];
+  return [`it opens “${note.slice(0, 40)}”`];
+};
+
+/** The names in the notes of bearings and differences that are not the bearing's writer or the writer of a quotation it cites, and the notes that open with no such writer; a difference's note may name no one. */
 export const strangerProblems = (
   events: ReadonlyArray<ToComeEvent>,
   works: ReadonlyArray<Work>,
@@ -88,19 +118,25 @@ export const strangerProblems = (
   const titlesOf = (quotes: ReadonlyArray<Quote>) =>
     quotes.flatMap((quote) => titleOf.get(quote.work) ?? []);
   return events.flatMap((event) => [
-    ...event.bearings.flatMap(({ by, note, quotes, event: other }) =>
-      strangersIn(note, [by, ...quotes.map((quote) => quote.by)], titlesOf(quotes), read).map(
-        (name) => `${event.id}, ${other}, ${by}: ${name} wrote none of it`,
-      ),
-    ),
-    ...(event.differs ?? []).flatMap(({ note, sides, event: other }) =>
-      strangersIn(
-        note,
-        sides.map((side) => side.quote.by),
-        titlesOf(sides.map((side) => side.quote)),
-        read,
-      ).map((name) => `${event.id}, ${other}: ${name} is on no side`),
-    ),
+    ...event.bearings.flatMap(({ by, note, quotes, event: other }) => {
+      const writers = [by, ...quotes.map((quote) => quote.by)];
+      const titles = titlesOf(quotes);
+      return [
+        ...openingProblems(note, writers, titles),
+        ...strangersIn(note, writers, titles, read).map((name) => `${name} wrote none of it`),
+      ].map((problem) => `${event.id}, ${other}, ${by}: ${problem}`);
+    }),
+    ...(event.differs ?? []).flatMap(({ note, sides, event: other }) => {
+      const writers = sides.map((side) => side.quote.by);
+      const titles = titlesOf(sides.map((side) => side.quote));
+      const opens = openingProblems(note, writers, titles).filter(
+        () => read(note).length > 0 || NAMED_FIRST.test(note),
+      );
+      return [
+        ...opens,
+        ...strangersIn(note, writers, titles, read).map((name) => `${name} is on no side`),
+      ].map((problem) => `${event.id}, ${other}: ${problem}`);
+    }),
   ]);
 };
 
