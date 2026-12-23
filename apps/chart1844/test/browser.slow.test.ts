@@ -643,6 +643,7 @@ describe.each([
         .filter(({ r }) => r.width > 0 && r.height > 0)
         .map(({ el, r }) => ({
           name: el.getAttribute('data-id') ?? el.className,
+          kind: el.className,
           left: r.left,
           right: r.right,
           top: r.top,
@@ -679,10 +680,11 @@ describe.each([
       expect(sealing.bottom).toBeLessThan(first?.top ?? 0);
     }
     const judgment = 'investigative-judgment';
-    const bars = await boxesOf(
-      `.procession :is(.station:has([data-id="${judgment}"]) .station-bar, .runs-on[data-id="${judgment}"])`,
+    const drawn = await boxesOf(
+      `.procession :is(.station-btn, .station:has([data-id="${judgment}"]) .station-bar, .runs-on[data-id="${judgment}"])`,
     );
-    const stations = await boxesOf('.procession .station-btn');
+    const stations = drawn.filter(({ kind }) => kind === 'station-btn');
+    const bars = drawn.filter(({ kind }) => kind !== 'station-btn');
     const beside = stations.filter(({ left, right, top, bottom }) =>
       bars.some((bar) => {
         if (wide) return left < bar.right - 1 && right > bar.left + 1;
@@ -697,7 +699,13 @@ describe.each([
       'loud-cry',
       'king-of-the-north',
     ]);
-    if (wide) expect(Math.abs((bars[0]?.right ?? 0) - close.left)).toBeLessThan(1.5);
+    if (wide)
+      expect(
+        Math.abs(
+          (bars[0]?.right ?? 0) -
+            (stations.find((box) => box.name === 'close-of-probation')?.left ?? 0),
+        ),
+      ).toBeLessThan(1.5);
     expect(await page.locator('.procession .strands .strand').count()).toBe(4);
     expect(errors).toEqual([]);
   });
