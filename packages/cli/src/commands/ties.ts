@@ -44,7 +44,7 @@ const SourceJson = Schema.Struct({
 const VerseJson = { book: Schema.Int, chapter: Schema.Int, verse: Schema.Int };
 
 /** `manna ties --json`'s output. */
-export const TiesJson = Schema.Struct({
+const TiesJson = Schema.Struct({
   reference: Schema.String,
   verses: Schema.Array(Schema.Struct(VerseJson)),
   ties: Schema.Array(
@@ -86,7 +86,7 @@ const plural = (count: number, one: string) => {
 
 /** A source as plain lines: its ref code, each book it is filed under with its author, its year,
  *  then its words. */
-export const sourceLines = (source: TieSource): readonly string[] => [
+const sourceLines = (source: TieSource): readonly string[] => [
   `   - ${source.ref}: ${source.filed.map((row) => `${row.author}, ${row.title} (${row.code})`).join('; ')}${Option.match(
     source.year,
     { onNone: () => '', onSome: (year) => `, ${year}` },
@@ -101,7 +101,7 @@ const passageMark = (tie: Tie) => {
 
 /** One tie as a block of plain lines: its place and reference, the paragraphs and authors that
  *  make it (marked when it is in the asked verse's own passage), the verse, then its sources. */
-export const tieLines = (tie: Tie, at: number): readonly string[] => [
+const tieLines = (tie: Tie, at: number): readonly string[] => [
   `${at + 1}. ${tie.reference}  (${tie.kind}${passageMark(tie)}: ${plural(tie.paragraphs, 'paragraph')}, ${plural(tie.authors.length, 'author')})`,
   `   ${tie.text}`,
   ...tie.sources.flatMap(sourceLines),
@@ -125,7 +125,7 @@ const failWith = (message: string) =>
   });
 
 /** The verses a reference names: a verse, or a range's verses; none for anything else. */
-export const versesOfReference = (text: string): Option.Option<readonly number[]> => {
+const versesOfReference = (text: string): Option.Option<readonly number[]> => {
   const parsed = parseBibleQuery(text);
   if (parsed._tag === 'single') {
     return Option.some([verseKey(parsed.ref.book, parsed.ref.chapter, parsed.ref.verse)]);
