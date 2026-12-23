@@ -5,7 +5,7 @@ import type { PlatformError } from 'effect/PlatformError';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 import { JSONC, TOML } from 'bun';
-import { type Node, type Program, Visitor, parseSync } from 'oxc-parser';
+import { type CallExpression, type Node, type Program, Visitor, parseSync } from 'oxc-parser';
 import { LabHttpApi, pageAt } from './core/api.ts';
 import { declares as declaresRoute, routesOf } from './core/testing.ts';
 import { fieldsOf } from './tools/lab-fields.ts';
@@ -924,6 +924,29 @@ const ONE_NAME = /^[A-Za-z_$][\w$]*$/;
 /** The calls whose first argument is a test's title (`describe('loadRigs', …)`, `it.effect.layer(l)('…')`). */
 const TEST_RUNNERS: ReadonlySet<string> = new Set(['describe', 'it', 'test', 'bench']);
 
+/** The calls that send a DevTools protocol method by its name (`tools/chrome.ts`: `send('Page.reload')`). */
+const PROTOCOL_SENDERS: ReadonlySet<string> = new Set(['send', 'sendOn', 'cdp']);
+
+/** A protocol method as its senders write it: its domain, a dot, its name. */
+const PROTOCOL_METHOD = /^[A-Z][A-Za-z]*\.[a-z][A-Za-z]*$/;
+
+/** The name a call calls: `cdp` for `view.cdp(…)`, `send` for `send(…)`. */
+const calledName = (callee: Node): string => {
+  if (callee.type === 'MemberExpression') return calledName(callee.property);
+  if (callee.type === 'Identifier') return callee.name;
+  return '';
+};
+
+/** The words of each protocol method `call` sends (`Page.reload`: `Page`, `reload`); none for another call. */
+const protocolWords = (call: CallExpression): ReadonlyArray<string> => {
+  if (!PROTOCOL_SENDERS.has(calledName(call.callee))) return [];
+  return call.arguments.flatMap((arg) => {
+    if (arg.type !== 'Literal' || !Predicate.isString(arg.value)) return [];
+    if (!PROTOCOL_METHOD.test(arg.value)) return [];
+    return arg.value.split('.');
+  });
+};
+
 /** The name a call's callee starts from: `it` for `it.effect.layer(l)`. */
 const calleeRoot = (node: Node): string => {
   if (node.type === 'MemberExpression') return calleeRoot(node.object);
@@ -957,8 +980,9 @@ const pathWords = (source: Option.Option<Node>): ReadonlyArray<string> =>
  * The names a file writes as an editor's rename reads them, by the parser.
  * Code (`.ts`, `.tsx`): each identifier (a binding, a reference, a member, a
  * key, a JSX tag), the words of each module path it imports or exports
- * from, and each string that is one name (a tag, an env key), unless it is a
- * test's title. A comment, a sentence in a string or a template, and a
+ * from, the words of each protocol method it sends (`protocolWords`), and
+ * each string that is one name (a tag, an env key), unless it is a test's
+ * title. A comment, a sentence in a string or a template, and a
  * title are prose: a rename leaves them as they were, so they keep no name.
  * JSON: its keys and the values that are one name. TOML: its keys.
  */
@@ -977,6 +1001,7 @@ const wordsOf = (file: string, text: string): ReadonlyArray<string> => {
       if (Predicate.isString(node.value)) strings.push({ at: node.start, value: node.value });
     },
     CallExpression: (node) => {
+      words.push(...protocolWords(node));
       if (TEST_RUNNERS.has(calleeRoot(node.callee)))
         node.arguments.slice(0, 1).forEach((title) => titles.add(title.start));
     },
@@ -2180,6 +2205,8 @@ describe('the docs', () => {
         '// commentGone',
         '/* blockGone */',
         'const obj = { keyWord: 1 };',
+        "view.cdp('Domain.memberWord'); sendOn(wire, 'Domain.sentWord', { a });",
+        "Effect.fn('Service.spanGone')(a); send('a sentence naming Domain.sentenceGone');",
         'class K { #privateWord = 1; }',
       ].join('\n');
       const written = new Set([
@@ -2194,13 +2221,14 @@ describe('the docs', () => {
       expect(
         [
           ...['a', 'pathWord', 'exportWord', 'tag', 'TagWord', 'keyWord', 'privateWord'],
+          ...['memberWord', 'sentWord'],
           ...['PanelWord', 'jsPluginsWord', 'ValueWord', 'laterKey', 'test', 'concurrentTestGlob'],
         ].filter((name) => !written.has(name)),
       ).toEqual([]);
       expect(
         [
           ...['titleGone', 'layeredTitleGone', 'proseGone', 'templateGone', 'commentGone'],
-          ...['blockGone', 'tomlCommentGone'],
+          ...['blockGone', 'tomlCommentGone', 'spanGone', 'sentenceGone'],
         ].filter((name) => written.has(name)),
       ).toEqual([]);
       const known = new Set(['drawRig', 'loadRigs', 'KNOBS', 'drawImage', 'RiveEngine']);

@@ -57,6 +57,14 @@ const cssSetting = (name: string) => `${name}(?:['"\`]?\\s*:|['"\`]\\s*\\]\\s*=)
  */
 const NOT_TOKEN = `(?!\\s*['"\`]?\\s*(?:var\\(|inherit))`;
 
+/**
+ * A value that names a typeface, from where its text begins: a family list
+ * with a capitalised name (`Geist Mono`) or a CSS generic
+ * (`inter, sans-serif`) in it. A constant named `…_FAMILY` may hold a family
+ * of something else (switches, films), whose text names neither.
+ */
+const FAMILY_LIST = `(?:[^'"\`]*,)?\\s*['"]?(?:[A-Z]|(?:serif|sans-serif|monospace|cursive|fantasy|math|emoji|system-ui|-apple-system|ui-[a-z-]+)\\s*['"\`,])`;
+
 /** What a line may not hold: each with the reason a reader gets, and any file it spares. */
 const RULES: ReadonlyArray<{
   readonly why: string;
@@ -104,7 +112,12 @@ const RULES: ReadonlyArray<{
   },
   {
     why: 'a font family',
-    pattern: new RegExp(`${setting('(?:family|Family|FAMILY)')}\\s*['"\`]${NOT_TOKEN}`),
+    pattern: new RegExp(`${setting('(?:family|Family|FONT_FAMILY)')}\\s*['"\`]${NOT_TOKEN}`),
+    spares: [FACE],
+  },
+  {
+    why: 'a font family',
+    pattern: new RegExp(`${setting('FAMILY')}\\s*['"\`]${FAMILY_LIST}`),
     spares: [FACE],
   },
   { why: 'a font family', pattern: /new FontFace\(\s*['"`]/ },
@@ -226,6 +239,11 @@ describe('the studio reads its look only through its tokens', () => {
         "el.style['color'] = 'white';",
         'el.style[`backgroundColor`] = `black`;',
         "const WORDS_FAMILY = 'Geist';",
+        "const TITLE_FAMILY = 'Inter';",
+        "const TITLE_FAMILY = 'inter, sans-serif';",
+        'const TITLE_FAMILY = \'"Geist Mono", monospace\';',
+        "const TITLE_FAMILY = 'monospace';",
+        "const FONT_FAMILY = 'inter';",
         "new FontFace('Inter', url);",
         "{ family: 'Inter' }",
         '  --state-live: var(--text-1);',
@@ -255,6 +273,8 @@ describe('the studio reads its look only through its tokens', () => {
         'ctx.fillStyle = ink;',
         "el.animate(frames, { fill: 'forwards' });",
         'new FontFace(WORDS_FAMILY, url);',
+        "const SWITCH_FAMILY = 'remote-debugging-';",
+        "const TITLE_FAMILY = 'var(--font)';",
         '.lab-cue[data-live] { background: var(--state-live); }',
       ];
       expect({
