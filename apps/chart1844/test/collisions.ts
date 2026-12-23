@@ -28,7 +28,8 @@ export const quiet = async (page: Page) => {
  * quarter is as thick as its line height across), and every piece of
  * text cut by the screen or by an ancestor that clips it (a box that scrolls cuts nothing: its
  * words are a scroll away, up and down or sideways; so too the screen's top or bottom edge cuts nothing that the page
- * scrolls past it, unless it is held in place, sticky or fixed, over the scroll). A box its
+ * scrolls past it, unless it is held in place, sticky or fixed, over the scroll). A box that a sideways
+ * scroller cuts at its edge meets others only by the part the scroller shows. A box its
  * clipping ancestor hides whole (a leaf not turned to, a line scrolled out of the drawing) is not
  * on the screen. A line of
  * text is as tall as its line height (the type's own box can stand taller than the line it sets);
@@ -199,7 +200,9 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       b: { el: Element; lines: ReadonlyArray<DOMRect> },
     ) => {
       if (a.el.contains(b.el) || b.el.contains(a.el)) return false;
-      return a.lines.some((line) => b.lines.some((other) => meet(line, other)));
+      return a.lines.some((line) =>
+        b.lines.some((other) => meet(besideScroll(a.el, line), besideScroll(b.el, other))),
+      );
     };
     const covers = [...document.querySelectorAll('[data-cover]')]
       .filter((el) => seen(el))
