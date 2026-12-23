@@ -56,36 +56,57 @@ const quotes = (text: readonly string[], verse: readonly string[]): boolean => {
   return false;
 };
 
+/** One index entry is a run's hash and its verse's place in one number: the hash above, the
+ *  place below this. */
+const VERSE_ROOM = 2 ** 20;
+
+/** The verses filed under `hash` in `index`, sorted. */
+const versesAt = (index: Float64Array, hash: number): readonly number[] => {
+  const first = hash * VERSE_ROOM;
+  let low = 0;
+  let high = index.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if ((index[middle] ?? 0) < first) low = middle + 1;
+    else high = middle;
+  }
+  const found: number[] = [];
+  for (let at = low; (index[at] ?? Infinity) < first + VERSE_ROOM; at += 1)
+    found.push((index[at] ?? 0) - first);
+  return found;
+};
+
 /** The KJV's verses indexed by each run of `QUOTED_WORDS` words (a shorter verse by all its
- *  words), so the verses a text quotes are found without reading every verse. */
+ *  words), so the verses a text quotes are found without reading every verse. The index is one
+ *  array of numbers: the Worker that syncs the corpus holds it in little memory. */
 export const bibleOf = (verses: Iterable<KjvVerse & { readonly text: string }>): Bible => {
-  const kept: { readonly verse: KjvVerse; readonly words: readonly string[] }[] = [];
-  const index = new Map<number, number[]>();
+  const kept: { readonly verse: KjvVerse; readonly text: string }[] = [];
+  const runs: number[] = [];
   const lengths = new Set<number>();
   for (const { text, ...verse } of verses) {
-    const words = wordsOf(text.replace(/^\s*\d+\s*/, ''));
+    const printed = text.replace(/^\s*\d+\s*/, '');
+    const words = wordsOf(printed);
     if (words.length < SHORTEST_QUOTED) continue;
     const size = Math.min(QUOTED_WORDS, words.length);
     lengths.add(size);
     const at = kept.length;
-    kept.push({ verse, words });
-    for (let from = 0; from + size <= words.length; from += 1) {
-      const key = hashOf(words.slice(from, from + size));
-      const list = index.get(key) ?? [];
-      if (list.at(-1) !== at) list.push(at);
-      index.set(key, list);
-    }
+    kept.push({ verse, text: printed });
+    for (let from = 0; from + size <= words.length; from += 1)
+      runs.push(hashOf(words.slice(from, from + size)) * VERSE_ROOM + at);
   }
+  const index = Float64Array.from(runs).sort();
   return {
     quotedIn: (text) => {
       const words = wordsOf(text);
       const hits = new Set<number>();
       for (const size of lengths)
         for (let from = 0; from + size <= words.length; from += 1)
-          for (const at of index.get(hashOf(words.slice(from, from + size))) ?? []) hits.add(at);
+          for (const at of versesAt(index, hashOf(words.slice(from, from + size)))) hits.add(at);
       return [...hits].flatMap((at) =>
         Option.toArray(
-          Option.filter(Option.fromUndefinedOr(kept[at]), (found) => quotes(words, found.words)),
+          Option.filter(Option.fromUndefinedOr(kept[at]), (found) =>
+            quotes(words, wordsOf(found.text)),
+          ),
         ).map((found) => found.verse),
       );
     },
