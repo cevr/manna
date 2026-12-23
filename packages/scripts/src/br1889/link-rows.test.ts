@@ -3,7 +3,7 @@ import { Database } from 'bun:sqlite';
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect, FileSystem } from 'effect';
 
-import { allPoints, CODE, PARAGRAPHS, pointLaws } from './link-rows.testing.ts';
+import { allPoints, CODE, PARAGRAPHS, pointLaws } from './testing.ts';
 
 const ID = 900_000_001;
 

@@ -5,7 +5,7 @@ import { layerBunWithClient } from '@manna/core/egw-db/bun';
 import { addLocalBook, removeLocalBook, type LocalBook } from '@manna/core/local-book';
 import { Effect, FileSystem, Layer } from 'effect';
 
-import { allPoints, CODE, PARAGRAPHS, pointLaws } from './link-rows.testing.ts';
+import { allPoints, CODE, PARAGRAPHS, pointLaws } from './testing.ts';
 
 const book: LocalBook = {
   meta: {
