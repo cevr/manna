@@ -1,8 +1,10 @@
 /**
  * The sampled ranges against the instruments themselves, and every key set's
- * notes against the ranges. Slow: it reads the instrument cache
- * (`$HYMN_RENDER_CACHE`, default `~/.cache/manna-hymn-render`) that
- * `render` fetches, and the whole corpus at each of the 11 keys.
+ * notes against the ranges. Slow: it reads the instruments' SFZ text in the
+ * render's cache (`$HYMN_RENDER_CACHE`, default
+ * `~/.cache/manna-hymn-render`), first fetching by the render's own pins
+ * what the cache lacks of it (about 42 KB, no sample), and the whole corpus
+ * at each of the 11 keys.
  */
 
 import * as BunServices from '@effect/platform-bun/BunServices';
@@ -12,16 +14,20 @@ import { describe, expect, it } from 'effect-bun-test';
 import * as Midi from '../../src/midi.js';
 import { KEY_TRANSPOSES } from '../../src/recordings.js';
 import { voices } from '../../src/voices.js';
+import { fetchInstrumentTexts, readLock } from './instruments.js';
 import { keyedStyle, SAMPLED } from './keys.js';
 import { planOf } from './plan.js';
 import { STYLE } from './style.js';
 
+/** The cache's `instruments` folder, holding every pinned SFZ text. */
 const instruments = Effect.gen(function* () {
   const path = yield* Path.Path;
   const home = yield* Config.String('HOME');
   const cache = yield* Config.String('HYMN_RENDER_CACHE').pipe(
     Config.withDefault(path.join(home, '.cache', 'manna-hymn-render')),
   );
+  const { lock } = yield* readLock;
+  yield* fetchInstrumentTexts(cache, lock);
   return path.join(cache, 'instruments');
 });
 

@@ -141,7 +141,11 @@ relative to the repository root: `--midi`, `--out`, `--key`.
 
 The gate runs only this package's unit tests. A change to its code, its
 data or its compiled hymns also runs `bun run test:slow` here, each
-`*.slow.test.*` file one after another (`scripts/slow.ts`), and the unit's
+`*.slow.test.*` file one after another: `scripts/slow.ts` runs every
+`test:slow:*` script of `package.json` in its order, each a plain `bun test`
+of one file, so `bun run test:slow:layout` runs one alone. A new slow file
+gets a script of its own there; until it has one, the repo's reach test
+(`packages/scripts/src/test-budget/reach.slow.test.ts`) is red. The unit's
 request names each file's result: the census, layout and playback laws
 read every hymn and are the ones such a change breaks unseen. The app's
 slow tests read the compiled hymns too, so the same change runs them and
@@ -430,7 +434,9 @@ that lists it. Each set is uploaded by the app's `audio:upload`
   two renders of one stem differ.
 - The instruments are fetched into the cache from `instruments.lock.json`
   (made by `--lock` from GitHub's trees at pinned commits): each file by its
-  raw URL, size and sha256.
+  raw URL, size and sha256. The whole set is 775 files, about 990 MB.
+  `fetchInstrumentTexts` fetches only the SFZ text of it, about 42 KB, by
+  the same pins to the same paths, so a later `render` keeps those files.
 - The mix levels each stem by the film's meter (`@manna/film/measure`), pans
   it and sums it. The master runs in-process through NodeAV's FFmpeg: the
   room (the listening pilot's impulse response, `scripts/render/room-C.wav`),
@@ -448,7 +454,9 @@ that lists it. Each set is uploaded by the app's `audio:upload`
   Measure the six again before changing the silence check or the sound.
 
 The cache is `$HYMN_RENDER_CACHE` (default `~/.cache/manna-hymn-render`).
-`keys.slow.test.ts` reads it too, and turbo hands it to `test:slow`
+`keys.slow.test.ts` reads the SFZ text there too, first fetching what the
+cache lacks of it; offline with it not cached, the test fails and names the
+command to run. Turbo hands the variable to `test:slow`
 (`turbo.json`'s `passThroughEnv`, held by the gate's `packages/scripts/src/env-pass.ts`). The
 set goes to `sets/<set>/` there unless `--out` names a folder: `<n>.mp3`,
 `<n>.json` (its checks, memory, times and resume key) and `manifest.json`.

@@ -12,12 +12,16 @@
  * - `fetchInstruments` reads only the lock: it keeps each file whose sha256
  *   matches, and downloads a missing or wrong one to a `.part` file, checks
  *   it, then renames it. It makes no GitHub API call.
+ * - `fetchInstrumentTexts` is `fetchInstruments` over the SFZ text alone
+ *   (`textsOf`): about 42 KB of the lock's 990 MB, all that the sampled
+ *   ranges' slow test reads.
  *
  * The `.ram.sfz` wrappers (`sfizz.ts`) sit beside their SFZ files and are
  * not in the lock.
  */
 
 import { Effect, FileSystem, Path, Schema } from 'effect';
+import { FetchHttpClient } from 'effect/http';
 import { RenderFailed } from './proc.js';
 import { sha256Hex } from './sfizz.js';
 
@@ -100,15 +104,19 @@ export const samplesOf = (sfzPath: string, text: string): string[] => {
   return out;
 };
 
+const DOWNLOAD = 'download ';
+
 const fetchBytes = (url: string) =>
-  Effect.tryPromise({
-    try: async () => {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-      return new Uint8Array(await response.arrayBuffer());
-    },
-    catch: (cause) => RenderFailed.make({ step: `download ${url}`, reason: String(cause) }),
-  });
+  Effect.flatMap(FetchHttpClient.Fetch, (fetch) =>
+    Effect.tryPromise({
+      try: async () => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        return new Uint8Array(await response.arrayBuffer());
+      },
+      catch: (cause) => RenderFailed.make({ step: `${DOWNLOAD}${url}`, reason: String(cause) }),
+    }),
+  );
 
 const TreeEntry = Schema.Struct({
   path: Schema.String,
@@ -217,21 +225,48 @@ export const readLock = Effect.gen(function* () {
   return { text, lock };
 });
 
-/** Every locked file in the cache with its pinned sha256: answers how many were downloaded. */
-export const fetchInstruments = (cache: string, lock: Lock) =>
+/** Every file of `lock` in the cache with its pinned sha256, `concurrency` at a time: answers how many were downloaded. */
+const fetchLocked = (cache: string, lock: Lock, concurrency: number) =>
   Effect.gen(function* () {
     const path = yield* Path.Path;
-    let fetched = 0;
-    for (const instrument of lock.instruments) {
-      const root = path.join(cache, 'instruments', instrument.name);
-      for (const file of instrument.files) {
-        const got = yield* ensure(
-          path.join(root, file.path),
-          file.url,
-          (bytes) => bytes.byteLength === file.size && sha256Hex(bytes) === file.sha256,
-        );
-        if (got.fetched) fetched++;
-      }
-    }
-    return fetched;
+    const files = lock.instruments.flatMap(({ name, files }) =>
+      files.map((file) => ({ ...file, dest: path.join(cache, 'instruments', name, file.path) })),
+    );
+    const got = yield* Effect.forEach(
+      files,
+      ({ dest, url, size, sha256 }) =>
+        Effect.map(
+          ensure(dest, url, (bytes) => bytes.byteLength === size && sha256Hex(bytes) === sha256),
+          ({ fetched }) => fetched,
+        ),
+      { concurrency },
+    );
+    return got.filter((fetched) => fetched).length;
   });
+
+/** Every locked file in the cache with its pinned sha256: answers how many were downloaded. */
+export const fetchInstruments = (cache: string, lock: Lock) => fetchLocked(cache, lock, 1);
+
+/** `lock` with only its SFZ text: each `.sfz` and the `.txt` parts it includes, no sample, licence or readme. */
+export const textsOf = (lock: Lock): Lock => ({
+  instruments: lock.instruments.map((instrument) => ({
+    ...instrument,
+    files: instrument.files.filter(({ path }) => /\.(?:sfz|txt)$/.test(path)),
+  })),
+});
+
+/**
+ * The locked SFZ text alone in the cache, by the same pins and at the same
+ * paths as `fetchInstruments`, which then keeps it: answers how many files
+ * were downloaded. A download that fails says what to run.
+ */
+export const fetchInstrumentTexts = (cache: string, lock: Lock) =>
+  fetchLocked(cache, textsOf(lock), 8).pipe(
+    Effect.mapError((error) => {
+      if (error._tag !== 'RenderFailed' || !error.step.startsWith(DOWNLOAD)) return error;
+      return RenderFailed.make({
+        step: error.step,
+        reason: `${error.reason}\nThe instruments' SFZ text (about 42 KB) is not in ${cache}: with the network up, run \`bun run --cwd packages/hymnal test:slow:render-keys\``,
+      });
+    }),
+  );
