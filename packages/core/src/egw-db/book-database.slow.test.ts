@@ -1262,6 +1262,39 @@ describe('EGWParagraphDatabase', () => {
         }),
       ));
 
+    test("a relink and a stored link each renew the links' revision, which the find index is stamped by; a read does not", () =>
+      runTestWithPath((file) =>
+        Effect.gen(function* () {
+          const db = yield* EGWParagraphDatabase;
+          const revision = () => {
+            const corpus = new Database(file, { readonly: true });
+            const row = corpus
+              .query<{ readonly value: string }, []>('SELECT value FROM link_revision')
+              .get();
+            corpus.close();
+            return row?.value ?? 'none';
+          };
+          yield* db.storeParagraphsBatch([mockParagraph(1, 'GC 1.1')], mockBook(1, 'GC'));
+          const link = {
+            bookId: 1,
+            refCode: 'GC 1.1',
+            bibleBook: 1,
+            bibleChapter: 1,
+            bibleVerse: Option.some(1),
+          };
+          const before = revision();
+          yield* db.storeBibleRefsBatch([link]);
+          const batched = revision();
+          yield* db.storeBibleRef(1, 'GC 1.1', 1, 1, Option.some(2));
+          const stored = revision();
+          yield* db.relinkBibleRefs(['GC']);
+          const relinked = revision();
+          expect(new Set([before, batched, stored, relinked]).size).toBe(4);
+          yield* db.getParagraphsByBibleRef(1, 1, 1);
+          expect(revision()).toBe(relinked);
+        }),
+      ));
+
     test("relinks a citation without the verses its quotation shows to be another chapter's", () =>
       runTest(
         Effect.gen(function* () {
