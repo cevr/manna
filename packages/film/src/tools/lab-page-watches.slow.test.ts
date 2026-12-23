@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'effect-bun-test';
-import { Effect, FileSystem, Layer, Option, Path, Record, Ref } from 'effect';
+import { Effect, FileSystem, Layer, Option, Path, PubSub, Record, Ref, Stream } from 'effect';
 import { PageBundler } from './lab-page.ts';
 import {
   Platform,
@@ -70,6 +70,83 @@ describe("the watches, as a build's reads change", () => {
       expect(heard.build).toBeGreaterThan(moved.build);
       expect(yield* script).toContain('shared three');
     }).pipe(Effect.scoped, Effect.provide(Platform)),
+  );
+
+  it.live(
+    "a package's source folders are watched by one watch of its src, and a save in any of them is heard",
+    () =>
+      Effect.gen(function* () {
+        const { spec } = yield* appFolder;
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const top = yield* fs.makeTempDirectoryScoped({ prefix: 'lab-trees-' });
+        const src = path.join(top, 'src');
+        const loose = path.join(top, 'loose');
+        const inputs = [
+          path.join(src, 'x.ts'),
+          path.join(src, 'a', 'x.ts'),
+          path.join(src, 'b', 'c', 'x.ts'),
+          path.join(loose, 'x.ts'),
+        ];
+        yield* fs.writeFileString(path.join(top, 'package.json'), '{}');
+        for (const input of inputs) {
+          yield* fs.makeDirectory(path.dirname(input), { recursive: true });
+          yield* fs.writeFileString(input, 'export const v = 1;\n');
+        }
+        const watched = yield* Ref.make<ReadonlyArray<string>>([]);
+        const saves = yield* PubSub.unbounded<string>({ replay: 1 });
+        const { page, ask } = yield* served(
+          spec,
+          Layer.succeed(
+            PageBundler,
+            PageBundler.of({
+              bundle: (entries) =>
+                Effect.succeed({
+                  outputs: [],
+                  server: [],
+                  inputs: [...entries, ...inputs],
+                  serverInputs: [],
+                }),
+            }),
+          ),
+        ).pipe(
+          Effect.provideService(
+            FileSystem.FileSystem,
+            FileSystem.FileSystem.of({
+              ...fs,
+              watch: (dir, options) =>
+                Stream.unwrap(
+                  Effect.as(
+                    Ref.update(watched, (dirs) => [
+                      ...dirs,
+                      `${path.relative(top, dir)} ${String(options?.recursive)}`,
+                    ]),
+                    Stream.fromPubSub(saves).pipe(
+                      Stream.filter((file) => file.startsWith(`${dir}/`)),
+                      Stream.map((file): FileSystem.WatchEvent => ({
+                        _tag: 'Update',
+                        path: path.relative(dir, file),
+                      })),
+                    ),
+                  ),
+                ),
+            }),
+          ),
+        );
+        yield* ask('/asks/a1');
+        const deep = path.join(src, 'b', 'c', 'x.ts');
+        yield* fs.writeFileString(deep, 'export const v = 2;\n');
+        yield* PubSub.publish(saves, deep);
+        const heard = yield* page.wait(
+          { since: 0, server: Option.none(), film: Option.none() },
+          '2 seconds',
+        );
+        expect(heard.build).toBeGreaterThan(0);
+        expect((yield* Ref.get(watched)).filter((dir) => !dir.startsWith('..'))).toEqual([
+          'loose true',
+          'src true',
+        ]);
+      }).pipe(Effect.scoped, Effect.provide(Platform)),
   );
 
   it.live('a file the page newly reads, saved while it builds, is heard', () =>

@@ -1200,7 +1200,9 @@ sources, in the same build), about a tenth of a second, so
 there is no build step and nothing to rebuild by hand. A page is built when
 first asked and again when asked after a file the last build read has
 changed: the folder of every file the last build read (outside
-`node_modules`) is watched, the set following each build: the entries'
+`node_modules`) is watched, each package's `src` as one tree and any other
+folder as its own (macOS answers each watch through one `fseventsd`, and the
+lab stands still meanwhile), the set following each build: the entries'
 folders from the start, and after a failed build also the folders of the
 files the bundler named, so a first build that fails still hears its fix. A
 folder still read keeps its watch; a file read in a newly watched folder
