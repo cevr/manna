@@ -11,9 +11,10 @@ describe('lines the compile lays as the printed page does', () => {
       () =>
         Effect.gen(function* () {
           const got = yield* laid(underlay);
-          expect({ words: got.words, pieces: got.pieces }).toEqual({
+          expect(got).toEqual({
             words: [...underlay.words],
             pieces: (underlay.pieces ?? []).map(([text, k, tick]) => [text, k, tick]),
+            sings: [...(underlay.sings ?? [])],
           });
         }).pipe(Effect.provide(BunServices.layer)),
     );

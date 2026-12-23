@@ -152,7 +152,13 @@ const alignedStanzas = (score: Score.Score, source: Parameters<typeof compile>[0
       refrain: refrain === undefined ? undefined : linesOf(refrain.text),
     };
     const counts = yield* PageCount.placesOf(source.counts ?? [], parts, Align.wordsOf);
-    const slurs = yield* PageSlur.placesOf(source.slurs ?? [], counts, parts, Align.wordsOf);
+    const slurs = yield* PageSlur.placesOf(
+      source.slurs ?? [],
+      counts,
+      parts,
+      Align.wordsOf,
+      source.pages ?? [],
+    );
     return stanzas.map((stanza, v) => {
       const lines = linesOf(stanza.text);
       const tail =

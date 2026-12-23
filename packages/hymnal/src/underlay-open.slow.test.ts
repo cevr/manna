@@ -2,28 +2,39 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
-import { HELD, LAW, LOST, MISREAD, keepsOpening, laid, type Underlay } from './underlay-fixture.js';
+import {
+  HELD,
+  LAW,
+  LOST,
+  MISPINNED,
+  MISREAD,
+  keepsOpening,
+  laid,
+  type Underlay,
+} from './underlay-fixture.js';
 
 /** Every open line: the law, the held "-ed" price's losses, and the case once held from the compile's output. */
 const OPEN = [...LAW, ...LOST, ...MISREAD];
 
 const id = (underlay: Underlay) => `${underlay.hymn}:${underlay.part}:${underlay.line}`;
 
-/** Whether the compiled hymn lays every listed word and piece of the line on the page's tick. */
+/** Whether the compiled hymn lays every listed word and piece of the line on the page's tick, each counted word in the page's syllables. */
 const matches = (underlay: Underlay) =>
   laid(underlay).pipe(
     Effect.map(
-      ({ words, pieces }) =>
+      ({ words, pieces, sings }) =>
         words.every(([, tick], i) => tick === underlay.words[i]?.[1]) &&
-        pieces.every(([, , tick], i) => tick === underlay.pieces?.[i]?.[2]),
+        pieces.every(([, , tick], i) => tick === underlay.pieces?.[i]?.[2]) &&
+        sings.every(([, count], i) => count === underlay.sings?.[i]?.[1]),
     ),
   );
 
-/** Every tick a case pins, as one string. */
+/** Every tick and count a case pins, as one string. */
 const pinned = (underlay: Underlay) =>
   [
     ...underlay.words.map(([text, tick]) => `${text}@${tick}`),
     ...(underlay.pieces ?? []).map(([text, k, tick]) => `${text}#${k}@${tick}`),
+    ...(underlay.sings ?? []).map(([text, count]) => `${text}x${count}`),
   ].join(' ');
 
 /** Hymns whose verse 1, read alone, opens on notes the closing-intro rule takes for an intro. */
@@ -89,5 +100,18 @@ describe('the open underlay law: lines the compile lays off the printed page', (
           unnamed: [],
         });
       }),
+  );
+
+  it.effect('a pin its page contradicts is HELD once more, on other ticks, and stays unlaid', () =>
+    Effect.gen(function* () {
+      const now = yield* Effect.forEach(MISPINNED, matches);
+      expect(now).toEqual(MISPINNED.map(() => false));
+      expect(
+        MISPINNED.map(
+          (pin) =>
+            HELD.filter((held) => id(held) === id(pin) && pinned(held) !== pinned(pin)).length,
+        ),
+      ).toEqual(MISPINNED.map(() => 1));
+    }).pipe(Effect.provide(BunServices.layer)),
   );
 });

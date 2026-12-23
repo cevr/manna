@@ -15,6 +15,7 @@ import { Effect, Schema } from 'effect';
 
 import pageCountsFile from '../data/fixes/page-counts.json' with { type: 'json' };
 import pageSlursFile from '../data/fixes/page-slurs.json' with { type: 'json' };
+import pagesFile from '../data/pages.json' with { type: 'json' };
 import type { compile } from '../src/compile.js';
 import { Order } from '../src/hymn.js';
 import { PageCounts } from '../src/page-count.js';
@@ -58,7 +59,15 @@ export const PAGE_SLURS: ReadonlyMap<number, Source['slurs']> = Map.groupBy(
   (place) => place.hymn,
 );
 
-/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung, and the counts and slurs its page prints. */
+/** The page images `data/pages.json` lists for hymn n, named as a record names them. */
+const pagesOf = (n: number): ReadonlyArray<string> => [
+  ...pagesFile.engravings.filter(({ hymns }) => hymns.includes(n)).map(({ file }) => file),
+  ...pagesFile.photos
+    .filter(({ hymns }) => hymns.includes(n))
+    .map(({ file }) => `photos/sdah-1985/${file}`),
+];
+
+/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung, the counts and slurs its page prints, and its pages. */
 export const sourceOf = (
   row: {
     readonly number: number;
@@ -90,5 +99,6 @@ export const sourceOf = (
     order,
     counts: counts.get(row.number),
     slurs: slurs.get(row.number),
+    pages: pagesOf(row.number),
   });
 };

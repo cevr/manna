@@ -95,6 +95,8 @@ interface Source {
   readonly counts?: ReadonlyArray<PageCount.PageCount> | undefined;
   /** The notes the page gives a syllable, at the places it was read (`PageSlur`). */
   readonly slurs?: ReadonlyArray<PageSlur.PageSlur> | undefined;
+  /** The page images that show the hymn, as a record names one: a slur read off any other is refused. */
+  readonly pages?: ReadonlyArray<string> | undefined;
 }
 
 /**
@@ -761,7 +763,13 @@ export const compilePlacements = (
     const { stanzas, refrain } = yield* versesOf(source);
     const parts = { stanzas, refrain: refrain?.lines };
     const counts = yield* PageCount.placesOf(source.counts ?? [], parts, Align.wordsOf);
-    const slurs = yield* PageSlur.placesOf(source.slurs ?? [], counts, parts, Align.wordsOf);
+    const slurs = yield* PageSlur.placesOf(
+      source.slurs ?? [],
+      counts,
+      parts,
+      Align.wordsOf,
+      source.pages ?? [],
+    );
     const lastOnly = refrain?.order === 'first-and-last' || refrain?.order === 'after-last';
     const from = lastOnly ? stanzas.length - 1 : 0;
     const tail = (n: number) =>
