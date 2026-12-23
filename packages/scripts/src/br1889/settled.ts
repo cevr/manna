@@ -393,9 +393,9 @@ export const CITATION_LOOKS: readonly Look[] = [
   },
   {
     page: 392,
-    read: 'verses 36',
-    chosen: 'verses 36, 37',
-    saw: '"profession of atheism. Verses 36, 37."',
+    read: 'verses 36 and 37',
+    chosen: 'verses 36 and 37',
+    saw: '"compel us to apply verses 36 and 37 to the French nation" (tesseract and Vision read it so)',
   },
   {
     page: 392,
@@ -1655,12 +1655,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: 'the sword of the spirit. Eph. 6.',
     right: 'the sword of the spirit. Eph. 6:13-17.',
     saw: '"the sword of the spirit. Eph. 6: / 13–17." (the other readings lose the verses on the next line)',
-  },
-  {
-    page: 392,
-    wrong: 'verses 36, 37 and 37',
-    right: 'verses 36 and 37',
-    saw: '"compel us to apply verses 36 and 37 to the French nation" (tesseract and Vision read it so; settling set the list of question 3\'s "Verses 36, 37" into it)',
   },
   {
     page: 95,

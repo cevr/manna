@@ -1242,7 +1242,7 @@ describe('EGWParagraphDatabase', () => {
 
           const report = yield* db.relinkBibleRefs(['5BC']);
 
-          expect(report).toEqual({ books: 1, paragraphs: 2, links: 2 });
+          expect(report).toEqual({ books: 1, paragraphs: 2, links: 2, waiting: 0 });
           const onVerse = yield* db.getParagraphsByBibleRef(43, 1, 14);
           expect(onVerse.map((row) => Option.getOrNull(row.refcode_short))).toEqual([
             '5BC 1.1',
@@ -1252,13 +1252,51 @@ describe('EGWParagraphDatabase', () => {
           expect(onStale.map((row) => Option.getOrNull(row.refcode_short))).toEqual(['GC 1.2']);
 
           const all = yield* db.relinkBibleRefs([]);
-          expect(all).toEqual({ books: 2, paragraphs: 4, links: 3 });
+          expect(all).toEqual({ books: 2, paragraphs: 4, links: 3, waiting: 0 });
           const relinked = yield* db.getParagraphsByBibleRef(43, 1, 14);
           expect(relinked.map((row) => Option.getOrNull(row.refcode_short))).toEqual([
             '5BC 1.1',
             '5BC 1.2',
             'GC 1.1',
           ]);
+        }),
+      ));
+
+    test("relinks a citation without the verses its quotation shows to be another chapter's", () =>
+      runTest(
+        Effect.gen(function* () {
+          const db = yield* EGWParagraphDatabase;
+          const law = 'For what the law could not do, in that it was weak through the flesh';
+          const cites = (quoted: string): Paragraph['nodes'] => [
+            {
+              _tag: 'ScriptureRef',
+              title: 'Romans 12:3',
+              dataLink: '',
+              children: [{ _tag: 'Text', text: 'verses 3 and 4' }],
+            },
+            { _tag: 'Text', text: `: “${quoted}”` },
+          ];
+          yield* db.storeParagraphsBatch(
+            [
+              {
+                ...mockParagraph(1, 'KJV — Romans 8:3'),
+                nodes: [{ _tag: 'Text', text: law }],
+              },
+            ],
+            mockBook(1965, 'KJV'),
+          );
+          yield* db.storeParagraphsBatch(
+            [
+              { ...mockParagraph(1, 'ARSH 1.1'), nodes: cites(law) },
+              { ...mockParagraph(2, 'ARSH 1.2'), nodes: cites('made up') },
+            ],
+            mockBook(3, 'ARSH'),
+          );
+
+          yield* db.relinkBibleRefs(['ARSH']);
+
+          const added = yield* db.getParagraphsByBibleRef(45, 12, 4);
+          expect(added.map((row) => Option.getOrNull(row.refcode_short))).toEqual(['ARSH 1.2']);
         }),
       ));
   });

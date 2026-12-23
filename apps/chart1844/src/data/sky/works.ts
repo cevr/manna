@@ -29,7 +29,7 @@ export const skyWorks: ReadonlyArray<Work> = [
     code: 'JUBST',
     bookId: 1637,
     title: 'The Jubilee Standard, vol. 1',
-    author: 'The Jubilee Standard, S. S. Snow, editor',
+    author: 'The Jubilee Standard, S. S. Snow and B. Matthias, editors',
     voice: 'PIONEER',
     year: 1845,
     yearBasis: 'The issues quoted are dated May and July 1845.',

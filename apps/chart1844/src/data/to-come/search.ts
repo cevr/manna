@@ -31,9 +31,9 @@ export const searchTerms: ReadonlyArray<SearchTerm> = [
     stem: 'cast',
     excluded: [
       {
-        reason: 'A castle, a caste, a caster, a punishment, or a name: another word.',
+        reason: 'A castle, a caste, a punishment, or a name: another word.',
         words:
-          'castalia castalian castalio castaneda castber castberg caste casteggio casteile castel castelar castelio castellana castellio castellion castello castelluzzo castellvi castelnau castemare casten caster casters castes castigate castigated castigates castigating castigation castile castiles castilian castilians castilla castille castillo castine castinus castiron castle castlebuilding castlemaine castlereigh castles castleton castleville castlle castor castro castroville'.split(
+          'castalia castalian castalio castaneda castber castberg caste casteggio casteile castel castelar castelio castellana castellio castellion castello castelluzzo castellvi castelnau castemare castes castigate castigated castigates castigating castigation castile castiles castilian castilians castilla castille castillo castine castinus castiron castle castlebuilding castlemaine castlereigh castles castleton castleville castlle castor castro castroville'.split(
             ' ',
           ),
       },
@@ -144,9 +144,9 @@ export const searchTerms: ReadonlyArray<SearchTerm> = [
     stem: 'station',
     excluded: [
       {
-        reason: 'Paper, and one who sells it: another word.',
+        reason: 'Paper: another word.',
         words:
-          'stationer stationers stationery stationery100 stationery128 stationery151 stationery157 stationery217 stationery23 stationery24 stationery240 stationery44 stationery79'.split(
+          'stationery stationery100 stationery128 stationery151 stationery157 stationery217 stationery23 stationery24 stationery240 stationery44 stationery79'.split(
             ' ',
           ),
       },
@@ -212,3 +212,24 @@ export const excludedBy = (term: SearchTerm): ReadonlyArray<string> =>
 /** Whether a word, in small letters, is one the term is searched by. */
 export const isSearchedBy = (term: SearchTerm, word: string): boolean =>
   word.startsWith(term.stem) && !excludedBy(term).includes(word);
+
+const WHOLE_ENDINGS = 's ed eth est edst en er ers ing ings ly ness iness hood ary'.split(' ');
+const CUT_ENDINGS = 'e es ed eth est er ers or ors ing ings ion ions ory'.split(' ');
+
+/** The endings that make a form of a stem's own word: after a whole word, after one that ends in “e”, or after one cut short. */
+const endingsOf = (stem: string, words: ReadonlyArray<string>): ReadonlyArray<string> => {
+  if (!words.includes(stem)) return CUT_ENDINGS;
+  if (stem.endsWith('e')) return ['s', 'd'];
+  return [...WHOLE_ENDINGS, ...WHOLE_ENDINGS.map((ending) => `${stem.slice(-1)}${ending}`)];
+};
+
+/** The words left out that are forms of the stem's own word, among all the works' words that begin with it: “sealeth” of “seal”, whatever reason is given. */
+export const ownFormsLeftOut = (
+  term: SearchTerm,
+  words: ReadonlyArray<string>,
+): ReadonlyArray<string> => {
+  const own = new Set(['', ...endingsOf(term.stem, words)]);
+  return excludedBy(term).filter((word) =>
+    own.has(word.replace(/\d.*$/, '').slice(term.stem.length)),
+  );
+};

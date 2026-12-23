@@ -358,3 +358,30 @@ describe('manna egw add and remove failures', () => {
     }).pipe(Effect.provide(BunServices.layer)),
   );
 });
+
+describe('manna egw add and relink with no KJV in the corpus', () => {
+  it.scoped('end with one line saying how many links wait and what to run', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'egw-local-waiting-' });
+      const home = `${dir}/home`;
+      yield* fs.makeDirectory(`${home}/.bible`, { recursive: true });
+      const folder = `${dir}/book`;
+      yield* writeLocalBook(folder, {
+        ...book,
+        paragraphs: [
+          { page: 1, kind: 'note', text: 'Verses 36 and 37 describe it.', place: 'Daniel 11' },
+        ],
+      });
+
+      const added = yield* runRecorded(home, ['add', folder]);
+      const relinked = yield* runRecorded(home, ['relink']);
+
+      expect([Exit.isSuccess(added.exit), Exit.isSuccess(relinked.exit)]).toEqual([true, true]);
+      const says =
+        '1 link(s) that print only verse numbers were read without the KJV and name fewer verses than they list: run `manna egw download --id 1965` if the corpus lacks it, then `manna egw relink`';
+      expect(added.out.at(-1)).toBe(says);
+      expect(relinked.out).toEqual(['Relinked 1 book(s): 1 paragraphs, 1 links', says]);
+    }).pipe(Effect.provide(BunServices.layer)),
+  );
+});

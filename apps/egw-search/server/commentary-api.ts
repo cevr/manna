@@ -21,7 +21,7 @@ import {
 import { HttpServerRequest, HttpServerResponse } from 'effect/http';
 import { HttpApiBuilder } from 'effect/http-api';
 
-import { nodesToText, volumeVerses } from '@manna/core/egw';
+import { nodesToText } from '@manna/core/egw';
 import { EGWParagraphDatabase } from '@manna/core/egw-db';
 
 import { CommentaryFailed, SearchApi } from './api.js';
@@ -36,7 +36,7 @@ export const PACK_PATH = '/api/commentary/pack';
 const CACHE_CONTROL = `public, max-age=${String(Duration.toSeconds(PACK_TTL))}`;
 
 /** The links of one volume, read from its paragraphs in publication order
- *  (`volumeVerses`), not from the stored link rows: those were written by
+ *  (`linkReader`), not from the stored link rows: those were written by
  *  whichever extractor ran at import, and a deploy must carry today's
  *  reading. A paragraph with no short reference is never a note. */
 const volumeLinks = (db: EGWParagraphDatabase['Service'], bookId: number, bookCode: string) =>
@@ -48,7 +48,8 @@ const volumeLinks = (db: EGWParagraphDatabase['Service'], bookId: number, bookCo
         (paragraph: { readonly puborder: number }) => paragraph.puborder,
       ),
     );
-    const verses = volumeVerses(paragraphs);
+    const reader = yield* db.linkReader(bookId, bookCode);
+    const verses = reader.read(paragraphs);
     return paragraphs.flatMap((paragraph, at): CommentaryLink[] =>
       Option.toArray(paragraph.refcode_short).flatMap((reference) => {
         const cited = verses[at] ?? [];
