@@ -29,7 +29,7 @@ export const lockText = (lock: Lock): string =>
   ].join('\n') + '\n';
 
 /** A lock file that does not read as one. */
-export class LockError extends Schema.TaggedError<LockError>()('LockError', {
+class LockError extends Schema.TaggedError<LockError>()('LockError', {
   message: Schema.String,
 }) {}
 
@@ -75,7 +75,7 @@ export const parseLock = (text: string): Effect.Effect<Lock, LockError> => {
 };
 
 /** One locked file as checked: its checksum now and whether it is the locked one. */
-export interface Checked {
+interface Checked {
   readonly file: string;
   readonly sha256: string;
   readonly ok: boolean;

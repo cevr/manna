@@ -4,7 +4,7 @@ import { Option, Schema } from 'effect';
 import type { Verse } from './spans.ts';
 
 /** How many words in a row a paragraph must share with a verse to show it quotes that verse. */
-export const QUOTED_RUN = 6;
+const QUOTED_RUN = 6;
 
 const Rows = Schema.Array(Schema.Struct({ text: Schema.String }));
 const decodeRows = Schema.decodeUnknownSync(Rows);

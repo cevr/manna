@@ -97,7 +97,7 @@ export const romanValue = (printed: string): number => {
 };
 
 /** One verse the oracle reads: the span from the book's name to the verse number. */
-export interface OracleLink {
+interface OracleLink {
   readonly start: number;
   readonly end: number;
   readonly printed: string;

@@ -29,7 +29,7 @@ export interface Finding {
 /** A citation that prints its book, or continues a list or range that does ("Rom. 8:1, 4;
  *  9:3"), is explicit; a verse, a chapter or a bare chapter and verse with no book is
  *  relative. */
-export type CitationClass = 'explicit' | 'relative';
+type CitationClass = 'explicit' | 'relative';
 
 /** The words a relative citation starts with: what names a verse or a chapter, not a book. */
 const RELATIVE_WORDS = /^(?:verses?|vers?|vs|v|chap(?:ter)?s?|ch|ver)$/i;
@@ -71,7 +71,7 @@ export const classesOf = (
 
 /** One class's counts: the truth's links of that class and how the reader met them, and the
  *  reader's links of that class. */
-export interface ClassTally {
+interface ClassTally {
   readonly truth: number;
   readonly made: number;
   readonly right: number;
@@ -171,7 +171,7 @@ const overlaps = (a: { start: number; end: number }, b: { start: number; end: nu
 
 /** Whether a reader citation names a verse: its book, and the verse among its verses or the
  *  first verse of a chapter it cites whole. */
-export const names = (citation: Citation, verse: Verse): boolean =>
+const names = (citation: Citation, verse: Verse): boolean =>
   citation.book === verse.book &&
   (citation.verses.some((at) => at.chapter === verse.chapter && at.verse === verse.verse) ||
     (verse.verse === 1 && citation.chapters.includes(verse.chapter)));
@@ -179,7 +179,7 @@ export const names = (citation: Citation, verse: Verse): boolean =>
 const named = (citation: Citation): string => `${citation.title} "${citation.printed}"`;
 
 /** The verse a citation names first: its first verse, or a whole chapter's first. */
-export const firstVerse = (citation: Citation): Option.Option<Verse> =>
+const firstVerse = (citation: Citation): Option.Option<Verse> =>
   Option.orElse(
     Option.map(Option.fromUndefinedOr(citation.verses[0]), (at) => ({
       book: citation.book,
@@ -212,7 +212,7 @@ const verseText = (verse: Option.Option<Verse>): string =>
   });
 
 /** One paragraph's tally and its findings. */
-export interface ParagraphScore {
+interface ParagraphScore {
   readonly tally: Tally;
   readonly findings: readonly Finding[];
 }

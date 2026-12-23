@@ -48,7 +48,7 @@ const SYNONYMS: ReadonlyMap<string, string> = new Map([
 const SMALL = ['the', 'a', 'of', 'in', 'and', 'but', 'to', 'for', 'with', 'by', 'that', 'which'];
 
 /** A garbled query and the changes that made it. */
-export interface Garbled {
+interface Garbled {
   readonly query: string;
   readonly ops: readonly string[];
 }

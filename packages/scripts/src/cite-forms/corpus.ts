@@ -3,7 +3,7 @@ import { Database } from 'bun:sqlite';
 import { Effect, Option, Schema } from 'effect';
 
 /** The corpus could not be read as the measurement needs it. */
-export class CorpusError extends Schema.TaggedError<CorpusError>()('CorpusError', {
+class CorpusError extends Schema.TaggedError<CorpusError>()('CorpusError', {
   message: Schema.String,
 }) {}
 
