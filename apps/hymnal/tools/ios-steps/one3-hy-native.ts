@@ -16,7 +16,16 @@
  * stands for it. Each check prints one line.
  */
 
-import { $ } from 'bun';
+import {
+  openLink,
+  installed,
+  uninstalled,
+  container,
+  microphoneGranted,
+  feelLog,
+} from '../ios-sim';
+import { describePoint } from '../ios-describe';
+import { folder } from '../ios-files';
 import { Option } from 'effect';
 
 import { itemsOf, ORIGIN_X, overOf } from '../../src/player/wheel';
@@ -35,9 +44,6 @@ type Node = {
 };
 type Rgb = readonly [number, number, number];
 
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 const STRINGS = ['Low E string', 'A string', 'D string', 'G string', 'B string', 'High E string'];
 const chordLink = `hymnal://chord?${String(
   new URLSearchParams({
@@ -76,7 +82,7 @@ const kit = (d: IosDrive) => {
     await Bun.sleep(800);
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(1000);
@@ -90,22 +96,20 @@ const kit = (d: IosDrive) => {
   /** The pilot installed afresh, the microphone granted and the feed seam written. */
   const fresh = async () => {
     await drive(['close']);
-    await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-    await $`xcrun simctl install ${udid} ${built}`.quiet();
-    await $`xcrun simctl privacy ${udid} grant microphone ${app}`.nothrow().quiet();
-    const docs = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
-      .toString()
-      .trim();
-    await $`mkdir -p ${docs}/Documents`.quiet();
+    await uninstalled(udid);
+    await installed(udid);
+    await microphoneGranted(udid);
+    const docs = await container(udid);
+    await folder(`${docs}/Documents`);
     await Bun.write(`${docs}/Documents/hymnal-tuner-feed`, '1');
   };
   /** An element's hint (`help`) as idb reads it at the node's centre: agent-device does not read hints. */
   const hintAt = async (n: Node | undefined) => {
-    const [x, y] = centre(n?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
+    const [x = 0, y = 0] = centre(n?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
     let help = '';
     for (let tries = 0; tries < 4 && help === ''; tries++) {
       if (tries > 0) await Bun.sleep(800);
-      const out = await $`idb ui describe-point --udid ${udid} --json ${x} ${y}`.nothrow().quiet();
+      const out = await describePoint(udid, x, y);
       const read: { help?: string | null } = JSON.parse(out.stdout.toString() || '{}');
       help = read.help ?? '';
     }
@@ -265,11 +269,7 @@ async function fromWheel(d: IosDrive, k: Kit) {
 async function feelVoice(d: IosDrive) {
   await d.open();
   await Bun.sleep(4000);
-  const log = (
-    await $`xcrun simctl spawn ${d.udid} log show --last 2m --style compact --predicate ${'eventMessage CONTAINS "[feel]"'}`
-      .nothrow()
-      .quiet()
-  ).stdout.toString();
+  const log = (await feelLog(d.udid)).stdout.toString();
   const lines = log.split('\n').filter((l) => l.includes('[feel] '));
   d.report(
     "tuner: the feel's voice loads through Voice.swift after the first screen ([feel] ready)",
@@ -293,5 +293,5 @@ export async function tunerChecks(d: IosDrive) {
   await fromChordSheet(d, k);
   await fromWheel(d, k);
   await d.drive(['close']);
-  await $`xcrun simctl uninstall ${d.udid} ${app}`.nothrow().quiet();
+  await uninstalled(d.udid);
 }

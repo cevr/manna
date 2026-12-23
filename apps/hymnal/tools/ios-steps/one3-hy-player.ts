@@ -18,8 +18,8 @@
  * check prints one line, `ok` or `FAIL`.
  */
 
-import { $ } from 'bun';
-
+import { type TextSize, openLink, contentSize, appearance } from '../ios-sim';
+import { plistValue } from '../ios-files';
 import { theme } from '../../src/theme';
 
 type Rgb = readonly [number, number, number];
@@ -30,6 +30,11 @@ type Shot = { scale: number; at: (px: number, py: number) => Rgb };
 export interface IosDrive {
   readonly udid: string;
   readonly drive: (args: string[]) => Promise<string>;
+  readonly driveWhile: <A>(
+    args: string[],
+    after: number,
+    during: () => Promise<A>,
+  ) => Promise<{ seen: A; out: string }>;
   readonly screenshot: (name: string, pointWidth: number) => Promise<Shot>;
   readonly report: (name: string, ok: boolean, seen: string) => void;
   readonly open: () => Promise<void>;
@@ -67,7 +72,7 @@ const reader = ({ udid, drive, open }: IosDrive) => {
   };
   const hymn = async () => {
     await open();
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
+    await openLink(udid, 'hymnal://hymns/100');
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await until('Play hymn 100', 10000);
@@ -291,7 +296,7 @@ async function overChecks(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
   const { udid, drive, report } = d;
   await drive(['press', 'label="Open player"']);
   const up = (await r.until('Sheet Grabber', 5000)) !== undefined;
-  await $`xcrun simctl openurl ${udid} hymnal://hymns/5`.nothrow().quiet();
+  await openLink(udid, 'hymnal://hymns/5');
   await Bun.sleep(1200);
   await drive(['alert', 'accept']);
   await Bun.sleep(1500);
@@ -318,8 +323,8 @@ async function overChecks(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
 }
 
 /** The Stanzas group's height in chips (32 points, fixed) as the system's text size reads it. */
-async function stanzasHeight(d: IosDrive, r: Reader, size: string) {
-  await $`xcrun simctl ui ${d.udid} content_size ${size}`.quiet();
+async function stanzasHeight(d: IosDrive, r: Reader, size: TextSize) {
+  await contentSize(d.udid, size);
   await r.hymn();
   await d.drive(['press', 'label="Open player"']);
   await r.until('Stanzas', 5000);
@@ -384,9 +389,7 @@ async function toggleChecks(d: IosDrive, r: Reader) {
 
 /** The built app declares audio among its background modes, as v2's `audio: { background: true }`. */
 async function backgroundCheck(d: IosDrive) {
-  const plist = `${import.meta.dir}/../../app-one3/.one/native/ios-simulator/Hymnal.app/Info.plist`;
-  const read = await $`plutil -extract UIBackgroundModes json -o - ${plist}`.nothrow().quiet();
-  const modes = read.stdout.toString().trim();
+  const modes = await plistValue('UIBackgroundModes');
   d.report(
     'player plays on in the background: UIBackgroundModes holds audio',
     modes.includes('"audio"'),
@@ -408,9 +411,9 @@ export async function playerChecks(d: IosDrive) {
   const r = reader(d);
   await allStanzas(d, r);
   await backgroundCheck(d);
-  await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
+  await contentSize(d.udid, 'large');
   for (const scheme of ['light', 'dark'] as const) {
-    await $`xcrun simctl ui ${d.udid} appearance ${scheme}`.quiet();
+    await appearance(d.udid, scheme);
     const opener = await playChecks(d, r, scheme, await barChecks(d, r, scheme));
     const placed = await sheetChecks(d, r, scheme, opener);
     await tickCheck(d, r, scheme, placed);
@@ -418,11 +421,11 @@ export async function playerChecks(d: IosDrive) {
     await titleCheck(d, r, scheme);
     await overChecks(d, r, scheme);
   }
-  await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+  await appearance(d.udid, 'light');
   await toggleChecks(d, r);
   const large = await stanzasHeight(d, r, 'large');
   const largest = await stanzasHeight(d, r, 'accessibility-extra-extra-extra-large');
-  await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
+  await contentSize(d.udid, 'large');
   d.report(
     "player stanza heading held to v2's cap of 1.3",
     large > 0 && largest - large > 0.05 && largest - large < 0.4,

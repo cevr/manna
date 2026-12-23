@@ -2,11 +2,28 @@ import { Array as Arr, Option, Schema } from 'effect';
 import * as Atom from 'effect/reactivity/Atom';
 import addresses from 'virtual:record-files';
 
-import { Bodies, JourneyWords, Printed1850, Proofs, type Body } from '../records/body.ts';
+import {
+  Bodies,
+  JourneyWords,
+  PlacesFile,
+  Printed1850,
+  Proofs,
+  type Body,
+} from '../records/body.ts';
 import { announced, arrivalOf, onDemand, sentenceOf, type Arrival } from './loader.ts';
 import { entryById, wordsFileOf, type Entry } from './records.ts';
 
-export type { Block, Body, Calc, OnChart, Proof, Reckoning, Said, Words } from '../records/body.ts';
+export type {
+  Block,
+  Body,
+  Calc,
+  OnChart,
+  Places,
+  Proof,
+  Reckoning,
+  Said,
+  Words,
+} from '../records/body.ts';
 
 const served = new Map(addresses);
 
@@ -21,6 +38,9 @@ export const journeyWords = journeyFile('journey');
 
 /** The proofs of the story, fetched when one is first opened. */
 export const storyProofs = storyFile('story');
+
+/** The small map of the events to come, fetched when it is first on the screen. */
+export const placesMap = onDemand('map', served, Schema.decodeUnknownOption(PlacesFile))('places');
 
 /** What the 1850 chart prints, item by item, fetched when its sheet is first laid out. */
 export const printed1850 = onDemand(

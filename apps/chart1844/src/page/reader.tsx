@@ -5,6 +5,7 @@ import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
 import type { Accessor } from 'solid-js';
 
+import { drawn } from '../records/drawn.ts';
 import type { ElementNote, Scripture } from '../schema.ts';
 import { Awaited, busyOf } from './arriving.tsx';
 import {
@@ -17,6 +18,7 @@ import {
   type Said,
 } from './bodies-browser.ts';
 import { arrived } from './loader.ts';
+import { PlaceMap } from './place-map.tsx';
 import { entryById, HANDS, wordsFileOf, type Depth, type Entry } from './records.ts';
 import { Sources } from './source.tsx';
 import { sourcesAnnouncement } from './sources-browser.ts';
@@ -338,6 +340,8 @@ export const Reader = (props: {
   const arrival = useAtomValue(() => bodyOf(entry().id));
   const here = () => arrived(arrival());
   const again = () => registry.refresh(bodiesOf(wordsFileOf(entry())));
+  const placed = () =>
+    drawn.braid.events.filter((event) => event.placed && event.id === entry().id);
   const readsSources = () => Option.isSome(here()) && reaches(props.depth(), 'source');
   const reckonings = () =>
     Option.match(here(), { onNone: () => [], onSome: (body) => body.reckonings });
@@ -408,6 +412,11 @@ export const Reader = (props: {
       </Show>
       <Show when={onCharts().length > 0}>
         <OnChartsOf elements={onCharts()} open={props.open} />
+      </Show>
+      <Show when={placed().length > 0}>
+        <div class="reader-map">
+          <PlaceMap events={placed()} />
+        </div>
       </Show>
       <ToggleGroup<Depth>
         class="depths"

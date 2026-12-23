@@ -1,4 +1,4 @@
-import type { Box, ChartId, ElementGroup, StoryChapter } from '../schema.ts';
+import type { Box, ChartId, ElementGroup, LineId, StoryChapter } from '../schema.ts';
 
 /**
  * Whose hand a record is drawn in, by the year it was first printed: Miller's reckoning and
@@ -75,32 +75,84 @@ export interface DrawnChapter extends Omit<StoryChapter, 'lines'> {
   }>;
 }
 
-/** An event to come as the procession draws it: its name, who taught it, and the questions asked from it. */
+/** A box of the braid, in pixels from its top left. */
+export interface BoxAt {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+/** Rows of the braid down a phone, the first and the last. */
+export interface Rows {
+  readonly row: number;
+  readonly to: number;
+}
+
+/** An event to come as the braid draws it: its name, what is said of its order before it is opened, and the questions asked from it. */
 export interface DrawnEvent {
   readonly id: string;
-  readonly title: string;
-  readonly taught: string;
+  readonly name: string;
+  readonly lines: ReadonlyArray<LineId>;
+  readonly differs: string;
+  /** Whether it is a bar beside the events within it. */
+  readonly holds: boolean;
+  /** The rows its bar stands beside down a phone. */
+  readonly runs: ReadonlyArray<Rows>;
+  readonly slot: number;
+  readonly passes: boolean;
+  readonly note: string;
+  readonly box: BoxAt;
+  /** How wide its name stands at the head of its box. */
+  readonly head: number;
+  readonly noteBox?: BoxAt;
   readonly asked: ReadonlyArray<{ readonly id: string; readonly question: string }>;
+  readonly askedBox?: BoxAt;
+  /** Whether the pioneers name a place for it. */
+  readonly placed: boolean;
+  readonly row: number;
 }
 
-/** A step of a lane: chains of events, more than one side by side under what the sources say of their order. */
+/** Events side by side, in a frame under what the bearings say of their order. */
 export interface DrawnGroup {
-  readonly name: string;
-  readonly chains: ReadonlyArray<ReadonlyArray<DrawnEvent>>;
+  readonly first: string;
+  readonly words: string;
+  readonly frame: BoxAt;
+  readonly wordsBox: BoxAt;
+  readonly row: number;
+  readonly to: number;
 }
 
-/** A row of the procession, with what stands above it and below it in words. */
-export interface DrawnRow {
-  readonly unordered: boolean;
-  readonly above: ReadonlyArray<string>;
-  readonly lanes: ReadonlyArray<ReadonlyArray<DrawnGroup>>;
-  readonly below: ReadonlyArray<string>;
+/** A strand: its path across, where it leaves the rule, and the row it ends at down a phone. */
+export interface DrawnStrand {
+  readonly line: LineId;
+  readonly name: string;
+  readonly path: string;
+  readonly y: number;
+  readonly ends: number;
 }
 
-/** A phase of the events to come. */
-export interface DrawnPhase {
+/** A knot, where strands meet. */
+export interface DrawnKnot {
   readonly name: string;
-  readonly rows: ReadonlyArray<DrawnRow>;
+  readonly x: number;
+  readonly y: number;
+  readonly nameY: number;
+  readonly row: number;
+  readonly joins: ReadonlyArray<LineId>;
+}
+
+/** The events to come as a braid: no years, no scale. */
+export interface DrawnBraid {
+  readonly width: number;
+  readonly height: number;
+  readonly rows: number;
+  readonly strands: ReadonlyArray<DrawnStrand>;
+  /** What joins an event to a knot the pioneers place it differently against, as paths. */
+  readonly threads: ReadonlyArray<string>;
+  readonly knots: ReadonlyArray<DrawnKnot>;
+  readonly groups: ReadonlyArray<DrawnGroup>;
+  readonly events: ReadonlyArray<DrawnEvent>;
 }
 
 /** All the opening script carries of the data. */
@@ -108,7 +160,7 @@ export interface Drawn {
   readonly records: ReadonlyArray<DrawnRecord>;
   readonly story: ReadonlyArray<DrawnChapter>;
   readonly steps: ReadonlyArray<DrawnStep>;
-  readonly phases: ReadonlyArray<DrawnPhase>;
+  readonly braid: DrawnBraid;
   /** The verse written past the rule at 1844. */
   readonly pastTheRule: { readonly ref: string; readonly text: string };
 }

@@ -264,6 +264,23 @@ const Page = (props: { readonly actor: ViewActor }) => {
     return now;
   };
   const open = createMemo(() => entryById(query().at));
+  let opener = Option.none<HTMLElement>();
+  const focused = () =>
+    Option.liftPredicate(
+      document.activeElement,
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== document.body,
+    );
+  createEffect(
+    () => Option.isSome(open()),
+    (reading) => {
+      if (reading) {
+        opener = focused();
+        return;
+      }
+      if (Option.isSome(focused())) return;
+      for (const el of Option.toArray(opener)) el.focus({ preventScroll: true });
+    },
+  );
   const atEnd = () => mode() === 'Touring' && isEnd(scene());
   const beyond = () => mode() === 'Touring' && isBeyond(scene());
 

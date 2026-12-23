@@ -16,8 +16,7 @@
  * `Refrain` keeps its 13 points (its `R` 8 to 10.5 points of ink). Each check prints one line, `ok` or `FAIL`.
  */
 
-import { $ } from 'bun';
-
+import { type TextSize, openLink, contentSize, appearance } from '../ios-sim';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 
@@ -48,7 +47,7 @@ const steps = (d: IosDrive) => {
       .map((l) => JSON.parse(l));
   const hymn = async (n: number, until: string) => {
     await d.open();
-    await $`xcrun simctl openurl ${d.udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(d.udid, `hymnal://hymns/${n}`);
     await Bun.sleep(1200);
     await d.drive(['alert', 'accept']);
     for (let t = 0; t < 10000; t += 500) {
@@ -63,8 +62,8 @@ const steps = (d: IosDrive) => {
 const TITLE = 'Break Forth, O Beauteous Heavenly Light';
 
 /** The bar's frames on hymn 128: the star inside the bar, right of the title, the heading free. */
-async function barPlace(d: IosDrive, s: ReturnType<typeof steps>, size: string) {
-  await $`xcrun simctl ui ${d.udid} content_size ${size}`.quiet();
+async function barPlace(d: IosDrive, s: ReturnType<typeof steps>, size: TextSize) {
+  await contentSize(d.udid, size);
   await s.hymn(128, TITLE);
   const ns = await s.all();
   const bar = ns.find((n) => n.type === 'NavigationBar')?.rect;
@@ -165,10 +164,10 @@ async function stanzaNumber(
   d: IosDrive,
   s: ReturnType<typeof steps>,
   scheme: 'light' | 'dark',
-  size: string,
+  size: TextSize,
 ) {
-  await $`xcrun simctl ui ${d.udid} content_size ${size}`.quiet();
-  await $`xcrun simctl ui ${d.udid} appearance ${scheme}`.quiet();
+  await contentSize(d.udid, size);
+  await appearance(d.udid, scheme);
   await s.hymn(100, 'Great Is Thy Faithfulness');
   const ns = await s.all();
   const label = (name: string) =>
@@ -193,13 +192,13 @@ async function stanzaNumber(
 
 export async function readerHeadChecks(d: IosDrive) {
   const s = steps(d);
-  await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+  await appearance(d.udid, 'light');
   const usual = await barPlace(d, s, 'large');
   headingFree(d, await s.all(), usual.name, usual.bar);
   await press(d, s, usual.star);
   await barPlace(d, s, 'accessibility-extra-extra-extra-large');
   for (const scheme of ['light', 'dark'] as const)
-    for (const size of ['large', 'extra-small']) await stanzaNumber(d, s, scheme, size);
-  await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
-  await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+    for (const size of ['large', 'extra-small'] as const) await stanzaNumber(d, s, scheme, size);
+  await contentSize(d.udid, 'large');
+  await appearance(d.udid, 'light');
 }

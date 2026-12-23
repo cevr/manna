@@ -63,6 +63,43 @@ the simulator drive writes (`tools/ios-steps/one3-hy-offline.ts`,
 serves the recordings from the Mac and stops the server to take the
 network away.
 
+The simulator drive is `tools/ios-pilot.ts` with its steps in
+`tools/ios-steps`. Every touch goes through the pilot's `drive`, or
+`driveWhile` to read the screen while a finger holds
+(`tools/ios-drive.ts`): both wait out a busy runner, and throw on a touch
+the driver refuses, one the drive cannot read, or one that starts or ends
+off the screen (`tools/ios-touch.ts`), which the driver answers `Tapped`.
+A step, and every module it imports, starts no process: only the
+`tools/ios-*.ts` modules listed in `infra/ios-drive.test.ts` (test:infra)
+do, each only the commands the list writes out, and `infra/ios-guard.ts`
+reads the whole import graph for any other. A new command goes on that
+list. The listed modules start them through `tools/ios-spawn.ts` alone: an
+array of texts, never shell text, each tool found once at load, and nothing
+once `PATH` has changed. What a step hands them must be of its shape
+(`tools/ios-shapes.ts`) or it throws before anything starts, and
+`appBuilt` builds this app alone. The words reader's program is built in
+`node_modules/.cache/ios-words`, outside the folders a step keeps files in.
+
+The guard holds a step to the drive against a slip, not against a step
+written to get round it. It does not see a function made from text through a
+property whose name is joined as it runs, or through a property's
+descriptor: reading the diff holds those two. The list of modules and
+commands is itself only text in a test: reading the diff holds what is added
+to it. A module that changed `PATH` and was loaded before the tools would
+have its own programs found: the pilot's load order holds that, since it
+imports the tools before any step.
+
+A check read from films judges three, all of which must be right, and takes
+none again (`tools/ios-takes.ts`): the film cannot tell a recorder that
+stopped from an app that stood still. A press beside a link to a web page
+goes through `pressBeside` (`tools/ios-beside.ts`), which sends it only
+when the tree has it inside its button and off every link. The pilot follows
+SpringBoard's log for the apps it opens (`tools/ios-front.ts`): once a step
+has opened any but the hymnal, even one still opening or since covered, the
+drive sends nothing more and the step fails. The pilot installs the app
+afresh and resets the display settings before each step, so a step runs
+alone or after any other.
+
 ## The reader
 
 One screen and a stack: the home screen lists all 695 hymns, number and

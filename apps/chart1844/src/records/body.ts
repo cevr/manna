@@ -142,6 +142,24 @@ export const Printed1850 = Schema.fromJsonString(
   Schema.Array(Schema.Tuple([Schema.String, Schema.String])),
 );
 
+/** The small map of the places the pioneers name for the events to come: the land as a path, and for each event with a place what is said of it and its points on the map. */
+export const Places = Schema.Struct({
+  width: Schema.Int,
+  height: Schema.Int,
+  land: Schema.String,
+  events: Schema.Array(
+    Schema.Struct({
+      id: Schema.String,
+      notes: Schema.Array(Schema.String),
+      points: Schema.Array(Schema.Struct({ name: Schema.String, x: Schema.Int, y: Schema.Int })),
+    }),
+  ),
+});
+export type Places = typeof Places.Type;
+
+/** The small map as its file holds it. */
+export const PlacesFile = Schema.fromJsonString(Places);
+
 /** The quotations a record makes from one source paragraph, once each, in the order the record gives them. */
 export const quotesFrom = <Q extends Quote>(
   record: {

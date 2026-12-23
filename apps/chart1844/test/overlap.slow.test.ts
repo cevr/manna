@@ -18,6 +18,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 
 import { journey, TO_COME } from '../src/page/journey.ts';
 import { collisions, openingFaults, quiet } from './collisions.ts';
+import { neverWhole } from './sideways.ts';
 import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { serveDist } from '../scripts/serve.ts';
@@ -111,6 +112,96 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await quiet(page);
     expect(await openingFaults(page, drawnIn('scroll'))).toEqual([]);
+  });
+
+  test('the events to come: nothing in the sideways scroller is cut for good, and the keyboard scrolls it', async () => {
+    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=2d`);
+    const braid = page.locator('.procession .braid');
+    await braid.waitFor({ state: 'visible', timeout: 3000 });
+    await quiet(page);
+    expect(await neverWhole(page, '.procession .braid')).toEqual([]);
+    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
+    await braid.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(
+      () => (document.querySelector('.procession .braid')?.scrollLeft ?? 0) > 0,
+    );
+    await braid.evaluate((el) => {
+      const piece = document.createElement('p');
+      piece.dataset['piece'] = '';
+      piece.textContent = 'wider than the view';
+      piece.style.cssText = 'position:absolute;top:0;left:900px;width:3000px;margin:0';
+      el.firstElementChild?.append(piece);
+    });
+    expect(await neverWhole(page, '.procession .braid')).toEqual(['wider than the view']);
+    await page.locator('.procession-head').evaluate((el) => {
+      const held = document.createElement('div');
+      held.style.cssText = 'overflow:hidden;width:60px;white-space:nowrap';
+      held.innerHTML = '<span class="held">cut by a box that does not scroll</span>';
+      el.prepend(held);
+      held.scrollIntoView({ block: 'center' });
+    });
+    await quiet(page);
+    expect((await collisions(page)).filter((hit) => hit.includes('span.held'))).toContainEqual(
+      expect.stringContaining('cut by div.'),
+    );
+  });
+
+  test('the events to come: a box the sideways scroller cuts meets what lies over the part it shows, and nothing past its edge', async () => {
+    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=2d`);
+    const braid = page.locator('.procession .braid');
+    await braid.waitFor({ state: 'visible', timeout: 3000 });
+    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
+    await page.locator('.corner-map .map-says').first().waitFor({ timeout: 3000 });
+    await braid.evaluate((el) => {
+      el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    await quiet(page);
+    await braid.evaluate((el) => {
+      const [track, says] = [el.firstElementChild, document.querySelector('.corner-map .map-says')];
+      const box = document.createElement('button');
+      box.className = 'cut-box';
+      box.textContent = 'cut by the scroller';
+      const top = (says?.getBoundingClientRect().top ?? 0) - el.getBoundingClientRect().top;
+      box.style.cssText = `position:absolute;z-index:9;top:${String(top)}px;left:${String(el.clientWidth - 80)}px;width:300px;height:40px;white-space:nowrap`;
+      track?.append(box);
+    });
+    const hits = async () => {
+      await quiet(page);
+      return (await collisions(page)).filter((hit) => /cut-box|over-both/.test(hit));
+    };
+    const onMap = (hit: string) => hit.includes('cut-box') && hit.includes('map-says');
+    const onPiece = (hit: string) => hit.includes('cut-box') && hit.includes('over-both');
+    expect((await hits()).filter(onMap)).toEqual([]);
+
+    await braid.evaluate((el) => {
+      const says = document.querySelector('.corner-map .map-says')?.getBoundingClientRect();
+      const right = el.getBoundingClientRect().right;
+      const piece = document.createElement('p');
+      piece.className = 'over-both';
+      piece.textContent = 'over what is seen of the box and over the words of the map '.repeat(4);
+      piece.style.cssText = `position:fixed;z-index:99;margin:0;overflow:visible;white-space:nowrap;top:${String(says?.top ?? 0)}px;left:${String(right - 60)}px`;
+      document.querySelector('.procession')?.append(piece);
+    });
+    const over = await hits();
+    expect(over.filter(onPiece).length).toBeGreaterThan(0);
+    expect(over.some((hit) => hit.includes('over-both') && hit.includes('map-says'))).toBe(true);
+
+    await page.locator('.over-both').evaluate((piece) => {
+      piece.textContent = 'over the box';
+      const right = document.querySelector('.braid')?.getBoundingClientRect().right ?? 0;
+      piece.style.left = `${String(right - 100)}px`;
+    });
+    await braid.evaluate((el) => {
+      el.scrollTo({ left: 240, behavior: 'instant' });
+    });
+    expect((await hits()).filter(onPiece).length).toBeGreaterThan(0);
+
+    await braid.evaluate((el) => {
+      el.scrollTo({ left: 0, behavior: 'instant' });
+      el.style.overflow = 'visible';
+    });
+    expect((await hits()).filter(onMap).length).toBeGreaterThan(0);
   });
 
   describe.each(AXES)('the journey in the %s view', (view) => {

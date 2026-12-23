@@ -27,8 +27,9 @@ export const quiet = async (page: Page) => {
  * other (line by line, so words that wrap meet only where their lines do; a line turned a
  * quarter is as thick as its line height across), and every piece of
  * text cut by the screen or by an ancestor that clips it (a box that scrolls cuts nothing: its
- * words are a scroll away; so too the screen's top or bottom edge cuts nothing that the page
- * scrolls past it, unless it is held in place, sticky or fixed, over the scroll). A box its
+ * words are a scroll away, up and down or sideways; so too the screen's top or bottom edge cuts nothing that the page
+ * scrolls past it, unless it is held in place, sticky or fixed, over the scroll). A box that a sideways
+ * scroller cuts at its edge meets others only by the part the scroller shows. A box its
  * clipping ancestor hides whole (a leaf not turned to, a line scrolled out of the drawing) is not
  * on the screen. A line of
  * text is as tall as its line height (the type's own box can stand taller than the line it sets);
@@ -148,7 +149,25 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       r.top < c.top - SLACK ||
       r.right > c.right + SLACK ||
       r.bottom > c.bottom + SLACK;
-    const cuts = (piece: { el: Element; r: DOMRect }) => {
+    /** What a box that scrolls sideways, itself within the screen, shows of a piece in it: the rest is a scroll away. */
+    const besideScroll = (el: Element, r: DOMRect) => {
+      const clipper = clipperOf(el);
+      if (clipper === null) return r;
+      const c = clipper.getBoundingClientRect();
+      const sideways =
+        ['auto', 'scroll'].includes(getComputedStyle(clipper).overflowX) &&
+        clipper.scrollWidth > clipper.clientWidth;
+      if (!sideways || c.left < -SLACK || c.right > innerWidth + SLACK) return r;
+      const left = Math.max(r.left, c.left);
+      return DOMRect.fromRect({
+        x: left,
+        y: r.y,
+        width: Math.min(r.right, c.right) - left,
+        height: r.height,
+      });
+    };
+    const cuts = (whole: { el: Element; r: DOMRect }) => {
+      const piece = { el: whole.el, r: besideScroll(whole.el, whole.r) };
       const screen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
       const scrolledAway = (() => {
         if (piece.r.left < -SLACK || piece.r.right > innerWidth + SLACK) return false;
@@ -181,7 +200,9 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       b: { el: Element; lines: ReadonlyArray<DOMRect> },
     ) => {
       if (a.el.contains(b.el) || b.el.contains(a.el)) return false;
-      return a.lines.some((line) => b.lines.some((other) => meet(line, other)));
+      return a.lines.some((line) =>
+        b.lines.some((other) => meet(besideScroll(a.el, line), besideScroll(b.el, other))),
+      );
     };
     const covers = [...document.querySelectorAll('[data-cover]')]
       .filter((el) => seen(el))

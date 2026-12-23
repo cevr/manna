@@ -15,17 +15,13 @@
  * here reached the app. Each check prints one line.
  */
 
-import { $ } from 'bun';
-
+import { openLink, installed, uninstalled } from '../ios-sim';
+import { stored as storeValue } from '../ios-store';
 import type { IosDrive } from './one3-hy-player';
 import { driftArgs } from './press';
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Node = { type?: string; label?: string; value?: string; rect?: Rect };
-
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 
 /** How many times each switch is pressed in one run. */
 export const PRESSES = 10;
@@ -71,7 +67,7 @@ const kit = (d: IosDrive) => {
     return undefined;
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(1000);
@@ -119,16 +115,7 @@ const kit = (d: IosDrive) => {
     return until(label, 5000, 'Switch');
   };
   /** The value the app stored under `key`, read from its key-value store (`none` before the first write). */
-  const stored = async (key: string) => {
-    const data = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
-      .toString()
-      .trim();
-    const out =
-      await $`sqlite3 -readonly ${data}/Library/one-kv-hymnal.sqlite ${`SELECT value FROM one_kv WHERE key='${key}';`}`
-        .nothrow()
-        .quiet();
-    return out.stdout.toString().trim() || 'none';
-  };
+  const stored = async (key: string) => storeValue(udid, key);
   /** Presses the switch at `rect` as `style` says. */
   const press = async (rect: Rect, style: Style) => {
     const x = Math.round(style === 'middle' ? rect.x + rect.width / 2 : rect.x + rect.width * 0.3);
@@ -140,8 +127,8 @@ const kit = (d: IosDrive) => {
   };
   const fresh = async () => {
     await drive(['close']);
-    await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-    await $`xcrun simctl install ${udid} ${built}`.quiet();
+    await uninstalled(udid);
+    await installed(udid);
   };
   return { d, all, until, link, closeAll, settings, stored, press, fresh };
 };
