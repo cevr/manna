@@ -8,7 +8,7 @@
  * Recent shelf and the Recent screen with their stack titles and back
  * labels, Recent written as a hymn opens, a favourite's star, the pinned
  * topic and the pinned tab row read from the screen (Vision's text
- * recognition, `ocr.swift` below), a group's heading, the pinch and
+ * recognition, `tools/ios-words.ts`), a group's heading, the pinch and
  * `Done` in and out of `All at once` and a tile's pick, the number rail's
  * drag and bubble, the list's place kept across a push and a search, the
  * hymn's title in the header as the push starts, and the list's end clear
@@ -17,9 +17,16 @@
  * Each check prints `ok` or `FAIL` through `report`.
  */
 
-import { $ } from 'bun';
-
+import { contentSize, appearance, reduceMotion, terminated } from '../ios-sim';
+import { app } from '../ios-touch';
+import { storeSet, stored as storeValue } from '../ios-store';
+import { shotTo, asBitmap, partOf } from '../ios-pictures';
+import { bitmap } from '../ios-bitmap';
+import { filmed } from '../ios-film';
+import { removed } from '../ios-files';
+import { shareOf } from '../../app-one3/dials/film';
 import { theme } from '../../src/theme';
+import { wordReader } from '../ios-words';
 import { drifted, onTitle } from './press';
 
 type Node = {
@@ -40,41 +47,21 @@ export interface ListsSim {
   readonly shots: string;
 }
 
-const app = 'im.cvr.hymnal.one3';
 const hymnal = new URL('../..', import.meta.url).pathname;
-
-/** Vision's text recognition over a screenshot: each line found, its box in the image's pixels; on the CPU, since the Neural Engine's model fails to load under load (e5rt). */
-const ocrSource = `import Foundation
-import Vision
-import AppKit
-let url = URL(fileURLWithPath: CommandLine.arguments[1])
-guard let image = NSImage(contentsOf: url), let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else { exit(2) }
-let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-request.usesLanguageCorrection = false
-request.usesCPUOnly = true
-try VNImageRequestHandler(cgImage: cg).perform([request])
-let h = Double(cg.height), w = Double(cg.width)
-for o in request.results ?? [] {
-  guard let t = o.topCandidates(1).first else { continue }
-  let b = o.boundingBox
-  print("\\(Int(b.minX * w)) \\(Int((1 - b.maxY) * h)) \\(Int(b.width * w)) \\(Int(b.height * h))\\t\\(t.string)")
-}
-`;
 
 type Line = { x: number; y: number; w: number; h: number; text: string };
 
-/** The generated hymnal's hymns, each with its number, title and topic. */
-const loadHymnal = (): Promise<{
-  default: Array<{ number: number; title: string; topic: string }>;
-}> => import(`${hymnal}.one-hymnal/hymnal.js`);
+/** The generated hymnal's hymns, each with its number, title and topic, read as the data the file exports. */
+const loadHymnal = async (): Promise<Array<{ number: number; title: string; topic: string }>> => {
+  const file = await Bun.file(`${hymnal}.one-hymnal/hymnal.js`).text();
+  return JSON.parse(file.replace(/^export default /, '').replace(/;\s*$/, ''));
+};
 
 /** The drive's helpers over one simulator: its screen read through snapshots and Vision, its store, its gestures. */
 async function kitOf({ udid, drive, report, shots }: ListsSim) {
-  const sections = (await loadHymnal()).default;
+  const sections = await loadHymnal();
   const topicOf = (n: number) => sections.find((h) => h.number === n)?.topic ?? '';
-  await Bun.write(`${shots}/ocr.swift`, ocrSource);
-  await $`xcrun swiftc -O ${shots}/ocr.swift -o ${shots}/ocr`.quiet();
+  const words = await wordReader();
 
   const raw = async (): Promise<Array<Node>> =>
     (await drive(['snapshot', '--raw']))
@@ -83,20 +70,12 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
       .map((l) => JSON.parse(l));
   const shot = async (name: string) => {
     const png = `${shots}/lists-${name}.png`;
-    await $`xcrun simctl io ${udid} screenshot ${png}`.quiet();
+    await shotTo(udid, png);
     return png;
-  };
-  /** Vision's lines for `png`; Vision's model now and then fails to load, so a failed read is tried again, three times at most. */
-  const ocr = async (png: string) => {
-    for (let tries = 1; ; tries++) {
-      const run = await $`${shots}/ocr ${png}`.nothrow().quiet();
-      if (run.exitCode === 0 || tries === 3) return run.stdout;
-      await Bun.sleep(1000);
-    }
   };
   /** The lines Vision reads between `top` and `bottom` points down the screen (3 pixels a point). */
   const read = async (png: string, top: number, bottom: number): Promise<Array<Line>> =>
-    (await ocr(png))
+    (await words(png))
       .toString()
       .trim()
       .split('\n')
@@ -137,19 +116,12 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
   };
   const close = async () => {
     await drive(['close']);
-    await $`xcrun simctl terminate ${udid} ${app}`.nothrow().quiet();
+    await terminated(udid);
   };
   /** Sets the app's store to `values` alone, every other key back to its default, while the app is closed. */
   const store = async (values: Record<string, string>) => {
     await close();
-    const dir = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
-      .toString()
-      .trim();
-    const db = `${dir}/Library/one-kv-hymnal.sqlite`;
-    const sql = Object.entries(values)
-      .map(([k, v]) => `INSERT OR REPLACE INTO one_kv (key, value) VALUES ('${k}', '${v}');`)
-      .join(' ');
-    await $`sqlite3 ${db} ${`CREATE TABLE IF NOT EXISTS one_kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL); DELETE FROM one_kv; ${sql}`}`.quiet();
+    await storeSet(udid, values, true);
   };
   const open = async () => {
     await drive(['open', app, '--relaunch']);
@@ -157,21 +129,13 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
     await Bun.sleep(900);
   };
   /** The screen recorded while `act` runs, as one PNG a frame at 30 frames a second. */
-  const recorded = async (name: string, act: () => Promise<void>) => {
-    const dir = `${shots}/lists-${name}-${Date.now()}`;
-    await $`mkdir -p ${dir}`.quiet();
-    const video = `${dir}.mp4`;
-    const recorder = Bun.spawn(
-      ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec', 'h264', '--force', video],
-      { stdout: 'ignore', stderr: 'ignore' },
+  const recorded = async (name: string, act: () => Promise<void>) =>
+    filmed(
+      { udid, name: `lists-${name}`, filter: 'fps=30', lead: 2000, type: 'png', kept: true },
+      act,
+      0,
+      async (path) => path,
     );
-    await Bun.sleep(2000);
-    await act();
-    recorder.kill('SIGINT');
-    await recorder.exited;
-    await $`ffmpeg -loglevel error -y -i ${video} -vf fps=30 ${dir}/f%03d.png`.quiet();
-    return [...new Bun.Glob('f*.png').scanSync(dir)].sort().map((f) => `${dir}/${f}`);
-  };
   const back = async () => {
     const all = await raw();
     const button = all.find(
@@ -200,7 +164,7 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
   /** A screenshot's colour at a point, through sips' BMP (3 pixels a point). */
   const pixel = async (png: string, x: number, y: number) => {
     const bmp = png.replace(/\.png$/, '.bmp');
-    await $`sips -s format bmp ${png} --out ${bmp}`.quiet();
+    await asBitmap(png, bmp);
     const b = Buffer.from(await Bun.file(bmp).arrayBuffer());
     const offset = b.readUInt32LE(10);
     const width = b.readInt32LE(18);
@@ -218,16 +182,7 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
   const headings = (all: Array<Node>, level: string) =>
     all.filter((n) => n.value === level && n.type === 'Other' && (n.label ?? '') !== '');
   /** The app's store value for `key`, read from the simulator's copy. */
-  const stored = async (key: string) => {
-    const dir = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
-      .toString()
-      .trim();
-    return (
-      await $`sqlite3 ${dir}/Library/one-kv-hymnal.sqlite ${`SELECT value FROM one_kv WHERE key = '${key}'`}`.quiet()
-    ).stdout
-      .toString()
-      .trim();
-  };
+  const stored = async (key: string) => storeValue(udid, key);
   const rows = (all: Array<Node>) =>
     all.filter(
       (n) => n.type === 'Link' && /^\d+, /.test(n.label ?? '') && (n.rect?.height ?? 0) > 0,
@@ -389,14 +344,16 @@ async function favouriteButton(kit: Kit) {
         String(Math.round(r.y + r.height / 2)),
       ]);
   };
-  /** The star's middle: the accent while it is filled, the ground while it is an outline. */
+  /** The star's middle: the accent while it is filled, the button's own fill (read inside its round, off the star) while it is an outline. */
   const star = async (name: string) => {
     const r = (await button())?.rect;
     if (!r) return 'none';
-    const at = await pixel(await shot(name), r.x + r.width / 2, r.y + r.height / 2);
+    const s = await shot(name);
+    const at = await pixel(s, r.x + r.width / 2, r.y + r.height / 2);
+    const fill = await pixel(s, r.x + r.width * 0.25, r.y + r.height * 0.75);
     if (near(at, hex(theme.light.accent))) return 'filled';
-    if (near(at, hex(theme.light.ground))) return 'outline';
-    return at.join(',');
+    if (near(at, fill) && !near(fill, hex(theme.light.accent))) return 'outline';
+    return `${at.join(',')} on ${fill.join(',')}`;
   };
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
   await drive(['open', 'im.cvr.hymnal.one3', '--relaunch']);
@@ -714,13 +671,28 @@ async function deepList(kit: Kit) {
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
-  await Bun.sleep(1200);
   /** The row at the list's very top running on under the middle of the pinned topic's band, if a row, not a heading, is there: its topic is the one pinned. */
   const beneath = (nodes: Array<Node>) =>
     rows(nodes).find(
       (n) => (n.rect?.y ?? 0) <= start + 1 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > start + 18,
     );
-  all = await raw();
+  /** The tree once the list has coasted to rest, its hymns where they stood in the tree before: a tree read while it coasts is of another place than the picture after it. Empty when it never rests in 10 s, which fails the check. */
+  const atRest = async () => {
+    const places = (nodes: Array<Node>) =>
+      rows(nodes)
+        .map((n) => `${n.label}@${n.rect?.y}`)
+        .join();
+    const until = Date.now() + 10_000;
+    let before = await raw();
+    while (Date.now() < until) {
+      await Bun.sleep(300);
+      const now = await raw();
+      if (places(now) === places(before)) return now;
+      before = now;
+    }
+    return [];
+  };
+  all = await atRest();
   const topics = new Set(sections.map((h) => h.topic));
   /** A band mid-push (the next topic's heading taking the pinned one's place) reads no whole topic: the list moves on a little. */
   const settled = async () => {
@@ -738,8 +710,7 @@ async function deepList(kit: Kit) {
   };
   for (let tries = 0; tries < 3 && !(await settled()); tries++) {
     await pan(200, 700, -150, 250);
-    await Bun.sleep(900);
-    all = await raw();
+    all = await atRest();
   }
   const deep = await shot('deep');
   const under = beneath(all);
@@ -828,7 +799,7 @@ async function keptPlace(kit: Kit, start: number) {
 /** The rail's strip of a screenshot, from 344 points to the screen's right edge, so Vision reads its labels alone: over the whole screen it widens some labels' boxes with the rows beside them. */
 const railStrip = async (png: string) => {
   const strip = png.replace(/\.png$/, '-rail.png');
-  await $`sips -c ${874 * 3} ${(402 - 344) * 3} --cropOffset 0 ${344 * 3} ${png} --out ${strip}`.quiet();
+  await partOf(png, { x: 344 * 3, y: 0, width: (402 - 344) * 3, height: 874 * 3 }, strip);
   return strip;
 };
 
@@ -867,7 +838,7 @@ const railGlyphs = async (kit: Kit, rail: Node['rect'], name: string) => {
   const strip = await railStrip(await kit.shot(name));
   const labels = await kit.read(strip, rail.y, rail.y + rail.height);
   const bmpPath = strip.replace(/\.png$/, '.bmp');
-  await $`sips -s format bmp ${strip} --out ${bmpPath}`.quiet();
+  await asBitmap(strip, bmpPath);
   const bmp = Buffer.from(await Bun.file(bmpPath).arrayBuffer());
   const widths = labels
     .filter((l) => /^\d{3}$/.test(l.text))
@@ -962,7 +933,7 @@ async function railAndEnd(kit: Kit) {
 /** A late topic's tile opens the list no further than its end; All at once then opens at the topic pinned at the list's top. */
 async function lateTopic(kit: Kit) {
   const { drive, report, raw, store, open, rows, udid } = kit;
-  await $`xcrun simctl ui ${udid} content_size large`.quiet();
+  await contentSize(udid, 'large');
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Topics"' });
   await open();
   let all = await raw();
@@ -1012,7 +983,6 @@ async function lateTopic(kit: Kit) {
   await kit.tap('Done');
   await Bun.sleep(900);
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
-  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
 }
 
 async function zoom(kit: Kit) {
@@ -1092,7 +1062,7 @@ async function zoom(kit: Kit) {
     'tapped Done',
   );
 
-  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
+  await contentSize(udid, 'accessibility-extra-extra-extra-large');
 }
 
 /** VoiceOver's name for the Favourite button off, on and off again: the state in the name. */
@@ -1137,8 +1107,10 @@ const shownWhole = (lines: ReadonlyArray<string>, full: string) => {
 /** A tile's text in a screenshot, cut above its strip (`tilePadding` 12 and `stripHeight` 4 points from its foot), so Vision reads its name and count alone: the strip's marks under a count read as part of it. */
 const tileText = async (png: string, r: NonNullable<Node['rect']>, k: number) => {
   const cut = png.replace(/\.png$/, `-tile${k}.png`);
-  const [x, y, w, h] = [r.x, r.y, r.width, r.height - 16].map((v) => Math.round(v * 3));
-  await $`sips -c ${h} ${w} --cropOffset ${y} ${x} ${png} --out ${cut}`.quiet();
+  const [x = 0, y = 0, w = 0, h = 0] = [r.x, r.y, r.width, r.height - 16].map((v) =>
+    Math.round(v * 3),
+  );
+  await partOf(png, { x, y, width: w, height: h }, cut);
   return cut;
 };
 
@@ -1194,11 +1166,30 @@ async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
   await Bun.sleep(900);
 }
 
+/** The home list's part the tiles come over, `from` to `to` points down the screen, of the frame at `path`. */
+const partAt = async (path: string, from: number, to: number) => {
+  const bmp = path.replace(/\.png$/, '.bmp');
+  await asBitmap(path, bmp);
+  const whole = await bitmap(bmp);
+  await removed(bmp);
+  const at = (x: number, y: number) => whole.at(x, y + from * 3);
+  return { width: whole.width, height: (to - from) * 3, at };
+};
+
+/** How solid All at once stands in each frame of a film of it opened, rested (at frame `rest`) and closed: a fade has frames between shut and shown, a cut has none. */
+const fadeShares = async (paths: ReadonlyArray<string>, rest: number) => {
+  const part = (path = '') => partAt(path, 100, 300);
+  const shut = await part(paths[0]);
+  const shown = await part(paths[rest]);
+  const shares: Array<number> = [];
+  for (const path of paths) shares.push(shareOf(await part(path), shut, shown));
+  return shares.filter((s) => s > 0.05 && s < 0.95);
+};
+
 /** With Reduce Motion on, the pinned tab row fades in where it rests and All at once fades in at its size: no frame shows either anywhere else. */
 async function reducedMotion(kit: Kit) {
   const { udid, drive, report, raw, store, open, read, recorded, pan } = kit;
-  const motion = (on: boolean) =>
-    $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${on}`.quiet();
+  const motion = (on: boolean) => reduceMotion(udid, on);
   await motion(true);
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
   await open();
@@ -1214,45 +1205,50 @@ async function reducedMotion(kit: Kit) {
   const rest = all.find((n) => n.label === 'Sections' && n.type === 'Button')?.rect;
   const seen: Array<Line | undefined> = [];
   for (const f of rowFrames)
-    seen.push((await read(f, 100, 240)).find((l) => l.text.startsWith('Sections')));
+    seen.push((await read(f, 60, 240)).find((l) => l.text.startsWith('Sections')));
   const at = seen.filter((l) => l !== undefined).map((l) => Math.round(l.y));
   report(
     'lists: with Reduce Motion the pinned tab row fades in where it rests, never sliding',
     rest !== undefined && at.length > 0 && Math.max(...at) - Math.min(...at) <= 16,
     `rest=${Math.round(rest?.y ?? 0)} ${rowFrames.length} frames, label y across them=${[...new Set(at)].join(',')}`,
   );
-  await pan(200, 400, 2000, 300);
-  await Bun.sleep(1200);
+  for (let flings = 0; flings < 3; flings++) {
+    await drive(['gesture', 'fling', 'down', '200', '250', '500']);
+    await Bun.sleep(1200);
+  }
   all = await raw();
   const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
+  /** All at once opened, rested, and closed by `Done` in one film: the recorder writes a frame only as the screen changes, so a film that ended with the open would hold no frame at rest. */
   const tileFrames = await recorded('reduced-tiles', async () => {
     await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 300))]);
     await Bun.sleep(1200);
+    await kit.tap('Done');
+    await Bun.sleep(900);
   });
-  /** The heading in each frame: a zoom moves its start and grows it, a fade does neither (a faint frame may read it shorter). */
-  const heading: Array<Line | undefined> = [];
-  for (const f of tileFrames)
-    heading.push((await read(f, 40, 200)).find((l) => l.text.startsWith('Sections,')));
-  const headingLines = heading.filter((l) => l !== undefined);
+  /** A tile's name in each frame, read where the home list under it is bare, so no word behind it joins it as it fades: a zoom moves its start and grows it, a fade does neither. */
+  const tile: Array<Line & { frame: number }> = [];
+  for (const [frame, f] of tileFrames.entries())
+    for (const l of await read(f, 100, 300))
+      if (l.text === 'Morning Worship') tile.push({ ...l, frame });
+  const named = tile[Math.floor(tile.length / 2)]?.frame;
+  const fading = named === undefined ? [] : await fadeShares(tileFrames, named);
   const spread = (v: Array<number>) => Math.max(...v) - Math.min(...v);
-  const sizes = heading
-    .filter((l) => l !== undefined)
-    .map((l) => `${Math.round(l.x)}:${Math.round(l.h)}`);
   report(
     'lists: with Reduce Motion All at once fades in at its size, never zooming',
-    sizes.length > 0 &&
-      spread(headingLines.map((l) => l.x)) <= 2 &&
-      Math.max(...headingLines.map((l) => l.h)) - (headingLines.at(-1)?.h ?? 0) <= 3,
-    `${tileFrames.length} frames, heading x:height across them=${[...new Set(sizes)].join(',')}`,
+    tile.length > 0 &&
+      fading.length >= 4 &&
+      spread(tile.map((l) => l.x)) <= 2 &&
+      spread(tile.map((l) => l.y)) <= 2 &&
+      spread(tile.map((l) => l.h)) <= 3,
+    `${tileFrames.length} frames, ${fading.length} mid-fade (${fading.map((s) => s.toFixed(2)).join(' ')}), Morning Worship in ${tile.length}, x:y:height across them=${[...new Set(tile.map((l) => [l.x, l.y, l.h].map(Math.round).join(':')))].join(',')}`,
   );
-  await kit.tap('Done');
-  await Bun.sleep(900);
   await motion(false);
 }
 
 async function textSize(kit: Kit) {
   const { udid, report, raw, find, store, open } = kit;
   let all: Array<Node> = [];
+  await contentSize(udid, 'accessibility-extra-extra-extra-large');
   await open();
   all = await raw();
   const bigRow = find(all, '1, Praise to the Lord')?.rect;
@@ -1276,7 +1272,7 @@ async function textSize(kit: Kit) {
     (bigRow?.height ?? 0) > 80 && (bigTabs?.height ?? 0) > 50,
     `row=${Math.round(bigRow?.height ?? 0)} tab=${Math.round(bigTabs?.height ?? 0)}`,
   );
-  await $`xcrun simctl ui ${udid} content_size large`.quiet();
+  await contentSize(udid, 'large');
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
 }
 
@@ -1402,8 +1398,8 @@ const listsSteps: ReadonlyArray<readonly [string, (kit: Kit) => Promise<void>]> 
 export async function iosListsSteps(sim: ListsSim) {
   const kit = await kitOf(sim);
   const only = (Bun.env['IOS_LISTS_ONLY'] ?? '').split(',').filter(Boolean);
-  await $`xcrun simctl ui ${sim.udid} content_size large`.quiet();
-  await $`xcrun simctl ui ${sim.udid} appearance light`.quiet();
+  await contentSize(sim.udid, 'large');
+  await appearance(sim.udid, 'light');
   for (const [name, step] of listsSteps)
     if (only.length === 0 || only.includes(name)) await step(kit);
 }

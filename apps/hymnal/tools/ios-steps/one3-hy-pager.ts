@@ -21,8 +21,12 @@
  * the `Sung words` element VoiceOver finds draws nothing on the page.
  */
 
-import { $ } from 'bun';
-
+import { openLink, appearance, reduceMotion, installed, uninstalled } from '../ios-sim';
+import { app } from '../ios-touch';
+import { describeAll } from '../ios-describe';
+import { type Bitmap, bitmap } from '../ios-bitmap';
+import { filmed } from '../ios-film';
+import { atRest } from '../ios-rest';
 import type { IosDrive } from './one3-hy-player';
 
 type Rgb = readonly [number, number, number];
@@ -36,60 +40,12 @@ type Node = {
   rect?: Rect;
 };
 
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 const ground: Rgb = [0xf1, 0xf0, 0xe6];
 const near = (a: Rgb, b: Rgb, by: number) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= by);
 
-/** A BMP's pixels (as `ffmpeg` writes them), read at its own pixels. */
-const bitmap = async (path: string) => {
-  const b = Buffer.from(await Bun.file(path).arrayBuffer());
-  const offset = b.readUInt32LE(10);
-  const width = b.readInt32LE(18);
-  const rawHeight = b.readInt32LE(22);
-  const height = Math.abs(rawHeight);
-  const bpp = b.readUInt16LE(28) / 8;
-  const stride = Math.ceil((width * bpp) / 4) * 4;
-  const at = (px: number, py: number): Rgb => {
-    const x = Math.min(width - 1, Math.max(0, Math.round(px)));
-    const y = Math.min(height - 1, Math.max(0, Math.round(py)));
-    const row = rawHeight > 0 ? height - 1 - y : y;
-    const i = offset + row * stride + x * bpp;
-    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0];
-  };
-  return { width, height, at };
-};
-type Bitmap = Awaited<ReturnType<typeof bitmap>>;
-
 /** The screen filmed while `act` runs and `ms` after it, as frames at 60 a second, 402 points wide; the frames' folder and video removed after reading. */
-const film = async (udid: string, name: string, act: () => Promise<unknown>, ms: number) => {
-  const dir = `${Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`}/${name}-${Date.now()}`;
-  await $`mkdir -p ${dir}`.quiet();
-  const video = `${dir}.mp4`;
-  const recorder = Bun.spawn(
-    ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video],
-    { stdout: 'ignore', stderr: 'ignore' },
-  );
-  await Bun.sleep(1500);
-  await act();
-  await Bun.sleep(ms);
-  recorder.kill('SIGINT');
-  await recorder.exited;
-  await $`ffmpeg -loglevel error -y -i ${video} -vf fps=60,scale=402:-1 ${dir}/%04d.bmp`
-    .nothrow()
-    .quiet();
-  const names = (await $`ls ${dir}`.quiet()).stdout
-    .toString()
-    .trim()
-    .split('\n')
-    .filter((f) => f.endsWith('.bmp'))
-    .sort();
-  const frames: Bitmap[] = [];
-  for (const f of names) frames.push(await bitmap(`${dir}/${f}`));
-  await $`rm -r ${dir} ${video}`.nothrow().quiet();
-  return frames;
-};
+const film = async (udid: string, name: string, act: () => Promise<unknown>, ms: number) =>
+  filmed({ udid, name, filter: 'fps=60,scale=402:-1' }, act, ms, bitmap);
 
 /** Which rows of a frame, from `top` to `bottom` points, hold dark ink across the words' column. */
 const inkRows = (frame: Bitmap, top: number, bottom: number) => {
@@ -124,11 +80,7 @@ type IdbRow = { AXUniqueId?: string; AXLabel?: string; type?: string; frame?: { 
 
 /** The screen's accessibility rows as idb reads them, read while agent-device holds a gesture; none when idb's answer is not JSON. */
 const screenRows = async (udid: string): Promise<ReadonlyArray<IdbRow>> =>
-  new Response(
-    (await $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet()).stdout.toString(),
-  )
-    .json()
-    .catch(() => []);
+  new Response((await describeAll(udid)).stdout.toString()).json().catch(() => []);
 
 /** The hymn's lines in the order the page draws them (a snapshot lists the sung line apart), on the page in view only. */
 const linesOf = (ns: Node[]) =>
@@ -139,7 +91,7 @@ const linesOf = (ns: Node[]) =>
 const has = (label: string, type?: string) => (ns: Node[]) =>
   ns.some((n) => n.label === label && (type === undefined || n.type === type));
 
-const kitOf = ({ udid, drive, report, open, screenshot }: IosDrive) => {
+const kitOf = ({ udid, drive, driveWhile, report, open, screenshot }: IosDrive) => {
   const all = async (): Promise<Node[]> =>
     (await drive(['snapshot', '--raw']))
       .split('\n')
@@ -185,7 +137,7 @@ const kitOf = ({ udid, drive, report, open, screenshot }: IosDrive) => {
   /** Hymn `n` opened by its link from a fresh home, Sound off. */
   const hymn = async (n: number) => {
     await open();
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(udid, `hymnal://hymns/${n}`);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     const ns = await until(has(`Play hymn ${n}`), 10000);
@@ -237,18 +189,9 @@ const kitOf = ({ udid, drive, report, open, screenshot }: IosDrive) => {
   /** The seek's status as idb reads it now (agent-device waits on its own gesture). */
   const status = async () =>
     (await screenRows(udid)).find((e) => e.AXUniqueId === 'reader-seek-status')?.AXLabel ?? 'none';
-  /** Runs agent-device `args` in the background, and `during` once `after` ms have passed while it runs. */
-  const whileHeld = async <A>(args: string[], after: number, during: () => Promise<A>) => {
-    const pin = ['--session', 'ios-pilot', '--udid', udid, '--platform', 'ios'];
-    const held = Bun.spawn([Bun.env['AGENT_DEVICE'] ?? 'agent-device', ...args, ...pin], {
-      stdout: 'pipe',
-      stderr: 'pipe',
-    });
-    await Bun.sleep(after);
-    const seen = await during();
-    await held.exited;
-    return seen;
-  };
+  /** Runs the touch `args` through the pilot's drive, and `during` once `after` ms have passed while it holds (`IosDrive.driveWhile`). */
+  const whileHeld = async <A>(args: string[], after: number, during: () => Promise<A>) =>
+    (await driveWhile(args, after, during)).seen;
   return {
     udid,
     drive,
@@ -265,6 +208,7 @@ const kitOf = ({ udid, drive, report, open, screenshot }: IosDrive) => {
     status,
     whileHeld,
     screenshot,
+    atRest: () => atRest({ screenshot }),
   };
 };
 type Kit = ReturnType<typeof kitOf>;
@@ -330,16 +274,17 @@ const fromRecent = async (k: Kit) => {
   );
 };
 
-/** A pan from the screen's left edge on hymn 100 goes back to the list, never to hymn 99. */
+/** A pan from the screen's left edge on hymn 100 goes back to the list, never to hymn 99: begun once the page rests, since UIKit drops an edge pan while the page is still being pushed. */
 const edge = async (k: Kit) => {
   await k.hymn(100);
+  const { rested, said } = await k.atRest();
   await k.drive(['gesture', 'pan', '3', '500', '220', '0', '400']);
   await Bun.sleep(1500);
   const after = await k.shown();
   k.report(
     "pager: a pan from the screen's left edge goes back to the list, not to the hymn before",
-    after.home && after.number === 'none',
-    `after the edge pan: ${after.home ? 'the list' : `hymn ${after.number}`}`,
+    rested && after.home && after.number === 'none',
+    `the page ${said}; after the edge pan: ${after.home ? 'the list' : `hymn ${after.number}`}`,
   );
 };
 
@@ -485,9 +430,9 @@ const runsOf = (shifts: number[]) => {
 /** The held seek's end with motion and under Reduce Motion. */
 const ends = async (k: Kit) => {
   const moving = await endFrames(k);
-  await $`xcrun simctl spawn ${k.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool true`.quiet();
+  await reduceMotion(k.udid, true);
   const calm = await endFrames(k);
-  await $`xcrun simctl spawn ${k.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
+  await reduceMotion(k.udid, false);
   k.report(
     "pager: a held seek's end scrolls back to the sung line in motion",
     moving.frames >= 3 && Math.abs(moving.total) >= 30,
@@ -548,7 +493,7 @@ const page695 = async (k: Kit) => {
 /** About for hymn 9999, a number with no hymn: `No hymn` under Done. */
 const aboutNone = async (k: Kit) => {
   await k.hymn(100);
-  await $`xcrun simctl openurl ${k.udid} hymnal://about?hymn=9999`.nothrow().quiet();
+  await openLink(k.udid, 'hymnal://about?hymn=9999');
   const ns = await k.until(has('No hymn'), 6000);
   const done = ns.find((n) => n.label === 'Done')?.rect;
   const none = ns.find((n) => n.label === 'No hymn')?.rect;
@@ -687,9 +632,9 @@ const chordHeld = async (k: Kit) => {
 export async function pagerChecks(d: IosDrive) {
   const k = kitOf(d);
   await d.drive(['close']);
-  await $`xcrun simctl uninstall ${d.udid} ${app}`.nothrow().quiet();
-  await $`xcrun simctl install ${d.udid} ${built}`.quiet();
-  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await uninstalled(d.udid);
+  await installed(d.udid);
+  await appearance(d.udid, 'light');
   await fromList(k);
   await fromRecent(k);
   await edge(k);

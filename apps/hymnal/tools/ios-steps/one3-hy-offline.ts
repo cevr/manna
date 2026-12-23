@@ -19,8 +19,10 @@
  * under `sim-mute run --`.
  */
 
-import { $ } from 'bun';
-
+import { openLink, installed, uninstalled, container } from '../ios-sim';
+import { app } from '../ios-touch';
+import { describePoint } from '../ios-describe';
+import { downloaded, folder, namesIn, hasAttribute } from '../ios-files';
 import { audioUrl } from '../../src/remote';
 import type { IosDrive } from './one3-hy-player';
 import { drifted, onTitle } from './press';
@@ -37,9 +39,6 @@ type Node = {
   rect?: Rect;
 };
 
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 const scratch = `${Bun.env['TMPDIR'] ?? '/tmp'}/one3-hy-offline`;
 const PROGRESS = 'Downloaded printed-key recordings';
 const FAILURE =
@@ -54,11 +53,11 @@ const seconds = (value: string | undefined) => {
 };
 const printed = (n: Node | undefined) => Number(/^(\d+) of 695/.exec(n?.value ?? '')?.[1] ?? -1);
 
-/** Hymn 100's real recording, fetched once into the scratch folder. */
+/** Hymn 100's real recording, fetched once into the scratch folder and read back through a handle of its own: a `Bun.file` asked for before its file is written reads empty after. */
 const recording = async () => {
-  const file = Bun.file(`${scratch}/100.mp3`);
-  if (!(await file.exists())) await Bun.write(file, await fetch(audioUrl(100)));
-  return new Uint8Array(await file.arrayBuffer());
+  const path = `${scratch}/100.mp3`;
+  if (!(await Bun.file(path).exists())) await downloaded(audioUrl(100), path);
+  return new Uint8Array(await Bun.file(path).arrayBuffer());
 };
 
 /** A small file every hymn but 100 is served: an ID3 header and silence. */
@@ -125,27 +124,23 @@ const kit = (d: IosDrive) => {
     }
     return ns;
   };
-  const container = async () =>
-    (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout.toString().trim();
+  const home = () => container(udid);
   const storage = async () =>
-    `${await container()}/Library/Application Support/hymnal-recordings-warm-1-v1`;
+    `${await home()}/Library/Application Support/hymnal-recordings-warm-1-v1`;
   const savedEntry = async (hymn: number) => {
     const file = Bun.file(`${await storage()}/${hymn}_0.json`);
     if (!(await file.exists())) return 'none';
     return (await file.text()).includes('"complete":true') ? 'complete' : 'partial';
   };
   const mp3s = async () =>
-    (await $`ls ${await storage()}`.nothrow().quiet()).stdout
-      .toString()
-      .split('\n')
-      .filter((f) => f.endsWith('.mp3')).length;
+    (await namesIn(await storage())).filter((f) => f.endsWith('.mp3')).length;
   const fresh = async () => {
     await drive(['close']);
-    await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-    await $`xcrun simctl install ${udid} ${built}`.quiet();
+    await uninstalled(udid);
+    await installed(udid);
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(800);
@@ -176,7 +171,7 @@ const kit = (d: IosDrive) => {
     let read: Described = JSON.parse('{}');
     for (let tries = 0; tries < 4 && !read.AXLabel; tries++) {
       if (tries > 0) await Bun.sleep(800);
-      const out = await $`idb ui describe-point --udid ${udid} --json ${x} ${y}`.nothrow().quiet();
+      const out = await describePoint(udid, x, y);
       read = JSON.parse(out.stdout.toString() || '{}');
     }
     return { label: read.AXLabel ?? '', traits: read.traits ?? [] };
@@ -199,7 +194,7 @@ const kit = (d: IosDrive) => {
   return {
     all,
     until,
-    container,
+    home,
     storage,
     savedEntry,
     mp3s,
@@ -234,11 +229,11 @@ async function queueCheck(d: IosDrive, k: Kit, server: Server) {
 
 /** The saved recordings' folder carries the backup-exclusion attribute. */
 async function backupCheck(d: IosDrive, k: Kit, saved: boolean) {
-  const attribute = (await $`xattr -p ${EXCLUDED} ${await k.storage()}`.nothrow().quiet()).exitCode;
+  const excluded = await hasAttribute(EXCLUDED, await k.storage());
   d.report(
     "offline: the saved recordings' folder is excluded from backup",
-    saved && attribute === 0,
-    `${EXCLUDED} on hymnal-recordings-warm-1-v1: ${attribute === 0 ? 'set' : 'absent'}`,
+    saved && excluded,
+    `${EXCLUDED} on hymnal-recordings-warm-1-v1: ${excluded ? 'set' : 'absent'}`,
   );
 }
 
@@ -310,17 +305,19 @@ async function downloadAllCheck(d: IosDrive, k: Kit, server: Server) {
   server.state.delay = 0;
 }
 
-/** Every request failing: the failure is told. */
+/** Every request failing: the failure is told, and once every save has been tried `Cancel download` goes by itself (there is nothing left to cancel). */
 async function failureCheck(d: IosDrive, k: Kit, server: Server) {
   server.state.failing = true;
   await k.row('Download all recordings');
   const ns = await k.until((n) => find(n, FAILURE) !== undefined, 15000);
   const alert = find(ns, FAILURE);
-  await k.row('Cancel download');
+  const drained = !(
+    await k.until((n) => find(n, 'Cancel download', 'Button') === undefined, 20000)
+  ).some((n) => n.label === 'Cancel download' && n.type === 'Button');
   d.report(
     'offline: a failed save is told as an alert',
-    alert !== undefined,
-    `failure=${alert ? `${alert.type} "${alert.label}"` : 'none'}`,
+    alert !== undefined && drained,
+    `failure=${alert ? `${alert.type} "${alert.label}"` : 'none'}; every save tried and Cancel download gone=${drained}`,
   );
   server.state.failing = false;
 }
@@ -353,13 +350,13 @@ async function deleteCheck(d: IosDrive, k: Kit) {
 }
 
 export async function offlineChecks(d: IosDrive) {
-  await $`mkdir -p ${scratch}`.quiet();
+  await folder(scratch);
   const k = kit(d);
   const server = await serve();
   try {
     await k.fresh();
-    const docs = `${await k.container()}/Documents`;
-    await $`mkdir -p ${docs}`.quiet();
+    const docs = `${await k.home()}/Documents`;
+    await folder(docs);
     await Bun.write(`${docs}/hymnal-recordings-origin`, server.origin);
     await d.open();
     const saved = await queueCheck(d, k, server);
