@@ -25,6 +25,21 @@
         "$TURBO_ROOT$/apps/animations/series/*/scripts/*.md"
       ]
     },
+    "build:webster": {
+      "inputs": [
+        "package.json",
+        "src/webster-compiler/*.ts",
+        "!src/webster-compiler/*.test.ts",
+        "$TURBO_ROOT$/tsconfig.json",
+        "$TURBO_ROOT$/packages/core/src/webster/*.ts",
+        "!$TURBO_ROOT$/packages/core/src/webster/*.test.ts",
+        "$TURBO_ROOT$/packages/core/assets/webster1828-source.json"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/packages/core/data/webster.db",
+        "$TURBO_ROOT$/packages/core/data/webster.manifest.json"
+      ]
+    },
     "test:slow": {
       "passThroughEnv": ["TEST_BUDGET_SEED", "TMPDIR"]
     }

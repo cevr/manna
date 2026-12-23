@@ -88,11 +88,14 @@ const lessonsJob = (text: string) =>
     };
   });
 
-/** The `turbo run` lines of a shell script, each as its words. */
+/** What `test-slow.sh` runs its turbo command through: the watchdog that ends a hung task. */
+const WATCHED = 'bun packages/scripts/src/slow-tasks.ts ';
+
+/** The watched `turbo run` lines of a shell script, each as its words. */
 const turboRuns = (lines: ReadonlyArray<string>) =>
   lines
-    .filter((line) => line.startsWith('node_modules/.bin/turbo run '))
-    .map((line) => ['turbo', ...line.split(/\s+/).slice(1)]);
+    .filter((line) => line.startsWith(`${WATCHED}node_modules/.bin/turbo run `))
+    .map((line) => ['turbo', ...line.slice(WATCHED.length).split(/\s+/).slice(1)]);
 
 /**
  * Whether the deploy script `script` of workspace `name` runs its test:slow

@@ -27,6 +27,7 @@
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json", "dist-native/**"]
     },
     "test:slow": {
+      "dependsOn": ["$TURBO_EXTENDS$", "@manna/scripts#build:webster"],
       "passThroughEnv": ["BIBLE_MODEL_CACHE"]
     },
     "transit": {

@@ -1,10 +1,10 @@
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, it } from 'effect-bun-test';
-import { Array as Arr, Clock, Duration, Effect, Fiber, Option, Schedule } from 'effect';
+import { Array as Arr, Clock, Duration, Effect, Fiber, FileSystem, Option, Schedule } from 'effect';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-import { runBounded, share, TASK_BOUND_MS } from './bound.ts';
+import { runBounded, runTasksBounded, share, SLOW_TASK_BOUND_MS, TASK_BOUND_MS } from './bound.ts';
 import { type Ended, type Held, HUNG, parseRows, step } from './poll.ts';
 
 type Row = ReturnType<typeof parseRows>[number];
@@ -268,7 +268,40 @@ const interrupts = Effect.gen(function* () {
   return yield* leftOf(pids);
 });
 
-// oxlint-disable-next-line effect/noAsyncFunction -- the three real-process runs run together once at module evaluation, so their waits overlap within the task's 1 s budget and no case pays them inside its time limit (film/no-lazy-test-fixture)
+/**
+ * A slow suite in a workspace `@fake/slow`: its task `nap`, which ignores
+ * SIGTERM and outlives a 420 ms bound, then a write of a file. How the run
+ * ended, whether the file was written, and what is left of `nap`.
+ */
+const slowHangs = Effect.gen(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'slow-tasks-' });
+  const marker = markerOf(3);
+  yield* fs.writeFileString(`${dir}/nap.sh`, `trap '' TERM\nsleep ${marker}\nsleep ${marker}\n`);
+  yield* fs.writeFileString(
+    `${dir}/package.json`,
+    '{"name":"@fake/slow","scripts":{"nap":"sh nap.sh"}}',
+  );
+  const run = yield* Effect.forkChild(
+    runTasksBounded({
+      command: ['/bin/sh', '-c', 'bun run nap; : > ran'],
+      cwd: dir,
+      boundMs: 420,
+      pollMs: 25,
+      graceMs: 50,
+    }),
+  );
+  const pids = yield* awaitPids(marker, 1);
+  const ended = yield* within(Fiber.join(run));
+  return {
+    ended,
+    found: pids.length,
+    wentOn: yield* fs.exists(`${dir}/ran`),
+    left: yield* leftOf(pids),
+  };
+}).pipe(Effect.scoped);
+
+// oxlint-disable-next-line effect/noAsyncFunction -- the four real-process runs run together once at module evaluation, so their waits overlap within the task's 1 s budget and no case pays them inside its time limit (film/no-lazy-test-fixture)
 const realRuns = await Effect.runPromise(
   Effect.all(
     {
@@ -282,6 +315,7 @@ const realRuns = await Effect.runPromise(
         }),
       ),
       interrupted: interrupts,
+      slow: slowHangs,
     },
     { concurrency: 'unbounded' },
   ).pipe(Effect.provide(BunServices.layer)),
@@ -350,6 +384,29 @@ describe('the gate tests watchdog', () => {
   it.effect('leaves no process of the run when it is interrupted', () =>
     Effect.sync(() => {
       expect(realRuns.interrupted).toEqual([]);
+    }),
+  );
+});
+
+describe('the slow suite watchdog', () => {
+  it.effect(
+    'ends a task that outlives the bound with 124 and its workspace and name, and lets the run go on',
+    () =>
+      Effect.sync(() => {
+        const { slow } = realRuns;
+        expect(slow.ended).toEqual({
+          code: HUNG,
+          over: Option.some('@fake/slow#nap alive past 0.007 min'),
+        });
+        expect(slow.found).toBe(1);
+        expect(slow.left).toEqual([]);
+        expect(slow.wentOn).toBe(true);
+      }),
+  );
+
+  it.effect("gives a task over twice the slowest honest one's 25 min", () =>
+    Effect.sync(() => {
+      expect(SLOW_TASK_BOUND_MS).toBe(60 * 60_000);
     }),
   );
 });
