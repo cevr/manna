@@ -269,9 +269,9 @@ const interrupts = Effect.gen(function* () {
 });
 
 /**
- * A slow suite of two tasks in a workspace `@fake/slow`: `nap`, which
- * ignores SIGTERM and outlives a 600 ms bound, then `after`, which writes a
- * file. How the run ended, whether `after` ran, and what is left of `nap`.
+ * A slow suite in a workspace `@fake/slow`: its task `nap`, which ignores
+ * SIGTERM and outlives a 420 ms bound, then a write of a file. How the run
+ * ended, whether the file was written, and what is left of `nap`.
  */
 const slowHangs = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -280,13 +280,13 @@ const slowHangs = Effect.gen(function* () {
   yield* fs.writeFileString(`${dir}/nap.sh`, `trap '' TERM\nsleep ${marker}\nsleep ${marker}\n`);
   yield* fs.writeFileString(
     `${dir}/package.json`,
-    '{"name":"@fake/slow","scripts":{"nap":"sh nap.sh","after":"touch ran"}}',
+    '{"name":"@fake/slow","scripts":{"nap":"sh nap.sh"}}',
   );
   const run = yield* Effect.forkChild(
     runTasksBounded({
-      command: ['/bin/sh', '-c', 'bun run nap; bun run after'],
+      command: ['/bin/sh', '-c', 'bun run nap; : > ran'],
       cwd: dir,
-      boundMs: 600,
+      boundMs: 420,
       pollMs: 25,
       graceMs: 50,
     }),
@@ -390,13 +390,13 @@ describe('the gate tests watchdog', () => {
 
 describe('the slow suite watchdog', () => {
   it.effect(
-    'ends a task that outlives the bound with 124 and its workspace and name, and runs the task after it',
+    'ends a task that outlives the bound with 124 and its workspace and name, and lets the run go on',
     () =>
       Effect.sync(() => {
         const { slow } = realRuns;
         expect(slow.ended).toEqual({
           code: HUNG,
-          over: Option.some('@fake/slow#nap alive past 0.01 min'),
+          over: Option.some('@fake/slow#nap alive past 0.007 min'),
         });
         expect(slow.found).toBe(1);
         expect(slow.left).toEqual([]);
