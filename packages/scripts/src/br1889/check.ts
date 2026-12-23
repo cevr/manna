@@ -19,7 +19,7 @@ import {
   TEXT_FIXES,
   UNREAD_LOOKS,
 } from './settled.ts';
-import type { PageFindings } from './page-check.ts';
+import type { PageFindings } from './page-findings.ts';
 import type { Rule, Settlement } from './settle.ts';
 import { outsideAlphabet, settleWords } from './alphabet.ts';
 import { CONTENTS } from './contents.ts';

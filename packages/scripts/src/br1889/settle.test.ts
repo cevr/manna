@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import { settleAlphabet } from './alphabet.ts';
-import { onceEach, settleParagraph } from './settle.ts';
+import { settleParagraph } from './settle.ts';
+import { onceEach } from './once-each.ts';
 import { declarePlaces } from './places.ts';
 import { noBible } from '@manna/core/local-book';
 

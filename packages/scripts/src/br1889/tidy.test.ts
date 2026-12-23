@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { settleWords } from './alphabet.ts';
-import { dropLoneNames, headpieceOf, joinCitationLines, underFirstQuestion } from './book.ts';
+import { dropLoneNames, headpieceOf, joinCitationLines, underFirstQuestion } from './tidy.ts';
 import { dropHeadpieces } from './captions.ts';
 import {
   furniturePoint,

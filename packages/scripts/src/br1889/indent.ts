@@ -9,6 +9,7 @@
  */
 
 import { Option } from 'effect';
+import { noteInside } from './note-opening.ts';
 
 /** A line as tesseract's TSV places it: its text, its left edge read at
  *  its first word that is not a speck, and its top. */
@@ -774,15 +775,6 @@ export const insideLines = (
   }
   return { placed, unplaced, lines: found };
 };
-
-/** A note's opening ("Note. —", "Notes. —") inside a prose paragraph,
- *  after its first words: a note always opens its own paragraph, by the
- *  text that keeps a note apart in the break rule. */
-export const noteInside = (text: string): Option.Option<string> =>
-  Option.map(
-    Option.fromNullishOr(/(?<=\S\s+)N[oO][a-zA-Z]{1,4}\s*[.,]?\s*[—–-].*$/u.exec(text)),
-    (found) => found[0],
-  );
 
 /** Whether the page sets a line off as a paragraph's first line, by the
  *  test that decides a break: no seam runs it on, it is no bracket-numbered
