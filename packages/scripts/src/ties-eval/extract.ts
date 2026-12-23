@@ -42,7 +42,7 @@ export interface TiePair {
 export const DRAW: Readonly<Record<FindGroup, number>> = { gloss: 70, map: 70, garbled: 70 };
 
 /** What a freeze makes: the items, the ties, each source file's split, and the pools drawn from. */
-export interface Extraction {
+interface Extraction {
   readonly find: readonly FindItem[];
   readonly ties: readonly TiePair[];
   readonly files: ReadonlyArray<readonly [path: string, split: Split]>;
@@ -50,7 +50,7 @@ export interface Extraction {
 }
 
 /** KJV text of one verse, empty when there is none. */
-export type VerseText = (book: number, chapter: number, verse: number) => string;
+type VerseText = (book: number, chapter: number, verse: number) => string;
 
 /** His teaching documents: markdown, not gathered or reference material, not a format or
  *  series memo (an upper-case name such as `DECISIONS.md`, or one opening with `_`). */

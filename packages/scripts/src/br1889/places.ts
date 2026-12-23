@@ -33,7 +33,7 @@ import type { VerseText } from './settle.ts';
 import type { PlaceLook } from './settled.ts';
 
 /** How a relative citation's place was chosen. */
-export type PlaceRule = 'before' | 'question' | 'words' | 'look' | 'quoted' | 'carried';
+type PlaceRule = 'before' | 'question' | 'words' | 'look' | 'quoted' | 'carried';
 
 /** One relative citation declared: its paragraph's page, what it prints,
  *  the chapter it reads from and the rule that chose it. */
@@ -304,7 +304,7 @@ const choose = (
 
 /** The book's paragraphs with their declared places, and what was declared
  *  and left unplaced. */
-export interface Placing {
+interface Placing {
   readonly paragraphs: readonly LocalParagraph[];
   readonly declared: readonly Declared[];
   readonly unplaced: readonly Unplaced[];

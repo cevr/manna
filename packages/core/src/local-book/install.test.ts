@@ -14,13 +14,12 @@ import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { readLocalBook, type LocalBook, type LocalParagraph } from './format.js';
 import platformRefs from './fixtures/platform-scripture-refs.json';
 import { noBible } from '../bible/quoted.js';
-import {
-  addLocalBook,
-  listLocalBooks,
-  localBookId,
-  planLocalBook,
-  removeLocalBook,
-} from './install.js';
+import { addLocalBook, removeLocalBook } from './install.js';
+import { planLocalBook } from './plan.js';
+
+/** The id a book of this code is stored under. */
+const localBookId = (code: string): number =>
+  planLocalBook({ meta: { ...generatedBook(1).meta, code }, paragraphs: [] }, noBible).bookId;
 
 const refTitles = (nodes: readonly Node[]): readonly string[] =>
   nodes.flatMap((node) => {
@@ -413,7 +412,7 @@ describe('local books', () => {
       expect(rows[3]?.content_text).toBe('Read Psalm 23 and rest.');
     }).pipe(Effect.provide(database())));
 
-  test('a dry run, a refused remove and a list create no table', () =>
+  test('a dry run and a refused remove create no table', () =>
     Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       const tables = sql<{ name: string }>`SELECT name FROM sqlite_master ORDER BY name`;
@@ -421,7 +420,6 @@ describe('local books', () => {
       const dry = yield* addLocalBook(generatedBook(7), { dryRun: true });
       expect(dry.outcome).toBe('dry-run');
       expect(Result.isFailure(yield* Effect.result(removeLocalBook('NOPE9')))).toBe(true);
-      expect(yield* listLocalBooks()).toEqual([]);
       expect(yield* tables).toEqual(before);
     }).pipe(Effect.provide(database())));
 

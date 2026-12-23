@@ -8,7 +8,7 @@ export const LOCKED = ['find.jsonl', 'ties.jsonl', 'exclude.txt'] as const;
 
 /** What a lock records: the seed, the commit the teaching files were read at, the counts
  *  of the draw, each test file's SHA-256 and each source file's split. */
-export interface Lock {
+interface Lock {
   readonly version: number;
   readonly seed: number;
   readonly source: string;
@@ -29,7 +29,7 @@ export const lockText = (lock: Lock): string =>
   ].join('\n') + '\n';
 
 /** A lock file that does not read as one. */
-export class LockError extends Schema.TaggedError<LockError>()('LockError', {
+class LockError extends Schema.TaggedError<LockError>()('LockError', {
   message: Schema.String,
 }) {}
 
@@ -75,7 +75,7 @@ export const parseLock = (text: string): Effect.Effect<Lock, LockError> => {
 };
 
 /** One locked file as checked: its checksum now and whether it is the locked one. */
-export interface Checked {
+interface Checked {
   readonly file: string;
   readonly sha256: string;
   readonly ok: boolean;

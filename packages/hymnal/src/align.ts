@@ -86,6 +86,8 @@ interface Planned {
   readonly syncope: boolean;
   /** Whether it is an unmarked "-ed" the word before it holds on any note it takes (`Syllables.heldEnding`). */
   readonly held: boolean;
+  /** The pitch classes of the notes the page prints it on, when it was read there: it takes exactly those. */
+  readonly printed: readonly number[] | undefined;
 }
 
 const COST = {
@@ -119,9 +121,14 @@ export const wordsOf = (line: string): string[] =>
 /**
  * The lines' syllables as the aligner lays them. A word the page was read at
  * (`pages`, keyed `line:word`) is sung in the page's count there and no
- * other; any other word in each count it may have.
+ * other; any other word in each count it may have. A syllable the page was
+ * read at (`slurs`, keyed `line:word:syllable`) carries its printed notes.
  */
-const plan = (lines: readonly string[], pages: ReadonlyMap<string, number>): Planned[] =>
+const plan = (
+  lines: readonly string[],
+  pages: ReadonlyMap<string, number>,
+  slurs: ReadonlyMap<string, readonly number[]>,
+): Planned[] =>
   lines.flatMap((line, l) =>
     wordsOf(line).flatMap((word, w) => {
       const page = pages.get(`${l}:${w}`);
@@ -145,6 +152,7 @@ const plan = (lines: readonly string[], pages: ReadonlyMap<string, number>): Pla
         mayShare: shorter && p >= (merges ? 1 : pieces.length - drops),
         syncope: shorter && !merges && p > 0,
         held: held && p > 0 && p === pieces.length - 1,
+        printed: slurs.get(`${l}:${w}:${p}`),
       }));
     }),
   );
@@ -282,21 +290,40 @@ const shareCost = (syllable: Planned, drops: Drops) => {
   return syllable.mayShare ? COST.shareInWord : COST.shareAcross;
 };
 
+/** Whether the notes from j on are the ones the page prints a syllable on. */
+const playsPrinted = (notes: Notes, j: number, printed: readonly number[]) =>
+  printed.every((pitch, k) => {
+    const note = notes.melody[j + k];
+    return note !== undefined && note.key % 12 === pitch;
+  });
+
+/**
+ * The table filled move by move. A syllable read off the page starts only
+ * where its printed notes are and takes them all in one move, so it neither
+ * holds a further note nor shares one, and its notes cost no hold: they are
+ * known, not guessed.
+ */
 const fill = (planned: readonly Planned[], notes: Notes, drops: Drops) => {
   const [S, N] = [planned.length, notes.melody.length];
   const table = new Table(S, N);
   table.offer(0, 0, 0, 'start');
   const moves = (i: number, j: number, here: number) => {
     const syllable = planned[i];
-    if (i > 0 && j < N)
+    if (i > 0 && j < N && planned[i - 1]?.printed === undefined)
       table.offer(i, j + 1, here + (notes.hold[j] ?? Number.POSITIVE_INFINITY), 'hold');
     if (syllable === undefined) return;
     const pinned = syllable.lineStart ? drops.starts.get(syllable.line) : undefined;
     const start = syllable.held
       ? (notes.sustain[j] ?? Number.POSITIVE_INFINITY)
       : startCost(notes, planned[i - 1], syllable, j);
-    if (j < N && (pinned === undefined || pinned === j))
-      table.offer(i + 1, j + 1, here + start, 'start');
+    const { printed } = syllable;
+    if (
+      j < N &&
+      (pinned === undefined || pinned === j) &&
+      (printed === undefined || playsPrinted(notes, j, printed))
+    )
+      table.offer(i + 1, j + (printed?.length ?? 1), here + start, 'start');
+    if (printed !== undefined) return;
     if (i > 0 && j > 0 && pinned === undefined)
       table.offer(i + 1, j, here + shareCost(syllable, drops), 'share');
   };
@@ -309,16 +336,22 @@ const fill = (planned: readonly Planned[], notes: Notes, drops: Drops) => {
   return { cost: table.cost(S, N), step: table.step };
 };
 
-/** Walks the table back from all syllables on all notes: each syllable's first note and how many it holds. */
-const walk = (step: ReadonlyArray<ReadonlyArray<Step | undefined>>, S: number, N: number) => {
+/** Walks the table back from all syllables on all notes: each syllable's first note and how many it holds, a start taking all the notes the page prints it on. */
+const walk = (
+  step: ReadonlyArray<ReadonlyArray<Step | undefined>>,
+  planned: readonly Planned[],
+  N: number,
+) => {
+  const S = planned.length;
   const first = new Array<number>(S).fill(0);
   const held = new Array<number>(S).fill(0);
   let [i, j] = [S, N];
   for (let how = step[i]?.[j]; i > 0 && how !== undefined; how = step[i]?.[j]) {
-    if (how !== 'hold') first[i - 1] = j - 1;
-    if (how !== 'share') held[i - 1] = (held[i - 1] ?? 0) + 1;
+    const taken = how === 'start' ? (planned[i - 1]?.printed?.length ?? 1) : 1;
+    if (how !== 'hold') first[i - 1] = j - taken;
+    if (how !== 'share') held[i - 1] = (held[i - 1] ?? 0) + taken;
     if (how !== 'hold') i -= 1;
-    if (how !== 'share') j -= 1;
+    if (how !== 'share') j -= taken;
   }
   return { first, held };
 };
@@ -424,19 +457,22 @@ const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
  * Lays one verse's lines (its refrain's after them, as sung) on that verse
  * of the score's melody, by its place among the score's verses: first with
  * every vowel sung, then, where that laying shows a phrase too short for its
- * words (`dropsFor`), with a vowel dropped there.
+ * words (`dropsFor`), with a vowel dropped there. What the page was read to
+ * print, a word's count (`pages`) and a syllable's notes (`slurs`), is kept
+ * as printed; the cost is infinite when no laying keeps it.
  */
 export const align = (
   score: Score,
   verse: number,
   lines: readonly string[],
   pages: ReadonlyMap<string, number> = new Map(),
+  slurs: ReadonlyMap<string, readonly number[]> = new Map(),
 ): Alignment => {
-  const planned = plan(lines, pages);
+  const planned = plan(lines, pages, slurs);
   const notes = notesOf(score, verse, wordsEnd(score, verse, lines));
   const lay = (drops: Drops): Laid => {
     const { cost, step } = fill(planned, notes, drops);
-    return { cost, ...walk(step, planned.length, notes.melody.length) };
+    return { cost, ...walk(step, planned, notes.melody.length) };
   };
   const whole = lay({ lines: new Set(), starts: new Map() });
   const { cost, first, held } = dropsFor(planned, notes, whole, lay);

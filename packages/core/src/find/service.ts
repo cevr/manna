@@ -5,7 +5,7 @@ import type { FindEncoderUnavailable } from './encoder-transformers.js';
 import type { FindResult } from './rank.js';
 
 /** The command that builds the indexes `manna find` reads. */
-export const FIND_BUILD_COMMAND = 'manna find --build';
+const FIND_BUILD_COMMAND = 'manna find --build';
 
 /** An index `manna find` reads is not built. */
 export class FindIndexMissing extends Schema.TaggedError<FindIndexMissing>()('FindIndexMissing', {

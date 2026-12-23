@@ -15,7 +15,7 @@ import { placeOf } from './citations.js';
 
 /** What a paragraph is in its book. A heading opens a part at its level; the
  *  rest are body text, kept apart so a reader can ask for one kind. */
-export const LocalParagraphKind = Schema.Literals([
+const LocalParagraphKind = Schema.Literals([
   'heading',
   'paragraph',
   'question',
@@ -23,7 +23,7 @@ export const LocalParagraphKind = Schema.Literals([
   'table',
   'note',
 ]);
-export type LocalParagraphKind = typeof LocalParagraphKind.Type;
+type LocalParagraphKind = typeof LocalParagraphKind.Type;
 
 const PageNumber = Schema.Int.check(Schema.isGreaterThan(0));
 
@@ -65,7 +65,7 @@ export type LocalParagraph = typeof LocalParagraph.Type;
 const BookCode = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9][A-Za-z0-9-]{0,15}$/));
 
 /** Where the text was taken from: the scan or file, and its SHA-256. */
-export const LocalBookSource = Schema.Struct({
+const LocalBookSource = Schema.Struct({
   url: Schema.String.check(Schema.isPattern(/^https?:\/\/\S+$/)),
   sha256: Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)),
   note: Schema.optional(Schema.String),
@@ -114,7 +114,7 @@ const decodeParagraph = Schema.decodeUnknownEffect(Schema.fromJsonString(LocalPa
 const decodeBook = Schema.decodeUnknownEffect(LocalBook);
 
 /** The file names a book folder holds. */
-export const LOCAL_BOOK_FILES = { meta: 'book.json', paragraphs: 'paragraphs.jsonl' } as const;
+const LOCAL_BOOK_FILES = { meta: 'book.json', paragraphs: 'paragraphs.jsonl' } as const;
 
 /** A book folder read and checked against the format; a file that does not
  *  hold fails with its path and the line that broke. */
@@ -145,7 +145,7 @@ const encodeMeta = Schema.encodeSync(Schema.fromJsonString(LocalBookMeta));
 const encodeParagraph = Schema.encodeSync(Schema.fromJsonString(LocalParagraph));
 
 /** A book as its folder's two files hold it: the inverse of `readLocalBook`. */
-export const localBookFiles = (book: LocalBook) => ({
+const localBookFiles = (book: LocalBook) => ({
   meta: `${encodeMeta(book.meta)}\n`,
   paragraphs: book.paragraphs.map((paragraph) => `${encodeParagraph(paragraph)}\n`).join(''),
 });

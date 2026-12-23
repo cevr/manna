@@ -19,15 +19,14 @@ import {
   TEXT_FIXES,
   UNREAD_LOOKS,
 } from './settled.ts';
-import type { PageFindings } from './page-check.ts';
+import type { PageFindings } from './page-findings.ts';
 import type { Rule, Settlement } from './settle.ts';
 import { outsideAlphabet, settleWords } from './alphabet.ts';
 import { CONTENTS } from './contents.ts';
+import type { LinkRows } from './link-rows.ts';
 import { likeness } from './transcribe.ts';
 import { SETTLED_WORDS, type SettledRow } from './settled-words.ts';
 import { bodyOf, lettersLow, standsOff, type PlacedLine } from './turns.ts';
-
-export type { PlacedLine } from './turns.ts';
 
 /** `yes` when `holds`, else `no`: a line's word for a test. */
 export const said = (holds: boolean, yes: string, no: string): string => {
@@ -44,7 +43,7 @@ export interface Point {
 
 /** A number generator from a seed (mulberry32), so a sample is the same on
  *  every run. */
-export const seeded = (seed: number) => {
+const seeded = (seed: number) => {
   let state = seed >>> 0;
   return (): number => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -55,7 +54,7 @@ export const seeded = (seed: number) => {
 };
 
 /** `count` items of `items`, drawn without repeats by `seed`, in their order. */
-export const sampleOf = <A>(items: readonly A[], count: number, seed: number): readonly A[] => {
+const sampleOf = <A>(items: readonly A[], count: number, seed: number): readonly A[] => {
   const next = seeded(seed);
   const order = items.map((item, index) => ({ item, index, key: next() }));
   return order
@@ -98,7 +97,7 @@ export const sourcePoint = (input: {
 /** A question OCR cut in two: its text stops short (no mark to end it, or
  *  an inline answer run on after its question mark stops mid-word) and the answer
  *  after it opens in lower case or cites nothing. */
-export const cutQuestions = (paragraphs: readonly LocalParagraph[]) =>
+const cutQuestions = (paragraphs: readonly LocalParagraph[]) =>
   paragraphs.flatMap((paragraph, index) => {
     const next = paragraphs[index + 1];
     if (paragraph.kind !== 'question' || next?.kind !== 'answer') return [];
@@ -112,7 +111,7 @@ export const cutQuestions = (paragraphs: readonly LocalParagraph[]) =>
   });
 
 /** What a page prints that is not the book's text, left in a paragraph. */
-export type LeftoverKind =
+type LeftoverKind =
   | 'page number'
   | 'running head'
   | 'doubled question number'
@@ -538,7 +537,7 @@ export const furniturePoint = (
 };
 
 /** The page turns read from the page's lines, and what they find. */
-export interface PageTurns {
+interface PageTurns {
   readonly turns: number;
   readonly compared: number;
   readonly passed: readonly { readonly name: TurnClass; readonly pages: readonly number[] }[];
@@ -562,7 +561,7 @@ export interface TurnKey {
  *  opening on a reading's title, a table or a diagram, and a question
  *  whose number OCR read apart from its line (the number in a column of
  *  its own, so the line's edge is the text's). */
-export type TurnClass = 'heading' | 'table' | 'diagram' | 'number apart';
+type TurnClass = 'heading' | 'table' | 'diagram' | 'number apart';
 
 const TURN_CLASSES: readonly TurnClass[] = ['heading', 'table', 'diagram', 'number apart'];
 
@@ -737,7 +736,7 @@ export const misreadWordsOf = (
 };
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
-export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
+const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
   `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before', 'opens lower case', 'ends unfinished', 'answer that asks', 'repeats the paragraph before', 'answer opening lost', 'break at the indent', 'run-on at the indent', 'ornament before the first answer', 'repeats the question before', 'question number repeats or goes back', 'structure key unused'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
@@ -917,14 +916,40 @@ export const referencesPoint = (input: {
   };
 };
 
-/** Point 4: the rows in BRHC99's shape and relink's count equal to the
- *  importer's own. */
+/** What two readings of a book's link rows disagree on, empty when each printed
+ *  the count the other did and as many as it stored, and both stored the same
+ *  rows in the same order, each as often. */
+const linkRowsApart = (added: LinkRows, relinked: LinkRows): readonly string[] => {
+  const only = (own: LinkRows, other: LinkRows, name: string) => {
+    const left = Map.groupBy(other.rows, (row) => row);
+    return own.rows
+      .filter((row) => Option.isNone(Option.fromUndefinedOr(left.get(row)?.pop())))
+      .map((row) => `${row} (${name} only)`);
+  };
+  const when = (apart: boolean, line: string) =>
+    Option.toArray(Option.liftPredicate(line, () => apart));
+  const surplus = [...only(added, relinked, 'the add'), ...only(relinked, added, 'the relink')];
+  const reordered =
+    surplus.length === 0 && added.rows.some((row, index) => row !== relinked.rows[index]);
+  return [
+    ...when(added.reported !== relinked.reported, 'the printed counts differ'),
+    ...when(added.reported !== added.rows.length, `the add stored ${String(added.rows.length)}`),
+    ...when(
+      relinked.reported !== relinked.rows.length,
+      `the relink stored ${String(relinked.rows.length)}`,
+    ),
+    ...surplus,
+    ...when(reordered, 'the same rows in another order'),
+  ];
+};
+
+/** Point 4: the rows in BRHC99's shape, and the link rows the add stored the
+ *  same rows a relink stores. */
 export const rowsPoint = (input: {
   readonly db: Database;
   readonly code: string;
-  /** The link rows the add wrote. */
-  readonly links: number;
-  readonly relinked: number;
+  readonly added: LinkRows;
+  readonly relinked: LinkRows;
   readonly paragraphs: number;
 }): Point => {
   const book = input.db
@@ -976,6 +1001,7 @@ export const rowsPoint = (input: {
     )
     .all('BRHC99')
     .map((row) => row.element_type);
+  const apart = linkRowsApart(input.added, input.relinked);
   const ok =
     book.book_id >= 900_000_000 &&
     local.year === 1889 &&
@@ -984,7 +1010,7 @@ export const rowsPoint = (input: {
     badRef.length === 0 &&
     badShort.length === 0 &&
     types.every((type) => ['h1', 'h2', 'h3', 'p', 'table'].includes(type)) &&
-    input.relinked === input.links;
+    apart.length === 0;
   return {
     title: 'shape',
     ok,
@@ -992,7 +1018,7 @@ export const rowsPoint = (input: {
       `book ${input.code} id ${String(book.book_id)} (local range from 900,000,000), author "${book.book_author}", year ${String(local.year)}, type ${book.book_type}, shelf ${book.section}, ${String(book.paragraph_count)} paragraphs`,
       `ref_code = para_id = <id>.<order>: ${String(rows.length - badRef.length)}/${String(rows.length)}; refcode_short "${input.code} <page>[.<n>]": ${String(rows.length - badShort.length)}/${String(rows.length)}`,
       `element types ${types.join(', ')} (BRHC99: ${platform.join(', ') || 'not in this database'}); ${String(scripture)} paragraphs carry Scripture as linked nodes`,
-      `link rows: the add ${String(input.links)}, manna egw relink ${String(input.relinked)}: ${said(input.relinked === input.links, 'equal', 'DIFFERENT')}`,
+      `link rows: the add ${String(input.added.reported)}, manna egw relink ${String(input.relinked.reported)}: ${said(apart.length === 0, 'equal', `DIFFERENT, ${String(apart.length)}: ${apart.slice(0, 5).join('; ')}`)}`,
     ],
   };
 };
@@ -1000,7 +1026,7 @@ export const rowsPoint = (input: {
 /** The years the book may print and the OCR artefacts that read as later
  *  ones: "1998" is 1798 (the papacy's wound, Rev. 13), "1970" a library's
  *  stamp in copy B. */
-export const KNOWN_YEAR_ARTEFACTS: ReadonlyMap<string, string> = new Map([
+const KNOWN_YEAR_ARTEFACTS: ReadonlyMap<string, string> = new Map([
   ['1998', 'OCR of "1798"'],
   ['1970', "copy B's library stamp"],
 ]);

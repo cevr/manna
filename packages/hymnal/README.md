@@ -65,7 +65,9 @@ voices sound, named and placed on the melody note where it changes.
   syllables keep off strong beats, and a word sung shorter (glo-rious) puts
   two syllables on one note. A word whose unmarked "-ed" the tune gives a
   note of its own holds that note (`saved_2`, not `sav-ed`). The files carry
-  no slurs, so a dotted note and its short neighbour can go either way.
+  no slurs, so a dotted note and its short neighbour can go either way,
+  unless `data/fixes/page-slurs.json` records the notes the page prints for
+  the syllable: it is laid on exactly those (`src/page-slur.ts`).
 - `Chord` keeps a root and bass as degrees above the tonic, so a hymn
   transposes by changing its key alone, and spells them in any key as a
   score does: a bass that is one of the chord's notes on the letter its

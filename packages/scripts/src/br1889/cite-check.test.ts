@@ -1,17 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
-import {
-  EXPLAINED,
-  MISPRINTS,
-  NARROWED,
-  checkCitations,
-  explanationOf,
-  printedCitations,
-  type StoredNode,
-  type StoredParagraph,
-  type Verse,
-} from './cite-check.ts';
+import { EXPLAINED, MISPRINTS, NARROWED, explanationOf } from './explained.ts';
+import { checkCitations, type StoredNode, type StoredParagraph, type Verse } from './findings.ts';
+import { printedCitations } from './printed.ts';
 import { SETTLED_WORDS } from './settled-words.ts';
 import {
   BREAK_LOOKS,

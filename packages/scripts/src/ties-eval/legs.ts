@@ -4,7 +4,6 @@ import {
   Find,
   FIND_WEIGHTS,
   findGeometry,
-  keyVerse,
   nearest,
   verseKey,
   type Weighing,
@@ -15,7 +14,6 @@ import { foldedParagraphs, inPassage, isBare, isThin, tiesIn } from '@manna/core
 import { tiesReaderOf } from '@manna/core/ties/bun';
 import type { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
-
 import {
   loadEncoder,
   loadReranker,
@@ -25,9 +23,8 @@ import {
   type ModelSpec,
 } from './embed.ts';
 import type { FindGroup, FindItem, TiePair } from './extract.ts';
-import type { Span } from './refs.ts';
 import { fnv } from './sample.ts';
-import { DEPTH, findToday, rankIn, tiesToday } from './score.ts';
+import { DEPTH, findToday, tiesToday } from './score.ts';
 import { rulingLines } from './scratch.ts';
 import {
   CANDIDATES,
@@ -40,38 +37,13 @@ import {
   type Read,
 } from './reading.ts';
 import { cell, median, rate } from './stats.ts';
-import { bestOn, fused, weightGrid } from './tune.ts';
+import { bestOn } from './tune.ts';
 import { geometryMatrix, rowOf, verseVectors, type VerseVectors } from './vectors.ts';
 import { WITNESS_DEPTH, type Answer } from './witness-score.ts';
-import type { WitnessItem } from './witness.ts';
-
-/** How many results a leg hands to fusion and the reranker. */
-const POOL = 50;
-
-/** One leg's answer per item: where the meant verse came (0 for not at all) and how long it took. */
-interface Scored {
-  readonly name: string;
-  readonly seed?: string;
-  readonly about: string;
-  readonly ranks: ReadonlyMap<string, number>;
-  readonly ms: ReadonlyMap<string, number>;
-}
-
-/** A leg that returns a ranked verse list per item, kept for fusion. */
-export interface Listed extends Scored {
-  readonly lists: ReadonlyMap<string, readonly number[]>;
-}
+import type { WitnessItem } from './witness-pool.ts';
+import { POOL, type Scored, type Listed, rankOfKeys, withRanks, fusion } from './fusion.ts';
 
 const pad = (text: string | number, width: number) => String(text).padEnd(width);
-
-const verseOf = (key: number) => {
-  const [book, chapter, verse] = keyVerse(key);
-  return { book, chapter, verse };
-};
-
-/** Where the first verse inside the spans comes in a list of verse keys, 1 for first. */
-export const rankOfKeys = (keys: readonly number[], spans: readonly Span[]): number =>
-  rankIn(keys.map(verseOf), spans);
 
 const now = Clock.currentTimeNanos;
 const since = (started: bigint) => Effect.map(now, (end) => Number(end - started) / 1e6);
@@ -91,13 +63,6 @@ const listed = Effect.fn('tiesEval.listed')(function* <R>(input: {
     ms.set(item.id, yield* since(started));
   }
   return withRanks({ name: input.name, about: input.about, lists, ms }, input.items);
-});
-
-const withRanks = (leg: Omit<Listed, 'ranks'>, items: readonly FindItem[]): Listed => ({
-  ...leg,
-  ranks: new Map(
-    items.map((item) => [item.id, rankOfKeys(leg.lists.get(item.id) ?? [], item.spans)]),
-  ),
 });
 
 const GROUPS: readonly FindGroup[] = ['gloss', 'map', 'garbled'];
@@ -157,34 +122,6 @@ const witnessLines = (
 };
 
 const print = (lines: readonly string[]) => Effect.forEach(lines, (line) => Console.log(line));
-
-/** Fuses legs' lists per item at weights tuned on the dev items only. */
-export const fusion = (
-  name: string,
-  legs: readonly Listed[],
-  items: readonly FindItem[],
-): Listed => {
-  const dev = items.filter((item) => item.split === 'dev');
-  const listsOf = (item: FindItem) => legs.map((leg) => leg.lists.get(item.id) ?? []);
-  const weights = bestOn(weightGrid(legs.length, [1, 0.5, 2, 3]), (vector) =>
-    dev.map((item) => rankOfKeys(fused(listsOf(item), vector), item.spans)),
-  );
-  const lists = new Map(
-    items.map((item) => [item.id, fused(listsOf(item), weights).slice(0, POOL)]),
-  );
-  const ms = new Map(
-    items.map((item) => [item.id, legs.reduce((sum, leg) => sum + (leg.ms.get(item.id) ?? 0), 0)]),
-  );
-  return withRanks(
-    {
-      name,
-      about: `reciprocal-rank fusion (core fuse, k 60) of ${legs.map((leg) => leg.name).join(' + ')}, weights ${weights.join(' / ')} tuned on dev; ms is the legs' sum`,
-      lists,
-      ms,
-    },
-    items,
-  );
-};
 
 /** Everything the legs read: the scratch indexes, the verses and the model homes. */
 interface Inputs {

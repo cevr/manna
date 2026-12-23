@@ -1,8 +1,8 @@
 /**
  * `bun run br1889 [--check]`: builds the 1889 Bible Readings for the Home
  * Circle as a local book folder from its two scans, and with `--check` adds
- * it to a scratch copy of the paragraph database through `manna egw add`
- * and prints the acceptance check's six points (exit 1 when one fails);
+ * it to a scratch copy of the paragraph database through `manna egw add`,
+ * the copy's own book removed first where it holds one, and prints the acceptance check's six points (exit 1 when one fails);
  * `--check --book <folder>` runs point 6, the citation check, and the
  * page's furniture and art left in the text on a folder built earlier.
  * The book is the page's text alone: the head and tail pieces are dropped
@@ -65,9 +65,12 @@ import {
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf, linesOfTsv } from './crop.ts';
 import { pageFindings } from './page-check.ts';
+import { clearOldCopy } from './scratch-copy.ts';
 import type { PlacedLine } from './turns.ts';
-import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
+import { citationPoint, readStored } from './cite-check.ts';
+import { type ReadingsOf } from './findings.ts';
 import { numberPages } from './layout.ts';
+import { addAfresh, addThenRelink } from './link-rows.ts';
 import { INDENT_KEYS, PAGE_FIXES, STRUCTURE_KEYS, TURN_KEYS } from './settled.ts';
 import { SETTLED_WORDS } from './settled-words.ts';
 import {
@@ -140,8 +143,7 @@ const run = (command: string, args: readonly string[], env: Record<string, strin
  *  its write-ahead log; the original is only read. */
 const copyDatabase = Effect.fn('br1889.copyDatabase')(function* (from: string, to: string) {
   const fs = yield* FileSystem.FileSystem;
-  for (const suffix of ['', '-wal', '-shm'])
-    yield* fs.remove(`${to}${suffix}`, { force: true }).pipe(Effect.orDie);
+  yield* clearOldCopy(from, to);
   for (const suffix of ['', '-wal']) {
     if (!(yield* fs.exists(`${from}${suffix}`).pipe(Effect.orElseSucceed(() => false)))) continue;
     yield* run('cp', ['-c', `${from}${suffix}`, `${to}${suffix}`]).pipe(
@@ -238,6 +240,25 @@ const AddReport = Schema.Struct({
   unread: Schema.Array(Schema.Struct({ refCode: Schema.String, printed: Schema.String })),
 });
 
+/** The check's commands over its scratch database, each through the CLI. */
+const bookCommands = (folder: string, scratch: string) => {
+  const manna = (...args: readonly string[]) =>
+    run('bun', ['packages/cli/src/main.ts', 'egw', ...args], {
+      EGW_PARAGRAPH_DB: scratch,
+      BIBLE_SEARCH_DAEMON: 'off',
+    });
+  return {
+    remove: manna('remove', CODE, '--db', scratch),
+    add: manna('add', folder, '--db', scratch, '--json').pipe(
+      Effect.flatMap(Schema.decodeUnknownEffect(Schema.fromJsonString(AddReport))),
+      Effect.mapError((cause) => SourceError.make({ message: `manna egw add: ${String(cause)}` })),
+    ),
+    relink: manna('relink', CODE).pipe(
+      Effect.map((out) => Number(/(\d+) links/.exec(out)?.[1] ?? -1)),
+    ),
+  };
+};
+
 const checkBook = Effect.fn('br1889.check')(function* (input: {
   readonly book: BuiltBook;
   readonly folder: string;
@@ -256,18 +277,11 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   const scratch = `${input.work}/scratch/egw-paragraphs.db`;
   yield* fs.makeDirectory(`${input.work}/scratch`, { recursive: true }).pipe(Effect.orDie);
   yield* copyDatabase(input.paragraphsDb, scratch);
-  const cli = ['packages/cli/src/main.ts', 'egw'];
-  const env = { EGW_PARAGRAPH_DB: scratch, BIBLE_SEARCH_DAEMON: 'off' };
-  const added = yield* run(
-    'bun',
-    [...cli, 'add', input.folder, '--db', scratch, '--json'],
-    env,
-  ).pipe(
-    Effect.flatMap(Schema.decodeUnknownEffect(Schema.fromJsonString(AddReport))),
-    Effect.mapError((cause) => SourceError.make({ message: `manna egw add: ${String(cause)}` })),
+  const { report, added, relinked } = yield* addThenRelink(
+    scratch,
+    CODE,
+    bookCommands(input.folder, scratch),
   );
-  const relinkOut = yield* run('bun', [...cli, 'relink', CODE], env);
-  const relinked = Number(/(\d+) links/.exec(relinkOut)?.[1] ?? -1);
   const db = new Database(scratch, { readonly: true });
   const links = db
     .query<{ book: number; chapter: number; verse: number }, [string]>(
@@ -307,9 +321,9 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       book: input.book,
       links,
       verseExists: (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
-      unread: added.unread,
+      unread: report.unread,
     }),
-    rowsPoint({ db, code: CODE, links: added.links, relinked, paragraphs: added.paragraphs }),
+    rowsPoint({ db, code: CODE, added, relinked, paragraphs: report.paragraphs }),
     pioneerPoint(input.book.paragraphs),
     citationPoint(
       db,
@@ -426,10 +440,7 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   yield* fs.makeDirectory(`${work}/scratch`, { recursive: true }).pipe(Effect.orDie);
   yield* copyDatabase(paragraphsDb, scratch);
   yield* copyDatabase(`${home}/.bible/bible.db`, `${work}/bible.db`);
-  yield* run('bun', ['packages/cli/src/main.ts', 'egw', 'add', folder, '--db', scratch, '--json'], {
-    EGW_PARAGRAPH_DB: scratch,
-    BIBLE_SEARCH_DAEMON: 'off',
-  });
+  yield* addAfresh(scratch, CODE, bookCommands(folder, scratch));
   const db = new Database(scratch, { readonly: true });
   const bibleDb = new Database(`${work}/bible.db`, { readonly: true });
   const verse = bibleDb.query<{ n: number }, [number, number, number]>(

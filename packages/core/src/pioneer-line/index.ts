@@ -11,37 +11,30 @@ import { Option, Schema } from 'effect';
 import data from './books.json';
 
 /** Whether a book is on the line, off it, or left off because its front matter does not settle it. */
-export const PioneerRuling = Schema.Literals(['kept', 'out', 'doubtful-out']);
-export type PioneerRuling = typeof PioneerRuling.Type;
+const PioneerRuling = Schema.Literals(['kept', 'out', 'doubtful-out']);
+type PioneerRuling = typeof PioneerRuling.Type;
 
 /** A run of a later printing's added matter (a foreword, prologue, sketch, appendix, notes or
  *  index), from the paragraph with corpus ref code `from` to the one with `to` in corpus order. */
-export const LaterApparatus = Schema.Struct({
+const LaterApparatus = Schema.Struct({
   from: Schema.String,
   to: Schema.String,
   what: Schema.String,
 });
-export type LaterApparatus = typeof LaterApparatus.Type;
+type LaterApparatus = typeof LaterApparatus.Type;
 
 /** Where a row's year comes from: the book's own imprint (title page, copyright line, its own
  *  dateline), its text dating itself by one of the four rules of `YearRule`, only the latest year
  *  its text carries (a floor: the work is of that year or later), only a bound from the series it
  *  belongs to, a named outside source, or nowhere. */
-export const YearBasis = Schema.Literals([
-  'imprint',
-  'text',
-  'text-bound',
-  'series',
-  'external',
-  'none',
-]);
-export type YearBasis = typeof YearBasis.Type;
+const YearBasis = Schema.Literals(['imprint', 'text', 'text-bound', 'series', 'external', 'none']);
+type YearBasis = typeof YearBasis.Type;
 
 /** How a text dates itself: a dateline or signature date opening or closing the work or its
  *  preface, words naming its present year ("at the present time"), a credit line of its first
  *  printing or reading, or each item's own date in a row read item by item. */
-export const YearRule = Schema.Literals(['dateline', 'present', 'credit', 'item']);
-export type YearRule = typeof YearRule.Type;
+const YearRule = Schema.Literals(['dateline', 'present', 'credit', 'item']);
+type YearRule = typeof YearRule.Type;
 
 /** One corpus book's row in the list (`README.md`, "A row"). */
 export const PioneerBook = Schema.Struct({
@@ -100,7 +93,7 @@ export const pioneerBook = (id: number): Option.Option<PioneerBook> =>
   Option.fromUndefinedOr(pioneerLine().books.find((book) => book.id === id));
 
 /** A corpus book as its books table gives it. */
-export interface CorpusBookRow {
+interface CorpusBookRow {
   readonly id: number;
   readonly code: string;
 }

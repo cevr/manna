@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { dropLoneNames, stripRunningHeads } from './book.ts';
+import { dropLoneNames, stripRunningHeads } from './tidy.ts';
 import { leftoversOf } from './check.ts';
 import { bodyLines } from './layout.ts';
 

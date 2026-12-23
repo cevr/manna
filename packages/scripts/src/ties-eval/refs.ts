@@ -41,7 +41,7 @@ const BOOK_NAME: ReadonlyMap<number, string> = new Map(
 );
 
 /** The book a written name means, if any: case-folded, a trailing dot dropped. */
-export const bookOf = (written: string): number =>
+const bookOf = (written: string): number =>
   BOOK_NAMES.get(written.replace(/\.$/u, '').replace(/\s+/gu, ' ').toLowerCase()) ?? 0;
 
 const HEAD =
