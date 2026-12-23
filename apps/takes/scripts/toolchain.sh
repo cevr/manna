@@ -1,7 +1,9 @@
 # Source from zsh build scripts. SwiftPM's native builder also works without full Xcode.
 # Warnings are errors per target (Package.swift's treatAllWarnings), never through -Xswiftc:
 # that flag reaches FluidAudio too, which compiles with warnings.
-TAKES_SWIFT_ARGS=(--build-system native -j "${TAKES_JOBS:-6}")
+# --disable-keychain: SwiftPM otherwise asks the macOS keychain for a login before it downloads
+# FluidAudio's public binary artifact, and that call can wait forever with nothing printed.
+TAKES_SWIFT_ARGS=(--disable-keychain --build-system native -j "${TAKES_JOBS:-6}")
 if [[ "$(xcode-select -p)" == /Library/Developer/CommandLineTools && -d /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk ]]; then
     TAKES_SWIFT_ARGS+=(--sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk)
 fi
