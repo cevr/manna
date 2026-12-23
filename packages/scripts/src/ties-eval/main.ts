@@ -5,7 +5,7 @@ import { BibleService } from '@manna/core/bible/service';
 import { layerBunEmbedder } from '@manna/core/search/bun';
 import * as BibleDbBun from '@manna/core/bible-db/bun';
 import { Clock, Console, Effect, FileSystem, Layer, Option, Path, Schema } from 'effect';
-import { Command, Flag } from 'effect/cli';
+import { Argument, Command, Flag } from 'effect/cli';
 
 import { DRAW, type FindGroup, type FindItem, type TieKind, type TiePair } from './extract.ts';
 import {
@@ -21,10 +21,13 @@ import {
   TieRow,
 } from './freeze.ts';
 import { checkLock, parseLock } from './lock.ts';
-import { findLeg, findLines, runLegs, printWitness, type LegName } from './legs.ts';
+import { bothReadings } from './bible-readings.ts';
+import type { Scored } from './fusion.ts';
+import { diffLines, indexDiff } from './index-diff.ts';
+import { findLeg, findLines, type LegName, printWitness, ranksJson, runLegs } from './legs.ts';
 import { reviewText } from './review.ts';
 import { layerBunFind, openReadOnly, versesOf } from '@manna/core/find/bun';
-import { findScratch, prepare, resolverOf, type Scratch } from './setup.ts';
+import { findScratch, indexLine, prepare, resolverOf, type Scratch } from './setup.ts';
 import { witnessLegs } from './witness-score.ts';
 import { freezeWitness, loadWitness } from './witness.ts';
 import { findToday, hitRate, tiesToday, type Ranked } from './score.ts';
@@ -130,14 +133,20 @@ const today = Effect.fn('tiesEval.today')(function* (test: Test) {
   yield* Console.log(
     `  ${pad('group', 8)} ${pad('split', 9)} ${pad('n', 4)} ${pad('top1', 7)} ${pad('top3', 7)} top10`,
   );
-  yield* Effect.forEach(findTable(test.find, found), (line) => Console.log(line));
+  yield* Effect.forEach(
+    bothReadings(test.find, (items) => findTable(items, found)),
+    (line) => Console.log(line),
+  );
   yield* Console.log(
     '\nties, leg today: the to-verse among the first 10 bible.db cross_refs rows of the from-verse (BibleDatabase.getCrossRefs order)',
   );
   yield* Console.log(
     `  ${pad('kind', 8)} ${pad('n', 4)} ${pad('top10', 7)} ${pad('dev', 7)} held-out`,
   );
-  yield* Effect.forEach(tieTable(test.ties, tied), (line) => Console.log(line));
+  yield* Effect.forEach(
+    bothReadings(test.ties, (pairs) => tieTable(pairs, tied)),
+    (line) => Console.log(line),
+  );
   yield* Console.log(
     `\nscored in ${(((yield* Clock.currentTimeMillis) - started) / 1000).toFixed(1)} s`,
   );
@@ -146,12 +155,14 @@ const today = Effect.fn('tiesEval.today')(function* (test: Test) {
 const leg = Flag.String('leg').pipe(
   Flag.withDefault('today'),
   Flag.withDescription(
-    'The leg to score: today, loose, vectors, cocite, fusion, rerank, ties, ties-candidates (every ties ranking tried, dev only), witness, or all',
+    'The leg to score: today, loose, vectors, cocite, fusion, rerank, ties, ties-shipped (the shipped ties ranking alone, no model loaded), ties-candidates (every ties ranking tried, dev only), witness, or all',
   ),
 );
 const ranks = Flag.String('ranks').pipe(
   Flag.optional,
-  Flag.withDescription('Write each find item with the rank every leg gave it to this JSON file'),
+  Flag.withDescription(
+    'Write each find item and tie with the rank every leg gave it to this JSON file',
+  ),
 );
 const freezeWitnessFlag = Flag.Boolean('freeze-witness').pipe(
   Flag.withDefault(false),
@@ -166,6 +177,7 @@ const LEGS: readonly LegName[] = [
   'fusion',
   'rerank',
   'ties',
+  'ties-shipped',
   'ties-candidates',
   'find',
 ];
@@ -199,14 +211,16 @@ const legs = Effect.fn('tiesEval.legs')(
     const names = new Set<LegName>(
       LEGS.filter(
         (known) =>
-          (name === 'all' && known !== 'ties-candidates') ||
+          (name === 'all' && known !== 'ties-candidates' && known !== 'ties-shipped') ||
           (known !== 'today' && asked.includes(known)),
       ),
     );
+    const find: Scored[] = [];
+    const ties: Scored[] = [];
     if ([...names].some((known) => known !== 'find')) {
       const versesDb = openReadOnly(scratch.verses);
       const pioneerDb = openReadOnly(scratch.pioneer);
-      yield* runLegs(
+      const scored = yield* runLegs(
         names,
         {
           versesDb,
@@ -217,14 +231,20 @@ const legs = Effect.fn('tiesEval.legs')(
         },
         test.find,
         test.ties,
-        ranksFile,
       );
+      find.push(...scored.find);
+      ties.push(...scored.ties);
       versesDb.close();
       pioneerDb.close();
     }
     if (names.has('find')) {
       const leg = yield* findLeg((yield* findScratch).dir, test.find);
       yield* Effect.forEach(findLines(leg, test.find), (line) => Console.log(line));
+      find.push(leg);
+    }
+    if (Option.isSome(ranksFile)) {
+      const fs = yield* FileSystem.FileSystem;
+      yield* fs.writeFileString(ranksFile.value, ranksJson(find, test.find, ties, test.ties));
     }
     if (name === 'all' || asked.includes('witness')) yield* witness(scratch);
   },
@@ -257,6 +277,34 @@ const review = Flag.String('review').pipe(
   Flag.withDescription('Write the owner review sheet (30 seeded items per group and 30 ties) here'),
 );
 
+const indexDiffFlag = Flag.String('index-diff').pipe(
+  Flag.optional,
+  Flag.withDescription(
+    'Compare two pioneer indexes by book, read-only: --index-diff <old.db> <new.db>',
+  ),
+);
+const nextIndex = Argument.String('new.db').pipe(
+  Argument.optional,
+  Argument.withDescription('The index --index-diff compares the old one with'),
+);
+
+/** Prints what differs between two pioneer indexes, book by book. */
+const compareIndexes = Effect.fn('tiesEval.compareIndexes')(function* (
+  old: string,
+  next: Option.Option<string>,
+) {
+  if (Option.isNone(next)) return yield* fail('--index-diff takes two files: <old.db> <new.db>');
+  const fs = yield* FileSystem.FileSystem;
+  for (const file of [old, next.value])
+    if (!(yield* fs.exists(file))) return yield* fail(`no index at ${file}`);
+  const was = openReadOnly(old);
+  const is = openReadOnly(next.value);
+  yield* Console.log(`old ${indexLine(was)} (${old})\nnew ${indexLine(is)} (${next.value})`);
+  yield* Effect.forEach(diffLines(indexDiff(was, is)), (line) => Console.log(line));
+  was.close();
+  is.close();
+});
+
 const command = Command.make(
   'ties:eval',
   {
@@ -268,11 +316,15 @@ const command = Command.make(
     source,
     out,
     review,
+    indexDiff: indexDiffFlag,
+    nextIndex,
   },
   (args) =>
     Effect.gen(function* () {
       if (args.freeze) return yield* freeze(args.source, args.out);
       if (args.lockExcludes) return yield* lockExcludes(args.out);
+      if (Option.isSome(args.indexDiff))
+        return yield* compareIndexes(args.indexDiff.value, args.nextIndex);
       const test = yield* loadTest();
       if (Option.isSome(args.review)) {
         const fs = yield* FileSystem.FileSystem;
