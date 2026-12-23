@@ -44,7 +44,8 @@ const recordOf = (entry: Entry): DrawnRecord => ({
   }),
 });
 
-const plan = braidOf(toCome, (id) =>
+/** The braid the page draws, with room under each event for the questions asked there. */
+export const plan = braidOf(toCome, (id) =>
   questionsAt(id).flatMap((asked) =>
     questions.filter((question) => question.id === asked).map((question) => question.question),
   ),

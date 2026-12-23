@@ -6,6 +6,7 @@ import { toCome } from '../data/index.ts';
 import { openingOrder, relationsOf } from '../data/to-come/order.ts';
 import { boxName, midSentence } from '../records/braid-names.ts';
 import { braidOf, ROOT, type Braid, type Link } from '../records/braid.ts';
+import { plan } from '../records/drawn.ts';
 import type { BoxAt } from '../records/drawn-types.ts';
 import type { Relation, ToComeEvent } from '../schema.ts';
 
@@ -545,26 +546,32 @@ describe('the braid of the events to come', () => {
     expect(unplaced).not.toEqual(drawing);
   });
 
-  test('lays no box on another, and leads no strand behind a box of an event not on it', () => {
-    const boxes = drawing.events.map((event) => event.box);
-    const laid = drawing.events.flatMap((a, at) =>
-      drawing.events
-        .slice(at + 1)
-        .filter((b) => overlap(a.box, b.box))
-        .map((b) => `${a.id} ${b.id}`),
-    );
-    expect(laid).toEqual([]);
-    expect(boxes.every((box) => box.x > 0 && box.x + box.w < drawing.width)).toBe(true);
-    const behind = drawing.links.flatMap((link) =>
-      drawing.events
-        .filter((event) => event.id !== link.to && event.id !== link.from)
-        .filter((event) =>
-          [...levels(link), ...bendOf(link)].some((piece) => overlap(piece, event.box)),
-        )
-        .map((event) => `${link.line} ${link.from} -> ${link.to} behind ${event.id}`),
-    );
-    expect(behind).toEqual([]);
-  });
+  test.each([
+    ['with its questions, as the page draws it', plan],
+    ['with none asked', drawing],
+  ] as const)(
+    'lays no box on another, and leads no strand behind a box of an event not on it, %s',
+    (_, on) => {
+      const boxes = on.events.map((event) => event.box);
+      const laid = on.events.flatMap((a, at) =>
+        on.events
+          .slice(at + 1)
+          .filter((b) => overlap(a.box, b.box))
+          .map((b) => `${a.id} ${b.id}`),
+      );
+      expect(laid).toEqual([]);
+      expect(boxes.every((box) => box.x > 0 && box.x + box.w < on.width)).toBe(true);
+      const behind = on.links.flatMap((link) =>
+        on.events
+          .filter((event) => event.id !== link.to && event.id !== link.from)
+          .filter((event) =>
+            [...levels(link), ...bendOf(link)].some((piece) => overlap(piece, event.box)),
+          )
+          .map((event) => `${link.line} ${link.from} -> ${link.to} behind ${event.id}`),
+      );
+      expect(behind).toEqual([]);
+    },
+  );
 
   test('gives each event a row of its own down a phone, in the order they are read', () => {
     const rows = drawing.events.map((event) => event.row);
