@@ -6,8 +6,8 @@ import { constVoid } from 'effect/Function';
 import * as TestClock from 'effect/testing/TestClock';
 
 import { clockOf, START, type Time } from './test/clock';
-import { deadline } from './test/elapsed';
-import { checkAsked, hostAsked } from './test/setup';
+import { deadline, PAUSE } from './test/elapsed';
+import { checkAsked, checkWaits, hostAsked } from './test/setup';
 import { below, random } from './test/garden-model';
 import { hostOffset, hostZone, offsetIn, restore, travel, ZONES } from './test/zone';
 
@@ -255,5 +255,16 @@ describe('the elapsed boundary', () => {
     // oxlint-disable-next-line effect/noGlobals -- a real timer establishes the next turn without consulting the logical clock.
     await new Promise((resolve) => setTimeout(resolve, 3));
     expect([none(), long()]).toEqual([true, false]);
+  });
+
+  it('fails a case whose wait past a pause ran out, once, whether or not its answer was read, and never one for a pause or a wait still in time', async () => {
+    const waits = { pause: deadline(PAUSE), missed: deadline(PAUSE + 1), met: deadline(60_000) };
+    // oxlint-disable-next-line effect/noGlobals -- a real timer is the independent oracle for this elapsed-host-time boundary.
+    await new Promise((resolve) => setTimeout(resolve, PAUSE + 5));
+    expect([waits.pause(), waits.met()]).toEqual([true, false]);
+    expect(checkWaits).not.toThrow();
+    expect([waits.missed(), waits.missed()]).toEqual([true, true]);
+    expect(checkWaits).toThrow('out of time after 51 ms:');
+    expect(checkWaits).not.toThrow();
   });
 });

@@ -27,6 +27,7 @@ import { readChapters } from '../../vite/kjv';
 import { readLexicon } from '../../vite/lexicon';
 import { readLicence } from '../../vite/licence';
 import { readPassage } from '../../vite/passage';
+import { takeMissed } from './elapsed';
 
 GlobalRegistrator.register({
   url: 'http://localhost/',
@@ -115,3 +116,15 @@ export const checkAsked = () => {
 
 /** Every case ends having asked Effect's default clock nothing. It runs after the zone's check, so a case that fails both still leaves the host in UTC. */
 afterEach(checkAsked);
+
+/** Throws when a wait of the running case ran out (`deadline`, past `PAUSE`), naming each limit: what it waited for never came, whether or not the case read its answer. */
+export const checkWaits = () => {
+  const limits = takeMissed();
+  if (limits.length === 0) return;
+  throw new Error(
+    `the case waited for what never came, out of time after ${limits.join(', ')} ms: assert what the wait is for, or wait for what the app does now`,
+  );
+};
+
+/** Every case ends with each of its waits met. */
+afterEach(checkWaits);
