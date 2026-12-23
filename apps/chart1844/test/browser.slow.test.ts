@@ -883,6 +883,41 @@ describe.each([
 
 describe.each([
   { width: 1440, height: 900 },
+  { width: 1280, height: 720 },
+  { width: 1024, height: 768 },
+] as const)('the small map in sight at $width by $height', (size) => {
+  test('names every event with a place that stands whole in view, wherever the braid is scrolled to', async () => {
+    const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=2d`);
+    await page.locator('.corner-map .map-says').first().waitFor({ timeout: 3000 });
+    const placed = toCome.filter((event) => (event.places ?? []).length > 0).map(({ id }) => id);
+    const seen = await page.locator('.braid').evaluate(async (el, ids) => {
+      const found: Array<{ readonly id: string; readonly named: boolean; readonly cut: number }> =
+        [];
+      for (let left = 0; left <= el.scrollWidth - el.clientWidth; left += el.clientWidth / 5) {
+        el.scrollLeft = left;
+        for (const _ of [1, 2]) await new Promise((done) => requestAnimationFrame(done));
+        const view = el.getBoundingClientRect();
+        const map = document.querySelector('.corner-map')?.getBoundingClientRect();
+        for (const id of ids) {
+          const box = el.querySelector(`.station-btn[data-id="${id}"]`)?.getBoundingClientRect();
+          if (!box || box.left < view.left || box.right > view.left + el.clientWidth) continue;
+          const named =
+            document.querySelector(`.corner-map .map-says[data-event="${id}"]`) !== null;
+          found.push({ id, named, cut: Math.max(0, (map?.height ?? 0) - innerHeight) });
+        }
+      }
+      return found;
+    }, placed);
+    expect([...new Set(seen.map(({ id }) => id))].toSorted()).toEqual(placed.toSorted());
+    expect(seen.filter(({ named, cut }) => !named || cut > 0)).toEqual([]);
+    await context.close();
+  });
+});
+
+describe.each([
+  { width: 1440, height: 900 },
   { width: 390, height: 844 },
 ] as const)('the focus after the reader closes at $width by $height', (size) => {
   test('goes back to the event that opened it, so Enter opens it again', async () => {

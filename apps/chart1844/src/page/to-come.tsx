@@ -9,9 +9,6 @@ import { pastTheRule } from './records.ts';
 
 const { braid } = drawn;
 
-/** Where the reader looks along the braid, as a share of what is shown of it, from its start to its end, and how far to each side of it an event is in view. */
-const LOOKS = { from: 0.7, to: 0.9, reach: 230 } as const;
-
 /** Where each strand runs down a phone, across the rail, and where they meet. */
 const RAIL = { heaven: 6, church: 18, world: 30, satan: 42 } as const;
 const MEET = 24;
@@ -230,13 +227,11 @@ export const Procession = (props: {
   readonly open: string;
   readonly read: (id: string) => void;
 }) => {
-  const [looks, setLooks] = createSignal(0);
+  const [view, setView] = createSignal({ from: 0, to: 0 });
   const [scroller, setScroller] = createSignal(Option.none<HTMLElement>());
   const look = () => {
-    for (const el of Option.toArray(scroller())) {
-      const along = el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth);
-      setLooks(el.scrollLeft + el.clientWidth * (LOOKS.from + (LOOKS.to - LOOKS.from) * along));
-    }
+    for (const { scrollLeft: from, clientWidth: wide } of Option.toArray(scroller()))
+      setView({ from, to: from + wide });
   };
   onSettled(() => {
     look();
@@ -259,7 +254,7 @@ export const Procession = (props: {
   const inView = () =>
     Option.match(opened(), {
       onNone: () =>
-        braid.events.filter(({ box }) => Math.abs(box.x + box.w / 2 - looks()) < LOOKS.reach),
+        braid.events.filter(({ box, head }) => box.x >= view().from && box.x + head <= view().to),
       onSome: (event) => [event],
     });
   const placed = () => inView().filter((event) => event.placed);
@@ -275,13 +270,14 @@ export const Procession = (props: {
             Four strands leave the 1844 rule. They part where events run side by side and meet at
             two knots: the close of probation, and the coming of Christ. A strand from one event to
             another means before. An event with others within it is a bar beside them, and beside no
-            event that is not within it; where it ends past them is not stated. What the pioneers
-            differ on stands in red
+            event that is not within it. Where a bar runs on past the last of them, it runs to an
+            event a pioneer sets it before; where it ends with the last of them, no end is claimed
+            for it. What the pioneers differ on stands in red
             <span class="procession-across">
               , and a red dotted line joins an event to a knot they place it differently against
             </span>
-            . A strand passes a knot by where no order to it is stated, or to reach an event within
-            it.{' '}
+            . A strand passes a knot by where no order to it is stated, where the pioneers differ on
+            the order, or to reach an event within it.{' '}
             <span class="procession-down">
               Down the page the events stand in the order they are read. A dot marks the strands an
               event is on, and a bar at the side, broken where an event is not within it, the events

@@ -48,7 +48,7 @@ export interface Placed {
   readonly lines: ReadonlyArray<LineId>;
   /** The events the pioneers place differently against it, a knot first. */
   readonly differs: ReadonlyArray<string>;
-  /** Whether it is a bar: beside the events the bearings have within it, as far as they reach, and beside no other. */
+  /** Whether it is a bar: beside the events the bearings have within it, as far as they reach or on to an event they set it before, and beside no other. */
   readonly holds: boolean;
   /** The rows down a phone its bar stands beside, broken at each event not within it. */
   readonly runs: ReadonlyArray<RowSpan>;
@@ -386,6 +386,14 @@ const spoken = (head: string, names: ReadonlyArray<string>) =>
 /** A name inside a sentence, without what follows a colon of its own. */
 const headName = (event: ToComeEvent) => midSentence(boxName(event)).split(':')[0] ?? '';
 
+const states = (a: ToComeEvent, relation: Relation, b: ToComeEvent) =>
+  a.bearings.some((bearing) => bearing.event === b.id && bearing.relation === relation);
+
+/** Whether a bearing on either of two events sets the one before the other, and none differs. */
+const statedBefore = (order: Order, first: ToComeEvent, then: ToComeEvent) =>
+  (states(first, 'before', then) || states(then, 'after', first)) &&
+  order.before(first.id, then.id);
+
 /** The pairs of a group set at the same time, each once, told from the event that goes with the most of the others. */
 const togetherIn = (
   group: ReadonlyArray<ToComeEvent>,
@@ -412,12 +420,13 @@ const togetherIn = (
 
 /**
  * The words over a group: whether its events go together, which lie within which, each order stated
- * in it that no strand of the drawing shows, which are at the same time, and which some pioneers set at the knot itself.
+ * in it that no strand of the drawing shows, the event each bar runs on to, which are at the same time, and which some pioneers set at the knot itself.
  */
 const wordsOf = (
   group: ReadonlyArray<ToComeEvent>,
   order: Order,
   shown: (a: string, b: string) => boolean,
+  ends: ReadonlyArray<readonly [holder: string, end: ToComeEvent]>,
 ): string => {
   const pairs = group.flatMap((a, at) => group.slice(at + 1).map((b) => [a.id, b.id] as const));
   if (pairs.every(([a, b]) => order.together(a, b))) return 'At the same time.';
@@ -430,8 +439,6 @@ const wordsOf = (
       !order.within(b, a) &&
       !order.together(a, b),
   );
-  const states = (a: ToComeEvent, relation: Relation, b: ToComeEvent) =>
-    a.bearings.some((bearing) => bearing.event === b.id && bearing.relation === relation);
   const unstated = group.flatMap((a) =>
     group
       .filter((b) => states(a, 'order not stated', b) && !order.differ(a.id, b.id))
@@ -448,15 +455,20 @@ const wordsOf = (
       ),
     ];
   });
-  const earlier = group.flatMap((then) =>
+  const runsTo = (event: ToComeEvent, then: ToComeEvent) =>
+    ends.some(([holder, end]) => holder === event.id && end.id === then.id);
+  const beyond = ends
+    .filter(([holder]) => group.some((event) => event.id === holder))
+    .map(([, end]) => end)
+    .filter((end) => !group.includes(end));
+  const earlier = [...new Set([...group, ...beyond])].flatMap((then) =>
     spoken(
       `Before ${headName(then)}`,
       namesOf(
         group.filter(
           (event) =>
-            (states(event, 'before', then) || states(then, 'after', event)) &&
-            order.before(event.id, then.id) &&
-            !shown(event.id, then.id),
+            runsTo(event, then) ||
+            (group.includes(then) && statedBefore(order, event, then) && !shown(event.id, then.id)),
         ),
       ),
     ),
@@ -575,7 +587,8 @@ const rowOfCard = (card: Card): Row => ({
 /**
  * The rows of a stage. An event the pioneers place both ways against the knot stands above it, clear of the
  * knot's own boxes; those that hold others come next, in the order they open; the rest stand by their strands
- * from heaven down, about the knots' level and no higher than `highest`; and a strand that
+ * from heaven down, about the knots' level and no higher than `highest`, but any bar that runs on out of the stage
+ * clear above the strands that lead into a knot; and a strand that
  * does not join the knot goes under all that hangs from it.
  */
 const rowsOf = (
@@ -584,6 +597,7 @@ const rowsOf = (
   passing: ReadonlyArray<LineId>,
   words: number,
   highest: number,
+  runners: ReadonlySet<string>,
 ): Rows => {
   const spare = Option.match(tie, {
     onNone: () => ({ up: 0, down: 0 }),
@@ -612,7 +626,15 @@ const rowsOf = (
     ...inner.slice(first),
   ];
   const tall = (rows: ReadonlyArray<Row>) => sum(rows.map((row) => row.height + ROW_GAP)) - ROW_GAP;
-  const bodyTop = Math.max(highest, -Math.max(tall(body) / 2, spare.up * Math.min(1, over.length)));
+  const runDown = greatest(
+    body.map(
+      (row, at) => [0, tall(body.slice(0, at + 1)) + KNOT_HALF][Number(runners.has(row.key))] ?? 0,
+    ),
+  );
+  const bodyTop = Math.max(
+    highest,
+    -Math.max(tall(body) / 2, spare.up * Math.min(1, over.length), runDown),
+  );
   const top = bodyTop - (tall(upper) + ROW_GAP) * Math.min(1, upper.length);
   const at = new Map<string, number>();
   const lay = (rows: ReadonlyArray<Row>, from: number) =>
@@ -672,6 +694,8 @@ interface Plan {
   readonly boxes: ReadonlyMap<string, BoxAt>;
   /** The holders drawn as bars. */
   readonly bars: ReadonlySet<string>;
+  /** Each bar that runs on past the events within it, with the event it runs to. */
+  readonly ends: ReadonlyArray<readonly [holder: string, end: ToComeEvent]>;
   readonly detours: ReadonlyMap<Part, ReadonlyArray<LineId>>;
   readonly level: (part: Part) => number;
   readonly rootY: (line: LineId) => number;
@@ -898,8 +922,9 @@ const shownBy =
 
 /**
  * Where each stage's rows and each knot's boxes stand, once the level of each part is known, and which
- * holders are bars. A bar runs to the end of the furthest event within it, which is the knot for one
- * that some pioneers set at the knot; a holder that could not run so far beside those alone has none.
+ * holders are bars. A bar runs to the end of the furthest event within it, and on to the nearest event past
+ * that which a bearing sets its holder before, where nothing outside it stands on the way: `ends` is that event for
+ * each bar that runs on. A holder that could not run as far as the events within it beside those alone has no bar.
  */
 const boxesOf = (
   across: ReadonlyArray<Across>,
@@ -936,30 +961,34 @@ const boxesOf = (
   }
   const boxAt = (id: string) => boxes.get(id) ?? { x: 0, y: 0, w: 0, h: 0 };
   const placed = across.flatMap(({ part }) => cardsIn(part).map((card) => ({ part, card })));
-  const reachOf = (id: string) => {
-    const knot = placed.flatMap(({ part, card }) => {
-      if (card.id !== id || !isOver(part, card)) return [];
-      return across.flatMap(({ part: tie }) => {
-        if (tie.kind === 'stage' || tie.group !== part.group) return [];
-        return [boxAt(tie.card.id).x];
-      });
-    });
-    return knot[0] ?? boxAt(id).x + boxAt(id).w;
-  };
+  const farEnd = (id: string) => boxAt(id).x + boxAt(id).w;
   const bars = placed.flatMap(({ card }) => {
     const box = boxAt(card.id);
-    const end = greatest(card.holds.map(reachOf));
-    const beside = placed.filter(({ card: { id } }) => {
-      const { x, w } = boxAt(id);
-      return id !== card.id && x < end && x + w > box.x;
-    });
-    const claims = beside.every(({ card: { id } }) => order.inside(id, card.id));
-    return [[card.id, { ...box, w: Math.max(box.w, end - box.x) }] as const].filter(
-      () => card.holds.length > 0 && claims,
+    const claims = (to: number) =>
+      placed.every(
+        ({ card: { id } }) =>
+          id === card.id || boxAt(id).x >= to || farEnd(id) <= box.x || order.inside(id, card.id),
+      );
+    const last = Math.max(farEnd(card.id), greatest(card.holds.map(farEnd)));
+    if (card.holds.length === 0 || !claims(last)) return [];
+    const end = Option.filter(
+      Arr.head(
+        placed
+          .map((each) => each.card.event)
+          .filter((event) => statedBefore(order, card.event, event) && boxAt(event.id).x > last)
+          .toSorted((a, b) => boxAt(a.id).x - boxAt(b.id).x),
+      ),
+      (event) => claims(boxAt(event.id).x),
     );
+    const to = Option.match(end, { onNone: () => last, onSome: (event) => boxAt(event.id).x });
+    return [{ id: card.id, box: { ...box, w: to - box.x }, end }];
   });
-  for (const [id, bar] of bars) boxes.set(id, bar);
-  return { boxes, bars: new Set(bars.map(([id]) => id)) };
+  for (const bar of bars) boxes.set(bar.id, bar.box);
+  return {
+    boxes,
+    bars: new Set(bars.map(({ id }) => id)),
+    ends: bars.flatMap(({ id, end }) => Option.toArray(end).map((event) => [id, event] as const)),
+  };
 };
 
 /**
@@ -1030,11 +1059,12 @@ export const braidOf = (
     rootY: (line) => rootsAt(level) + (rankOf(line) - 1.5) * ROOTS_APART,
   });
   const linksOf = (plan: Plan) => STRANDS.flatMap(({ line }) => strandOf(plan, line));
-  const shown = shownBy(parts, linksOf(lead(new Map(), () => 0)));
+  const sketch = lead(new Map(), () => 0);
+  const shown = shownBy(parts, linksOf(sketch));
   const words = new Map(
     groups
       .filter((group) => group.length > 1)
-      .map((group) => [group, wordsOf(membersOf(group), order, shown)] as const),
+      .map((group) => [group, wordsOf(membersOf(group), order, shown, sketch.ends)] as const),
   );
   const wordsHeight = (group: ReadonlyArray<string>) =>
     Option.match(Option.fromUndefinedOr(words.get(group)), {
@@ -1056,7 +1086,14 @@ export const braidOf = (
       return [
         [
           part,
-          rowsOf(part, leadsToTie(part), passingAt(part), wordsOver(part), highestOf(part)),
+          rowsOf(
+            part,
+            leadsToTie(part),
+            passingAt(part),
+            wordsOver(part),
+            highestOf(part),
+            new Set(sketch.ends.map(([holder]) => holder)),
+          ),
         ] as const,
       ];
     }),

@@ -139,6 +139,86 @@ const falseClaims = (events: ReadonlyArray<ToComeEvent>) => {
   });
 };
 
+/**
+ * Where each bar ends: with the last event within it, or at the event it runs on to. That one is named only
+ * where a bearing sets the holder before it, and the sentences over the holder's frame say so.
+ */
+const endsOf = (events: ReadonlyArray<ToComeEvent>): Readonly<Record<string, string>> => {
+  const on = drawnOf(events);
+  const { isWithin } = readerOf(events);
+  const stated = openingOrder(events);
+  const bears = (first: string, then: string) =>
+    events.some(({ id, bearings }) =>
+      bearings.some(
+        ({ event, relation }) =>
+          (id === first && event === then && relation === 'before') ||
+          (id === then && event === first && relation === 'after'),
+      ),
+    );
+  const farEnd = ({ box }: { readonly box: BoxAt }) => box.x + box.w;
+  return Object.fromEntries(
+    on.events
+      .filter((event) => event.holds)
+      .map((bar) => {
+        const held = on.events.filter((event) => isWithin(event.id, bar.id));
+        if (farEnd(bar) === Math.max(...held.map(farEnd))) return [bar.id, 'the last within it'];
+        const end = on.events.find(
+          ({ id, box }) =>
+            box.x === farEnd(bar) &&
+            bears(bar.id, id) &&
+            !stated.differ(bar.id, id) &&
+            sentencesOver(bar.id, on).some((sentence) => {
+              const [head = '', names = ''] = sentence.split(': ');
+              return (
+                head === `Before ${shortName(id)}` && names.split('; ').includes(shortName(bar.id))
+              );
+            }),
+        );
+        return [bar.id, end?.id ?? 'nowhere the bearings give'];
+      }),
+  );
+};
+
+/** Why a strand passes a knot by, from the bearings: the reasons the section's introduction gives. */
+const passesOf = (events: ReadonlyArray<ToComeEvent>) => {
+  const on = drawnOf(events);
+  const stated = openingOrder(events);
+  const { isWithin } = readerOf(events);
+  const isOpen = (id: string, knot: string) =>
+    id !== ROOT &&
+    id !== knot &&
+    !stated.opensFirst(id, knot) &&
+    !stated.opensFirst(knot, id) &&
+    !stated.differ(id, knot) &&
+    !stated.together(id, knot);
+  const linesOf = (line: string) =>
+    on.events.filter((event) => event.lines.some((each) => each === line)).map(({ id }) => id);
+  const reachOf = ({ to, x1 }: Link) =>
+    Math.max(x1, ...on.events.filter(({ id }) => id === to).map(({ box }) => box.x + box.w));
+  return on.knots.flatMap(({ event: knot, x, joins }) =>
+    on.links
+      .filter((link) => link.x0 < x && reachOf(link) > x && ![link.from, link.to].includes(knot))
+      .flatMap((link) => {
+        const onward = on.links.filter(
+          (each) => each.line === link.line && each.from === link.from && each.x0 >= link.x1,
+        );
+        const reached = [link, ...onward].filter((each) => each.to !== each.from);
+        return reached.map(({ from, to, line }) => {
+          const unordered =
+            [from, to].some((id) => isOpen(id, knot)) ||
+            (!joins.includes(line) && linesOf(line).some((id) => isOpen(id, knot)));
+          const reasons = {
+            'no order stated': unordered,
+            'the pioneers differ': stated.differ(from, knot),
+            'an event within it': isWithin(to, knot),
+          };
+          const why = Object.entries(reasons).find(([, holds]) => holds)?.[0] ?? 'none';
+          return { strand: `${line}: ${from} to ${to} past ${knot}`, why };
+        });
+      }),
+  );
+};
+
 const DISPUTED = [
   ['voice-of-god', 'sixth-plague'],
   ['fire-destroys-wicked', 'great-white-throne'],
@@ -161,6 +241,18 @@ const levels = ({ x0, y0, x1, y1, bend: [from, to] }: Link): ReadonlyArray<BoxAt
   { x: x0, y: y0, w: from - x0, h: 1 },
   { x: to, y: y1, w: x1 - to, h: 1 },
 ];
+
+/** The bend of a strand's run between its level stretches, as boxes a pixel high along the curve it is drawn in. */
+const bendOf = ({ y0, y1, bend: [from, to] }: Link): ReadonlyArray<BoxAt> =>
+  Array.from({ length: 41 }, (_, at) => {
+    const t = at / 40;
+    return {
+      x: from + (to - from) * (1.5 * t * (1 - t) + t ** 3),
+      y: y0 + (y1 - y0) * (3 * t ** 2 - 2 * t ** 3),
+      w: 1,
+      h: 1,
+    };
+  });
 
 describe('the braid of the events to come', () => {
   test('draws every event once, read in the order the data gives', () => {
@@ -265,27 +357,45 @@ describe('the braid of the events to come', () => {
     },
   );
 
-  test('gives a holder no bar, only its words, where the bar could not run clear of an event after it', () => {
-    const [king, judgment] = ['king-of-the-north', 'investigative-judgment'] as const;
-    const events = reset(king, judgment, 'after');
+  test('gives a holder no bar, only its words, where the bar could not run clear to an event within it', () => {
+    const [law, judgment] = ['sunday-law', 'investigative-judgment'] as const;
+    const events = reset(law, CLOSE, 'after');
     const told = drawnOf(events);
     expect(falseClaims(events)).toEqual([]);
     expect([placed(judgment, told).holds, placed(judgment, told).runs]).toEqual([false, []]);
     expect(saidWithin(SEALING, judgment, told)).toBe(true);
-    expect(saidWithin(king, judgment, told)).toBe(false);
+    expect(saidWithin(law, judgment, told)).toBe(true);
   });
 
-  test('runs a holder on only as far as the events within it reach, the judgment to the knot', () => {
-    const { isWithin } = readerOf(toCome);
-    const endOf = (id: string) => placed(id).box.x + placed(id).box.w;
-    const judgment = 'investigative-judgment';
-    for (const holder of drawing.events.filter((event) => event.holds && event.id !== judgment)) {
-      const held = drawing.events.filter((event) => isWithin(event.id, holder.id));
-      expect(endOf(holder.id)).toBe(Math.max(...held.map((event) => endOf(event.id))));
-    }
-    expect(endOf(judgment)).toBe(placed(CLOSE).box.x);
-    expect(placed(judgment).runs.at(-1)?.to).toBe(placed(CLOSE).row - 1);
+  test('ends a bar with the last event within it, or at an event a bearing sets its holder before, and says so', () => {
+    expect(endsOf(toCome)).toEqual({
+      'investigative-judgment': CLOSE,
+      'time-of-trouble': 'the last within it',
+      'seven-last-plagues': 'the last within it',
+      'voice-of-god': ADVENT,
+      [ADVENT]: 'the last within it',
+      'earth-desolate': 'the last within it',
+    });
+    const down = placed('investigative-judgment').runs.at(-1)?.to;
+    expect(down).toBe(placed(CLOSE).row - 1);
   });
+
+  test.each([
+    ['investigative-judgment', CLOSE],
+    ['voice-of-god', ADVENT],
+  ] as const)(
+    'ends the bar of %s with the last event within it once no bearing sets it before %s, and says no more of it',
+    (holder, end) => {
+      const events = without(holder, end);
+      const told = drawnOf(events);
+      const sentence = `Before ${shortName(end)}: ${shortName(holder)}`;
+      expect(sentencesOver(holder)).toContain(sentence);
+      expect(sentencesOver(holder, told)).not.toContain(sentence);
+      expect(endsOf(events)[holder]).toBe('the last within it');
+      expect(placed(holder, told).box.w).toBeLessThan(placed(holder).box.w);
+      expect(falseClaims(events)).toEqual([]);
+    },
+  );
 
   test.each(WITHIN)(
     'draws %s after %s with a strand, and no longer within it, once a bearing says so',
@@ -395,6 +505,16 @@ describe('the braid of the events to come', () => {
     }
   });
 
+  test('leads a strand past a knot only for one of three reasons the bearings give', () => {
+    const passes = passesOf(toCome);
+    expect(passes.filter(({ why }) => why === 'none')).toEqual([]);
+    expect([...new Set(passes.map(({ why }) => why))].toSorted()).toEqual([
+      'an event within it',
+      'no order stated',
+      'the pioneers differ',
+    ]);
+  });
+
   test('ties two knots, the close of probation and the advent, and passes the first with Satan’s strand', () => {
     expect(drawing.knots.map((knot) => knot.event)).toEqual([CLOSE, ADVENT]);
     expect(drawing.knots.map((knot) => knot.joins)).toEqual([
@@ -438,7 +558,9 @@ describe('the braid of the events to come', () => {
     const behind = drawing.links.flatMap((link) =>
       drawing.events
         .filter((event) => event.id !== link.to && event.id !== link.from)
-        .filter((event) => levels(link).some((level) => overlap(level, event.box)))
+        .filter((event) =>
+          [...levels(link), ...bendOf(link)].some((piece) => overlap(piece, event.box)),
+        )
         .map((event) => `${link.line} ${link.from} -> ${link.to} behind ${event.id}`),
     );
     expect(behind).toEqual([]);
