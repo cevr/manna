@@ -33,7 +33,17 @@ const cloneArgs = (from: string, to: string): readonly string[] => {
   return ['--reflink=auto', from, to];
 };
 
-/** A copy-on-write clone of an installed corpus file, made once; the original is only read. */
+/** A mark of an installed file as it stands, by its size and the time it was last written: a copy
+ *  or an index named by it is never read once the corpus has changed. */
+const markOf = Effect.fn('tiesEval.markOf')(function* (file: string) {
+  const fs = yield* FileSystem.FileSystem;
+  if (!(yield* fs.exists(file))) return yield* fail(`${file} is not installed`);
+  const { size, mtime } = yield* fs.stat(file);
+  const written = Option.match(mtime, { onNone: () => 0, onSome: (at) => at.getTime() });
+  return Bun.hash(`${size} ${written}`).toString(16);
+});
+
+/** A copy-on-write clone of an installed file, made once; the original is only read. */
 const cloned = Effect.fn('tiesEval.cloned')(function* (from: string, to: string) {
   const fs = yield* FileSystem.FileSystem;
   if (yield* fs.exists(to)) return to;
@@ -91,22 +101,67 @@ const listDigest = () =>
       .join('\n'),
   ).toString(16);
 
-/** Clones the corpora into the cache and builds the scratch word indexes once. */
+/** The files of the cache, each named by the corpus it is a copy of or made from. */
+const cacheFiles = Effect.gen(function* () {
+  const path = yield* Path.Path;
+  const home = yield* Config.String('HOME');
+  const bibleHome = path.join(home, '.bible');
+  const cache = path.join(home, '.cache', 'manna', 'ties-eval');
+  const bible = yield* markOf(path.join(bibleHome, 'bible.db'));
+  const egw = yield* markOf(path.join(bibleHome, 'egw-paragraphs.db'));
+  return {
+    bibleHome,
+    cache,
+    bible: path.join(cache, `bible-${bible}.db`),
+    egw: path.join(cache, `egw-${egw}.db`),
+    search: path.join(cache, `egw-search-${egw}.db`),
+    verses: path.join(cache, `verses-${bible}.db`),
+    pioneer: (list: string) => path.join(cache, `pioneer-${egw}-${list}.db`),
+    find: path.join(cache, `find-${egw}`),
+  };
+});
+
+const countIn = (db: Database, sql: string): number =>
+  db.query<{ readonly n: number }, []>(sql).get()?.n ?? 0;
+
+/** The corpus a run reads, as a line: its books, its link rows, and whether each book the pioneer
+ *  list marks local is in it. */
+const corpusLine = (db: Database): string => {
+  const held = new Set(
+    db
+      .query<{ readonly id: number }, []>('SELECT book_id AS id FROM books')
+      .all()
+      .map((row) => row.id),
+  );
+  const local = pioneerLine()
+    .books.filter((book) => book.local)
+    .map((book) => `${book.code} ${['absent', 'present'][Number(held.has(book.id))]}`);
+  return `corpus: ${held.size} books, ${countIn(db, 'SELECT count(*) AS n FROM paragraph_bible_refs')} link rows, ${local.join(', ')}`;
+};
+
+/** A pioneer index's counts, as a line. */
+export const indexLine = (db: Database): string =>
+  `pioneer index: ${countIn(db, 'SELECT count(*) AS n FROM paras')} paragraphs, ${countIn(db, "SELECT count(*) AS n FROM books WHERE verdict = 'kept'")} kept books, ${countIn(db, 'SELECT count(*) AS n FROM refs')} citations`;
+
+/** Clones the corpora into the cache, builds the scratch word indexes once for each corpus and
+ *  list, and prints which corpus and index the run reads. The find leg's build starts from the
+ *  installed verse index, whose vectors take minutes to make and which its own stamp checks. */
 export const prepare = Effect.fn('tiesEval.prepare')(function* () {
   const path = yield* Path.Path;
   const fs = yield* FileSystem.FileSystem;
-  const home = yield* Config.String('HOME');
-  const cache = path.join(home, '.cache', 'manna', 'ties-eval');
+  const files = yield* cacheFiles;
+  const { bibleHome, cache } = files;
   yield* fs.makeDirectory(cache, { recursive: true });
-  const bibleHome = path.join(home, '.bible');
-  const bible = yield* cloned(path.join(bibleHome, 'bible.db'), path.join(cache, 'bible.db'));
-  const egw = yield* cloned(path.join(bibleHome, 'egw-paragraphs.db'), path.join(cache, 'egw.db'));
-  const search = yield* cloned(
-    path.join(bibleHome, 'egw-paragraphs.db'),
-    path.join(cache, 'egw-search.db'),
-  );
+  const embedded = path.join(bibleHome, 'find-verses.db');
+  if (yield* fs.exists(embedded)) {
+    yield* fs.makeDirectory(files.find, { recursive: true });
+    yield* cloned(embedded, path.join(files.find, 'find-verses.db'));
+  }
+  const bible = yield* cloned(path.join(bibleHome, 'bible.db'), files.bible);
+  const egw = yield* cloned(path.join(bibleHome, 'egw-paragraphs.db'), files.egw);
+  const search = yield* cloned(path.join(bibleHome, 'egw-paragraphs.db'), files.search);
   const index = yield* cloned(path.join(bibleHome, 'vectors.bvi'), path.join(cache, 'vectors.bvi'));
-  const verses = yield* built(path.join(cache, 'verses.db'), 'the stemmed verse index', (db) => {
+  const verses = yield* built(files.verses, 'the stemmed verse index', (db) => {
     const source = openReadOnly(bible);
     const count = buildVerses(source, db);
     source.close();
@@ -114,10 +169,11 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
   });
   const corpus = openReadOnly(egw);
   const mismatch = listMismatch(corpus);
+  const corpusRead = corpusLine(corpus);
   corpus.close();
   if (Option.isSome(mismatch)) return yield* fail(mismatch.value);
   const pioneer = yield* built(
-    path.join(cache, `pioneer-${listDigest()}.db`),
+    files.pioneer(listDigest()),
     'the pioneer co-citation index',
     (db) => {
       const source = openReadOnly(egw);
@@ -130,23 +186,23 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
         .join(', ')}`;
     },
   );
+  const opened = openReadOnly(pioneer);
+  yield* Console.log(`${corpusRead} (${egw})\n${indexLine(opened)} (${pioneer})`);
+  opened.close();
   return { cache, bible, egw, search, index, verses, pioneer, bibleHome } satisfies Scratch;
 });
 
-/** Where the find leg's shipped build writes (`BIBLE_DATA_DIR`, else the cache's `find`) and what
- *  it reads: the corpus clones `prepare` makes and the current model in `~/.bible/models`. */
+/** Where the find leg's shipped build writes (`BIBLE_DATA_DIR`, else the cache's find folder of
+ *  this corpus) and what it reads: the corpus clones `prepare` makes and the current model in `~/.bible/models`. */
 export const findScratch = Effect.gen(function* () {
   const path = yield* Path.Path;
-  const home = yield* Config.String('HOME');
-  const cache = path.join(home, '.cache', 'manna', 'ties-eval');
-  const dir = yield* Config.String('BIBLE_DATA_DIR').pipe(
-    Config.withDefault(path.join(cache, 'find')),
-  );
+  const files = yield* cacheFiles;
+  const dir = yield* Config.String('BIBLE_DATA_DIR').pipe(Config.withDefault(files.find));
   return {
     dir,
-    bible: path.join(cache, 'bible.db'),
-    writings: path.join(cache, 'egw.db'),
-    models: path.join(home, '.bible', 'models'),
+    bible: files.bible,
+    writings: files.egw,
+    models: path.join(files.bibleHome, 'models'),
   } satisfies FindPaths;
 });
 

@@ -1127,6 +1127,25 @@ const rowToParagraph = (row: ParagraphRow) =>
       }),
   });
 
+/** The one-row table naming the link rows' present state: a random value `markLinks` renews, no
+ *  row while no writer has marked them. A reader that keeps something made from the link rows
+ *  (`manna find`'s pioneer index) compares it instead of reading 1.6 million rows. An install
+ *  needs no mark: it writes the book's `sync_status` row in the same transaction. */
+const ensureLinkRevision = (sql: SqlClient.SqlClient) =>
+  sql.unsafe(`
+    CREATE TABLE IF NOT EXISTS link_revision (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      value TEXT NOT NULL
+    )
+  `);
+
+/** Renews `link_revision`; run in the transaction that writes the link rows. */
+const markLinks = (sql: SqlClient.SqlClient) =>
+  Effect.andThen(
+    ensureLinkRevision(sql),
+    sql`INSERT OR REPLACE INTO link_revision (id, value) VALUES (1, lower(hex(randomblob(16))))`,
+  );
+
 /** The paragraph database's schema, created or migrated in place.
  *
  *  Idempotent, and run by every host that writes: the CLI, the sync and the
@@ -1226,6 +1245,7 @@ const ensureParagraphSchema = (sql: SqlClient.SqlClient): Effect.Effect<void, Sq
     yield* sql.unsafe(
       `CREATE INDEX IF NOT EXISTS idx_pbr_bible ON paragraph_bible_refs(bible_book, bible_chapter, bible_verse)`,
     );
+    yield* ensureLinkRevision(sql);
 
     yield* sql.unsafe(`
       CREATE VIRTUAL TABLE IF NOT EXISTS paragraphs_fts USING fts5(
@@ -2327,7 +2347,7 @@ export class EGWParagraphDatabase extends Context.Service<
           );
         };
 
-        const storeBibleRef = (
+        const insertBibleRef = (
           bookId: number,
           refCode: string,
           bibleBook: number,
@@ -2339,6 +2359,11 @@ export class EGWParagraphDatabase extends Context.Service<
           (para_book_id, para_ref_code, bible_book, bible_chapter, bible_verse)
           VALUES (${bookId}, ${refCode}, ${bibleBook}, ${bibleChapter}, ${Option.getOrNull(bibleVerse)})
         `.pipe(Effect.asVoid);
+
+        const storeBibleRef = (...ref: Parameters<typeof insertBibleRef>) =>
+          sql.withTransaction(
+            Effect.andThen(insertBibleRef(...ref), Effect.asVoid(markLinks(sql))),
+          );
 
         const storeBibleRefsBatch = (
           refs: readonly {
@@ -2353,7 +2378,7 @@ export class EGWParagraphDatabase extends Context.Service<
           return sql.withTransaction(
             Effect.gen(function* () {
               for (const ref of refs) {
-                yield* storeBibleRef(
+                yield* insertBibleRef(
                   ref.bookId,
                   ref.refCode,
                   ref.bibleBook,
@@ -2361,6 +2386,7 @@ export class EGWParagraphDatabase extends Context.Service<
                   ref.bibleVerse,
                 );
               }
+              yield* markLinks(sql);
               return refs.length;
             }),
           );
@@ -2519,7 +2545,7 @@ export class EGWParagraphDatabase extends Context.Service<
               Effect.gen(function* () {
                 yield* sql`DELETE FROM paragraph_bible_refs WHERE para_book_id = ${book.book_id}`;
                 for (const link of links) {
-                  yield* storeBibleRef(
+                  yield* insertBibleRef(
                     link.bookId,
                     link.refCode,
                     link.bibleBook,
@@ -2527,6 +2553,7 @@ export class EGWParagraphDatabase extends Context.Service<
                     link.bibleVerse,
                   );
                 }
+                yield* markLinks(sql);
               }),
             );
             return { paragraphs: rows.length, links: links.length, waiting: reader.waiting() };
