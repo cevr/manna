@@ -13,7 +13,9 @@ a skill line. By class:
 - `lint:<rule>, proof `file` `name``: a deterministic rule, an oxlint rule on
   at error in `.oxlintrc.json` (a JSON rule, or the `film` plugin's), and the
   test or fixture that shows it red (a fixture marks its line `RED <rule>`).
-- `judged:<rule>, corpus `file``: a judged rule (`judged/<rule>`), when its
+- `judged:<rule>, corpus `file`, off since <YYYY-MM-DD> by the owner's word`:
+  a judged rule (`judged/<rule>`), which `bun run lint:judged` alone runs, by
+  hand, so the check wants the mark and counts the guard as off; when its
   measured precision on its labelled corpus lets it gate. The corpus decides:
   a judged rule that only warns guards nothing, and its lesson is a skill line.
 - `skill: <why no code can hold it>. Carried by `file`: "<the line>"`: a line

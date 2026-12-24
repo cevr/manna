@@ -3814,7 +3814,7 @@ a commit hash, each outside a quoted literal and a URL. History told in words
 gate (`bun run gate`: oxlint's deterministic rules, the lessons ledger's
 check and the unit tests) finds it the next time: a mistake a syntax tree shows is a deterministic rule; one
 a small fast test shows is a unit test; one only a reader can see is a
-judged rule with its labelled corpus, run by `bun run test:slow`; one of
+judged rule with its labelled corpus, run by hand (`bun run lint:judged`); one of
 taste or process that no item shows is a line in a skill. A mistake with no
 cheap check gets none: its review finding is classed `none`, and the ledger
 needs no entry for it. A new entry goes in its own file,
@@ -3841,7 +3841,7 @@ selector (which items it reads), the subject, the classify instructions and
 criteria, the label that reports, a threshold and a message;
 `settings.judged` names the model by its exact id (`jev-1.13.0`), whose
 measurements set the thresholds, and where the answers are kept. Its
-severity is its gate: `warn` reports, `error` fails the lint, `off` judges
+severity is its gate: `warn` reports, `error` fails `bun run lint:judged`, `off` judges
 nothing. The rules are `historyComment` (the history a doc comment or a
 tool directive tells), `testOracle` (a test whose oracle is its code),
 `silentDrop` (a function that drops what it cannot handle unsaid), all at
@@ -3854,9 +3854,11 @@ in `.oxlintrc.json` (at `warn`), add its id to `RULE_IDS` in
 `packages/scripts/lint/judged.ts` (the plugin defines each rule by name, and
 `packages/scripts/src/judged/config.test.ts` holds the two lists equal, an entry at `off` too), write its labelled
 corpus in `packages/scripts/src/judged/fixtures/`, and measure it. `bun run
-lint` (and so `bun run test:slow`; the gate's lint leaves the judged rules
-out) runs the runner (`packages/scripts/src/lint-judged.ts`,
-`bun run lint:judged`) first and oxlint after it. The runner reads every item
+lint:judged` (`packages/scripts/src/lint-judged.sh`), by hand, is the one
+command that runs them: `bun run lint`, the gate, `bun run test:slow` and the
+pre-commit neither ask the model nor read its answers. It runs the runner
+(`packages/scripts/src/lint-judged.ts`) first and oxlint after it, with
+`JUDGED_LINT` set, without which the plugin reports nothing. The runner reads every item
 of every rule in the working tree, tracked or new (git's ignored files and
 the config's `ignorePatterns` aside; a series script's Markdown in its tables
 and its `**say:**` and `**picture:**` paragraphs), and asks TypeSafe's model
@@ -3892,13 +3894,13 @@ wherever the text now lives. It asks no model, so a checkout with no store
 reports nothing. The runner
 prints, and gates on, only the findings oxlint cannot report (a Markdown
 series script, an answer the store could not keep), and one line a rule;
-`--strict` prints every finding and fails on any. A reviewer runs `bun run
-lint:review` (`packages/scripts/src/lint-review.ts`) in place of `bun run
-lint`: the same runner over a read-only store and a model that refuses, so
+`--strict` prints every finding and fails on any. `bun run
+lint:judged --review` (`packages/scripts/src/lint-review.ts`) reads the
+stored answers alone: the same runner over a read-only store and a model that refuses, so
 it reads no key, calls no host, takes no lock and writes nothing, counts the
 items the store holds no answer for as `unjudged`, and prints and gates as
-the runner does, so it fails where the lint fails on the same store (its
-oxlint runs the plugin in review mode, `JUDGED_REVIEW=1`, which reports from
+the runner does, so it fails where `lint:judged` fails on the same store (its
+oxlint runs the plugin at `JUDGED_LINT=store`, which reports from
 the store and never from a findings file). The runner never fails on its
 model or its host: no key (`TYPESAFE_API_KEY`, else the keychain item
 `typesafe-api-key` within 2 s), a part past 5 s, an account with no

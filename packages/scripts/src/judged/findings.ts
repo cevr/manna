@@ -80,11 +80,13 @@ export const makersHash = () => {
 };
 
 /**
- * The environment variable that, at `1`, runs the plugin as
- * `bun run lint:review` needs it: reporting from the store as it stands,
- * never from a findings file, which a review does not write.
+ * The environment variable that has the plugin report the kept answers, which
+ * `bun run lint:judged` alone sets: `last-run`, the checkout's last run's
+ * findings, else the store's; `store`, as `--review` needs it, the store's
+ * always, never a findings file's, which a review does not write. Unset, or
+ * at any other word, the plugin reads no answer and reports nothing.
  */
-export const REVIEW_ENV = 'JUDGED_REVIEW';
+export const LINT_ENV = 'JUDGED_LINT';
 
 /** The findings file of the checkout at `root`: `checkout` (`settings.judged.checkout`) from its root. */
 export const findingsFileOf = (root: string, checkout: string) =>

@@ -84,7 +84,10 @@ describe('the lessons ledger', () => {
             'a-plugin-lint',
             'lint:film/own-rule, proof `lint/fixtures/own.ts` `RED film/own-rule`',
           ),
-          entry('a-judged', 'judged:gates, corpus `judged/gates.json` (precision 1.00)'),
+          entry(
+            'a-judged',
+            "judged:gates, corpus `judged/gates.json` (precision 1.00), off since 2026-12-23 by the owner's word",
+          ),
           entry(
             'a-skill',
             'skill: words are content. Carried by `skills/SKILL.md`: "Say what the code does."',
@@ -156,8 +159,15 @@ describe('the lessons ledger', () => {
           entry('lint-off', 'lint:eqeqeq, proof `src/thing.ts` `refuses a thing`'),
           entry('lint-unproved', 'lint:no-console'),
           entry('lint-proof-lost', 'lint:no-console, proof `src/thing.ts` `refuses another`'),
-          entry('judged-warns', 'judged:warns, corpus `judged/warns.json`'),
-          entry('judged-other-corpus', 'judged:gates, corpus `judged/warns.json`'),
+          entry('judged-unmarked', 'judged:gates, corpus `judged/gates.json`'),
+          entry(
+            'judged-warns',
+            "judged:warns, corpus `judged/warns.json`, off since 2026-12-23 by the owner's word",
+          ),
+          entry(
+            'judged-other-corpus',
+            "judged:gates, corpus `judged/warns.json`, off since 2026-12-23 by the owner's word",
+          ),
           entry(
             'skill-reworded',
             'skill: words are content. Carried by `skills/SKILL.md`: "Say what it does."',
@@ -171,6 +181,7 @@ describe('the lessons ledger', () => {
         'lint-off: eqeqeq is not on at error in .oxlintrc.json',
         'lint-unproved: a lint guard names its rule and its proof: lint:<rule>, proof `file` `name`',
         notHeld('lint-proof-lost', 'src/thing.ts', 'refuses another'),
+        "judged-unmarked: no gate runs the judged rules: a judged guard ends with `, off since <YYYY-MM-DD> by the owner's word`",
         'judged-warns: judged/warns does not gate: a rule that warns guards nothing',
         'judged-other-corpus: judged/warns.json is not the corpus of gates',
         notHeld('skill-reworded', 'skills/SKILL.md', 'Say what it does.'),
@@ -484,7 +495,7 @@ describe("the ledger's entries kept one to a file under docs/lessons/", () => {
         yield* addOn('one', 'one-entry');
         yield* addOn('two', 'two-entry');
         expect(yield* git(root, 'merge', '-q', '--no-edit', 'one')).toBe(0);
-        expect(yield* ledgerProblems(root)).toEqual({ entries: 3, problems: [] });
+        expect(yield* ledgerProblems(root)).toEqual({ entries: 3, off: 0, problems: [] });
       }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
   );
 
@@ -500,6 +511,7 @@ describe("the ledger's entries kept one to a file under docs/lessons/", () => {
       });
       expect(yield* ledgerProblems(root)).toEqual({
         entries: 4,
+        off: 0,
         problems: [notHeld('lost', 'src/thing.ts', 'unheld'), 'no-cause: no Cause'],
       });
     }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
@@ -536,7 +548,7 @@ describe("the ledger's entries kept one to a file under docs/lessons/", () => {
         'docs/lessons/.DS_Store': '\u0000\u0000\u0000\u0001Bud1',
         'docs/lessons/held.md': entry('held', 'code: `src/thing.ts` `held`'),
       });
-      expect(yield* ledgerProblems(root)).toEqual({ entries: 2, problems: [] });
+      expect(yield* ledgerProblems(root)).toEqual({ entries: 2, off: 0, problems: [] });
     }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
   );
 
@@ -607,18 +619,28 @@ describe('the ledger check, as the gate and the pre-commit run it', () => {
         'lessons code-no-file: no file src/gone.ts',
         'lessons review-uncited: a review entry cites no finding (<unit>/<review file> <id>, as F2 or m1)',
       ]);
-      expect(lines.at(-1)).toMatch(/^lessons: 3 entries, 2 problem\(s\), \d+ ms$/);
+      expect(lines.at(-1)).toMatch(
+        /^lessons: 3 entries, 0 guard\(s\) off, 2 problem\(s\), \d+ ms$/,
+      );
       expect(code).toBe(1);
     }),
   );
 
-  it.effect('prints the counts alone and exits 0 when every entry holds', () =>
-    Effect.gen(function* () {
-      const { lines, code } = yield* checkRun(entry('held', 'code: `src/thing.ts` `held`'));
-      expect(lines).toEqual([
-        expect.stringMatching(/^lessons: 1 entries, 0 problem\(s\), \d+ ms$/),
-      ]);
-      expect(code).toBe(0);
-    }),
+  it.effect(
+    'prints the counts alone, a judged guard among them as off, and exits 0 when every entry holds',
+    () =>
+      Effect.gen(function* () {
+        const { lines, code } = yield* checkRun(
+          entry('held', 'code: `src/thing.ts` `held`'),
+          entry(
+            'off',
+            "judged:gates, corpus `judged/gates.json`, off since 2026-12-23 by the owner's word",
+          ),
+        );
+        expect(lines).toEqual([
+          expect.stringMatching(/^lessons: 2 entries, 1 guard\(s\) off, 0 problem\(s\), \d+ ms$/),
+        ]);
+        expect(code).toBe(0);
+      }),
   );
 });

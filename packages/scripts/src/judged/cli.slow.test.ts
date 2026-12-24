@@ -22,7 +22,7 @@ import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 import { lintJudged, lintReview } from './cli.js';
 import { JudgedLint, judgedLintLayer } from './config.js';
 import { judgedModel } from './model.js';
-import { Findings, REVIEW_ENV, makersHash, textHash } from './findings.js';
+import { Findings, LINT_ENV, makersHash, textHash } from './findings.js';
 import { Store, dayOf } from './store.js';
 import { env, missing, missingBeside, typesafeHttp } from './testing.js';
 import { TEST_GIT } from '../testing.js';
@@ -34,12 +34,14 @@ const SPAWNS_MS = 30_000;
 
 const PLUGIN = new URL('../../lint/judged.ts', import.meta.url).pathname;
 const OXLINT = new URL('../../../../node_modules/.bin/oxlint', import.meta.url).pathname;
-const ROOT_PACKAGE = new URL('../../../../package.json', import.meta.url).pathname;
+/** The script `bun run lint:judged` runs. */
+const COMMAND = new URL('../lint-judged.sh', import.meta.url).pathname;
 
-/** A package.json, as far as its scripts. */
-const Scripts = Schema.fromJsonString(
-  Schema.Struct({ scripts: Schema.Record(Schema.String, Schema.String) }),
-);
+/** The lines of `bun run lint:judged`'s script, each trimmed. */
+const commandLines = Effect.gen(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  return (yield* fs.readFileString(COMMAND)).split('\n').map((line) => line.trim());
+});
 
 /** Runs `command args` in `cwd`; answers its exit code, stdout and stderr. */
 const run = (
@@ -277,13 +279,8 @@ describe('the judged lint fails open', () => {
         const path = yield* Path.Path;
         const host = yield* counting;
         const dir = yield* repo;
-        const root = yield* Schema.decodeEffect(Scripts)(yield* fs.readFileString(ROOT_PACKAGE));
-        yield* fs.writeFileString(
-          path.join(dir, 'package.json'),
-          yield* Schema.encodeEffect(Scripts)({
-            scripts: { 'lint:judged': root.scripts['lint:judged'] ?? '' },
-          }),
-        );
+        const runner = (yield* commandLines).filter((line) => line.includes('/lint-judged.ts'));
+        expect(runner).toHaveLength(1);
         yield* fs.symlink(PACKAGES, path.join(dir, 'packages'));
         yield* fs.writeFileString(
           path.join(dir, '.env.development'),
@@ -294,7 +291,7 @@ describe('the judged lint fails open', () => {
             'HTTP_PROXY=http://127.0.0.1:9',
           ].join('\n'),
         );
-        const out = yield* run(dir, 'bun', ['run', 'lint:judged'], yield* keyless);
+        const out = yield* run(dir, '/bin/sh', ['-c', runner[0] ?? ''], yield* keyless);
         expect(out.code).toBe(0);
         expect(out.stdout.split('\n').at(-1)).toBe(
           '[judged] skipped rule=historyComment reason=no-key items=1',
@@ -422,13 +419,7 @@ describe('the judged lint reads the whole repo, by content', () => {
             '[judged] rule=scriptSpeech items=1 cached=1 asked=0 findings=1',
           ]);
           expect(model.requests).toHaveLength(1);
-          const lint = yield* run(dir, OXLINT, [
-            '--format',
-            'unix',
-            '-c',
-            '.oxlintrc.json',
-            'apps',
-          ]);
+          const lint = yield* oxlintIn(dir, LINTING);
           expect(lint.code).not.toBe(0);
           expect(lint.stdout).toContain(`${to}:2:`);
           expect(lint.stdout).toContain('[Error/judged(scriptSpeech)]');
@@ -692,7 +683,7 @@ const judgedState = (dir: string) =>
   });
 
 /**
- * oxlint run in `dir` over its config as the root lint scripts run it, with
+ * oxlint run in `dir` over its config as `lint:judged` runs it, with
  * `extra` in its environment beside PATH and HOME: its exit code and output.
  */
 const oxlintIn = (dir: string, extra: Record<string, string>) =>
@@ -713,14 +704,16 @@ const oxlintIn = (dir: string, extra: Record<string, string>) =>
     );
   });
 
-/** The environment `lint:review` gives its oxlint: the plugin in review mode. */
-const REVIEWING = { [REVIEW_ENV]: '1' };
+/** The environment `lint:judged` gives its oxlint: the plugin reports the last run's findings. */
+const LINTING = { [LINT_ENV]: 'last-run' };
+/** The environment `lint:judged --review` gives its oxlint: the plugin reports the store's. */
+const REVIEWING = { [LINT_ENV]: 'store' };
 
 /** A script whose one beat names a source. */
 const BREACH_SCRIPT =
   "export const script = {\n  beats: [{ id: 'a', say: 'Ellen White said, rest.' }],\n};\n";
 
-describe('the judged review (lint:review) reads the store alone', () => {
+describe('the judged review (lint:judged --review) reads the store alone', () => {
   it.live('with a key in the environment, calls no model client and runs no keychain', () =>
     withFs(
       Effect.gen(function* () {
@@ -833,13 +826,7 @@ describe('the judged review (lint:review) reads the store alone', () => {
             '[judged] rule=scriptSpeech items=1 judged=1 unjudged=0 findings=1',
           ]);
           expect(yield* fs.exists(path.join(dir, 'tmp'))).toBe(false);
-          const oxlint = yield* run(dir, OXLINT, [
-            '--format',
-            'unix',
-            '-c',
-            '.oxlintrc.json',
-            'apps',
-          ]);
+          const oxlint = yield* oxlintIn(dir, REVIEWING);
           expect(oxlint.code).not.toBe(0);
           expect(oxlint.stdout).toContain(`${file}:2:`);
           expect(oxlint.stdout).toContain('[Error/judged(scriptSpeech)]');
@@ -853,11 +840,11 @@ describe('the judged review (lint:review) reads the store alone', () => {
     () =>
       withFs(
         Effect.gen(function* () {
-          const fs = yield* FileSystem.FileSystem;
-          const root = yield* Schema.decodeEffect(Scripts)(yield* fs.readFileString(ROOT_PACKAGE));
-          expect(root.scripts['lint:review']).toContain(
-            `&& ${REVIEW_ENV}=1 bun --no-env-file packages/scripts/src/lint.ts`,
-          );
+          const reads = (yield* commandLines).filter((line) => line.startsWith(`${LINT_ENV}=`));
+          expect(reads.map((line) => line.split(' ')[0])).toEqual([
+            `${LINT_ENV}=store`,
+            `${LINT_ENV}=last-run`,
+          ]);
           const dir = yield* staleSnapshot(BREACH_SCRIPT);
           const before = yield* judgedState(dir);
           const review = yield* inReview(dir);
@@ -865,7 +852,7 @@ describe('the judged review (lint:review) reads the store alone', () => {
           expect(review.out).toEqual([
             '[judged] rule=scriptSpeech items=1 judged=1 unjudged=0 findings=1',
           ]);
-          const lint = yield* oxlintIn(dir, {});
+          const lint = yield* oxlintIn(dir, LINTING);
           expect(lint.code).toBe(0);
           const reviewed = yield* oxlintIn(dir, REVIEWING);
           expect(reviewed.code).not.toBe(0);

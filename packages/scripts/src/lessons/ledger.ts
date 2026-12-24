@@ -30,7 +30,12 @@ const entriesOf = (ledger: string): ReadonlyArray<Entry> =>
 type Claim =
   | { readonly _tag: 'Holds'; readonly file: string; readonly holds: string }
   | { readonly _tag: 'Lints'; readonly rule: string }
-  | { readonly _tag: 'Gates'; readonly rule: string; readonly corpus: string }
+  | {
+      readonly _tag: 'Gates';
+      readonly rule: string;
+      readonly corpus: string;
+      readonly off: boolean;
+    }
   | { readonly _tag: 'Unread'; readonly why: string };
 
 /** A guard's file, `dir/file.ext`, as the words in its backticks. */
@@ -51,6 +56,13 @@ const pairsOf = (text: string): ReadonlyArray<Claim> =>
 
 const unread = (why: string): ReadonlyArray<Claim> => [{ _tag: 'Unread', why }];
 
+/**
+ * The mark of a judged guard while no gate or suite runs the judged rules
+ * (`bun run lint:judged` alone does, by hand): the guard ends with it, and
+ * the check counts it as a guard that is off.
+ */
+const JUDGED_OFF = /, off since \d{4}-\d{2}-\d{2} by the owner's word$/;
+
 /** What a guard field asks of the repo, by its class. */
 const claimsOf = (guard: string): ReadonlyArray<Claim> => {
   if (guard.startsWith('lint:')) {
@@ -64,7 +76,14 @@ const claimsOf = (guard: string): ReadonlyArray<Claim> => {
     const judged = /^judged:(\w+), corpus `([^`]+)`/.exec(guard);
     if (!judged)
       return unread('a judged guard names its rule and its corpus: judged:<rule>, corpus `file`');
-    return [{ _tag: 'Gates', rule: judged[1] ?? '', corpus: judged[2] ?? '' }];
+    return [
+      {
+        _tag: 'Gates',
+        rule: judged[1] ?? '',
+        corpus: judged[2] ?? '',
+        off: JUDGED_OFF.test(guard),
+      },
+    ];
   }
   const skill = /^skill: .+? Carried by `([^`]+)`: "(.+)"$/.exec(guard);
   if (skill) return [{ _tag: 'Holds', file: skill[1] ?? '', holds: skill[2] ?? '' }];
@@ -211,6 +230,10 @@ const claimProblems = (
         `judged/${claim.rule} does not gate: a rule that warns guards nothing`,
       ),
       ...unless(
+        claim.off,
+        "no gate runs the judged rules: a judged guard ends with `, off since <YYYY-MM-DD> by the owner's word`",
+      ),
+      ...unless(
         Option.exists(
           Option.flatMap(corpus, Schema.decodeOption(Corpus)),
           (c) => c.rule === claim.rule,
@@ -311,7 +334,8 @@ const idsTwice = (entries: ReadonlyArray<Entry>): ReadonlyArray<string> => {
 
 /**
  * The ledger at `root` (`docs/lessons.md` and each entry's file under
- * `docs/lessons/`): how many entries it holds, and each problem with one (its
+ * `docs/lessons/`): how many entries it holds, how many of their
+ * guards are off (`JUDGED_OFF`), and each problem with one (its
  * fields, its file, an id given twice, or a guard the repo does not hold).
  */
 export const ledgerProblems = Effect.fn('lessons.ledgerProblems')(function* (root: string) {
@@ -335,6 +359,11 @@ export const ledgerProblems = Effect.fn('lessons.ledgerProblems')(function* (roo
   );
   return {
     entries: entries.length,
+    off: entries.filter((entry) =>
+      claimsOf(entry.fields.get('Guard') ?? '').some(
+        (claim) => claim._tag === 'Gates' && claim.off,
+      ),
+    ).length,
     problems: [
       ...pages.flatMap((page) => [...markersIn(page.file, page.text), ...pageProblems(page)]),
       ...idsTwice(entries),

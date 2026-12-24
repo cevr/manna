@@ -54,7 +54,14 @@ const laid = Effect.gen(function* () {
       ),
     ),
   );
-  return { scripts, turbo, gate, slow, lefthook, hooks, packages: packages.flat() };
+  const workflowsDir = path.join(root, '.github/workflows');
+  const workflows = yield* Effect.forEach(yield* fs.readDirectory(workflowsDir), (name) =>
+    Effect.map(fs.readFileString(path.join(workflowsDir, name)), (text) => ({
+      name: `.github/workflows/${name}`,
+      text,
+    })),
+  );
+  return { scripts, turbo, gate, slow, lefthook, hooks, workflows, packages: packages.flat() };
 }).pipe(Effect.provide(BunServices.layer));
 
 const Lefthook = Schema.Struct({ 'pre-commit': Schema.Record(Schema.String, Schema.Unknown) });
@@ -131,6 +138,20 @@ const gateSegments = (claude: string) => {
     }),
   );
 };
+
+/**
+ * What names the judge: its command, its two entry points and the script over
+ * them, its model tools, or the switch that has the lint plugin read its answers.
+ */
+const JUDGE =
+  /lint:(?:judged|review)|lint-(?:judged|review)|judged:(?:measure|quality)|src\/judged\/|JUDGED_/;
+
+/** The scripts that are the judge: `lint:judged`, and the tools that measure its model by hand. */
+const JUDGE_SCRIPTS: ReadonlySet<string> = new Set([
+  'package.json lint:judged',
+  '@manna/scripts judged:measure',
+  '@manna/scripts judged:quality',
+]);
 
 /** Whether a line takes a lock (`flock`, `lockf`). */
 const locks = (line: string) => /\b(flock|lockf)\b/.test(line) && !line.startsWith('#');
@@ -216,6 +237,41 @@ describe('the gate', () => {
           }
         }
       }).pipe(Effect.provide(BunServices.layer)),
+  );
+});
+
+describe('the judge is off', () => {
+  it.effect(
+    'no script, hook, suite or workflow but lint:judged names the judge or sets its switch',
+    () =>
+      Effect.gen(function* () {
+        const { scripts, gate, slow, hooks, workflows, packages } = yield* laid;
+        const named = (owner: string, of: Readonly<Record<string, string>>) =>
+          Object.entries(of).map(([name, text]) => ({ name: `${owner} ${name}`, text }));
+        const linesAt = (name: string, lines: ReadonlyArray<string>) =>
+          lines
+            .filter((line) => !line.trim().startsWith('#'))
+            .map((text) => ({ name: `${name}: ${text}`, text }));
+        const calls = [
+          ...named('package.json', scripts),
+          ...packages.flatMap(({ dir, manifest }) =>
+            Option.toArray(manifest).flatMap((found) => named(found.name ?? dir, found.scripts)),
+          ),
+          ...linesAt('gate.sh', gate),
+          ...linesAt('test-slow.sh', slow),
+          ...linesAt('lefthook.yml', hooks),
+          ...workflows.flatMap(({ name, text }) => linesAt(name, text.split('\n'))),
+        ];
+        expect(workflows.length).toBeGreaterThan(0);
+        expect(
+          calls
+            .filter(({ name, text }) => JUDGE.test(text) && !JUDGE_SCRIPTS.has(name))
+            .map(({ name }) => name),
+        ).toEqual([]);
+        expect(commandsOf(scripts['lint:judged'] ?? '')).toEqual([
+          ['sh', 'packages/scripts/src/lint-judged.sh'],
+        ]);
+      }),
   );
 });
 

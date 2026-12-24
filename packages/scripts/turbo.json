@@ -14,6 +14,7 @@
         "$TURBO_ROOT$/CLAUDE.md",
         "$TURBO_ROOT$/.oxlintrc.json",
         "$TURBO_ROOT$/lefthook.yml",
+        "$TURBO_ROOT$/.github/workflows/*.yml",
         "$TURBO_ROOT$/apps/*/package.json",
         "$TURBO_ROOT$/packages/*/package.json",
         "$TURBO_ROOT$/apps/*/turbo.json",
