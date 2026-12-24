@@ -382,11 +382,24 @@ const overAHymn = [
     ),
 ];
 
+/** What `typecheck:one3` says against the app, and nothing when it passes. */
+const typeErrors = Effect.gen(function* () {
+  const checking = Bun.spawn(['sh', '-c', 'exec bun run --silent typecheck:one3 2>&1'], {
+    cwd: join(import.meta.dir, '..'),
+    stdout: 'pipe',
+  });
+  const said = yield* Effect.promise(() => new Response(checking.stdout).text());
+  const code = yield* Effect.promise(() => checking.exited);
+  if (code === 0) return [];
+  return [`typecheck:one3 exits ${code}`, ...said.trim().split('\n')];
+});
+
 it.scopedLive(
   'the One 3 dev server answers every page the app declares, each live and silent in the browser, each Done leading back or home, with one React',
   () =>
     Effect.gen(function* () {
       expect(Object.keys(drawn).toSorted()).toEqual(routes);
+      expect(yield* typeErrors).toEqual([]);
 
       const before = new Set(serverBundles());
       const [server, browser] = yield* Effect.all([devServer, chrome]);
