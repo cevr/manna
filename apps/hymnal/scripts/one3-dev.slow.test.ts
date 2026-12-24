@@ -126,6 +126,10 @@ const drawn = {
 /** The console's lines a page may not write: errors, React's warnings among them, and warnings. */
 const complaints = new Set(['error', 'warning']);
 
+/** What the browser's console says of a request answered 404. */
+const saysNotFound =
+  'Failed to load resource: the server responded with a status of 404 (Not Found)';
+
 /** The server bundles under the app's `.one`, one folder for each dev server run. */
 const serverBundles = () => [
   ...new Bun.Glob('dev-ssr-*/*.mjs').scanSync({ cwd: join(app, '.one'), absolute: true }),
@@ -138,7 +142,7 @@ const reactsIn = (code: string) => [
 
 const devServer = Effect.acquireRelease(
   Effect.sync(() =>
-    Bun.spawn(['sh', '-c', 'exec "$HOME/.local/bin/one" dev --port 0'], {
+    Bun.spawn(['sh', '-c', 'exec sh ../scripts/one3-bin.sh dev --port 0'], {
       cwd: app,
       stdout: 'pipe',
       stderr: 'ignore',
@@ -168,25 +172,33 @@ const moduleOf = (url: string) => {
   return (searchParams.get('id') ?? pathname).replace(app, '');
 };
 
-/** Opens `route`'s page in a tab of its own, does `visit` in it, and tells what went wrong: what `visit` failed with, a page error, a request that failed, a complaint in the console. The page's own `status` is no fault, nor is the browser's word of it. */
+/** Opens `route`'s page in a tab of its own, does `visit` in it, and tells what went wrong: what `visit` failed with, a page error, a request that failed, a complaint in the console. A page declared a 404 may answer its own document with one, and the browser say so. */
 const faultsOf = (
   browser: Browser,
   origin: string,
-  [route, { address }]: [string, Drawn],
+  [route, { address, status }]: [string, Drawn],
   visit: (page: Page) => Effect.Effect<unknown, string>,
 ) =>
   Effect.gen(function* () {
     const page = yield* Effect.promise(() => browser.newPage());
+    page.setDefaultTimeout(8_000);
     const faults = new Set<string>();
     const fault = (said: string) => void faults.add(`${route}: ${said}`);
+    const own = (url: string) => status === 404 && url === origin + address;
     page.on('console', (said) => {
-      if (complaints.has(said.type()) && said.location().url !== origin + address)
+      const declared =
+        own(said.location().url) && said.type() === 'error' && said.text() === saysNotFound;
+      if (complaints.has(said.type()) && !declared)
         fault(`console ${said.type()} ${said.text().split('\n')[0]}`);
     });
     page.on('pageerror', (error) => fault(`page error ${error.message.split('\n')[0]}`));
     page.on('requestfailed', (request) => fault(`request failed ${moduleOf(request.url())}`));
     page.on('response', (response) => {
-      if (response.url() !== origin + address && response.status() >= 400)
+      const declared =
+        own(response.url()) &&
+        response.status() === status &&
+        response.request().resourceType() === 'document';
+      if (response.status() >= 400 && !declared)
         fault(`${response.status()} ${moduleOf(response.url())}`);
     });
     yield* visit(page).pipe(Effect.catch((said) => Effect.sync(() => fault(said))));
@@ -220,10 +232,31 @@ const landedHome = (page: Page, origin: string) =>
     if (page.url() !== `${origin}/`) return yield* Effect.fail(`Done went to ${page.url()}`);
   });
 
-/** The page opened by its address, nothing under it: `Done` puts home in its place. */
+/** A page of another site, for the app's page to be opened over. */
+const elsewhere = 'data:text/html,elsewhere';
+
+/** Fails when the browser's own Back shows the page `Done` left. */
+const neverBack = (page: Page, { address }: Drawn) =>
+  Effect.gen(function* () {
+    yield* quiet(page);
+    yield* step(() => page.goBack());
+    if (page.url().endsWith(address)) return yield* Effect.fail(`Back after Done shows ${address}`);
+  });
+
+/** The page opened by its address over another site's, nothing of the app under it: `Done` puts home in its place, at once or after the browser's Back and Forward. */
 const doneAlone = (origin: string, drawn: Drawn) => (page: Page) =>
   Effect.gen(function* () {
+    yield* step(() => page.goto(elsewhere));
     yield* opened(page, origin, drawn);
+    yield* answers(pressed(doneOn(page)), home(page));
+    yield* landedHome(page, origin);
+    yield* neverBack(page, drawn);
+    yield* step(() => page.goto(elsewhere));
+    yield* opened(page, origin, drawn);
+    yield* quiet(page);
+    yield* step(() => page.goBack());
+    yield* step(() => page.goForward());
+    yield* quiet(page);
     yield* answers(pressed(doneOn(page)), home(page));
     yield* landedHome(page, origin);
   });
@@ -235,6 +268,9 @@ const router = `(() => {
   for (let at = link[key]; at; at = at.return)
     if (at.memoizedProps?.value?.navigation?.push) return at.memoizedProps.value.navigation;
 })()`;
+
+/** Waits until the page asks for nothing more, so that leaving it cuts no request short. */
+const quiet = (page: Page) => step(() => page.waitForLoadState('networkidle'));
 
 /** A hymn far enough down home's list that only a scroll shows it. */
 const farDown = (page: Page) => page.getByRole('link', { name: /^60, / });
@@ -248,32 +284,106 @@ const placeOf = (row: Locator) =>
 
 const drawnHome: Drawn = drawn['index.tsx'];
 
-/** The page opened over home scrolled down its list: `Done` goes back to home, the list where it was, the page still ahead in the history; loaded again there, `Done` puts home in its place. */
+/** Opens `address` from the app's page shown, as its own links do. */
+const pushes = (page: Page, { address }: Drawn) =>
+  step(() => page.waitForFunction(`${router} !== undefined`)).pipe(
+    Effect.andThen(step(() => page.evaluate(`${router}.push('${address}')`))),
+    Effect.andThen(step(() => doneOn(page).waitFor({ timeout: 8_000 }))),
+  );
+
+/** The page opened over home scrolled down its list: `Done` goes back to home, the list where it was. */
 const doneOverHome = (origin: string, drawn: Drawn) => (page: Page) =>
   Effect.gen(function* () {
-    const shows = step(() => doneOn(page).waitFor({ timeout: 8_000 }));
     yield* opened(page, origin, drawnHome);
     yield* step(() => page.waitForFunction(`${router} !== undefined`));
     yield* step(() => home(page).hover());
     yield* step(() => page.mouse.wheel(0, 2_400));
     const before = yield* placeOf(farDown(page));
-    yield* step(() => page.evaluate(`${router}.push('${drawn.address}')`));
-    yield* shows;
+    yield* pushes(page, drawn);
     yield* answers(pressed(doneOn(page)), farDown(page));
     yield* landedHome(page, origin);
     const after = yield* placeOf(farDown(page));
     if (after !== before)
       return yield* Effect.fail(`home's list came back at ${after}, not ${before}`);
-    yield* step(() => page.goForward());
-    yield* shows;
-    yield* step(() => page.reload());
-    yield* shows;
-    yield* answers(pressed(doneOn(page)), home(page));
-    yield* landedHome(page, origin);
   });
 
+const hymn = '/hymns/60';
+
+const drawnHymn: Drawn = { ...drawn['hymns/[number].tsx'], address: hymn, words: '‹ Hymns' };
+
+/** Waits for the hymn to be the page shown. */
+const showsHymn = (page: Page, origin: string, when: string) =>
+  Effect.gen(function* () {
+    yield* step(() => page.getByLabel('About this hymn').waitFor({ timeout: 8_000 })).pipe(
+      Effect.mapError(() => `Done ${when} went to ${page.url()}`),
+    );
+    if (page.url() !== origin + hymn)
+      return yield* Effect.fail(`Done ${when} went to ${page.url()}`);
+  });
+
+/** Opens home, a hymn over it and the page over the hymn. */
+const overHymn = (page: Page, origin: string, drawn: Drawn) =>
+  opened(page, origin, drawnHome).pipe(
+    Effect.andThen(step(() => page.waitForFunction(`${router} !== undefined`))),
+    Effect.andThen(step(() => page.evaluate(`${router}.push('${hymn}')`))),
+    Effect.andThen(showsHymn(page, origin, 'aside, the push')),
+    Effect.andThen(pushes(page, drawn)),
+    Effect.andThen(quiet(page)),
+  );
+
+const reloads = (page: Page) => step(() => page.reload()).pipe(Effect.andThen(quiet(page)));
+
+/** Presses `Done` until the browser leaves the page, which must be to the hymn. */
+const doneToHymn = (page: Page, origin: string, when: string) =>
+  answers(pressed(doneOn(page)), page.getByLabel('About this hymn')).pipe(
+    Effect.mapError(() => `Done ${when} went to ${page.url()}`),
+    Effect.andThen(showsHymn(page, origin, when)),
+  );
+
+/** The ways to a page over a hymn that is over home, from each of which `Done` goes back to the hymn and no further: pressed twice, the browser's Forward still shows the page. */
+const overAHymn = [
+  (origin: string, drawn: Drawn) => (page: Page) =>
+    overHymn(page, origin, drawn).pipe(
+      Effect.andThen(step(() => doneOn(page).dblclick())),
+      Effect.andThen(showsHymn(page, origin, 'pressed twice')),
+      Effect.andThen(step(() => page.goForward())),
+      Effect.andThen(step(() => doneOn(page).waitFor({ timeout: 8_000 }))),
+      Effect.mapError(() => `Done pressed twice went past the hymn: Forward shows ${page.url()}`),
+      Effect.andThen(doneToHymn(page, origin, 'after Forward')),
+    ),
+  (origin: string, drawn: Drawn) => (page: Page) =>
+    overHymn(page, origin, drawn).pipe(
+      Effect.andThen(reloads(page)),
+      Effect.andThen(doneToHymn(page, origin, 'after a reload')),
+    ),
+  (origin: string, drawn: Drawn) => (page: Page) =>
+    overHymn(page, origin, drawn).pipe(
+      Effect.andThen(reloads(page)),
+      Effect.andThen(step(() => page.goBack())),
+      Effect.andThen(showsHymn(page, origin, 'aside, Back')),
+      Effect.andThen(step(() => page.goForward())),
+      Effect.andThen(doneToHymn(page, origin, 'after a reload, Back and Forward')),
+    ),
+  (origin: string, drawn: Drawn) => (page: Page) =>
+    opened(page, origin, drawnHymn).pipe(
+      Effect.andThen(quiet(page)),
+      Effect.andThen(opened(page, origin, drawn)),
+      Effect.andThen(doneToHymn(page, origin, 'opened by address over the hymn')),
+    ),
+  (origin: string, drawn: Drawn) => (page: Page) =>
+    step(() =>
+      page.addInitScript("Object.defineProperty(window, 'navigation', { value: undefined })"),
+    ).pipe(
+      Effect.andThen(overHymn(page, origin, drawn)),
+      Effect.andThen(reloads(page)),
+      Effect.andThen(
+        doneToHymn(page, origin, "after a reload in a browser with no list of the site's entries"),
+      ),
+    ),
+];
+
 it.scopedLive(
-  'the One 3 dev server answers every page the app declares, each live and silent in the browser, each Done leading home, with one React',
+  'the One 3 dev server answers every page the app declares, each live and silent in the browser, each Done leading back or home, with one React',
   () =>
     Effect.gen(function* () {
       expect(Object.keys(drawn).toSorted()).toEqual(routes);
@@ -292,7 +402,9 @@ it.scopedLive(
           ...pages.map((each) => [each, pressedAlone] as const),
           ...pages
             .filter(([, { done }]) => done)
-            .flatMap((each) => [[each, doneAlone] as const, [each, doneOverHome] as const]),
+            .flatMap((each) =>
+              [doneAlone, doneOverHome, ...overAHymn].map((visit) => [each, visit] as const),
+            ),
         ],
         ([each, visit]) => faultsOf(browser, origin, each, visit(origin, each[1])),
         { concurrency: routes.length },
