@@ -45,7 +45,10 @@ type level { form Form, path []string, given []given, faults []fault, words []st
 
 // Read reads the arguments that follow the first word of form. verbose is
 // whether the root flag --verbose stood before it, which no such command takes.
-func Read(form Form, verbose bool, args []string) Reading {
+func Read(form Form, verbose bool, args []string) Reading { ReadPlaced(form, verbose, args, func(path string) Place { At{Path: path} }) }
+
+// ReadPlaced is Read of a form with files: place finds each path that is given.
+func ReadPlaced[R](form Form, verbose bool, args []string, place func(path string) Place needs R) Reading needs R {
 	let line = lex(args)
 	let root = rootFlags(line.Tokens)
 	if root.Theirs || root.Help > 1 { return Theirs }
@@ -65,7 +68,7 @@ func Read(form Form, verbose bool, args []string) Reading {
 	if root.Help == 1 { return Help{Text: help} }
 	if len(got.faults) > 0 { return Refused{Help: help, Message: refusal(got.faults)} }
 	for operand in line.Operands { got.words = got.words.Append(operand) }
-	let values = settled(got.form, got.words, got.given) catch {
+	let values = settled(got.form, got.words, got.given, place) catch {
 	case Unfit as e:
 		return Refused{Help: help, Message: refusal([]fault{e.Fault})}
 	}
@@ -163,7 +166,7 @@ type Unfit { Fault fault }
 
 // settled gives form's arguments, then its flags, their values: the first one
 // that is missing or wrong is the refusal, then a word that no argument takes.
-func settled(form Form, words []string, flags []given) Values fails Unfit {
+func settled[R](form Form, words []string, flags []given, place func(path string) Place needs R) Values fails Unfit needs R {
 	let mut out = []given{}
 	let mut at = 0
 	for a in form.Arguments {
@@ -180,15 +183,26 @@ func settled(form Form, words []string, flags []given) Values fails Unfit {
 		}
 	}
 	for each in form.Flags {
+		let is = traits(each.Kind)
 		let texts = Values{given: flags}.Texts(each.Name)
-		if len(texts) > 1 && each.Kind != Texts { return Unfit{Fault: tooMany(each.Name, len(texts))} }
+		if is.Needed && len(texts) == 0 { return Unfit{Fault: missingFlag(each.Name)} }
+		if len(texts) > 1 && !is.Repeats { return Unfit{Fault: tooMany(each.Name, len(texts))} }
 		for text in texts {
-			match wrong(each.Kind, text) {
+			match wrong(is.Kind, text) {
 			case Some as expected:
 				return Unfit{Fault: badFlag(each.Name, text, expected.Value)}
 			case None:
 			}
-			out = out.Append(given{Name: each.Name, Text: text})
+			if is.Kind == File || is.Kind == Files {
+				match place(text) {
+				case At as found:
+					out = out.Append(given{Name: each.Name, Text: found.Path})
+				case NoFile as none:
+					return Unfit{Fault: badFlag(each.Name, text, "Expected: "+none.Reason)}
+				}
+			} else {
+				out = out.Append(given{Name: each.Name, Text: text})
+			}
 		}
 	}
 	if at < len(words) { return Unfit{Fault: unexpected(words[at:len(words)])} }
@@ -198,8 +212,12 @@ func settled(form Form, words []string, flags []given) Values fails Unfit {
 // wrong is what a kind expects of a text that is none of it.
 func wrong(k Kind, text string) Option[string] {
 	match k {
-	case Text, Texts:
+	case Text, Texts, File, Files:
 		None
+	case Short as short:
+		wrong(short.Kind, text)
+	case Needed as needed:
+		wrong(needed.Kind, text)
 	case Switch:
 		if isLiteral(text) { None } else { Some[string]{Value: "Expected " + quotedLiterals()} }
 	case Whole:

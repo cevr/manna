@@ -20,8 +20,9 @@ type Argument { Name string, Kind Kind, Count Count }
 type Flag { Name string, Kind Kind, About string }
 
 // Kind is what a value is. Texts is a flag's text that may be given more than
-// once.
-type Kind = Text{} | Texts{} | Whole{} | Switch{}
+// once. File is the path of a file, and Files a flag's that may be given more
+// than once. Short and Needed say more of a flag of another kind (trait.ergo).
+type Kind = Text{} | Texts{} | Whole{} | Switch{} | File{} | Files{} | Short{Letter string, Kind Kind} | Needed{Kind Kind}
 
 // Count is how many values an argument takes: exactly one, at most one, any
 // number, or at least one.
@@ -44,8 +45,10 @@ type meant { Flag Flag, Negated bool }
 
 func flagOf(f Form, name string) Option[meant] {
 	for each in f.Flags {
-		if each.Name == name { return Some[meant]{Value: meant{Flag: each, Negated: false}} }
-		if each.Kind == Switch && "no-"+each.Name == name { return Some[meant]{Value: meant{Flag: each, Negated: true}} }
+		let is = traits(each.Kind)
+		let plain = Flag{..each, Kind: is.Kind}
+		if each.Name == name || is.Letter != "" && is.Letter == name { return Some[meant]{Value: meant{Flag: plain, Negated: false}} }
+		if is.Kind == Switch && "no-"+each.Name == name { return Some[meant]{Value: meant{Flag: plain, Negated: true}} }
 	}
 	None
 }

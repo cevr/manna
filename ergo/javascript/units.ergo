@@ -1,0 +1,21 @@
+import utf8
+
+// OfUnits is the text of UTF-16 units. Half a character is U+FFFD.
+func OfUnits(units []int) string {
+	let mut out = []byte{}
+	let mut i = 0
+	for i < len(units) {
+		let unit = units[i]
+		if unit&0xFC00 == 0xD800 && i+1 < len(units) && units[i+1]&0xFC00 == 0xDC00 {
+			out = utf8.AppendRune(out, rune(unit&0x3FF*1024+units[i+1]&0x3FF+0x10000))
+			i += 2
+			continue
+		}
+		out = utf8.AppendRune(out, rune(unit))
+		i += 1
+	}
+	out.Text()
+}
+
+// OfRune is one character as a text.
+func OfRune(r rune) string { utf8.AppendRune([]byte{}, r).Text() }

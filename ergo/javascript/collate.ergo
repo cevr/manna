@@ -1,0 +1,76 @@
+import go golang.org/x/text/unicode/norm
+import slices
+import strings
+
+// collated is the signs that ICU's root order puts before the digits, in it.
+let collated = "\t\n\v\f\r\u0085\u2028\u2029 _-‐‒–—―,;:!¡?¿.·'‹›\"«»()[]{}§¶@*/\\&#%‰†‡•`´˜^¯¨°©®←→↑↓+±÷×<=>¬|¦~¤¢$£¥€"
+
+// alike is the signs that differ no more than a letter from its capital.
+let alike = []string{"'‘’‚‛", "\"“”„‟", "‐‑"}
+
+// marked is the combining marks in ICU's root order: the lowest first.
+let marked = "\u0301\u0300\u0306\u0302\u030C\u030A\u0308\u030B\u0303\u0307"
+
+type weights { Of string, Bases []int, Marks []int, Cases []int }
+
+// Collated is texts sorted by `a.localeCompare(b)` in an English locale: by
+// their letters, then by the marks on them, then a small letter before its
+// capital. A letter that is not Latin goes by its code.
+func Collated(texts []string) []string needs go.Foreign {
+	slices.Transform(slices.SortStableFunc(weighedAll(texts), compared), textOf)
+}
+
+// CollatedDown is texts sorted by `b.localeCompare(a)`.
+func CollatedDown(texts []string) []string needs go.Foreign {
+	slices.Transform(slices.SortStableFunc(weighedAll(texts), func(a weights, b weights) int { compared(b, a) }), textOf)
+}
+
+func textOf(each weights) string { each.Of }
+
+func weighedAll(texts []string) []weights needs go.Foreign {
+	let mut out = []weights{}
+	for text in texts { out = out.Append(weighed(text)) }
+	out
+}
+
+func compared(a weights, b weights) int {
+	for each in []int{ranked(a.Bases, b.Bases), ranked(a.Marks, b.Marks), ranked(a.Cases, b.Cases)} { if each != 0 { return each } }
+	0
+}
+
+func ranked(a []int, b []int) int {
+	for i in 0..len(a) {
+		if i >= len(b) { return 1 }
+		if a[i] != b[i] { return if a[i] < b[i] { -1 } else { 1 } }
+	}
+	if len(a) < len(b) { -1 } else { 0 }
+}
+
+func weighed(text string) weights needs go.Foreign {
+	let mut out = weights{Of: text, Bases: []int{}, Marks: []int{}, Cases: []int{}}
+	for letter in Letters(strings.ReplaceAll(norm.NFD.String(text), "…", "...")) {
+		let r = Runes(letter)[0]
+		if Mark(letter) {
+			let at = strings.Index(marked, letter)
+			out.Marks = out.Marks.Append(if at < 0 { 1000 + int(r) } else { 1 + at })
+			continue
+		}
+		let mut same = letter
+		let mut variant = 0
+		for each in alike {
+			let signs = Letters(each)
+			let at = slices.Index(signs, letter)
+			if at > 0 {
+				same = signs[0]
+				variant = at
+			}
+		}
+		let sign = strings.Index(collated, same)
+		if sign < 0 && (r < ' ' || r == 0x7F) { continue }
+		let small = Lower(letter)
+		out.Bases = out.Bases.Append(if sign >= 0 { sign } else { 1000 + int(Runes(small)[0]) })
+		out.Marks = out.Marks.Append(0)
+		out.Cases = out.Cases.Append(if small == letter { variant } else { 1 })
+	}
+	out
+}

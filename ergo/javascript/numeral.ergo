@@ -1,0 +1,26 @@
+import math
+import strconv
+import strings
+
+// Numeral is f as JavaScript writes a number: `String(f)`.
+func Numeral(f float64) string {
+	if math.IsNaN(f) { return "NaN" }
+	if math.IsInf(f, 1) { return "Infinity" }
+	if math.IsInf(f, -1) { return "-Infinity" }
+	if f == 0.0 { return "0" }
+	if f < 0.0 { return "-" + Numeral(-f) }
+	let short = strconv.FormatFloat(f, 'e', -1)
+	let (coefficient, power) = strings.CutOrAll(short, "e")
+	let digits = strings.ReplaceAll(coefficient, ".", "")
+	let point = (strconv.Atoi(power) catch {
+	case _:
+		0
+	}) + 1
+	if point > 21 || point < -5 {
+		let tail = if len(digits) == 1 { "" } else { "." + strings.Slice(digits, 1, len(digits)) }
+		return strings.Slice(digits, 0, 1) + tail + "e" + (if point > 0 { "+" } else { "" }) + strconv.Itoa(point-1)
+	}
+	if point <= 0 { return "0." + strings.Repeat("0", -point) + digits }
+	if point >= len(digits) { return digits + strings.Repeat("0", point-len(digits)) }
+	strings.Slice(digits, 0, point) + "." + strings.Slice(digits, point, len(digits))
+}

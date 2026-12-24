@@ -1,0 +1,21 @@
+// trait is what a flag's Kind says of it: the kind of its value, the letter
+// that also names it ("" for none), whether it must be given, and whether it
+// may be given more than once.
+type trait { Kind Kind, Letter string, Needed bool, Repeats bool }
+
+func traits(k Kind) trait {
+	match k {
+	case Short as short:
+		trait{..traits(short.Kind), Letter: short.Letter}
+	case Needed as needed:
+		trait{..traits(needed.Kind), Needed: true}
+	case Texts, Files:
+		trait{Kind: k, Letter: "", Needed: false, Repeats: true}
+	case Text, Whole, Switch, File:
+		trait{Kind: k, Letter: "", Needed: false, Repeats: false}
+	}
+}
+
+// Place is where a path that a File names is: the path to use, or why it is no
+// file's.
+type Place = At{Path string} | NoFile{Reason string}

@@ -1,0 +1,16 @@
+// ACharacterIsItsUnits: a text cut into UTF-16 units and put together again is
+// itself.
+law ACharacterIsItsUnits(text string) {
+	let whole = Decoded(text)
+	OfUnits(Units(whole)) == whole
+}
+
+test HalfACharacterIsTheReplacement { assert OfUnits([]int{0xD83D, 97, 0xDE4F}) == "\uFFFDa\uFFFD" }
+
+test ANumberIsWrittenAsJavaScriptDoes {
+	assert Numeral(1e21) == "1e+21"
+	assert Numeral(0.000001) == "0.000001"
+	assert Numeral(1e-7) == "1e-7"
+	assert Numeral(-0.0) == "0"
+	assert Numeral(123456789012345680000.0) == "123456789012345680000"
+}

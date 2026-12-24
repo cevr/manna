@@ -31,8 +31,8 @@
     {
       "name": "a-text-flag-may-be-given-twice",
       "file": "../arguments/read.ergo",
-      "from": "each.Kind != Texts",
-      "to": "each.Kind == Whole",
+      "from": "!is.Repeats",
+      "to": "is.Kind == Whole",
       "killers": ["OnlyTextsMayBeGivenAgain"]
     },
     {

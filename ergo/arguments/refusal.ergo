@@ -24,6 +24,8 @@ func badArgument(name string, value string, expected string) fault {
 
 func missing(name string) fault { fault{Kind: BadValue, Text: "Missing required argument: " + name} }
 
+func missingFlag(name string) fault { fault{Kind: BadValue, Text: "Missing required flag: --" + name} }
+
 func unexpected(words []string) fault {
 	let mut quoted = []string{}
 	for word in words { quoted = quoted.Append(javascript.Compact(word)) }
@@ -36,7 +38,7 @@ func tooMany(name string, times int) fault { badFlag(name, strconv.Itoa(times)+"
 // instead.
 func noFlag(printed string, path []string, near []string) fault {
 	let mut names = []string{}
-	for name in near { names = names.Append("--" + name) }
+	for name in near { names = names.Append((if len(javascript.Units(name)) == 1 { "-" } else { "--" }) + name) }
 	fault{Kind: NoSuchFlag, Text: "Unrecognized flag: " + printed + " in command manna " + strings.Join(path, " ") + suggestion(names)}
 }
 
@@ -86,8 +88,10 @@ func shown(text string) string {
 func flagNames(f Form) []string {
 	let mut names = []string{}
 	for each in f.Flags {
+		let is = traits(each.Kind)
 		names = names.Append(each.Name)
-		if each.Kind == Switch { names = names.Append("no-" + each.Name) }
+		if is.Kind == Switch { names = names.Append("no-" + each.Name) }
+		if is.Letter != "" { names = names.Append(is.Letter) }
 	}
 	names
 }
