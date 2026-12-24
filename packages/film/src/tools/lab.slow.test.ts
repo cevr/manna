@@ -319,10 +319,10 @@ const loadersReached = Effect.gen(function* () {
 });
 
 /** The folder a build stops reading, then reads again (`drivenPages`). */
-const DROPPED = '/app/b';
+const DROPPED = '/lib/b';
 
-/** The sources a driven build reads beside its entries, one in each of two folders. */
-const SOURCES = ['/app/a/x.ts', `${DROPPED}/y.ts`] as const;
+/** The sources a driven build reads beside its entries, one in each of two folders the app's tree holds neither of. */
+const SOURCES = ['/lib/a/x.ts', `${DROPPED}/y.ts`] as const;
 
 /** What a test drives the app's pages by (`drivenPages`). */
 interface DrivenService {
@@ -330,7 +330,7 @@ interface DrivenService {
   readonly save: (file: string, source: string) => Effect.Effect<void>;
   /** The sources a build reads beside its entries. */
   readonly reads: Ref.Ref<ReadonlyArray<string>>;
-  /** The folders whose watch runs now, sorted, once each watch. */
+  /** The trees whose watch runs now, sorted, once each watch. */
   readonly watched: Effect.Effect<ReadonlyArray<string>>;
   /** While true, the watch of `DROPPED` is done on `dropping` as it is let go and ends once `release` is. */
   readonly held: Ref.Ref<boolean>;
@@ -1272,8 +1272,8 @@ describe('a client that goes away', () => {
         const { url, gone } = yield* served();
         const client = yield* HttpClient.HttpClient;
         const ask = Effect.orDie(client.get(new URL('/asks/a1', url)));
-        const all = ['/app', '/app/a', DROPPED, '/app/sub'];
-        /** The folders watched once the watches just started run. */
+        const all = ['/app', '/lib/a', DROPPED];
+        /** The trees watched once the watches just started run. */
         const watchedSettled = (want: ReadonlyArray<string>) =>
           Effect.andThen(
             driven.watched.pipe(
