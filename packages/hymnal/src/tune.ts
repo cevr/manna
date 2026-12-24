@@ -3,8 +3,10 @@
  * verses, the notes the reader gives and the notes the page prints. The MIDI
  * file plays a held note struck twice or a note too short, or its keyboard
  * part hides the sung voice under another; each record is read off the page
- * it names. The compile lays the words on the page's notes. The harmony, and
- * the recordings rendered from the file, stay as the file plays them.
+ * it names. The compile lays the words on the page's notes. A file can also
+ * play an Amen after the last stanza that the hymn's words do not sing: a
+ * record of its notes ends that verse where they start. The harmony's notes,
+ * and the recordings rendered from the file, stay as the file plays them.
  */
 import { Effect, Schema } from 'effect';
 
@@ -32,11 +34,22 @@ const PageTune = Schema.Struct({
 });
 export type PageTune = typeof PageTune.Type;
 
+/** An Amen the file plays after the last stanza and the hymn's words do not sing: the last notes the reader gives there, and the page. */
+const PageAmen = Schema.Struct({
+  hymn: Schema.Int,
+  amen: Schema.NonEmptyArray(TuneNote),
+  page: Schema.String,
+});
+export type PageAmen = typeof PageAmen.Type;
+
+const Record = Schema.Union([PageTune, PageAmen]);
+export type Record = typeof Record.Type;
+
 /** The page tunes file: how it was read, then its records. */
-const PageTunes = Schema.Struct({ print: Schema.String, places: Schema.Array(PageTune) });
+const PageTunes = Schema.Struct({ print: Schema.String, places: Schema.Array(Record) });
 
 /** Every record of `data/fixes/tunes.json`, by hymn. */
-export const PAGE_TUNES: ReadonlyMap<number, ReadonlyArray<PageTune>> = Map.groupBy(
+export const PAGE_TUNES: ReadonlyMap<number, ReadonlyArray<Record>> = Map.groupBy(
   Schema.decodeUnknownSync(PageTunes)(tunesFile).places,
   (place) => place.hymn,
 );
@@ -64,13 +77,17 @@ const keyOf = (pitch: TuneNote[0]): number => {
 };
 
 /** The stretch of a verse a record corrects: from its first note to the end of its last, read or printed. */
-const stretchOf = ({ reads, prints }: PageTune): Span => {
-  const notes = [...reads, ...prints];
+const stretchOf = (record: Record): Span => {
+  const notes = 'amen' in record ? record.amen : [...record.reads, ...record.prints];
   return {
     start: Math.min(...notes.map(([, at]) => at)),
     end: Math.max(...notes.map(([, at, length]) => at + length)),
   };
 };
+
+/** Whether a record corrects stanza n (from 1) of `stanzas`: an Amen follows the last alone. */
+const corrects = (record: Record, n: number, stanzas: number): boolean =>
+  'amen' in record ? n === stanzas : record.stanzas?.includes(n) !== false;
 
 /** Whether each note starts as the one before it ends, or later, and lasts. */
 const follows = (notes: ReadonlyArray<TuneNote>): boolean =>
@@ -80,18 +97,17 @@ const follows = (notes: ReadonlyArray<TuneNote>): boolean =>
   });
 
 /** Whether two records correct a stretch of one stanza both hold. */
-const meets = (a: PageTune, b: PageTune): boolean => {
+const meets = (a: Record, b: Record, stanzas: number): boolean => {
   const [one, other] = [stretchOf(a), stretchOf(b)];
-  const shared =
-    a.stanzas === undefined ||
-    b.stanzas === undefined ||
-    a.stanzas.some((stanza) => b.stanzas?.includes(stanza));
+  const shared = Array.from({ length: stanzas }, (_, i) => i + 1).some(
+    (n) => corrects(a, n, stanzas) && corrects(b, n, stanzas),
+  );
   return shared && one.start < other.end && other.start < one.end;
 };
 
 /** Holds a hymn's records to its pages and its stanzas, and each stretch of a verse to one record. */
 export const check = (
-  records: ReadonlyArray<PageTune>,
+  records: ReadonlyArray<Record>,
   stanzas: number,
   pages: ReadonlyArray<string>,
 ): Effect.Effect<void, TuneError> =>
@@ -101,10 +117,12 @@ export const check = (
       const refuse = (reason: typeof TuneReason.Type) =>
         Effect.fail(TuneError.make({ hymn: record.hymn, at: stretchOf(record).start, reason }));
       if (!pages.includes(record.page)) return refuse('a page not listed for its hymn');
-      if (record.stanzas?.some((stanza) => stanza < 1 || stanza > stanzas) === true)
-        return refuse('a stanza the hymn does not have');
-      if (!follows(record.prints)) return refuse('printed notes that do not follow one another');
-      return records.slice(0, i).some((other) => meets(other, record))
+      if (!('amen' in record)) {
+        if (record.stanzas?.some((stanza) => stanza < 1 || stanza > stanzas) === true)
+          return refuse('a stanza the hymn does not have');
+        if (!follows(record.prints)) return refuse('printed notes that do not follow one another');
+      }
+      return records.slice(0, i).some((other) => meets(other, record, stanzas))
         ? refuse('another record corrects the same notes')
         : Effect.void;
     },
@@ -114,27 +132,33 @@ export const check = (
 /**
  * The score with the page's notes in its melody: each record's, in every verse
  * it names. Its verses are already split, so a record for some stanzas leaves
- * the split as the file's own notes give it. A record fails when the notes the
- * reader gives in its stretch are not the ones it names.
+ * the split as the file's own notes give it. An Amen's record ends the last
+ * verse where the Amen starts, so neither its notes nor its chords reach the
+ * words. A record fails when the notes the reader gives in its stretch, or an
+ * Amen's to the verse's end, are not the ones it names.
  */
 export const correct = (
   score: Score,
-  records: ReadonlyArray<PageTune>,
+  records: ReadonlyArray<Record>,
 ): Effect.Effect<Score, TuneError> =>
   Effect.gen(function* () {
     const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
     const ticks = (unit: number) => (unit * score.ticksPerBeat) / PER_BEAT;
+    const count = score.verses.spans.length;
     let melody = score.melody;
+    let spans = score.verses.spans;
     for (const record of records) {
       const stretch = stretchOf(record);
+      const named = 'amen' in record ? record.amen : record.reads;
       for (const [n, span] of score.verses.spans.entries()) {
-        if (record.stanzas?.includes(n + 1) === false) continue;
+        if (!corrects(record, n + 1, count)) continue;
+        const until = 'amen' in record ? span.end : span.start + ticks(stretch.end);
         const inside = ({ start }: Note) =>
-          start >= span.start + ticks(stretch.start) && start < span.start + ticks(stretch.end);
+          start >= span.start + ticks(stretch.start) && start < until;
         const given = melody.filter(inside);
         const same =
-          given.length === record.reads.length &&
-          record.reads.every(([pitch, at, length], i) => {
+          given.length === named.length &&
+          named.every(([pitch, at, length], i) => {
             const note = given[i];
             return (
               note !== undefined &&
@@ -149,6 +173,10 @@ export const correct = (
             at: stretch.start,
             reason: 'the reader does not give these notes',
           });
+        if ('amen' in record) {
+          spans = spans.with(n, { ...span, end: given[0]?.start ?? span.end });
+          continue;
+        }
         const channel = given[0]?.channel ?? 0;
         const printed = record.prints.map(([pitch, at, length]): Note => ({
           start: span.start + ticks(at),
@@ -161,5 +189,5 @@ export const correct = (
         );
       }
     }
-    return records.length === 0 ? score : { ...score, melody };
+    return records.length === 0 ? score : { ...score, melody, verses: { ...score.verses, spans } };
   });

@@ -97,7 +97,7 @@ interface Source {
   /** The notes the page gives a syllable, at the places it was read (`PageSlur`). */
   readonly slurs?: ReadonlyArray<PageSlur.PageSlur> | undefined;
   /** The notes the page prints where the reader gives the tune others (`Tune`). */
-  readonly tunes?: ReadonlyArray<Tune.PageTune> | undefined;
+  readonly tunes?: ReadonlyArray<Tune.Record> | undefined;
   /** The page images that show the hymn, as a record names one: a slur or a tune read off any other is refused. */
   readonly pages?: ReadonlyArray<string> | undefined;
 }

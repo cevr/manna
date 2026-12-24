@@ -19,7 +19,11 @@ export interface Span {
 }
 
 export interface Verses {
-  /** Each verse's span; the intro is everything before the first. */
+  /**
+   * Each verse's span; the intro is everything before the first. Where the
+   * page's record names an Amen the words do not sing, the last ends as it
+   * starts (`tune.ts`).
+   */
   readonly spans: readonly Span[];
   /** True when every verse's melody repeats the first exactly. */
   readonly exact: boolean;

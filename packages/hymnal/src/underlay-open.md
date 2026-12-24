@@ -184,14 +184,22 @@ What stays:
 ## The page's tune (`data/fixes/tunes.json`)
 
 At nine places in six hymns the notes the reader takes for the tune are not the
-melody the page prints. A record names the stanzas it corrects (every one when
+melody the page prints, and two hymns end on an Amen the words do not sing. A
+place's record names the stanzas it corrects (every one when
 none is named), the notes the reader gives there, the notes the page prints
 there, and the page. The compile lays the words on the page's notes, after the
 file's own notes have split the verses. It refuses a record when the reader's
 notes are not the ones named, the page is not the hymn's, or two records meet
 (`src/tune.ts`). The harmony stays as the file plays it, and so do the
-recordings, which are rendered from the file.
+recordings, which are rendered from the file. An Amen's record names the last
+notes the reader gives after the last stanza, and the stanza ends where they
+start, so its last word keeps its own note and chord. It is refused when those
+are not the reader's last notes, or for its page or a meeting record as above.
 
+- 191 stanza 4: the page ends on praise, a half note, and prints no Amen. The
+  file plays one, Db then Ab, which praise held as two more chords.
+- 398 stanza 2 line 4: the page prints "A-men." after fed, on Ab then Eb. Our
+  text leaves it out, so the line's words were spread over the Amen's notes.
 - 255 line 2 of each stanza: love is one G held for three quarters. The file
   cuts it short, so the lower voice's E was taken for the tune.
 - 255 line 6 of each stanza: on-ly is G-E. The file holds the G over the E.
@@ -209,6 +217,10 @@ recordings, which are rendered from the file.
 - 73 line 1 of each stanza: Lord is one B. Line 2 of stanzas 1 to 3: morn is one
   D. Stanza 4 sings "praise Thy" over it, a quarter each, as the file plays.
   Line 3 of each stanza: ho-ly is A-A, not A-A-A.
+
+Read and right: 351 line 8, Lord. The page holds one A, a whole note tied to a
+dotted half. The F#-E under its fourth beat has stems of its own and fills that
+beat again, so it is the lower voice.
 
 Still open: 174 line 4, the first word's beat (the bar's third). The page's four
 voices there are C#-E over one A, an A chord. The file's are B then C# over

@@ -1,9 +1,13 @@
-import { Effect } from 'effect';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Effect, FileSystem, Schema } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
+import { Hymn } from './hymn.js';
 import type { Note } from './midi.js';
 import type { Score } from './score.js';
 import * as Tune from './tune.js';
+
+const decode = Schema.decodeEffect(Schema.fromJsonString(Hymn));
 
 /** Two verses of C4 D4 D4 E4, a quarter each, at 384 ticks a beat after a bar's intro. */
 const score: Score = {
@@ -41,13 +45,24 @@ const record = (over: Partial<Tune.PageTune>): Tune.PageTune => ({
   ...over,
 });
 
+/** The last E4 of verse 2 and what follows it, named as an Amen. */
+const amen = (over: Partial<Tune.PageAmen> = {}): Tune.PageAmen => ({
+  hymn: 1,
+  amen: [
+    ['D4', 192, 96],
+    ['E4', 288, 96],
+  ],
+  page: '001.png',
+  ...over,
+});
+
 const reasonOf = <A>(effect: Effect.Effect<A, Tune.TuneError>) =>
   effect.pipe(
     Effect.flip,
     Effect.map((error) => error.reason),
   );
 
-const refused = (...records: ReadonlyArray<Tune.PageTune>) =>
+const refused = (...records: ReadonlyArray<Tune.Record>) =>
   reasonOf(Tune.check(records, 2, ['001.png']));
 
 const keysOf = (notes: ReadonlyArray<Note>) =>
@@ -114,6 +129,46 @@ describe('Tune.correct', () => {
         );
     }),
   );
+
+  it.effect('ends the last verse where the Amen starts, and leaves every note', () =>
+    Effect.gen(function* () {
+      const out = yield* Tune.correct(score, [amen()]);
+      expect(out).toEqual({
+        ...score,
+        verses: {
+          ...score.verses,
+          spans: [
+            { start: 1536, end: 3072 },
+            { start: 3072, end: 3840 },
+          ],
+        },
+      });
+    }),
+  );
+
+  it.effect('refuses an Amen that is not the last notes the reader gives', () =>
+    Effect.gen(function* () {
+      const wrong: ReadonlyArray<Tune.PageAmen['amen']> = [
+        [['D4', 192, 96]],
+        [
+          ['D4', 192, 96],
+          ['F4', 288, 96],
+        ],
+        [
+          ['D4', 192, 96],
+          ['E4', 288, 90],
+        ],
+        [
+          ['D4', 190, 96],
+          ['E4', 288, 96],
+        ],
+      ];
+      for (const notes of wrong)
+        expect(yield* reasonOf(Tune.correct(score, [amen({ amen: notes })]))).toBe(
+          'the reader does not give these notes',
+        );
+    }),
+  );
 });
 
 describe('Tune.check', () => {
@@ -142,19 +197,57 @@ describe('Tune.check', () => {
       );
     }),
   );
+
+  it.effect("refuses an Amen on another hymn's page, or on notes another record holds", () =>
+    Effect.gen(function* () {
+      expect(yield* refused(amen({ page: '002.png' }))).toBe('a page not listed for its hymn');
+      expect(yield* refused(amen(), amen())).toBe('another record corrects the same notes');
+      expect(yield* refused(record({ stanzas: [2] }), amen())).toBe(
+        'another record corrects the same notes',
+      );
+      expect(yield* refused(amen(), record({}))).toBe('another record corrects the same notes');
+      yield* Tune.check([record({ stanzas: [1] }), amen()], 2, ['001.png']);
+    }),
+  );
+});
+
+describe('the last word before an Amen the words do not sing', () => {
+  for (const [hymn, word] of [
+    [191, 'praise.'],
+    [398, 'fed.'],
+  ] as const)
+    it.effect(`${hymn} sings "${word}" on one note, under one chord`, () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const file = new URL(`../data/sdah-1985/${hymn}.json`, import.meta.url).pathname;
+        const { stanzas } = yield* decode(yield* fs.readFileString(file));
+        const part = stanzas.at(-1);
+        const last = part?._tag === 'Sung' ? part.lines.at(-1)?.at(-1) : undefined;
+        expect([
+          last?.text,
+          last?.notes,
+          last?.guitar?.map(({ at }) => at),
+          last?.full?.map(({ at }) => at),
+        ]).toEqual([word, 1, [0], [0]]);
+      }).pipe(Effect.provide(BunServices.layer)),
+    );
 });
 
 describe('data/fixes/tunes.json', () => {
-  it.effect('corrects nine places in six hymns the pages were read at', () =>
-    Effect.sync(() =>
-      expect([...Tune.PAGE_TUNES].map(([hymn, places]) => [hymn, places.length])).toEqual([
-        [73, 3],
-        [174, 1],
-        [189, 1],
-        [255, 2],
-        [311, 1],
-        [424, 1],
-      ]),
-    ),
+  it.effect(
+    'corrects nine places in six hymns, and ends two before the Amen, as their pages were read',
+    () =>
+      Effect.sync(() =>
+        expect([...Tune.PAGE_TUNES].map(([hymn, places]) => [hymn, places.length])).toEqual([
+          [73, 3],
+          [174, 1],
+          [189, 1],
+          [191, 1],
+          [255, 2],
+          [311, 1],
+          [398, 1],
+          [424, 1],
+        ]),
+      ),
   );
 });

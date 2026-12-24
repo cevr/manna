@@ -20546,6 +20546,45 @@ export const HELD: ReadonlyArray<Underlay> = [
     ],
     pieces: [['Jesus.', 1, 35424]],
   },
+  {
+    hymn: 191,
+    part: 4,
+    line: 8,
+    page: `${ENGRAVING}191.png`,
+    words: [
+      ['Lost', 25728],
+      ['in', 25824],
+      ['wonder,', 25920],
+      ['love,', 26112],
+      ['and', 26208],
+      ['praise.', 26304],
+    ],
+    pieces: [['wonder,', 1, 26016]],
+    holds: [
+      ['and', 0, 2],
+      ['praise.', 0, 1],
+    ],
+  },
+  {
+    hymn: 398,
+    part: 2,
+    line: 4,
+    page: `${ENGRAVING}398.png`,
+    words: [
+      ['That', 10368],
+      ['by', 10464],
+      ['Thy', 10560],
+      ['grace', 10656],
+      ['our', 10848],
+      ['souls', 10944],
+      ['are', 11136],
+      ['fed.', 11232],
+    ],
+    holds: [
+      ['souls', 0, 2],
+      ['fed.', 0, 1],
+    ],
+  },
 ];
 
 /**
