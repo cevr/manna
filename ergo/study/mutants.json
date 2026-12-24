@@ -24,8 +24,8 @@
     {
       "name": "a-groups-arguments-have-no-use",
       "file": "../arguments/about.ergo",
-      "from": "for each in f.Commands { out = slices.Concat(out, argumentsOf(each)) }",
-      "to": "",
+      "from": "argumentsOf(each))",
+      "to": "argumentsOf(Form{..each, Arguments: []Argument{}}))",
       "killers": ["AGroupsHelpSaysItsCommandsArguments"]
     },
     {
