@@ -1,0 +1,62 @@
+// Package topics is the topical index of the Bible: each topic's sections and
+// the passages under them.
+
+import manna/javascript
+import strings
+
+type Topic { ID string, Name string, AlternativeNames []string, Sections []Section }
+type Section { Label string, References []Reference }
+
+// Reference is a passage as the index prints it, and its OSIS names.
+type Reference { Raw string, Osis []string }
+
+// Summary is a topic as a list shows it.
+type Summary { ID string, Name string, AlternativeNames []string }
+
+// Unavailable is a store that cannot answer, with why.
+type Unavailable { Reason string }
+
+// Catalog is a store of the topics. Its lists are by name.
+type Catalog {
+	// Matching is the topics with a name that holds text, in either case.
+	Matching(text string, limit int) []Summary fails Unavailable,
+	// Starting is the topics whose name starts with text, in either case.
+	Starting(text string, limit int) []Summary fails Unavailable,
+	Topic(id string) Option[Topic] fails Unavailable,
+
+	// AListedTopicIsSummedUp: a list gives at most limit topics, each as
+	// Summed gives the topic of its id.
+	law AListedTopicIsSummedUp(text string, limit uint8) {
+		let listed = Starting(text, int(limit)%4) catch {
+		case Unavailable:
+			return true
+		}
+		for each in listed {
+			let topic = Topic(each.ID) catch {
+			case Unavailable:
+				return true
+			}
+			match topic {
+			case Some as t:
+				if Summed(t.Value) != each { return false }
+			case None:
+				return false
+			}
+		}
+		len(listed) <= int(limit)%4
+	},
+}
+
+func Summed(t Topic) Summary { Summary{ID: t.ID, Name: t.Name, AlternativeNames: t.AlternativeNames} }
+
+// List is up to 100 topics with a name that holds query, or without one up to
+// 250 that start with letter. An empty text is none, and with neither the list
+// is of all topics.
+func List(query string, letter string) []Summary fails Unavailable needs Catalog {
+	let text = plain(query)
+	if text != "" { return try Catalog.Matching(text, 100) }
+	try Catalog.Starting(javascript.Cut(plain(letter), 1), 250)
+}
+
+// plain is text without the signs that stand for other letters in a search.
+func plain(text string) string { javascript.Trim(strings.ReplaceAll(strings.ReplaceAll(text, "%", ""), "_", "")) }

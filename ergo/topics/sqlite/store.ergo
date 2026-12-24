@@ -1,0 +1,70 @@
+// Package sqlite is the topics of the Bible file, `~/.bible/bible.db`: a
+// topics.Catalog over SQLite.
+
+import json
+import manna/store
+import manna/topics
+import sql
+
+// Store is an open file.
+type Store { file store.Store } implements topics.Catalog
+
+// Open opens the file at path, an absolute one.
+func Open(path string) Store fails topics.Unavailable needs go.Foreign {
+	Store{file: store.Open(path) catch {
+	case store.Unavailable as e:
+		return topics.Unavailable{Reason: e.Reason}
+	}}
+}
+
+func query(s Store, statement string, args []sql.Value) []sql.Row fails topics.Unavailable {
+	s.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return topics.Unavailable{Reason: e.Reason}
+	}
+}
+
+func Matching(s Store, text string, limit int) []topics.Summary fails topics.Unavailable {
+	let like = sql.Text{S: "%" + text + "%"}
+	try s.summaries("name LIKE ? OR alternative_names LIKE ? ORDER BY name LIMIT ?", []sql.Value{like, like, sql.Int{N: int64(limit)}})
+}
+
+func Starting(s Store, text string, limit int) []topics.Summary fails topics.Unavailable {
+	try s.summaries("name LIKE ? ORDER BY name LIMIT ?", []sql.Value{sql.Text{S: text + "%"}, sql.Int{N: int64(limit)}})
+}
+
+func summaries(s Store, condition string, args []sql.Value) []topics.Summary fails topics.Unavailable {
+	let mut out = []topics.Summary{}
+	for row in try s.query("SELECT id, name, alternative_names FROM topics WHERE "+condition, args) {
+		out = out.Append(topics.Summary{ID: store.Text(row, 0), Name: store.Text(row, 1), AlternativeNames: try names(store.Text(row, 2))})
+	}
+	out
+}
+
+func Topic(s Store, id string) Option[topics.Topic] fails topics.Unavailable {
+	let key = []sql.Value{sql.Text{S: id}}
+	let found = try s.summaries("id = ? LIMIT 1", key)
+	if len(found) == 0 { return None }
+	let printed = try s.query("SELECT r.section_id, r.raw, r.osis FROM topic_references r JOIN topic_sections s ON s.id = r.section_id WHERE s.topic_id = ? ORDER BY s.position, r.position", key)
+	let mut sections = []topics.Section{}
+	for section in try s.query("SELECT id, label FROM topic_sections WHERE topic_id = ? ORDER BY position", key) {
+		let mut under = []topics.Reference{}
+		for row in printed {
+			if store.Integer(row, 0) == store.Integer(section, 0) { under = under.Append(topics.Reference{Raw: store.Text(row, 1), Osis: try names(store.Text(row, 2))}) }
+		}
+		sections = sections.Append(topics.Section{Label: store.Text(section, 1), References: under})
+	}
+	Some[topics.Topic]{Value: topics.Topic{ID: found[0].ID, Name: found[0].Name, AlternativeNames: found[0].AlternativeNames, Sections: sections}}
+}
+
+// names reads a column that holds a JSON list of texts, none of them empty.
+func names(text string) []string fails topics.Unavailable {
+	let list = json.Decode(json.Codec[[]string]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return topics.Unavailable{Reason: "it holds a list that is no list of names"}
+	}
+	for name in list {
+		if name == "" { return topics.Unavailable{Reason: "it holds an empty name"} }
+	}
+	list
+}
