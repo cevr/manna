@@ -1,0 +1,20 @@
+func numberOf(name string) int {
+	match Named(name) {
+	case Some as book:
+		book.Value.Number
+	case None:
+		0
+	}
+}
+
+test ABookIsNamedByItsNameAndItsAliases {
+	for book in Books { assert numberOf(" "+book.Name+" ") == book.Number }
+	assert numberOf("ROM") == 45
+	assert numberOf("1 cor") == 46
+	assert numberOf("") == 0 && numberOf("hezekiah") == 0
+}
+
+test EveryAliasNamesABook {
+	assert len(Aliases()) > 66
+	for alias in Aliases() { assert numberOf(alias) == Aliased(alias).GetOr(-1) }
+}

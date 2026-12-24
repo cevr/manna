@@ -1,0 +1,21 @@
+import strings
+
+// FromUnits is the text of code units, as Units gives them. Half a character
+// is U+FFFD, as it prints.
+func FromUnits(units []int) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for at < len(units) {
+		let unit = units[at]
+		at += 1
+		if unit < 0xd800 || unit > 0xdfff {
+			out.WriteString(rune(unit).RuneText())
+		} else if unit < 0xdc00 && at < len(units) && units[at] >= 0xdc00 && units[at] <= 0xdfff {
+			out.WriteString(rune(0x10000 + (unit-0xd800)*1024 + units[at] - 0xdc00).RuneText())
+			at += 1
+		} else {
+			out.WriteString("\ufffd")
+		}
+	}
+	out.String()
+}

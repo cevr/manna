@@ -1,0 +1,39 @@
+let sample = Read("list\tL\nreader\tR\n1\tRH\tThe Review\tEllen Gould White\tkept\ther periodical articles, each dated\ttext-bound\t1915\t0\t0\n2\tX\tA Book\tA Compiler\tout\tno\timprint\t1950\t0\t0\n3\tS\tA Series\tUriah Smith\tkept\tlifetime edition\tseries\t0\t1903\t1913\n4\tN\tNone\tUriah Smith\tkept\tlifetime edition\tnone\t1850\t0\t0\n")
+
+func shown(id int, ref string) string {
+	match sample.BookOf(id) {
+	case Some as book:
+		ShownYear(book.Value, ref).GetOr("no year")
+	case None:
+		"no book"
+	}
+}
+
+test ABookShowsTheYearItsRowGives {
+	assert shown(1, "RH, page 3") == "1915 or later"
+	assert shown(2, "X July 16, 1915") == "1950"
+	assert shown(3, "S 1") == "1903–1913"
+	assert shown(4, "N 1") == "no year"
+	assert shown(9, "N 1") == "no book"
+}
+
+test AnItemsOwnYearGoesFirst {
+	assert shown(1, "RH July 16,  1899, par. 3") == "1899"
+	assert shown(1, "RH Sept. 16, 1899") == "1899"
+	assert shown(1, "RH May. 1 , 1899x") == "1915 or later"
+	assert shown(1, "RH 1777, 1888 July 4, 1899") == "1899"
+	assert shown(1, "Lt 12, 1915, par. 1") == "1915"
+	assert shown(1, "RH July 123, 1899x") == "1915 or later"
+	assert shown(1, "RH 1599 2100") == "1915 or later"
+}
+
+test OnlyAKeptBooksAuthorIsOnTheLine {
+	assert sample.HasAuthor("WHITE") && sample.HasAuthor("smith")
+	assert !sample.HasAuthor("compiler")
+}
+
+test TheCommittedListIsRead {
+	let line = Committed()
+	assert len(line.Books) > 1000 && len(line.List) == 64 && len(line.Reader) == 64
+	for book in line.Books { assert line.BookOf(book.ID) == (Some[Book]{Value: book}) }
+}

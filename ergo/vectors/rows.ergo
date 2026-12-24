@@ -1,0 +1,11 @@
+import fs
+import slices
+
+// NearestRows is the top rows, from from up to to, with the largest dot products
+// with query, the nearest first and of two alike the first; text is rows of
+// signed bytes and nothing else. It is Nearest without an artifact's books and
+// paragraphs, for the few rows of a store of its own.
+func NearestRows(text fs.Text, from int, to int, query []int8, top int) []int {
+	if len(query) != Dimensions { return []int{} }
+	slices.Transform(scan(text, 0, span{from: from, to: to}, keyOf(query), top), func(c candidate) int { c.row })
+}

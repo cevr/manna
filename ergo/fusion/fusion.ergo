@@ -1,0 +1,42 @@
+// Package fusion makes one ranking of several: reciprocal rank fusion with a
+// bonus for the best places, as manna's searches use it.
+
+import slices
+
+// Ranked is keys, the best first, and what the list weighs.
+type Ranked[K comparable] { Keys []K, Weight float64 }
+
+// Hit is a key and its score in all lists.
+type Hit[K comparable] { Key K, Score float64 }
+
+type place[K comparable] { key K, score float64, best int }
+
+// smoothing flattens the top of each list: at 60 a key must be in two lists to
+// beat one that is first in one.
+let smoothing = 60.0
+
+// Fuse is every key of the lists, the best first; of two alike, the one met
+// first. A key scores its list's weight over 60 and its rank, counted from 1,
+// in each list, and once a bonus for its best rank.
+func Fuse[K comparable](lists []Ranked[K]) []Hit[K] {
+	let mut placed = []place[K]{}
+	let mut at = Map[K, int]{}
+	for list in lists {
+		let mut taken = Map[K, bool]{}
+		for i, key in list.Keys {
+			if taken.Get(key) != None { continue }
+			taken[key] = true
+			let known = at.Get(key).GetOr(len(placed))
+			if known == len(placed) {
+				at[key] = known
+				placed = placed.Append(place[K]{key: key, score: 0.0, best: i + 1})
+			}
+			placed[known].score += list.Weight / (smoothing + float64(i+1))
+			if i+1 < placed[known].best { placed[known].best = i + 1 }
+		}
+	}
+	let hits = slices.Transform(placed, func(p place[K]) Hit[K] { Hit[K]{Key: p.key, Score: p.score + bonus(p.best)} })
+	slices.SortStableFunc(hits, func(a Hit[K], b Hit[K]) int { if a.Score > b.Score { -1 } else if a.Score < b.Score { 1 } else { 0 } })
+}
+
+func bonus(rank int) float64 { if rank == 1 { 0.05 } else if rank <= 3 { 0.02 } else { 0.0 } }

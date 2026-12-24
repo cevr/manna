@@ -1,0 +1,9 @@
+// UnitsReadBack: a text is its units, characters beyond U+FFFF too. A byte that
+// is no text reads as U+FFFD.
+law UnitsReadBack(text string) { Runes(FromUnits(Units(text))) == Runes(text) }
+
+test HalfACharacterIsTheReplacement {
+	assert Units("a😀b") == []int{97, 0xd83d, 0xde00, 98}
+	assert FromUnits([]int{97, 0xd83d, 98, 0xde00}) == "a\ufffdb\ufffd"
+	assert FromUnits(Units("a😀–b")) == "a😀–b"
+}

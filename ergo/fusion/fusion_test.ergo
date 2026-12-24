@@ -1,0 +1,32 @@
+func keysOf(hits []Hit[int]) []int {
+	let mut out = []int{}
+	for hit in hits { out = out.Append(hit.Key) }
+	out
+}
+
+test AgreementBeatsOneFirstPlaceAndTiesKeepTheirOrder {
+	let hits = Fuse([]Ranked[int]{Ranked[int]{Keys: []int{1, 2, 3, 4}, Weight: 1.0}, Ranked[int]{Keys: []int{5, 3, 6, 7}, Weight: 1.0}})
+	assert keysOf(hits) == []int{1, 5, 3, 2, 6, 4, 7}
+	assert hits[0].Score == 1.0/61.0+0.05
+	assert hits[2].Score == 1.0/63.0+1.0/62.0+0.02
+}
+
+test AKeyTwiceInOneListCountsOnce {
+	let hits = Fuse([]Ranked[int]{Ranked[int]{Keys: []int{9, 8, 9}, Weight: 3.0}})
+	assert keysOf(hits) == []int{9, 8}
+	assert hits[0].Score == 3.0/61.0+0.05
+}
+
+// EveryKeyIsRankedOnce: the ranking is the lists' keys, each once, no score
+// below the next.
+law EveryKeyIsRankedOnce(a []uint8, b []uint8) {
+	let hits = Fuse([]Ranked[uint8]{Ranked[uint8]{Keys: a, Weight: 1.0}, Ranked[uint8]{Keys: b, Weight: 3.0}})
+	let mut seen = Map[uint8, bool]{}
+	for i, hit in hits {
+		if seen.Get(hit.Key) != None || (i > 0 && hits[i-1].Score < hit.Score) { return false }
+		seen[hit.Key] = true
+	}
+	for key in a { if seen.Get(key) == None { return false } }
+	for key in b { if seen.Get(key) == None { return false } }
+	true
+}

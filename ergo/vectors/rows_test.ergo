@@ -1,0 +1,12 @@
+import fs
+import slices
+
+test RowsAreNearestFirst {
+	let row = func(n int) []byte { slices.Repeat([]byte{byte(n)}, Dimensions) }
+	let held = fs.MapText(slices.Concat(slices.Concat(slices.Concat(slices.Concat(row(1), row(3)), row(255)), row(3)), row(2)).Text())
+	let ones = slices.Repeat([]int8{1}, Dimensions)
+	assert NearestRows(held.Text(), 0, 5, ones, 9) == []int{1, 3, 4, 0, 2}
+	assert NearestRows(held.Text(), 2, 5, ones, 2) == []int{3, 4}
+	assert NearestRows(held.Text(), 0, 0, ones, 2) == []int{}
+	assert NearestRows(held.Text(), 0, 5, []int8{1}, 2) == []int{}
+}

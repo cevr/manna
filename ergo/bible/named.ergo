@@ -1,0 +1,25 @@
+import manna/javascript
+
+// Named is the book that a name or an alias names, in any case.
+func Named(name string) Option[Book] {
+	let asked = javascript.Lower(javascript.Trim(name))
+	match aliases.Get(asked) {
+	case Some as n:
+		return BookOf(n.Value)
+	case None:
+	}
+	for book in Books {
+		if javascript.Lower(book.Name) == asked { return Some[Book]{Value: book} }
+	}
+	None
+}
+
+// Aliases is every short name of a book, in lower case, in no order.
+func Aliases() []string {
+	let mut out = []string{}
+	for alias, _ in aliases { out = out.Append(alias) }
+	out
+}
+
+// Aliased is the number of the book that a lower-case alias names.
+func Aliased(alias string) Option[int] { aliases.Get(alias) }

@@ -1,0 +1,30 @@
+import strings
+
+// The printable characters of ASCII and the en dash in the order ICU's root
+// collation gives them, a letter's two cases as one.
+let collated = " _-–,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789abcdefghijklmnopqrstuvwxyz"
+
+// Compare is `a.localeCompare(b)` for texts of printable ASCII and the en dash:
+// the first characters that differ decide, but two cases of a letter only when
+// nothing else differs, the small one first. Any other character is after them.
+func Compare(a string, b string) int {
+	let left = Runes(a)
+	let right = Runes(b)
+	let shorter = if len(left) < len(right) { len(left) } else { len(right) }
+	for i in 0..shorter {
+		let by = place(left[i]) - place(right[i])
+		if by != 0 { return by }
+	}
+	if len(left) != len(right) { return len(left) - len(right) }
+	for i in 0..shorter {
+		if left[i] != right[i] { return if capital(right[i]) { -1 } else { 1 } }
+	}
+	0
+}
+
+func capital(r rune) bool { r >= 'A' && r <= 'Z' }
+
+func place(r rune) int {
+	let at = strings.Index(collated, (if capital(r) { r + 32 } else { r }).RuneText())
+	if at < 0 { int(r) + 128 } else { at }
+}
