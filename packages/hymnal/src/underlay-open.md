@@ -184,7 +184,7 @@ What stays:
 ## The page's tune (`data/fixes/tunes.json`)
 
 At nine places in six hymns the notes the reader takes for the tune are not the
-melody the page prints, and two hymns end on an Amen the words do not sing. A
+melody the page prints, and three hymns end on an Amen the words do not sing. A
 place's record names the stanzas it corrects (every one when
 none is named), the notes the reader gives there, the notes the page prints
 there, and the page. The compile lays the words on the page's notes, after the
@@ -201,8 +201,9 @@ before it, and a one-stanza hymn's Amen is the one the reader finds.
 
 - 191 stanza 4: the page ends on praise, a half note, and prints no Amen. The
   file plays one, Db then Ab, which praise held as two more chords.
-- 398 stanza 2 line 4: the page prints "A-men." after fed, on Ab then Eb. Our
-  text leaves it out, so the line's words were spread over the Amen's notes.
+- 694 and 695: their page (hymnary.org's scan, p672.jpg) ends on Ghost and
+  prints no Amen. The file plays one after each, which Ghost held as two more
+  chords. 694's engraving (694.png), a later print, adds an "A - men.".
 - 255 line 2 of each stanza: love is one G held for three quarters. The file
   cuts it short, so the lower voice's E was taken for the tune.
 - 255 line 6 of each stanza: on-ly is G-E. The file holds the G over the E.

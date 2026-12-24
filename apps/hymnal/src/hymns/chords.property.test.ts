@@ -210,7 +210,7 @@ const spellingFaults = (
 };
 
 const CHORDLESS = [181, 220, 225, 262, 403, 453, 481, 580, 663, 664];
-const MIXED = [69, 72, 172, 208, 434, 471, 488, 578];
+const MIXED = [69, 172, 208, 434, 471, 488, 578];
 
 describe('the chords over every compiled hymn', () => {
   it('carries every hymn of the set, each decoded once', () => {
@@ -349,7 +349,7 @@ describe('the chords over every compiled hymn', () => {
       });
     }
     expect(faults).toEqual([]);
-    expect(lit).toBe(15316);
+    expect(lit).toBe(15326);
   });
 });
 

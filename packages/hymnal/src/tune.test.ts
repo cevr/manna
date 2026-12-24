@@ -286,6 +286,7 @@ describe('Tune.check', () => {
         ['Praise Him. (A-men.)'],
         ['A-men, A-men.'],
         ['Praise Him. A', 'men.'],
+        ['Praise Him. Ah-men.'],
       ])
         expect(yield* reasonOf(sings(...lines)), lines.join(' / ')).toBe('the words sing the Amen');
       yield* sings('Amen, we sing', 'before all women.');
@@ -296,10 +297,12 @@ describe('Tune.check', () => {
   );
 });
 
-describe('the last word before an Amen the words do not sing', () => {
-  for (const [hymn, word] of [
-    [191, 'praise.'],
-    [398, 'fed.'],
+describe('the last word before a closing Amen', () => {
+  for (const [hymn, word, line] of [
+    [191, 'praise.', -1],
+    [398, 'fed.', -2],
+    [694, 'Ghost.', -1],
+    [695, 'Ghost.', -1],
   ] as const)
     it.effect(`${hymn} sings "${word}" on one note, under one chord`, () =>
       Effect.gen(function* () {
@@ -307,7 +310,7 @@ describe('the last word before an Amen the words do not sing', () => {
         const file = new URL(`../data/sdah-1985/${hymn}.json`, import.meta.url).pathname;
         const { stanzas } = yield* decode(yield* fs.readFileString(file));
         const part = stanzas.at(-1);
-        const last = part?._tag === 'Sung' ? part.lines.at(-1)?.at(-1) : undefined;
+        const last = part?._tag === 'Sung' ? part.lines.at(line)?.at(-1) : undefined;
         expect([
           last?.text,
           last?.notes,
@@ -320,7 +323,7 @@ describe('the last word before an Amen the words do not sing', () => {
 
 describe('data/fixes/tunes.json', () => {
   it.effect(
-    'corrects nine places in six hymns, and ends two before the Amen, as their pages were read',
+    'corrects nine places in six hymns, and ends three before the Amen, as their pages were read',
     () =>
       Effect.sync(() =>
         expect([...Tune.PAGE_TUNES].map(([hymn, places]) => [hymn, places.length])).toEqual([
@@ -330,8 +333,9 @@ describe('data/fixes/tunes.json', () => {
           [191, 1],
           [255, 2],
           [311, 1],
-          [398, 1],
           [424, 1],
+          [694, 1],
+          [695, 1],
         ]),
       ),
   );

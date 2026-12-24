@@ -1,0 +1,57 @@
+{
+  "number": 398,
+  "title": "Bread of the World",
+  "print": "the deciding page (398.png), each line at its system and row there, by the owner's answer of 2026-12-24 (q277, \"Yes, add them\": a printed Amen is shown as words wherever the page prints it): the Amen the page prints after the last stanza is that stanza's last line, a word the source leaves out. The page is the SDAHImages engraving: the owner's photo (397.jpg) shows the first system only and hymnary.org withholds the scan, so the 1985 book's own print of the Amen is unread and a later photo or scan confirms or reverses it (data/crops/398/rulings.json).",
+  "stanzas": [
+    [
+      {
+        "text": "Bread of the world in mercy broken,",
+        "from": "398.png system 1, row 1"
+      },
+      {
+        "text": "Wine of the soul in mercy shed,",
+        "from": "398.png system 2, row 1"
+      },
+      {
+        "text": "By whom the words of life are spoken,",
+        "from": "398.png system 3, row 1"
+      },
+      {
+        "text": "And in whose death our sins are dead;",
+        "from": "398.png system 4, row 1"
+      }
+    ],
+    [
+      {
+        "text": "Look on the heart by sorrow broken,",
+        "from": "398.png system 1, row 2"
+      },
+      {
+        "text": "Look on the tears by sinners shed;",
+        "from": "398.png system 2, row 2"
+      },
+      {
+        "text": "And be Thy feast to us the token",
+        "from": "398.png system 3, row 2"
+      },
+      {
+        "text": "That by Thy grace our souls are fed.",
+        "from": "398.png system 4, row 2"
+      },
+      {
+        "text": "Amen.",
+        "from": "398.png system 4, row 2"
+      }
+    ]
+  ],
+  "replaces": [
+    {
+      "id": 0,
+      "text": "Bread of the world in mercy broken,\nWine of the soul in mercy shed,\nBy whom the words of life are spoken,\nAnd in whose death our sins are dead;"
+    },
+    {
+      "id": 1,
+      "text": "Look on the heart by sorrow broken,\nLook on the tears by sinners shed;\nAnd be Thy feast to us the token\nThat by Thy grace our souls are fed."
+    }
+  ]
+}

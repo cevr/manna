@@ -1228,31 +1228,31 @@
       "number": 116,
       "mode": "movedown:1.4",
       "from": "census2 r1 F1",
-      "layout": "60910cb309a77418"
+      "layout": "b9f931ee080d35f2"
     },
     {
       "number": 116,
       "mode": "movedown:2.3",
       "from": "census2 r1 F1",
-      "layout": "60910cb309a77418"
+      "layout": "b9f931ee080d35f2"
     },
     {
       "number": 116,
       "mode": "movedown:3.1",
       "from": "census2 r1 F1",
-      "layout": "60910cb309a77418"
+      "layout": "b9f931ee080d35f2"
     },
     {
       "number": 116,
       "mode": "movedown:3.2",
       "from": "census2 r1 F1",
-      "layout": "60910cb309a77418"
+      "layout": "b9f931ee080d35f2"
     },
     {
       "number": 116,
       "mode": "moveup:3.1",
       "from": "census2 r1 F1",
-      "layout": "60910cb309a77418"
+      "layout": "b9f931ee080d35f2"
     },
     {
       "number": 117,
@@ -3982,19 +3982,19 @@
       "number": 662,
       "mode": "join:1.1",
       "from": "census2 r1 F1",
-      "layout": "f0b29919fbfa1f70"
+      "layout": "b1057c902adbe3d4"
     },
     {
       "number": 662,
       "mode": "join:1.3",
       "from": "census2 r1 F1",
-      "layout": "f0b29919fbfa1f70"
+      "layout": "b1057c902adbe3d4"
     },
     {
       "number": 662,
       "mode": "join:1.5",
       "from": "census2 r1 F1",
-      "layout": "f0b29919fbfa1f70"
+      "layout": "b1057c902adbe3d4"
     },
     {
       "number": 666,

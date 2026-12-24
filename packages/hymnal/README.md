@@ -9,7 +9,8 @@ voices sound, named and placed on the melody note where it changes.
   the intro ends and each verse begins: equal verses where the tune repeats
   note for note, else each verse near its equal share, on the note that
   follows the tune's ending and opens as verse 1 does, ties to the phrase end
-  (a file may play each verse in its own rhythm). There, an intro is none or
+  (a file may play each verse in its own rhythm). Verses equal but for the
+  Amen after the last one start where they repeat (41, 72, 116). Else, an intro is none or
   at least two bars of the first meter, and it ends where a note follows the
   tune's ending, else at the longest pause. Where a later verse found so
   neither follows the tune's ending nor opens as verse 1 does, in full, the
@@ -72,6 +73,9 @@ voices sound, named and placed on the melody note where it changes.
   notes, and the words are laid on them (`src/tune.ts`); the harmony and the
   recordings stay as the file plays them. The same table names an Amen the
   words do not sing, and the last stanza ends before it, chords and all.
+  An Amen the page prints is words: `data/fixes/amens.json` surveys every
+  hymn's page, and where it prints one after the last stanza, "Amen." is that
+  stanza's own last line with the page's chords (`src/amens.test.ts`).
 - `Chord` keeps a root and bass as degrees above the tonic, so a hymn
   transposes by changing its key alone, and spells them in any key as a
   score does: a bass that is one of the chord's notes on the letter its
@@ -251,11 +255,12 @@ own; 140's, 145's and 258's last two lines). Seven fixes came before the
 census, read off the engravings (138, 203, 220, 438, 593, 620 and 628,
 `PRIOR_FIXES` in `scripts/census.ts`): their files stay, the census holds
 their rows as base rows, and it refuses a fix file of the base commit that
-is gone. Its own fixes keep the row they replace as `replaces`: 81, each
+is gone. Its own fixes keep the row they replace as `replaces`: 82, each
 `row: "fixed"` in `data/census.json`; three of `matches` hymns (140,
 145 and 258) that change no word and write the refrain the page varies by
-stanza as `varies`; and five of `matches` hymns (3, 18, 162, 207 and 402)
-that change no word and divide their lines as the page does, where the
+stanza as `varies`; and nine of `matches` hymns (3, 18, 41, 116, 162, 207,
+402, 662 and 668) that change no word and divide their lines as the page
+does (the closing Amen of 41, 116, 662 and 668 on its own line), where the
 owner answered a `disputed` ruling for the page. A line the
 page prints once and the music sings again is written where it is sung:
 440's lines 3 and 4 again at the end of each of its three stanzas.
@@ -684,20 +689,22 @@ page lays the row out otherwise (`disputed`) settles it too, and leaves the
 hymn `unsettled` for the owner; a ruling that settles a line the census no
 longer prints is a problem. The owner's `answer` to a `disputed` ruling
 names which the row keeps. `source`: the row keeps its words and layout,
-and the ruling still settles its lines (58, 243 and 398). `page`: the
+and the ruling still settles its lines (58 and 243). `page`: the
 printed source is redivided at the page's line starts, each line's `from`
 naming the system and row its first word is printed in, no word changed;
-the ruling settles no line and stays as the record of the place (3, 18,
-162, 207, 214 and 402). Either way the hymn takes the state its words give.
+the ruling settles no line and stays as the record of the place (3, 18, 41,
+116, 162, 207, 214, 402, 662 and 668). A `words` ruling read off an
+engraving changes the row only with the owner's `page` answer (398's Amen).
+Either way the hymn takes the state its words give.
 
-The four states (2026-10-23: 695 hymns, 1652 rulings; 1123 of the 362490
-layout mutations unreached, 679 on the unreachable list and 444 on the gap
-list, in 307 hymns):
+The four states (2026-12-24: 695 hymns, 1661 rulings; 1126 of the 362592
+layout mutations unreached, 679 on the unreachable list and 447 on the gap
+list, in 308 hymns):
 
 | State       | Hymns | Deciding page                     | Blind readings of it                                                | Rulings that decided it                                                                                                                                                                                                        |
 | ----------- | ----- | --------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `matches`   | 609   | 366 scan, 180 engraving, 63 photo | 519 1 reader, 72 1 OCR, 15 2 reader, 2 1 reader + 1 OCR, 1 3 reader | 272 hymns with no ruling; 337 with 1201 rulings: 0 change words, 1201 keep the row (480 words, 217 layout, 213 unreachable list, 119 gap list, 76 echo, 30 repeat, 22 shared, 15 disputed, 15 assumption, 13 slip, 1 misprint) |
-| `fixed`     | 81    | 55 photo, 26 scan                 | 30 1 OCR, 24 2 reader, 24 1 reader, 3 1 reader + 1 OCR              | 0 hymns with no ruling; 81 with 432 rulings: 160 change words (148 words, 10 repeat, 2 owner), 272 keep the row (211 words, 19 layout, 16 gap list, 12 unreachable list, 9 repeat, 3 assumption, 1 disputed, 1 slip)           |
+| `matches`   | 608   | 366 scan, 179 engraving, 63 photo | 518 1 reader, 72 1 OCR, 15 2 reader, 2 1 reader + 1 OCR, 1 3 reader | 272 hymns with no ruling; 336 with 1208 rulings: 0 change words, 1208 keep the row (480 words, 218 layout, 213 unreachable list, 123 gap list, 76 echo, 30 repeat, 22 shared, 18 disputed, 15 assumption, 13 slip, 1 misprint) |
+| `fixed`     | 82    | 55 photo, 26 scan, 1 engraving    | 30 1 OCR, 25 1 reader, 24 2 reader, 3 1 reader + 1 OCR              | 0 hymns with no ruling; 82 with 434 rulings: 161 change words (149 words, 10 repeat, 2 owner), 273 keep the row (211 words, 19 layout, 17 gap list, 12 unreachable list, 9 repeat, 3 assumption, 1 disputed, 1 slip)           |
 | `unsettled` | 1     | 1 engraving                       | 1 1 OCR                                                             | 0 hymns with no ruling; 1 with 19 rulings: 2 change words (2 words), 17 keep the row (12 layout, 4 words, 1 unreachable list)                                                                                                  |
 | `nopage`    | 4     | 4 none                            | 4 none                                                              | none: 4 hymns with no ruling                                                                                                                                                                                                   |
 

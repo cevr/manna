@@ -1,0 +1,256 @@
+{
+  "print": "Every hymn whose page prints a sung Amen, or whose tune file plays one, read off its deciding page (data/pages.json: the owner's photo, else hymnary.org's shown scan of the 1985 book, else the SDAHImages engraving) on 2026-12-24. `closing`: an Amen sung once, after the hymn's last words: the last stanza's own last line, spelled \"Amen.\" as every other word is, never broken as under its notes. `words`: the Amen is one of the text's own words, sung where the text has it (its places are the shape readings of data/shapes.json). `none`: the file plays an Amen the page does not print, so the words leave it out and data/fixes/tunes.json ends the last stanza before it. `unread`: no 1985 page is known. `disagrees` is what the engraving prints where it is not the deciding page's Amen; every other engraving prints what the deciding page does. Every hymn in no list has a page reading in data/shapes.json with no Amen, and its file plays none.",
+  "closing": [
+    {
+      "hymn": 41,
+      "prints": "A-men.",
+      "page": "041.jpg",
+      "source": "photo",
+      "note": "Under the fourth ending, on stanza 4's row."
+    },
+    {
+      "hymn": 72,
+      "prints": "A-men.",
+      "page": "p069.jpg",
+      "source": "scan",
+      "note": "After the double bar, on stanza 3's row."
+    },
+    {
+      "hymn": 116,
+      "prints": "A-men.",
+      "page": "p113.jpg",
+      "source": "scan",
+      "note": "After the double bar, on stanza 3's row."
+    },
+    {
+      "hymn": 398,
+      "prints": "A-men.",
+      "page": "398.png",
+      "source": "engraving",
+      "note": "After the double bar, on stanza 2's row. Engraving only: the owner's photo (397.jpg) shows the hymn's first system and hymnary.org withholds its scan, so the 1985 book's own print is unread. A later photo or scan confirms or reverses it."
+    },
+    {
+      "hymn": 660,
+      "prints": "A-men, A-men.",
+      "page": "p646.jpg",
+      "source": "scan",
+      "note": "The one stanza ends on them, with no double bar before."
+    },
+    {
+      "hymn": 662,
+      "prints": "A-men.",
+      "page": "p648.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 665,
+      "prints": "A-men.",
+      "page": "p650.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 667,
+      "prints": "A-men A-men.",
+      "page": "p652.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 668,
+      "prints": "A-men.",
+      "page": "p652.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 669,
+      "prints": "A-men.",
+      "page": "669.jpg",
+      "source": "photo",
+      "note": "Under the first ending, after the double bar; a second, alternate ending sings more Amens in four voices."
+    },
+    {
+      "hymn": 675,
+      "prints": "A-men, A-men.",
+      "page": "675.png",
+      "source": "engraving",
+      "note": "The one stanza ends on them, with no double bar before."
+    },
+    {
+      "hymn": 677,
+      "prints": "A-men.",
+      "page": "677.jpg",
+      "source": "photo",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 684,
+      "prints": "A-men.",
+      "page": "p665.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 685,
+      "prints": "A-men.",
+      "page": "685.png",
+      "source": "engraving",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 686,
+      "prints": "A-men.",
+      "page": "687.jpg",
+      "source": "photo",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 690,
+      "prints": "A-men.",
+      "page": "690.png",
+      "source": "engraving",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 692,
+      "prints": "A-men.",
+      "page": "p671.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    },
+    {
+      "hymn": 693,
+      "prints": "A-men.",
+      "page": "p671.jpg",
+      "source": "scan",
+      "note": "After the double bar."
+    }
+  ],
+  "words": [
+    {
+      "hymn": 10,
+      "page": "010.jpg",
+      "source": "photo",
+      "note": "Every stanza ends \"Alleluia! Amen!\"."
+    },
+    {
+      "hymn": 14,
+      "page": "013-p2.jpg",
+      "source": "photo",
+      "note": "A canon: the Amens are its last line, sung in every stanza."
+    },
+    {
+      "hymn": 38,
+      "page": "038.png",
+      "source": "engraving",
+      "note": "\"amen\" is a word of the last stanza."
+    },
+    {
+      "hymn": 58,
+      "page": "058.png",
+      "source": "engraving",
+      "note": "\"Jubilate, Amen.\" ends every stanza."
+    },
+    {
+      "hymn": 207,
+      "page": "p202.jpg",
+      "source": "scan",
+      "note": "The refrain sings it."
+    },
+    {
+      "hymn": 211,
+      "page": "p206.jpg",
+      "source": "scan",
+      "note": "\"Yea, amen!\" opens the last stanza."
+    },
+    {
+      "hymn": 222,
+      "page": "p218.jpg",
+      "source": "scan",
+      "note": "\"Alleluia! Amen.\" ends every stanza."
+    },
+    {
+      "hymn": 227,
+      "page": "227.png",
+      "source": "engraving",
+      "note": "\"the loud amen\" are the last words."
+    },
+    {
+      "hymn": 258,
+      "page": "p253.jpg",
+      "source": "scan",
+      "note": "\"Amen and Amen\" are sung in the last line."
+    },
+    {
+      "hymn": 347,
+      "page": "347.png",
+      "source": "engraving",
+      "note": "Stanza 5 sings it on its last line's own two notes, where the other stanzas sing words."
+    },
+    {
+      "hymn": 442,
+      "page": "p429.jpg",
+      "source": "scan",
+      "note": "\"Amen!\" is a word of the last stanza."
+    },
+    {
+      "hymn": 619,
+      "page": "p604.jpg",
+      "source": "scan",
+      "note": "\"The sweet Amen of peace\" is a word of stanza 2."
+    },
+    {
+      "hymn": 663,
+      "page": "663.jpg",
+      "source": "photo",
+      "note": "The hymn is six Amens."
+    },
+    {
+      "hymn": 664,
+      "page": "p650.jpg",
+      "source": "scan",
+      "note": "The hymn is seven Amens."
+    }
+  ],
+  "none": [
+    {
+      "hymn": 191,
+      "page": "p186.jpg",
+      "source": "scan",
+      "ends": "praise."
+    },
+    {
+      "hymn": 694,
+      "page": "p672.jpg",
+      "source": "scan",
+      "ends": "Ghost.",
+      "disagrees": "694.png prints \"A - men.\" after a double bar, on two half notes."
+    },
+    {
+      "hymn": 695,
+      "page": "p672.jpg",
+      "source": "scan",
+      "ends": "Ghost."
+    }
+  ],
+  "unread": [
+    {
+      "hymn": 147,
+      "note": "No photo, no shown scan, and its engraving prints a later words revision (data/census.json). That engraving prints no Amen, the text has none, and the file plays none."
+    },
+    {
+      "hymn": 182,
+      "note": "No photo, no shown scan, and its engraving prints a later words revision (data/census.json). That engraving prints no Amen, the text has none, and the file plays none."
+    },
+    {
+      "hymn": 288,
+      "note": "No photo, no shown scan, and its engraving prints a later words revision (data/census.json). That engraving prints no Amen, the text has none, and the file plays none."
+    },
+    {
+      "hymn": 400,
+      "note": "No photo, no shown scan, and its engraving prints a later words revision (data/census.json). That engraving prints no Amen, the text has none, and the file plays none."
+    }
+  ]
+}

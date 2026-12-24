@@ -51,8 +51,8 @@
  *   `data/fixes/NNN.json`.
  * - `unsettled`: a ruling could not read its crops, or a ruling that changes
  *   words rests on an engraving's crop (SDAHImages, a later re-engraving,
- *   never fixes a row); the row stays the base row and the hymn waits on
- *   the owner's photo.
+ *   fixes a row only where the owner's `answer` takes its words); the row
+ *   stays the base row and the hymn waits on the owner's photo.
  * - `nopage`: no blind reading of the deciding page could be made, or the
  *   hymn has no deciding page (`note` says why); the row stays the base row
  *   and the hymn waits on the owner's photo.
@@ -448,7 +448,9 @@ const Ruling = Schema.Struct({
    * still settles its lines. `page`: the row follows the page (its printed
    * source redivided), the ruling settles no line, and it stays as the
    * record of the place, its crops and its judge. Either way the hymn takes
-   * the state its words give.
+   * the state its words give. On a `words` ruling read off an engraving,
+   * `page` says the row sings those words (`takesPage`): the 1985 book's
+   * own print of them is still unread.
    */
   answer: Schema.optionalKey(
     Schema.Struct({
@@ -466,6 +468,10 @@ const awaitsOwner = (ruling: Ruling) => ruling.kind === 'disputed' && ruling.ans
 
 /** Whether the owner answered a ruling's dispute for the page: the row follows the page there. */
 const keepsPage = (ruling: Ruling) => ruling.kind === 'disputed' && ruling.answer?.keeps === 'page';
+
+/** Whether the owner answered that the row sings the words this ruling read, though its page is a later engraving. */
+const takesPage = (ruling: Ruling) =>
+  ruling.kind === 'words' && !on1985(ruling) && ruling.answer?.keeps === 'page';
 
 const RulingsFile = Schema.Struct({ number: Schema.Int, rulings: Schema.Array(Ruling) });
 const decodeRulings = Schema.decodeEffect(Schema.fromJsonString(RulingsFile));
@@ -2558,10 +2564,12 @@ const on1985 = (ruling: Ruling) =>
 
 /**
  * A hymn's state from its rulings alone: `unsettled` when a ruling could not
- * read its crops, a ruling that changes words rests on an engraving's crop,
- * or a judge found the page lays the row out otherwise (`disputed`) and the
- * owner has not answered it (`answer`),
- * `fixed` when rulings on crops of the 1985 book change words,
+ * read its crops, a ruling that changes words rests on an engraving's crop
+ * the owner has not taken (`takesPage`), or a judge found the page lays the
+ * row out otherwise (`disputed`) and the owner has not answered it
+ * (`answer`),
+ * `fixed` when rulings on crops of the 1985 book, or taken by the owner,
+ * change words,
  * else `matches`. Its words are the base row's, or with every ruling applied
  * when they are `fixed` (a `disputed` ruling changes no word). Only rulings that apply
  * count: rulings in conflict (`misplaced`) apply none, and the census prints
@@ -2578,7 +2586,7 @@ export const derive = (
   const changing = applied.applied.filter(changes);
   const unreadable = rulings.some((ruling) => ruling.kind === 'unreadable');
   const words: Entry['row'] =
-    unreadable || changing.some((ruling) => !on1985(ruling))
+    unreadable || changing.some((ruling) => !on1985(ruling) && !takesPage(ruling))
       ? 'unsettled'
       : changing.length > 0
         ? 'fixed'
@@ -2662,7 +2670,7 @@ const kindProblems = (what: string, ruling: Ruling): string[] => {
     ...(kept !== undefined && !same(wordsOf(ruling.sung), wordsOf(ruling.row))
       ? [`${what} is ${kept} but changes the row`]
       : []),
-    ...(ruling.answer !== undefined && ruling.kind !== 'disputed'
+    ...(ruling.answer !== undefined && ruling.kind !== 'disputed' && !takesPage(ruling)
       ? [`${what} answers no dispute`]
       : []),
     ...(keepsPage(ruling) && settles ? [`${what} is answered page but settles a line`] : []),

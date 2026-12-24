@@ -27,7 +27,53 @@
       "judge": "reach-judge-reach-t35 (Opus, effort max)",
       "why": "The page tells these changes from the row (`can`), or the judge could not tell (`unclear`), but no check of the shape readings does: join:1.4: can: p648-strip0.jpg header prints PICARDY 8.7.8.7.8.7. On p648-strip800.jpg line 4 runs from the end of system 2's row into system 3's row at 7 syllables and line 5 follows in system 3's row at 8; line 5 opens on a capitalised divine name, but joined they make one 15-syllable line in a five-line stanza, which the metre forbids.",
       "gaps": ["join:1.4"],
-      "layout": "f0b29919fbfa1f70"
+      "layout": "b1057c902adbe3d4"
+    },
+    {
+      "sites": [],
+      "row": "",
+      "readings": ["hc-amen-words survey (data/fixes/amens.json)"],
+      "printed": "",
+      "sung": "",
+      "kind": "disputed",
+      "crops": [
+        {
+          "image": "p648.jpg",
+          "crop": "p648-strip1600.jpg",
+          "box": [0, 1600, 1758, 1000],
+          "sha": "c7a95e26db0a5494",
+          "shows": ""
+        }
+      ],
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "p648-strip1600.jpg system 4: past the double bar 'A - men.' stands on music of its own, so it is sung after the last stanza and is no part of the poem line before it. The base row runs it on in that line. Answered by the owner on 2026-12-24 (q277): the Amen is shown as words, on its own line as every closing Amen is.",
+      "answer": {
+        "by": "owner",
+        "on": "2026-12-24",
+        "keeps": "page",
+        "quote": "Yes, add them"
+      }
+    },
+    {
+      "sites": [],
+      "row": "",
+      "readings": ["the shape readings of the page (data/shapes.json)"],
+      "printed": "",
+      "sung": "",
+      "kind": "layout",
+      "crops": [
+        {
+          "image": "p648.jpg",
+          "crop": "p648-strip1600.jpg",
+          "box": [0, 1600, 1758, 1000],
+          "sha": "c7a95e26db0a5494",
+          "shows": ""
+        }
+      ],
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "The page tells this change from the row (`can`), but no check of the shape readings does: join:1.6: can: p648-strip1600.jpg system 4 closes line 6 with a double bar and sets 'A - men.' after it, on two notes of its own.",
+      "gaps": ["join:1.6"],
+      "layout": "b1057c902adbe3d4"
     }
   ]
 }

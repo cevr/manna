@@ -1,0 +1,101 @@
+{
+  "number": 41,
+  "title": "O Splendor of God's Glory Bright",
+  "print": "the deciding page (041.jpg), each line at its system and row there, by the owner's answer of 2026-12-24 (q277, \"Yes, add them\": a printed Amen is shown as words wherever the page prints it): the Amen the page prints after the last stanza is that stanza's last line, apart from the line before it, as every closing Amen in data/fixes/amens.json; no word changes (data/crops/041/rulings.json).",
+  "stanzas": [
+    [
+      {
+        "text": "O splendor of God's glory bright,",
+        "from": "041.jpg system 1, row 1"
+      },
+      {
+        "text": "From light eternal bringing light;",
+        "from": "041.jpg system 1, row 1"
+      },
+      {
+        "text": "O Light of life, light's living spring,",
+        "from": "041.jpg system 2, row 1"
+      },
+      {
+        "text": "True day, all days illumining.",
+        "from": "041.jpg system 3, row 1"
+      }
+    ],
+    [
+      {
+        "text": "O Thou true Sun, on us Thy glance",
+        "from": "041.jpg system 1, row 2"
+      },
+      {
+        "text": "Let fall in royal radiance;",
+        "from": "041.jpg system 1, row 2"
+      },
+      {
+        "text": "The Spirit's sanctifying beam",
+        "from": "041.jpg system 2, row 2"
+      },
+      {
+        "text": "Upon our earthly senses stream.",
+        "from": "041.jpg system 3, row 2"
+      }
+    ],
+    [
+      {
+        "text": "O joyful be the passing day",
+        "from": "041.jpg system 1, row 3"
+      },
+      {
+        "text": "With thoughts as clear as morning's ray,",
+        "from": "041.jpg system 1, row 3"
+      },
+      {
+        "text": "With faith like noontide shining bright,",
+        "from": "041.jpg system 2, row 3"
+      },
+      {
+        "text": "Our souls unshadowed by the night.",
+        "from": "041.jpg system 3, row 3"
+      }
+    ],
+    [
+      {
+        "text": "Dawn's glory gilds the earth and skies;",
+        "from": "041.jpg system 1, row 4"
+      },
+      {
+        "text": "Let Him, our perfect morn, arise;",
+        "from": "041.jpg system 1, row 4"
+      },
+      {
+        "text": "The Father's help His children claim,",
+        "from": "041.jpg system 2, row 4"
+      },
+      {
+        "text": "And sing the Father's glorious name.",
+        "from": "041.jpg system 3, row 4"
+      },
+      {
+        "text": "Amen.",
+        "from": "041.jpg system 3, row 4"
+      }
+    ]
+  ],
+  "replaces": [
+    {
+      "id": 0,
+      "text": "O splendor of God's glory bright,\nFrom light eternal bringing light;\nO Light of life, light's living spring,\nTrue day, all days illumining."
+    },
+    {
+      "id": 1,
+      "text": "O Thou true Sun, on us Thy glance\nLet fall in royal radiance;\nThe Spirit's sanctifying beam\nUpon our earthly senses stream."
+    },
+    {
+      "id": 2,
+      "text": "O joyful be the passing day\nWith thoughts as clear as morning's ray,\nWith faith like noontide shining bright,\nOur souls unshadowed by the night."
+    },
+    {
+      "id": 3,
+      "text": "Dawn's glory gilds the earth and skies;\nLet Him, our perfect morn, arise;\nThe Father's help His children claim,\nAnd sing the Father's glorious name. Amen."
+    }
+  ]
+}

@@ -1,6 +1,50 @@
 {
-  "print": "Each syllable read by eye at the page named: the notes of the melody (the top voice) the page prints it on, in order, under the slur, beam or run of hyphens that holds them, or the one note over a syllable that has no such mark. A tie to the same pitch the tune file plays once is one note. `of` is how many syllables the page's hyphens cut the word into there. Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png) or a photo of the book in data/photos/sdah-1985. The records are the held syllables of the stanzas and refrains that had a line laid off its page, in the hymns whose every line was read (src/underlay-open.md), not of the whole hymnal.",
+  "print": "Each syllable read by eye at the page named: the notes of the melody (the top voice) the page prints it on, in order, under the slur, beam or run of hyphens that holds them, or the one note over a syllable that has no such mark. A tie to the same pitch the tune file plays once is one note. `of` is how many syllables the page's hyphens cut the word into there. Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), a photo of the book in data/photos/sdah-1985, or a page of hymnary.org's scan of the book (pNNN.jpg, data/pages.json). Those of 72 and 116 are their Amen; the others are the held syllables of the stanzas and refrains that had a line laid off its page, in the hymns whose every line was read (src/underlay-open.md), not of the whole hymnal.",
   "places": [
+    {
+      "hymn": 72,
+      "part": 3,
+      "line": 5,
+      "word": "Amen.",
+      "syllable": 1,
+      "of": 2,
+      "mark": "beam",
+      "notes": ["G", "Ab", "G"],
+      "page": "p069.jpg"
+    },
+    {
+      "hymn": 72,
+      "part": 3,
+      "line": 5,
+      "word": "Amen.",
+      "syllable": 2,
+      "of": 2,
+      "mark": "slur",
+      "notes": ["F", "G"],
+      "page": "p069.jpg"
+    },
+    {
+      "hymn": 116,
+      "part": 3,
+      "line": 8,
+      "word": "Amen.",
+      "syllable": 1,
+      "of": 2,
+      "mark": "beam",
+      "notes": ["Eb", "F", "Eb"],
+      "page": "p113.jpg"
+    },
+    {
+      "hymn": 116,
+      "part": 3,
+      "line": 8,
+      "word": "Amen.",
+      "syllable": 2,
+      "of": 2,
+      "mark": "slur",
+      "notes": ["D", "Eb"],
+      "page": "p113.jpg"
+    },
     {
       "hymn": 122,
       "part": 1,

@@ -64,7 +64,9 @@ const closingKey = (harmony: readonly Note[]): Chord.Key => {
  * tried first, then the most verses that repeat exactly. A verse sung in its
  * own rhythm, a note split or joined for its words, breaks the repeat: when
  * fewer verses repeat exactly than the text has, the missing ones are found
- * beside them (`fewer`). With no exact repeat, the expected count's closest
+ * beside them (`fewer`). Where the verses repeat exactly but for the Amen the
+ * last one ends on, they start as the repeat says (`beforeTail`). With no
+ * exact repeat, the expected count's closest
  * equal split only places each verse near its start. A text of one stanza
  * is read as one verse, after the intro that plays the tune's closing phrase
  * when the file opens with one (`closingIntro`). Verse 1 starts on note
@@ -92,10 +94,11 @@ export const findVerses = (
     if (note === undefined) return Number.NEGATIVE_INFINITY;
     return before === undefined ? 0 : note.start - before.start;
   };
-  const split = (count: number) => {
+  /** The `count` equal verses, after an intro and before the last `tail` notes, that repeat best. */
+  const split = (count: number, tail = 0) => {
     let best: { intro: number; length: number; share: number } | undefined;
     for (let intro = 0; intro <= keys.length / 2; intro++) {
-      const length = (keys.length - intro) / count;
+      const length = (keys.length - tail - intro) / count;
       if (!Number.isInteger(length) || length < 8) continue;
       let same = 0;
       for (let i = 0; i < length; i++) {
@@ -123,6 +126,8 @@ export const findVerses = (
   const ENDING = 4;
   /** The notes of a closing Amen, one a syllable, the tune may sing after its last phrase. */
   const AMEN = 2;
+  /** The most notes a closing Amen runs its two syllables over, in a tail the last verse alone sings. */
+  const TAIL = 5;
   /**
    * The bar's share the organ lifts, at least, between an intro's last note and verse 1's
    * first: a sixth of a beat in 4/4. Over the hymnal's files an intro's lift is 84 to 168
@@ -226,6 +231,25 @@ export const findVerses = (
       : { spans: spans([first]), exact: true };
   };
 
+  /**
+   * The starts of `expected` verses that repeat exactly up to a tail of at most `TAIL` notes
+   * the last verse alone goes on to, a closing Amen. A tail that opens on verse 1's own keys
+   * leaves several starts that repeat so: the one after the longest pause is verse 1's.
+   */
+  const beforeTail = (): readonly number[] | undefined => {
+    const reads = Array.from({ length: TAIL - AMEN + 1 }, (_, d) => {
+      const read = expected > 1 ? split(expected, AMEN + d) : undefined;
+      return read?.share === 1 && read.intro > 0 ? [read] : [];
+    }).flat();
+    const first = reads.reduce<(typeof reads)[number] | undefined>(
+      (a, b) => (a === undefined || pause(b.intro) > pause(a.intro) ? b : a),
+      undefined,
+    );
+    return first === undefined
+      ? undefined
+      : Array.from({ length: expected }, (_, k) => first.intro + k * first.length);
+  };
+
   const wanted = split(expected);
   if (wanted?.share === 1 && expected === 1) return closingIntro();
   if (wanted?.share === 1)
@@ -234,6 +258,8 @@ export const findVerses = (
     const found = count === expected ? undefined : split(count);
     if (found?.share === 1) return fewer(count, found.intro, found.length);
   }
+  const tailed = beforeTail();
+  if (tailed !== undefined) return { spans: spans(tailed), exact: false };
   if (wanted === undefined) return { spans: [{ start: 0, end }], exact: false };
 
   /** The candidate whose ranks, compared in order, are highest; ties to the nearest `center`. */

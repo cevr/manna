@@ -29,6 +29,74 @@
       "settles": [
         "41 shape (shape2-05): stanza 1 row 2 prints word 4 with a capital inside a line of stanza 1, where no line or sentence opens"
       ]
+    },
+    {
+      "sites": [],
+      "row": "",
+      "readings": ["hc-amen-words survey (data/fixes/amens.json)"],
+      "printed": "",
+      "sung": "",
+      "kind": "disputed",
+      "crops": [
+        {
+          "image": "041.jpg",
+          "crop": "041-strip1600.jpg",
+          "box": [0, 1600, 2268, 1000],
+          "sha": "3c15787efdafea72",
+          "shows": ""
+        }
+      ],
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "041-strip1600.jpg system 3: past the repeat sign, under the fourth ending, 'A - men.' stands on stanza 4's row alone, on music of its own, so it is sung after the last stanza and is no part of the poem line before it. The base row runs it on in that line. Answered by the owner on 2026-12-24 (q277): the Amen is shown as words, on its own line as every closing Amen is.",
+      "answer": {
+        "by": "owner",
+        "on": "2026-12-24",
+        "keeps": "page",
+        "quote": "Yes, add them"
+      }
+    },
+    {
+      "sites": [],
+      "row": "",
+      "readings": ["shape2-05 (the shape reading of the page)"],
+      "printed": "",
+      "sung": "",
+      "kind": "layout",
+      "crops": [
+        {
+          "image": "041.jpg",
+          "crop": "041-strip1600.jpg",
+          "box": [0, 1600, 2268, 1000],
+          "sha": "3c15787efdafea72",
+          "shows": ""
+        }
+      ],
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "Stanza 4's four L.M. lines open where stanza 1's do. 041-strip1600.jpg system 3 prints 'A - men.' past the repeat sign, under the fourth ending, on stanza 4's row alone: outside the metre and sung after the last stanza, so the row writes it as stanza 4's fifth line, one line longer than its siblings with the page's words.",
+      "settles": [
+        "41 shape (shape2-05): stanza 4 has 5 lines, which the metre the page prints fits in no way, where stanza 1's 4 fit it"
+      ]
+    },
+    {
+      "sites": [],
+      "row": "",
+      "readings": ["the shape readings of the page (data/shapes.json)"],
+      "printed": "",
+      "sung": "",
+      "kind": "layout",
+      "crops": [
+        {
+          "image": "041.jpg",
+          "crop": "041-strip1600.jpg",
+          "box": [0, 1600, 2268, 1000],
+          "sha": "3c15787efdafea72",
+          "shows": ""
+        }
+      ],
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "The page tells this change from the row (`can`), but no check of the shape readings does: join:4.4: can: The header prints L.M. (8.8.8.8), which line 4 fills by itself, and 041-strip1600.jpg system 3 sets 'A - men.' past the repeat sign, under a fourth ending on music of its own.",
+      "gaps": ["join:4.4"],
+      "layout": "7abcdb147ebb2a32"
     }
   ]
 }

@@ -171,6 +171,9 @@ describe('data/fixes/page-slurs.json', () => {
           pagesFile.engravings.some((e) => e.file === p.page && e.hymns.includes(p.hymn)) ||
           pagesFile.photos.some(
             (f) => `photos/sdah-1985/${f.file}` === p.page && f.hymns.includes(p.hymn),
+          ) ||
+          pagesFile.scans.some(
+            (s) => `p${String(s.page).padStart(3, '0')}.jpg` === p.page && s.hymns.includes(p.hymn),
           );
         expect(places.filter((p) => !own(p))).toEqual([]);
         const keys = places.map((p) =>

@@ -182,6 +182,9 @@ describe('Score.fromMidi', () => {
     [525, [23, 88, 155]],
     [214, [19, 102]],
     [149, [19, 73, 129, 183]],
+    [41, [19, 57, 95, 133]],
+    [72, [16, 48, 80]],
+    [116, [27, 88, 149]],
   ];
   it.effect(
     'reads the hymnal files whose verses differ near their starts at their true starts',

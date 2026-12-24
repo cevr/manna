@@ -61,12 +61,21 @@ export const PAGE_SLURS: ReadonlyMap<number, Source['slurs']> = Map.groupBy(
   (place) => place.hymn,
 );
 
-/** The page images `data/pages.json` lists for hymn n, named as a record names them. */
+/** The scan pages hymnary.org withholds, or serves another page's scan for. */
+const UNSHOWN_SCANS: ReadonlySet<number> = new Set([
+  ...pagesFile.scan.withheld,
+  ...pagesFile.scan.copies.map(({ page }) => page),
+]);
+
+/** The page images `data/pages.json` lists for hymn n, named as a record names them: a scan page only where hymnary.org shows its own print. */
 const pagesOf = (n: number): ReadonlyArray<string> => [
   ...pagesFile.engravings.filter(({ hymns }) => hymns.includes(n)).map(({ file }) => file),
   ...pagesFile.photos
     .filter(({ hymns }) => hymns.includes(n))
     .map(({ file }) => `photos/sdah-1985/${file}`),
+  ...pagesFile.scans
+    .filter(({ page, hymns }) => hymns.includes(n) && !UNSHOWN_SCANS.has(page))
+    .map(({ page }) => `p${String(page).padStart(3, '0')}.jpg`),
 ];
 
 /** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung, the counts, slurs and tune notes its page prints, and its pages. */

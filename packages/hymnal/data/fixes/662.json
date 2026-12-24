@@ -1,0 +1,43 @@
+{
+  "number": 662,
+  "title": "Let All Mortal Flesh Keep Silence",
+  "print": "the deciding page (p648.jpg), each line at its system and row there, by the owner's answer of 2026-12-24 (q277, \"Yes, add them\": a printed Amen is shown as words wherever the page prints it): the Amen the page prints after the last stanza is that stanza's last line, apart from the line before it, as every closing Amen in data/fixes/amens.json; no word changes (data/crops/662/rulings.json).",
+  "stanzas": [
+    [
+      {
+        "text": "Let all mortal flesh keep silence,",
+        "from": "p648.jpg system 1, row 1"
+      },
+      {
+        "text": "And with fear and trembling stand;",
+        "from": "p648.jpg system 1, row 1"
+      },
+      {
+        "text": "Ponder nothing earthly-minded,",
+        "from": "p648.jpg system 2, row 1"
+      },
+      {
+        "text": "For with blessing in His hand,",
+        "from": "p648.jpg system 2, row 1"
+      },
+      {
+        "text": "Christ our God to earth descendeth,",
+        "from": "p648.jpg system 3, row 1"
+      },
+      {
+        "text": "Our full homage to demand.",
+        "from": "p648.jpg system 4, row 1"
+      },
+      {
+        "text": "Amen.",
+        "from": "p648.jpg system 4, row 1"
+      }
+    ]
+  ],
+  "replaces": [
+    {
+      "id": 0,
+      "text": "Let all mortal flesh keep silence,\nAnd with fear and trembling stand;\nPonder nothing earthly-minded,\nFor with blessing in His hand,\nChrist our God to earth descendeth,\nOur full homage to demand. Amen."
+    }
+  ]
+}

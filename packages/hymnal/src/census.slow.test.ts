@@ -1498,11 +1498,11 @@ describe('census', () => {
         .map(([n]) => n)
         .toSorted((a, b) => a - b);
 
-    it.effect('answers page for six hymns, source for three, and leaves none disputed', () =>
+    it.effect('answers page for ten hymns, source for two, and leaves none disputed', () =>
       Effect.gen(function* () {
         const { sources } = yield* read;
-        expect(answeredBy(sources, 'page')).toEqual([3, 18, 162, 207, 214, 402]);
-        expect(answeredBy(sources, 'source')).toEqual([58, 243, 398]);
+        expect(answeredBy(sources, 'page')).toEqual([3, 18, 41, 116, 162, 207, 214, 402, 662, 668]);
+        expect(answeredBy(sources, 'source')).toEqual([58, 243]);
         expect(answeredBy(sources, undefined)).toEqual([]);
       }),
     );
@@ -1584,22 +1584,28 @@ describe('census', () => {
       );
     }).pipe(Effect.provide(BunServices.layer));
 
-    it.effect('sings each stanza of a hymn answered page in as many lines as its stanza 1', () =>
-      Effect.gen(function* () {
-        const hymns = yield* pageParts;
-        expect(hymns.map(({ n, stanzas }) => [n, stanzas])).toEqual([
-          [3, [9, 9, 9]],
-          [18, [10, 10, 10, 10]],
-          [162, [7, 7, 7]],
-          [207, [4, 4, 4]],
-          [214, [10, 10]],
-          [402, [4, 4, 4, 4]],
-        ]);
-      }),
+    it.effect(
+      'sings each stanza of a hymn answered page in as many lines as its stanza 1, a closing Amen a line more',
+      () =>
+        Effect.gen(function* () {
+          const hymns = yield* pageParts;
+          expect(hymns.map(({ n, stanzas }) => [n, stanzas])).toEqual([
+            [3, [9, 9, 9]],
+            [18, [10, 10, 10, 10]],
+            [41, [4, 4, 4, 5]],
+            [116, [7, 7, 8]],
+            [162, [7, 7, 7]],
+            [207, [4, 4, 4]],
+            [214, [10, 10]],
+            [402, [4, 4, 4, 4]],
+            [662, [7]],
+            [668, [5]],
+          ]);
+        }),
     );
 
     it.effect(
-      'opens every line but the first of a hymn answered page on a word the page prints with a capital',
+      'opens every line but the first of a hymn answered page on a word the page prints with a capital (a reading may leave out a closing Amen)',
       () =>
         Effect.gen(function* () {
           const hymns = yield* pageParts;
@@ -1607,8 +1613,13 @@ describe('census', () => {
           const lowercase: string[] = [];
           for (const { n, parts } of hymns)
             for (const part of parts) {
-              const { starts, count } = startsOf(part.lines);
-              if (part.rows.reduce((sum, row) => sum + row.words, 0) !== count) {
+              const words = part.rows.reduce((sum, row) => sum + row.words, 0);
+              const whole = startsOf(part.lines);
+              const { starts, count } =
+                part.fix.at(-1)?.text === 'Amen.' && words === whole.count - 1
+                  ? startsOf(part.lines.slice(0, -1))
+                  : whole;
+              if (words !== count) {
                 skipped.push(`${n} ${part.name}`);
                 continue;
               }
@@ -1620,7 +1631,7 @@ describe('census', () => {
                   .map(({ start, k }) => `${n} ${part.name} line ${k + 1} at word ${start}`),
               );
             }
-          expect(skipped).toEqual(['402 stanza 3']);
+          expect(skipped).toEqual(['402 stanza 3', '662 stanza 1', '668 stanza 1']);
           expect(lowercase).toEqual([]);
         }),
     );

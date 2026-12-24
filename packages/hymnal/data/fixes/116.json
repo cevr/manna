@@ -1,0 +1,115 @@
+{
+  "number": 116,
+  "title": "Of the Father's Love Begotten",
+  "print": "the deciding page (p113.jpg), each line at its system and row there, by the owner's answer of 2026-12-24 (q277, \"Yes, add them\": a printed Amen is shown as words wherever the page prints it): the Amen the page prints after the last stanza is that stanza's last line, apart from the line before it, as every closing Amen in data/fixes/amens.json; no word changes (data/crops/116/rulings.json).",
+  "stanzas": [
+    [
+      {
+        "text": "Of the Father's love begotten,",
+        "from": "p113.jpg system 1, row 1"
+      },
+      {
+        "text": "Ere the worlds began to be,",
+        "from": "p113.jpg system 1, row 1"
+      },
+      {
+        "text": "He is Alpha and Omega,",
+        "from": "p113.jpg system 2, row 1"
+      },
+      {
+        "text": "He the source, the ending He,",
+        "from": "p113.jpg system 2, row 1"
+      },
+      {
+        "text": "Of the things that are, that have been,",
+        "from": "p113.jpg system 3, row 1"
+      },
+      {
+        "text": "And that future years shall see,",
+        "from": "p113.jpg system 3, row 1"
+      },
+      {
+        "text": "Evermore and evermore!",
+        "from": "p113.jpg system 4, row 1"
+      }
+    ],
+    [
+      {
+        "text": "O ye heights of heaven adore Him;",
+        "from": "p113.jpg system 1, row 2"
+      },
+      {
+        "text": "Angel hosts, His praises sing;",
+        "from": "p113.jpg system 1, row 2"
+      },
+      {
+        "text": "Powers, dominions, bow before Him,",
+        "from": "p113.jpg system 2, row 2"
+      },
+      {
+        "text": "And extol our God and King;",
+        "from": "p113.jpg system 2, row 2"
+      },
+      {
+        "text": "Let no tongue on earth be silent,",
+        "from": "p113.jpg system 3, row 2"
+      },
+      {
+        "text": "Every voice in concert ring,",
+        "from": "p113.jpg system 3, row 2"
+      },
+      {
+        "text": "Evermore and evermore!",
+        "from": "p113.jpg system 4, row 2"
+      }
+    ],
+    [
+      {
+        "text": "Christ, to Thee with God the Father",
+        "from": "p113.jpg system 1, row 3"
+      },
+      {
+        "text": "And, O Holy Ghost, to Thee",
+        "from": "p113.jpg system 1, row 3"
+      },
+      {
+        "text": "Hymn and chant and high thanksgiving",
+        "from": "p113.jpg system 2, row 3"
+      },
+      {
+        "text": "And unwearied praises be.",
+        "from": "p113.jpg system 2, row 3"
+      },
+      {
+        "text": "Honor, glory, and dominion,",
+        "from": "p113.jpg system 3, row 3"
+      },
+      {
+        "text": "And eternal victory,",
+        "from": "p113.jpg system 3, row 3"
+      },
+      {
+        "text": "Evermore and evermore!",
+        "from": "p113.jpg system 4, row 3"
+      },
+      {
+        "text": "Amen.",
+        "from": "p113.jpg system 4, row 3"
+      }
+    ]
+  ],
+  "replaces": [
+    {
+      "id": 0,
+      "text": "Of the Father's love begotten,\nEre the worlds began to be,\nHe is Alpha and Omega,\nHe the source, the ending He,\nOf the things that are, that have been,\nAnd that future years shall see,\nEvermore and evermore!"
+    },
+    {
+      "id": 1,
+      "text": "O ye heights of heaven adore Him;\nAngel hosts, His praises sing;\nPowers, dominions, bow before Him,\nAnd extol our God and King;\nLet no tongue on earth be silent,\nEvery voice in concert ring,\nEvermore and evermore!"
+    },
+    {
+      "id": 2,
+      "text": "Christ, to Thee with God the Father\nAnd, O Holy Ghost, to Thee\nHymn and chant and high thanksgiving\nAnd unwearied praises be.\nHonor, glory, and dominion,\nAnd eternal victory,\nEvermore and evermore! Amen."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "number": 668,
+  "title": "O Thou Who Hearest",
+  "print": "the deciding page (p652.jpg), each line at its system and row there, by the owner's answer of 2026-12-24 (q277, \"Yes, add them\": a printed Amen is shown as words wherever the page prints it): the Amen the page prints after the last stanza is that stanza's last line, apart from the line before it, as every closing Amen in data/fixes/amens.json; no word changes (data/crops/668/rulings.json).",
+  "stanzas": [
+    [
+      {
+        "text": "O Thou who hearest every heartfelt prayer,",
+        "from": "p652.jpg system 1, row 1"
+      },
+      {
+        "text": "With Thy rich grace, Lord, all our hearts prepare;",
+        "from": "p652.jpg system 1, row 1"
+      },
+      {
+        "text": "Thou art our life, Thou art our love and light,",
+        "from": "p652.jpg system 2, row 1"
+      },
+      {
+        "text": "O let this Sabbath hour with Thee be bright.",
+        "from": "p652.jpg system 3, row 1"
+      },
+      {
+        "text": "Amen.",
+        "from": "p652.jpg system 3, row 1"
+      }
+    ]
+  ],
+  "replaces": [
+    {
+      "id": 0,
+      "text": "O Thou who hearest every heartfelt prayer,\nWith Thy rich grace, Lord, all our hearts prepare;\nThou art our life, Thou art our love and light,\nO let this Sabbath hour with Thee be bright. Amen."
+    }
+  ]
+}

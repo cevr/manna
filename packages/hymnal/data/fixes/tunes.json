@@ -1,5 +1,5 @@
 {
-  "print": "Each place read by eye at the page named, where the notes the reader gives (`reads`) are not the melody the page prints (`prints`): a note is its pitch (C4 the middle C), its start from the verse's first note and its length, in 96ths of the tune file's beat. 189's is the sung line, which leaves the held top note for the echo's own notes under it, \"(to me;)\". 73 line 2 is one D in stanzas 1 to 3; stanza 4 sings two words over it, \"praise Thy\". An `amen` names the last notes the reader gives after the last stanza, which the hymn's words do not sing: the stanza ends where they start. 191's page prints none; 398's prints \"A-men.\", which our text leaves out. Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png) or a photo of the book in data/photos/sdah-1985.",
+  "print": "Each place read by eye at the page named, where the notes the reader gives (`reads`) are not the melody the page prints (`prints`): a note is its pitch (C4 the middle C), its start from the verse's first note and its length, in 96ths of the tune file's beat. 189's is the sung line, which leaves the held top note for the echo's own notes under it, \"(to me;)\". 73 line 2 is one D in stanzas 1 to 3; stanza 4 sings two words over it, \"praise Thy\". An `amen` names the last notes the reader gives after the last stanza, which the hymn's words do not sing: the stanza ends where they start. The pages of 191, 694 and 695 print none (data/fixes/amens.json). Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), a photo of the book in data/photos/sdah-1985, or a page of hymnary.org's scan of the book (pNNN.jpg, data/pages.json).",
   "places": [
     {
       "hymn": 73,
@@ -84,14 +84,6 @@
       "page": "311.png"
     },
     {
-      "hymn": 398,
-      "amen": [
-        ["Eb4", 4608, 287],
-        ["Eb4", 4896, 287]
-      ],
-      "page": "398.png"
-    },
-    {
       "hymn": 424,
       "reads": [["D5", 3168, 191]],
       "prints": [
@@ -99,6 +91,22 @@
         ["D5", 3312, 48]
       ],
       "page": "424.png"
+    },
+    {
+      "hymn": 694,
+      "amen": [
+        ["C4", 3168, 184],
+        ["B3", 3360, 191]
+      ],
+      "page": "p672.jpg"
+    },
+    {
+      "hymn": 695,
+      "amen": [
+        ["G4", 4800, 383],
+        ["G4", 5184, 383]
+      ],
+      "page": "p672.jpg"
     }
   ]
 }

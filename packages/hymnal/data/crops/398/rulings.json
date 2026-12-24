@@ -2,12 +2,45 @@
   "number": 398,
   "rulings": [
     {
+      "sites": [
+        {
+          "unit": 2,
+          "at": 30
+        }
+      ],
+      "row": "",
+      "readings": [
+        "shape2-44 (the shape reading of the page)",
+        "hc-amen-words survey (data/fixes/amens.json)"
+      ],
+      "printed": "Amen",
+      "sung": "Amen",
+      "kind": "words",
+      "crops": [
+        {
+          "image": "398.png",
+          "crop": "398-strip800.jpg",
+          "box": [0, 800, 1274, 850],
+          "sha": "b5e06ee8c4e01298",
+          "shows": "Amen"
+        }
+      ],
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "398-strip800.jpg system 4: past the double bar 'A - men.' stands on stanza 2's row alone, on two dotted half notes of its own, so it is sung after the last stanza. The base row leaves it out. Answered by the owner on 2026-12-24 (q277): the row sings the Amen the page prints. The page is an engraving: the 1985 book's own print of it is unread.",
+      "answer": {
+        "by": "owner",
+        "on": "2026-12-24",
+        "keeps": "page",
+        "quote": "Yes, add them"
+      }
+    },
+    {
       "sites": [],
       "row": "",
-      "readings": ["shape2-44 (the shape reading of the page)"],
+      "readings": ["the shape readings of the page (data/shapes.json)"],
       "printed": "",
       "sung": "",
-      "kind": "disputed",
+      "kind": "layout",
       "crops": [
         {
           "image": "398.png",
@@ -17,17 +50,10 @@
           "shows": ""
         }
       ],
-      "judge": "shape-judge-judge-x01 (Opus, effort max)",
-      "why": "398-strip800.jpg system 4: after the double bar the music runs two more bars, and stanza 2's row (the last stanza) prints 'A - men.' under them while stanza 1's row is blank there, so the page prints an Amen sung after the last stanza. The database ends stanza 2 with its line 4 and writes no Amen anywhere. Answered by the owner on 2026-10-22, census2's ask \"rows the page contradicts\", option B: the row keeps the source's words and layout.",
-      "settles": [
-        "398 shape (shape2-44): a row \"amen\" (Amen printed on stanza 2's row after the double bar near the end of system 4, so sung after the last stanza only; not counted in stanza 2's row.) is in no part of the printed source"
-      ],
-      "answer": {
-        "by": "owner",
-        "on": "2026-10-22",
-        "keeps": "source",
-        "quote": "Let's go with your recommendation."
-      }
+      "judge": "hc-amen-words implementor (Opus)",
+      "why": "The page tells this change from the row (`can`), but no check of the shape readings does: join:2.4: can: 398-strip800.jpg system 4 closes line 4 with a double bar and sets 'A - men.' after it, on two notes of its own, on stanza 2's row alone.",
+      "gaps": ["join:2.4"],
+      "layout": "7b303b9c3da2f21d"
     }
   ]
 }

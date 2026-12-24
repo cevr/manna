@@ -859,7 +859,7 @@
         "ocr": 0
       },
       "rulings": {
-        "all": 1,
+        "all": 4,
         "changes": 0
       },
       "stanzas": 4,
@@ -2435,7 +2435,7 @@
         "ocr": 0
       },
       "rulings": {
-        "all": 1,
+        "all": 3,
         "changes": 0
       },
       "stanzas": 3,
@@ -8352,7 +8352,7 @@
     },
     {
       "number": 398,
-      "row": "matches",
+      "row": "fixed",
       "source": "sdahimages",
       "pages": ["397.jpg", "398.png"],
       "readings": {
@@ -8360,8 +8360,8 @@
         "ocr": 0
       },
       "rulings": {
-        "all": 1,
-        "changes": 0
+        "all": 2,
+        "changes": 1
       },
       "stanzas": 2,
       "refrain": false,
@@ -13905,7 +13905,7 @@
         "ocr": 0
       },
       "rulings": {
-        "all": 1,
+        "all": 3,
         "changes": 0
       },
       "stanzas": 1,
@@ -14031,7 +14031,7 @@
         "ocr": 0
       },
       "rulings": {
-        "all": 1,
+        "all": 3,
         "changes": 0
       },
       "stanzas": 1,
