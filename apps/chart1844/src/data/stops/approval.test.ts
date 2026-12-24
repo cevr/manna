@@ -4,6 +4,8 @@ import { Effect, FileSystem, Option } from 'effect';
 import { it } from 'effect-bun-test';
 
 import {
+  LABELS,
+  MARKS,
   approved,
   approvedFiles,
   digestOf,
@@ -46,36 +48,6 @@ const WAITING = [
  * answered is closed: its seal is never replaced, and a changed text waits for a new word.
  */
 const SEALS = { q275: 'fad8dd4bb9ac02b6' };
-
-/** The labels the view draws beside the words of the store, by why each is no text the owner approves. */
-const LABELS = {
-  'names a control, by what a press of it does or did': [
-    'Back to the text',
-    'Close',
-    'Copy link',
-    'Link copied',
-    'Link to …',
-    'Next: stop',
-    'Note …, …',
-    'Open',
-    'Previous:',
-    'The link was not copied',
-  ],
-  'stands with a number the page works out': [
-    '1 minute',
-    '1 source',
-    'Stop',
-    'of',
-    '… minutes',
-    '… sources',
-  ],
-  'names a part of the page, or the document, to a screen reader or a tab': [
-    'Sources of this paragraph',
-    'The tour',
-    '…, stop … of …',
-  ],
-  'names to the loader what it waits for': ['the stop'],
-};
 
 const stop = Option.getOrThrow(Option.fromUndefinedOr(first[0]));
 const opening = Option.getOrThrow(stop.opening);
@@ -489,9 +461,14 @@ describe('the words of the view', () => {
   });
 
   test('are labels only with a reason given', () => {
-    expect(unreasoned(LABELS)).toEqual([]);
+    expect([LABELS, MARKS].flatMap(unreasoned)).toEqual([]);
     expect(unreasoned({ '': ['He waited'], ' ': ['He waited'], '-': [] })).toEqual(['', ' ', '-']);
   });
+});
+
+test('a mark that stands alone holds no letter and no figure', () => {
+  const marks = Object.values(MARKS).flat();
+  expect(marks.filter((mark) => /[\p{L}\p{N}]/u.test(mark))).toEqual([]);
 });
 
 describe("the owner's document", () => {

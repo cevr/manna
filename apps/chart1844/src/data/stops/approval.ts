@@ -66,6 +66,50 @@ export const approved: Store = Schema.decodeSync(Store)({
   entries: approvedFiles.flatMap(({ entries }) => entries),
 });
 
+/** The labels the view draws beside the words of the store, by why each is no text the owner approves. */
+export const LABELS = {
+  'names a control, by what a press of it does or did': [
+    'Back to the text',
+    'Close',
+    'Copy link',
+    'Link copied',
+    'Link to …',
+    'Next: stop',
+    'Note …, …',
+    'Open',
+    'Previous:',
+    'The link was not copied',
+  ],
+  'stands with a number the page works out': [
+    '1 minute',
+    '1 source',
+    'Stop',
+    'of',
+    '… minutes',
+    '… sources',
+  ],
+  'names a part of the page, or the document, to a screen reader or a tab': [
+    'Sources of this paragraph',
+    'The tour',
+    '…, stop … of …',
+  ],
+  'names to the loader what it waits for': ['the stop'],
+} as const;
+
+/** What the page says of a stop while it comes, typed in `src/page` for all it fetches: why it is no text the owner approves. */
+export const LOADING = {
+  'tells a reader whether the stop he opened is on its way, here or not to be had': [
+    'Fetching the stop.',
+    'The stop loaded.',
+    'The stop did not load.',
+  ],
+} as const;
+
+/** The marks the view draws alone, by why each is no text the owner approves. */
+export const MARKS = {
+  'the link to a section, which its label names in words': ['§'],
+} as const;
+
 /** Words of ours, as against a pointer at the data's. */
 export const isOurs = Predicate.or(Predicate.isTagged('Sentence'), Predicate.isTagged('Label'));
 
@@ -102,7 +146,8 @@ const titled = (record: string): ReadonlyArray<Text> =>
     field: Option.some(`the record ${record}, its title`),
   }));
 
-const headingOf = (id: string, heading: Section['heading']): ReadonlyArray<Text> => {
+/** The text a section is headed by. */
+export const headingOf = (id: string, heading: Section['heading']): ReadonlyArray<Text> => {
   if (heading._tag === 'Title') return titled(heading.record);
   if (heading._tag === 'Chapter')
     return Option.toArray(chapterOf(heading.chapter)).map(({ title }) => ({
@@ -118,7 +163,7 @@ const headingOf = (id: string, heading: Section['heading']): ReadonlyArray<Text>
 const isQuoted = Predicate.or(Predicate.isTagged('Verse'), Predicate.isTagged('Pull'));
 
 /** The texts of ours a block sets, as the stop draws them. */
-const blockTexts = (name: string, block: Block): ReadonlyArray<Text> => {
+export const blockTexts = (name: string, block: Block): ReadonlyArray<Text> => {
   if (block._tag === 'Joining') return numberedAs(name, block.sentences);
   if (isQuoted(block)) return [];
   const text = Option.toArray(readingOf(block)).map(({ runs }) =>
