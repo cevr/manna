@@ -1,0 +1,32 @@
+{
+  "mutants": [
+    {
+      "name": "a-run-of-three-opens-strong-first",
+      "file": "render.ergo",
+      "from": "\tlet mut i = len(it.Opened) - 1",
+      "to": "\tlet mut i = len(it.Opened) - 2",
+      "killers": ["EmphasisRunsAreMatched"]
+    },
+    {
+      "name": "the-last-definition-holds",
+      "file": "definitions.ergo",
+      "from": "if p.defined.Get(label) == None {",
+      "to": "if true {",
+      "killers": ["AReferenceIsFoundInAnyCase"]
+    },
+    {
+      "name": "a-link-holds-links",
+      "file": "links.ergo",
+      "from": "if !out[index].Picture { inactive = index }",
+      "to": "if false { inactive = index }",
+      "killers": ["ALinkHoldsNoLink"]
+    },
+    {
+      "name": "definitions-write-without-end",
+      "file": "inline.ergo",
+      "from": "if size >= out.allowance {",
+      "to": "if false {",
+      "killers": ["AShortTextMakesNoLongPage"]
+    }
+  ]
+}

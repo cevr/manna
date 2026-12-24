@@ -1,0 +1,278 @@
+import strings
+
+// page is the HTML being written, with its last byte.
+type page { html strings.Builder, last byte, pictured bool, allowance int }
+
+// HTML is Markdown as `Bun.markdown.html(text)` writes it.
+func HTML(markdown string) string {
+	let text = strings.TrimPrefix(markdown, "\uFEFF")
+	let p = parse(text)
+	let allowance = 16 * (if len(text) < 65536 { len(text) } else { 65536 })
+	let mut out = page{html: strings.NewBuilder(), last: 0, pictured: false, allowance: allowance}
+	let mut loose = []bool{}
+	for each in p.blocks {
+		if each.Opens {
+			out.opened(each)
+			if each.Kind != item { loose = loose.Append(each.Loose || each.Kind == quotation) }
+			continue
+		}
+		if each.Closes {
+			if each.Kind != item { loose = loose[0 : len(loose)-1] }
+			out.write(match each.Kind {
+			case quotation:
+				"</blockquote>\n"
+			case bullets:
+				"</ul>\n"
+			case numbers:
+				"</ol>\n"
+			case _:
+				"</li>\n"
+			})
+			continue
+		}
+		// What held definitions alone is gone.
+		if len(each.Lines) == 0 && (each.Kind == paragraph || each.Under) { continue }
+		let tight = len(loose) > 0 && !loose[len(loose)-1]
+		if each.Kind == paragraph && tight { p.leaf(&out, each) } else { p.whole(&out, each) }
+	}
+	out.html.String()
+}
+
+func leaf(p parser, out mut page, b block) {
+	let text = joined(p.text, b.Lines)
+	p.inline(out, text[0:withoutBlanks(text, 0, len(text))])
+}
+
+// whole writes a block with its tags.
+func whole(p parser, out mut page, b block) {
+	out.fresh()
+	match b.Kind {
+	case rule:
+		out.write("<hr />\n")
+	case heading:
+		let name = if b.Data < 6 { "\(b.Data)" } else { "6" }
+		out.write("<h" + name + ">")
+		p.leaf(out, b)
+		out.write("</h" + name + ">\n")
+	case code:
+		out.write("<pre><code")
+		if b.Fenced { out.language(p.text, b.Data) }
+		out.write(">")
+		let mut count = len(b.Lines)
+		if !b.Fenced { for count > 0 && b.Lines[count-1].Beg >= b.Lines[count-1].End { count -= 1 } }
+		for i in 0..count {
+			out.write(strings.Repeat(" ", b.Lines[i].Indent))
+			out.escape(p.text[b.Lines[i].Beg:b.Lines[i].End])
+			out.write("\n")
+		}
+		out.write("</code></pre>\n")
+	case markup:
+		for each in b.Lines { out.write(strings.Repeat(" ", each.Indent) + p.text[each.Beg:each.End] + "\n") }
+	case table:
+		p.tabled(out, b)
+	case _:
+		out.write("<p>")
+		p.leaf(out, b)
+		out.write("</p>\n")
+	}
+}
+
+func tabled(p parser, out mut page, b block) {
+	out.write("<table>\n")
+	if len(b.Lines) >= 2 {
+		let stands = columns(p.text, b.Lines[1].Beg)
+		out.write("<thead>\n")
+		p.row(out, b.Lines[0], "th", b.Data, stands)
+		out.write("</thead>\n")
+		if len(b.Lines) > 2 {
+			out.write("<tbody>\n")
+			for i in 2..len(b.Lines) { p.row(out, b.Lines[i], "td", b.Data, stands) }
+			out.write("</tbody>\n")
+		}
+	}
+	out.write("</table>\n")
+}
+
+func row(p parser, out mut page, place line, tag string, count int, stands []alignment) {
+	let text = p.text[place.Beg:withoutBlanks(p.text, place.Beg, place.End)]
+	out.write("<tr>")
+	let mut at = if byteAt(text, 0) == '|' { 1 } else { 0 }
+	for cell in 0..count {
+		out.write("<" + tag + (match if cell < len(stands) { stands[cell] } else { plain } {
+		case plain:
+			""
+		case left:
+			" align=\"left\""
+		case centre:
+			" align=\"center\""
+		case right:
+			" align=\"right\""
+		}) + ">")
+		let mut end = at
+		for end < len(text) && text[end] != '|' { end += if text[end] == '\\' && end+1 < len(text) { 2 } else { 1 } }
+		if at < len(text) {
+			let beg = pastBlanks(text[0:end], at)
+			p.inline(out, strings.ReplaceAll(text[beg:withoutBlanks(text, beg, end)], "\\|", "|"))
+		}
+		out.write("</" + tag + ">")
+		at = end + 1
+	}
+	out.write("</tr>\n")
+}
+
+func write(out mut page, text string) {
+	if text == "" { return }
+	out.html.WriteString(text)
+	out.last = text[len(text)-1]
+}
+
+// fresh starts a line, unless one starts here.
+func fresh(out mut page) { if out.last != 0 && out.last != '\n' { out.write("\n") } }
+
+func opened(out mut page, b block) {
+	match b.Kind {
+	case quotation:
+		out.fresh()
+		out.write("<blockquote>\n")
+	case bullets:
+		out.fresh()
+		out.write("<ul>\n")
+	case numbers:
+		out.fresh()
+		out.write(if b.Data == 1 { "<ol>\n" } else { "<ol start=\"\(b.Data)\">\n" })
+	case _:
+		out.write(if b.Data == 0 { "<li>" } else { "<li class=\"task-list-item\"><input type=\"checkbox\" class=\"task-list-item-checkbox\" disabled" + (if b.Data == 32 { "" } else { " checked" }) + ">" })
+	}
+}
+
+func escape(out mut page, text string) {
+	let mut start = 0
+	for i in 0..len(text) {
+		let entity = entityFor(text[i])
+		if entity == "" || text[i] == '\'' { continue }
+		out.write(text[start:i])
+		out.write(entity)
+		start = i + 1
+	}
+	out.write(text[start:len(text)])
+}
+
+func entityFor(c byte) string { if c == '&' { "&amp;" } else if c == '<' { "&lt;" } else if c == '>' { "&gt;" } else if c == '"' { "&quot;" } else if c == '\'' { "&#x27;" } else { "" } }
+
+// language is a fenced block's first word, as a class.
+func language(out mut page, text string, from int) {
+	let mut end = from
+	for end < len(text) && !blankOrLineEnd(text[end]) { end += 1 }
+	if end == from { return }
+	out.write(" class=\"language-")
+	out.escape(meant(text[from:end]))
+	out.write("\"")
+}
+
+// meant is text with its escapes and entities read.
+func meant(text string) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for at < len(text) {
+		let end = if text[at] == '&' { entityEnd(text, at) } else { -1 }
+		if end >= 0 {
+			out.WriteString(entityText(text[at:end]))
+			at = end
+			continue
+		}
+		if escaped(text, at) { at += 1 }
+		out.WriteString(text[at : at+1])
+		at += 1
+	}
+	out.String()
+}
+
+let hexadecimalDigits = "0123456789ABCDEF"
+
+func address(out mut page, text string) {
+	for i in 0..len(text) {
+		let c = text[i]
+		if c == '&' || c == '\'' {
+			out.write(entityFor(c))
+		} else if letterOrDigit(c) || oneByte("-._~:/?#@!$()*+,;=%", c) {
+			out.write(text[i : i+1])
+		} else {
+			let high = int(c) / 16
+			let low = int(c) % 16
+			out.write("%" + hexadecimalDigits[high:high+1] + hexadecimalDigits[low:low+1])
+		}
+	}
+}
+
+func linked(out mut page, to definition) {
+	out.write("<a href=\"")
+	out.address(meant(to.Dest))
+	out.write("\"")
+	out.titled(to.Title)
+	out.write(">")
+}
+
+func titled(out mut page, title string) {
+	if title == "" { return }
+	out.write(" title=\"")
+	out.escape(meant(title))
+	out.write("\"")
+}
+
+func picture(out mut page, to definition) {
+	out.write("<img src=\"")
+	out.address(meant(to.Dest))
+	out.write("\" alt=\"")
+	out.pictured = true
+}
+
+func pictureEnd(out mut page, title string) {
+	out.pictured = false
+	out.write("\"")
+	out.titled(title)
+	out.write(" />")
+}
+
+func cover(out mut page, text string, what hiding) {
+	match what {
+	case coded as it:
+		let inner = text[it.Ticks : len(text)-it.Ticks]
+		if !out.pictured { out.write("<code>") }
+		out.escape(strings.ReplaceAll(unpadded(inner), "\n", " "))
+		if !out.pictured { out.write("</code>") }
+	case ticks:
+		out.write(text)
+	case tag:
+		out.write(text)
+	case address as it:
+		let inner = text[1 : len(text)-1]
+		if !out.pictured {
+			out.write(if it.Email { "<a href=\"mailto:" } else { "<a href=\"" })
+			out.address(inner)
+			out.write("\">")
+		}
+		out.escape(inner)
+		if !out.pictured { out.write("</a>") }
+	}
+}
+
+// unpadded is a code span's text without one space at each end, when both are
+// there and it is more than spaces.
+func unpadded(text string) string {
+	let padded = len(text) >= 2 && (text[0] == ' ' || text[0] == '\n') && (text[len(text)-1] == ' ' || text[len(text)-1] == '\n')
+	if padded && strings.TrimLeft(text, " \n") != "" { text[1 : len(text)-1] } else { text }
+}
+
+// marked writes the spans that a run of markers closes, the markers that are
+// left, and the spans that it opens.
+func marked(out mut page, it run, text string) {
+	let struck = it.Of == '~'
+	if !out.pictured { for size in it.Closed { out.write(if struck { "</del>" } else if size == 2 { "</strong>" } else { "</em>" }) } }
+	out.write(text[it.At : it.At+it.Left])
+	if out.pictured { return }
+	let mut i = len(it.Opened) - 1
+	for i >= 0 {
+		out.write(if struck { "<del>" } else if it.Opened[i] == 2 { "<strong>" } else { "<em>" })
+		i -= 1
+	}
+}

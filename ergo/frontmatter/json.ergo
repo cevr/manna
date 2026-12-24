@@ -1,0 +1,160 @@
+import manna/javascript
+import math
+import strconv
+import strings
+
+// json is a place in a JSON text, and the nodes read so far.
+type json { source string, at int, nodes []node }
+
+// readJSON is `JSON.parse`, its nodes after those given.
+func readJSON(text string, nodes []node) tree fails Unreadable {
+	let mut j = json{source: text, at: 0, nodes: nodes}
+	let root = try j.value()
+	if j.peek() != 0 || j.at < len(text) { return j.wrong() }
+	tree{Root: root, Nodes: j.nodes}
+}
+
+func wrong(j json) Unreadable { Unreadable{Reason: "the front matter is not JSON at byte " + strconv.Itoa(j.at)} }
+
+// peek is the next byte that is no space, or 0.
+func peek(j mut json) byte {
+	for j.at < len(j.source) && (j.source[j.at] == ' ' || j.source[j.at] == '\t' || j.source[j.at] == '\n' || j.source[j.at] == '\r') { j.at += 1 }
+	charAt(j.source, j.at)
+}
+
+func value(j mut json) Value fails Unreadable {
+	let first = j.peek()
+	if first == '"' { return Text{Of: try j.text()} }
+	if first == '{' || first == '[' { return try j.collection(first == '{') }
+	for each in []pair{pair{Key: "null", Value: Null}, pair{Key: "true", Value: Bool{On: true}}, pair{Key: "false", Value: Bool{On: false}}} {
+		if strings.HasPrefix(strings.Slice(j.source, j.at, len(j.source)), each.Key) {
+			j.at += len(each.Key)
+			return each.Value
+		}
+	}
+	try j.number()
+}
+
+func number(j mut json) Value fails Unreadable {
+	let from = j.at
+	if charAt(j.source, j.at) == '-' { j.at += 1 }
+	let first = j.at
+	j.at = spanOf(j.source, first, false)
+	if j.at == first || j.at > first+1 && j.source[first] == '0' { return j.wrong() }
+	if charAt(j.source, j.at) == '.' {
+		let point = j.at
+		j.at = spanOf(j.source, point+1, false)
+		if j.at == point+1 { return j.wrong() }
+	}
+	if charAt(j.source, j.at) == 'e' || charAt(j.source, j.at) == 'E' {
+		j.at += 1
+		if charAt(j.source, j.at) == '-' || charAt(j.source, j.at) == '+' { j.at += 1 }
+		let power = j.at
+		j.at = spanOf(j.source, power, false)
+		if j.at == power { return j.wrong() }
+	}
+	let size = decimal(strings.Slice(j.source, first, j.at))
+	Number{Of: if first > from { -size } else { size }}
+}
+
+func text(j mut json) string fails Unreadable {
+	j.at += 1
+	let mut out = strings.NewBuilder()
+	let mut units = []int{}
+	for j.at < len(j.source) && j.source[j.at] != '"' {
+		let c = j.source[j.at]
+		if c < ' ' { return j.wrong() }
+		j.at += 1
+		if c != '\\' {
+			out.WriteString(javascript.OfUnits(units))
+			units = []int{}
+			out.WriteByte(c)
+			continue
+		}
+		let named = strings.IndexByte("\"\\/bfnrt", charAt(j.source, j.at))
+		if j.at < len(j.source) && named >= 0 {
+			units = units.Append([]int{34, 92, 47, 8, 12, 10, 13, 9}[named])
+			j.at += 1
+			continue
+		}
+		if charAt(j.source, j.at) != 'u' { return j.wrong() }
+		let mut unit = 0
+		for i in 1..5 {
+			let digit = hexadecimal(charAt(j.source, j.at+i))
+			if digit < 0 { return j.wrong() }
+			unit = unit*16 + digit
+		}
+		units = units.Append(unit)
+		j.at += 5
+	}
+	if j.at >= len(j.source) { return j.wrong() }
+	j.at += 1
+	out.WriteString(javascript.OfUnits(units))
+	out.String()
+}
+
+func collection(j mut json, keyed bool) Value fails Unreadable {
+	let close byte = if keyed { '}' } else { ']' }
+	let mut values = []Value{}
+	let mut object = []pair{}
+	j.at += 1
+	let mut more = j.peek() != close
+	for more {
+		let mut key = ""
+		if keyed {
+			if j.peek() != '"' { return j.wrong() }
+			key = try j.text()
+			if j.peek() != ':' { return j.wrong() }
+			j.at += 1
+		}
+		let value = try j.value()
+		if keyed { object = put(object, key, value) } else { values = values.Append(value) }
+		more = j.peek() == ','
+		if more { j.at += 1 }
+	}
+	if j.peek() != close { return j.wrong() }
+	j.at += 1
+	j.nodes = j.nodes.Append(if keyed { entries{Pairs: object} } else { items{Values: values} })
+	Node{At: len(j.nodes) - 1}
+}
+
+// writeJSON is an object as `JSON.stringify(object, null, 2)`.
+func writeJSON(object []pair, nodes []node) string fails Unreadable { try objectJSON(object, nodes, []int{}, "\n") }
+
+func objectJSON(object []pair, nodes []node, open []int, line string) string fails Unreadable {
+	let mut parts = []string{}
+	for each in ordered(object) { parts = parts.Append(javascript.Compact(each.Key) + ": " + try valueJSON(each.Value, nodes, open, line+"  ")) }
+	bracketed("{", parts, "}", line)
+}
+
+func bracketed(before string, parts []string, after string, line string) string {
+	if len(parts) == 0 { return before + after }
+	before + line + "  " + strings.Join(parts, ","+line+"  ") + line + after
+}
+
+func valueJSON(value Value, nodes []node, open []int, line string) string fails Unreadable {
+	match value {
+	case Null, Bool:
+		textOf(value, nodes)
+	case Number as number:
+		if math.IsNaN(number.Of) || math.IsInf(number.Of, 0) { "null" } else { javascript.Numeral(number.Of) }
+	case Text as text:
+		javascript.Compact(text.Of)
+	case Node as at:
+		for each in open { if each == at.At { return Unreadable{Reason: "JSON cannot hold data that holds itself"} } }
+		match nodes[at.At] {
+		case items as list:
+			let mut parts = []string{}
+			for each in list.Values { parts = parts.Append(try valueJSON(each, nodes, open.Append(at.At), line+"  ")) }
+			bracketed("[", parts, "]", line)
+		case entries as object:
+			try objectJSON(object.Pairs, nodes, open.Append(at.At), line)
+		case moment as date:
+			javascript.Compact(stamp(date.Millis))
+		case binary as data:
+			let mut parts = []string{}
+			for each in data.Bytes { parts = parts.Append(strconv.Itoa(int(each))) }
+			bracketed("{", []string{"\"type\": \"Buffer\"", "\"data\": " + bracketed("[", parts, "]", line+"  ")}, "}", line)
+		}
+	}
+}

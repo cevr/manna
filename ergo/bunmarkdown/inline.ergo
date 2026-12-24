@@ -1,0 +1,151 @@
+// level is a text being written: the whole one, or a link's label in it.
+type level { Beg int, End int, At int, Plain int, Runs []run, Next int, Picture bool, Title string, Link bool }
+
+// inline writes a text with its spans. A picture's label gives its text only.
+func inline(p parser, out mut page, whole string) {
+	let found = p.spansOf(whole)
+	let mut outer = []level{}
+	let mut now = level{Beg: 0, End: len(whole), At: 0, Plain: 0, Runs: runsOf(whole, found, 0, 0, false), Next: 0, Picture: false, Title: "", Link: false}
+	let mut cover = 0
+	for true {
+		let text = whole[now.Beg:now.End]
+		let mut entered = false
+		for now.At < len(text) {
+			let at = now.At
+			let c = text[at]
+			if c == '\n' {
+				let mut end = at
+				let mut hard = false
+				if at > now.Plain && text[at-1] == '\\' {
+					end -= 1
+					hard = true
+				} else {
+					for end > now.Plain && text[end-1] == ' ' { end -= 1 }
+					hard = at-end >= 2
+					end = if hard { withoutBlanks(text, now.Plain, end) } else { at }
+				}
+				out.escape(text[now.Plain:end])
+				out.write(if out.pictured { " " } else if hard { "<br />\n" } else { "\n" })
+				now.At = at + 1
+				now.Plain = now.At
+				continue
+			}
+			if escaped(text, at) {
+				out.escape(text[now.Plain:at])
+				now.Plain = at + 1
+				out.escape(text[at+1 : at+2])
+				now.At = at + 2
+				now.Plain = now.At
+				continue
+			}
+			if c == '`' || c == '<' {
+				for cover < len(found.Hidden) && found.Hidden[cover].Beg < now.Beg+at { cover += 1 }
+				if cover < len(found.Hidden) && found.Hidden[cover].Beg == now.Beg+at && found.Hidden[cover].End <= now.End {
+					out.escape(text[now.Plain:at])
+					now.At = found.Hidden[cover].End - now.Beg
+					now.Plain = now.At
+					out.cover(text[at:now.At], found.Hidden[cover].What)
+					continue
+				}
+			}
+			if c == '*' || c == '_' || c == '~' {
+				for now.Next < len(now.Runs) && now.Runs[now.Next].At < at { now.Next += 1 }
+				if now.Next < len(now.Runs) && now.Runs[now.Next].At == at {
+					out.escape(text[now.Plain:at])
+					out.marked(now.Runs[now.Next], text)
+					now.At = at + now.Runs[now.Next].Count
+					now.Plain = now.At
+					now.Next += 1
+					continue
+				}
+			}
+			if c == '&' {
+				let end = entityEnd(text, at)
+				if end >= 0 {
+					out.escape(text[now.Plain:at])
+					out.escape(entityText(text[at:end]))
+					now.At = end
+					now.Plain = end
+					continue
+				}
+			}
+			let picture = c == '!' && byteAt(text, at+1) == '['
+			if c == '[' || picture {
+				out.escape(text[now.Plain:at])
+				now.Plain = at
+				let open = if picture { at + 1 } else { at }
+				match p.entering(text, open, now.Beg, picture, found, out) {
+				case Some as entry:
+					let it = entry.Value
+					let close = closeOf(found, now.Beg+open)
+					now.At = it.End
+					now.Plain = it.End
+					outer = outer.Append(now)
+					let shown = !out.pictured
+					if shown { if picture { out.picture(it.To) } else { out.linked(it.To) } }
+					now = level{Beg: now.Beg + open + 1, End: close, At: 0, Plain: 0, Runs: runsOf(whole[now.Beg+open+1:close], found, now.Beg+open+1, cover, true), Next: 0, Picture: shown && picture, Title: it.To.Title, Link: shown && !picture}
+					entered = true
+				case None:
+				}
+				if entered { break }
+				// A mark that makes no link stands as text of its own.
+				out.escape(text[at : at+1])
+				now.At = at + 1
+				now.Plain = now.At
+				continue
+			}
+			if c == 0 {
+				out.escape(text[now.Plain:at])
+				out.write("\uFFFD")
+				now.At = at + 1
+				now.Plain = now.At
+				continue
+			}
+			now.At = at + 1
+		}
+		if entered { continue }
+		out.escape(text[now.Plain:len(text)])
+		if len(outer) == 0 { break }
+		if now.Picture { out.pictureEnd(now.Title) }
+		if now.Link { out.write("</a>") }
+		now = outer[len(outer)-1]
+		outer = outer[0 : len(outer)-1]
+	}
+}
+
+func closeOf(found spans, open int) int {
+	match found.bracketAt(open) {
+	case Some as it:
+		it.Value.Close
+	case None:
+		-1
+	}
+}
+
+// entering is the link or the picture that a bracket within a text starts,
+// read again in that text alone. What definitions write is held to the
+// allowance, so that a short text cannot make an endless page.
+func entering(p parser, text string, open int, base int, picture bool, found spans, out mut page) Option[link] {
+	let pair = match found.bracketAt(base + open) {
+	case Some as it:
+		it.Value
+	case None:
+		return None
+	}
+	if pair.Picture != picture || pair.Close-base >= len(text) { return None }
+	let close = pair.Close - base
+	let it = match p.linkAt(text, open, close) {
+	case Some as it:
+		it.Value
+	case None:
+		return None
+	}
+	if byteAt(text, close+1) == '(' && it.End > close+1 { return Some{Value: it} }
+	let size = len(it.To.Dest) + len(it.To.Title)
+	if size >= out.allowance {
+		out.allowance = 0
+		return None
+	}
+	out.allowance -= size
+	Some{Value: it}
+}

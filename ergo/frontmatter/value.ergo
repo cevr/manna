@@ -1,0 +1,74 @@
+// Package frontmatter reads and writes the block of data at the head of a
+// Markdown file as the TypeScript CLI does: gray-matter 4.0.3 over js-yaml
+// 3.15.2. One update rewrites the whole block, so every form that js-yaml reads
+// is read here and written back in its style.
+
+import math
+
+// Value is one value of the data. A list, a map, a date and binary data are
+// nodes of a tree's arena, by index: an alias names the same node again, and a
+// node may hold itself.
+type Value = Null{} | Bool{On bool} | Number{Of float64} | Text{Of string} | Node{At int}
+
+type node = items{Values []Value} | entries{Pairs []pair} | moment{Millis int64} | binary{Bytes []byte}
+
+type pair { Key string, Value Value }
+
+// tree is a value and the nodes that it names.
+type tree { Root Value, Nodes []node }
+
+func pairAt(pairs []pair, key string) int {
+	for i in 0..len(pairs) {
+		if pairs[i].Key == key { return i }
+	}
+	-1
+}
+
+// put is pairs with key set to value: in its place when it is there, else
+// last.
+func put(pairs []pair, key string, value Value) []pair {
+	let at = pairAt(pairs, key)
+	if at < 0 { return pairs.Append(pair{Key: key, Value: value}) }
+	let mut out = pairs
+	out[at] = pair{Key: key, Value: value}
+	out
+}
+
+// ordered is pairs as JavaScript walks an object's own keys: the array indexes
+// first, ascending, and then the rest as they were added.
+func ordered(pairs []pair) []pair {
+	let mut out = []pair{}
+	for each in pairs {
+		let index = arrayIndex(each.Key)
+		if index < 0 { continue }
+		let mut at = len(out)
+		for at > 0 && arrayIndex(out[at-1].Key) > index { at -= 1 }
+		out = out.Append(each)
+		let mut k = len(out) - 1
+		for k > at {
+			out[k] = out[k-1]
+			k -= 1
+		}
+		out[at] = each
+	}
+	for each in pairs {
+		if arrayIndex(each.Key) < 0 { out = out.Append(each) }
+	}
+	out
+}
+
+// arrayIndex is the array index that key is, or -1.
+func arrayIndex(key string) int {
+	if key == "" || len(key) > 10 || key[0] == '0' && key != "0" { return -1 }
+	let mut n = 0
+	for i in 0..len(key) {
+		if key[i] < '0' || key[i] > '9' { return -1 }
+		n = n*10 + int(key[i]-'0')
+	}
+	if n < 4294967295 { n } else { -1 }
+}
+
+// whole reports whether f is an integer other than negative zero.
+func whole(f float64) bool { !math.IsInf(f, 0) && !math.IsNaN(f) && math.Trunc(f) == f && !negativeZero(f) }
+
+func negativeZero(f float64) bool { f == 0.0 && math.Float64bits(f) != 0 }

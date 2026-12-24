@@ -1,0 +1,254 @@
+// ruled reports whether the line at a place is a thematic break.
+func ruled(text string, from int) bool {
+	let c = text[from]
+	if c != '-' && c != '_' && c != '*' { return false }
+	let mut count = 0
+	let mut at = from
+	for at < len(text) && !lineEnd(text[at]) {
+		if text[at] == c { count += 1 } else if !blank(text[at]) { return false }
+		at += 1
+	}
+	count >= 3
+}
+
+// ended reports whether nothing but blanks is left of the line at a place.
+func ended(text string, from int) bool {
+	let at = pastBlanks(text, from)
+	at >= len(text) || lineEnd(text[at])
+}
+
+// underlined is the level of the heading that a line under a text makes, or
+// zero.
+func underlined(text string, from int) int {
+	let c = text[from]
+	if c != '=' && c != '-' || !ended(text, past(text, from, c)) { 0 } else if c == '=' { 1 } else { 2 }
+}
+
+// hashed is the level of a `#` heading and where its text starts, or zero.
+func hashed(text string, from int) (int, int) {
+	let at = past(text, from, '#')
+	if at-from > 6 || at < len(text) && !blankOrLineEnd(text[at]) { (0, 0) } else { (at - from, pastBlanks(text, at)) }
+}
+
+// fence is the length of the opening code fence at a place, or zero.
+func fence(text string, from int) int {
+	let c = text[from]
+	let mut at = past(text, from, c)
+	let count = at - from
+	if count < 3 { return 0 }
+	if c == '~' { return count }
+	for at < len(text) && !lineEnd(text[at]) {
+		if text[at] == c { return 0 }
+		at += 1
+	}
+	count
+}
+
+func fenceEnds(text string, from int, c byte, count int) bool {
+	let at = past(text, from, c)
+	at-from >= count && ended(text, at)
+}
+
+// marker is the mark of a quotation or a list item: its character (for a
+// numbered item the one after the number), its number, its indentation and that
+// of its contents, and where it ends. No character is no marker.
+type marker { Of byte, Start int, Indent int, Contents int, End int, Task int }
+
+let noMarker = marker{Of: 0, Start: 0, Indent: 0, Contents: 0, End: 0, Task: -1}
+
+func markerAt(text string, indent int, from int) marker {
+	if from >= len(text) || indent >= 4 { return noMarker }
+	let c = text[from]
+	if c == '>' { return marker{Of: c, Start: 0, Indent: indent, Contents: indent + 1, End: from + 1, Task: -1} }
+	if bullet(c) { return if from+1 >= len(text) || blankOrLineEnd(text[from+1]) { marker{Of: c, Start: 0, Indent: indent, Contents: indent + 1, End: from + 1, Task: -1} } else { noMarker } }
+	let mut at = from
+	let mut number = 0
+	for at < len(text) && digit(text[at]) && at-from < 9 {
+		number = number*10 + int(text[at]-'0')
+		at += 1
+	}
+	if at == from || byteAt(text, at) != '.' && byteAt(text, at) != ')' || at+1 < len(text) && !blankOrLineEnd(text[at+1]) { return noMarker }
+	marker{Of: text[at], Start: number, Indent: indent, Contents: indent + at + 1 - from, End: at + 1, Task: -1}
+}
+
+func bullet(c byte) bool { c == '-' || c == '+' || c == '*' }
+
+let blockTags = []string{
+	"address", "article", "aside", "base", "basefont", "blockquote", "body", "caption", "center", "col", "colgroup", "dd", "details", "dialog", "dir",
+	"div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "frame", "frameset", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header",
+	"hr", "html", "iframe", "legend", "li", "link", "main", "menu", "menuitem", "nav", "noframes", "ol", "optgroup", "option", "p", "param", "search",
+	"section", "summary", "table", "tbody", "td", "tfoot", "th", "thead", "title", "tr", "track", "ul",
+}
+
+let rawTags = []string{"script", "pre", "style", "textarea"}
+
+func oneOf(word string, words []string) bool {
+	for each in words {
+		if sameWord(word, each) { return true }
+	}
+	false
+}
+
+// htmlStart is the number of CommonMark's start condition that the `<` at a
+// place meets, or zero.
+func htmlStart(text string, from int) int {
+	if from+1 >= len(text) { return 0 }
+	let closing = text[from+1] == '/'
+	let start = if closing { from + 2 } else { from + 1 }
+	let mut end = start
+	for end < len(text) && letterOrDigit(text[end]) { end += 1 }
+	let name = text[start:end]
+	let parted = end >= len(text) || text[end] == '>' || blankOrLineEnd(text[end])
+	if !closing && parted && oneOf(name, rawTags) { return 1 }
+	let rest = text[from+1 : len(text)]
+	if startsWith(rest, "!--") { return 2 }
+	if rest[0] == '?' { return 3 }
+	if rest[0] == '!' && letter(byteAt(rest, 1)) { return 4 }
+	if startsWith(rest, "![CDATA[") { return 5 }
+	if (parted || startsWith(text[end:len(text)], "/>")) && oneOf(name, blockTags) { return 6 }
+	if wholeTag(text, from) { 7 } else { 0 }
+}
+
+func startsWith(text string, prefix string) bool { len(text) >= len(prefix) && text[0:len(prefix)] == prefix }
+
+// htmlEnds reports whether the line at a place holds the end that a start
+// condition asks for.
+func htmlEnds(text string, from int, condition int) bool {
+	if condition >= 6 { return from >= len(text) || lineEnd(text[from]) }
+	let mut at = from
+	for at < len(text) && !lineEnd(text[at]) {
+		let rest = text[at:len(text)]
+		let found = match condition {
+		case 1:
+			startsWith(rest, "</") && rawEnd(rest)
+		case 2:
+			startsWith(rest, "-->")
+		case 3:
+			startsWith(rest, "?>")
+		case 4:
+			rest[0] == '>'
+		case _:
+			startsWith(rest, "]]>")
+		}
+		if found { return true }
+		at += 1
+	}
+	false
+}
+
+func rawEnd(text string) bool {
+	for name in rawTags {
+		if len(text) > len(name)+2 && text[len(name)+2] == '>' && sameWord(text[2:len(name)+2], name) { return true }
+	}
+	false
+}
+
+// wholeTag reports whether the line at a place is one complete tag.
+func wholeTag(text string, from int) bool {
+	let mut end = from
+	for end < len(text) && !lineEnd(text[end]) { end += 1 }
+	let line = text[from:end]
+	let after = if startsWith(line, "<!") || startsWith(line, "<?") { -1 } else { tagEnd(line, 0) }
+	after >= 0 && ended(line, after)
+}
+
+// tagEnd is where the opening or closing tag at a place ends, or -1.
+func tagEnd(text string, from int) int {
+	let mut at = from + 1
+	let closing = byteAt(text, at) == '/'
+	if closing { at += 1 }
+	if !letter(byteAt(text, at)) { return -1 }
+	for at < len(text) && (letterOrDigit(text[at]) || text[at] == '-') { at += 1 }
+	if closing {
+		at = pastSpace(text, at)
+		return if byteAt(text, at) == '>' { at + 1 } else { -1 }
+	}
+	for true {
+		let spaced = pastSpace(text, at)
+		if spaced >= len(text) { return -1 }
+		if text[spaced] == '>' { return spaced + 1 }
+		if startsWith(text[spaced:len(text)], "/>") { return spaced + 2 }
+		if spaced == at || !letter(text[spaced]) && text[spaced] != '_' && text[spaced] != ':' { return -1 }
+		at = spaced
+		for at < len(text) && (letterOrDigit(text[at]) || text[at] == '_' || text[at] == ':' || text[at] == '.' || text[at] == '-') { at += 1 }
+		let equals = pastSpace(text, at)
+		if byteAt(text, equals) != '=' { continue }
+		at = valueEnd(text, pastSpace(text, equals+1))
+		if at < 0 { return -1 }
+	}
+	-1
+}
+
+func valueEnd(text string, from int) int {
+	if from >= len(text) { return -1 }
+	let mut at = from
+	let quote = text[from]
+	if quote == '"' || quote == '\'' {
+		at += 1
+		for at < len(text) && text[at] != quote { at += 1 }
+		return if at < len(text) { at + 1 } else { -1 }
+	}
+	for at < len(text) && !blankOrLineEnd(text[at]) && !oneByte("\"'=<>`", text[at]) { at += 1 }
+	if at > from { at } else { -1 }
+}
+
+func oneByte(set string, c byte) bool {
+	for i in 0..len(set) {
+		if set[i] == c { return true }
+	}
+	false
+}
+
+// alignment is how a table's column stands.
+type alignment = plain{} | left{} | centre{} | right{}
+
+// columns is a table's columns as the line under its head says them, or none
+// when the line is not such a line.
+func columns(text string, from int) []alignment {
+	let none = []alignment{}
+	let mut out = none
+	let mut piped = byteAt(text, from) == '|'
+	let mut coloned = false
+	let mut at = if piped { pastBlanks(text, from+1) } else { from }
+	for at < len(text) && !lineEnd(text[at]) {
+		let before = text[at] == ':'
+		if before { at += 1 }
+		let dashes = past(text, at, '-')
+		if dashes == at { return none }
+		at = dashes
+		let after = byteAt(text, at) == ':'
+		if after { at += 1 }
+		coloned = coloned || before || after
+		out = out.Append(if before && after { centre } else if before { left } else if after { right } else { plain })
+		if len(out) > 128 { return none }
+		at = pastBlanks(text, at)
+		if byteAt(text, at) == '|' {
+			piped = true
+			at = pastBlanks(text, at+1)
+		} else if at < len(text) && !lineEnd(text[at]) {
+			return none
+		}
+	}
+	if !piped && !coloned && len(out) < 2 { none } else { out }
+}
+
+// cells is how many cells a table's row has.
+func cells(row string) int {
+	let mut end = len(row)
+	for end > 0 && (blankOrLineEnd(row[end-1]) || row[end-1] == 12) { end -= 1 }
+	let mut at = pastBlanks(row[0:end], 0)
+	if at < end && row[at] == '|' { at += 1 }
+	let mut count = 0
+	let mut open = false
+	for at < end {
+		if row[at] == '|' {
+			count += 1
+			open = false
+		} else {
+			open = true
+			if row[at] == '\\' && at+1 < end { at += 1 }
+		}
+		at += 1
+	}
+	if open { count + 1 } else { count }
+}

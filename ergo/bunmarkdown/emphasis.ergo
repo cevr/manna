@@ -1,0 +1,112 @@
+// run is a run of `*`, `_` or `~`: the spans that it closes and opens, by the
+// number of markers of each.
+type run { At int, Count int, Of byte, Opens bool, Closes bool, Left int, Opened []int, Closed []int, Active bool }
+
+// runsOf is the runs of a text that is whole or a link's label, whose ends
+// count as punctuation. Base is where the text starts in the whole one.
+func runsOf(text string, found spans, base int, from int, label bool) []run {
+	let mut out = []run{}
+	let mut cover = from
+	let mut at = 0
+	for at < len(text) {
+		let c = text[at]
+		if escaped(text, at) {
+			at += 2
+			continue
+		}
+		if c == '`' || c == '<' {
+			for cover < len(found.Hidden) && found.Hidden[cover].Beg < base+at { cover += 1 }
+			if cover < len(found.Hidden) && found.Hidden[cover].Beg == base+at && found.Hidden[cover].End <= base+len(text) {
+				at = found.Hidden[cover].End - base
+				continue
+			}
+		}
+		let picture = c == '!' && byteAt(text, at+1) == '['
+		if c == '[' || picture {
+			let open = if picture { base + at + 1 } else { base + at }
+			match found.bracketAt(open) {
+			case Some as pair:
+				let it = pair.Value
+				if it.Picture == picture && it.End <= base+len(text) {
+					at = it.End - base
+					continue
+				}
+			case None:
+			}
+		}
+		if c != '*' && c != '_' && c != '~' {
+			at += 1
+			continue
+		}
+		let end = past(text, at, c)
+		let count = end - at
+		if c != '~' || count <= 2 {
+			let edge = if label { mark } else { space }
+			let before = if at == 0 { edge } else { neighbourOf(runeBefore(text, at)) }
+			let after = if end < len(text) { neighbourOf(runeAt(text, end)) } else { edge }
+			let left = after != space && (after != mark || before != other)
+			let right = before != space && (before != mark || after != other)
+			out = out.Append(run{At: at, Count: count, Of: c, Opens: left && (c != '_' || !right || before == mark), Closes: right && (c != '_' || !left || after == mark), Left: count, Opened: []int{}, Closed: []int{}, Active: true})
+		}
+		at = end
+	}
+	matched(out)
+}
+
+func markerIndex(c byte) int { if c == '*' { 0 } else if c == '_' { 1 } else { 2 } }
+
+// matched pairs the runs: CommonMark's rule, but a run with a marker of another
+// kind between stays where it is, and a `~` matches only one of its length.
+func matched(all []run) []run {
+	let mut runs = all
+	let mut bottoms = []int{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+	let mut before = []int{}
+	for i in 0..len(runs) { before = before.Append(i - 1) }
+	let mut closer = 0
+	for closer < len(runs) {
+		if !runs[closer].Closes || runs[closer].Left == 0 {
+			closer += 1
+			continue
+		}
+		let key = (markerIndex(runs[closer].Of)*3+runs[closer].Count%3)*2 + (if runs[closer].Opens { 1 } else { 0 })
+		let bottom = bottoms[key]
+		let mut from = closer
+		let mut opener = if closer > bottom { before[closer] } else { -1 }
+		let mut paired = false
+		for opener >= 0 && opener >= bottom {
+			let it = runs[opener]
+			if !it.Opens || it.Left == 0 || !it.Active {
+				before[from] = before[opener]
+				opener = before[opener]
+				continue
+			}
+			let to = runs[closer]
+			let odd = (it.Closes || to.Opens) && (it.Count+to.Count)%3 == 0 && it.Count%3 != 0 && to.Count%3 != 0
+			if it.Of != to.Of || (if it.Of == '~' { it.Count != to.Count } else { odd }) {
+				from = opener
+				opener = before[opener]
+				continue
+			}
+			let size = if it.Left >= 2 && to.Left >= 2 { 2 } else { 1 }
+			runs[opener].Left -= size
+			runs[opener].Opened = it.Opened.Append(size)
+			runs[closer].Left -= size
+			runs[closer].Closed = to.Closed.Append(size)
+			let mut between = before[closer]
+			for between > opener {
+				runs[between].Active = false
+				between = before[between]
+			}
+			before[closer] = opener
+			paired = true
+			break
+		}
+		if paired && runs[closer].Left > 0 { continue }
+		if !paired {
+			bottoms[key] = closer
+			if !runs[closer].Opens { runs[closer].Active = false }
+		}
+		closer += 1
+	}
+	runs
+}

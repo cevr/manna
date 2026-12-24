@@ -1,0 +1,205 @@
+import strings
+
+// bracket is a `[`: where it stands, where its `]` does (-1 for none), where
+// the link that it makes ends (0 for none), and whether it is a picture's.
+type bracket { Open int, Close int, End int, Picture bool }
+
+// hiding is what holds no other mark: a code span with its ticks, ticks alone,
+// a tag, or an address in angle brackets.
+type hiding = coded{Ticks int} | ticks{} | tag{} | address{Email bool}
+
+type hidden { Beg int, End int, What hiding }
+
+// link is where a bracket leads, and where the text after it starts.
+type link { To definition, End int }
+
+// spans is the hidden parts and the brackets of a text.
+type spans { Hidden []hidden, Brackets []bracket }
+
+func spansOf(p parser, text string) spans {
+	let mut out = []bracket{}
+	let mut covered = []hidden{}
+	let mut open = []int{}
+	let mut inactive = 0
+	let mut escape = 0
+	let mut at = 0
+	for at < len(text) {
+		let c = text[at]
+		if c == '\\' {
+			at += 1
+			if at < len(text) && punctuation(text[at]) {
+				at += 1
+				escape = at
+			}
+			continue
+		}
+		if c == '`' || c == '<' {
+			let found = hiddenAt(text, at)
+			if found.End > at {
+				covered = covered.Append(found)
+				at = found.End
+				continue
+			}
+		} else if c == '[' {
+			open = open.Append(len(out))
+			out = out.Append(bracket{Open: at, Close: -1, End: 0, Picture: at > 0 && text[at-1] == '!' && escape != at})
+		} else if c == ']' && len(open) > 0 {
+			let index = open[len(open)-1]
+			open = open[0 : len(open)-1]
+			out[index].Close = at
+			if out[index].Picture || index >= inactive {
+				match p.linkAt(text, out[index].Open, at) {
+				case Some as found:
+					out[index].End = found.Value.End
+					if !out[index].Picture { inactive = index }
+					at = found.Value.End
+					continue
+				case None:
+				}
+			}
+		}
+		at += 1
+	}
+	spans{Hidden: covered, Brackets: out}
+}
+
+func bracketAt(s spans, at int) Option[bracket] {
+	let mut low = 0
+	let mut high = len(s.Brackets)
+	for low < high {
+		let middle = (low + high) / 2
+		if s.Brackets[middle].Open < at { low = middle + 1 } else { high = middle }
+	}
+	if low < len(s.Brackets) && s.Brackets[low].Open == at && s.Brackets[low].End > 0 { Some{Value: s.Brackets[low]} } else { None }
+}
+
+// linkAt is the link that a pair of brackets makes with what follows it.
+func linkAt(p parser, text string, open int, close int) Option[link] {
+	let label = text[open+1 : close]
+	let next = byteAt(text, close+1)
+	if next == '(' {
+		let start = pastSpace(text, close+2)
+		let end = destinationEnd(text, start)
+		// A destination that is none takes the whole text, and so is no link.
+		if end >= 0 {
+			let mut at = pastSpace(text, end)
+			let mut title = ""
+			if at > end && oneByte("\"'(", byteAt(text, at)) {
+				let past, inner = titleIn(text, at)
+				at = pastSpace(text, past)
+				title = inner
+			}
+			if byteAt(text, at) == ')' { return Some{Value: link{To: definition{Dest: destination(text, start, end), Title: title}, End: at + 1}} }
+		}
+	}
+	if next == '[' {
+		let mut at = close + 2
+		for at < len(text) && text[at] != ']' && text[at] != '[' { at += if text[at] == '\\' && at+1 < len(text) { 2 } else { 1 } }
+		if byteAt(text, at) != ']' { return None }
+		return match p.definitionOf(if at > close+2 { text[close+2 : at] } else { label }) {
+		case Some as to:
+			Some{Value: link{To: to.Value, End: at + 1}}
+		case None:
+			None
+		}
+	}
+	match p.definitionOf(label) {
+	case Some as to:
+		Some{Value: link{To: to.Value, End: close + 1}}
+	case None:
+		None
+	}
+}
+
+// titleIn is past the title at a place and its text. One without an end runs
+// to the end of the text; a `(` within brackets makes it no title.
+func titleIn(text string, from int) (int, string) {
+	let close = if text[from] == '(' { byte(')') } else { text[from] }
+	let mut at = from + 1
+	for at < len(text) && text[at] != close {
+		if text[at] == '\\' && at+1 < len(text) {
+			at += 2
+			continue
+		}
+		if close == ')' && text[at] == '(' { return (from, "") }
+		at += 1
+	}
+	if at < len(text) { (at + 1, text[from+1 : at]) } else { (at, text[from+1 : at]) }
+}
+
+// hiddenAt is what the tick or the angle bracket at a place starts. An end at
+// the place itself is nothing.
+func hiddenAt(text string, from int) hidden {
+	if text[from] == '`' {
+		let after = past(text, from, '`')
+		let count = after - from
+		let mut at = after
+		for at < len(text) {
+			if text[at] != '`' {
+				at += 1
+				continue
+			}
+			let end = past(text, at, '`')
+			if end-at == count { return hidden{Beg: from, End: end, What: coded{Ticks: count}} }
+			at = end
+		}
+		return hidden{Beg: from, End: after, What: ticks}
+	}
+	let end = inlineTagEnd(text, from)
+	if end >= 0 { return hidden{Beg: from, End: end, What: tag} }
+	addressAt(text, from)
+}
+
+func inlineTagEnd(text string, from int) int {
+	let rest = text[from+1 : len(text)]
+	if startsWith(rest, "!--") {
+		if startsWith(rest, "!-->") { return from + 5 }
+		if startsWith(rest, "!--->") { return from + 6 }
+		return upTo(text, from+4, "-->")
+	}
+	if startsWith(rest, "!") && letter(byteAt(rest, 1)) { return upTo(text, from+3, ">") }
+	if startsWith(rest, "![CDATA[") { return upTo(text, from+9, "]]>") }
+	if startsWith(rest, "?") { return upTo(text, from+2, "?>") }
+	tagEnd(text, from)
+}
+
+// upTo is past the first end from a place on, or -1.
+func upTo(text string, from int, end string) int {
+	let found = strings.Index(text[from:len(text)], end)
+	if found < 0 { -1 } else { from + found + len(end) }
+}
+
+// addressAt is an address in angle brackets.
+func addressAt(text string, from int) hidden {
+	let none = hidden{Beg: from, End: from, What: tag}
+	let start = from + 1
+	if !letter(byteAt(text, start)) && !oneByte(mailbox, byteAt(text, start)) && !digit(byteAt(text, start)) { return none }
+	let mut at = start
+	if letter(text[at]) {
+		for at < len(text) && (letterOrDigit(text[at]) || text[at] == '+' || text[at] == '-' || text[at] == '.') { at += 1 }
+		if at-start >= 2 && at-start <= 32 && byteAt(text, at) == ':' {
+			at += 1
+			for at < len(text) && text[at] != '>' && text[at] != '<' && (text[at] > ' ' && text[at] != 127 || text[at] == 0) { at += 1 }
+			if byteAt(text, at) == '>' { return hidden{Beg: from, End: at + 1, What: address{Email: false}} }
+		}
+	}
+	at = start
+	for at < len(text) && (letterOrDigit(text[at]) || oneByte(mailbox, text[at])) { at += 1 }
+	if byteAt(text, at) != '@' || at == start { return none }
+	at += 1
+	let mut label = 0
+	for at < len(text) && (letterOrDigit(text[at]) || text[at] == '.' || text[at] == '-') {
+		if text[at] == '.' {
+			if label == 0 || text[at-1] == '-' { return none }
+			label = 0
+		} else {
+			if label == 0 && text[at] == '-' { return none }
+			label += 1
+			if label > 63 { return none }
+		}
+		at += 1
+	}
+	if byteAt(text, at) == '>' && label > 0 && letterOrDigit(text[at-1]) { hidden{Beg: from, End: at + 1, What: address{Email: true}} } else { none }
+}
+
+let mailbox = ".!#$%&'*+/=?^_`{|}~-"
