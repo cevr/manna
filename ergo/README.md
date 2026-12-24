@@ -34,12 +34,26 @@ Do not print before handing a line on: the original prints its whole answer.
   contract with its laws, `Look` and the text forms. `reference.ergo` holds
   `ParseIsTheReference`, which checks `Parse` against the TypeScript parser's
   recorded answers (`testdata/parse-42.tsv`, `parity/parse-record.ts`).
-  `query/` reads the arguments of `verse` and `concordance` as the TypeScript
-  CLI's parser does, `concordance/` is Strong's concordance and its `Lexicon`
-  contract, and `sqlite/` is both contracts over `bible.db`, the one package
-  that names the SQLite driver. `MEASURE.md`: their time and memory, from
-  `scripts/ergo-measure-bible.ts`.
-- `memory/`: an in-memory `Corpus` and `Lexicon` (the laws' providers).
+  `query/` reads the arguments of `verse` and `concordance`,
+  `concordance/` is Strong's concordance and its `Lexicon` contract, and
+  `sqlite/` is both contracts over `bible.db`. `MEASURE.md`: their time and
+  memory, from `scripts/ergo-measure-bible.ts`.
+- `hymnal/`: the hymns, their categories and printed indexes; `webster/`: the
+  dictionary of 1828 and the King James forms of its words; `topics/`: the
+  topical index in `bible.db`. Each has its contract, its text forms and a
+  `sqlite/` provider. `hymnal/MEASURE.md` measures their commands and `topics
+  status`.
+- `content/`: what `topics status` decides: the installed release, the
+  manifest and this build's floor. `sqlite/` reads the release from the file;
+  `web/` is the network, over the Go package `web/fetch` (GAPS.md, row 11).
+  `ReadIsTheReference` checks the manifest reader against the TypeScript one
+  (`testdata/manifest.json`, `parity/manifest-record.ts`).
+- `arguments/`: a command's arguments and flags as a `Form`, read as the
+  TypeScript CLI's parser reads them, with its help texts and refusals.
+- `javascript/`: JavaScript's rules for text and numbers where they differ.
+- `store/`: a SQLite file read without writing beside it; the one package that
+  names the driver.
+- `memory/`: in-memory providers of the contracts, for the laws and tests.
 - `cmd/parse-receipt/`: the receipt driver of `Parse` (`floor/parse` is its Go
   floor).
 - `ergo.bind/`, `go.mod`, `go.sum`: the Go modules the ports import: SQLite, and

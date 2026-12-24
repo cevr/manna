@@ -30,6 +30,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `parse-record.ts --seed=42`: the reference parser's answers for 5,000 queries
   (fixed edge rows, then generated ones) into `ergo/bible/testdata/parse-42.tsv`,
   which the port's test `ParseIsTheReference` reads.
+- `manifest-record.ts`: what the reference reader makes of 93 manifests,
+  addresses and redirects into `ergo/content/testdata/manifest.json`, which the
+  port's test `ReadIsTheReference` reads.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.
 
 Differences the port keeps on purpose are in `declared-differences.md`.
