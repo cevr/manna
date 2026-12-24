@@ -1,75 +1,68 @@
-// Runs one CLI invocation in its own process group and captures stdout,
-// stderr and the exit status. The group is killed when the call ends; a child
-// that never exits is stopped after `hung` milliseconds and named.
-import { spawn, spawnSync } from "node:child_process";
+import { Effect, Schema, Stream } from 'effect';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-export type Step = { args: string[]; stdin?: string; env?: Record<string, string> };
-export type Result = { out: string; err: string; code: number };
+import type { Step, World } from './suite.ts';
 
-export async function execute(
-  program: string[],
-  step: Step,
-  cwd: string,
-  env: Record<string, string>,
-  hung = 120_000,
-): Promise<Result> {
-  const [command, ...prefix] = program;
-  const child = spawn(command!, [...prefix, ...step.args], {
-    cwd,
-    detached: true,
-    stdio: ["pipe", "pipe", "pipe"],
-    env: { ...env, ...step.env },
-  });
-  let out = "",
-    err = "",
-    active = true;
-  const stop = () => {
-    if (active && child.pid) {
-      try {
-        process.kill(-child.pid, "SIGKILL");
-      } catch {
-        /* exited */
-      }
-    }
-  };
-  const timer = setTimeout(stop, hung); // stops only a hung invocation
-  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.on(signal, stop);
-  child.stdout.setEncoding("utf8");
-  child.stderr.setEncoding("utf8");
-  child.stdout.on("data", (data: string) => {
-    out += data;
-  });
-  child.stderr.on("data", (data: string) => {
-    err += data;
-  });
-  child.stdin.on("error", () => {
-    /* a usage error may close stdin early */
-  });
-  child.stdin.end(step.stdin ?? "");
-  let code: number;
-  try {
-    code = await new Promise<number>((resolve, reject) => {
-      child.once("error", reject);
-      child.once("close", (status, signal) =>
-        signal
-          ? reject(new Error(`hung invocation stopped: ${JSON.stringify(step.args)} ${signal}`))
-          : resolve(status ?? 1),
-      );
-    });
-  } finally {
-    stop();
-    active = false;
-    clearTimeout(timer);
-    for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.off(signal, stop);
+/** What one command line gave. */
+export const Result = Schema.Struct({
+  out: Schema.String,
+  err: Schema.String,
+  code: Schema.Finite,
+});
+
+/** A process outlived the command line that started it. */
+class LeftRunning extends Schema.TaggedError<LeftRunning>()('LeftRunning', {
+  args: Schema.Array(Schema.String),
+  processes: Schema.Array(Schema.String),
+}) {
+  override get message() {
+    return `${this.args.join(' ')} left running: ${this.processes.join('; ')}`;
   }
-  const ps = spawnSync("ps", ["-eo", "pid,pgid,stat,comm"], { encoding: "utf8" });
-  if (
-    ps.status !== 0 ||
-    ps.stdout.split("\n").some((line) => {
-      const fields = line.trim().split(/\s+/);
-      return fields[1] === String(child.pid) && !fields[2]?.startsWith("Z");
-    })
-  )
-    throw new Error("owned CLI process remains");
-  return { out, err, code };
 }
+
+const text = <E>(stream: Stream.Stream<Uint8Array, E>) =>
+  Stream.mkString(Stream.decodeText(stream));
+
+/** The live processes of a group. */
+const groupOf = Effect.fn('groupOf')(function* (group: number) {
+  const spawner = yield* ChildProcessSpawner;
+  const table = yield* spawner.string(
+    ChildProcess.make('ps', ['-eo', 'pgid=,stat=,comm='], { forceKillAfter: '5 seconds' }),
+  );
+  return table.split('\n').filter((line) => {
+    const [id, state] = line.trim().split(/\s+/);
+    return id === String(group) && state?.startsWith('Z') !== true;
+  });
+});
+
+/** Runs one step in a process group of its own, which ends with the call. The
+ *  world's folder reads as `$WORLD` in the output, since each run has its own. */
+export const execute = Effect.fn('execute')(function* (
+  [command, ...prefix]: readonly [string, ...ReadonlyArray<string>],
+  step: Step,
+  { dir, env }: World,
+) {
+  const spawner = yield* ChildProcessSpawner;
+  const child = yield* spawner.spawn(
+    ChildProcess.make(command, [...prefix, ...step.args], {
+      cwd: `${dir}/work`,
+      env: { ...env, ...step.env },
+      extendEnv: false,
+      detached: true,
+      stdin: Stream.make(new TextEncoder().encode(step.stdin ?? '')),
+      forceKillAfter: '5 seconds',
+    }),
+  );
+  const [out, err, code] = yield* Effect.all(
+    [text(child.stdout), text(child.stderr), child.exitCode],
+    { concurrency: 3 },
+  ).pipe(Effect.timeout('2 minutes'));
+  const processes = yield* groupOf(Number(child.pid));
+  if (processes.length > 0) return yield* LeftRunning.make({ args: step.args, processes });
+  return Result.make({
+    out: out.replaceAll(dir, '$WORLD'),
+    err: err.replaceAll(dir, '$WORLD'),
+    code: Number(code),
+  });
+}, Effect.scoped);

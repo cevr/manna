@@ -1,44 +1,40 @@
-// The TypeScript CLI's outputs, recorded once by parity/record.ts and checked
-// in under parity/frozen/<suite>-<seed>.json. The port is checked against
-// these records. A record file holds a header (the reference commit and the
-// sha256 of every store file the suite reads) and one result per case key.
-//
-// A check that meets a case with no record fails and names it, and a full run
-// (no --case) fails when a record is never used, so the corpus and its records
-// cannot drift apart.
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { Effect, FileSystem, Path, Schema } from 'effect';
 
-process.umask(0o022);
+import { Result } from './process.ts';
 
-export type Header = { reference: string; stores: Record<string, string> };
-export type Recorded = { header: Header; cases: Record<string, unknown> };
+/** The TypeScript CLI's answers for a suite and seed, recorded once by
+ *  `record.ts`: the commit they were made at, the sha256 of every store file the
+ *  suite reads, and one result per step. */
+export const Recorded = Schema.Struct({
+  header: Schema.Struct({
+    reference: Schema.String,
+    stores: Schema.Record(Schema.String, Schema.String),
+  }),
+  cases: Schema.Record(Schema.String, Result),
+});
 
-export const frozenPath = (suite: string, seed: number) =>
-  join(import.meta.dir, "frozen", `${suite}-${seed}.json`);
+const RecordedJson = Schema.fromJsonString(Recorded, { space: 1 });
 
-export function frozen(suite: string, seed: number, selected: boolean) {
-  const path = frozenPath(suite, seed);
-  if (!existsSync(path))
-    throw new Error(
-      `no frozen reference ${path}: the recorded seeds are the files in parity/frozen`,
-    );
-  const file: Recorded = JSON.parse(readFileSync(path, "utf8"));
-  const used = new Set<string>();
-  return {
-    header: file.header,
-    get<T>(key: string): T {
-      if (used.has(key)) throw new Error(`${suite}: case key ${key} is not unique`);
-      used.add(key);
-      if (!(key in file.cases))
-        throw new Error(`${suite} seed ${seed}: no frozen reference for ${key}`);
-      return structuredClone(file.cases[key]) as T;
-    },
-    done() {
-      if (selected) return;
-      const unused = Object.keys(file.cases).filter((key) => !used.has(key));
-      if (unused.length)
-        throw new Error(`${suite} seed ${seed}: records no case reached: ${unused.join(", ")}`);
-    },
-  };
-}
+/** Where the answers of a suite and seed are kept. */
+const frozenPath = (name: string, seed: number) =>
+  Effect.map(Path.Path, (path) => path.join(import.meta.dir, 'frozen', `${name}-${seed}.json`));
+
+/** The recorded answers of a suite and seed. */
+export const readFrozen = Effect.fn('readFrozen')(function* (name: string, seed: number) {
+  const fs = yield* FileSystem.FileSystem;
+  return yield* Schema.decodeEffect(RecordedJson)(
+    yield* fs.readFileString(yield* frozenPath(name, seed)),
+  );
+});
+
+/** Keeps the answers of a suite and seed; gives the file they are in. */
+export const writeFrozen = Effect.fn('writeFrozen')(function* (
+  name: string,
+  seed: number,
+  recorded: typeof Recorded.Type,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const file = yield* frozenPath(name, seed);
+  yield* fs.writeFileString(file, `${yield* Schema.encodeEffect(RecordedJson)(recorded)}\n`);
+  return file;
+});

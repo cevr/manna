@@ -3,10 +3,16 @@
 The Ergo port (`ergo/`) is checked against the TypeScript CLI's own outputs,
 recorded once and frozen under `frozen/<suite>-<seed>.json`.
 
-- `suites.ts`: the corpus. Per suite, sessions of steps (`args`, `stdin`, `env`);
-  fixed rows plus rows generated from a seed (42 and 7 are recorded).
-- `world.ts`: the world each session runs in: a scratch `HOME`, `NO_COLOR=1`,
-  `TERM=dumb`, and `BIBLE_DB_PATH` at the offline-built `bible.db` (read only).
+- `suites/<name>.ts`: one suite per file, found by its file's name: its stores,
+  the mutants it must catch, and sessions of steps (`args`, `stdin`, `env`),
+  fixed ones and ones generated from a seed (42 and 7 are recorded). `all` gives
+  each of the CLI's 21 commands a read-only step; `suite.ts` says what a suite may
+  ask for (home stores, files, a `setup` such as a replay server, watched files).
+- `world.ts`: the world each session runs in: a scratch `HOME` with clones of the
+  installed stores a suite names, `NO_COLOR=1`, `TERM=dumb`, a proxy nothing
+  listens on, and fakes of `osascript`, `afplay`, `say` and `open` that write what
+  they were asked into `home/host-calls.log`. Its path reads as `$WORLD` in the
+  answers.
 - `record.ts --case=<suite> --seed=N`: runs `bun packages/cli/src/main.ts` for
   each step and writes the record file. Its header holds the reference commit
   and the sha256 of every store file the suite reads.
@@ -16,8 +22,11 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   stderr is not empty (help layout is Ergo's own).
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
   `mutate.ts` (drops the last newline, swaps the exit status, reorders JSON keys,
-  drops stderr, empties stdout); each must fail `run.ts`, and the unchanged
+  drops stderr, empties stdout, reverses the arguments); each must fail `run.ts`, and the unchanged
   candidate must pass.
+- `handoff.ts [--binary=…]`: a stub in place of the TypeScript binary shows that a
+  command line handed on keeps its arguments, environment, folder, input,
+  terminal, signals, exit status and process id.
 - `parse-record.ts --seed=42`: the reference parser's answers for 5,000 queries
   (fixed edge rows, then generated ones) into `ergo/bible/testdata/parse-42.tsv`,
   which the port's test `ParseIsTheReference` reads.

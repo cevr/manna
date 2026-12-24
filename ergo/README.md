@@ -42,7 +42,7 @@ Do not print before handing a line on: the original prints its whole answer.
   yet, and an unused one adds nothing to the binary. The Ergo modules are
   private: set `GOPRIVATE='github.com/cevr/*'`.
 - `mutants.json`: the port's mutant ledger (`ERGO=… bun scripts/ergo-mutants.ts`).
-- `MEASURE.md`: size, memory, time and agreement against the TypeScript CLI,
+- `MEASUREMENTS.md`: size, memory, time and agreement against the TypeScript CLI,
   written by `scripts/ergo-measure.ts`. `GAPS.md`: what Ergo lacks for this port.
 
 ## Build

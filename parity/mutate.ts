@@ -1,50 +1,79 @@
-// A wrapper the harness mutants run in place of a candidate: it runs the
-// candidate, changes its result in one named way, and passes the rest on.
-//   bun parity/mutate.ts <mutant> <candidate...> -- <args...>
-import { spawnSync } from "node:child_process";
+#!/usr/bin/env bun
 
-const [mutant, ...rest] = process.argv.slice(2);
-const split = rest.indexOf("--");
-const program = rest.slice(0, split);
-const args = rest.slice(split + 1);
-const run = spawnSync(program[0]!, [...program.slice(1), ...args], {
-  input: await Bun.stdin.text(),
-  encoding: "utf8",
-});
-let out = run.stdout ?? "";
-let err = run.stderr ?? "";
-let code = run.status ?? 1;
-switch (mutant) {
-  case "none":
-    break;
-  case "drop-newline":
-    out = out.replace(/\n$/, "");
-    break;
-  case "swap-status":
-    code = code === 0 ? 3 : 0;
-    break;
-  case "reorder-keys":
-    // Swap the first two keys of the first JSON object on stdout: compact
-    // JSON on one line, or two adjacent indented member lines.
-    if (/\{("[^"]*":"[^"]*"),("[^"]*":"[^"]*")/.test(out))
-      out = out.replace(/\{("[^"]*":"[^"]*"),("[^"]*":"[^"]*")/, "{$2,$1");
-    else {
-      const lines = out.split("\n");
-      const member = /^\s+"[^"]+": .*,$/;
-      const at = lines.findIndex((line, i) => member.test(line) && member.test(lines[i + 1] ?? ""));
-      if (at >= 0) [lines[at], lines[at + 1]] = [lines[at + 1]!, lines[at]!];
-      out = lines.join("\n");
-    }
-    break;
-  case "drop-stderr":
-    err = "";
-    break;
-  case "empty":
-    out = "";
-    break;
-  default:
-    throw new Error(`unknown mutant ${mutant}`);
-}
-process.stdout.write(out);
-process.stderr.write(err);
-process.exitCode = code;
+import * as BunRuntime from '@effect/platform-bun/BunRuntime';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Effect, Schema, Stdio, Stream } from 'effect';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
+
+import type { Result } from './process.ts';
+import { Mutant } from './suite.ts';
+
+const text = <E>(stream: Stream.Stream<Uint8Array, E>) =>
+  Stream.mkString(Stream.decodeText(stream));
+
+/** The output with the first two members of its first JSON object swapped: on
+ *  one line, or as two adjacent indented lines. */
+const reordered = (out: string): string => {
+  const compact = /\{("[^"]*":"[^"]*"),("[^"]*":"[^"]*")/;
+  if (compact.test(out)) return out.replace(compact, '{$2,$1');
+  const lines = out.split('\n');
+  const member = /^\s+"[^"]+": .*,$/;
+  const at = lines.findIndex((line, i) => member.test(line) && member.test(lines[i + 1] ?? ''));
+  if (at < 0) return out;
+  return [...lines.slice(0, at), ...lines.slice(at, at + 2).reverse(), ...lines.slice(at + 2)].join(
+    '\n',
+  );
+};
+
+/** A result damaged in the mutant's way. */
+const damaged = (mutant: typeof Mutant.Type, result: typeof Result.Type): typeof Result.Type => {
+  switch (mutant) {
+    case 'drop-newline':
+      return { ...result, out: result.out.replace(/\n$/, '') };
+    case 'swap-status':
+      return { ...result, code: [3, 0][Math.min(result.code, 1)] ?? 0 };
+    case 'reorder-keys':
+      return { ...result, out: reordered(result.out) };
+    case 'drop-stderr':
+      return { ...result, err: '' };
+    case 'empty':
+      return { ...result, out: '' };
+    case 'none':
+    case 'reorder-arguments':
+      return result;
+  }
+};
+
+/** The arguments in the order this mutant hands them on. */
+const handedOn = (mutant: typeof Mutant.Type, args: ReadonlyArray<string>) => {
+  if (mutant === 'reorder-arguments') return args.toReversed();
+  return args;
+};
+
+/** `mutate.ts <mutant> <candidate...> -- <args...>`: runs the candidate on the
+ *  arguments and passes its result on, damaged in one named way. */
+Effect.gen(function* () {
+  const stdio = yield* Stdio.Stdio;
+  const spawner = yield* ChildProcessSpawner;
+  const [name = '', ...rest] = yield* stdio.args;
+  const mutant = yield* Schema.decodeUnknownEffect(Mutant)(name);
+  const split = rest.indexOf('--');
+  const [command = '', ...prefix] = rest.slice(0, split);
+  const child = yield* spawner.spawn(
+    ChildProcess.make(command, [...prefix, ...handedOn(mutant, rest.slice(split + 1))], {
+      stdin: 'inherit',
+      forceKillAfter: '5 seconds',
+    }),
+  );
+  const [out, err, code] = yield* Effect.all(
+    [text(child.stdout), text(child.stderr), child.exitCode],
+    { concurrency: 3 },
+  );
+  const result = damaged(mutant, { out, err, code: Number(code) });
+  yield* Stream.run(Stream.make(result.out), stdio.stdout());
+  yield* Stream.run(Stream.make(result.err), stdio.stderr());
+  yield* Effect.sync(() => {
+    process.exitCode = result.code;
+  });
+}).pipe(Effect.scoped, Effect.provide(BunServices.layer), BunRuntime.runMain);

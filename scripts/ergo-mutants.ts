@@ -1,59 +1,104 @@
-// Runs the Ergo port's mutant ledger (ergo/mutants.json): each mutant is
-// applied to its file, `ergo test` runs the package, and the mutant must be
-// killed by one of its named killers. The file is restored after each run.
-//   ERGO=/path/to/ergo bun scripts/ergo-mutants.ts [--only=NAME]
-import { spawn } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+#!/usr/bin/env bun
 
-type Mutant = { name: string; file: string; from: string; to: string; killers: string[] };
+import * as BunRuntime from '@effect/platform-bun/BunRuntime';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Config, Console, Effect, FileSystem, Option, Path, Schema, Stream } from 'effect';
+import { Command, Flag } from 'effect/cli';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-const root = join(import.meta.dir, "..", "ergo");
-const ergo = process.env.ERGO ?? "ergo";
-const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
-const ledger: { mutants: Mutant[] } = JSON.parse(readFileSync(join(root, "mutants.json"), "utf8"));
+/** One change to a file of ergo/, and the tests or laws that must fail on it. */
+const Mutant = Schema.Struct({
+  name: Schema.String,
+  file: Schema.String,
+  from: Schema.String,
+  to: Schema.String,
+  killers: Schema.Array(Schema.String),
+});
+const Ledger = Schema.fromJsonString(Schema.Struct({ mutants: Schema.Array(Mutant) }));
 
-function test(pkg: string): Promise<{ code: number; out: string }> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(ergo, ["test", pkg], { cwd: root, detached: true, env: { ...process.env, ERGO_LAWCACHE: "off" } });
-    let out = "";
-    child.stdout.on("data", (d) => (out += d));
-    child.stderr.on("data", (d) => (out += d));
-    child.once("error", reject);
-    child.once("close", (code) => resolve({ code: code ?? 1, out }));
-  });
-}
-
-let fail = 0;
-for (const m of ledger.mutants) {
-  if (only && m.name !== only) continue;
-  const path = join(root, m.file);
-  const original = readFileSync(path, "utf8");
-  const at = original.indexOf(m.from);
-  if (at < 0 || original.indexOf(m.from, at + 1) >= 0) {
-    console.log(`FAIL ${m.name}: "from" is not found once in ${m.file}`);
-    fail = 1;
-    continue;
-  }
-  writeFileSync(path, original.slice(0, at) + m.to + original.slice(at + m.from.length));
-  try {
-    const r = await test("./" + dirname(m.file));
-    const failed = r.out
-      .split("\n")
-      .filter((l) => l.startsWith("FAIL "))
-      .map((l) => l.slice(5).replace(/^law /, "").split(/[: ]/)[0]);
-    const killer = m.killers.find((k) => failed.includes(k));
-    if (r.code !== 0 && killer) console.log(`ok ${m.name}: killed by ${killer}`);
-    else if (r.code !== 0 && failed.length === 0) {
-      console.log(`FAIL ${m.name}: the package fails to build or check, not killed by a test\n${r.out.slice(0, 600)}`);
-      fail = 1;
-    } else {
-      console.log(`FAIL ${m.name}: survived (failed: ${failed.join(", ") || "none"})`);
-      fail = 1;
-    }
-  } finally {
-    writeFileSync(path, original);
+/** Mutants that no named killer killed. */
+class MutantsSurvived extends Schema.TaggedError<MutantsSurvived>()('MutantsSurvived', {
+  names: Schema.Array(Schema.String),
+}) {
+  override get message() {
+    return `MUTANTS EXIT: 1 (${this.names.join(', ')})`;
   }
 }
-console.log(`MUTANTS EXIT: ${fail}`);
-process.exit(fail);
+
+/** `ergo test` of one package, without the cache of proved laws. */
+const testPackage = Effect.fn('testPackage')(function* (root: string, folder: string) {
+  const spawner = yield* ChildProcessSpawner;
+  const ergo = yield* Config.String('ERGO').pipe(Config.withDefault('ergo'));
+  const child = yield* spawner.spawn(
+    ChildProcess.make(ergo, ['test', `./${folder}`], {
+      cwd: root,
+      env: { ERGO_LAWCACHE: 'off' },
+      extendEnv: true,
+      forceKillAfter: '5 seconds',
+    }),
+  );
+  const out = yield* Stream.mkString(Stream.decodeText(child.all));
+  return { out, code: Number(yield* child.exitCode) };
+}, Effect.scoped);
+
+/** The tests and laws an `ergo test` output says failed. */
+const failedIn = (out: string) =>
+  out
+    .split('\n')
+    .filter((line) => line.startsWith('FAIL '))
+    .map((line) => line.slice(5).replace(/^law /, '').split(/[: ]/)[0] ?? '');
+
+/** Applies a mutant, tests its package and puts the file back. */
+const judge = Effect.fn('judge')(function* (root: string, mutant: typeof Mutant.Type) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const file = path.join(root, mutant.file);
+  const original = yield* fs.readFileString(file);
+  const [before = '', after = '', ...more] = original.split(mutant.from);
+  if (more.length > 0 || !original.includes(mutant.from)) {
+    yield* Console.log(`FAIL ${mutant.name}: "from" is not found once in ${mutant.file}`);
+    return false;
+  }
+  const { out, code } = yield* Effect.acquireUseRelease(
+    fs.writeFileString(file, `${before}${mutant.to}${after}`),
+    () => testPackage(root, path.dirname(mutant.file)),
+    () => Effect.orDie(fs.writeFileString(file, original)),
+  );
+  const failed = failedIn(out);
+  const killers = mutant.killers.filter((name) => failed.includes(name));
+  if (code !== 0 && killers.length > 0) {
+    yield* Console.log(`ok ${mutant.name}: killed by ${killers.join(', ')}`);
+    return true;
+  }
+  if (code !== 0 && failed.length === 0) {
+    yield* Console.log(
+      `FAIL ${mutant.name}: the package fails to build or check, not killed by a test\n${out.slice(0, 600)}`,
+    );
+    return false;
+  }
+  yield* Console.log(`FAIL ${mutant.name}: survived (failed: ${failed.join(', ') || 'none'})`);
+  return false;
+});
+
+/** Runs the Ergo port's mutant ledger, ergo/mutants.json: each mutant must be
+ *  killed by one of its named killers. ERGO names the `ergo` to run. */
+const run = Effect.fn('run')(function* (only: Option.Option<string>) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const root = path.join(import.meta.dir, '..', 'ergo');
+  const ledger = yield* Schema.decodeEffect(Ledger)(
+    yield* fs.readFileString(path.join(root, 'mutants.json')),
+  );
+  const chosen = ledger.mutants.filter(({ name }) => Option.getOrElse(only, () => name) === name);
+  const judged = yield* Effect.forEach(chosen, (mutant) =>
+    Effect.map(judge(root, mutant), (killed) => ({ name: mutant.name, killed })),
+  );
+  const names = judged.filter(({ killed }) => !killed).map(({ name }) => name);
+  if (names.length > 0) return yield* MutantsSurvived.make({ names });
+  yield* Console.log(`MUTANTS EXIT: 0 (${judged.length} killed)`);
+});
+
+Command.make('ergo-mutants', { only: Flag.String('only').pipe(Flag.optional) }, ({ only }) =>
+  run(only),
+).pipe(Command.run({ version: '1' }), Effect.provide(BunServices.layer), BunRuntime.runMain);

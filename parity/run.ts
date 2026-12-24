@@ -1,64 +1,99 @@
-// Builds Go because CLI bytes and exit statuses are the contract; a checker
-// cannot observe those process boundaries.
-//
-// Compares a candidate binary with the frozen TypeScript records:
-//   bun parity/run.ts --case=verse --seed=42 [--binary=bin/manna-ergo] [--session=<name>]
-// Refuses to run when a store differs from the one the records were made on.
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { frozen } from "./frozen";
-import { execute, type Result } from "./process";
-import { suites } from "./suites";
-import { storeDigests, world } from "./world";
+#!/usr/bin/env bun
 
-const root = resolve(import.meta.dir, "..");
-const flag = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-const name = flag("case");
-const seed = Number(flag("seed") ?? 42);
-const only = flag("session");
-const candidate = resolve(root, flag("binary") ?? "bin/manna-ergo");
-if (!name || !(name in suites)) throw new Error(`--case=<${Object.keys(suites).join("|")}> is required`);
-if (!existsSync(candidate)) throw new Error(`no candidate binary ${candidate}`);
-const suite = suites[name]!;
-const records = frozen(name, seed, Boolean(only));
-const stores = storeDigests(suite.stores);
-if (JSON.stringify(stores) !== JSON.stringify(records.header.stores))
-  throw new Error(
-    `store identity differs from the records: ${JSON.stringify(stores)} vs ${JSON.stringify(records.header.stores)}`,
-  );
-let compared = 0;
-for (const session of suite.sessions(seed).filter((s) => !only || s.name === only)) {
-  const { dir, env } = await world(session.name, suite.stores);
-  for (const [index, step] of session.steps.entries()) {
-    const reference = records.get<Result>(`${session.name}#${index}`);
-    const actual = await execute([candidate], step, dir, env);
-    if (step.usage) {
-      if (reference.code !== actual.code || actual.err === "")
-        throw new Error(`usage lost its error or status: ${JSON.stringify(step.args)}`);
-      actual.out = reference.out;
-      actual.err = reference.err;
-    }
-    if (JSON.stringify(reference) !== JSON.stringify(actual)) {
-      console.error(
-        JSON.stringify(
-          {
-            session: session.name,
-            seed,
-            step,
-            reference,
-            actual,
-            replay: `bun parity/run.ts --case=${name} --seed=${seed} --session=${session.name}`,
-          },
-          null,
-          2,
-        ),
-      );
-      throw new Error(`${session.name}: parity mismatch`);
-    }
-    compared++;
+import * as BunRuntime from '@effect/platform-bun/BunRuntime';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Array as Arr, Console, Effect, Equal, FileSystem, Option, Path, Schema } from 'effect';
+import { Command, Flag } from 'effect/cli';
+
+import { binaryFlag, caseFlag, seedFlag } from './flags.ts';
+import { readFrozen } from './frozen.ts';
+import type { Result } from './process.ts';
+import { runSession } from './session.ts';
+import { suiteNamed } from './suite.ts';
+import { root, storeDigests } from './world.ts';
+
+/** The answers differ from the records, or the run could not compare them. */
+class ParityFailed extends Schema.TaggedError<ParityFailed>()('ParityFailed', {
+  reason: Schema.String,
+}) {
+  override get message() {
+    return `PARITY EXIT: 1 (${this.reason})`;
   }
-  console.log(`ok ${session.name}`);
 }
-if (!compared) throw new Error("No cases selected");
-records.done();
-console.log(`PARITY EXIT: 0 (${compared} process pairs, case ${name}, seed ${seed})`);
+
+const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+
+/** Each session has a world of its own, so they do not meet. */
+const SESSIONS_AT_ONCE = 4;
+
+type Answer = Effect.Success<ReturnType<typeof runSession>>[number];
+
+/** Whether an answer is the recorded one. */
+const agrees = (answer: Answer, recorded: typeof Result.Type): boolean => {
+  if (answer.usage) return answer.result.code === recorded.code && answer.result.err !== '';
+  return Equal.equals(answer.result, recorded);
+};
+
+const compare = Effect.fn('compare')(function* (input: {
+  readonly name: string;
+  readonly seed: number;
+  readonly binary: string;
+  readonly session: Option.Option<string>;
+}) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const candidate = path.resolve(yield* root, input.binary);
+  if (!(yield* fs.exists(candidate))) {
+    return yield* ParityFailed.make({ reason: `no candidate binary ${candidate}` });
+  }
+  const suite = yield* suiteNamed(input.name);
+  const frozen = yield* readFrozen(input.name, input.seed);
+  const stores = yield* storeDigests(suite);
+  if (!Equal.equals(stores, frozen.header.stores)) {
+    const changed = Object.keys(stores).filter((key) => stores[key] !== frozen.header.stores[key]);
+    return yield* ParityFailed.make({
+      reason: `stores differ from the ones the records were made on: ${changed.join(', ')}`,
+    });
+  }
+  const sessions = suite
+    .sessions(input.seed)
+    .filter(({ name }) => Option.getOrElse(input.session, () => name) === name);
+  const answers = (yield* Effect.forEach(
+    sessions,
+    (session) => runSession(suite, session, [candidate]),
+    { concurrency: SESSIONS_AT_ONCE },
+  )).flat();
+  const differing = answers.filter(
+    (answer) =>
+      !Option.exists(Option.fromUndefinedOr(frozen.cases[answer.key]), (recorded) =>
+        agrees(answer, recorded),
+      ),
+  );
+  yield* Effect.forEach(differing, (answer) =>
+    Console.error(
+      `differs ${answer.key}: manna ${answer.args.join(' ')}\n${encodeJson({ recorded: frozen.cases[answer.key], actual: answer.result })}`,
+    ),
+  );
+  const unused = Arr.difference(
+    Object.keys(frozen.cases),
+    answers.map(({ key }) => key),
+  ).filter(() => Option.isNone(input.session));
+  yield* Effect.forEach(unused, (key) => Console.error(`recorded, but no step reached: ${key}`));
+  const equal = answers.length - differing.length;
+  const summary = `${equal} of ${answers.length} answers equal, case ${input.name}, seed ${input.seed}`;
+  if (answers.length === 0 || differing.length > 0 || unused.length > 0) {
+    return yield* ParityFailed.make({ reason: summary });
+  }
+  yield* Console.log(`PARITY EXIT: 0 (${summary})`);
+});
+
+const session = Flag.String('session').pipe(
+  Flag.withDescription('Only this session of the suite'),
+  Flag.optional,
+);
+
+Command.make('run', { name: caseFlag, seed: seedFlag, binary: binaryFlag, session }, compare).pipe(
+  Command.run({ version: '1' }),
+  Effect.provide(BunServices.layer),
+  BunRuntime.runMain,
+);

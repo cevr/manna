@@ -1,47 +1,103 @@
-// Harness mutants: a suite that compares nothing would pass, so each named
-// change to a candidate's result must make parity/run.ts fail, and the
-// unchanged candidate must pass.
-//   bun parity/mutants.ts --case=verse [--seed=42] [--binary=bin/manna-ergo | --reference]
-// --reference runs the TypeScript CLI as the candidate (P0, before a port exists).
-import { spawnSync } from "node:child_process";
-import { chmod, mkdir, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
-import { referenceProgram, scratchRoot } from "./world";
+#!/usr/bin/env bun
 
-const root = resolve(import.meta.dir, "..");
-const flag = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-const name = flag("case");
-const seed = flag("seed") ?? "42";
-const program = process.argv.includes("--reference")
-  ? referenceProgram
-  : [resolve(root, flag("binary") ?? "bin/manna-ergo")];
-const mutants: Record<string, string[]> = {
-  verse: ["drop-newline", "swap-status", "reorder-keys", "drop-stderr", "empty"],
-};
-const list = name ? mutants[name] : undefined;
-if (!list) throw new Error(`--case=<${Object.keys(mutants).join("|")}> is required`);
-await mkdir(join(scratchRoot, "mutants"), { recursive: true });
-const quote = (s: string) => `'${s.replaceAll("'", `'\\''`)}'`;
-let failed = 0;
-for (const mutant of ["none", ...list]) {
-  const wrapper = join(scratchRoot, "mutants", `${name}-${mutant}.sh`);
-  await writeFile(
-    wrapper,
-    `#!/bin/sh\nexec ${quote(process.execPath)} ${quote(join(import.meta.dir, "mutate.ts"))} ${mutant} ${program.map(quote).join(" ")} -- "$@"\n`,
-  );
-  await chmod(wrapper, 0o755);
-  const run = spawnSync(
-    process.execPath,
-    [join(import.meta.dir, "run.ts"), `--case=${name}`, `--seed=${seed}`, `--binary=${wrapper}`],
-    { cwd: root, encoding: "utf8" },
-  );
-  const passed = run.status === 0;
-  const want = mutant === "none";
-  console.log(`${passed === want ? "ok" : "FAIL"} ${mutant}: run.ts ${passed ? "passed" : "failed"}`);
-  if (passed !== want) failed++;
+import * as BunRuntime from '@effect/platform-bun/BunRuntime';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Console, Effect, FileSystem, Match, Path, Schema } from 'effect';
+import { Command, Flag } from 'effect/cli';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
+
+import { binaryFlag, caseFlag, seedFlag } from './flags.ts';
+import { suiteNamed, type Mutant } from './suite.ts';
+import { referenceProgram, root } from './world.ts';
+
+/** Mutants the suite let through or could not judge, or the unchanged candidate it refused. */
+class MutantsSurvived extends Schema.TaggedError<MutantsSurvived>()('MutantsSurvived', {
+  wrong: Schema.Array(Schema.String),
+}) {
+  override get message() {
+    return `MUTANTS EXIT: 1 (wrong: ${this.wrong.join(', ')})`;
+  }
 }
-if (failed) {
-  console.log(`MUTANTS EXIT: 1 (${failed} wrong)`);
-  process.exit(1);
-}
-console.log(`MUTANTS EXIT: 0 (${list.length} mutants killed, the unchanged candidate passed)`);
+
+const quoted = (word: string) => `'${word.replaceAll("'", `'\\''`)}'`;
+
+const judge = Effect.fn('judge')(function* (input: {
+  readonly name: string;
+  readonly seed: number;
+  readonly binary: string;
+  readonly reference: boolean;
+}) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const spawner = yield* ChildProcessSpawner;
+  const base = yield* root;
+  const suite = yield* suiteNamed(input.name);
+  const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'manna-mutants-' });
+  const candidate = [path.resolve(base, input.binary)];
+  if (input.reference) candidate.splice(0, 1, ...(yield* referenceProgram));
+  /** What `run.ts` says of the candidate damaged this way. A run that broke
+   *  before it compared the answers (a timeout, changed stores) caught nothing. */
+  const verdictOn = Effect.fn('verdictOn')(function* (mutant: typeof Mutant.Type) {
+    const wrapper = path.join(dir, mutant);
+    const mutate = [process.execPath, path.join(import.meta.dir, 'mutate.ts'), mutant];
+    yield* fs.writeFileString(
+      wrapper,
+      `#!/bin/sh\nexec ${[...mutate, ...candidate].map(quoted).join(' ')} -- "$@"\n`,
+      { mode: 0o755 },
+    );
+    const printed = yield* spawner.string(
+      ChildProcess.make(
+        process.execPath,
+        [
+          path.join(import.meta.dir, 'run.ts'),
+          `--case=${input.name}`,
+          `--seed=${input.seed}`,
+          `--binary=${wrapper}`,
+        ],
+        { cwd: base, forceKillAfter: '5 seconds' },
+      ),
+      { includeStderr: true },
+    );
+    return Match.value(printed).pipe(
+      Match.when(
+        (text: string) => text.includes('PARITY EXIT: 0'),
+        () => 'passed' as const,
+      ),
+      Match.when(
+        (text: string) => /PARITY EXIT: 1 \(\d+ of \d+ answers equal/.test(text),
+        () => 'caught' as const,
+      ),
+      Match.orElse(() => 'broke' as const),
+    );
+  });
+  const judged = yield* Effect.forEach(
+    [
+      { mutant: 'none' as const, wanted: 'passed' },
+      ...suite.mutants.map((mutant) => ({ mutant, wanted: 'caught' })),
+    ],
+    ({ mutant, wanted }) =>
+      Effect.gen(function* () {
+        const verdict = yield* verdictOn(mutant);
+        const right = verdict === wanted;
+        yield* Console.log(`${mutant}: ${verdict}`);
+        return { mutant, right };
+      }),
+  );
+  const wrong = judged.filter(({ right }) => !right).map(({ mutant }) => mutant);
+  if (wrong.length > 0) return yield* MutantsSurvived.make({ wrong });
+  yield* Console.log(
+    `MUTANTS EXIT: 0 (${suite.mutants.length} mutants caught, the unchanged candidate passed)`,
+  );
+}, Effect.scoped);
+
+const reference = Flag.Boolean('reference').pipe(
+  Flag.withDescription('Judge the TypeScript CLI itself, before a port exists'),
+  Flag.withDefault(false),
+);
+
+Command.make(
+  'mutants',
+  { name: caseFlag, seed: seedFlag, binary: binaryFlag, reference },
+  judge,
+).pipe(Command.run({ version: '1' }), Effect.provide(BunServices.layer), BunRuntime.runMain);
