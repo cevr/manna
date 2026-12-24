@@ -2,14 +2,14 @@
 
 /**
  * A stop of the tour in the built page, in a Chromium this file starts for itself. A link to a
- * section or a quotation, with the stop's words held back half a second, ends with it at the top of
- * the screen at a phone's, a tablet's and a desk's width; a reader who moves first is left where he
- * is; the stop is walked by keyboard alone, with motion and without; nothing runs off the side.
+ * section or a quotation, with the stop's words or its view held back half a second, ends with it at
+ * the top of the screen at a phone's, a tablet's and a desk's width; a reader who moves first is left
+ * where he is; a view that does not come says so and comes on another try; the stop is walked by keyboard alone, with motion and without; nothing runs off the side.
  * Run `bun run build` first.
  */
 
 import { afterAll, describe, expect, test } from 'bun:test';
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 
 import { serveDist } from '../scripts/serve.ts';
 import { launch } from './chromium.ts';
@@ -34,6 +34,8 @@ const STOP = '/stops/the-seven-times';
 const SECTION = 'edson';
 const QUOTATION = 'arsh-january-10-1856-page-114-1-we-reckon-from-the';
 const HELD = 500;
+/** The stop's view and its sheet, which the page's opening leaves out. */
+const VIEW = /\/stop-view-[^/]*\.(?:js|css)$/;
 
 const server = serveDist();
 const browser = await launch(['--use-mock-keychain', '--password-store=basic']);
@@ -50,11 +52,25 @@ interface Opened {
   readonly held?: number;
   /** How late the letterforms come, in ms. */
   readonly faces?: number;
+  /** How late the stop's view comes, in ms. */
+  readonly view?: number;
+  /** The files the host refuses, and how. */
+  readonly refused?: ReadonlyArray<
+    readonly [files: RegExp, refuse: (route: Route) => Promise<void>]
+  >;
 }
 
 /** Opens a page, runs `check` on it, and holds it to no error of its own. */
 const opened = async (
-  { path, size = WIDTHS[2], reducedMotion = 'no-preference', held = 0, faces = 0 }: Opened,
+  {
+    path,
+    size = WIDTHS[2],
+    reducedMotion = 'no-preference',
+    held = 0,
+    faces = 0,
+    view = 0,
+    refused = [],
+  }: Opened,
   check: (page: Page) => Promise<void>,
 ) => {
   const context = await browser.newContext({ viewport: size, reducedMotion });
@@ -64,13 +80,24 @@ const opened = async (
   for (const [late, by] of [
     [/\/stop-the-seven-times-[^/]*\.json/, held],
     [/\.woff2$/, faces],
+    [VIEW, view],
   ] as const)
     await page.route(late, async (route) => {
+      if (by === 0) return route.continue();
       const asked = await page.evaluate(() => performance.now());
       await page.waitForFunction((at) => performance.now() >= at, asked + by);
       await route.continue();
     });
-  await page.goto(new URL(path, server.url).href);
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelectorAll('.story, .scene').length > 0)
+        document.documentElement.dataset['opened'] = 'the opening';
+    }).observe(document, { childList: true, subtree: true });
+  });
+  for (const [files, refuse] of refused) await page.route(files, refuse);
+  await page.goto(new URL(path, server.url).href, {
+    waitUntil: (['load', 'commit'] as const)[Number(view > 0)],
+  });
   await check(page);
   expect(errors).toEqual([]);
   await page.unrouteAll({ behavior: 'ignoreErrors' });
@@ -131,6 +158,129 @@ describe('a link into a stop', () => {
         expect(await page.locator('[data-stop]').count()).toBe(0);
       });
   });
+});
+
+/** What stands in the page while the stop's view is not here: its words, and whether they are seen on the stop's ground. */
+const waiting = (page: Page) =>
+  page.evaluate(() => {
+    const note = document.querySelector('.stop > .source-note');
+    return {
+      said: note?.textContent ?? '',
+      seen: note?.checkVisibility({ opacityProperty: true }) ?? false,
+      opening: document.querySelectorAll('.story, .scene').length,
+      ground: getComputedStyle(document.querySelector('.stop') ?? document.body).backgroundColor,
+    };
+  });
+const WAITS = { seen: true, opening: 0, ground: 'rgb(255, 255, 255)' } as const;
+const COMING = { ...WAITS, said: 'Fetching the stop…' } as const;
+const FAILED = { ...WAITS, said: 'The stop did not load.' } as const;
+
+/** The stop opened from within the page, as a link to it or Forward opens it. */
+const followed = (page: Page) =>
+  page.evaluate((href) => {
+    window.history.pushState({ key: 'followed' }, '', href);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: { key: 'followed' } }));
+  }, STOP);
+const tryAgain = (page: Page) => page.getByRole('button', { name: 'Try again' });
+
+describe('the view of a stop', () => {
+  test('is not asked for by a reader who opens none', () =>
+    opened({ path: '/' }, async (page) => {
+      await page.waitForSelector('.story');
+      expect(await page.locator('html').getAttribute('data-opened')).toBe('the opening');
+      await page.waitForLoadState('networkidle');
+      const asked = await page.evaluate(() =>
+        performance.getEntriesByType('resource').map((entry) => entry.name),
+      );
+      expect(asked.length).toBeGreaterThan(0);
+      expect(asked.filter((name) => /\/stop-|Archivo|Literata/.test(name))).toEqual([]);
+      const coming = page.waitForRequest(VIEW);
+      await followed(page);
+      await coming;
+      await atRest(page);
+      expect(await focused(page)).toBe('Seven times over');
+      await page.goBack();
+      await page.waitForSelector('.story');
+      expect(await page.title()).toStartWith('How long?');
+      await page.goForward();
+      await atRest(page);
+      expect(await page.title()).toBe('The seven times, stop 4 of 20');
+    }));
+
+  for (const size of WIDTHS)
+    test(`half a second late at ${String(size.width)}, is waited for on the stop's own ground, never on the opening`, () =>
+      opened({ path: `${STOP}#${SECTION}`, size, view: HELD }, async (page) => {
+        await page.waitForSelector('.stop > .source-note');
+        expect(await waiting(page)).toEqual(COMING);
+        expect(await page.locator('main').getAttribute('aria-busy')).toBe('true');
+        await atRest(page);
+        await expectAtTop(page, SECTION);
+        expect(await page.title()).toBe('The seven times, stop 4 of 20');
+        expect(await page.locator('html').getAttribute('data-opened')).toBeNull();
+      }));
+
+  test('late, has the reader at the headline, or where he is if he moved', async () => {
+    for (const [moves, at] of [
+      [false, 'Seven times over'],
+      [true, ''],
+    ] as const)
+      await opened({ path: STOP, view: HELD }, async (page) => {
+        await page.waitForSelector('.stop > .source-note');
+        if (moves) await page.keyboard.press('ArrowDown');
+        await atRest(page);
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+        expect(
+          await page.evaluate(() => document.activeElement?.closest('h1')?.textContent ?? ''),
+        ).toBe(at);
+      });
+  });
+
+  for (const [how, refuse] of [
+    ['not found', (route: Route) => route.fulfill({ status: 404, body: 'Not found' })],
+    ['cut off', (route: Route) => route.abort()],
+  ] as const)
+    for (const part of ['js', 'css'] as const)
+      test(`says so when its ${part} is ${how}, and a press of Try again brings it`, () => {
+        const refused = new RegExp(`/stop-view-[^/]*\\.${part}$`);
+        return opened(
+          { path: `${STOP}#${SECTION}`, refused: [[refused, refuse]] },
+          async (page) => {
+            await tryAgain(page).waitFor();
+            expect(await waiting(page)).toEqual(FAILED);
+            await page.waitForFunction(
+              (said) => document.querySelector('[role="status"]')?.textContent === said,
+              FAILED.said,
+            );
+            await tryAgain(page).click();
+            await page.waitForEvent('load');
+            await tryAgain(page).waitFor();
+            expect(await waiting(page)).toEqual(FAILED);
+            await page.unroute(refused);
+            await tryAgain(page).click();
+            await atRest(page);
+            await expectAtTop(page, SECTION);
+            expect(
+              await page.locator('h1').evaluate((el) => getComputedStyle(el).lineHeight),
+            ).not.toBe('normal');
+          },
+        );
+      });
+
+  test('followed to offline, keeps the reader in the page until the line is back', () =>
+    opened({ path: '/' }, async (page) => {
+      await page.waitForSelector('.story');
+      await page.context().setOffline(true);
+      await followed(page);
+      await tryAgain(page).waitFor();
+      await tryAgain(page).click();
+      await tryAgain(page).waitFor();
+      expect(await waiting(page)).toEqual(FAILED);
+      await page.context().setOffline(false);
+      await tryAgain(page).click();
+      await atRest(page);
+      expect(page.url()).toBe(new URL(STOP, server.url).href);
+      expect(await focused(page)).toBe('Seven times over');
+    }));
 });
 
 /** The block of the text nearest the top of the screen, and how far from it: where a reader is. */

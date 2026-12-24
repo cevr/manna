@@ -3,6 +3,8 @@ import { FetchHttpClient, HttpClient } from 'effect/http';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
 
+import type * as StopView from '../stops/stop-view.tsx';
+
 /** How long a file may send nothing before it is taken as not coming. */
 const SILENCE = Duration.seconds(30);
 
@@ -57,6 +59,41 @@ export const onDemand = <A>(
       ),
     ).pipe(Atom.keepAlive),
   );
+
+/**
+ * The page asked for once more, whole, once its host answers. A browser may keep a script that did
+ * not come as failed for the life of the page, and a page older than its host names scripts the host
+ * no longer has, so only a page opened again can have them.
+ */
+const reopened = Effect.suspend(() => fetchFile(document.baseURI, Option.some)).pipe(
+  Effect.andThen(Effect.sync(() => window.location.reload())),
+  Effect.andThen(Effect.never),
+);
+
+/** A script the opening leaves out, with its sheet, run when first read and kept; refreshing a failed one opens the page again. */
+const scriptOnDemand = <A>(name: string, load: () => Promise<A>): Fetched<A> => {
+  let failed = false;
+  return Atom.make(
+    Effect.suspend(() => {
+      if (failed) return reopened;
+      return Effect.tryPromise({ try: load, catch: () => FileMissing.make({ address: name }) });
+    }).pipe(
+      Effect.tapError((error) =>
+        Effect.sync(() => {
+          failed = true;
+        }).pipe(
+          Effect.andThen(Effect.logWarning(`script.fetch.failed name=${name} error=${error._tag}`)),
+        ),
+      ),
+      Effect.provide(FetchHttpClient.layer),
+    ),
+  ).pipe(Atom.keepAlive);
+};
+
+const loadStopView = () => import('../stops/stop-view.tsx');
+
+/** The view of a stop of the tour, which only a reader who opens one downloads. */
+export const stopView: Fetched<typeof StopView> = scriptOnDemand('stop', loadStopView);
 
 /** A thing the page shows from a file: on its way, here, or not come. */
 export type Arrival<A> =

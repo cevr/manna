@@ -1,25 +1,4 @@
-/* The tour's look, for whatever carries the class `look`: its faces, its colours in light and dark, and its measures. The chart is to take it from here. */
-@font-face {
-  font-family: 'Archivo';
-  src: url('/fonts/Archivo.woff2') format('woff2');
-  font-weight: 400 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Literata';
-  src: url('/fonts/Literata.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Literata';
-  src: url('/fonts/Literata-Italic.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: italic;
-  font-display: swap;
-}
-
+/* The tour's look, for whatever carries the class `look`: its colours in light and dark, its faces by name (faces.css serves them), and its measures. The chart is to take it from here. */
 .look {
   --look-ground: #ffffff;
   --look-ink: #121212;

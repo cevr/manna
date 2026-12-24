@@ -16,7 +16,9 @@ const DRAWN = 'records/drawn.ts';
 /** The one module of the page that may name a body's type or the files they come in. */
 const LOADS_BODIES = 'page/bodies-browser.ts';
 
-const IMPORTS = /(?:from|import)\s*\(?\s*'(\.[^'?]+)'/g;
+const IMPORTS = /(?:from|import)\s*'(\.[^'?]+)'/g;
+/** An import run when it is called: a script of its own, which the opening does not carry. */
+const LATER = /import\(\s*'([^']+)'/g;
 const TYPE_IMPORTS = /import type [^;]*?;|export type \{[^;]*?;/g;
 
 const importsOf = (file: string, text: string) =>
@@ -45,11 +47,15 @@ describe('what the opening script reaches', () => {
       'records/drawn.ts',
       'schema.ts',
       'sources.ts',
-      'stops/arrive.ts',
-      'stops/stop-view.tsx',
-      'stops/words.ts',
     ]);
     expect(reached.size).toBeGreaterThan(30);
+  });
+
+  test('leaves the view of a stop to a script of its own, and nothing else', () => {
+    const later = [...reached].flatMap(([name, text]) =>
+      [...text.matchAll(LATER)].map((match) => `${name} ${match[1] ?? ''}`),
+    );
+    expect(later).toEqual(['page/loader.ts ../stops/stop-view.tsx']);
   });
 
   test('names a body only through the loader', () => {

@@ -11,10 +11,9 @@ import { createEffect, createMemo, createSignal, onSettled, untrack } from 'soli
 import scanUrl from '../../sources/charts/1843.jpg?url';
 import type { DrawnStep } from '../records/drawn-types.ts';
 import type { Box } from '../schema.ts';
-import { Stop } from '../stops/stop-view.tsx';
 import { Actor } from './actor.tsx';
 import { Awaited, busyOf } from './arriving.tsx';
-import { hasStop, journeyWords, type Block, type Calc, type Words } from './bodies-browser.ts';
+import { journeyWords, type Block, type Calc, type Words } from './bodies-browser.ts';
 import type { View as Axis } from './layout.ts';
 import { arrivalOf, arrived, type Arrival } from './loader.ts';
 import { drawThread, mountLeaders, type Leaders } from './leaders.ts';
@@ -34,6 +33,7 @@ import {
 import { Awaiting1850, Redrawn1850 } from './redrawn.tsx';
 import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from './sheet.ts';
 import { mountStage, type Focus, type Stage } from './stage.ts';
+import { hasStop, StopOpening } from './stop-opening.tsx';
 import { roam } from './table.ts';
 import { CREATION, END } from './time.ts';
 import {
@@ -168,7 +168,7 @@ export const App = () => {
         </Show>
       }
     >
-      {(id) => <Stop stop={id} />}
+      {(id) => <StopOpening stop={id} />}
     </Show>
   );
 };
