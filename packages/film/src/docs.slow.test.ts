@@ -392,7 +392,7 @@ const declares = (text: string, symbol: string, file = 'code.ts') =>
 /** A package's name (`@manna/url-state`), written as a path: no file of this tree. */
 const PACKAGE_NAME = /^@[\w-]+\/[\w.-]+/;
 
-/** The directories the repo's root `.gitignore` names (`tmp/`, `**\/test-results/`): output, never in the tree. */
+/** The directories a `.gitignore` names at any depth (`tmp/`, `**\/test-results/`): output, never in the tree. */
 const ignoredDirectories = (gitignore: string): ReadonlySet<string> =>
   new Set(
     gitignore
@@ -404,6 +404,15 @@ const ignoredDirectories = (gitignore: string): ReadonlySet<string> =>
           .replace(/\/$/, ''),
       )
       .filter((line) => /^[\w.-]+$/.test(line)),
+  );
+
+/** The directories a `.gitignore` names in its own folder alone (`/.one/`). */
+const ignoredBeside = (gitignore: string): ReadonlySet<string> =>
+  ignoredDirectories(
+    gitignore
+      .split('\n')
+      .flatMap((line) => [line.trim()].filter((l) => l.startsWith('/')).map((l) => l.slice(1)))
+      .join('\n'),
   );
 
 /**
@@ -1072,8 +1081,9 @@ const keepWords = (cache: string, written: typeof WrittenCache.Type) =>
 /**
  * The names the repo's code writes (`Code.written`, `wordsOf`): the root's
  * own code and config, and each workspace's config and the code of its
- * tree, past installed packages and the directories the root's
- * `.gitignore` names. Each file's names are kept between runs
+ * tree, past installed packages and the directories the `.gitignore` of the
+ * root, or of a folder on the way, names (an app's own `.one/` holds a
+ * platform's whole declarations). Each file's names are kept between runs
  * (`WRITTEN_CACHE`) by the hash of its text, so a file read before and
  * unchanged since is not parsed again.
  */
@@ -1083,22 +1093,32 @@ const writtenIn = Effect.fn('test.docs.writtenIn')(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const ignored = ignoredDirectories(yield* fs.readFileString(path.join(root, '.gitignore')));
+  const rootIgnored = ignoredDirectories(yield* fs.readFileString(path.join(root, '.gitignore')));
   const self = path.relative(root, import.meta.path);
-  /** A directory's files `Code.written` reads; at its `top`, its config too, and under it only when `deep`. */
+  /** A directory's files `Code.written` reads, past what `above` and its own `.gitignore` name; at its `top`, its config too, and under it only when `deep`. */
   const filesIn = (
     dir: string,
     top: boolean,
     deep: boolean,
+    above: ReadonlySet<string> = rootIgnored,
   ): Effect.Effect<ReadonlyArray<string>, PlatformError> =>
-    Effect.flatMap(fs.readDirectory(path.join(root, dir)), (names) =>
-      Effect.map(
+    Effect.gen(function* () {
+      const names = yield* fs.readDirectory(path.join(root, dir));
+      const own = yield* Effect.forEach(
+        names.filter((name) => name === '.gitignore'),
+        (name) => fs.readFileString(path.join(root, dir, name)),
+      );
+      const ignored = new Set([...above, ...own.flatMap((text) => [...ignoredDirectories(text)])]);
+      const beside = new Set(own.flatMap((text) => [...ignoredBeside(text)]));
+      return yield* Effect.map(
         Effect.forEach(
-          names.filter((name) => name !== 'node_modules' && !ignored.has(name)),
+          names.filter(
+            (name) => name !== 'node_modules' && !ignored.has(name) && !beside.has(name),
+          ),
           (name) =>
             Effect.flatMap(fs.stat(path.join(root, dir, name)), (info) => {
               const at = path.join(dir, name);
-              if (info.type === 'Directory' && deep) return filesIn(at, false, deep);
+              if (info.type === 'Directory' && deep) return filesIn(at, false, deep, ignored);
               const read =
                 info.type !== 'Directory' &&
                 at !== self &&
@@ -1113,8 +1133,8 @@ const writtenIn = Effect.fn('test.docs.writtenIn')(function* (
           { concurrency: WALK },
         ),
         (each) => each.flat(),
-      ),
-    );
+      );
+    });
   const files = [
     ...(yield* filesIn('', true, false)),
     ...(yield* Effect.forEach(workspaces, (dir) => filesIn(dir, true, true))).flat(),
@@ -2309,6 +2329,32 @@ describe('the docs', () => {
         expect(again).toEqual(expect.arrayContaining(['plantedName', 'nameAfter']));
         expect(again).not.toContain('nameBefore');
         expect(again).not.toContain('keptName');
+      }).pipe(Effect.scoped),
+  );
+
+  it.effect.layer(BunServices.layer)(
+    "read no name from the output an app's own .gitignore names, there or at any depth, and still read the sources beside it",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: 'docs-written-' });
+        const write = (file: string, text: string) =>
+          Effect.andThen(
+            fs.makeDirectory(path.dirname(path.join(root, file)), { recursive: true }),
+            fs.writeFileString(path.join(root, file), text),
+          );
+        yield* write('.gitignore', 'tmp/\n');
+        yield* write('bun.lock', '{}');
+        yield* write('apps/a/.gitignore', '/.one/\ngen\n');
+        yield* write('apps/a/.one/types.ts', 'export const besideName = 1;\n');
+        yield* write('apps/a/src/gen/x.ts', 'export const belowName = 1;\n');
+        yield* write('apps/a/src/.one/x.ts', 'export const deeperName = 1;\n');
+        yield* write('apps/b/gen/x.ts', 'export const otherAppName = 1;\n');
+        const names = yield* writtenIn(root, ['apps/a', 'apps/b']);
+        expect(
+          ['besideName', 'belowName', 'deeperName', 'otherAppName'].filter((n) => names.has(n)),
+        ).toEqual(['deeperName', 'otherAppName']);
       }).pipe(Effect.scoped),
   );
 
