@@ -12,14 +12,17 @@ import { Mutant } from './suite.ts';
 const text = <E>(stream: Stream.Stream<Uint8Array, E>) =>
   Stream.mkString(Stream.decodeText(stream));
 
-/** The output with the first two members of its first JSON object swapped: on
- *  one line, or as two adjacent indented lines. */
+/** The output with the first two members of its first JSON object that
+ *  opens with two plain values swapped: on one line, or as two adjacent
+ *  indented lines. */
 const reordered = (out: string): string => {
-  const compact = /\{("[^"]*":"[^"]*"),("[^"]*":"[^"]*")/;
+  const scalar = /"(?:[^"\\]|\\.)*"|-?\d[\d.eE+-]*|true|false|null/.source;
+  const member = `"[^"]*":(?:${scalar})`;
+  const compact = new RegExp(`\\{(${member}),(${member})(?=[,}])`);
   if (compact.test(out)) return out.replace(compact, '{$2,$1');
   const lines = out.split('\n');
-  const member = /^\s+"[^"]+": .*,$/;
-  const at = lines.findIndex((line, i) => member.test(line) && member.test(lines[i + 1] ?? ''));
+  const indented = /^\s+"[^"]+": .*,$/;
+  const at = lines.findIndex((line, i) => indented.test(line) && indented.test(lines[i + 1] ?? ''));
   if (at < 0) return out;
   return [...lines.slice(0, at), ...lines.slice(at, at + 2).reverse(), ...lines.slice(at + 2)].join(
     '\n',
