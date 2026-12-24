@@ -1,14 +1,37 @@
-import { Effect } from 'effect';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Effect, FileSystem } from 'effect';
 import { describe, it } from 'effect-bun-test';
 import { openTab, respond, servePaths } from '../../../src/lab/fixtures/browsers.ts';
 import { evaluates } from '../../../src/lab/fixtures/settled.ts';
 import { PHONE_HIT, undersizedTargets } from '../../../src/lab/fixtures/touch-targets.ts';
 
-/** What the measure answers on a phone-wide page whose body is `body`, within `within` when given. */
+/** The words' face, the film's own: its advance is 0.6 of its size on every host. */
+const MONO = '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2';
+
+/** `MONO`'s file, as the fixture's server answers it. */
+const monoFile = FileSystem.FileSystem.use((fs) =>
+  fs.readFile(Bun.resolveSync(MONO, import.meta.dir)),
+).pipe(
+  Effect.map((bytes) => respond(bytes, 'font/woff2')),
+  Effect.orDie,
+  Effect.provide(BunServices.layer),
+);
+
+/** Each face the page declares, asked for: how it stands. */
+const FACES = `[...document.fonts].map((face) => (face.load(), face.status))`;
+
+/**
+ * What the measure answers on a phone-wide page whose body is `body`, within
+ * `within` when given. Its words are set in `MONO`, eight pixels a
+ * character: a whole number, so a browser that rounds each glyph's advance
+ * and one that does not lay a word out as wide; its box is as tall as its
+ * line, sixteen.
+ */
 const offenders = (body: string, want: ReadonlyArray<string>, within?: string) =>
   Effect.gen(function* () {
     const html = `<!doctype html><html><head><style>
-      body { margin: 0; font: 13px/16px monospace; }
+      @font-face { font-family: 'Geist Mono'; src: url(/mono.woff2) format('woff2'); font-weight: 100 900; ascent-override: 90%; descent-override: 30%; line-gap-override: 0%; }
+      body { margin: 0; font: calc(8px / 0.6)/16px 'Geist Mono'; }
       button { all: unset; display: block; box-sizing: border-box; background: #ccc; }
       .at { position: absolute; }
     </style></head><body>${body}</body></html>`;
@@ -18,9 +41,13 @@ const offenders = (body: string, want: ReadonlyArray<string>, within?: string) =
       microphone: false,
       init: [],
       assets: [],
-      serve: servePaths({ '/': respond(html, 'text/html') }),
+      serve: servePaths({
+        '/': respond(html, 'text/html'),
+        '/mono.woff2': yield* monoFile,
+      }),
     });
     yield* tab.goto('/');
+    yield* evaluates(tab, FACES, ['loaded']);
     yield* evaluates(tab, undersizedTargets(PHONE_HIT, within), want);
   }).pipe(Effect.scoped);
 

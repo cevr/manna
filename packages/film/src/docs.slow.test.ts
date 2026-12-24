@@ -5,7 +5,7 @@ import type { PlatformError } from 'effect/PlatformError';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 import { JSONC, TOML } from 'bun';
-import { type Node, type Program, Visitor, parseSync } from 'oxc-parser';
+import { type CallExpression, type Node, type Program, Visitor, parseSync } from 'oxc-parser';
 import { LabHttpApi, pageAt } from './core/api.ts';
 import { declares as declaresRoute, routesOf } from './core/testing.ts';
 import { fieldsOf } from './tools/lab-fields.ts';
@@ -392,7 +392,7 @@ const declares = (text: string, symbol: string, file = 'code.ts') =>
 /** A package's name (`@manna/url-state`), written as a path: no file of this tree. */
 const PACKAGE_NAME = /^@[\w-]+\/[\w.-]+/;
 
-/** The directories the repo's root `.gitignore` names (`tmp/`, `**\/test-results/`): output, never in the tree. */
+/** The directories a `.gitignore` names at any depth (`tmp/`, `**\/test-results/`): output, never in the tree. */
 const ignoredDirectories = (gitignore: string): ReadonlySet<string> =>
   new Set(
     gitignore
@@ -404,6 +404,15 @@ const ignoredDirectories = (gitignore: string): ReadonlySet<string> =>
           .replace(/\/$/, ''),
       )
       .filter((line) => /^[\w.-]+$/.test(line)),
+  );
+
+/** The directories a `.gitignore` names in its own folder alone (`/.one/`). */
+const ignoredBeside = (gitignore: string): ReadonlySet<string> =>
+  ignoredDirectories(
+    gitignore
+      .split('\n')
+      .flatMap((line) => [line.trim()].filter((l) => l.startsWith('/')).map((l) => l.slice(1)))
+      .join('\n'),
   );
 
 /**
@@ -924,6 +933,29 @@ const ONE_NAME = /^[A-Za-z_$][\w$]*$/;
 /** The calls whose first argument is a test's title (`describe('loadRigs', …)`, `it.effect.layer(l)('…')`). */
 const TEST_RUNNERS: ReadonlySet<string> = new Set(['describe', 'it', 'test', 'bench']);
 
+/** The calls that send a DevTools protocol method by its name (`tools/chrome.ts`: `send('Page.reload')`). */
+const PROTOCOL_SENDERS: ReadonlySet<string> = new Set(['send', 'sendOn', 'cdp']);
+
+/** A protocol method as its senders write it: its domain, a dot, its name. */
+const PROTOCOL_METHOD = /^[A-Z][A-Za-z]*\.[a-z][A-Za-z]*$/;
+
+/** The name a call calls: `cdp` for `view.cdp(…)`, `send` for `send(…)`. */
+const calledName = (callee: Node): string => {
+  if (callee.type === 'MemberExpression') return calledName(callee.property);
+  if (callee.type === 'Identifier') return callee.name;
+  return '';
+};
+
+/** The words of each protocol method `call` sends (`Page.reload`: `Page`, `reload`); none for another call. */
+const protocolWords = (call: CallExpression): ReadonlyArray<string> => {
+  if (!PROTOCOL_SENDERS.has(calledName(call.callee))) return [];
+  return call.arguments.flatMap((arg) => {
+    if (arg.type !== 'Literal' || !Predicate.isString(arg.value)) return [];
+    if (!PROTOCOL_METHOD.test(arg.value)) return [];
+    return arg.value.split('.');
+  });
+};
+
 /** The name a call's callee starts from: `it` for `it.effect.layer(l)`. */
 const calleeRoot = (node: Node): string => {
   if (node.type === 'MemberExpression') return calleeRoot(node.object);
@@ -957,8 +989,9 @@ const pathWords = (source: Option.Option<Node>): ReadonlyArray<string> =>
  * The names a file writes as an editor's rename reads them, by the parser.
  * Code (`.ts`, `.tsx`): each identifier (a binding, a reference, a member, a
  * key, a JSX tag), the words of each module path it imports or exports
- * from, and each string that is one name (a tag, an env key), unless it is a
- * test's title. A comment, a sentence in a string or a template, and a
+ * from, the words of each protocol method it sends (`protocolWords`), and
+ * each string that is one name (a tag, an env key), unless it is a test's
+ * title. A comment, a sentence in a string or a template, and a
  * title are prose: a rename leaves them as they were, so they keep no name.
  * JSON: its keys and the values that are one name. TOML: its keys.
  */
@@ -977,6 +1010,7 @@ const wordsOf = (file: string, text: string): ReadonlyArray<string> => {
       if (Predicate.isString(node.value)) strings.push({ at: node.start, value: node.value });
     },
     CallExpression: (node) => {
+      words.push(...protocolWords(node));
       if (TEST_RUNNERS.has(calleeRoot(node.callee)))
         node.arguments.slice(0, 1).forEach((title) => titles.add(title.start));
     },
@@ -1047,8 +1081,9 @@ const keepWords = (cache: string, written: typeof WrittenCache.Type) =>
 /**
  * The names the repo's code writes (`Code.written`, `wordsOf`): the root's
  * own code and config, and each workspace's config and the code of its
- * tree, past installed packages and the directories the root's
- * `.gitignore` names. Each file's names are kept between runs
+ * tree, past installed packages and the directories the `.gitignore` of the
+ * root, or of a folder on the way, names (an app's own `.one/` holds a
+ * platform's whole declarations). Each file's names are kept between runs
  * (`WRITTEN_CACHE`) by the hash of its text, so a file read before and
  * unchanged since is not parsed again.
  */
@@ -1058,22 +1093,32 @@ const writtenIn = Effect.fn('test.docs.writtenIn')(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const ignored = ignoredDirectories(yield* fs.readFileString(path.join(root, '.gitignore')));
+  const rootIgnored = ignoredDirectories(yield* fs.readFileString(path.join(root, '.gitignore')));
   const self = path.relative(root, import.meta.path);
-  /** A directory's files `Code.written` reads; at its `top`, its config too, and under it only when `deep`. */
+  /** A directory's files `Code.written` reads, past what `above` and its own `.gitignore` name; at its `top`, its config too, and under it only when `deep`. */
   const filesIn = (
     dir: string,
     top: boolean,
     deep: boolean,
+    above: ReadonlySet<string> = rootIgnored,
   ): Effect.Effect<ReadonlyArray<string>, PlatformError> =>
-    Effect.flatMap(fs.readDirectory(path.join(root, dir)), (names) =>
-      Effect.map(
+    Effect.gen(function* () {
+      const names = yield* fs.readDirectory(path.join(root, dir));
+      const own = yield* Effect.forEach(
+        names.filter((name) => name === '.gitignore'),
+        (name) => fs.readFileString(path.join(root, dir, name)),
+      );
+      const ignored = new Set([...above, ...own.flatMap((text) => [...ignoredDirectories(text)])]);
+      const beside = new Set(own.flatMap((text) => [...ignoredBeside(text)]));
+      return yield* Effect.map(
         Effect.forEach(
-          names.filter((name) => name !== 'node_modules' && !ignored.has(name)),
+          names.filter(
+            (name) => name !== 'node_modules' && !ignored.has(name) && !beside.has(name),
+          ),
           (name) =>
             Effect.flatMap(fs.stat(path.join(root, dir, name)), (info) => {
               const at = path.join(dir, name);
-              if (info.type === 'Directory' && deep) return filesIn(at, false, deep);
+              if (info.type === 'Directory' && deep) return filesIn(at, false, deep, ignored);
               const read =
                 info.type !== 'Directory' &&
                 at !== self &&
@@ -1088,8 +1133,8 @@ const writtenIn = Effect.fn('test.docs.writtenIn')(function* (
           { concurrency: WALK },
         ),
         (each) => each.flat(),
-      ),
-    );
+      );
+    });
   const files = [
     ...(yield* filesIn('', true, false)),
     ...(yield* Effect.forEach(workspaces, (dir) => filesIn(dir, true, true))).flat(),
@@ -1385,12 +1430,10 @@ const ROOT = Effect.map(Path.Path, (path) => path.join(import.meta.dir, '..', '.
 /** Every doc the test reads, listed as the file loads: a test each. */
 const PLACES = docPlaces(`${import.meta.dir}/../../..`);
 
-const codeRead = Effect.runPromiseExit(
+// oxlint-disable-next-line effect/noAsyncFunction -- the repo's code as the docs name it, read once for every doc's test as the file loads, so no case's time limit holds its cost
+const repoCode = await Effect.runPromiseExit(
   Effect.flatMap(ROOT, readCode).pipe(Effect.provide(BunServices.layer)),
 );
-
-/** The repo's code as the docs name it, read once (`readCode`). */
-const repoCode = Effect.flatten(Effect.promise(() => codeRead));
 
 const TOKENS_CSS = 'packages/film/src/player/tokens.css';
 
@@ -2180,6 +2223,8 @@ describe('the docs', () => {
         '// commentGone',
         '/* blockGone */',
         'const obj = { keyWord: 1 };',
+        "view.cdp('Domain.memberWord'); sendOn(wire, 'Domain.sentWord', { a });",
+        "Effect.fn('Service.spanGone')(a); send('a sentence naming Domain.sentenceGone');",
         'class K { #privateWord = 1; }',
       ].join('\n');
       const written = new Set([
@@ -2194,13 +2239,14 @@ describe('the docs', () => {
       expect(
         [
           ...['a', 'pathWord', 'exportWord', 'tag', 'TagWord', 'keyWord', 'privateWord'],
+          ...['memberWord', 'sentWord'],
           ...['PanelWord', 'jsPluginsWord', 'ValueWord', 'laterKey', 'test', 'concurrentTestGlob'],
         ].filter((name) => !written.has(name)),
       ).toEqual([]);
       expect(
         [
           ...['titleGone', 'layeredTitleGone', 'proseGone', 'templateGone', 'commentGone'],
-          ...['blockGone', 'tomlCommentGone'],
+          ...['blockGone', 'tomlCommentGone', 'spanGone', 'sentenceGone'],
         ].filter((name) => written.has(name)),
       ).toEqual([]);
       const known = new Set(['drawRig', 'loadRigs', 'KNOBS', 'drawImage', 'RiveEngine']);
@@ -2281,6 +2327,32 @@ describe('the docs', () => {
         expect(again).toEqual(expect.arrayContaining(['plantedName', 'nameAfter']));
         expect(again).not.toContain('nameBefore');
         expect(again).not.toContain('keptName');
+      }).pipe(Effect.scoped),
+  );
+
+  it.effect.layer(BunServices.layer)(
+    "read no name from the output an app's own .gitignore names, there or at any depth, and still read the sources beside it",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: 'docs-written-' });
+        const write = (file: string, text: string) =>
+          Effect.andThen(
+            fs.makeDirectory(path.dirname(path.join(root, file)), { recursive: true }),
+            fs.writeFileString(path.join(root, file), text),
+          );
+        yield* write('.gitignore', 'tmp/\n');
+        yield* write('bun.lock', '{}');
+        yield* write('apps/a/.gitignore', '/.one/\ngen\n');
+        yield* write('apps/a/.one/types.ts', 'export const besideName = 1;\n');
+        yield* write('apps/a/src/gen/x.ts', 'export const belowName = 1;\n');
+        yield* write('apps/a/src/.one/x.ts', 'export const deeperName = 1;\n');
+        yield* write('apps/b/gen/x.ts', 'export const otherAppName = 1;\n');
+        const names = yield* writtenIn(root, ['apps/a', 'apps/b']);
+        expect(
+          ['besideName', 'belowName', 'deeperName', 'otherAppName'].filter((n) => names.has(n)),
+        ).toEqual(['deeperName', 'otherAppName']);
       }).pipe(Effect.scoped),
   );
 

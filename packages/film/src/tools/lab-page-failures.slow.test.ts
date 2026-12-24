@@ -10,6 +10,7 @@ import {
   Option,
   Path,
   Ref,
+  Schedule,
 } from 'effect';
 import { LONGEST_WAIT } from '../core/wait.ts';
 import { PageBundler } from './lab-page.ts';
@@ -131,6 +132,66 @@ describe('a page that does not build', () => {
         expect([fixed.status, buildOf(fixed.text)]).toEqual([200, heard.build]);
       }).pipe(Effect.scoped, Effect.provide(Platform)),
   );
+
+  for (const { state, imported } of [
+    { state: 'a good build', imported: './render.ts' },
+    { state: 'a failed build', imported: './made/missing.ts' },
+  ])
+    it.live(
+      `after ${state}, 60 writes over 3 s into each folder of output under the app reload no page, and the save of what the page imports then does`,
+      () =>
+        Effect.gen(function* () {
+          const { spec, write } = yield* appFolderWith({
+            'package.json': '{}',
+            'src/ask.server.tsx': "export const rendered = () => 'served';\n",
+            'src/p.ts': `import '${imported}';\n`,
+          });
+          const fs = yield* FileSystem.FileSystem;
+          const path = yield* Path.Path;
+          const dir = path.dirname(spec.pages.ask);
+          const outputs = ['node_modules/k', 'out/f', 'src/dist'];
+          for (const folder of outputs)
+            yield* fs.makeDirectory(path.join(dir, folder), { recursive: true });
+          const { page, ask } = yield* served(spec, PageBundler.layer);
+          const loads = yield* Ref.make<ReadonlyArray<number>>([]);
+          const load = Effect.gen(function* () {
+            const { status, text } = yield* ask('/asks/a1');
+            yield* Ref.update(loads, (all) => [...all, status]);
+            return buildOf(text);
+          });
+          const opened = yield* Deferred.make<number>();
+          const client = yield* Effect.forkChild(
+            Effect.gen(function* () {
+              let since = yield* load;
+              yield* Deferred.succeed(opened, since);
+              while (true) {
+                const heard = yield* page.wait(
+                  { since, server: Option.none(), film: Option.none() },
+                  '5 seconds',
+                );
+                if (heard.build > since) since = yield* load;
+              }
+            }),
+          );
+          yield* Deferred.await(opened);
+          const written = yield* Ref.make(0);
+          yield* Effect.gen(function* () {
+            const n = yield* Ref.updateAndGet(written, (count) => count + 1);
+            for (const folder of outputs) yield* write(`${folder}/${n}.js`, String(n));
+          }).pipe(Effect.repeat({ times: 59, schedule: Schedule.spaced('50 millis') }));
+          expect(yield* Ref.get(loads)).toHaveLength(1);
+          yield* fs.makeDirectory(path.join(dir, 'src', 'made'), { recursive: true });
+          yield* write(path.join('src', imported), "console.log('saved');\n");
+          yield* Ref.get(loads).pipe(
+            Effect.repeat({
+              until: (all) => all.length > 1 && all.at(-1) === 200,
+              schedule: Schedule.spaced('20 millis'),
+            }),
+          );
+          expect(yield* Ref.get(loads)).toHaveLength(2);
+          yield* Fiber.interrupt(client);
+        }).pipe(Effect.scoped, Effect.provide(Platform)),
+    );
 
   it.live(
     'a failed page whose next build would build, with no save to hear, is woken by its wait building again',
