@@ -21,10 +21,17 @@ func words(text string) string needs go.Foreign {
 // in square brackets is the quoter's own: the pieces around it are looked for,
 // one after the other.
 func Appears(source string, quote string) bool needs go.Foreign {
-	let mut rest = words(source)
+	let mut wanted = []string{}
+	for piece in pieces(quote) { wanted = wanted.Append(words(piece)) }
+	inOrder(words(source), wanted)
+}
+
+// inOrder reports whether a text holds each piece, one after the other. Pieces
+// without words are passed over, and a quotation of none is in no text.
+func inOrder(text string, pieces []string) bool {
+	let mut rest = text
 	let mut any = false
-	for piece in pieces(quote) {
-		let wanted = words(piece)
+	for wanted in pieces {
 		if wanted == "" { continue }
 		let at = strings.Index(rest, wanted)
 		if at < 0 { return false }
