@@ -157,7 +157,8 @@ describe('stage sources', () => {
           RENDER_PAGE,
         ]),
       );
-      expect(yield* stateAfter([`${film}/rigs/cast.ts`])).toEqual(['stale']);
+      for (const file of [RENDER_PAGE, player('cast.ts'), `${film}/rigs/cast.ts`])
+        expect({ file, states: yield* stateAfter([file]) }).toEqual({ file, states: ['stale'] });
     }).pipe(
       Effect.scoped,
       Effect.provide(ContentStore.layer.pipe(Layer.provideMerge([local, memoryLocks]))),
