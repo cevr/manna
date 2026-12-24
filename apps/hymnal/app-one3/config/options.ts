@@ -34,12 +34,20 @@ const projectReact = Object.fromEntries(
   ['react', 'react-dom', 'react-dom/client', 'react-dom/server.edge'].map((name) => [name, name]),
 );
 
-/** The app's home-screen name and its bundle id, and the `one` command that builds it (`dev`, `build`). */
+/** The app's home-screen name and its bundle id, and the arguments of the `one` process that builds it. */
 export interface AppBuild {
   readonly name: string;
   readonly bundleId: string;
-  readonly command: string;
+  readonly argv: ReadonlyArray<string>;
 }
+
+/**
+ * Whether One's process, by its arguments, is the dev server. One takes its
+ * command first, after the runtime and its own path, and refuses a flag before
+ * it. `NODE_ENV` cannot tell: One's binary writes it into `one.config.ts` as
+ * `development` when it was unset, for a build as for the dev server.
+ */
+const isDevServer = (argv: ReadonlyArray<string>) => argv[2] === 'dev';
 
 /**
  * Every option One builds the app with, for what `one.config.ts` reads from
@@ -48,7 +56,7 @@ export interface AppBuild {
  * Only the dev server gets the browser's `.js` resolver: given to `one build`
  * it makes a random crash of One's more frequent, and that build needs none.
  */
-export const oneOptions = ({ name, bundleId, command }: AppBuild): OneProjectOptions => ({
+export const oneOptions = ({ name, bundleId, argv }: AppBuild): OneProjectOptions => ({
   routesDirectory: 'routes',
   web: { defaultRenderMode: 'ssg' },
   config: { tsConfigPaths: true },
@@ -57,7 +65,7 @@ export const oneOptions = ({ name, bundleId, command }: AppBuild): OneProjectOpt
     native: replaced,
   },
   nativeCompiler: { plugins: [jsExtensionSources(jsExtensionDirs)] },
-  ...(command === 'dev' && { bun: { plugins: [jsExtensionBrowserSources(jsExtensionDirs)] } }),
+  ...(isDevServer(argv) && { bun: { plugins: [jsExtensionBrowserSources(jsExtensionDirs)] } }),
   app: { name, scheme: 'hymnal' },
   native: {
     reactNative: false,

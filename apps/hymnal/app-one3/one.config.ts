@@ -9,12 +9,10 @@ ensureHymnalData();
  * The app's home-screen name and bundle id: `Hymnal`, what every build writes
  * (the simulator's `Hymnal.app` included), unless the phone's side-by-side
  * build (`scripts/device.ts`) passes its own beside the v2 hymnal.
- * `NODE_ENV` cannot tell the dev server from a build: One's binary writes the
- * variable into this file as it was when `one` started, and `development` when
- * it was unset, for either command.
+ * The arguments go whole: `config/options.ts` reads the `one` command from them.
  */
 export default oneOptions({
   name: process.env['HYMNAL_APP_NAME'] ?? 'Hymnal',
   bundleId: process.env['HYMNAL_BUNDLE_ID'] ?? 'im.cvr.hymnal.one3',
-  command: process.argv[2] ?? '',
+  argv: process.argv,
 });

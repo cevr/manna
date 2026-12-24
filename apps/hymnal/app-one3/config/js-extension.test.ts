@@ -9,8 +9,13 @@ import { join } from 'node:path';
 import { jsExtensionBrowserSources, jsExtensionSources } from './js-extension';
 import { oneOptions } from './options';
 
-const optionsOf = (command: string) =>
-  oneOptions({ name: 'Hymnal', bundleId: 'im.cvr.hymnal.one3', command });
+/** The options for the process One starts for `one <line>`: Bun's name, the binary's path, then the line. */
+const optionsOf = (line: string) =>
+  oneOptions({
+    name: 'Hymnal',
+    bundleId: 'im.cvr.hymnal.one3',
+    argv: ['bun', '/$bunfs/root/one-darwin-arm64', ...line.split(' ').filter(Boolean)],
+  });
 
 const config = optionsOf('build');
 
@@ -51,21 +56,34 @@ test('no platform aliases a relative import, which would reach every package in 
 const names = (plugins: ReadonlyArray<{ readonly name: string }> = []) =>
   plugins.map(({ name }) => name);
 
-test('a build gives the .js resolver to the native compiler alone, whatever command but dev runs it', () => {
-  for (const command of ['build', 'export', 'test', '']) {
-    const { nativeCompiler, bun } = optionsOf(command);
-    expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
-    expect(names(bun?.plugins)).toEqual([]);
-  }
+test.each([
+  'build',
+  'build --outdir .one/web',
+  'build --target ios-simulator',
+  'build --outdir dev',
+  'export',
+  'check',
+  'verify',
+  'generate',
+  'test',
+  'unheard-of',
+  '',
+])('`one %s` gives the .js resolver to the native compiler alone', (line) => {
+  const { nativeCompiler, bun } = optionsOf(line);
+  expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
+  expect(names(bun?.plugins)).toEqual([]);
 });
 
-test("the dev server gives the .js resolver to the browser's bundle too, and not to the server's", () => {
-  const { nativeCompiler, bun } = optionsOf('dev');
-  expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
-  expect(bun?.plugins?.map(({ name, target }) => `${name} ${target}`)).toEqual([
-    'js-extension-sources browser',
-  ]);
-});
+test.each(['dev', 'dev --port 0', 'dev --root build'])(
+  "`one %s` gives the .js resolver to the browser's bundle too, and not to the server's",
+  (line) => {
+    const { nativeCompiler, bun } = optionsOf(line);
+    expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
+    expect(bun?.plugins?.map(({ name, target }) => `${name} ${target}`)).toEqual([
+      'js-extension-sources browser',
+    ]);
+  },
+);
 
 it.live("in a browser bundle too, an import of ./model.js reaches the importer's own model", () =>
   Effect.gen(function* () {
