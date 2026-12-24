@@ -21,25 +21,27 @@ The EGW store keeps trees, not the HTML they came from. The script writes HTML f
 
 ## Time and memory
 
-`bun scripts/ergo-measure-egw.ts --stores=<scratch>/.bible`, 20 warm runs after 1 that is not counted. The load never fell below 8 in the 20 minutes the run waited for it, so the times are of a busy machine.
+`bun scripts/ergo-measure-egw.ts --stores=<scratch>/.bible`, 20 warm runs after 1 that is not counted. The run began when the load fell under 8; the load of the last two rows, 8.3, is partly the measurement's own.
 
 | Work                                               | Program                 | Time, ms: median and minimum | Peak memory, MB: median and minimum | Load |
 | -------------------------------------------------- | ----------------------- | ---------------------------- | ----------------------------------- | ---- |
-| one paragraph                                      | `bin/egw-text-original` | 39.3 and 29.5                | 31.5 and 29.7                       | 14.8 |
-| one paragraph                                      | `bin/egw-text`          | 4.1 and 2.8                  | 5.5 and 5.3                         | 14.8 |
-| the definition of each of Webster's 62,391 entries | `bin/egw-text-original` | 474.2 and 403.0              | 111.7 and 105.6                     | 14.8 |
-| the definition of each of Webster's 62,391 entries | `bin/egw-text`          | 270.0 and 251.8              | 58.6 and 57.5                       | 15.4 |
-| 100,000 EGW paragraphs                             | `bin/egw-text-original` | 834.1 and 760.6              | 170.9 and 144.7                     | 14.9 |
-| 100,000 EGW paragraphs                             | `bin/egw-text`          | 425.8 and 356.5              | 61.3 and 60.1                       | 16.1 |
+| one paragraph                                      | `bin/egw-text-original` | 29.5 and 28.6                | 31.4 and 31.3                       | 7.6  |
+| one paragraph                                      | `bin/egw-text`          | 2.5 and 2.2                  | 5.6 and 5.4                         | 7.6  |
+| the definition of each of Webster's 62,391 entries | `bin/egw-text-original` | 351.9 and 342.5              | 107.8 and 105.7                     | 7.6  |
+| the definition of each of Webster's 62,391 entries | `bin/egw-text`          | 219.4 and 217.5              | 57.8 and 57.2                       | 7.8  |
+| 100,000 EGW paragraphs                             | `bin/egw-text-original` | 607.7 and 593.9              | 158.6 and 143.0                     | 8.3  |
+| 100,000 EGW paragraphs                             | `bin/egw-text`          | 325.5 and 320.6              | 60.1 and 59.7                       | 8.3  |
 
 `bun scripts/ergo-measure-egw.ts --stores=<scratch>/.bible --whole --runs=3`, 3 runs, not 20, since each reads about 2 GB:
 
 | Work                             | Program                 | Time, ms: median and minimum | Peak memory, MB: median and minimum | Load |
 | -------------------------------- | ----------------------- | ---------------------------- | ----------------------------------- | ---- |
-| every paragraph of the EGW store | `bin/egw-text-original` | 24877.1 and 23357.6          | 282.3 and 273.1                     | 18.9 |
-| every paragraph of the EGW store | `bin/egw-text`          | 12570.4 and 12270.7          | 72.8 and 72.5                       | 17.4 |
+| every paragraph of the EGW store | `bin/egw-text-original` | 19370.3 and 17334.5          | 250.9 and 246.8                     | 6.5  |
+| every paragraph of the EGW store | `bin/egw-text`          | 12128.6 and 11574.1          | 73.8 and 71.1                       | 9.3  |
 
-At the median of the whole store TypeScript reads 121,000 paragraphs a second and Ergo 240,000, in about a quarter of the memory (3,018,806 paragraphs over the times above). Load is the 1-minute load average as each row's runs began.
+Here too the run began under 8, and the second row's load is partly the first row's work.
+
+At the median of the whole store TypeScript reads 156,000 paragraphs a second and Ergo 249,000, 1.6 times as many, in 29% of the memory (3,018,806 paragraphs over the times above). Load is the 1-minute load average as each row's runs began.
 
 ## Size
 
