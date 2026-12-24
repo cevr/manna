@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Boolean as Bool,
   Clock,
   Context,
   Deferred,
@@ -155,6 +156,21 @@ const filmCode = (
       (file.split(path.sep).includes('scenes') && !file.startsWith(`${framework}${path.sep}`)),
   );
 };
+
+/** A folder watched: whole, or for the files in it alone. */
+interface Watched {
+  readonly dir: string;
+  readonly recursive: boolean;
+}
+
+/** The folders the repo's tools write to, by name (`.gitignore`): packages installed, builds, renders, scratch. */
+const OUTPUTS: ReadonlySet<string> = new Set(['node_modules', 'dist', 'out', 'tmp', 'coverage']);
+
+/** Whether an entry named `name` is a tool's own: a folder of output, or a hidden file or folder (a cache, an editor's swap file). */
+const isOutput = (name: string) => OUTPUTS.has(name) || name.startsWith('.');
+
+/** Whether `file` (absolute) is `dir` or lies under it, at any depth. */
+const within = (dir: string, file: string) => file === dir || file.startsWith(`${dir}/`);
 
 /** The framework's own source, beside this module: its `scenes/` modules are no film's. */
 const FRAMEWORK = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
@@ -838,6 +854,34 @@ const make = Effect.fnUntraced(function* (given: LabPageSpec) {
       Order.String,
     );
 
+  /** The watch that hears a save in `dir`: the whole `src` of the package it is a source folder of (`src` itself, or below it), beside its `package.json`; else `dir`, for the files in it alone. */
+  const watchedFor = Effect.fnUntraced(function* (dir: string) {
+    const parts = dir.split('/');
+    const at = parts.lastIndexOf('src');
+    if (at < 0) return { dir, recursive: false };
+    const packaged = yield* fs
+      .exists([...parts.slice(0, at), 'package.json'].join('/'))
+      .pipe(Effect.orElseSucceed(() => false));
+    return Bool.match(packaged, {
+      onTrue: (): Watched => ({ dir: parts.slice(0, at + 1).join('/'), recursive: true }),
+      onFalse: (): Watched => ({ dir, recursive: false }),
+    });
+  });
+
+  /**
+   * The watches that hear a save in each of `folders` (`watchedFor`), none
+   * inside a tree another watches whole. A watch costs the host a stream of
+   * its own (on macOS a call to `fseventsd` the whole process waits on), so a
+   * build of a hundred folders arms a handful. Only a package's `src` is
+   * watched whole: an app's own folder holds what its tools write.
+   */
+  const watchesOf = Effect.fnUntraced(function* (folders: ReadonlyArray<string>) {
+    const watches = yield* Effect.forEach(folders, watchedFor);
+    return watches.filter(
+      ({ dir }) => !watches.some((one) => one.recursive && one.dir !== dir && within(one.dir, dir)),
+    );
+  });
+
   /** One more change, to a file a build reads: the next page asked is built again. */
   const sourceChanged = Effect.flatMap(SubscriptionRef.updateAndGet(changes, forAll), (seen) =>
     Ref.set(sourced, seen.n),
@@ -950,10 +994,20 @@ const make = Effect.fnUntraced(function* (given: LabPageSpec) {
       Effect.forkIn(scope),
     );
 
+  /**
+   * A save told of `file`: one more change when the last build read it, or,
+   * the last build failed, when it lies in a folder the builds asked for
+   * (`asked`) and no tool writes it (`isOutput`): of a build it refuses the
+   * bundler names the file it stopped at, not all it read.
+   */
   const heard = (file: string): Effect.Effect<void> =>
     Effect.gen(function* () {
-      const inputs = yield* Ref.get(read);
-      if (Option.match(inputs, { onNone: () => true, onSome: (set) => set.has(file) })) {
+      const folders = yield* Ref.get(asked);
+      const counts = Option.match(yield* Ref.get(read), {
+        onNone: () => folders.includes(path.dirname(file)) && !isOutput(path.basename(file)),
+        onSome: (set) => set.has(file),
+      });
+      if (counts) {
         return yield* building.withPermit(
           Effect.flatMap(unmoved(file), (held) => {
             if (held) return Effect.void;
@@ -970,8 +1024,8 @@ const make = Effect.fnUntraced(function* (given: LabPageSpec) {
         scope,
       );
     });
-  const watch = (dir: string) =>
-    fs.watch(dir).pipe(
+  const watch = ({ dir, recursive }: Watched) =>
+    fs.watch(dir, { recursive }).pipe(
       Stream.map((event) => path.resolve(dir, event.path)),
       Stream.catch((error) =>
         Stream.fromEffect(
@@ -992,27 +1046,36 @@ const make = Effect.fnUntraced(function* (given: LabPageSpec) {
     );
 
   /**
-   * Watch exactly the folders the builds ask for (`asked`) and, for each
-   * track asked for, its folder, or the nearest one there on the way to it:
-   * a folder already watched keeps its watch (a save there is never between
-   * two watches), one no longer named is let go, and the folders newly
-   * watched are answered. Run by `rewatchAfter`.
+   * Watch exactly the folders the builds ask for (`asked`, `watchesOf`)
+   * and, for each track asked for, its folder, or the nearest one there on
+   * the way to it: a tree or folder already watched keeps its watch (a save
+   * there is never between two watches), one no longer named is let go, and
+   * the folders asked for that are newly watched are answered.
+   * Run by `rewatchAfter`.
    */
   const rewatch: Effect.Effect<ReadonlyArray<string>> = Effect.gen(function* () {
     const tracks = yield* Effect.forEach((yield* Ref.get(masters)).keys(), (track) =>
       nearest(path.dirname(track)),
     );
-    const wanted = Arr.dedupe([...(yield* Ref.get(asked)), ...tracks]);
+    const folders = yield* Ref.get(asked);
+    const wanted = new Map(
+      [
+        ...(yield* watchesOf(folders)),
+        ...Arr.dedupe(tracks).map((dir): Watched => ({ dir, recursive: false })),
+      ].map((watched) => [`${watched.dir} ${String(watched.recursive)}`, watched]),
+    );
     const was = yield* Ref.get(watchers);
     const next = new Map<string, Fiber.Fiber<void>>();
-    for (const [dir, fiber] of was) {
-      if (wanted.includes(dir)) next.set(dir, fiber);
+    for (const [key, fiber] of was) {
+      if (wanted.has(key)) next.set(key, fiber);
       else yield* Fiber.interrupt(fiber);
     }
-    const added = wanted.filter((dir) => !was.has(dir));
-    for (const dir of added) next.set(dir, yield* Effect.forkIn(watch(dir), scope));
+    const added = [...wanted].filter(([key]) => !was.has(key));
+    for (const [key, watched] of added) next.set(key, yield* Effect.forkIn(watch(watched), scope));
     yield* Ref.set(watchers, next);
-    return added;
+    return folders.filter((folder) =>
+      added.some(([, { dir, recursive }]) => dir === folder || (recursive && within(dir, folder))),
+    );
   });
 
   /**

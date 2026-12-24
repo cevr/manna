@@ -24,7 +24,7 @@ A film lives in `apps/animations/src/films/<film>/`. The engine is the `@manna/f
 
 A storybook shot (flat drawn figures on depth layers before a painted set, its shot sheets drawn in one pass, `bun run storybook`) is `apps/animations/README.md`, Storybook shots.
 
-Every ElevenLabs call and every render needs `dangerouslyDisableSandbox: true` (the CLI's login sits in the Keychain on macOS; the renderer opens Chrome through `openView` on puppeteer-core, using `BUN_CHROME_PATH` or the Chrome Bun would find, with a cached Chromium fallback).
+Every ElevenLabs call and every render needs `dangerouslyDisableSandbox: true` (the CLI's login sits in the Keychain on macOS; the renderer opens Chrome through `openView` on Playwright's own Chromium, never one installed on the host).
 
 ## Corpus, not memory (paramount)
 

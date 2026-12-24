@@ -22,6 +22,9 @@ const local = Layer.mergeAll(BunFileSystem.layer, Path.layer);
 // oxlint-disable-next-line effect/noAsyncFunction -- built once as the file loads, so no case's time limit holds its cost
 const SOURCES = await Effect.runPromise(stageSources.pipe(Effect.provide(local)));
 
+// oxlint-disable-next-line effect/noAsyncFunction -- built once as the file loads, so no case's time limit holds its cost
+const PAGE = await Effect.runPromise(pageSources(RENDER_PAGE).pipe(Effect.provide(local)));
+
 /** A stage kind's source files, as `stageSources` makes them its inputs. */
 const sourceFiles = (kind: keyof typeof SOURCES) => Effect.succeed(pathsOf(SOURCES[kind]));
 const ends = (files: ReadonlyArray<string>) => files.map((f) => f.split('/src/').at(-1));
@@ -114,7 +117,7 @@ describe('stage sources', () => {
           .trim();
       expect(bare(served)).toBe(bare(yield* fs.readFileString(RENDER_PAGE)));
       expect(served).toMatch(/<script\b[^>]*\bsrc="\/chunk-/);
-      expect(ends(yield* Effect.map(pageSources(RENDER_PAGE), pathsOf))).toEqual(
+      expect(ends(pathsOf(PAGE))).toEqual(
         expect.arrayContaining([
           'main.ts',
           'player/cast.ts',
@@ -136,11 +139,7 @@ describe('stage sources', () => {
       const stages: ReadonlyArray<Stage<never>> = [
         {
           id: 'fit:front@m',
-          inputs: [
-            ...sources.fit,
-            ...(yield* pageSources(RENDER_PAGE)),
-            ...(yield* filmCastSources(film)),
-          ],
+          inputs: [...sources.fit, ...PAGE, ...(yield* filmCastSources(film))],
           version: '1',
           run: () => Effect.succeed(text('rows')),
         },
@@ -152,10 +151,14 @@ describe('stage sources', () => {
           r.stages.map((s) => s.state),
         );
       expect(yield* stateAfter([])).toEqual(['cached']);
-      for (const file of ['cast.ts', 'render.ts', 'still.ts', 'dom.ts'])
-        expect(yield* stateAfter([player(file)])).toEqual(['stale']);
-      expect(yield* stateAfter([RENDER_PAGE])).toEqual(['stale']);
-      expect(yield* stateAfter([`${film}/rigs/cast.ts`])).toEqual(['stale']);
+      expect(pathsOf(stages.flatMap((s) => s.inputs))).toEqual(
+        expect.arrayContaining([
+          ...['cast.ts', 'render.ts', 'still.ts', 'dom.ts'].map(player),
+          RENDER_PAGE,
+        ]),
+      );
+      for (const file of [RENDER_PAGE, player('cast.ts'), `${film}/rigs/cast.ts`])
+        expect({ file, states: yield* stateAfter([file]) }).toEqual({ file, states: ['stale'] });
     }).pipe(
       Effect.scoped,
       Effect.provide(ContentStore.layer.pipe(Layer.provideMerge([local, memoryLocks]))),
