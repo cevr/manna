@@ -45,7 +45,7 @@ Do not print before handing a line on: the original prints its whole answer.
   status`.
 - `content/`: what `topics status` decides: the installed release, the
   manifest and this build's floor. `sqlite/` reads the release from the file;
-  `web/` is the network, over the Go package `web/fetch` (GAPS.md, row 11).
+  `web/` is the network, by macOS's curl (GAPS.md, row 11).
   `ReadIsTheReference` checks the manifest reader against the TypeScript one
   (`testdata/manifest.json`, `parity/manifest-record.ts`).
 - `arguments/`: a command's arguments and flags as a `Form`, read as the

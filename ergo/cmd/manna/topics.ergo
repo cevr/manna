@@ -1,3 +1,4 @@
+import exec
 import io
 import manna/arguments
 import manna/command
@@ -45,7 +46,7 @@ func printStatus(asJSON bool) needs os.Ambient | go.Foreign {
 // published one, for up to ten seconds.
 func manifest() content.Arrival needs os.Ambient | go.Foreign {
 	let named = variable("BIBLE_CONTENT_MANIFEST_URL")
-	with context { content.Web: web.Host, time.Scheduler: NewLiveScheduler() } {
+	with context { content.Web: web.Host{Programs: exec.NewHost(), Environment: os.NewHost().Environ()}, time.Scheduler: NewLiveScheduler() } {
 		timeout.After(10s) { content.Read(if named == "" { content.ManifestURL } else { named }) } catch {
 		case timeout.Expired:
 			content.Away{Detail: "manifest read timed out"}

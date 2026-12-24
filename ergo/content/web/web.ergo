@@ -1,17 +1,66 @@
-// Package web is the network as a content.Web.
+// Package web is the network as a content.Web, by the system's curl.
+//
+// Std's http reaches no proxy, and any TLS linked into this program loads
+// macOS's Security framework at every start, whatever the command (GAPS.md,
+// row 11). curl is in macOS, and only the commands that ask pay for it.
 
-import go manna.local/fetch
+import exec
+import json
 import manna/content
+import strconv
+import strings
 
-// Host asks over the host's network, through the proxy that the environment
-// names.
-type Host {} implements content.Web
+// curl is macOS's own, so no other program of that name on the PATH is run.
+let curl = "/usr/bin/curl"
 
-func Get(_ Host, address string, most int) content.Page fails content.Unreachable needs go.Foreign {
-	let page = fetch.Get(address, most) catch {
-	case go.Error:
+// told is what curl writes to standard error at its end. Without an answer the
+// status is 000, which is no JSON.
+let told = "%{stderr}{\"status\":%{http_code},\"headers\":%{header_json}}"
+
+type answer { Status int, Headers headers }
+type headers { Location json.Optional[[]string] }
+
+// Host asks through programs, with the environment's proxy settings.
+type Host { Programs exec.Host, Environment Map[string, string] } implements content.Web
+
+func Get(h Host, address string, most int) content.Page fails content.Unreachable {
+	let ran = h.Programs.Run(exec.New(curl, Line(address, most)).WithEnvFrom(h.Environment)) catch {
+	case exec.NotFound, exec.Denied, exec.Failed:
 		return content.Unreachable
 	}
-	let body = if page.Over { content.Over } else if page.Broken { content.Broken } else { content.Whole{Text: page.Body} }
-	content.Page{Status: page.Status, Location: if page.Moves { Some[string]{Value: page.Location} } else { None }, Body: body}
+	try PageOf(ran, most)
 }
+
+// Line is curl's arguments: one GET that reads no curlrc, follows no redirect
+// and stops at a body of more than most bytes.
+func Line(address string, most int) []string {
+	[]string{"--disable", "--silent", "--globoff", "--user-agent", "manna", "--max-filesize", strconv.Itoa(most), "--write-out", told, "--url", address}
+}
+
+// PageOf is the answer that curl's run tells of. A body is read for a 2xx
+// status only.
+func PageOf(ran exec.Result, most int) content.Page fails content.Unreachable {
+	let said = json.Decode(json.Codec[answer]{MaxBytes: 0, MaxDepth: 0}, ran.Stderr) catch {
+	case _:
+		return content.Unreachable
+	}
+	let location = match said.Headers.Location {
+	case json.Present as all:
+		if len(all.Value) > 0 { Some[string]{Value: all.Value[0]} } else { None }
+	case json.Absent:
+		None
+	}
+	let body = if said.Status < 200 || said.Status >= 300 {
+		content.Whole{Text: ""}
+	} else if ran.Status == tooLarge || ran.Stdout.Len() > most {
+		content.Over
+	} else if ran.Status != 0 {
+		content.Broken
+	} else {
+		content.Whole{Text: strings.ToValidUTF8(strings.TrimPrefix(ran.Stdout, "\ufeff"), "\ufffd")}
+	}
+	content.Page{Status: said.Status, Location: location, Body: body}
+}
+
+// tooLarge is curl's exit status for a body past --max-filesize.
+let tooLarge = 63
