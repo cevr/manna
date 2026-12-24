@@ -23,6 +23,17 @@ const replaced = {
   'virtual:hymnal-indexes': '../.one-hymnal/hymnal-indexes.js',
 };
 
+/**
+ * The React modules the app and One's web code import, each the workspace's
+ * own. One's dev server gives its own code the React copy inside the `one`
+ * binary and the app the workspace's, and a page rendered with two Reacts is
+ * a 500; `one build` takes the workspace's for both. `react/jsx-runtime`
+ * stays One's: its web runtime wraps React's.
+ */
+const projectReact = Object.fromEntries(
+  ['react', 'react-dom', 'react-dom/client', 'react-dom/server.edge'].map((name) => [name, name]),
+);
+
 /** The app's home-screen name and its bundle id. */
 export interface AppIdentity {
   readonly name: string;
@@ -39,7 +50,7 @@ export const oneOptions = ({ name, bundleId }: AppIdentity): OneProjectOptions =
   web: { defaultRenderMode: 'ssg' },
   config: { tsConfigPaths: true },
   alias: {
-    web: replaced,
+    web: { ...replaced, ...projectReact },
     native: replaced,
   },
   nativeCompiler: { plugins: [jsExtensionSources(jsExtensionDirs)] },

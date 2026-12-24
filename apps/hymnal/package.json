@@ -165,6 +165,7 @@
     "test:slow:opening": "bun test --preload ./src/test/setup.ts ./src/home/opening.stack.slow.test.ts",
     "test:slow:focus": "bun test --preload ./src/test/setup.ts ./src/tuner/focus.property.slow.test.ts ./src/tuner/focus.screen.slow.test.tsx",
     "test:slow:infra": "bun test ./infra/audio/adapters.slow.test.ts ./scripts/follow.slow.test.ts",
+    "test:slow:one3-dev": "bun test ./scripts/one3-dev.slow.test.ts",
     "test:slow:seek-targets": "bun test --parallel=3 --preload ./src/test/setup.ts ./src/follow/seek-targets.property.slow.test.ts",
     "test:slow:player-word-seek": "bun test --parallel=3 --preload ./src/test/setup.ts ./src/player/word-seek.property.slow.test.tsx",
     "test:slow:reader-word-seek": "bun test --parallel=3 --preload ./src/test/setup.ts ./src/reader/word-seek.property.slow.test.tsx",

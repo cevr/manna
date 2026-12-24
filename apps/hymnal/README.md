@@ -41,6 +41,13 @@ any other; 3.11 fails on any Swift). `build:app-one3:ios` and
 installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
 once 27.2 is the selected Xcode it changes nothing.
 
+On the web One 3's dev server (`cd app-one3 && ~/.local/bin/one dev`) renders
+with the workspace's React: One 3.2.1 gives its own code the React 19.3.0
+inside its binary and the app the one in `node_modules`, and two copies are a
+500 even at one version, so `config/options.ts` (`projectReact`) sends One's
+imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
+holds each page to a 200 and both bundles to that one version.
+
 On One 3 the tuner is `app-one3/tuner/Tuner.tsx` at `/tuner`, a
 full-screen modal over the shared session, focus and pitch
 (`src/tuner`), opened from the KEY wheel's Tuner, Settings' `Tuner` row and
