@@ -1,4 +1,84 @@
+import io
+import manna/arguments
 import manna/command
+import manna/hymnal
+import manna/hymnal/sqlite
+import manna/javascript
+import os
+import strings
 
 // `manna hymns`.
-let hymnsCommand = command.Command{Words: []string{"hymns"}, Answer: command.Unported}
+let hymnsCommand = command.Command{Words: []string{"hymns"}, Answer: command.Ported{Run: hymns}}
+
+let hymnsForm = arguments.Form{Name: "hymns", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
+	arguments.Form{Name: "get", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "number", Kind: arguments.Whole, Count: arguments.One}}, Flags: []arguments.Flag{jsonOutput}, Commands: []arguments.Form{}},
+	arguments.Form{
+		Name:      "search",
+		About:     "",
+		Arguments: []arguments.Argument{arguments.Argument{Name: "query", Kind: arguments.Text, Count: arguments.Any}},
+		Flags:     []arguments.Flag{jsonOutput, arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Max results for search output"}},
+		Commands:  []arguments.Form{},
+	},
+	arguments.Form{Name: "categories", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}},
+	arguments.Form{Name: "category", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "id", Kind: arguments.Whole, Count: arguments.One}}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}},
+}}
+
+func hymns(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match try read(hymnsForm, call.Args, call) {
+	case Some as use:
+		if len(use.Value.Path) == 1 {
+			try printHelp(arguments.HelpText(hymnsForm, use.Value.Path), call)
+			return
+		}
+		let store = try openHymnal()
+		let text = with context { hymnal.Hymnal: store } {
+			hymnsText(use.Value.Path[1], use.Value.Values) catch {
+			case hymnal.Unavailable as e:
+				return noHymnal(e)
+			}
+		}
+		io.NewHost().Print(text)
+	case None:
+	}
+}
+
+// hymnsText is what the command name prints.
+func hymnsText(name string, values arguments.Values) string fails hymnal.Unavailable needs os.Ambient | hymnal.Hymnal {
+	if name == "get" {
+		let answer = try hymnal.Look(values.Number("number").GetOr(0))
+		match answer {
+		case hymnal.Found as found:
+			noteLacking(found.Indexes)
+		case hymnal.Missing:
+		}
+		return if values.On("json") { hymnal.AnswerJSON(answer) } else { hymnal.AnswerText(answer) }
+	}
+	if name == "search" {
+		let query = javascript.Trim(strings.Join(values.Texts("query"), " "))
+		if query == "" { return hymnal.UsageText }
+		let found = try hymnal.Search(query, values.Number("limit").GetOr(20))
+		return if values.On("json") { hymnal.SearchJSON(query, found) } else { hymnal.SearchText(query, found) }
+	}
+	if name == "categories" { return hymnal.CategoriesText(try hymnal.Hymnal.Categories()) }
+	let id = values.Number("id").GetOr(0)
+	hymnal.CategoryText(id, try hymnal.Hymnal.In(id))
+}
+
+// noteLacking says on standard error that the store has no indexes to give.
+func noteLacking(held hymnal.Held) needs os.Ambient {
+	match held {
+	case hymnal.Lacking as lacking:
+		let named = variable("HYMNAL_DB_PATH")
+		io.NewErrors().Eprint(hymnal.LackingText(lacking.Absent, if named == installed("hymnal.db") { "" } else { named }))
+	case _:
+	}
+}
+
+func openHymnal() sqlite.Store fails os.Exit needs os.Ambient | go.Foreign {
+	sqlite.Open(try storeAt("HYMNAL_DB_PATH", "hymnal.db")) catch {
+	case hymnal.Unavailable as e:
+		return noHymnal(e)
+	}
+}
+
+func noHymnal(e hymnal.Unavailable) os.Exit { os.Exit{Code: 1, Message: "manna: the hymnal cannot answer (`manna init` installs it): " + e.Reason} }

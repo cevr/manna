@@ -1,0 +1,29 @@
+import strconv
+import strings
+
+// EveryVerseIsSungOnce: the order of singing keeps every verse, opens with
+// the first stanza that is no refrain, and has the refrains together after it.
+law EveryVerseIsSungOnce(ids []int8) {
+	let mut verses = []Verse{}
+	for i in 0..len(ids) { verses = verses.Append(Verse{ID: int(ids[i]), Text: strconv.Itoa(i)}) }
+	let sung = Sung(verses)
+	let mut seen = "|"
+	let mut turns = 0
+	for i in 0..len(sung) {
+		if strings.Contains(seen, "|"+sung[i].Text+"|") { return false }
+		seen = seen + sung[i].Text + "|"
+		if i > 0 && Refrain(sung[i]) != Refrain(sung[i-1]) { turns += 1 }
+		if i > 0 && Refrain(sung[i]) && Refrain(sung[i-1]) && sung[i].ID > sung[i-1].ID { return false }
+	}
+	let mut stanza = false
+	for v in verses { stanza = stanza || !Refrain(v) }
+	len(sung) == len(verses) && turns <= 2 && (!stanza || !Refrain(sung[0]))
+}
+
+test AFirstLineSkipsTheRefrain {
+	assert firstLine([]Verse{Verse{ID: -1, Text: "Refrain"}, Verse{ID: 0, Text: "  Holy \nnext"}}) == "Holy"
+	assert firstLine([]Verse{Verse{ID: -1, Text: "Refrain"}}) == "Refrain"
+	assert firstLine([]Verse{}) == ""
+	assert firstLine([]Verse{Verse{ID: 0, Text: strings.Repeat("a", 60)}}) == strings.Repeat("a", 60)
+	assert firstLine([]Verse{Verse{ID: 0, Text: strings.Repeat("a", 61)}}) == strings.Repeat("a", 60) + "..."
+}

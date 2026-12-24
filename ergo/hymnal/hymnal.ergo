@@ -1,0 +1,132 @@
+// Package hymnal is the SDA Hymnal: its hymns (1 to 695) and readings (696 to
+// 920), their categories, and what the printed indexes give a hymn.
+
+import manna/javascript
+import strings
+
+// Hymn is a hymn with its stanzas in the book's order.
+type Hymn { ID int, Name string, Category string, CategoryID int, Verses []Verse }
+
+// Verse is one stanza. ID counts from 0; a refrain's is below zero.
+type Verse { ID int, Text string }
+
+type Category { ID int, Name string }
+
+// Summary is a hymn as a list shows it.
+type Summary { ID int, Name string, Category string, FirstLine string }
+
+// Indexes is what the back matter gives one hymn, each list in printed order.
+type Indexes {
+	Topics    []Topic,
+	Passages  []Placed,
+	See       []int,
+	Tunes     []Tune,
+	Metres    []string,
+	Authors   []string,
+	Composers []string,
+}
+
+type Topic { Name string, Parent Option[string] }
+type Tune { Name string, Alias bool }
+
+// Placed is a passage, with the stanza it is for when the index names one.
+type Placed { Passage Passage, Stanza Option[string] }
+
+// Passage is a chapter of a book, its verses when the index names some, or a
+// span that crosses chapters.
+type Passage = Chapter{Book int, Chapter int, Verses []Piece} | Span{Book int, From Place, To Place}
+type Piece { From int, To int }
+type Place { Chapter int, Verse int }
+
+// Unavailable is a store that cannot answer, with why.
+type Unavailable { Reason string }
+
+// Unindexed is a store without some of the index tables, all of IndexTables
+// in one made before the indexes were.
+type Unindexed { Absent []string }
+
+let IndexTables = []string{"index_files", "index_topics", "index_topic_refs", "index_passages", "index_passage_verses", "index_passage_see", "index_people", "index_person_hymns", "index_tunes", "index_tune_hymns", "index_metres", "index_metre_tune_hymns"}
+
+// Hymnal is a store of the hymns.
+type Hymnal {
+	Numbered(id int) Option[Hymn] fails Unavailable,
+	// Matching is the hymns whose name or text holds text in either case, by
+	// number: up to limit.
+	Matching(text string, limit int) []Summary fails Unavailable,
+	Categories() []Category fails Unavailable,
+	// In is the hymns of a category, by number.
+	In(category int) []Summary fails Unavailable,
+	// IndexesOf is what the indexes give the hymn id.
+	IndexesOf(id int) Indexes fails Unavailable | Unindexed,
+
+	// AMatchSumsUpItsHymn: a search gives at most limit hymns by number, each
+	// as Summed gives the hymn of its number.
+	law AMatchSumsUpItsHymn(text string, limit uint8) {
+		let found = Matching(text, int(limit)%4) catch {
+		case Unavailable:
+			return true
+		}
+		for i in 0..len(found) {
+			let each = found[i]
+			let hymn = Numbered(each.ID) catch {
+			case Unavailable:
+				return true
+			}
+			match hymn {
+			case Some as h:
+				if Summed(h.Value) != each || i > 0 && each.ID <= found[i-1].ID { return false }
+			case None:
+				return false
+			}
+		}
+		len(found) <= int(limit)%4
+	},
+}
+
+// Refrain reports whether a verse is a refrain.
+func Refrain(v Verse) bool { v.ID < 0 }
+
+func Summed(h Hymn) Summary { Summary{ID: h.ID, Name: h.Name, Category: h.Category, FirstLine: firstLine(h.Verses)} }
+
+// firstLine is the first line of the first stanza that is no refrain, up to
+// sixty letters of it.
+func firstLine(verses []Verse) string {
+	if len(verses) == 0 { return "" }
+	let mut opening = verses[0]
+	for v in verses {
+		if Refrain(v) { continue }
+		opening = v
+		break
+	}
+	let line = javascript.Trim(strings.Split(opening.Text, "\n")[0])
+	if len(javascript.Units(line)) > 60 { javascript.Cut(line, 60) + "..." } else { line }
+}
+
+// Answer is what `manna hymns get` gives: the hymn of a number and its
+// indexes, or none.
+type Answer = Missing{ID int} | Found{Hymn Hymn, Indexes Held}
+
+// Held is a hymn's indexes; NotIndexed is a reading, and Lacking a store
+// without the tables.
+type Held = Indexed{Indexes Indexes} | NotIndexed{} | Lacking{Absent []string}
+
+func Look(id int) Answer fails Unavailable needs Hymnal {
+	match try Hymnal.Numbered(id) {
+	case None:
+		Missing{ID: id}
+	case Some as hymn:
+		if id < 1 || id > 695 { return Found{Hymn: hymn.Value, Indexes: NotIndexed} }
+		let indexes = Hymnal.IndexesOf(id) catch {
+		case Unindexed as e:
+			return Found{Hymn: hymn.Value, Indexes: Lacking{Absent: e.Absent}}
+		case Unavailable as e:
+			return e
+		}
+		Found{Hymn: hymn.Value, Indexes: Indexed{Indexes: indexes}}
+	}
+}
+
+// Search finds hymns: up to limit, all of them for a limit below zero.
+func Search(text string, limit int) []Summary fails Unavailable needs Hymnal {
+	try Hymnal.Matching(text, if limit < 0 || limit > 920 { 920 } else { limit })
+}

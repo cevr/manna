@@ -29,7 +29,9 @@ echo problem >&2
 exit 7
 `;
 
-const ARGS = ['hymns', '', 'a b', "'q'", '--x=1', 'é', '*', '-', '--', '--help'];
+/** `--wizard` stays the TypeScript CLI's own, so these lines are handed on
+ *  whichever commands are ported. */
+const ARGS = ['hymns', '--wizard', '', 'a b', "'q'", '--x=1', 'é', '*', '-', '--', '--help'];
 const ENV = { PATH: '/usr/bin:/bin', HOME: '/nonexistent', EQUALS: 'a=b', EMPTY: '', ACCENT: 'é' };
 
 /** Ways the hand-off changed what the TypeScript binary is given. */
@@ -99,14 +101,20 @@ const check = Effect.fn('check')(function* (binary: string) {
   const onTerminal = yield* observe([
     '/bin/sh',
     '-c',
-    'exec /usr/bin/script -q /dev/null "$1" hymns terminal </dev/null',
+    'exec /usr/bin/script -q /dev/null "$1" hymns terminal --wizard </dev/null',
     'sh',
     installed,
   ]);
-  const interrupted = yield* observe([installed, 'hymns', 'wait'], Option.some('SIGINT'));
-  const terminated = yield* observe([installed, 'hymns', 'wait'], Option.some('SIGTERM'));
+  const interrupted = yield* observe(
+    [installed, 'hymns', 'wait', '--wizard'],
+    Option.some('SIGINT'),
+  );
+  const terminated = yield* observe(
+    [installed, 'hymns', 'wait', '--wizard'],
+    Option.some('SIGTERM'),
+  );
   yield* fs.remove(stub);
-  const missing = yield* observe([installed, 'hymns']);
+  const missing = yield* observe([installed, 'hymns', '--wizard']);
   const held = {
     'arguments, input, output, status, environment or folder': Equal.equals(
       given.result,

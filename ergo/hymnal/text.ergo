@@ -1,0 +1,160 @@
+import json
+import manna/javascript
+import strconv
+import strings
+
+// AnswerText is an answer as `manna hymns get` prints it.
+func AnswerText(a Answer) string {
+	match a {
+	case Missing as m:
+		"Hymn #" + strconv.Itoa(m.ID) + " not found.\nValid range: 1-920\n"
+	case Found as f:
+		let mut parts = []string{"#" + strconv.Itoa(f.Hymn.ID) + " — " + f.Hymn.Name + "\nCategory: " + f.Hymn.Category + "\n\n"}
+		for v in Sung(f.Hymn.Verses) { parts = parts.Append(label(v) + "\n" + v.Text + "\n\n") }
+		strings.Join(parts, "") + (match f.Indexes {
+		case Indexed as held:
+			indexesText(held.Indexes)
+		case _:
+			""
+		})
+	}
+}
+
+// Sung is a hymn's verses as it is sung: the opening stanza, the refrains,
+// the rest.
+func Sung(verses []Verse) []Verse {
+	let mut stanzas = []Verse{}
+	let mut refrains = []Verse{}
+	for v in verses {
+		if !Refrain(v) {
+			stanzas = stanzas.Append(v)
+			continue
+		}
+		let mut at = len(refrains)
+		for at > 0 && refrains[at-1].ID < v.ID { at -= 1 }
+		let mut next = refrains[0:at].Append(v)
+		for later in refrains[at:len(refrains)] { next = next.Append(later) }
+		refrains = next
+	}
+	if len(stanzas) == 0 { return refrains }
+	let mut out = []Verse{stanzas[0]}
+	for v in refrains { out = out.Append(v) }
+	for v in stanzas[1:len(stanzas)] { out = out.Append(v) }
+	out
+}
+
+func label(v Verse) string {
+	if v.ID == -1 { return "Refrain:" }
+	if Refrain(v) { return "Refrain " + strconv.Itoa(-v.ID) + ":" }
+	"Verse " + strconv.Itoa(v.ID+1) + ":"
+}
+
+// indexesText is the topics, tunes and metres, a line for each list that has
+// any.
+func indexesText(indexes Indexes) string {
+	let mut topics = []string{}
+	for topic in indexes.Topics {
+		topics = topics.Append(match topic.Parent {
+		case Some as parent:
+			parent.Value + ", " + topic.Name
+		case None:
+			topic.Name
+		})
+	}
+	let mut tunes = []string{}
+	for tune in indexes.Tunes { tunes = tunes.Append(tune.Name) }
+	listed("Topics", topics) + listed("Tunes", tunes) + listed("Metres", indexes.Metres)
+}
+
+func listed(title string, names []string) string { if len(names) == 0 { "" } else { title + ": " + strings.Join(names, "; ") + "\n" } }
+
+// LackingText is the note on a store without index tables. named is its path
+// when the environment names it, and "" for the installed one.
+func LackingText(absent []string, named string) string {
+	let lacks = if len(absent) < len(IndexTables) { "lacks the index tables " + strings.Join(absent, ", ") } else { "has no indexes" }
+	if named == "" { return "note: this hymnal.db " + lacks + "; run manna init to replace it\n" }
+	"note: the hymnal.db at " + named + " " + lacks + "; replace that file, since manna init refreshes only ~/.bible/hymnal.db\n"
+}
+
+// SearchText is a search as `manna hymns search` prints it.
+func SearchText(query string, found []Summary) string {
+	if len(found) == 0 { return "No hymns found matching \"" + query + "\".\n" }
+	let mut parts = []string{"Found " + strconv.Itoa(len(found)) + " hymn" + (if len(found) == 1 { "" } else { "s" }) + " matching \"" + query + "\":\n\n"}
+	for each in found { parts = parts.Append(titled(each) + " (" + each.Category + ")\n  \"" + each.FirstLine + "\"\n\n") }
+	strings.Join(parts, "")
+}
+
+func titled(s Summary) string { "#" + strconv.Itoa(s.ID) + " — " + s.Name }
+
+// CategoriesText is what `manna hymns categories` prints.
+func CategoriesText(categories []Category) string {
+	let mut text = "SDA Hymnal Categories:\n\n"
+	for each in categories { text = text + strconv.Itoa(each.ID) + ". " + each.Name + "\n" }
+	text
+}
+
+// CategoryText is the hymns of the category id, as `manna hymns category`
+// prints them.
+func CategoryText(id int, hymns []Summary) string {
+	if len(hymns) == 0 { return "No hymns found in category " + strconv.Itoa(id) + ".\nUse \"manna hymns categories\" to see available categories.\n" }
+	let mut text = "Hymns in \"" + hymns[0].Category + "\":\n\n"
+	for each in hymns { text = text + titled(each) + "\n" }
+	text
+}
+
+// UsageText is what `manna hymns search` prints with no words.
+let UsageText = "Usage: manna hymns search <query> [--json]\n\nExamples:\n  manna hymns search \"amazing grace\"\n  manna hymns search faith\n  manna hymns search \"turn your eyes\"\n"
+
+type missingOut { ID int, Hymn json.Nullable[Hymn] }
+type foundOut { ID int, Name string, Category string, CategoryId int, Verses []Verse, Indexes json.Nullable[indexesOut] }
+type indexesOut { Number int, Topics []topicOut, Passages []placedOut, See []int, Tunes []Tune, Metres []string, Authors []string, Composers []string }
+type topicOut { Name string, Parent json.Optional[string] }
+type placedOut { Passage passageOut, Stanza json.Optional[string] }
+
+// passageOut is a Passage as JSON, which carries no tag: a chapter has
+// Chapter and Verses, a span From and To.
+type passageOut { Book int, Chapter json.Optional[int], Verses json.Optional[[]Piece], From json.Optional[Place], To json.Optional[Place] }
+type searchOut { Query string, Matches []Summary }
+
+// AnswerJSON is an answer as `manna hymns get --json` prints it.
+func AnswerJSON(a Answer) string {
+	match a {
+	case Missing as m:
+		javascript.JSON(missingOut{ID: m.ID, Hymn: json.Null})
+	case Found as f:
+		let h = f.Hymn
+		javascript.JSON(foundOut{ID: h.ID, Name: h.Name, Category: h.Category, CategoryId: h.CategoryID, Verses: h.Verses, Indexes: match f.Indexes {
+		case Indexed as held:
+			json.NonNull[indexesOut]{Value: indexesJSON(h.ID, held.Indexes)}
+		case _:
+			json.Null
+		}})
+	}
+}
+
+func SearchJSON(query string, found []Summary) string { javascript.JSON(searchOut{Query: query, Matches: found}) }
+
+func indexesJSON(id int, i Indexes) indexesOut {
+	let mut topics = []topicOut{}
+	for t in i.Topics { topics = topics.Append(topicOut{Name: t.Name, Parent: optional(t.Parent)}) }
+	let mut passages = []placedOut{}
+	for p in i.Passages {
+		let passage = match p.Passage {
+		case Chapter as c:
+			passageOut{Book: c.Book, Chapter: json.Present[int]{Value: c.Chapter}, Verses: json.Present[[]Piece]{Value: c.Verses}, From: json.Absent, To: json.Absent}
+		case Span as s:
+			passageOut{Book: s.Book, Chapter: json.Absent, Verses: json.Absent, From: json.Present[Place]{Value: s.From}, To: json.Present[Place]{Value: s.To}}
+		}
+		passages = passages.Append(placedOut{Passage: passage, Stanza: optional(p.Stanza)})
+	}
+	indexesOut{Number: id, Topics: topics, Passages: passages, See: i.See, Tunes: i.Tunes, Metres: i.Metres, Authors: i.Authors, Composers: i.Composers}
+}
+
+func optional(value Option[string]) json.Optional[string] {
+	match value {
+	case Some as s:
+		json.Present[string]{Value: s.Value}
+	case None:
+		json.Absent
+	}
+}
