@@ -1,0 +1,88 @@
+import json
+import manna/bible/concordance
+import manna/javascript
+import manna/writings
+import slices
+
+// optionOut is an Option as the original's JSON writes it.
+type optionOut[T] { ID string "_id", Tag string "_tag", Value json.Optional[T] }
+
+func optionOf[T](value Option[T]) optionOut[T] {
+	match value {
+	case Some[T] as given:
+		optionOut[T]{ID: "Option", Tag: "Some", Value: json.Present[T]{Value: given.Value}}
+	case None:
+		optionOut[T]{ID: "Option", Tag: "None", Value: json.Absent}
+	}
+}
+
+type placeOut { Tag string "_tag", Book int, Chapter int, Verse int }
+type referenceOut { Book int, Chapter int, Verse optionOut[int], VerseEnd optionOut[int], Label string, Source string, Preview optionOut[string] }
+type passageOut { Refcode optionOut[string], BookCode string, BookTitle string, Content string }
+
+type verseOut {
+	Reference             placeOut,
+	Label                 string,
+	Text                  optionOut[string],
+	Words                 []Word,
+	CrossRefs             []referenceOut,
+	MarginNotes           []Note,
+	Commentary            []passageOut,
+	ParallelWritings      []passageOut,
+	ParallelWritingsTotal int,
+}
+
+// VerseJSON is a study of a verse as `manna study verse --json` prints it.
+func VerseJSON(v Verse) string {
+	javascript.JSON(verseOut{
+		Reference: placeOut{Tag: "verse", Book: v.Book, Chapter: v.Chapter, Verse: v.Number},
+		Label:     verseLabel(v.Book, v.Chapter, v.Number),
+		Text:      optionOf(v.Text),
+		Words:     v.Words,
+		CrossRefs: slices.Transform(v.References, func(each Reference) referenceOut {
+			referenceOut{Book: each.Book, Chapter: each.Chapter, Verse: optionOf(each.Verse), VerseEnd: optionOf(each.VerseEnd), Label: LabelOf(each), Source: each.Source, Preview: optionOf(each.Preview)}
+		}),
+		MarginNotes:           v.Notes,
+		Commentary:            slices.Transform(v.Commentary, passageOf),
+		ParallelWritings:      slices.Transform(v.Parallels, passageOf),
+		ParallelWritingsTotal: v.ParallelCount,
+	})
+}
+
+func passageOf(each writings.Passage) passageOut {
+	passageOut{Refcode: optionOf(CitationOf(each)), BookCode: each.Publication.Code, BookTitle: each.Publication.Title, Content: writings.TextOf(each.Paragraph)}
+}
+
+type entryOut { Number string, Language string, Lemma string, Transliteration optionOut[string], Pronunciation optionOut[string], Definition string, KjvDefinition optionOut[string] }
+type hitOut { Reference placeOut, Label string, Text string, Word string }
+type strongsOut { Number string, Entry optionOut[entryOut], Occurrences []hitOut, Total int, Limit int }
+
+// StrongsJSON is a study of a number as `manna study strongs --json` prints it.
+func StrongsJSON(s Strongs) string {
+	javascript.JSON(strongsOut{
+		Number: s.Number,
+		Entry:  optionOf(match s.Entry {
+		case Some as entry:
+			Some[entryOut]{Value: entryOf(entry.Value)}
+		case None:
+			None
+		}),
+		Occurrences: slices.Transform(s.Hits, func(each concordance.Hit) hitOut {
+			hitOut{Reference: placeOut{Tag: "verse", Book: each.Book, Chapter: each.Chapter, Verse: each.Verse}, Label: verseLabel(each.Book, each.Chapter, each.Verse), Text: each.Text, Word: each.Word}
+		}),
+		Total: s.Total,
+		Limit: s.Limit,
+	})
+}
+
+func entryOf(entry concordance.Entry) entryOut {
+	entryOut{
+		Number:          entry.Number,
+		Language:        languageOf(entry),
+		Lemma:           entry.Lemma,
+		Transliteration: optionOf(entry.Transliteration),
+		Pronunciation:   optionOf(entry.Pronunciation),
+		Definition:      entry.Definition,
+		KjvDefinition:   optionOf(entry.KjvDefinition),
+	}
+}

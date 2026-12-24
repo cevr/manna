@@ -1,0 +1,62 @@
+import manna/bible
+import manna/bible/concordance
+import manna/javascript
+import manna/writings
+import slices
+import strings
+
+// VerseText is a study of a verse as `manna study verse` prints it. Of its words
+// it shows the ones that Strong's dictionary has.
+func VerseText(v Verse) string {
+	let numbered = slices.Filter(v.Words, func(each Word) bool { len(each.Strongs) > 0 })
+	let mut lines = []string{verseLabel(v.Book, v.Chapter, v.Number), v.Text.GetOr("(text unavailable)"), "", "## words  \(len(numbered))/\(len(v.Words))"}
+	for each in numbered { lines = lines.Append("  " + each.Text + "  " + strings.Join(each.Strongs, " ")) }
+	lines = lines.Append("## cross-references  \(len(v.References))")
+	for each in v.References { lines = lines.Append("  " + LabelOf(each) + "  [" + each.Source + "]") }
+	lines = lines.Append("## margin-notes  \(len(v.Notes))")
+	for each in v.Notes { lines = lines.Append("  " + each.Phrase + ": " + each.Text + "  [" + each.Kind + "]") }
+	lines = lines.Append("## commentary  \(len(v.Commentary))")
+	for each in v.Commentary { lines = lines.Append(passageLine(each)) }
+	lines = lines.Append("## parallel-writings  \(len(v.Parallels))/\(v.ParallelCount)")
+	for each in v.Parallels { lines = lines.Append(passageLine(each)) }
+	strings.Join(lines, "\n") + "\n"
+}
+
+func passageLine(each writings.Passage) string { "  " + CitationOf(each).GetOr(each.Publication.Code) + "  " + each.Publication.Title }
+
+func verseLabel(book int, chapter int, verse int) string { bible.Name(book) + " \(chapter):\(verse)" }
+
+// StrongsText is a study of a number as `manna study strongs` prints it.
+func StrongsText(s Strongs) string {
+	let mut lines = match s.Entry {
+	case Some as entry:
+		entryLines(entry.Value)
+	case None:
+		[]string{s.Number + "  (no lexicon entry)"}
+	}
+	lines = lines.Append("")
+	lines = lines.Append("## occurrences  \(len(s.Hits))/\(s.Total)")
+	for each in s.Hits { lines = lines.Append("  " + verseLabel(each.Book, each.Chapter, each.Verse) + "  " + each.Word) }
+	strings.Join(lines, "\n") + "\n"
+}
+
+func entryLines(entry concordance.Entry) []string {
+	let head = entry.Number + "  " + entry.Lemma + "  [" + languageOf(entry) + "]"
+	match entry.Transliteration {
+	case Some as spelled:
+		[]string{head, "  " + spelled.Value, "  " + entry.Definition}
+	case None:
+		[]string{head, "  " + entry.Definition}
+	}
+}
+
+func languageOf(entry concordance.Entry) string { if entry.Language == concordance.Greek { "greek" } else { "hebrew" } }
+
+// UsageText is what `manna study` prints with no command after it.
+let UsageText = "Usage: manna study verse \"<reference>\" [--json]\n       manna study strongs <number> [--limit <n>] [--json]\n"
+
+// NotOneVerse is why a text that names no single verse has no study.
+func NotOneVerse(text string) string { "Not a single-verse reference: " + javascript.Compact(text) + ". Try a form like \"Dan 8:13\"." }
+
+// NotANumber is why a text that is no Strong's number has no study.
+func NotANumber(text string) string { "Not a Strong's number: " + javascript.Compact(text) + ". Try a form like \"H8548\"." }

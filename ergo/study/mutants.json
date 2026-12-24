@@ -1,0 +1,74 @@
+{
+  "mutants": [
+    {
+      "name": "a-near-quote-is-verified",
+      "file": "../quotations/compare.ergo",
+      "from": "if at < 0 { return false }",
+      "to": "if at < 0 { return true }",
+      "killers": ["ANearQuoteIsNotVerified"]
+    },
+    {
+      "name": "pieces-may-stand-in-any-order",
+      "file": "../quotations/compare.ergo",
+      "from": "rest = from(rest, at+len(wanted))",
+      "to": "rest = text",
+      "killers": ["ANearQuoteIsNotVerified"]
+    },
+    {
+      "name": "zero-is-positive",
+      "file": "../arguments/positive.ergo",
+      "from": "n.N > 0",
+      "to": "n.N >= 0",
+      "killers": ["APositiveIsAboveZero"]
+    },
+    {
+      "name": "a-groups-arguments-have-no-use",
+      "file": "../arguments/about.ergo",
+      "from": "for each in f.Commands { out = slices.Concat(out, argumentsOf(each)) }",
+      "to": "",
+      "killers": ["AGroupsHelpSaysItsCommandsArguments"]
+    },
+    {
+      "name": "the-letters-are-a-commentary",
+      "file": "study.ergo",
+      "from": "\"7BC\", \"7ABC\"}",
+      "to": "\"7BC\", \"7ABC\", \"BCL\"}",
+      "killers": ["ACommentaryIsNoParallel"]
+    },
+    {
+      "name": "parallels-are-counted-after-the-cut",
+      "file": "study.ergo",
+      "from": "ParallelCount: len(parted.Parallels)",
+      "to": "ParallelCount: len(shown)",
+      "killers": ["ParallelsAreCountedPastTheLimit"]
+    },
+    {
+      "name": "verse-zero-is-a-place",
+      "file": "study.ergo",
+      "from": "if value < 1 {",
+      "to": "if value < 0 {",
+      "killers": ["AMalformedRowIsNamed"]
+    },
+    {
+      "name": "a-number-may-start-with-zero",
+      "file": "study.ergo",
+      "from": " || text[1] == '0'",
+      "to": "",
+      "killers": ["ANumberHasNoZeroBeforeIt"]
+    },
+    {
+      "name": "every-hit-is-shown",
+      "file": "strongs.ergo",
+      "from": "if len(hits) < limit { len(hits) } else { limit }",
+      "to": "len(hits)",
+      "killers": ["OccurrencesAreCountedPastTheLimit"]
+    },
+    {
+      "name": "a-word-with-no-number-is-shown",
+      "file": "text.ergo",
+      "from": "len(each.Strongs) > 0",
+      "to": "len(each.Strongs) >= 0",
+      "killers": ["AVerseShowsOnlyItsNumberedWords"]
+    }
+  ]
+}

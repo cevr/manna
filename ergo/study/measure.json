@@ -1,0 +1,8 @@
+{
+  "suite": "study",
+  "commands": [
+    ["study", "verse", "dan 8:13"],
+    ["study", "strongs", "H8548"],
+    ["check", "drawn-42-1.md"]
+  ]
+}
