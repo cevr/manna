@@ -43,7 +43,7 @@ export default {
     web: replaced,
     native: replaced,
   },
-  bun: { plugins: [jsExtensionSources(jsExtensionDirs)] },
+  nativeCompiler: { plugins: [jsExtensionSources(jsExtensionDirs)] },
   app: { name, scheme: 'hymnal' },
   native: {
     reactNative: false,
