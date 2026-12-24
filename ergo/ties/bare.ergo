@@ -1,0 +1,93 @@
+import manna/bible
+import manna/javascript
+import utf8
+
+// pointers is the words that point at a text and say nothing of their own.
+let pointers = []string{"see", "also", "read", "compare", "cf", "chap", "chapter", "ch", "ib", "ibid", "verse", "verses", "ver", "etc", "and", "with", "margin"}
+
+// enough is how many words an excerpt has that is more than a citation list.
+let enough = 6
+
+// Books is the short names of the Bible's books by their first letter, to find
+// one in a text.
+type Books { by Map[rune, [][]rune] }
+
+func NewBooks() Books {
+	let mut by = Map[rune, [][]rune]{}
+	for alias in bible.Aliases() {
+		let letters = javascript.Runes(alias)
+		if len(letters) == 0 { continue }
+		by[letters[0]] = by.Get(letters[0]).GetOr([][]rune{}).Append(letters)
+	}
+	Books{by: by}
+}
+
+// Bare is whether an excerpt is only a citation list, a pointer ("See …") or a
+// line of an outline: fewer than six words of two letters or more are left
+// when the Bible's book names, the numbers and the pointers are out.
+func Bare(books Books, excerpt string) bool {
+	let mut runes = javascript.Runes(excerpt)
+	let mut i = 0
+	for i < len(runes) {
+		let end = if i == 0 || !wordly(runes[i-1]) { books.end(runes, i) } else { i }
+		if end == i {
+			i += 1
+			continue
+		}
+		for at in i..end { runes[at] = ' ' }
+		i = end
+	}
+	for at, r in runes { if r >= '0' && r <= '9' { runes[at] = ' ' } }
+	i = 0
+	for i < len(runes) {
+		let from = i
+		for i < len(runes) && wordly(runes[i]) { i += 1 }
+		if points(runes[from:i]) { for at in from..i { runes[at] = ' ' } }
+		if i == from { i += 1 }
+	}
+	let mut words = 0
+	let mut long = 0
+	for r in runes {
+		long = if utf8.IsLetter(r) { long + 1 } else { 0 }
+		if long == 2 { words += 1 }
+	}
+	words < enough
+}
+
+// end is the end of the longest book name that starts at i and is a whole word,
+// or i. A blank of the name may be missing in the text.
+func end(books Books, runes []rune, i int) int {
+	let mut best = i
+	let mut longest = 0
+	for name in books.by.Get(small(runes[i])).GetOr([][]rune{}) {
+		if len(name) <= longest { continue }
+		let mut at = i
+		let mut same = true
+		for letter in name {
+			if letter == ' ' {
+				if at < len(runes) && javascript.Space(runes[at]) { at += 1 }
+				continue
+			}
+			same = same && at < len(runes) && small(runes[at]) == letter
+			at += 1
+		}
+		if !same || (at < len(runes) && wordly(runes[at])) { continue }
+		best = at
+		longest = len(name)
+	}
+	best
+}
+
+func points(word []rune) bool {
+	for each in pointers {
+		if len(each) != len(word) { continue }
+		let mut same = true
+		for i, letter in javascript.Runes(each) { same = same && small(word[i]) == letter }
+		if same { return true }
+	}
+	false
+}
+
+func small(r rune) rune { if r >= 'A' && r <= 'Z' { r + 32 } else { r } }
+
+func wordly(r rune) bool { (small(r) >= 'a' && small(r) <= 'z') || (r >= '0' && r <= '9') || r == '_' }

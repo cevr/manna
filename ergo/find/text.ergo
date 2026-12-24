@@ -1,0 +1,62 @@
+import json
+import manna/javascript
+import manna/pioneers
+import strings
+
+// ResultsText is the results as `manna find` prints them.
+func ResultsText(query string, results []Result) string {
+	if len(results) == 0 { return "No verses found for \"" + query + "\".\n" }
+	let mut blocks = []string{}
+	for each in results {
+		let mut lines = []string{ReferenceOf(each.Key) + "  (score " + javascript.Fixed(each.Score, 4) + ")", each.Text}
+		if len(each.Words) > 0 { lines = lines.Append("  words: " + strings.Join(each.Words, ", ")) }
+		for pioneer in each.Pioneers {
+			let year = match pioneers.ShownYear(pioneer.Book, pioneer.Ref) {
+			case Some as shown:
+				", " + shown.Value
+			case None:
+				""
+			}
+			lines = lines.Append("  pioneer: " + pioneer.Ref + ", " + pioneer.Book.Author + ", " + pioneer.Book.Title + year)
+		}
+		blocks = blocks.Append(strings.Join(lines, "\n"))
+	}
+	strings.Join(blocks, "\n\n") + "\n"
+}
+
+type searchOut { Query string, Results []resultOut }
+type resultOut { Reference string, Book int, Chapter int, Verse int, Text string, Score float64, Words []string, Pioneers []pioneerOut }
+type pioneerOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string] }
+
+// YearOut is a shown year in JSON: a text, or null.
+func YearOut(year Option[string]) json.Nullable[string] {
+	match year {
+	case Some as shown:
+		json.NonNull[string]{Value: shown.Value}
+	case None:
+		json.Null
+	}
+}
+
+// ResultsJSON is the results as `manna find --json` prints them.
+func ResultsJSON(query string, results []Result) string {
+	let mut out = []resultOut{}
+	for each in results {
+		let at = VerseOf(each.Key)
+		let mut beside = []pioneerOut{}
+		for pioneer in each.Pioneers {
+			beside = beside.Append(pioneerOut{Ref: pioneer.Ref, Code: pioneer.Book.Code, Title: pioneer.Book.Title, Author: pioneer.Book.Author, Year: YearOut(pioneers.ShownYear(pioneer.Book, pioneer.Ref))})
+		}
+		out = out.Append(resultOut{
+			Reference: ReferenceOf(each.Key),
+			Book:      at.Book,
+			Chapter:   at.Chapter,
+			Verse:     at.Verse,
+			Text:      each.Text,
+			Score:     each.Score,
+			Words:     each.Words,
+			Pioneers:  beside,
+		})
+	}
+	javascript.JSON(searchOut{Query: query, Results: out})
+}

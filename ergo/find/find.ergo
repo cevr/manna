@@ -1,0 +1,199 @@
+// Package find is `manna find`: verses from an idea or half a wording. Three
+// rankings are fused: the verses that hold the query's words, the verses whose
+// vectors are nearest to the query's, and the verses that the pioneers cite in
+// the paragraphs that hold its words.
+
+import manna/fusion
+import manna/pioneers
+import slices
+
+// Unavailable is an index that cannot answer. Reason says why, in words for
+// the user.
+type Unavailable { Reason string }
+
+// Cited is a pioneer paragraph: the reference it is cited by and its book.
+type Cited { Ref string, Book int }
+
+// Index is the verses and the pioneer paragraphs that `manna find --build`
+// indexed. Verses go by their keys (KeyOf), paragraphs by their ids. A word
+// matches with others of its stem.
+type Index {
+	// Loose is the verses with any of the words, of one book or of all, the
+	// best first.
+	Loose(words []string, limit int, book Option[int]) []int fails Unavailable,
+	// Nearest is the verses whose vectors have the largest dot products with
+	// one, of one book or of all, the nearest first.
+	Nearest(vector []int8, limit int, book Option[int]) []int fails Unavailable,
+	// Paragraphs is the pioneer paragraphs with any of the words, the best first.
+	Paragraphs(words []string, limit int) []int fails Unavailable,
+	// Refs is the verses that a paragraph cites, in canon order.
+	Refs(paragraph int) []int fails Unavailable,
+	// Holds is whether a verse holds a word.
+	Holds(key int, word string) bool fails Unavailable,
+	Text(key int) string fails Unavailable,
+	Paragraph(id int) Option[Cited] fails Unavailable,
+
+	// NoWordsMatchNothing: a search for no word gives no verse and no paragraph.
+	law NoWordsMatchNothing(limit uint8) {
+		let verses = Loose([]string{}, int(limit), None) catch {
+		case Unavailable:
+			return true
+		}
+		let paragraphs = Paragraphs([]string{}, int(limit)) catch {
+		case Unavailable:
+			return true
+		}
+		len(verses) == 0 && len(paragraphs) == 0
+	},
+
+	// AskingForABookKeepsToIt: with a book, each verse is of that book, and
+	// there are at most limit.
+	law AskingForABookKeepsToIt(word string, book uint8, limit uint8) {
+		let asked = Some[int]{Value: int(book) % 67}
+		let words = ContentWords(word)
+		let loose = Loose(words, int(limit), asked) catch {
+		case Unavailable:
+			return true
+		}
+		let near = Nearest(slices.Repeat([]int8{1}, 256), int(limit), asked) catch {
+		case Unavailable:
+			return true
+		}
+		for keys in [][]int{loose, near} {
+			if len(keys) > int(limit) { return false }
+			for key in keys { if VerseOf(key).Book != asked.Value { return false } }
+		}
+		true
+	},
+
+	// EachVerseFoundHoldsAWord: Loose and Holds agree on what a match is.
+	law EachVerseFoundHoldsAWord(text string) {
+		let words = ContentWords(text)
+		let keys = Loose(words, 20, None) catch {
+		case Unavailable:
+			return true
+		}
+		for key in keys {
+			let mut held = false
+			for word in words {
+				let holds = Holds(key, word) catch {
+				case Unavailable:
+					return true
+				}
+				held = held || holds
+			}
+			if !held { return false }
+		}
+		true
+	},
+}
+
+// Pool is how many verses each ranking gives. Of the reach paragraphs that
+// match, the best depth are read for the verses they cite; a verse shows up to
+// shown of them.
+let pool = 50
+let reach = 200
+let depth = 25
+let shown = 3
+
+let looseWeight = 1.0
+let nearWeight = 3.0
+let citedWeight = 3.0
+
+// Ask is one search: Limit verses, of one book or of all.
+type Ask { Query string, Vector []int8, Limit int, Book Option[int] }
+
+// Result is one verse and why it is there: the query's words that it holds, and
+// pioneer paragraphs that cite it and hold some.
+type Result { Key int, Text string, Score float64, Words []string, Pioneers []Pioneer }
+
+type Pioneer { Ref string, Book pioneers.Book }
+
+type reading { id int, refs []int }
+
+// Search is the best verses for a query and its vector, the best first.
+func Search(ask Ask, line pioneers.Line) []Result fails Unavailable needs Index {
+	let words = ContentWords(ask.Query)
+	let loose = try Index.Loose(words, pool, ask.Book)
+	let near = try Index.Nearest(ask.Vector, pool, ask.Book)
+	let mut read = []reading{}
+	for id in try Index.Paragraphs(words, reach) {
+		if len(read) == depth { break }
+		read = read.Append(reading{id: id, refs: try Index.Refs(id)})
+	}
+	let cited = citedVerses(read, ask.Book)
+	let fused = fusion.Fuse([]fusion.Ranked[int]{
+		fusion.Ranked[int]{Keys: loose, Weight: looseWeight},
+		fusion.Ranked[int]{Keys: near, Weight: nearWeight},
+		fusion.Ranked[int]{Keys: cited, Weight: citedWeight},
+	})
+	let mut out = []Result{}
+	for hit in fused {
+		if len(out) >= ask.Limit { break }
+		let mut held = []string{}
+		if slices.Contains(loose, hit.Key) {
+			for word in words { if try Index.Holds(hit.Key, word) { held = held.Append(word) } }
+		}
+		out = out.Append(Result{
+			Key:      hit.Key,
+			Text:     try Index.Text(hit.Key),
+			Score:    hit.Score,
+			Words:    held,
+			Pioneers: if slices.Contains(cited, hit.Key) { try beside(hit.Key, read, line) } else { []Pioneer{} },
+		})
+	}
+	out
+}
+
+// beside is the first paragraphs that cite a verse.
+func beside(key int, read []reading, line pioneers.Line) []Pioneer fails Unavailable needs Index {
+	let mut out = []Pioneer{}
+	for each in read {
+		if len(out) == shown { break }
+		if !slices.Contains(each.refs, key) { continue }
+		match try Index.Paragraph(each.id) {
+		case Some as cited:
+			match line.BookOf(cited.Value.Book) {
+			case Some as book:
+				out = out.Append(Pioneer{Ref: cited.Value.Ref, Book: book.Value})
+			case None:
+			}
+		case None:
+		}
+	}
+	out
+}
+
+type vote { key int, score float64 }
+
+// citedVerses is the verses that paragraphs cite, up to pool of them: a
+// paragraph gives each one over 60 and its place, and of two alike the one
+// first in the canon is first.
+func citedVerses(read []reading, book Option[int]) []int {
+	let mut votes = []vote{}
+	let mut at = Map[int, int]{}
+	for i, each in read {
+		let mut last = -1
+		for key in each.refs {
+			if key == last { continue }
+			last = key
+			let known = at.Get(key).GetOr(len(votes))
+			if known == len(votes) {
+				at[key] = known
+				votes = votes.Append(vote{key: key, score: 0.0})
+			}
+			votes[known].score += 1.0 / (60.0 + float64(i+1))
+		}
+	}
+	let mut out = []int{}
+	for each in slices.SortStableFunc(votes, func(a vote, b vote) int { if a.score > b.score { -1 } else if a.score < b.score { 1 } else { a.key - b.key } }) {
+		let wanted = match book {
+		case Some as one:
+			VerseOf(each.key).Book == one.Value
+		case None:
+			true
+		}
+		if wanted && len(out) < pool { out = out.Append(each.key) }
+	}
+	out
+}

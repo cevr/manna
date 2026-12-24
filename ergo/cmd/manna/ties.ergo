@@ -1,4 +1,62 @@
+import io
+import manna/arguments
 import manna/command
+import manna/find
+import manna/javascript
+import manna/pioneers
+import manna/ties
+import manna/ties/sqlite
+import os
+import strings
 
 // `manna ties`.
-let tiesCommand = command.Command{Words: []string{"ties"}, Answer: command.Unported}
+let tiesCommand = command.Command{Words: []string{"ties"}, Answer: command.Ported{Run: tiesOf}}
+
+let tiesAbout = embedded[string]("ties.txt")
+
+let tiesForm = arguments.Form{
+	Name:      "ties",
+	About:     tiesAbout,
+	Arguments: []arguments.Argument{arguments.Argument{Name: "reference", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "How many ties to show (default 10)"},
+		arguments.Flag{Name: "author", Kind: arguments.Text, About: "Only ties a pioneer-line author makes (case-insensitive substring of the name, e.g. \"Andrews\")"},
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit stable JSON (its shape is in this help)"},
+	},
+	Commands: []arguments.Form{},
+}
+
+let tiesAbouts = []arguments.About{arguments.About{Argument: "reference", Text: "A verse or a verse range, e.g. \"Daniel 8:14\" or \"Heb 8:1-2\""}}
+
+func tiesOf(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let values = match try used(arguments.ReadWith(tiesForm, tiesAbouts, call.Verbose, call.Args), call) {
+	case Some as use:
+		use.Value.Values
+	case None:
+		return
+	}
+	let text = javascript.Trim(strings.Join(values.Texts("reference"), " "))
+	let limit = values.Number("limit").GetOr(10)
+	if text == "" { return refusal("ties", "give a verse: manna ties \"<reference>\"") }
+	let verses = match ties.VersesOf(text) {
+	case Some as named:
+		named.Value
+	case None:
+		return refusal("ties", "\""+text+"\" is not a verse or a verse range (e.g. \"Daniel 8:14\")")
+	}
+	if limit < 1 { return refusal("ties", "--limit must be 1 or more") }
+	let line = pioneers.Committed()
+	let authors = values.Texts("author")
+	let author Option[string] = if len(authors) == 0 { None } else { Some[string]{Value: authors[0]} }
+	if len(authors) > 0 && !line.HasAuthor(authors[0]) { return refusal("ties", "no pioneer-line author matches \""+authors[0]+"\"") }
+	let index = try openIndexes("ties", line)
+	let found = with context { ties.Index: sqlite.Over(index) } {
+		ties.Of(ties.Ask{Verses: verses, Limit: limit, Author: author}, line) catch {
+		case ties.NoVerse as e:
+			return refusal("ties", "no verse "+find.ReferenceOf(e.Key)+" in the KJV")
+		case find.Unavailable as e:
+			return refusal("ties", e.Reason)
+		}
+	}
+	io.NewHost().Print(if values.On("json") { ties.TiesJSON(verses, found) } else { ties.TiesText(verses, found) })
+}

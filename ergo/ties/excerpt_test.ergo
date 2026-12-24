@@ -1,0 +1,60 @@
+import manna/find
+import manna/javascript
+import strings
+
+func citations(text string) []Citation { CitationsIn(javascript.Units(text)) }
+
+func versesIn(text string) []int { citations(text)[0].Verses }
+
+test ACitationNamesItsVersesAndItsBook {
+	assert versesIn("Dan. 8:14") == []int{14}
+	assert versesIn("14:6-9") == []int{6, 7, 8, 9}
+	assert versesIn("14:6 – 8, 10, 12-13") == []int{6, 7, 8, 10, 12, 13}
+	assert versesIn("14:9-6, 8-7") == []int{9}
+	assert citations("1 John 4:8")[0].Book == (Some[int]{Value: 62})
+	assert citations("see 4:8")[0].Book == None
+	assert citations("4:8")[0].Book == None
+	assert len(citations("1234:5 and 6:x")) == 1
+}
+
+func excerpt(text string, asked int, other int) Excerpt { ExcerptOf(javascript.Units(text), citations(text), []int{asked}, other) }
+
+let dan = find.KeyOf(find.Verse{Book: 27, Chapter: 8, Verse: 14})
+let rev = find.KeyOf(find.Verse{Book: 66, Chapter: 14, Verse: 6})
+
+test AnExcerptIsTheSentencesOfTheTwo {
+	let found = excerpt("Before it. See Dan. 8:14 here. Eld. J. N. Andrews says so of Rev. 14:6 too. After it.", dan, rev)
+	assert found.Text == "See Dan. 8:14 here. Eld. J. N. Andrews says so of Rev. 14:6 too."
+	assert found.Gap == (Some[int]{Value: 1}) && !found.OneCitation
+}
+
+test TheClosestTwoCitationsAreShown {
+	let found = excerpt("Dan. 8:14 first. Nothing here. And Dan. 8:14 with Rev. 14:6.", dan, rev)
+	assert found.Text == "And Dan. 8:14 with Rev. 14:6." && found.Gap == (Some[int]{Value: 0})
+}
+
+test AVerseNotPrintedLeavesNoGap {
+	let found = excerpt("One. Dan. 8:14 alone. Two.", dan, rev)
+	assert found.Text == "Dan. 8:14 alone." && found.Gap == None
+	assert excerpt("Neither one. Two.", dan, rev).Text == "Neither one."
+}
+
+// ALongSentenceIsCutAtBlanks: an excerpt has at most 320 units and a "…" where
+// the text went on.
+test ALongSentenceIsCutAtBlanks {
+	let long = strings.Repeat("word ", 100)
+	let one = excerpt(long+"Dan. 8:14 with Rev. 14:6 "+long, dan, rev).Text
+	assert strings.HasPrefix(one, "…word ") && strings.HasSuffix(one, " word…")
+	assert len(javascript.Units(one)) <= 322
+	let two = excerpt("Dan. 8:14 "+long+". Now "+long+"Rev. 14:6", dan, rev).Text
+	assert strings.HasPrefix(two, "Dan. 8:14 word") && strings.Contains(two, "word … word") && strings.HasSuffix(two, "Rev. 14:6")
+}
+
+let books = NewBooks()
+
+test ACitationListIsBare {
+	assert Bare(books, "See also Dan. 8:14; 1 John 4:8, and Song of Solomon 2:1.")
+	assert Bare(books, "one two three four five 6 a b")
+	assert !Bare(books, "one two three four five six")
+	assert !Bare(books, "Danny, readers, andes, three four five")
+}

@@ -1,0 +1,10 @@
+{
+  "suite": "find",
+  "commands": [
+    ["find", "faith without works is dead"],
+    ["find", "cleansing of the sanctuary"],
+    ["find", "the patience of the saints", "--json"],
+    ["ties", "Daniel 8:14"],
+    ["ties", "Heb 8:1-2", "--json"]
+  ]
+}

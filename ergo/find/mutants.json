@@ -1,0 +1,18 @@
+{
+  "mutants": [
+    {
+      "name": "find-keeps-one-letter-words",
+      "file": "words.ergo",
+      "from": "if len(word) > 1 &&",
+      "to": "if len(word) > 0 &&",
+      "killers": ["ContentWordsLeaveTheCommonOnesOut"]
+    },
+    {
+      "name": "find-keeps-a-word-twice",
+      "file": "words.ergo",
+      "from": " && !holds(out, word)",
+      "to": "",
+      "killers": ["ContentWordsLeaveTheCommonOnesOut"]
+    }
+  ]
+}

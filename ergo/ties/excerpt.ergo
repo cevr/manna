@@ -1,0 +1,278 @@
+import manna/bible
+import manna/find
+import manna/javascript
+import strings
+
+// A paragraph is read here as its UTF-16 units, as JavaScript counts it, so an
+// excerpt is cut where the original cuts it.
+
+// room is the longest excerpt a source shows.
+let room = 320
+
+// Citation is one printed `chapter:verse`: where it starts, the book that the
+// words before it name, its chapter, and every verse it names.
+type Citation { At int, Book Option[int], Chapter int, Verses []int }
+
+// CitationsIn is every printed citation of a paragraph, in order: "3:16",
+// "14:6-12", "2:4, 6-8".
+func CitationsIn(text []int) []Citation {
+	let mut out = []Citation{}
+	let mut i = 0
+	for i < len(text) {
+		let colon = pastSpace(text, pastDigits(text, i))
+		if !digit(text, i) || !at(text, colon, ':') {
+			i += 1
+			continue
+		}
+		let first = pastSpace(text, colon+1)
+		let mut end = pastDigits(text, first)
+		if end == first {
+			i += 1
+			continue
+		}
+		let verse = number(text, first, end)
+		let mut verses = []int{verse}
+		let run = rangeEnd(text, end)
+		if run.end > end {
+			verses = through(verses, verse+1, run.last)
+			end = run.end
+		}
+		for {
+			let comma = pastSpace(text, end)
+			if !at(text, comma, ',') { break }
+			let from = pastSpace(text, comma+1)
+			let past = pastDigits(text, from)
+			if past == from { break }
+			let start = number(text, from, past)
+			let more = rangeEnd(text, past)
+			verses = through(verses, start, if more.end > past { more.last } else { start })
+			end = more.end
+		}
+		out = out.Append(Citation{At: i, Book: bookBefore(text, i), Chapter: number(text, i, pastDigits(text, i)), Verses: verses})
+		i = end
+	}
+	out
+}
+
+func through(verses []int, from int, to int) []int {
+	let mut out = verses
+	for verse in from..to+1 { if verse-from < 200 { out = out.Append(verse) } }
+	out
+}
+
+type ranged { last int, end int }
+
+// rangeEnd is the dash and the number that follow end, or nothing after it.
+func rangeEnd(text []int, end int) ranged {
+	let dash = pastSpace(text, end)
+	if !at(text, dash, '-') && !at(text, dash, '–') { return ranged{last: 0, end: end} }
+	let from = pastSpace(text, dash+1)
+	let past = pastDigits(text, from)
+	if past == from { ranged{last: 0, end: end} } else { ranged{last: number(text, from, past), end: past} }
+}
+
+func at(text []int, i int, sign rune) bool { i < len(text) && text[i] == int(sign) }
+
+func digit(text []int, i int) bool { i < len(text) && text[i] >= 48 && text[i] <= 57 }
+
+func capital(text []int, i int) bool { i < len(text) && text[i] >= 65 && text[i] <= 90 }
+
+func letter(text []int, i int) bool { capital(text, i) || (i < len(text) && text[i] >= 97 && text[i] <= 122) }
+
+func space(text []int, i int) bool { i < len(text) && javascript.Space(rune(text[i])) }
+
+func pastSpace(text []int, from int) int {
+	let mut i = from
+	for space(text, i) { i += 1 }
+	i
+}
+
+// pastDigits is the end of the digits at from, up to three.
+func pastDigits(text []int, from int) int {
+	let mut i = from
+	for i < from+3 && digit(text, i) { i += 1 }
+	i
+}
+
+func number(text []int, from int, to int) int {
+	let mut n = 0
+	for i in from..to { n = n*10 + text[i] - 48 }
+	n
+}
+
+// bookBefore is the book named by the last word before at, with a number
+// before the word, a full stop after it or neither: up to 24 units are read.
+func bookBefore(text []int, at int) Option[int] {
+	let from = if at > 24 { at - 24 } else { 0 }
+	let mut end = at
+	for end > from && space(text, end-1) { end -= 1 }
+	if end > from && text[end-1] == int('.') { end -= 1 }
+	let mut start = end
+	for start > from && letter(text, start-1) { start -= 1 }
+	if start == end { return None }
+	let word = lower(text[start:end])
+	let before = if start > from && space(text, start-1) { start - 1 } else { start }
+	if before == from || text[before-1] < 49 || text[before-1] > 51 { return bible.Aliased(word) }
+	bible.Aliased(javascript.FromUnits([]int{text[before-1]}) + (if before < start { " " } else { "" }) + word)
+}
+
+func lower(text []int) string { javascript.Lower(javascript.FromUnits(text)) }
+
+// Names is whether a citation names a verse: its chapter and verse, and its
+// book when it says one.
+func Names(citation Citation, key int) bool {
+	let verse = find.VerseOf(key)
+	citation.Chapter == verse.Chapter && citation.Book.GetOr(verse.Book) == verse.Book && contains(citation.Verses, verse.Verse)
+}
+
+func contains(all []int, one int) bool {
+	for each in all { if each == one { return true } }
+	false
+}
+
+let abbreviations = []string{"mr", "mrs", "dr", "eld", "st", "bro", "sr", "prof", "vs", "viz", "cf", "vol", "no", "p", "pp", "ch", "chap", "ver"}
+
+// sentenceStarts is where the sentences start, the first at 0. A full stop
+// after an initial, a book's short name or another known one ends none.
+func sentenceStarts(text []int) []int {
+	let mut starts = []int{0}
+	let mut i = 0
+	for i < len(text) {
+		let end = i
+		i += 1
+		if !at(text, end, '.') && !at(text, end, '!') && !at(text, end, '?') { continue }
+		let mut quoted = end + 1
+		for quoted < len(text) && closes(text[quoted]) { quoted += 1 }
+		let next = pastSpace(text, quoted)
+		if next == quoted || !(capital(text, next) || (next < len(text) && opens(text[next]) && capital(text, next+1))) { continue }
+		i = next
+		if at(text, end, '.') && shortened(text, end) { continue }
+		starts = starts.Append(next)
+	}
+	starts
+}
+
+func closes(unit int) bool { unit == int('"') || unit == int('\'') || unit == int('”') || unit == int('’') || unit == int(')') || unit == int(']') }
+
+func opens(unit int) bool { unit == int('"') || unit == int('\'') || unit == int('“') || unit == int('‘') || unit == int('(') || unit == int('[') }
+
+// shortened is whether the word before a full stop, up to 12 units of it, is
+// one that a full stop shortens.
+func shortened(text []int, stop int) bool {
+	let from = if stop > 12 { stop - 12 } else { 0 }
+	let mut start = stop
+	for start > from && letter(text, start-1) { start -= 1 }
+	if start == stop { return false }
+	let word = lower(text[start:stop])
+	if stop-start == 1 || bible.Aliased(word) != None { return true }
+	for each in abbreviations { if each == word { return true } }
+	false
+}
+
+// sentenceOf is the place of the sentence that holds the unit at.
+func sentenceOf(starts []int, at int) int {
+	let mut found = 0
+	for i, start in starts { if start <= at { found = i } }
+	found
+}
+
+type span { from int, to int }
+
+func sentence(text []int, starts []int, at int) span {
+	let i = sentenceOf(starts, at)
+	span{from: starts[i], to: if i+1 < len(starts) { starts[i+1] } else { len(text) }}
+}
+
+// oneLine is a text with each run of white space as one blank, and none at the
+// ends.
+func oneLine(text []int) string {
+	let mut out = []int{}
+	for i, unit in text {
+		if !space(text, i) { out = out.Append(unit) } else if len(out) > 0 && out[len(out)-1] != 32 { out = out.Append(32) }
+	}
+	if len(out) > 0 && out[len(out)-1] == 32 { out = out[0 : len(out)-1] }
+	javascript.FromUnits(out)
+}
+
+// cut is a piece of a text on one line. Before and After are whether the text
+// went on there: it is cut at a blank then, and "…" stands for the rest.
+type cut { text string, before bool, after bool }
+
+func shown(c cut) string { (if c.before { "…" } else { "" }) + c.text + (if c.after { "…" } else { "" }) }
+
+// clip is the span of the text, or most units of it around at, a third before.
+func clip(text []int, whole span, at int, most int) cut {
+	if whole.to-whole.from <= most { return cut{text: oneLine(text[whole.from:whole.to]), before: false, after: false} }
+	let start = larger(whole.from, smaller(at-most/3, whole.to-most))
+	let end = smaller(whole.to, start+most)
+	let mut head = text[start:end]
+	if start > whole.from {
+		let mut blank = 0
+		for blank < len(head) && head[blank] != 32 { blank += 1 }
+		if blank < len(head) { head = head[blank+1:] }
+	}
+	if end < whole.to {
+		let mut blank = len(head) - 1
+		for blank >= 0 && head[blank] != 32 { blank -= 1 }
+		// With no blank the original drops the last unit alone.
+		head = head[0:if blank < 0 { larger(len(head)-1, 0) } else { blank }]
+	}
+	cut{text: oneLine(head), before: start > whole.from, after: end < whole.to}
+}
+
+func larger(a int, b int) int  { if a > b { a } else { b } }
+func smaller(a int, b int) int { if a < b { a } else { b } }
+
+// Excerpt is a source's words: Gap is how many sentences apart its citations of
+// the two verses are, and None when one is not printed; OneCitation is whether
+// one citation, such as "14:6-12", names both.
+type Excerpt { Text string, Gap Option[int], OneCitation bool }
+
+type pair { a int, b int }
+
+// ExcerptOf is the sentences of a paragraph that cite one of the verses asked
+// and the other one: the two citations closest to each other, and one that
+// names both only when there are no two. A paragraph that prints neither gives
+// its first sentence.
+func ExcerptOf(text []int, citations []Citation, asked []int, other int) Excerpt {
+	let starts = sentenceStarts(text)
+	let mut here = []int{}
+	let mut there = []int{}
+	for citation in citations {
+		for key in asked {
+			if Names(citation, key) {
+				here = here.Append(citation.At)
+				break
+			}
+		}
+		if Names(citation, other) { there = there.Append(citation.At) }
+	}
+	if len(here) == 0 || len(there) == 0 {
+		let at = if len(here) > 0 { here[0] } else if len(there) > 0 { there[0] } else { 0 }
+		return Excerpt{Text: shown(clip(text, sentence(text, starts, at), at, room)), Gap: None, OneCitation: false}
+	}
+	let mut best = pair{a: here[0], b: there[0]}
+	for a in here { for b in there { if closer(starts, pair{a: a, b: b}, best) { best = pair{a: a, b: b} } } }
+	let first = smaller(best.a, best.b)
+	let last = larger(best.a, best.b)
+	let one = sentence(text, starts, first)
+	let two = sentence(text, starts, last)
+	let words = if two.to-one.from <= room || last-first < room/2 {
+		shown(clip(text, span{from: one.from, to: two.to}, first, room))
+	} else {
+		// One "…" between them stands for both ends.
+		strings.TrimSuffix(shown(clip(text, one, first, room/2)), "…") + " … " + strings.TrimPrefix(shown(clip(text, two, last, room/2)), "…")
+	}
+	Excerpt{Text: words, Gap: Some[int]{Value: sentenceOf(starts, last) - sentenceOf(starts, first)}, OneCitation: first == last}
+}
+
+// closer is whether a pair goes before the best one so far: two citations before
+// one, then fewer sentences between them, then fewer units.
+func closer(starts []int, one pair, best pair) bool {
+	if (one.a == one.b) != (best.a == best.b) { return best.a == best.b }
+	let apart = distance(sentenceOf(starts, one.a), sentenceOf(starts, one.b))
+	let least = distance(sentenceOf(starts, best.a), sentenceOf(starts, best.b))
+	if apart != least { apart < least } else { distance(one.a, one.b) < distance(best.a, best.b) }
+}
+
+func distance(a int, b int) int { if a > b { a - b } else { b - a } }

@@ -1,0 +1,11 @@
+import strings
+
+// AMissingFileIsNamedAsTheOriginalDoes: what the compiled TypeScript binary
+// printed for a model without that file.
+test AMissingFileIsNamedAsTheOriginalDoes {
+	assert unavailable(missing("tokenizer_config.json")).Reason == "the embedding model onnx-community/embeddinggemma-300m-ONNX is unavailable: TypeError: undefined is not an object (evaluating 'tokenizerConfig.tokenizer_class')"
+	for part in []string{"tokenizer.json", "config.json", "onnx/model.onnx", "onnx/model.onnx_data"} {
+		assert strings.HasSuffix(missing(part), " and file was not found locally at \"/$bunfs/models/onnx-community/embeddinggemma-300m-ONNX/"+part+"\".")
+	}
+	assert strings.HasPrefix(missing("config.json"), "ModelFileNotFoundError: `local_files_only=true` or `env.allowRemoteModels=false` and file")
+}
