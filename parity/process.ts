@@ -1,4 +1,4 @@
-import { Effect, Schema, Stream } from 'effect';
+import { Effect, Record, Schema, Stream } from 'effect';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
@@ -37,7 +37,8 @@ const groupOf = Effect.fn('groupOf')(function* (group: number) {
 });
 
 /** Runs one step in a process group of its own, which ends with the call. The
- *  world's folder reads as `$WORLD` in the output, since each run has its own. */
+ *  world's folder reads as `$WORLD` in the output, since each run has its own,
+ *  and `$WORLD` in a variable of the step is that folder. */
 export const execute = Effect.fn('execute')(function* (
   [command, ...prefix]: readonly [string, ...ReadonlyArray<string>],
   step: Step,
@@ -47,7 +48,10 @@ export const execute = Effect.fn('execute')(function* (
   const child = yield* spawner.spawn(
     ChildProcess.make(command, [...prefix, ...step.args], {
       cwd: `${dir}/work`,
-      env: { ...env, ...step.env },
+      env: {
+        ...env,
+        ...Record.map(step.env ?? {}, (value) => value.replaceAll('$WORLD', dir)),
+      },
       extendEnv: false,
       detached: true,
       stdin: Stream.make(new TextEncoder().encode(step.stdin ?? '')),
