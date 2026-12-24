@@ -12,7 +12,7 @@ Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 7.72 to 8.39: 20 runs after 3 th
 
 ## Notes
 
-At the median Ergo answers in 1/5 to 1/11 of the time and 1/3 to 1/13 of the memory. `egw commentary` gains least: it reads far more of the store than a lookup does.
+At the median Ergo answers in 1/5 to 1/11 of the time and 1/3 to 1/13 of the memory. `egw commentary` gains least.
 
 The binary, by `stat -f %z` on `ergo build -o manna-ergo ./cmd/manna`: 8,162,082 bytes before these commands and 8,646,834 with them.
 
