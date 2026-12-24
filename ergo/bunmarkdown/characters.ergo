@@ -118,7 +118,7 @@ func entityEnd(text string, from int) int {
 	}
 	if !letter(text[at]) { return -1 }
 	for at < len(text) && letterOrDigit(text[at]) && at-from < 48 { at += 1 }
-	if byteAt(text, at) == ';' && entityIndex(text[from+1 : at]) >= 0 { at + 1 } else { -1 }
+	if byteAt(text, at) == ';' && entityIndex(text[from+1:at]) >= 0 { at + 1 } else { -1 }
 }
 
 func entityIndex(name string) int {
@@ -133,7 +133,7 @@ func entityIndex(name string) int {
 
 // entityText is the text of an entity that entityEnd found.
 func entityText(entity string) string {
-	if entity[1] != '#' { return entityTexts[entityIndex(entity[1 : len(entity)-1])] }
+	if entity[1] != '#' { return entityTexts[entityIndex(entity[1:len(entity)-1])] }
 	let hexadecimal = lower(entity[2]) == 'x'
 	let mut code = 0
 	for i in (if hexadecimal { 3 } else { 2 })..len(entity)-1 {

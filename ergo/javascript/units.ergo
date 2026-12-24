@@ -1,20 +1,24 @@
+import strings
 import utf8
 
-// OfUnits is the text of UTF-16 units. Half a character is U+FFFD.
-func OfUnits(units []int) string {
-	let mut out = []byte{}
-	let mut i = 0
-	for i < len(units) {
-		let unit = units[i]
-		if unit&0xFC00 == 0xD800 && i+1 < len(units) && units[i+1]&0xFC00 == 0xDC00 {
-			out = utf8.AppendRune(out, rune(unit&0x3FF*1024+units[i+1]&0x3FF+0x10000))
-			i += 2
-			continue
+// FromUnits is the text of code units, as Units gives them. Half a character
+// is U+FFFD, as it prints.
+func FromUnits(units []int) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for at < len(units) {
+		let unit = units[at]
+		at += 1
+		if unit < 0xd800 || unit > 0xdfff {
+			out.WriteString(rune(unit).RuneText())
+		} else if unit < 0xdc00 && at < len(units) && units[at] >= 0xdc00 && units[at] <= 0xdfff {
+			out.WriteString(rune(0x10000 + (unit-0xd800)*1024 + units[at] - 0xdc00).RuneText())
+			at += 1
+		} else {
+			out.WriteString("\ufffd")
 		}
-		out = utf8.AppendRune(out, rune(unit))
-		i += 1
 	}
-	out.Text()
+	out.String()
 }
 
 // OfRune is one character as a text.

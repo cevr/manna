@@ -1,0 +1,20 @@
+import strconv
+import strings
+
+// Fixed is `f.toFixed(digits)` for a number from 0 up: of two texts equally
+// near, the larger, where std takes the even one. A number that is not half
+// way differs from one that is within sixty digits.
+func Fixed(f float64, digits int) string {
+	let exact = strconv.FormatFloat(f, 'f', 60)
+	let point = strings.Index(exact, ".")
+	if strings.TrimRight(exact[point+1+digits:], "0") != "5" { return strconv.FormatFloat(f, 'f', digits) }
+	let mut out = exact[0:if digits == 0 { point } else { point + 1 + digits }].Bytes()
+	let mut at = len(out) - 1
+	for at >= 0 && (out[at] == '9' || out[at] == '.') {
+		if out[at] == '9' { out[at] = '0' }
+		at -= 1
+	}
+	if at < 0 { return "1" + out.Text() }
+	out[at] += 1
+	out.Text()
+}

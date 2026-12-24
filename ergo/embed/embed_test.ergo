@@ -1,0 +1,98 @@
+import embed
+import json
+import strings
+
+// What parity/embed-testdata.ts recorded of the TypeScript embedder's parts.
+let recorded = embedded[embed.FS]("testdata")
+
+type tokensLine { Text string "text", Window int "window", Ids []int "ids" }
+
+type geometryLine { Vector []float32 "vector", Row []int8 "row" }
+
+// linesOf is a file of testdata, one JSON value a line.
+func linesOf[T wire](name string) []T needs wired[T] {
+	let mut out = []T{}
+	let text = recorded.ReadFile("testdata/" + name) catch { case _: "" }
+	for line in strings.Lines(text) {
+		out = out.Append(json.Decode[T](json.Codec[T]{MaxBytes: 0, MaxDepth: 0}, line) catch { case _: continue })
+	}
+	out
+}
+
+// EncodeIsTheOriginal: Encode gives the original tokenizer's ids for each
+// recorded text, over a small vocabulary whose joins and added tokens compete.
+test EncodeIsTheOriginal {
+	let tokenizer = try ParseTokenizer(try recorded.ReadFile("testdata/tokenizer.json"))
+	let cases = linesOf[tokensLine]("tokens.jsonl")
+	let mut wrong = []string{}
+	for each in cases {
+		if tokenizer.Encode(each.Text, each.Window) != each.Ids && len(wrong) < 5 { wrong = wrong.Append(each.Text) }
+	}
+	assert strings.Join(wrong, " | ") == ""
+	assert len(cases) == 400
+}
+
+// AJoinWaitsForItsRank: once 1 and 2 are joined, the pair of 0 and the result
+// ranks after the pair of the result and 3, though 0 and 1 ranked before both.
+test AJoinWaitsForItsRank {
+	let joins = Joins{Table: Map[int, Join]{
+		pairKey(1, 2): Join{Rank: 0, Into: 4},
+		pairKey(0, 1): Join{Rank: 1, Into: 5},
+		pairKey(4, 3): Join{Rank: 2, Into: 6},
+		pairKey(0, 4): Join{Rank: 3, Into: 7},
+	}}
+	assert joins.JoinAll([]int{0, 1, 2, 3}) == []int{0, 6}
+}
+
+// RowIsTheOriginal: Row gives the TypeScript geometry's int8 row for each
+// recorded vector, halves among them.
+test RowIsTheOriginal {
+	let cases = linesOf[geometryLine]("geometry.jsonl")
+	let mut wrong = 0
+	for each in cases {
+		if (try Row(each.Vector)) != each.Row { wrong += 1 }
+	}
+	assert wrong == 0
+	assert len(cases) == 12
+}
+
+// RowRefusesNoVector: a vector too short or of zeros has no row.
+test RowRefusesNoVector {
+	let mut zeros = []float32{}
+	for _ in 0..Width { zeros = zeros.Append(float32(0.0)) }
+	assert refused(zeros)
+	assert refused([]float32{float32(1.0)})
+}
+
+func refused(v []float32) bool {
+	let _ = Row(v) catch { case Unusable: return true }
+	false
+}
+
+// echo answers each row with a vector that holds the row's ids.
+type echo {} implements Model
+
+func Sentences(_ echo, batch Batch) [][]float32 fails Unavailable {
+	let mut out = [][]float32{}
+	if batch.Rows == 0 { return out }
+	let length = len(batch.Ids) / batch.Rows
+	for r in 0..batch.Rows {
+		let mut v = []float32{}
+		for at in 0..Width { v = v.Append(if at < length { float32(batch.Ids[r*length+at]) } else { float32(0.0) }) }
+		out = out.Append(v)
+	}
+	out
+}
+
+// EmbedAsksForThePromptedText: the row is the model's answer to the tokens of
+// the text with the prompt of its side.
+test EmbedAsksForThePromptedText {
+	let tokenizer = try ParseTokenizer(try recorded.ReadFile("testdata/tokenizer.json"))
+	with context { Model: echo } {
+		let row = try Embed(tokenizer, Find, Query, "abc")
+		let ids = tokenizer.Encode("task: search result | query: abc", 512)
+		let sentences = try echo.Sentences(BatchOf([][]int{ids}))
+		assert row == (try Stored(Find, sentences[0]))
+		assert row != (try Embed(tokenizer, Find, Document, "abc"))
+	}
+}

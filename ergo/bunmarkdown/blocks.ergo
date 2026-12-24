@@ -27,18 +27,18 @@ type read { Kind lineKind, Beg int, End int, Indent int, Data int, Fence byte, S
 let nothing = read{Kind: empty, Beg: 0, End: 0, Indent: 0, Data: 0, Fence: 0, Starts: false}
 
 type parser {
-	text string,
-	blocks []block,
-	current int,
-	open []container,
-	markupKind int,
-	fenceIndent int,
-	loosens bool,
+	text          string,
+	blocks        []block,
+	current       int,
+	open          []container,
+	markupKind    int,
+	fenceIndent   int,
+	loosens       bool,
 	twoBlankLines bool,
-	itemOpened bool,
-	onlyTask bool,
-	definitions []definition,
-	defined Map[string, int],
+	itemOpened    bool,
+	onlyTask      bool,
+	definitions   []definition,
+	defined       Map[string, int],
 }
 
 func parse(text string) parser {

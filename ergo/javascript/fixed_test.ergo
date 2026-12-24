@@ -1,0 +1,13 @@
+// HalfWayGoesUp: what Bun's toFixed gives.
+test HalfWayGoesUp {
+	assert Fixed(0.03125, 4) == "0.0313"
+	assert Fixed(0.09375, 4) == "0.0938"
+	assert Fixed(0.99995, 4) == "1.0000"
+	assert Fixed(0.99996, 4) == "1.0000"
+	assert Fixed(0.5, 0) == "1"
+	assert Fixed(9.5, 0) == "10"
+	assert Fixed(9.96875, 4) == "9.9688"
+	assert Fixed(1.5, 4) == "1.5000"
+	assert Fixed(0.0, 4) == "0.0000"
+	assert Fixed(0.1629, 4) == "0.1629"
+}

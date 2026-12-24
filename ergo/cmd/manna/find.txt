@@ -1,0 +1,7 @@
+Find verses from an idea or half-remembered wording: loose words (BM25), the verse vectors and pioneer co-citation, fused.
+
+Each result shows why: the query words it matched, and up to three pioneer paragraphs that use the query's words beside it (ref, author, book, year).
+
+Run `manna find --build` once (and after the corpora or the pioneer list change) before searching.
+
+--json prints {"query": string, "results": [{"reference": "John 3:16", "book": 43, "chapter": 3, "verse": 16, "text": string, "score": number, "words": [string], "pioneers": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null}]}]}, best first.

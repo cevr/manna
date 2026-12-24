@@ -6,7 +6,7 @@ law AQuotedLineIsTheLineInAQuotation(picks []uint8) {
 	let pieces = []string{"a", "b c", " ", "*", "**", "_", "~~", "`", "[x](y)", "[", "]", "![i](j)", "&amp;", "<", "<b>", "\\", "é", "\""}
 	let mut line = "w"
 	for pick in picks { line += pieces[int(pick)%len(pieces)] }
-	HTML("> " + line) == "<blockquote>\n" + HTML(line) + "</blockquote>\n"
+	HTML("> "+line) == "<blockquote>\n"+HTML(line)+"</blockquote>\n"
 }
 
 test EmphasisRunsAreMatched {
@@ -39,5 +39,5 @@ test AnAddressIsEscaped { assert HTML("[a](<b c\"é>)") == "<p><a href=\"b%20c%2
 // the text.
 test AShortTextMakesNoLongPage {
 	let text = "[a]: " + strings.Repeat("x", 1000) + "\n\n" + strings.Repeat("[a]", 2000)
-	assert len(HTML(text)) < len(text) * 20
+	assert len(HTML(text)) < len(text)*20
 }

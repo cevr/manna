@@ -1,0 +1,98 @@
+import manna/find
+import manna/ties
+import slices
+import strings
+
+// Verse is an indexed verse: its key, its words and its vector.
+type Verse { Key int, Text string, Vector []int8 }
+
+// Indexes is a find.Index and a ties.Index over lists. A word matches itself
+// alone, not its stem; of two verses or paragraphs with one key the first counts.
+type Indexes { Verses []Verse, Cited []ties.Paragraph } implements find.Index, ties.Index
+
+type scored { key int, score int }
+
+func ranked(all []scored, limit int) []int {
+	let mut out = []int{}
+	for each in slices.SortStableFunc(all, func(a scored, b scored) int { if a.score == b.score { a.key - b.key } else if a.score > b.score { -1 } else { 1 } }) {
+		if len(out) < limit { out = out.Append(each.key) }
+	}
+	out
+}
+
+// first is the verse of a key.
+func first(s Indexes, key int) Option[Verse] {
+	for each in s.Verses { if each.Key == key { return Some[Verse]{Value: each} } }
+	None
+}
+
+// within is the verses of one book, or of all, each once.
+func within(s Indexes, book Option[int]) []Verse {
+	let mut out = []Verse{}
+	for each in s.Verses {
+		if slices.Any(out, func(known Verse) bool { known.Key == each.Key }) { continue }
+		if find.VerseOf(each.Key).Book == book.GetOr(find.VerseOf(each.Key).Book) { out = out.Append(each) }
+	}
+	out
+}
+
+func count(text string, words []string) int {
+	let mut held = 0
+	for each in find.ContentWords(text) { if slices.Contains(words, each) { held += 1 } }
+	held
+}
+
+func Loose(s Indexes, words []string, limit int, book Option[int]) []int fails find.Unavailable {
+	let mut found = []scored{}
+	for verse in s.within(book) {
+		let held = count(verse.Text, words)
+		if held > 0 { found = found.Append(scored{key: verse.Key, score: held}) }
+	}
+	ranked(found, limit)
+}
+
+func Nearest(s Indexes, vector []int8, limit int, book Option[int]) []int fails find.Unavailable {
+	ranked(slices.Transform(s.within(book), func(verse Verse) scored {
+		let mut dot = 0
+		for i, value in verse.Vector { if i < len(vector) { dot += int(value) * int(vector[i]) } }
+		scored{key: verse.Key, score: dot}
+	}), limit)
+}
+
+func Paragraphs(s Indexes, words []string, limit int) []int fails find.Unavailable {
+	let mut found = []scored{}
+	for each in s.Cited {
+		let held = count(each.Text, words)
+		if held > 0 { found = found.Append(scored{key: each.ID, score: held}) }
+	}
+	ranked(found, limit)
+}
+
+func Refs(s Indexes, paragraph int) []int fails find.Unavailable {
+	for each in s.Cited { if each.ID == paragraph { return slices.Sort(each.Verses) } }
+	[]int{}
+}
+
+func Holds(s Indexes, key int, word string) bool fails find.Unavailable { count(try s.Text(key), []string{strings.ToLower(word)}) > 0 }
+
+func Text(s Indexes, key int) string fails find.Unavailable {
+	match s.first(key) {
+	case Some as verse:
+		verse.Value.Text
+	case None:
+		""
+	}
+}
+
+func Paragraph(s Indexes, id int) Option[find.Cited] fails find.Unavailable {
+	for each in s.Cited { if each.ID == id { return Some[find.Cited]{Value: find.Cited{Ref: each.Ref, Book: each.Book}} } }
+	None
+}
+
+func Citing(s Indexes, key int) []ties.Paragraph fails find.Unavailable {
+	let mut out = []ties.Paragraph{}
+	for each in slices.SortStableFunc(s.Cited, func(a ties.Paragraph, b ties.Paragraph) int { if a.ID < b.ID { -1 } else if a.ID > b.ID { 1 } else { 0 } }) {
+		if slices.Contains(each.Verses, key) && (len(out) == 0 || out[len(out)-1].ID != each.ID) { out = out.Append(each) }
+	}
+	out
+}

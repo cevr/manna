@@ -41,9 +41,9 @@ func styled(html string) string {
 	let mut out = glossed(tight(html))
 	out = parted(out)
 	out = threads(out)
-	out = strings.ReplaceAll(out, "<p>? ", "<p>" + coloured("#b5762a", "?") + " ")
-	out = strings.ReplaceAll(out, "<p>Ask: ", "<p>" + coloured("#5c8f4e", "Ask:") + " ")
-	for mark in []string{"▸ builds on:", "⇄"} { out = strings.ReplaceAll(out, "<p>" + mark + " ", "<p>" + coloured("#8a74b8", mark) + " ") }
+	out = strings.ReplaceAll(out, "<p>? ", "<p>"+coloured("#b5762a", "?")+" ")
+	out = strings.ReplaceAll(out, "<p>Ask: ", "<p>"+coloured("#5c8f4e", "Ask:")+" ")
+	for mark in []string{"▸ builds on:", "⇄"} { out = strings.ReplaceAll(out, "<p>"+mark+" ", "<p>"+coloured("#8a74b8", mark)+" ") }
 	out
 }
 

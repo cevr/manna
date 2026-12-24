@@ -1,0 +1,121 @@
+// Package pioneers is the pioneer line: which books of the corpus are the
+// owner's pioneers, whose they are and what year each may be shown with.
+
+import manna/javascript
+import strconv
+import strings
+
+// Line is the list and the stamps that an index built from it carries: List
+// for the list itself, Reader for the rules that read a book by it.
+type Line { Books []Book, List string, Reader string, places Map[int, int] }
+
+// Book is one book's row. Kept is whether it is on the line.
+type Book { ID int, Code string, Title string, Author string, Kept bool, Year Year }
+
+// Year is where a book's year comes from. Dated is a book whose items each name
+// their own; Else is what the row says for an item that names none.
+type Year = Dated{Else Printed} | Whole{Printed Printed}
+
+// Printed is the year of a row: none, one, one that only bounds the book from
+// below, or the first and the last of its series.
+type Printed = Unknown{} | In{Year int} | From{Year int} | Between{First int, Last int}
+
+// table is the list as scripts/ergo-pioneers.ts writes it from
+// packages/core/src/pioneer-line/books.json.
+let table = embedded[string]("line.tsv")
+
+// Committed is the list the port was built with. It is read at each call.
+func Committed() Line { Read(table) }
+
+// Read is a table: the two stamps, then a book on each line.
+func Read(table string) Line {
+	let mut line = Line{Books: []Book{}, List: "", Reader: "", places: Map[int, int]{}}
+	for each in strings.Split(table, "\n") {
+		let cells = strings.Split(each, "\t")
+		if len(cells) == 2 && cells[0] == "list" { line.List = cells[1] }
+		if len(cells) == 2 && cells[0] == "reader" { line.Reader = cells[1] }
+		if len(cells) != 10 { continue }
+		let book = bookOf(cells)
+		line.places[book.ID] = len(line.Books)
+		line.Books = line.Books.Append(book)
+	}
+	line
+}
+
+func bookOf(cells []string) Book {
+	let printed = printedOf(cells[6], number(cells[7]), number(cells[8]), number(cells[9]))
+	Book{
+		ID:     number(cells[0]),
+		Code:   cells[1],
+		Title:  cells[2],
+		Author: cells[3],
+		Kept:   cells[4] == "kept",
+		Year:   if dated(cells[5]) && cells[6] != "imprint" { Dated{Else: printed} } else { Whole{Printed: printed} },
+	}
+}
+
+func printedOf(basis string, year int, first int, last int) Printed {
+	if basis == "none" { return Unknown }
+	if year != 0 { return if basis == "text-bound" { From{Year: year} } else { In{Year: year} } }
+	if basis == "series" && first != 0 { Between{First: first, Last: last} } else { Unknown }
+}
+
+func number(cell string) int {
+	strconv.Atoi(cell) catch {
+	case _:
+		0
+	}
+}
+
+// dated is whether a rule is of a book read item by item, each dated by itself.
+func dated(rule string) bool { rule == "her periodical articles, each dated" || rule == "the author's articles in a periodical, each dated" || rule == "paper of the pioneer line (owner, q227)" || rule == "her letters and manuscripts, each dated" || rule == "a Millerite paper, its issues dated" }
+
+// BookOf is the row of a corpus book.
+func BookOf(line Line, id int) Option[Book] {
+	match line.places.Get(id) {
+	case Some as at:
+		Some[Book]{Value: line.Books[at.Value]}
+	case None:
+		None
+	}
+}
+
+// By is whether the name of a book's author holds the text asked, in any case.
+func By(book Book, asked string) bool { strings.Contains(javascript.Lower(book.Author), javascript.Lower(asked)) }
+
+// HasAuthor is whether an author on the line has a name that holds the text.
+func HasAuthor(line Line, asked string) bool {
+	for book in line.Books {
+		if book.Kept && By(book, asked) { return true }
+	}
+	false
+}
+
+// ShownYear is the year to print beside a paragraph of a book cited as ref, in
+// words: its item's, or the book's.
+func ShownYear(book Book, ref string) Option[string] {
+	match book.Year {
+	case Dated as items:
+		match ItemYear(ref) {
+		case Some as year:
+			year
+		case None:
+			yearText(items.Else)
+		}
+	case Whole as whole:
+		yearText(whole.Printed)
+	}
+}
+
+func yearText(printed Printed) Option[string] {
+	match printed {
+	case Unknown:
+		None
+	case In as one:
+		Some[string]{Value: strconv.Itoa(one.Year)}
+	case From as bound:
+		Some[string]{Value: strconv.Itoa(bound.Year) + " or later"}
+	case Between as span:
+		Some[string]{Value: strconv.Itoa(span.First) + "–" + strconv.Itoa(span.Last)}
+	}
+}

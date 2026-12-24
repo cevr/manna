@@ -1,0 +1,96 @@
+// Package encoder is the model that reads a query of `manna find`: where its
+// files and the library that runs it are, and what is said without them.
+
+import filepath
+import fs
+import manna/embed
+import manna/embed/gemma
+import os
+
+// Files is where the model and the library may be: Models is the cache of
+// models; Libraries is the folders that may hold the library, the first that
+// does wins.
+type Files { Models string, Libraries []string }
+
+// Unavailable is a model that cannot answer. Reason is what to say of it.
+type Unavailable { Reason string }
+
+let model = "onnx-community/embeddinggemma-300m-ONNX"
+
+let library = "libonnxruntime.1.dylib"
+
+// threads is how many the library takes: more gain one text little and heat the
+// machine.
+let threads = 4
+
+// parts is the files of the model in the order in which the original misses
+// them.
+let parts = []string{"tokenizer_config.json", "tokenizer.json", "config.json", "onnx/model.onnx_data", "onnx/model.onnx"}
+
+// Folders is where the library may be: in data/onnxruntime beside the program,
+// links to it followed, or beside its folder; last in the folder of scratch
+// files, where the original puts a copy when it runs.
+func Folders() []string needs os.Ambient {
+	let scratch = os.NewHost().Getenv("TMPDIR").GetOr("/tmp")
+	let named = os.NewHost().Executable() catch {
+	case os.NoDir:
+		return []string{scratch}
+	}
+	let program = fs.NewHost().Resolve(named) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return []string{scratch}
+	}
+	let folder = filepath.Dir(program)
+	[]string{filepath.Join([]string{folder, "data", "onnxruntime"}), filepath.Join([]string{filepath.Dir(folder), "data", "onnxruntime"}), scratch}
+}
+
+// QueryVector is a query as a row of the verse index. The model is loaded for
+// it and freed after.
+func QueryVector(files Files, query string) []int8 fails Unavailable needs os.Ambient | go.Foreign {
+	let folder = files.Models + "/" + model
+	for part in parts { if !there(folder + "/" + part) { return unavailable(missing(part)) } }
+	let mut found = ""
+	for each in files.Libraries {
+		if found == "" && there(each+"/"+library) { found = each + "/" + library }
+	}
+	if found == "" { return unavailable("no " + library + " beside manna, in data/onnxruntime") }
+	let text = fs.NewHost().ReadFile(folder + "/tokenizer.json") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return unavailable("tokenizer.json does not read")
+	}
+	let tokenizer = embed.ParseTokenizer(text) catch {
+	case embed.Malformed as e:
+		return unavailable("tokenizer.json: " + e.Reason)
+	}
+	let loaded = gemma.Load(found, folder, threads) catch {
+	case embed.Unavailable as e:
+		return unavailable(e.Reason)
+	}
+	let row = with context { embed.Model: loaded } {
+		embed.Embed(tokenizer, embed.Find, embed.Query, query) catch {
+		case embed.Unavailable as e:
+			return unavailable(e.Reason)
+		case embed.Unusable as e:
+			return unavailable(e.Reason)
+		}
+	}
+	loaded.Shutdown()
+	row
+}
+
+func there(path string) bool needs os.Ambient {
+	let _ = fs.NewHost().Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	true
+}
+
+// missing is what the original says without a file of the model, word for word:
+// it names the folder that the TypeScript binary holds inside itself.
+func missing(part string) string {
+	if part == "tokenizer_config.json" { return "TypeError: undefined is not an object (evaluating 'tokenizerConfig.tokenizer_class')" }
+	"ModelFileNotFoundError: `local_files_only=true` or `env.allowRemoteModels=false` and file was not found locally at \"/$bunfs/models/" + model + "/" + part + "\"."
+}
+
+func unavailable(reason string) Unavailable { Unavailable{Reason: "the embedding model " + model + " is unavailable: " + reason} }

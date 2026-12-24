@@ -1,0 +1,27 @@
+// Package sqlite is a ties.Index over the indexes of `manna find`.
+
+import manna/find
+import manna/find/sqlite
+import manna/store
+import manna/ties
+import sql
+
+// Store is the open indexes.
+type Store { files sqlite.Store } implements ties.Index
+
+func Over(files sqlite.Store) Store { Store{files: files} }
+
+func Citing(s Store, key int) []ties.Paragraph fails find.Unavailable {
+	let rows = s.files.Pioneer.Query("SELECT id, book, ref, text FROM paras WHERE id IN (SELECT para FROM refs WHERE verse = ?) ORDER BY id", []sql.Value{sql.Int{N: int64(key)}}) catch {
+	case store.Unavailable as e:
+		return find.Unavailable{Reason: e.Reason}
+	}
+	let mut out = []ties.Paragraph{}
+	for row in rows {
+		let id = store.Integer(row, 0)
+		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Verses: try s.files.Refs(id)})
+	}
+	out
+}
+
+func Text(s Store, key int) string fails find.Unavailable { try s.files.Text(key) }

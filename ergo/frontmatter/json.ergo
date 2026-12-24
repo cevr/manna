@@ -66,7 +66,7 @@ func text(j mut json) string fails Unreadable {
 		if c < ' ' { return j.wrong() }
 		j.at += 1
 		if c != '\\' {
-			out.WriteString(javascript.OfUnits(units))
+			out.WriteString(javascript.FromUnits(units))
 			units = []int{}
 			out.WriteByte(c)
 			continue
@@ -89,7 +89,7 @@ func text(j mut json) string fails Unreadable {
 	}
 	if j.at >= len(j.source) { return j.wrong() }
 	j.at += 1
-	out.WriteString(javascript.OfUnits(units))
+	out.WriteString(javascript.FromUnits(units))
 	out.String()
 }
 

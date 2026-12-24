@@ -26,7 +26,7 @@ test AFolderIsNoFile { assert filed([]string{"-f", "sub", "--folder", "F"}) == "
 law EveryPathIsPlaced(count uint8) {
 	let mut line = []string{"--folder", "F"}
 	let mut wanted = "F"
-	for i in 0..int(count) % 20 {
+	for i in 0..int(count)%20 {
 		line = line.Append("-f").Append("p\(i)")
 		wanted += " /p\(i)"
 	}

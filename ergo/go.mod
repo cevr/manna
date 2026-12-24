@@ -5,6 +5,7 @@ go 1.27.4
 require (
 	github.com/cevr/ergo/modules/sqlite v0.0.0-20261224133412-869bd8f46a2c // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
+	github.com/ebitengine/purego v0.11.3
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect

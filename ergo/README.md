@@ -13,7 +13,7 @@ its own package, command or rule:
 1. The domain in `ergo/<package>/`, with its laws. A provider goes in a package named after what it wraps, such as `ergo/<package>/sqlite/`.
 2. The command in `ergo/cmd/manna/<command>.ergo`: change `command.Unported` to `command.Ported{Run: run}` and write `func run(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original` there; a form it does not answer yet is `try command.Original.Answer(call.Line)`. The functions of all commands share one package, so name yours after the command.
 3. The parity suite in `parity/suites/<command>.ts`, recorded with `bun parity/record.ts --case=<command> --seed=42` and `--seed=7`, then held with `parity/run.ts` and `parity/mutants.ts`. What a suite needs besides goes in `parity/<command>-<what>.ts`.
-4. A rule that a shared package lacks (`javascript/`, `arguments/`, `store/`, `memory/`): a new file there named after the rule, and its tests in `<rule>_test.ergo`.
+4. A rule that a shared package lacks (`javascript/`, `arguments/`, `store/`, `memory/`): a new file there named after the rule, and its tests in `<rule>_test.ergo`. First fetch the stack branch and look for the rule there (`git grep <what it does> FETCH_HEAD -- ergo/javascript ergo/arguments ergo/store ergo/memory`): another unit may have added it under another name. The unit's request lists every file it added under a shared package.
 
 Beside the package, in `ergo/<package>/`:
 

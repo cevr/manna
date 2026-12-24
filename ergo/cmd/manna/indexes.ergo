@@ -1,0 +1,15 @@
+import manna/find/sqlite
+import manna/pioneers
+import os
+
+// openIndexes opens what `manna find --build` built, for the command named.
+func openIndexes(name string, line pioneers.Line) sqlite.Store fails os.Exit needs os.Ambient | go.Foreign {
+	let folder = variable("BIBLE_DATA_DIR")
+	sqlite.Open(sqlite.Paths{Dir: try storeAt("BIBLE_DATA_DIR", "."), Shown: if folder == "" { installed(".") } else { folder }}, line) catch {
+	case sqlite.Unready as e:
+		return refusal(name, e.Reason)
+	}
+}
+
+// refusal is the end of a command that does not answer.
+func refusal(name string, reason string) os.Exit { os.Exit{Code: 1, Message: "manna " + name + ": " + reason} }

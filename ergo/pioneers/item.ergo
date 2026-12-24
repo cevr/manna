@@ -1,0 +1,62 @@
+import manna/javascript
+import strings
+
+let months = []string{"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
+
+// ItemYear is the year of the item a ref names: that of its first full date
+// ("RH July 16, 1915, par. 3"), else of the first year that stands alone ("Lt
+// 12, 1915, par. 1").
+func ItemYear(ref string) Option[string] {
+	let runes = javascript.Runes(ref)
+	for at in 0..len(runes) {
+		match datedAt(runes, at) {
+		case Some as year:
+			return year
+		case None:
+		}
+	}
+	for at in 0..len(runes) {
+		if at > 0 && !javascript.Space(runes[at-1]) { continue }
+		if isYear(runes, at) && (at+4 == len(runes) || runes[at+4] == ',' || javascript.Space(runes[at+4])) { return Some[string]{Value: textOf(runes, at, at+4)} }
+	}
+	None
+}
+
+// datedAt is the year of the date that begins at at: a month, a full stop or
+// none, white space, a day of one or two digits, a comma, a year.
+func datedAt(runes []rune, at int) Option[string] {
+	let mut i = at
+	for month in months {
+		if at+len(month) <= len(runes) && textOf(runes, at, at+len(month)) == month { i = at + len(month) }
+	}
+	if i == at { return None }
+	if i < len(runes) && runes[i] == '.' { i += 1 }
+	let day = pastSpace(runes, i)
+	if day == i { return None }
+	i = day
+	for i < len(runes) && i < day+2 && digit(runes[i]) { i += 1 }
+	if i == day || i == len(runes) || runes[i] != ',' { return None }
+	i = pastSpace(runes, i+1)
+	if isYear(runes, i) { Some[string]{Value: textOf(runes, i, i+4)} } else { None }
+}
+
+func pastSpace(runes []rune, at int) int {
+	let mut i = at
+	for i < len(runes) && javascript.Space(runes[i]) { i += 1 }
+	i
+}
+
+// isYear is whether a year from 1600 to 1999 or of the 2000s begins at at.
+func isYear(runes []rune, at int) bool {
+	if at+4 > len(runes) { return false }
+	let century = textOf(runes, at, at+2)
+	(century == "20" || (runes[at] == '1' && runes[at+1] >= '6' && runes[at+1] <= '9')) && digit(runes[at+2]) && digit(runes[at+3])
+}
+
+func digit(r rune) bool { r >= '0' && r <= '9' }
+
+func textOf(runes []rune, from int, to int) string {
+	let mut out = strings.NewBuilder()
+	for r in runes[from:to] { out.WriteString(r.RuneText()) }
+	out.String()
+}

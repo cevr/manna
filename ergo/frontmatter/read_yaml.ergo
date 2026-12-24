@@ -254,7 +254,7 @@ func escape(y mut yaml) string fails Unreadable {
 		y.at += 1
 		for unit in try y.codeUnits() { units = units.Append(unit) }
 	}
-	javascript.OfUnits(units)
+	javascript.FromUnits(units)
 }
 
 func codeUnits(y mut yaml) []int fails Unreadable {

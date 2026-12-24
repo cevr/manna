@@ -22,7 +22,7 @@ func Studies() Shelf { Shelf{Folder: "studies", Name: "Study", Order: Latest} }
 func Readings() Shelf { Shelf{Folder: "readings", Name: "Reading", Order: Chapters} }
 
 // documents is the Markdown files of a shelf under root.
-func documents(shelf Shelf, root string) []string needs Files { slices.Filter(Files.Names(root + "/" + shelf.Folder), func(name string) bool { strings.HasSuffix(name, ".md") }) }
+func documents(shelf Shelf, root string) []string needs Files { slices.Filter(Files.Names(root+"/"+shelf.Folder), func(name string) bool { strings.HasSuffix(name, ".md") }) }
 
 // List prints a shelf's files: their names, or their paths as JSON.
 func List(shelf Shelf, root string, json bool) needs Files | io.Stdout | go.Foreign {

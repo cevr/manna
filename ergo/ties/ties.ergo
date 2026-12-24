@@ -1,0 +1,235 @@
+// Package ties is `manna ties`: the verses that the pioneers cite beside a
+// verse, in one paragraph of a book that the pioneer line keeps.
+
+import manna/bible
+import manna/find
+import manna/javascript
+import manna/pioneers
+import slices
+
+// Paragraph is an indexed pioneer paragraph and every verse it cites.
+type Paragraph { ID int, Book int, Ref string, Text string, Verses []int }
+
+// Index is the pioneer paragraphs by the verses they cite, and the verses.
+type Index {
+	// Citing is the paragraphs that cite a verse, by their ids.
+	Citing(key int) []Paragraph fails find.Unavailable,
+	// Text is a verse, or "" where the canon has none.
+	Text(key int) string fails find.Unavailable,
+
+	// EachCitesTheVerse: every paragraph found names the verse, and none is
+	// found twice.
+	law EachCitesTheVerse(book uint8, chapter uint8, verse uint8) {
+		let key = find.KeyOf(find.Verse{Book: 1 + int(book)%66, Chapter: 1 + int(chapter)%50, Verse: 1 + int(verse)%40})
+		let mut last = -1
+		for each in Citing(key) catch {
+		case find.Unavailable:
+			return true
+		} {
+			if each.ID <= last || !contains(each.Verses, key) { return false }
+			last = each.ID
+		}
+		true
+	},
+}
+
+// Ask is one question: the verses, one or a range's, how many ties, and only the
+// paragraphs of an author whose name holds Author.
+type Ask { Verses []int, Limit int, Author Option[string] }
+
+// NoVerse is an asked verse that the canon lacks.
+type NoVerse { Key int }
+
+// Tie is a verse cited beside the asked ones: how many paragraphs and which
+// authors make it, whether it is in the asked verse's own passage, and its best
+// sources.
+type Tie { Key int, Text string, Passage bool, Paragraphs int, Authors []string, Sources []Source }
+
+// Source is a paragraph that makes a tie: the books it is filed under, its year
+// in words, and its sentences that hold the two citations.
+type Source { Ref string, Filed []pioneers.Book, Year Option[string], Excerpt string }
+
+// shownSources is how many sources a tie shows.
+let shownSources = 3
+
+// passageSpan is how many verses from an asked verse a tie is in its passage:
+// nine in ten of the citations that name more than one verse span nine or fewer.
+let passageSpan = 9
+
+// rangeVote is what a vote is worth when one printed citation, such as
+// "14:6-12", names both verses.
+let rangeVote = 0.25
+
+// unit is paragraphs of one reference and one text: a periodical's page filed
+// under two authors' books is one, filed under both.
+type unit { ref string, raw string, text []int, citations []Citation, books []pioneers.Book, verses []int }
+
+// Of is the ties of the verses asked, the best first: thin ones last, and before
+// them those of the asked passage; then more authors, the larger vote, the
+// canon's order.
+func Of(ask Ask, line pioneers.Line) []Tie fails find.Unavailable | NoVerse needs Index {
+	for key in ask.Verses { if try Index.Text(key) == "" { return NoVerse{Key: key} } }
+	let units = folded(try citing(ask.Verses), ask.Author, line)
+	let names = NewBooks()
+	let mut out = []Tie{}
+	for each in rankedOf(ask.Verses, units) {
+		if len(out) >= ask.Limit { break }
+		let making = slices.Filter(units, func(u unit) bool { contains(u.verses, each.key) })
+		out = out.Append(Tie{
+			Key:        each.key,
+			Text:       try Index.Text(each.key),
+			Passage:    each.passage,
+			Paragraphs: each.paragraphs,
+			Authors:    each.authors,
+			Sources:    best(ask.Verses, each.key, making, names),
+		})
+	}
+	out
+}
+
+func citing(verses []int) []Paragraph fails find.Unavailable needs Index {
+	let mut seen = Map[int, bool]{}
+	let mut out = []Paragraph{}
+	for key in verses {
+		for each in try Index.Citing(key) {
+			if seen.Get(each.ID) != None { continue }
+			seen[each.ID] = true
+			out = out.Append(each)
+		}
+	}
+	out
+}
+
+func folded(citing []Paragraph, author Option[string], line pioneers.Line) []unit {
+	let mut units = []unit{}
+	let mut at = Map[string, int]{}
+	for each in citing {
+		let book = match line.BookOf(each.Book) {
+		case Some as found:
+			found.Value
+		case None:
+			continue
+		}
+		let wanted = match author {
+		case Some as asked:
+			pioneers.By(book, asked.Value)
+		case None:
+			true
+		}
+		if !book.Kept || !wanted { continue }
+		let name = each.Ref + "\t" + each.Text
+		let known = at.Get(name).GetOr(len(units))
+		if known == len(units) {
+			at[name] = known
+			let text = javascript.Units(each.Text)
+			units = units.Append(unit{ref: each.Ref, raw: each.Text, text: text, citations: CitationsIn(text), books: []pioneers.Book{}, verses: []int{}})
+		}
+		if !slices.Any(units[known].books, func(b pioneers.Book) bool { b.ID == book.ID }) { units[known].books = units[known].books.Append(book) }
+		for verse in each.Verses { units[known].verses = slices.AppendUnique(units[known].verses, verse) }
+	}
+	units
+}
+
+type ranked { key int, paragraphs int, authors []string, passage bool, thin bool, vote float64 }
+
+func rankedOf(asked []int, units []unit) []ranked {
+	let mut made = []ranked{}
+	let mut at = Map[int, int]{}
+	for each in units {
+		for key in each.verses {
+			if contains(asked, key) { continue }
+			let known = at.Get(key).GetOr(len(made))
+			if known == len(made) {
+				at[key] = known
+				made = made.Append(ranked{key: key, paragraphs: 0, authors: []string{}, passage: inPassage(asked, key), thin: false, vote: 0.0})
+			}
+			made[known].paragraphs += 1
+			made[known].vote += vote(asked, each, key)
+			for book in each.books { made[known].authors = slices.AppendUnique(made[known].authors, book.Author) }
+		}
+	}
+	for i in 0..len(made) { made[i].thin = len(made[i].authors) <= 1 || made[i].paragraphs <= 1 }
+	slices.SortStableFunc(made, func(a ranked, b ranked) int {
+		if tier(a) != tier(b) { return tier(a) - tier(b) }
+		if len(a.authors) != len(b.authors) { return len(b.authors) - len(a.authors) }
+		if a.vote != b.vote { return if a.vote > b.vote { -1 } else { 1 } }
+		a.key - b.key
+	})
+}
+
+func tier(r ranked) int { (if r.thin { 2 } else { 0 }) + (if r.passage { 1 } else { 0 }) }
+
+// inPassage is whether a verse is in the chapter of one asked, near it.
+func inPassage(asked []int, key int) bool {
+	for one in asked { if one/1000 == key/1000 && distance(one, key) <= passageSpan { return true } }
+	false
+}
+
+// vote is what a paragraph gives a verse it cites: one over how many it cites,
+// and a quarter of that when every citation that names the verse names an asked
+// one too.
+func vote(asked []int, u unit, key int) float64 {
+	let mut naming = 0
+	let mut both = 0
+	for citation in u.citations {
+		if !Names(citation, key) { continue }
+		naming += 1
+		if slices.Any(asked, func(one int) bool { Names(citation, one) }) { both += 1 }
+	}
+	let share = 1.0 / float64(len(u.verses))
+	if naming > 0 && both == naming { share * rangeVote } else { share }
+}
+
+type candidate { unit unit, excerpt Excerpt, year Option[string], bare bool }
+
+// best is a tie's sources, the best first: one that says something before a
+// citation list, two citations before one and one before none, the closest two,
+// the earlier year, the reference code; and a new author before a second
+// paragraph of one already shown.
+func best(asked []int, other int, making []unit, names Books) []Source {
+	let read = slices.Transform(making, func(u unit) candidate {
+		let excerpt = ExcerptOf(u.text, u.citations, asked, other)
+		candidate{unit: u, excerpt: excerpt, year: pioneers.ShownYear(u.books[0], u.ref), bare: Bare(names, excerpt.Text)}
+	})
+	let mut fresh = []candidate{}
+	let mut others = []candidate{}
+	let mut seen = []string{}
+	for each in slices.SortStableFunc(read, before) {
+		let known = len(seen)
+		for book in each.unit.books { seen = slices.AppendUnique(seen, book.Author) }
+		if len(seen) > known { fresh = fresh.Append(each) } else { others = others.Append(each) }
+	}
+	let mut out = []Source{}
+	for each in slices.Concat(fresh, others) {
+		if len(out) == shownSources { break }
+		out = out.Append(Source{Ref: each.unit.ref, Filed: each.unit.books, Year: each.year, Excerpt: each.excerpt.Text})
+	}
+	out
+}
+
+func before(a candidate, b candidate) int {
+	if a.bare != b.bare { return if a.bare { 1 } else { -1 } }
+	if order(a.excerpt) != order(b.excerpt) { return order(a.excerpt) - order(b.excerpt) }
+	let apart = a.excerpt.Gap.GetOr(0) - b.excerpt.Gap.GetOr(0)
+	if apart != 0 { return apart }
+	let years = javascript.Compare(a.year.GetOr("9999"), b.year.GetOr("9999"))
+	if years != 0 { years } else { javascript.Compare(a.unit.ref, b.unit.ref) }
+}
+
+func order(excerpt Excerpt) int { if excerpt.Gap == None { 2 } else if excerpt.OneCitation { 1 } else { 0 } }
+
+// VersesOf is the verses that a text names, a verse or a range of one chapter.
+func VersesOf(text string) Option[[]int] {
+	match bible.Parse(text) {
+	case bible.Single as one:
+		Some[[]int]{Value: []int{find.KeyOf(find.Verse{Book: one.Book, Chapter: one.Chapter, Verse: one.Verse})}}
+	case bible.VerseRange as run:
+		if run.End < run.Start { return None }
+		let first = find.KeyOf(find.Verse{Book: run.Book, Chapter: run.Chapter, Verse: run.Start})
+		let mut verses = []int{}
+		for i in run.Start..run.End+1 { verses = verses.Append(first + i - run.Start) }
+		Some[[]int]{Value: verses}
+	case _:
+		None
+	}
+}

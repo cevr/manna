@@ -25,6 +25,11 @@ func CollatedDown(texts []string) []string needs go.Foreign {
 	slices.Transform(slices.SortStableFunc(weighedAll(texts), func(a weights, b weights) int { compared(b, a) }), textOf)
 }
 
+// Compare is `a.localeCompare(b)` in an English locale: below 0 when a comes
+// first. A letter of theirs with a mark is written as the two (NFD), as
+// Collated writes it itself.
+func Compare(a string, b string) int { compared(decomposed(a), decomposed(b)) }
+
 func textOf(each weights) string { each.Of }
 
 func weighedAll(texts []string) []weights needs go.Foreign {
@@ -46,9 +51,12 @@ func ranked(a []int, b []int) int {
 	if len(a) < len(b) { -1 } else { 0 }
 }
 
-func weighed(text string) weights needs go.Foreign {
+func weighed(text string) weights needs go.Foreign { weights{..decomposed(norm.NFD.String(text)), Of: text} }
+
+// decomposed is the weights of a text in NFD.
+func decomposed(text string) weights {
 	let mut out = weights{Of: text, Bases: []int{}, Marks: []int{}, Cases: []int{}}
-	for letter in Letters(strings.ReplaceAll(norm.NFD.String(text), "…", "...")) {
+	for letter in Letters(strings.ReplaceAll(text, "…", "...")) {
 		let r = Runes(letter)[0]
 		if Mark(letter) {
 			let at = strings.Index(marked, letter)

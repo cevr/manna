@@ -31,9 +31,9 @@
     {
       "name": "a-pair-is-two-halves",
       "file": "../javascript/units.ergo",
-      "from": "if unit&0xFC00 == 0xD800 &&",
-      "to": "if unit&0xFC00 == 0xD801 &&",
-      "killers": ["ACharacterIsItsUnits"]
+      "from": "unit < 0xdc00 && at < len(units)",
+      "to": "unit < 0xdbff && at < len(units)",
+      "killers": ["FromUnitsIsFromCharCode"]
     }
   ]
 }

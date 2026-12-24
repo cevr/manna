@@ -148,7 +148,7 @@ func spread(value Value, nodes []node) []pair {
 	let mut out = []pair{}
 	match value {
 	case Text as text:
-		for unit in javascript.Units(text.Of) { out = out.Append(pair{Key: strconv.Itoa(len(out)), Value: Text{Of: javascript.OfUnits([]int{unit})}}) }
+		for unit in javascript.Units(text.Of) { out = out.Append(pair{Key: strconv.Itoa(len(out)), Value: Text{Of: javascript.FromUnits([]int{unit})}}) }
 	case Node as at:
 		match nodes[at.At] {
 		case entries as object:
