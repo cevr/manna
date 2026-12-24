@@ -1,50 +1,26 @@
 # Measured: `verse` and `concordance`
 
-Apple M4 Pro, macOS 27.0.1, load 28 from other work, the installed Bible store cloned into a scratch HOME. The Ergo toolchain is main a866168bdf. Each cell of the first table is of 20 warm runs, after 3 that are not counted.
+## Summary
 
-`HOME=<scratch> bun scripts/ergo-measure-bible.ts` prints:
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 15.21 to 14.71: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=bible`.
 
-| Command                               | Binary         | Time, ms: median and minimum | Peak memory, MB: median and minimum |
-| ------------------------------------- | -------------- | ---------------------------- | ----------------------------------- |
-| `verse john 3:16`                     | TypeScript     | 95.6 and 94.1                | 123.9 and 109.0                     |
-| `verse john 3:16`                     | Ergo, Go route | 3.4 and 3.2                  | 9.2 and 9.1                         |
-| `verse kingdom of heaven --limit 100` | TypeScript     | 98.0 and 96.5                | 121.6 and 112.4                     |
-| `verse kingdom of heaven --limit 100` | Ergo, Go route | 4.3 and 4.1                  | 10.9 and 10.8                       |
-| `concordance H157 --json`             | TypeScript     | 99.4 and 95.3                | 124.4 and 112.5                     |
-| `concordance H157 --json`             | Ergo, Go route | 5.2 and 4.7                  | 14.4 and 14.1                       |
+| Work                                  | TypeScript: ms  | Ergo: ms    | TypeScript: MB  | Ergo: MB      |
+| ------------------------------------- | --------------- | ----------- | --------------- | ------------- |
+| `verse john 3:16`                     | 103.7 and 99.3  | 4.3 and 3.8 | 124.3 and 107.6 | 9.5 and 9.3   |
+| `verse kingdom of heaven --limit 100` | 107.8 and 102.6 | 5.2 and 4.7 | 124.1 and 110.8 | 11.2 and 11.1 |
+| `concordance H157 --json`             | 103.1 and 99.5  | 5.6 and 5.2 | 124.8 and 108.8 | 14.6 and 14.5 |
 
-At the median Ergo answers in 1/19 to 1/28 of the time and 1/9 to 1/13 of the memory. TypeScript's time hardly moves between commands: starting is most of it.
+## Notes
 
-| What               | TypeScript | Ergo      | Command                                     |
-| ------------------ | ---------- | --------- | ------------------------------------------- |
-| Binary size, bytes | 94,460,258 | 7,286,514 | `stat -L -f %z bin/manna-ts bin/manna-ergo` |
-
-Before this change the Ergo binary was 1.8 MB: SQLite's Go driver is most of the growth (GAPS.md, row 6). Until every command is ported, the TypeScript binary ships beside it.
-
-## The native image
-
-`ERGO_ROOT=<Ergo> scripts/ergo-build.sh native` refuses this program at a866168bdf, so no native image answers `verse` or `concordance` yet:
-
-```
-bible/sqlite/store.ergo:6:8: S104: unknown package "github.com/cevr/ergo/modules/sqlite/sqlite"
-```
-
-The native SQLite binding is no way round it: darwin refuses every C call (GAPS.md, row 6). The program without the two commands, c6d74658ab, does build. Its `--help` beside this program's, with `--native=<image>` added to the command above:
-
-| Command  | Binary                  | Time, ms: median and minimum | Peak memory, MB: median and minimum |
-| -------- | ----------------------- | ---------------------------- | ----------------------------------- |
-| `--help` | Ergo, Go route          | 2.8 and 2.4                  | 7.0 and 6.8                         |
-| `--help` | native, main a866168bdf | 1.9 and 1.7                  | 2.0 and 2.0                         |
-
-That image is 445,010 bytes (`stat -f %z <image>`), against 1,846,994 for the Go-route binary of the same commit.
+At the median Ergo answers in 1/18 to 1/24 of the time and 1/9 to 1/13 of the memory. TypeScript's time hardly moves between commands: starting is most of it.
 
 ## Agreement
 
-Byte for byte with the recorded TypeScript answers, by `bun parity/run.ts --case=<case> --seed=<seed> --binary=<binary>`, and the same with no `manna-ts` beside the binary, so that Ergo gives every answer:
+Byte for byte with the recorded TypeScript answers, by `bun parity/run.ts --case=<case> --seed=<seed> --binary=<binary>` with no `manna-ts` beside the binary, so that Ergo gives every answer:
 
 | Case          | Seed 42    | Seed 7     |
 | ------------- | ---------- | ---------- |
 | `verse`       | 197 of 197 | 197 of 197 |
 | `concordance` | 199 of 199 | 199 of 199 |
 
-Of these, the missing and broken store steps (2 in `verse`, 4 in `concordance`) hold only the exit status and that stderr is not empty (`parity/declared-differences.md`).
+Of these, the missing and broken store steps (2 in `verse`, 4 in `concordance`) hold only the exit status and that stderr is not empty (`DIFFERENCES.md`).

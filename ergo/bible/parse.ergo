@@ -180,7 +180,7 @@ func firstEnd(r []rune) int {
 }
 
 // numberCap bounds a number's value; the reference's own numbers lose
-// precision past 2^53 (declared-differences.md).
+// precision past 2^53 (DIFFERENCES.md).
 let numberCap = 1000000000000000000
 
 func value(r []rune, from int, to int) int {

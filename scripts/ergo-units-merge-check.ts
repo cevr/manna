@@ -78,7 +78,10 @@ ${source
   .slice(source.indexOf('// `manna'))
   .replace('command.Unported', `command.Ported{Run: ${name}Answer}`)}
 func ${name}Answer(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	if len(call.Args) > 0 { return try command.Original.Answer(call.Line) }
+	if len(call.Args) > 0 {
+		try command.Original.Answer(call.Line)
+		return
+	}
 	io.NewHost().Print(${name}.Answer())
 }
 `;
