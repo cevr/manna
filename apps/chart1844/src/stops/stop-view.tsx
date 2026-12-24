@@ -17,6 +17,7 @@ import { Chart, START, stopAt, StopPlace } from '../page/url.ts';
 import { chartHref, stopHref } from './address.ts';
 import { ArriveEvent, arriveMachine } from './arrive.ts';
 import './faces.css';
+import { frame } from './frame.ts';
 import './stop.css';
 import { stopAnnouncement, stopWords } from './words-browser.ts';
 import {
@@ -232,8 +233,8 @@ const Sources = (props: { readonly notes: ReadonlyArray<Numbered> }) => {
 const Words = (props: { readonly stop: StopWords; readonly passage: Passage }) => {
   const behind = () => quotedAt(props.stop, props.passage.behind);
   const lead = () => {
-    if (props.passage.runs.some((run) => Option.isSome(run.note))) return 'Also';
-    return 'In their words';
+    if (props.passage.runs.some((run) => Option.isSome(run.note))) return frame.also;
+    return frame.behind;
   };
   return (
     <div class="stop-row">
@@ -330,7 +331,7 @@ const Head = (props: { readonly stop: StopWords }) => (
 
 const Facts = (props: { readonly stop: StopWords }) => (
   <aside class="stop-facts" aria-labelledby="at-a-glance">
-    <h2 id="at-a-glance">At a glance</h2>
+    <h2 id="at-a-glance">{frame.glance}</h2>
     <dl>
       <For each={props.stop.facts}>
         {(fact) => (
@@ -397,8 +398,11 @@ const Quotations = (props: {
   <section id={WORDS_QUOTED} class="stop-quoted" aria-labelledby="the-words-quoted-heading">
     <details>
       <summary>
-        <h2 id="the-words-quoted-heading">The words quoted</h2>{' '}
-        <span>{props.stop.quotations.length} quotations, each with its writer and page</span>
+        <h2 id="the-words-quoted-heading">{frame.quoted}</h2>{' '}
+        <span>
+          {props.stop.quotations.length}
+          {` ${frame.each}`}
+        </span>
       </summary>
       <ol>
         <For each={props.stop.quotations}>
@@ -432,7 +436,7 @@ const NextStop = (props: { readonly stop: StopWords; readonly next: Neighbour })
 const Foot = (props: { readonly stop: StopWords }) => (
   <>
     <section class="stop-see" aria-labelledby="see-also">
-      <h2 id="see-also">See also</h2>
+      <h2 id="see-also">{frame.see}</h2>
       <ul>
         <For each={props.stop.see}>
           {(record) => (
@@ -444,10 +448,7 @@ const Foot = (props: { readonly stop: StopWords }) => (
       </ul>
     </section>
     <div class="stop-ours">
-      <p>
-        The headings, the opening and the joining lines are ours. The rest is the page’s own account
-        of its sources, and the words in quotation marks are the writers’.
-      </p>
+      <p>{frame.ours}</p>
     </div>
     <nav class="stop-onward" aria-label="The tour">
       <For each={Option.toArray(props.stop.next)}>
