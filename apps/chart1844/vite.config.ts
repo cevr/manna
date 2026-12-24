@@ -44,7 +44,7 @@ const recordsCut = (): Plugin => ({
 });
 
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [recordsCut(), solid()],
   server: { port: 5291 },
   build: { target: 'esnext', outDir: 'dist' },

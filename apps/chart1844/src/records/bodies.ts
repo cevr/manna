@@ -1,7 +1,10 @@
 import { Array as Arr, Option, Schema } from 'effect';
 
 import { story, toCome } from '../data/index.ts';
+import { stopWordsOf } from '../data/stops/cut.ts';
+import { stops } from '../data/stops/index.ts';
 import type { Quote, Scripture } from '../schema.ts';
+import { StopFile, stopFileOf } from '../stops/words.ts';
 import {
   Bodies,
   JourneyWords,
@@ -149,13 +152,17 @@ const printedOf = (transcription: string) =>
 
 /**
  * Every file of words the page fetches, by its name: the bodies of the records
- * (`wordsFileOf`), the proofs of the story, the words of the journey, the
+ * (`wordsFileOf`), each stop of the tour (`stopFileOf`), the proofs of the story, the words of the journey, the
  * small map of the events to come, and what the 1850 chart prints, from its `transcription`. The build writes each as a file of its own.
  */
 export const filesOf = (transcription: string): ReadonlyMap<string, string> =>
   new Map([
     ...Object.entries(Arr.groupBy(entries, wordsFileOf)).map(
       ([name, each]) => [name, Schema.encodeSync(Bodies)(each.map(bodyOf))] as const,
+    ),
+    ...stops.map(
+      (stop) =>
+        [stopFileOf(stop.id), Schema.encodeSync(StopFile)(stopWordsOf(stop, saidOf))] as const,
     ),
     ['story', Schema.encodeSync(Proofs)(proofs)] as const,
     ['journey', Schema.encodeSync(JourneyWords)(words)] as const,

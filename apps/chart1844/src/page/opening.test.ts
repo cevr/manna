@@ -39,11 +39,15 @@ describe('what the opening script reaches', () => {
   test('is the page, the drawn records and the shapes of the rest: no data, and nothing that cuts it', () => {
     const outside = [...reached.keys()].filter((name) => !name.startsWith('page/')).toSorted();
     expect(outside).toEqual([
+      'data/stops/ids.ts',
       'records/body.ts',
       'records/drawn-types.ts',
       'records/drawn.ts',
       'schema.ts',
       'sources.ts',
+      'stops/arrive.ts',
+      'stops/stop-view.tsx',
+      'stops/words.ts',
     ]);
     expect(reached.size).toBeGreaterThan(30);
   });
