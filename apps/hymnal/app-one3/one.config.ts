@@ -5,11 +5,10 @@ import { fileURLToPath } from 'node:url';
 import type { OneProjectOptions } from 'one';
 
 import { ensureHymnalData } from './config/hymnal-data';
-import { jsExtensionAliases } from './config/js-extension';
+import { jsExtensionSources } from './config/js-extension';
 
 ensureHymnalData();
 
-const root = fileURLToPath(new URL('.', import.meta.url));
 /** The workspace sources the native build reads whose imports carry a `.js` extension (`config/js-extension.ts`). */
 const jsExtensionDirs = ['../../../packages/hymnal/src', '../../../packages/core/src/bible'].map(
   (dir) => fileURLToPath(new URL(dir, import.meta.url)),
@@ -42,8 +41,9 @@ export default {
   config: { tsConfigPaths: true },
   alias: {
     web: replaced,
-    native: { ...replaced, ...jsExtensionAliases(root, jsExtensionDirs) },
+    native: replaced,
   },
+  bun: { plugins: [jsExtensionSources(jsExtensionDirs)] },
   app: { name, scheme: 'hymnal' },
   native: {
     reactNative: false,

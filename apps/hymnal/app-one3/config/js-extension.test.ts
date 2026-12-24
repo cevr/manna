@@ -1,48 +1,43 @@
-/* oxlint-disable effect/noNodeBuiltinImport -- the test lays out package directories on disk for the aliases to read. */
+/* oxlint-disable effect/noNodeBuiltinImport, effect/noAsyncFunction, effect/noDynamicImports -- the test lays out package directories on disk, waits for Bun's bundler and imports the bundle it wrote. */
 
 import { expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { jsExtensionAliases } from './js-extension';
+import { jsExtensionSources } from './js-extension';
 
-const tree = (files: Record<string, Record<string, string>>) => {
+const tree = (files: Record<string, string>) => {
   const base = mkdtempSync(join(tmpdir(), 'js-ext-'));
-  for (const [dir, names] of Object.entries(files)) {
-    mkdirSync(join(base, dir), { recursive: true });
-    for (const [name, text] of Object.entries(names)) writeFileSync(join(base, dir, name), text);
+  for (const [file, text] of Object.entries(files)) {
+    mkdirSync(join(base, file, '..'), { recursive: true });
+    writeFileSync(join(base, file), text);
   }
   return base;
 };
 
-test("aliases each module's .js name a module beside it imports to its .ts file, from the root", () => {
+test("an import of ./model.js reaches the importer's own model, in a listed package and outside one", async () => {
   const base = tree({
-    'packages/lib': {
-      'chord.ts': "import { a } from './hymn.js';",
-      'hymn.ts': "import { b } from './chord.js';",
-      'index.ts': '',
-      'chord.test.ts': "import { c } from './index.js';",
-      'types.d.ts': '',
-    },
-    'packages/core': { 'canon.ts': '', 'parse.ts': "import { d } from './canon.js';" },
+    'entry.ts': "export { hymn } from './hymnal/hymn'; export { effect } from './effect/schema';",
+    'hymnal/hymn.ts': "import { model } from './model.js'; export const hymn = model;",
+    'hymnal/model.ts': "export const model = 'the hymnal model';",
+    'effect/schema.js': "import { model } from './model.js'; export const effect = model;",
+    'effect/model.js': "export const model = 'the effect model';",
   });
-  expect(
-    jsExtensionAliases(join(base, 'app'), [
-      join(base, 'packages/lib'),
-      join(base, 'packages/core'),
-    ]),
-  ).toEqual({
-    './chord.js': './../packages/lib/chord.ts',
-    './hymn.js': './../packages/lib/hymn.ts',
-    './canon.js': './../packages/core/canon.ts',
+  const built = await Bun.build({
+    entrypoints: [join(base, 'entry.ts')],
+    outdir: join(base, 'out'),
+    plugins: [jsExtensionSources([join(base, 'hymnal')])],
+  });
+  expect(built.success).toBe(true);
+  expect(await import(join(base, 'out/entry.js'))).toMatchObject({
+    hymn: 'the hymnal model',
+    effect: 'the effect model',
   });
 });
 
-test('two directories with a module of one name throw', () => {
-  const uses = { 'model.ts': '', 'use.ts': "import { m } from './model.js';" };
-  const base = tree({ a: uses, b: uses });
-  expect(() => jsExtensionAliases(base, [join(base, 'a'), join(base, 'b')])).toThrow(
-    './model.js names both',
-  );
+test('the app aliases no relative import, which would reach every package in the bundle', () => {
+  const config = readFileSync(join(import.meta.dir, '../one.config.ts'), 'utf8');
+  expect(config).toContain('native: replaced,');
+  expect(config).toContain('plugins: [jsExtensionSources(jsExtensionDirs)]');
 });
