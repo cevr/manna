@@ -138,22 +138,32 @@ const literalsOf = (path: string, source: string): ReadonlyArray<Literal> => {
 const WIRING = /(?:\b(?:class|id|href|rel)|"aria-(?:labelledby|expanded|busy)"): $/;
 const SHOWN = /(?:\b(?:title|alt|label|placeholder|content)|"aria-[\w-]+"|children): (?:\[\s*)?$/;
 
+/** The calls that take a selector. */
+const SELECTS = /\.(?:querySelector|querySelectorAll|closest|matches)\($/;
+/** A selector as a string alone gives it away: a class, an id or an attribute, with no space in it but before `li`. */
+const SELECTOR = /^[.#[][\w-]\S*(?: li)?$/;
+
 /** Whether a string can be words a reader meets, and not a name the code goes by. */
 const isShown = ({ text, before, after }: Literal): boolean => {
   if (!/\p{L}/u.test(text)) return false;
   if (WIRING.test(before) || /[!=]== $/.test(before) || after.startsWith(':')) return false;
-  if (/^[.#[][\w-]/.test(text)) return false;
+  if (SELECTS.test(before) || SELECTOR.test(text)) return false;
   if (/\bTaggedStruct\($/.test(before) && /^\p{L}+$/u.test(text)) return false;
   const alone = /\n\s*$/.test(before) && /^,?\n/.test(after) && /^[\p{L}\p{P}]+$/u.test(text);
   return SHOWN.test(before) || alone || /\s|^\p{Lu}/u.test(text);
 };
 
-/** Every string of a stylesheet with its escapes read, and the sheet around it with its comments and strings blanked. */
+/** Every string of a stylesheet with its escapes read, and the sheet around it with its addresses, comments and strings blanked. */
 const sheetLiteralsOf = (sheet: string): ReadonlyArray<Literal> => {
-  const inside = /\/\*[^]*?(?:\*\/|$)|(["'])((?:(?!\1)[^\\]|\\[^])*)(?:\1|$)/g;
-  const bare = sheet.replace(inside, (found) => ' '.repeat(found.length));
+  const inside =
+    /(?<![\w-])url\(\s*(?!["'\s])(?:[^)\\]|\\[^])*(?:\)|$)|\/\*[^]*?(?:\*\/|$)|(["'])((?:(?!\1)[^\\]|\\[^])*)(?:\1|$)/gi;
+  const bare = sheet.replace(inside, (found) =>
+    found.replace(/^(url\()?([^]*?)(\))?$/i, (_, open = '', within: string, close = '') =>
+      [open, ' '.repeat(within.length), close].join(''),
+    ),
+  );
   return [...sheet.matchAll(inside)]
-    .filter(([whole]) => !whole.startsWith('/*'))
+    .filter(([whole]) => /^["']/.test(whole))
     .map((found) => ({
       text: (found[2] ?? '')
         .replace(/\\([0-9a-f]{1,6})\s?/gi, (_, hex: string) =>
@@ -435,6 +445,8 @@ describe('the words of the view', () => {
       '<p data-lead="He waited" />',
       '<p type="He waited" />',
       '<p>. Then he waited</p>',
+      '<p>[He waited slowly.]</p>',
+      '<p>.he, waited</p>',
       "<p>{'he waited'}</p>",
       '<p>{on && "He waited"}</p>',
       '<p title="waited" />',
@@ -459,6 +471,8 @@ describe('the words of the view', () => {
       `content: counter(x) '${words}'`,
       `--lead: '${words}'; content: var(--lead)`,
       `list-style-type: '${words}'`,
+      `background: url(a/*b.png); content: '${words}'`,
+      `background: url(a;font:b) '${words}'`,
       `quotes: '${words}' ''`,
       `content: /* it's */ "${words}"`,
       `content: '\\52 ead this stop slowly.'`,
@@ -468,7 +482,7 @@ describe('the words of the view', () => {
   });
 
   test('are not the names a stylesheet goes by', () => {
-    const sheet = `/* The reader's */ @font-face { font-family: 'A Face'; src: url('/a.woff2') format('woff2'); }
+    const sheet = `/* The reader's */ @font-face { font-family: 'A Face'; src: url('/a.woff2') format('woff2'), url(/a/*b.woff2) format('woff2'); }
       .a[data-open='false' i] { --text: 'A Face', 'Old Style', Georgia, serif; font: 1rem 'A Face'; }
       .a::before { content: '\\201C'; } .a::after { content: '— ' / ''; }`;
     expect(strangersIn('a.css', sheet)).toEqual([]);
