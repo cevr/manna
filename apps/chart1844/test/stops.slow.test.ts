@@ -21,11 +21,14 @@ const WIDTHS = [
 ] as const;
 /** Every width a layout of the stop changes at, and the ends of the range it is read at. */
 const READ_AT = [320, 390, 768, 820, 1024, 1179, 1180, 1280, 1920] as const;
+/** The widths a note number is pressed at. */
+const PRESSED_AT = [320, 390, 820, 1024, 1280, 1920] as const;
 /**
- * The numbers inside a running sentence, the inline exception of WCAG 2.5.8: a target of 24 px where
+ * The numbers in a line of the text, the inline exception of WCAG 2.5.8: those inside a running
+ * sentence, and those of the labelled run that trails a paragraph. Each is a target of 24 px where
  * every other is one of 44.
  */
-const IN_SENTENCE = '.stop-row > p .stop-note';
+const IN_TEXT_LINE = '.stop-row > p .stop-note';
 const MOTION = ['no-preference', 'reduce'] as const;
 const STOP = '/stops/the-seven-times';
 const SECTION = 'edson';
@@ -231,7 +234,7 @@ describe('a stop', () => {
     }));
 
   for (const width of READ_AT)
-    test(`at ${String(width)} keeps to the width, every block of text to lines of 75 letters and every target to its size`, () =>
+    test(`at ${String(width)} keeps to the width, every block of text to lines of 75 letters and every target to 44 px, or to 24 for a number inside a sentence or in the run that trails a paragraph`, () =>
       opened({ path: `${STOP}#the-words-quoted`, size: { width, height: 800 } }, async (page) => {
         await atRest(page);
         await page.waitForFunction(() => document.fonts.status === 'loaded');
@@ -303,13 +306,49 @@ describe('a stop', () => {
               );
             }).length,
           };
-        }, IN_SENTENCE);
+        }, IN_TEXT_LINE);
         expect(over).toBeLessThanOrEqual(0);
         expect(blocks).toBeGreaterThan(60);
         expect(long).toEqual([]);
         expect(small).toEqual([]);
         expect(crossed).toEqual([]);
         expect(touching).toBe(0);
+      }));
+
+  for (const width of PRESSED_AT)
+    test(`at ${String(width)} every note number takes a press over the whole of its box`, () =>
+      opened({ path: STOP, size: { width, height: 800 } }, async (page) => {
+        await atRest(page);
+        await page.waitForFunction(() => document.fonts.status === 'loaded');
+        for (const button of await page.locator('.stop-sources button:visible').all())
+          await button.click();
+        const { pressed, missed } = await page.evaluate(() => {
+          const notes = [...document.querySelectorAll('.stop-note')].filter((el) =>
+            el.checkVisibility(),
+          );
+          return {
+            pressed: notes.length,
+            missed: notes.flatMap((note) => {
+              note.scrollIntoView({ block: 'center', behavior: 'instant' });
+              const { left, right, top, bottom } = note.getBoundingClientRect();
+              const [x, y] = [(left + right) / 2, (top + bottom) / 2];
+              return Object.entries({
+                centre: [x, y],
+                left: [left + 2, y],
+                right: [right - 2, y],
+                top: [x, top + 2],
+                bottom: [x, bottom - 2],
+              } as const)
+                .filter(([, [px, py]]) => !note.contains(document.elementFromPoint(px, py)))
+                .map(
+                  ([where]) =>
+                    `${note.textContent ?? ''} ${where} ${note.closest('p, li, figure, aside')?.className ?? ''}`,
+                );
+            }),
+          };
+        });
+        expect(pressed).toBeGreaterThan(30);
+        expect(missed).toEqual([]);
       }));
 
   for (const reducedMotion of MOTION)

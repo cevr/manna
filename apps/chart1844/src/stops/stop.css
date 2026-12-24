@@ -182,9 +182,10 @@ body:has(.stop) {
     text-decoration: underline;
   }
 }
-/* A number inside a sentence: 24 px and more to press, drawn no wider than the number. */
+/* A number in a line of the text: 24 px and more to press, drawn no wider than the number and laid over the words beside it. */
 .stop-row > p .stop-note {
   --beside: calc((25px - 1ch) / 2);
+  position: relative;
   display: inline;
   padding: 0.5em var(--beside);
   margin-inline: calc(0.22em - var(--beside));
