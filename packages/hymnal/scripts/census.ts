@@ -44,7 +44,7 @@
  *
  * - `matches`: no ruling changes a word; the row is the base row, written
  *   from `data/fixes/NNN.json` where the page varies its refrain by stanza
- *   or the owner answered a `disputed` ruling for the page (the base row's
+ *   or a `disputed` ruling is answered for the page (the base row's
  *   words, divided as the page prints them).
  * - `fixed`: rulings on crops of a photo or a scan change words; the row is
  *   the base row with every ruling applied, written from
@@ -443,10 +443,12 @@ const Ruling = Schema.Struct({
    */
   layout: Schema.optionalKey(Schema.String),
   /**
-   * The owner's answer to a `disputed` ruling: which of the two the row
-   * keeps. `source`: the row keeps its words and layout, and the ruling
-   * still settles its lines. `page`: the row follows the page (its printed
-   * source redivided), the ruling settles no line, and it stays as the
+   * The answer to a `disputed` ruling: which of the two the row keeps. The
+   * `owner` gives it, or a unit's `brief` where the row follows the page's
+   * line breaks and no word changes (`answersFor`): words are the owner's.
+   * `source`: the row keeps its words and layout, and the ruling still
+   * settles its lines. `page`: the row follows the page (its printed source
+   * redivided), the ruling settles no line, and it stays as the
    * record of the place, its crops and its judge. Either way the hymn takes
    * the state its words give. On a `words` ruling read off an engraving,
    * `page` says the row sings those words (`takesPage`): the 1985 book's
@@ -454,7 +456,7 @@ const Ruling = Schema.Struct({
    */
   answer: Schema.optionalKey(
     Schema.Struct({
-      by: Schema.Literal('owner'),
+      by: Schema.Literals(['owner', 'brief']),
       on: Schema.String,
       keeps: Schema.Literals(['page', 'source']),
       quote: Schema.String,
@@ -463,15 +465,27 @@ const Ruling = Schema.Struct({
 });
 export type Ruling = typeof Ruling.Type;
 
-/** Whether a ruling is a dispute the owner has not answered: its hymn waits on him. */
-const awaitsOwner = (ruling: Ruling) => ruling.kind === 'disputed' && ruling.answer === undefined;
+/** Whether a ruling's answer is its author's to give: the owner's always, a brief's only for the page's line breaks over the row's own words. */
+const answersFor = (ruling: Ruling) =>
+  ruling.answer?.by === 'owner' ||
+  (ruling.answer?.by === 'brief' &&
+    ruling.kind === 'disputed' &&
+    ruling.answer.keeps === 'page' &&
+    !changes(ruling));
 
-/** Whether the owner answered a ruling's dispute for the page: the row follows the page there. */
-const keepsPage = (ruling: Ruling) => ruling.kind === 'disputed' && ruling.answer?.keeps === 'page';
+/** Whether a ruling is a dispute with no answer that holds (`answersFor`): its hymn waits on the owner. */
+const awaitsOwner = (ruling: Ruling) => ruling.kind === 'disputed' && !answersFor(ruling);
+
+/** Whether a ruling's dispute is answered for the page: the row follows the page there. */
+const keepsPage = (ruling: Ruling) =>
+  ruling.kind === 'disputed' && answersFor(ruling) && ruling.answer?.keeps === 'page';
 
 /** Whether the owner answered that the row sings the words this ruling read, though its page is a later engraving. */
 const takesPage = (ruling: Ruling) =>
-  ruling.kind === 'words' && !on1985(ruling) && ruling.answer?.keeps === 'page';
+  ruling.kind === 'words' &&
+  !on1985(ruling) &&
+  ruling.answer?.by === 'owner' &&
+  ruling.answer.keeps === 'page';
 
 const RulingsFile = Schema.Struct({ number: Schema.Int, rulings: Schema.Array(Ruling) });
 const decodeRulings = Schema.decodeEffect(Schema.fromJsonString(RulingsFile));
@@ -2566,7 +2580,7 @@ const on1985 = (ruling: Ruling) =>
  * A hymn's state from its rulings alone: `unsettled` when a ruling could not
  * read its crops, a ruling that changes words rests on an engraving's crop
  * the owner has not taken (`takesPage`), or a judge found the page lays the
- * row out otherwise (`disputed`) and the owner has not answered it
+ * row out otherwise (`disputed`) and no answer that holds settles it
  * (`answer`),
  * `fixed` when rulings on crops of the 1985 book, or taken by the owner,
  * change words,
@@ -2673,6 +2687,9 @@ const kindProblems = (what: string, ruling: Ruling): string[] => {
     ...(ruling.answer !== undefined && ruling.kind !== 'disputed' && !takesPage(ruling)
       ? [`${what} answers no dispute`]
       : []),
+    ...(ruling.answer !== undefined && !answersFor(ruling)
+      ? [`${what} is answered by a brief, but only the owner answers for more than a line break`]
+      : []),
     ...(keepsPage(ruling) && settles ? [`${what} is answered page but settles a line`] : []),
     ...(ruling.kind === 'disputed' && !keepsPage(ruling) && !settles
       ? [`${what} is disputed but settles no line`]
@@ -2753,8 +2770,8 @@ const stateProblems = (
  * An entry's fix file: it sings what the row sings, unit by unit and variant
  * by variant. A census fix keeps its base row as `replaces`, belongs to a
  * `fixed` entry (or to a `matches` entry that sings its row's words and
- * either writes a refrain the page varies by stanza or, under a dispute the
- * owner answered for the page (`keepsPage`), divides the lines as the page
+ * either writes a refrain the page varies by stanza or, under a dispute
+ * answered for the page (`keepsPage`), divides the lines as the page
  * does: it changes no word) and names in every line's `from` a deciding
  * image of the hymn, a system and a row; origin/main's prior fixes carry none.
  */

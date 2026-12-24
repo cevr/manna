@@ -47,12 +47,12 @@
         }
       ],
       "judge": "hc-amen-words implementor (Opus)",
-      "why": "041-strip1600.jpg system 3: past the repeat sign, under the fourth ending, 'A - men.' stands on stanza 4's row alone, on music of its own, so it is sung after the last stanza and is no part of the poem line before it. The base row runs it on in that line. Answered by the owner on 2026-12-24 (q277): the Amen is shown as words, on its own line as every closing Amen is.",
+      "why": "041-strip1600.jpg system 3: past the repeat sign, under the fourth ending, 'A - men.' stands on stanza 4's row alone, on music of its own, so it is sung after the last stanza and is no part of the poem line before it. The base row runs it on in that line. The brief of the unit hc-amen-words (item 2) sets every closing Amen on its own line; no word changes.",
       "answer": {
-        "by": "owner",
+        "by": "brief",
         "on": "2026-12-24",
         "keeps": "page",
-        "quote": "Yes, add them"
+        "quote": "One spelling and one place, decided from the five that already hold theirs"
       }
     },
     {

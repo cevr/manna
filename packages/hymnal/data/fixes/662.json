@@ -1,7 +1,7 @@
 {
   "number": 662,
   "title": "Let All Mortal Flesh Keep Silence",
-  "print": "the deciding page (p648.jpg), each line at its system and row there, by the owner's answer of 2026-12-24 (q277, \"Yes, add them\": a printed Amen is shown as words wherever the page prints it): the Amen the page prints after the last stanza is that stanza's last line, apart from the line before it, as every closing Amen in data/fixes/amens.json; no word changes (data/crops/662/rulings.json).",
+  "print": "the deciding page (p648.jpg), each line at its system and row there: the Amen the page prints after the last stanza is that stanza's last line, apart from the line before it, as every closing Amen in data/fixes/amens.json; no word changes (data/crops/662/rulings.json).",
   "stanzas": [
     [
       {

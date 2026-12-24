@@ -714,6 +714,37 @@ describe('census', () => {
           }),
       );
 
+      it.effect(
+        "takes a brief's answer for the page's line breaks, and never for words, which wait on the owner",
+        () =>
+          Effect.gen(function* () {
+            const { census, sources, n, all, ruled } = yield* pageAnswered;
+            const brief = { ...answer('page'), by: 'brief' } as const;
+            const told = (one: Ruling) =>
+              aboutOnly(census, withRulings(sources, n, [...all.slice(1), one]), n);
+            const refused = `${n} ruling ${all.length} is answered by a brief, but only the owner answers for more than a line break`;
+            const waits = `${n} says matches, its rulings make it unsettled`;
+            const split: Ruling = { ...ruled([]), answer: brief };
+            expect(told(split)).toEqual(told(ruled([])));
+            expect(told({ ...split, sung: `${split.row} unruled` })).toEqual(
+              expect.arrayContaining([refused, waits]),
+            );
+            expect(told({ ...split, answer: { ...brief, keeps: 'source' } })).toEqual(
+              expect.arrayContaining([refused, waits]),
+            );
+
+            const engraved = sources.rulings.get(398)!;
+            const at = engraved.findIndex((one) => one.kind === 'words');
+            const words = engraved.map((one, i) => (i === at ? { ...one, answer: brief } : one));
+            expect(aboutOnly(census, withRulings(sources, 398, words), 398)).toEqual(
+              expect.arrayContaining([
+                `398 ruling ${at + 1} is answered by a brief, but only the owner answers for more than a line break`,
+                '398 says fixed, its rulings make it unsettled',
+              ]),
+            );
+          }),
+      );
+
       it.effect('flags an answer on a ruling that is not disputed', () =>
         Effect.gen(function* () {
           const { census, sources, n, all } = yield* pageAnswered;
@@ -1486,29 +1517,41 @@ describe('census', () => {
 
   describe("the owner's answers (rows the page contradicts)", () => {
     /** The hymns whose committed rulings hold an answer `keeps`, or (`undefined`) an unanswered `disputed` ruling. */
-    const answeredBy = (sources: Sources, keeps: 'page' | 'source' | undefined) =>
+    const answeredBy = (
+      sources: Sources,
+      keeps: 'page' | 'source' | undefined,
+      by: ReadonlyArray<'owner' | 'brief'> = ['owner', 'brief'],
+    ) =>
       [...sources.rulings]
         .filter(([, rulings]) =>
           rulings.some(
             (ruling) =>
               ruling.kind === 'disputed' &&
-              (keeps === undefined ? ruling.answer === undefined : ruling.answer?.keeps === keeps),
+              (ruling.answer === undefined
+                ? keeps === undefined
+                : ruling.answer.keeps === keeps && by.includes(ruling.answer.by)),
           ),
         )
         .map(([n]) => n)
         .toSorted((a, b) => a - b);
 
-    it.effect('answers page for ten hymns, source for two, and leaves none disputed', () =>
-      Effect.gen(function* () {
-        const { sources } = yield* read;
-        expect(answeredBy(sources, 'page')).toEqual([3, 18, 41, 116, 162, 207, 214, 402, 662, 668]);
-        expect(answeredBy(sources, 'source')).toEqual([58, 243]);
-        expect(answeredBy(sources, undefined)).toEqual([]);
-      }),
+    it.effect(
+      "answers page for six hymns and source for two, a brief page for four hymns' Amen lines, and leaves none disputed",
+      () =>
+        Effect.gen(function* () {
+          const { sources } = yield* read;
+          expect(answeredBy(sources, 'page', ['owner'])).toEqual([3, 18, 162, 207, 214, 402]);
+          expect(answeredBy(sources, 'page', ['brief'])).toEqual([41, 116, 662, 668]);
+          expect(answeredBy(sources, 'source', ['owner'])).toEqual([58, 243]);
+          expect(answeredBy(sources, 'source', ['brief'])).toEqual([]);
+          expect(answeredBy(sources, undefined)).toEqual([]);
+        }),
     );
 
-    /** A compiled line: its syllables, each with its word's place in the line (0 = first). */
-    const CompiledLines = Schema.Array(Schema.Array(Schema.Struct({ word: Schema.Int })));
+    /** A compiled line: its syllables, each with its text and its word's place in the line (0 = first). */
+    const CompiledLines = Schema.Array(
+      Schema.Array(Schema.Struct({ word: Schema.Int, text: Schema.String })),
+    );
     /** The parts of a compiled hymn (`data/sdah-1985/NNN.json`) these cases read. */
     const decodeCompiled = Schema.decodeEffect(
       Schema.fromJsonString(
@@ -1520,13 +1563,26 @@ describe('census', () => {
         }),
       ),
     );
+    const lettersOf = (text: string) => text.toLowerCase().replace(/\P{L}/gu, '');
+    /** The compounds a page's shape reader says it counted as two words ("'heart-felt' counted as two words"), by their letters: another reader counts one as one. */
+    const halvedBy = (odd: string | null | undefined): ReadonlySet<string> =>
+      new Set(
+        [...(odd ?? '').matchAll(/'([^']+)' (?:is )?counted as two words/g)].map(([, compound]) =>
+          lettersOf(compound ?? ''),
+        ),
+      );
+    /** The words a page's reader counts in a line, each compound it `halved` as two. */
+    const wordsIn = (line: (typeof CompiledLines.Type)[number], halved: ReadonlySet<string>) =>
+      [...Map.groupBy(line, (syllable) => syllable.word).values()]
+        .map((syllables) => lettersOf(syllables.map((syllable) => syllable.text).join('')))
+        .reduce((sum, word) => sum + (halved.has(word) ? 2 : 1), 0);
     /** Each line's first word by its place in the part (1 = the part's first word), and the part's word count. */
-    const startsOf = (lines: typeof CompiledLines.Type) => {
+    const startsOf = (lines: typeof CompiledLines.Type, halved: ReadonlySet<string>) => {
       const starts: number[] = [];
       let at = 1;
       for (const line of lines) {
         starts.push(at);
-        at += new Set(line.map((syllable) => syllable.word)).size;
+        at += wordsIn(line, halved);
       }
       return { starts, count: at - 1 };
     };
@@ -1579,7 +1635,12 @@ describe('census', () => {
                   },
                 ]),
           ];
-          return { n, stanzas: compiled.stanzas.map((stanza) => stanza.lines.length), parts };
+          return {
+            n,
+            halved: halvedBy(outline.odd),
+            stanzas: compiled.stanzas.map((stanza) => stanza.lines.length),
+            parts,
+          };
         }),
       );
     }).pipe(Effect.provide(BunServices.layer));
@@ -1611,13 +1672,13 @@ describe('census', () => {
           const hymns = yield* pageParts;
           const skipped: string[] = [];
           const lowercase: string[] = [];
-          for (const { n, parts } of hymns)
+          for (const { n, halved, parts } of hymns)
             for (const part of parts) {
               const words = part.rows.reduce((sum, row) => sum + row.words, 0);
-              const whole = startsOf(part.lines);
+              const whole = startsOf(part.lines, halved);
               const { starts, count } =
                 part.fix.at(-1)?.text === 'Amen.' && words === whole.count - 1
-                  ? startsOf(part.lines.slice(0, -1))
+                  ? startsOf(part.lines.slice(0, -1), halved)
                   : whole;
               if (words !== count) {
                 skipped.push(`${n} ${part.name}`);
@@ -1631,7 +1692,7 @@ describe('census', () => {
                   .map(({ start, k }) => `${n} ${part.name} line ${k + 1} at word ${start}`),
               );
             }
-          expect(skipped).toEqual(['402 stanza 3', '662 stanza 1', '668 stanza 1']);
+          expect(skipped).toEqual([]);
           expect(lowercase).toEqual([]);
         }),
     );
