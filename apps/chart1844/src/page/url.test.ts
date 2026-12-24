@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'bun:test';
+import { Effect, Option, Schema } from 'effect';
+import * as Arbitrary from 'effect/Arbitrary';
+import { it } from 'effect-bun-test';
 
 import { story } from '../data/index.ts';
+import { STOP_IDS } from '../data/stops/ids.ts';
+import { stops } from '../data/stops/index.ts';
+import { targetsOf } from '../data/stops/links.ts';
 import { entries } from './records.ts';
 import { chapterOf, STATION_IDS } from './story.ts';
 import {
@@ -11,6 +17,8 @@ import {
   opensStory,
   parseChart,
   START,
+  stopAt,
+  stopHref,
   type ChartState,
 } from './url.ts';
 
@@ -77,4 +85,54 @@ describe('the chart URL', () => {
     expect(parseChart('?at=second-advent&depth=argument').at).toBe('second-advent');
     expect(parseChart('?at=plagues-length').at).toBe('plagues-length');
   });
+});
+
+const THE_SEVEN_TIMES = '/stops/the-seven-times';
+
+describe('the address of a stop', () => {
+  test('every stop, section and quotation reads back as written', () => {
+    const links = [
+      ...STOP_IDS.map((stop) => ({ stop, to: '' })),
+      ...stops.flatMap((stop) => targetsOf(stop).map((to) => ({ stop: stop.id, to }))),
+    ];
+    expect(links.length).toBeGreaterThan(STOP_IDS.length + 30);
+    for (const link of links) expect(stopAt(stopHref(link))).toEqual(Option.some(link));
+    expect(new Set(links.map(stopHref)).size).toBe(links.length);
+  });
+
+  test('is a path of its own, its section the fragment', () => {
+    expect(stopHref({ stop: 'the-seven-times', to: '' })).toBe(THE_SEVEN_TIMES);
+    expect(stopHref({ stop: 'the-seven-times', to: 'edson' })).toBe(`${THE_SEVEN_TIMES}#edson`);
+    expect(stopAt(`${THE_SEVEN_TIMES}/#edson`)).toEqual(stopAt(`${THE_SEVEN_TIMES}#edson`));
+    expect(stopAt(`${THE_SEVEN_TIMES}?from=a-letter`)).toEqual(stopAt(THE_SEVEN_TIMES));
+  });
+
+  test('is no state of the chart, and the chart’s addresses are no stop', () => {
+    expect(stopAt(chartHref(START))).toEqual(Option.none());
+    expect(stopAt(chartHref({ ...START, at: '2520-miller' }))).toEqual(Option.none());
+    expect(stopAt('/stops')).toEqual(Option.none());
+    expect(stopAt('/stops/the-flood')).toEqual(Option.none());
+  });
+
+  it.effect('any other words after the path or the # are read without a fault', () =>
+    Effect.gen(function* () {
+      const known: ReadonlyArray<string> = STOP_IDS;
+      const result = yield* Arbitrary.checkEffect(
+        Arbitrary.schema(Schema.String),
+        (text) => {
+          const stop = stopAt(`/stops/${text}`);
+          const section = stopAt(`${THE_SEVEN_TIMES}#${text}`);
+          return (
+            Option.match(stop, { onNone: () => true, onSome: (at) => known.includes(at.stop) }) &&
+            Option.exists(section, (at) => at.stop === 'the-seven-times')
+          );
+        },
+        { runs: 500 },
+      );
+      expect(Arbitrary.formatCheckFailure(result)).toBeUndefined();
+      expect(stopAt(`${THE_SEVEN_TIMES}#%E0%A4%A`)).toEqual(
+        Option.some({ stop: 'the-seven-times', to: '%E0%A4%A' }),
+      );
+    }),
+  );
 });
