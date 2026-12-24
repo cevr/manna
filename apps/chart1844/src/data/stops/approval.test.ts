@@ -1,12 +1,16 @@
+import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, test } from 'bun:test';
-import { Option } from 'effect';
+import { Effect, FileSystem, Option } from 'effect';
+import { it } from 'effect-bun-test';
 
 import {
   approved,
+  approvedFiles,
   digestOf,
   documentOf,
   documentProblems,
   isOurs,
+  sealOf,
   stateOf,
   storeOf,
   storeProblems,
@@ -16,6 +20,7 @@ import {
   type Store,
   type Text,
 } from './approval.ts';
+import { stopWordsOf } from './cut.ts';
 import { first } from './first.ts';
 import { stops } from './index.ts';
 import { oursOf } from './law.ts';
@@ -25,13 +30,60 @@ import { label, said, type Ours, type Section, type Stop } from './stop.ts';
 const WAITING = [
   'the-seven-times/line',
   'the-great-jubilee/fact-1/name',
+  'the-great-jubilee/story/great-jubilee/title',
+  'the-great-jubilee/story/great-jubilee/line-0',
+  'the-great-jubilee/record/jubilee-miller/title',
+  'the-great-jubilee/record/jubilee-miller/paragraph',
+  'the-great-jubilee/story/great-jubilee/line-2',
+  'the-great-jubilee/record/jubilee-1844/title',
+  'the-great-jubilee/record/jubilee-1844/paragraph',
   'the-great-jubilee/afterwards/heading',
+  'the-great-jubilee/record/jubilee-1844/standing',
 ];
+
+/**
+ * The seal of each word of the owner, over the word and every entry resting on it. A word once
+ * answered is closed: its seal is never replaced, and a changed text waits for a new word.
+ */
+const SEALS = { q275: 'fad8dd4bb9ac02b6' };
+
+/** The labels the view draws beside the words of the store, by why each is no text the owner approves. */
+const LABELS = {
+  'names a control, by what a press of it does or did': [
+    'Back to the text',
+    'Close',
+    'Copy link',
+    'Link copied',
+    'Link to …',
+    'Next: stop',
+    'Note …, …',
+    'Open',
+    'Previous:',
+    'The link was not copied',
+  ],
+  'stands with a number the page works out': [
+    '1 minute',
+    '1 source',
+    'Stop',
+    'of',
+    '… minutes',
+    '… sources',
+  ],
+  'names a part of the page, or the document, to a screen reader or a tab': [
+    'Sources of this paragraph',
+    'The tour',
+    '…, stop … of …',
+  ],
+  'names to the loader what it waits for': ['the stop'],
+};
 
 const stop = Option.getOrThrow(Option.fromUndefinedOr(first[0]));
 const opening = Option.getOrThrow(stop.opening);
 const word = Option.getOrThrow(Option.fromUndefinedOr(approved.words[0]));
 const entry = Option.getOrThrow(Option.fromUndefinedOr(approved.entries[0]));
+const stopFour = approvedFiles.flatMap(({ file, entries }) =>
+  entries.filter(() => file === 'first.json'),
+);
 
 /** The store with the line he has not read approved in it, for the law alone. */
 const withLine: Store = {
@@ -43,15 +95,74 @@ const withLine: Store = {
 };
 
 /** A text with one character changed at its start, middle or end, one added, and one taken away. */
-const changesOf = (text: string): ReadonlyArray<string> => [
-  ...[0, Math.floor(text.length / 2), text.length - 1].map(
-    (at) => `${text.slice(0, at)}#${text.slice(at + 1)}`,
-  ),
-  `${text} `,
-  `${text}.`,
-  text.slice(1),
-  text.slice(0, -1),
-];
+const changesOf = (text: string): ReadonlyArray<string> =>
+  [
+    ...[0, Math.floor(text.length / 2), text.length - 1].map(
+      (at) => `${text.slice(0, at)}#${text.slice(at + 1)}`,
+    ),
+    `${text} `,
+    `${text}.`,
+    text.slice(1),
+    text.slice(0, -1),
+    `${text}\u00a0`,
+    text.replace(' ', '\u00a0'),
+  ].filter((changed) => changed !== text);
+
+/** A string of a source file, with the code on either side of it. */
+interface Literal {
+  readonly text: string;
+  readonly before: string;
+  readonly after: string;
+}
+
+/** The strings of a source file, its types and comments taken off, each value put into one written as "…". */
+const literalsOf = (source: string): ReadonlyArray<Literal> => {
+  const inner: string[] = [];
+  const code = new Bun.Transpiler({ loader: 'tsx' })
+    .transformSync(source)
+    .replace(/\$\{([^{}]*)\}/g, (_, value: string) => {
+      inner.push(value);
+      return '…';
+    });
+  expect(code).not.toContain('${');
+  return [code, ...inner].flatMap((each) =>
+    [...each.matchAll(/(["'`])((?:(?!\1)[^\\]|\\[^])*)\1/g)].map((found) => ({
+      text: found[2] ?? '',
+      before: each.slice(0, found.index),
+      after: each.slice(found.index + found[0].length),
+    })),
+  );
+};
+
+const WIRING =
+  /(?:\b(?:class|id|href|rel|type|role)|"(?:data-[\w-]+|aria-(?:labelledby|expanded|busy))"): $/;
+const SHOWN = /(?:\b(?:title|alt|label|placeholder|content)|"aria-[\w-]+"|children): (?:\[\s*)?$/;
+
+/** Whether a string can be words a reader meets, and not a name the code goes by. */
+const isShown = ({ text, before, after }: Literal): boolean => {
+  if (!/\p{L}/u.test(text)) return false;
+  if (WIRING.test(before) || /[!=]== $/.test(before) || after.startsWith(':')) return false;
+  if (/^[.#[][\w-]/.test(text)) return false;
+  const alone = /\n\s*$/.test(before) && /^,?\n/.test(after) && /^\p{L}+$/u.test(text);
+  return SHOWN.test(before) || alone || /\s|^\p{Lu}/u.test(text);
+};
+
+/** The words a file of the view holds that are no text of the store: in its strings, or set by its sheet. */
+const strangersIn = (path: string, source: string): ReadonlyArray<string> => {
+  const known = new Set(texts.map(({ text }) => text));
+  const drawn = [
+    ...[source]
+      .filter(() => path.endsWith('.css'))
+      .flatMap((sheet) => [...sheet.matchAll(/\bcontent:\s*(["'])(.*?)\1/g)])
+      .map(([, , words = '']) => words),
+    ...[source]
+      .filter(() => !path.endsWith('.css'))
+      .flatMap(literalsOf)
+      .filter(isShown)
+      .map(({ text }) => text),
+  ];
+  return drawn.map((text) => text.trim()).filter((text) => /\p{L}/u.test(text) && !known.has(text));
+};
 
 const reworded = (ours: Ours, from: string, to: string): Ours => {
   const text = ours.text.replace(from, to);
@@ -78,7 +189,10 @@ describe('what the owner has approved', () => {
 
   test('no text of ours is left out of the reading', () => {
     const known = (each: ReadonlyArray<Pick<Text, 'text'>>) => each.map(({ text }) => text).sort();
-    for (const each of stops) expect(known(textsOf(each))).toEqual(known(oursOf(each)));
+    for (const each of stops) {
+      const typed = textsOf(each).filter(({ field }) => Option.isNone(field));
+      expect(known(typed)).toEqual(known(oursOf(each)));
+    }
     const joined: Stop = {
       ...stop,
       picture: { _tag: 'Plate', plate: 'baruch', alt: 'Baruch in prison' },
@@ -97,6 +211,28 @@ describe('what the owner has approved', () => {
       'the-seven-times/planted/block-1-2',
       'the-seven-times/line',
     ]);
+  });
+
+  test('what the view is given to draw is held as it is drawn', () => {
+    for (const each of stops) {
+      const { title, headline, sections, see, next } = stopWordsOf(each, (quote) => quote);
+      const drawn = [
+        title,
+        headline,
+        ...sections.flatMap(({ heading, blocks }) => [
+          heading,
+          ...blocks.flatMap((block) => {
+            if (block._tag !== 'Passage') return [];
+            return [block.runs.map(({ text }) => text).join('')];
+          }),
+        ]),
+        ...see.map((record) => record.title),
+      ];
+      const held = textsOf(each).map(({ text }) => text);
+      expect(drawn.filter((text) => !held.includes(text))).toEqual([]);
+      const ahead = Option.toArray(next).flatMap((at) => [at.title, ...Option.toArray(at.line)]);
+      expect(ahead.filter((text) => !texts.some((other) => other.text === text))).toEqual([]);
+    }
   });
 
   test('one character changed in any approved text makes that text, and no other, unapproved', () => {
@@ -156,7 +292,7 @@ describe('what the owner has approved', () => {
   });
 
   test('a text whose words changed says which word of his it had', () => {
-    const changed = { name: entry.text, text: 'At a glance.', grounds: [] };
+    const changed = { name: entry.text, text: 'At a glance.' };
     expect(stateOf(changed)).toEqual(expect.objectContaining({ _tag: 'Changed', word }));
   });
 });
@@ -185,6 +321,83 @@ describe('the store of approvals', () => {
       expect(storeOf({ words: [lacking], entries: [] })).toEqual(Option.none());
     }
     expect(Option.isSome(storeOf(approved))).toBe(true);
+  });
+
+  test('refuses a word given on no day of the calendar', () => {
+    for (const date of ['2026-99-99', '2026-02-30', '2026-13-01', '2026-12-00', '24-12-2026'])
+      expect(storeOf({ words: [{ ...word, date }], entries: [] })).toEqual(Option.none());
+  });
+
+  test('is closed under each word: nothing resting on one is changed, added, taken away or moved', () => {
+    expect(Object.fromEntries(approved.words.map((each) => [each.question, sealOf(each)]))).toEqual(
+      SEALS,
+    );
+    const from = (file: string, change: (entries: Store['entries']) => Store['entries']) =>
+      approvedFiles.map((each) => {
+        if (each.file !== file) return each;
+        return { ...each, entries: change(each.entries) };
+      });
+    const planted = { ...entry, text: 'the-seven-times/line' };
+    const opened = [
+      from('first.json', ([head = entry, ...rest]) => [
+        { ...head, digest: digestOf('Seven times') },
+        ...rest,
+      ]),
+      from('first.json', (entries) => [...entries, planted]),
+      from('to-come.json', () => [planted]),
+      from('first.json', (entries) => entries.slice(1)),
+      approvedFiles.map(({ file, entries }) => {
+        if (file === 'first.json') return { file, entries: entries.slice(0, -1) };
+        if (file === 'middle.json') return { file, entries: stopFour.slice(-1) };
+        return { file, entries };
+      }),
+    ];
+    for (const files of opened) expect(sealOf(word, files)).not.toBe(SEALS.q275);
+    expect(sealOf({ ...word, commit: '0'.repeat(40) })).not.toBe(SEALS.q275);
+    const later = from('to-come.json', () => [{ ...planted, word: 'q300' }]);
+    expect(sealOf(word, later)).toBe(SEALS.q275);
+  });
+});
+
+describe('the words of the view', () => {
+  it.effect('are the store’s, or labels', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const folder = `${import.meta.dir}/../../stops`;
+      const files = (yield* fs.readDirectory(folder)).filter((file) =>
+        /\.(?:tsx|css)$|^(?:frame|words-browser)\.ts$/.test(file),
+      );
+      expect(files).toContain('stop-view.tsx');
+      const strangers = yield* Effect.forEach(
+        files,
+        (file) =>
+          Effect.map(fs.readFileString(`${folder}/${file}`), (source) => strangersIn(file, source)),
+        { concurrency: 4 },
+      );
+      expect([...new Set(strangers.flat())].sort()).toEqual(Object.values(LABELS).flat().sort());
+    }).pipe(Effect.provide(BunServices.layer)),
+  );
+
+  test('are found wherever they are typed', () => {
+    const typed = [
+      '<p>He waited long.</p>',
+      '<p>he waited</p>',
+      '<p>waited</p>',
+      '<p>{props.name}waited</p>',
+      '<p>. Then he waited</p>',
+      "<p>{'he waited'}</p>",
+      '<p>{on && "He waited"}</p>',
+      '<p title="waited" />',
+      '<Lead words="he waited" />',
+      '<p>{`${n} men waited`}</p>',
+      "<p>{`${on ? 'He waited' : ''}`}</p>",
+    ];
+    for (const each of typed)
+      expect(strangersIn('a.tsx', `const A = (props) => ${each};`).join()).toContain('waited');
+    expect(strangersIn('frame.ts', "export const more = { lead: 'He waited' };")).toEqual([
+      'He waited',
+    ]);
+    expect(strangersIn('a.css', "p::after { content: 'waited' / ''; }")).toEqual(['waited']);
   });
 });
 

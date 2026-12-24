@@ -1,5 +1,6 @@
-import { Array as Arr, Data, Option, Predicate, Schema } from 'effect';
+import { Array as Arr, Data, DateTime, Option, Predicate, Schema } from 'effect';
 
+import type { Quote } from '../../schema.ts';
 import { frame } from '../../stops/frame.ts';
 import first from './approved/first.json' with { type: 'json' };
 import everyStop from './approved/frame.json' with { type: 'json' };
@@ -7,22 +8,31 @@ import long from './approved/long.json' with { type: 'json' };
 import middle from './approved/middle.json' with { type: 'json' };
 import last from './approved/to-come.json' with { type: 'json' };
 import words from './approved/words.json' with { type: 'json' };
-import { partOf, quotationOf, verseOf } from './find.ts';
+import { chapterOf, lineOf, partOf, quotationId, quotationOf, recordOf, verseOf } from './find.ts';
 import { STOP_IDS } from './ids.ts';
 import { stops } from './index.ts';
-import type { Ground, Ours, Stop } from './stop.ts';
+import { readingOf, typeset } from './read.ts';
+import { verse, type Block, type Ground, type Ours, type Section, type Stop } from './stop.ts';
 
 const matching = (pattern: RegExp) => Schema.String.check(Schema.isPattern(pattern));
+
+/** A day of the calendar, as an ISO date gives it. */
+const Day = matching(/^\d{4}-\d{2}-\d{2}$/).check(
+  Schema.makeFilter((date) =>
+    Option.exists(DateTime.make(date), (at) => DateTime.formatIsoDateUtc(at) === date),
+  ),
+);
 
 /** A word of the owner: the question he was asked and when, what he answered, and the page he had read, as the commit served it. */
 const Word = Schema.Struct({
   question: matching(/^q\d+$/),
-  date: matching(/^\d{4}-\d{2}-\d{2}$/),
+  date: Day,
   asked: matching(/\S/),
   answered: matching(/\S/),
   page: matching(/^\/stops\//),
   commit: matching(/^[0-9a-f]{40}$/),
 });
+type Word = typeof Word.Type;
 
 /** One text he approved: its name, the digest of its words as he read them, and the question whose answer it rests on. */
 const Entry = Schema.Struct({
@@ -38,40 +48,118 @@ export type Store = typeof Store.Type;
 /** Reads a store, and refuses one with a part of an entry or of a word missing. */
 export const storeOf = Schema.decodeUnknownOption(Store);
 
-/** The store of `approved/`, which is written by hand and by no code. */
+/** The entries of `approved/` by the file each stands in, written by hand and by no code. */
+export const approvedFiles: ReadonlyArray<{
+  readonly file: string;
+  readonly entries: Store['entries'];
+}> = [
+  { file: 'frame.json', entries: everyStop },
+  { file: 'first.json', entries: first },
+  { file: 'middle.json', entries: middle },
+  { file: 'long.json', entries: long },
+  { file: 'to-come.json', entries: last },
+];
+
+/** The store of `approved/`. */
 export const approved: Store = Schema.decodeSync(Store)({
   words,
-  entries: [...everyStop, ...first, ...middle, ...long, ...last],
+  entries: approvedFiles.flatMap(({ entries }) => entries),
 });
 
 /** Words of ours, as against a pointer at the data's. */
 export const isOurs = Predicate.or(Predicate.isTagged('Sentence'), Predicate.isTagged('Label'));
 
-/** A text of ours: the name of its place, its words as a reader sees them, and what they rest on. */
+/**
+ * A text of ours: its name, its words as a reader sees them, and what they rest on. One that a stop
+ * draws from a record or the story is named by the field it stands in, and `field` says which.
+ */
 export interface Text {
   readonly name: string;
   readonly text: string;
   readonly grounds: ReadonlyArray<Ground>;
+  readonly field: Option.Option<string>;
 }
 
 const textOf = (name: string, ours: Ours): Text => {
-  if (ours._tag === 'Label') return { name, text: ours.text, grounds: [] };
-  return { name, text: ours.text, grounds: ours.grounds };
+  if (ours._tag === 'Label') return { name, text: ours.text, grounds: [], field: Option.none() };
+  return { name, text: ours.text, grounds: ours.grounds, field: Option.none() };
 };
 
 const numberedAs = (name: string, each: ReadonlyArray<Ours>) =>
   each.map((ours, at) => textOf(`${name}-${String(at + 1)}`, ours));
 
-/** Every text of ours of a stop, in the order it is read; last its line, which the stop before it shows under Next. */
+const quoting = (quotes: ReadonlyArray<Quote>): ReadonlyArray<Ground> =>
+  Arr.dedupe(quotes.map((quote) => quotationId(quote))).map((quotation) => ({
+    _tag: 'Quotation',
+    quotation,
+  }));
+
+const titled = (record: string): ReadonlyArray<Text> =>
+  Option.toArray(partOf(record, 'title')).map((title) => ({
+    name: `record/${record}/title`,
+    text: typeset(title),
+    grounds: [],
+    field: Option.some(`the record ${record}, its title`),
+  }));
+
+const headingOf = (id: string, heading: Section['heading']): ReadonlyArray<Text> => {
+  if (heading._tag === 'Title') return titled(heading.record);
+  if (heading._tag === 'Chapter')
+    return Option.toArray(chapterOf(heading.chapter)).map(({ title }) => ({
+      name: `story/${heading.chapter}/title`,
+      text: title,
+      grounds: [],
+      field: Option.some(`the story’s chapter ${heading.chapter}, its title`),
+    }));
+  return [textOf(`${id}/heading`, heading)];
+};
+
+/** A verse or a quotation set by itself: a writer's words. */
+const isQuoted = Predicate.or(Predicate.isTagged('Verse'), Predicate.isTagged('Pull'));
+
+/** The texts of ours a block sets, as the stop draws them. */
+const blockTexts = (name: string, block: Block): ReadonlyArray<Text> => {
+  if (block._tag === 'Joining') return numberedAs(name, block.sentences);
+  if (isQuoted(block)) return [];
+  const text = Option.toArray(readingOf(block)).map(({ runs }) =>
+    runs.map((run) => run.text).join(''),
+  );
+  if (block._tag === 'Line')
+    return Option.toArray(lineOf(block)).flatMap(({ quotes, scriptures }) =>
+      text.map((each) => ({
+        name: `story/${block.chapter}/line-${String(block.line)}`,
+        text: each,
+        grounds: [
+          ...scriptures.map(({ ref }) => verse(block.chapter, block.line, ref)),
+          ...quoting(quotes),
+        ],
+        field: Option.some(`the story’s chapter ${block.chapter}, its line ${String(block.line)}`),
+      })),
+    );
+  const part = ({ Paragraph: 'paragraph', Standing: 'standing' } as const)[block._tag];
+  return Option.toArray(recordOf(block.record)).flatMap(({ id, quotes, standing }) =>
+    text.map((each) => ({
+      name: `record/${id}/${part}`,
+      text: each,
+      grounds: quoting({ paragraph: quotes, standing }[part]),
+      field: Option.some(`the record ${id}, its ${part}`),
+    })),
+  );
+};
+
+/**
+ * Every text of ours of a stop, in the order it is read, one that it draws twice given once; last
+ * its line, which the stop before it shows under Next.
+ */
 export const textsOf = (stop: Stop): ReadonlyArray<Text> => {
   const opening = Option.toArray(stop.opening);
-  return [
+  const each: ReadonlyArray<Text> = [
     ...opening.map(({ headline }) => textOf('headline', headline)),
     textOf('title', stop.title),
     ...opening.flatMap(({ standfirst }) => numberedAs('standfirst', standfirst)),
     ...[stop.picture].flatMap((picture) => {
       if (picture._tag === 'Wanted') return [];
-      return [{ name: 'picture', text: picture.alt, grounds: [] }];
+      return [{ name: 'picture', text: picture.alt, grounds: [], field: Option.none() }];
     }),
     ...stop.facts.flatMap(({ name, value }, at) => {
       const row = `fact-${String(at + 1)}`;
@@ -87,17 +175,16 @@ export const textsOf = (stop: Stop): ReadonlyArray<Text> => {
       ];
     }),
     ...stop.sections.flatMap(({ id, heading, blocks }) => [
-      ...[heading].flatMap((each) => {
-        if (!isOurs(each)) return [];
-        return [textOf(`${id}/heading`, each)];
-      }),
-      ...blocks.flatMap((block, at) => {
-        if (block._tag !== 'Joining') return [];
-        return numberedAs(`${id}/block-${String(at + 1)}`, block.sentences);
-      }),
+      ...headingOf(id, heading),
+      ...blocks.flatMap((block, at) => blockTexts(`${id}/block-${String(at + 1)}`, block)),
     ]),
+    ...stop.see.flatMap(titled),
     ...opening.map(({ line }) => textOf('line', line)),
-  ].map((each) => ({ ...each, name: `${stop.id}/${each.name}` }));
+  ];
+  return Arr.dedupeWith(each, (one, other) => one.name === other.name).map((text) => ({
+    ...text,
+    name: `${stop.id}/${text.name}`,
+  }));
 };
 
 /** The words of the view that stand on every stop. */
@@ -105,25 +192,52 @@ const framed: ReadonlyArray<Text> = Object.entries(frame).map(([name, text]) => 
   name: `every-stop/${name}`,
   text,
   grounds: [],
+  field: Option.none(),
 }));
 
-/** Every text of ours in the tour: those on every stop, then each stop's own. */
+/** Every text of ours in the tour: those on every stop, then those each stop draws. */
 export const texts: ReadonlyArray<Text> = [...framed, ...stops.flatMap(textsOf)];
 
 /** The digest of a text's words, every letter, space and mark of them. */
 export const digestOf = (text: string): string =>
   new Bun.CryptoHasher('sha256').update(text).digest('hex').slice(0, 16);
 
+const Sealed = Schema.fromJsonString(
+  Schema.Struct({
+    word: Word,
+    entries: Schema.Array(Schema.Struct({ file: Schema.String, ...Entry.fields })),
+  }),
+);
+
+/**
+ * One digest over a word of the owner and every entry resting on it, each with its file. The test
+ * pins it for each question, so nothing can be put under an old word, taken from it or changed.
+ */
+export const sealOf = (word: Word, files = approvedFiles): string =>
+  digestOf(
+    Schema.encodeSync(Sealed)({
+      word,
+      entries: files.flatMap(({ file, entries }) =>
+        entries
+          .filter((entry) => entry.word === word.question)
+          .map((entry) => ({ file, ...entry })),
+      ),
+    }),
+  );
+
 /** Whether a text is approved: it is as the owner read it, it has changed since, or he has approved no words of it. */
 type State = Data.TaggedEnum<{
-  Approved: { readonly word: typeof Word.Type };
-  Changed: { readonly word: typeof Word.Type };
+  Approved: { readonly word: Word };
+  Changed: { readonly word: Word };
   Unapproved: {};
 }>;
 const State = Data.taggedEnum<State>();
 
 /** The state of a text by a store. */
-export const stateOf = ({ name, text }: Text, store: Store = approved): State =>
+export const stateOf = (
+  { name, text }: Pick<Text, 'name' | 'text'>,
+  store: Store = approved,
+): State =>
   Option.match(
     Option.flatMap(
       Arr.findFirst(store.entries, (entry) => entry.text === name),
@@ -144,7 +258,7 @@ export const stateOf = ({ name, text }: Text, store: Store = approved): State =>
 
 /** The names of the texts that are not approved as they stand. */
 export const unapproved = (
-  each: ReadonlyArray<Text> = texts,
+  each: ReadonlyArray<Pick<Text, 'name' | 'text'>> = texts,
   store: Store = approved,
 ): ReadonlyArray<string> =>
   each.filter((text) => stateOf(text, store)._tag !== 'Approved').map(({ name }) => name);
@@ -195,14 +309,19 @@ const stateSaid = (state: State): string => {
 };
 
 const printed = (text: Text, store: Store): string => {
+  const bare = Option.match(text.field, {
+    onNone: () => ['no record: it speaks of the page and asserts nothing of the sources'],
+    onSome: () => ['no quotation of its own: it names what the record tells'],
+  });
   const grounds = Arr.match(text.grounds, {
-    onEmpty: () => ['no record: it speaks of the page and asserts nothing of the sources'],
+    onEmpty: () => bare,
     onNonEmpty: (each) => each.map(groundSaid),
   });
   return [
     `### ${text.name}`,
     `> ${text.text}`,
     '',
+    ...Option.toArray(text.field).map((field) => `- Stands in ${field}`),
     ...grounds.map((ground) => `- Rests on ${ground}`),
     `- State: ${stateSaid(stateOf(text, store))}`,
     `- Digest: \`${digestOf(text.text)}\``,
