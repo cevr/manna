@@ -1,10 +1,4 @@
-html:has(.stop),
-body:has(.stop) {
-  background: none;
-}
-
 .stop {
-  min-height: 100dvh;
   text-align: left;
   overflow-wrap: break-word;
   -webkit-text-size-adjust: 100%;
@@ -44,26 +38,6 @@ body:has(.stop) {
   & [tabindex='-1']:focus {
     outline: none;
   }
-  & > .source-note,
-  & > .source-again {
-    margin: 0;
-    padding: var(--look-gutter);
-    font: 500 17px/1.4 var(--look-small);
-    color: var(--look-mute);
-  }
-  & > .source-again {
-    color: var(--look-accent);
-    min-height: 44px;
-  }
-}
-
-.stop-heard {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .stop-head {

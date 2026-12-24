@@ -1,7 +1,9 @@
-import { Duration, Effect, Option, Schema, Stream } from 'effect';
+import { Duration, Effect, identity, Option, Predicate, Schema, Stream } from 'effect';
 import { FetchHttpClient, HttpClient } from 'effect/http';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
+
+import type * as StopView from '../stops/stop-view.tsx';
 
 /** How long a file may send nothing before it is taken as not coming. */
 const SILENCE = Duration.seconds(30);
@@ -38,25 +40,83 @@ export const fetchFile = Effect.fn('chart1844.fetchFile')(function* <A>(
 export type Fetched<A> = Atom.Atom<AsyncResult.AsyncResult<A, unknown>>;
 
 /**
+ * The page asked for once more, whole, and opened anew at its address once its host answers. A
+ * browser may keep a script that did not come as failed for the life of the page, and a page older
+ * than its host names files the host no longer has, so only a page opened again can have them. A copy
+ * the browser kept is no answer.
+ */
+const reopened = Effect.suspend(() => fetchFile(document.baseURI, Option.some)).pipe(
+  Effect.provideService(FetchHttpClient.RequestInit, { cache: 'no-store' }),
+  Effect.andThen(Effect.sync(() => window.location.reload())),
+  Effect.andThen(Effect.never),
+  Effect.provide(FetchHttpClient.layer),
+);
+
+/** What `load` brings, asked for once: asked again, since it failed, it has the page `reopened`. */
+export const orReopened = <A, E, R>(load: Effect.Effect<A, E, R>) => {
+  let asked = false;
+  return Effect.suspend((): Effect.Effect<A, E | Effect.Error<typeof reopened>, R> => {
+    if (asked) return reopened;
+    asked = true;
+    return load;
+  });
+};
+
+/** What `load` brings as an atom, kept for the life of the page; each failure is logged as one of `what`. */
+const lasting = <A, E extends { readonly _tag: string }>(
+  what: string,
+  name: string,
+  load: Effect.Effect<A, E>,
+): Fetched<A> =>
+  Atom.make(
+    Effect.tapError(load, (error) =>
+      Effect.logWarning(`${what}.failed name=${name} error=${error._tag}`),
+    ),
+  ).pipe(Atom.keepAlive);
+
+/**
  * The files of one `kind`, by name, each fetched when first read and kept for the life of the page,
  * so all else in it opens without a fetch. Everything the opening script leaves out comes this way.
+ * One that failed is fetched again on another try, or as `again` has it.
  */
 export const onDemand = <A>(
   kind: string,
-  addresses: ReadonlyMap<string, string>,
+  addresses: Pick<ReadonlyMap<string, string>, 'get'>,
   read: (text: string) => Option.Option<A>,
+  again: typeof orReopened = identity,
 ): ((name: string) => Fetched<A>) =>
   Atom.family((name: string) =>
-    Atom.make(
+    lasting(
+      `${kind}.fetch`,
+      name,
       Effect.fromNullishOr(addresses.get(name)).pipe(
         Effect.flatMap((address) => fetchFile(new URL(address, document.baseURI).href, read)),
-        Effect.tapError((error) =>
-          Effect.logWarning(`${kind}.fetch.failed name=${name} error=${error._tag}`),
-        ),
         Effect.provide(FetchHttpClient.layer),
+        again,
       ),
-    ).pipe(Atom.keepAlive),
+    ),
   );
+
+const loadStopView = () => import('../stops/stop-view.tsx');
+const noView = () => FileMissing.make({ address: 'stop' });
+
+/**
+ * The view of a stop of the tour with its sheet, which only a reader who opens one downloads: run when
+ * first read, and kept. A script that runs and is not the view has not come.
+ */
+export const stopView: Fetched<typeof StopView> = lasting(
+  'script.fetch',
+  'stop',
+  orReopened(
+    Effect.tryPromise({ try: loadStopView, catch: noView }).pipe(
+      Effect.filterOrFail(({ Stop }) => Predicate.isFunction(Stop), noView),
+    ),
+  ),
+);
+
+/** What stands for a view that came and could not be drawn, for the reason `why`. */
+export const undrawn = (why: string): Fetched<never> =>
+  lasting('script.draw', why, orReopened(Effect.failSync(noView)));
 
 /** A thing the page shows from a file: on its way, here, or not come. */
 export type Arrival<A> =

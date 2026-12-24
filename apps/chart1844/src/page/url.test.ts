@@ -7,18 +7,17 @@ import { story } from '../data/index.ts';
 import { STOP_IDS } from '../data/stops/ids.ts';
 import { stops } from '../data/stops/index.ts';
 import { targetsOf } from '../data/stops/links.ts';
+import { chartHref, stopHref } from '../stops/address.ts';
 import { entries } from './records.ts';
 import { chapterOf, STATION_IDS } from './story.ts';
 import {
   DEPTHS,
   SHEETS,
   VIEWS,
-  chartHref,
   opensStory,
   parseChart,
   START,
   stopAt,
-  stopHref,
   type ChartState,
 } from './url.ts';
 

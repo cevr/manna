@@ -10,12 +10,15 @@ import { createEffect, createMemo, createSignal, onSettled, untrack } from 'soli
 import { STOP_IDS, WORDS_QUOTED, type StopId } from '../data/stops/ids.ts';
 import { Actor } from '../page/actor.tsx';
 import { Awaited, busyOf } from '../page/arriving.tsx';
-import { stopAnnouncement, stopWords } from '../page/bodies-browser.ts';
-import { arrivalOf, arrived } from '../page/loader.ts';
-import { Chart, chartHref, START, stopAt, stopHref, StopPlace } from '../page/url.ts';
+import { arrived } from '../page/loader.ts';
+import { whenMoved } from '../page/moved.ts';
+import { stopText } from '../page/stop-text.ts';
+import { Chart, START, stopAt, StopPlace } from '../page/url.ts';
+import { chartHref, stopHref } from './address.ts';
 import { ArriveEvent, arriveMachine } from './arrive.ts';
-import './look.css';
+import './faces.css';
 import './stop.css';
+import { stopAnnouncement, stopWords } from './words-browser.ts';
 import {
   notesOf,
   quotedAt,
@@ -108,9 +111,6 @@ const restore = ({ block, top }: Kept, article: Element) => {
     window.scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
   }
 };
-
-/** Keys that move the page, or the place a reader is at on it. */
-const MOVING = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab']);
 
 /** A press that follows a link in this page, and not into another tab or a download. */
 const plain = (event: MouseEvent) =>
@@ -485,16 +485,21 @@ const named = (stop: StopWords) => {
   };
 };
 
-const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) => {
+interface StopProps {
+  readonly stop: StopId;
+  /** Whether the reader has moved himself while the page waited for this view. */
+  readonly moved: boolean;
+}
+
+const Reading = (props: StopProps & { readonly actor: ArriveActor }) => {
   const registry = useRegistry();
   const machine = ActorAtom.make(props.actor);
   const state = useAtomValue(() => machine);
   const send = useAtomSet(() => machine);
   const href = useAtomValue(() => UrlAtom.href);
   const entry = useAtomValue(() => UrlAtom.entry);
-  const file = useAtomValue(() => stopWords(props.stop));
+  const arrival = useAtomValue(() => stopWords(props.stop));
   const heard = useAtomValue(() => stopAnnouncement(props.stop));
-  const arrival = createMemo(() => arrivalOf(file(), Option.some));
   const words = createMemo(() => arrived(arrival()));
   let article = Option.none<HTMLElement>();
   let gone = false;
@@ -553,9 +558,11 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
     () => entry().key,
     (key) => {
       if (key === last) return;
+      const first = last === '';
       last = key;
       holdKey(key);
       send(arriving(key));
+      if (first && untrack(() => props.moved)) send(ArriveEvent.Moved);
     },
   );
   createEffect(
@@ -595,28 +602,19 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
       keeping();
       store();
     };
-    const onKey = (event: KeyboardEvent) => {
-      if (MOVING.has(event.key)) moved();
-    };
+    const still = whenMoved(moved);
     const sized = new ResizeObserver(() => send(ArriveEvent.Shifted));
     for (const el of Option.toArray(article)) sized.observe(el);
     window.addEventListener('scroll', keeping, { passive: true });
     window.addEventListener('pagehide', leaving);
     window.addEventListener('click', keeping, { capture: true });
-    window.addEventListener('wheel', moved, { passive: true });
-    window.addEventListener('touchmove', moved, { passive: true });
-    window.addEventListener('pointerdown', moved, { passive: true });
-    window.addEventListener('keydown', onKey);
     return () => {
       gone = true;
       sized.disconnect();
       window.removeEventListener('scroll', keeping);
       window.removeEventListener('pagehide', leaving);
       window.removeEventListener('click', keeping, { capture: true });
-      window.removeEventListener('wheel', moved);
-      window.removeEventListener('touchmove', moved);
-      window.removeEventListener('pointerdown', moved);
-      window.removeEventListener('keydown', onKey);
+      still();
     };
   });
 
@@ -652,7 +650,7 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
       <Awaited
         what="the stop"
         arrival={arrival()}
-        again={() => registry.refresh(stopWords(props.stop))}
+        again={() => registry.refresh(stopText(props.stop))}
       >
         {(stop) => (
           <article>
@@ -674,8 +672,8 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
 };
 
 /** One stop of the tour, read down the page. */
-export const Stop = (props: { readonly stop: StopId }) => (
+export const Stop = (props: StopProps): JSX.Element => (
   <Actor runtime={runtime} spawn={spawnArriving}>
-    {(actor) => <Reading stop={props.stop} actor={actor} />}
+    {(actor) => <Reading stop={props.stop} moved={props.moved} actor={actor} />}
   </Actor>
 );

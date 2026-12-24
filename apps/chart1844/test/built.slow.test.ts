@@ -34,15 +34,32 @@ const contains = (haystack: Uint8Array, needle: Uint8Array) =>
 
 /**
  * The most the page's opening scripts may weigh gzipped, in bytes (`Bun.gzipSync`, level 6): the
- * page of 21 December 2026 with its sources out weighs 232,425, and this is that and 5%. With them
- * in it weighs 354,173. Records a page grows by are loaded on demand, as its sources are.
+ * page of 24 December 2026, with its records, its sources and the view of a stop out, weighed 181,137
+ * when this was set, and this is that and 5%. What a page grows by is loaded on demand.
  */
-const OPENING_BUDGET = 245_000;
+const OPENING_BUDGET = 190_193;
 
-/** The scripts index.html names, which every reader downloads before the page draws. */
-const opening = [
-  ...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/(?:src|href)="\/([^"]+\.js)"/g),
-].map((match) => readFileSync(join(dist, match[1] ?? '')));
+/** The most the page's opening sheets may weigh gzipped, in bytes: as above. */
+const OPENING_SHEET_BUDGET = 9_852;
+
+/** The scripts and sheets index.html names, which every reader downloads before the page draws. */
+const named = [
+  ...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(
+    /(?:src|href)="\/([^"]+\.(?:js|css))"/g,
+  ),
+].map((match) => match[1] ?? '');
+const ofKind = (kind: '.js' | '.css') =>
+  named.filter((name) => name.endsWith(kind)).map((name) => readFileSync(join(dist, name)));
+const opening = ofKind('.js');
+const openingSheets = ofKind('.css');
+
+/** The scripts and sheets the opening leaves out: the view of a stop. */
+const left = files.filter(
+  (file) => /\.(?:js|css)$/.test(file) && !named.some((name) => file === join(dist, name)),
+);
+
+const weightOf = (parts: ReadonlyArray<Uint8Array<ArrayBuffer>>) =>
+  parts.reduce((sum, part) => sum + Bun.gzipSync(part, { level: 6 }).length, 0);
 
 /**
  * The most each file of words that several records or places share may weigh gzipped, in bytes: the
@@ -70,8 +87,9 @@ const FILE_BUDGETS = new Map(
 const EVENT_BUDGET = 6_704;
 
 /**
- * The most the file of any one stop of the tour may weigh gzipped, in bytes: the heaviest file of
- * words the page already served when the first stop was written, so no stop asks more of a reader.
+ * The most any one stop of the tour may weigh gzipped, in bytes, its file of words with the script
+ * and the sheet that show it: the heaviest file of words the page already served when the first stop
+ * was written, so no stop asks more of a reader.
  */
 const STOP_BUDGET = 20_362;
 
@@ -92,11 +110,24 @@ const longestRun = (file: string) =>
 describe('what the page downloads to open', () => {
   test('its scripts stay under their size', () => {
     expect(opening.length).toBeGreaterThan(0);
-    const weight = opening.reduce(
-      (sum, script) => sum + Bun.gzipSync(script, { level: 6 }).length,
-      0,
-    );
-    expect(weight).toBeLessThanOrEqual(OPENING_BUDGET);
+    expect(weightOf(opening)).toBeLessThanOrEqual(OPENING_BUDGET);
+  });
+
+  test('its sheets stay under their size', () => {
+    expect(openingSheets.length).toBeGreaterThan(0);
+    expect(weightOf(openingSheets)).toBeLessThanOrEqual(OPENING_SHEET_BUDGET);
+  });
+
+  test('it leaves the view of a stop out, and names the file of no stop, so no stop added weighs on it', () => {
+    expect(left.map((file) => basename(file).replace(/-[\w-]{8}\./, '.')).toSorted()).toEqual([
+      'stop-view.css',
+      'stop-view.js',
+    ]);
+    const script = opening.map((bytes) => bytes.toString('utf8')).join('\n');
+    expect(stops.length).toBeGreaterThan(0);
+    expect(stops.filter((stop) => script.includes(`${stopFileOf(stop.id)}-`))).toEqual([]);
+    const sheet = openingSheets.map((bytes) => bytes.toString('utf8')).join('\n');
+    expect(sheet).not.toContain('.stop-body');
   });
 
   test('its scripts hold no source file, by a paragraph heading or by its longest run of words', () => {
@@ -132,7 +163,7 @@ describe('what the page downloads to open', () => {
     expect(astray.map(([name]) => name)).toEqual([]);
   });
 
-  test('no file of words weighs more than its ceiling, nor any event or stop more than the one each kind shares', () => {
+  test('no file of words weighs more than its ceiling, nor any event, nor any stop with its view, more than the one each kind shares', () => {
     const events = toCome.map((event) => `event-${event.id}`);
     const told = stops.map((stop) => stopFileOf(stop.id));
     expect([...FILE_BUDGETS.keys(), ...events, ...told].toSorted()).toEqual(
@@ -141,7 +172,9 @@ describe('what the page downloads to open', () => {
     const ceilings = new Map([
       ...FILE_BUDGETS,
       ...events.map((name) => [name, EVENT_BUDGET] as const),
-      ...told.map((name) => [name, STOP_BUDGET] as const),
+      ...told.map(
+        (name) => [name, STOP_BUDGET - weightOf(left.map((file) => readFileSync(file)))] as const,
+      ),
     ]);
     const over = [...recordFiles].filter(
       ([name, text]) =>

@@ -2,14 +2,15 @@
 
 /**
  * A stop of the tour in the built page, in a Chromium this file starts for itself. A link to a
- * section or a quotation, with the stop's words held back half a second, ends with it at the top of
- * the screen at a phone's, a tablet's and a desk's width; a reader who moves first is left where he
- * is; the stop is walked by keyboard alone, with motion and without; nothing runs off the side.
+ * section or a quotation, with the stop's words or its view held back half a second, ends with it at
+ * the top of the screen at a phone's, a tablet's and a desk's width; a reader who moves first is left
+ * where he is; a view that does not come says so and comes on another try; the stop is walked by keyboard alone, with motion and without; nothing runs off the side.
  * Run `bun run build` first.
  */
 
 import { afterAll, describe, expect, test } from 'bun:test';
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
+import { Option } from 'effect';
 
 import { serveDist } from '../scripts/serve.ts';
 import { launch } from './chromium.ts';
@@ -34,6 +35,8 @@ const STOP = '/stops/the-seven-times';
 const SECTION = 'edson';
 const QUOTATION = 'arsh-january-10-1856-page-114-1-we-reckon-from-the';
 const HELD = 500;
+/** The stop's view and its sheet, which the page's opening leaves out. */
+const VIEW = /\/stop-view-[^/]*\.(?:js|css)$/;
 
 const server = serveDist();
 const browser = await launch(['--use-mock-keychain', '--password-store=basic']);
@@ -45,16 +48,33 @@ afterAll(async () => {
 
 interface Opened {
   readonly path: string;
+  /** The host the page is opened on: the built page's own when none is named. */
+  readonly host?: URL;
   readonly size?: { readonly width: number; readonly height: number };
   readonly reducedMotion?: (typeof MOTION)[number];
   readonly held?: number;
   /** How late the letterforms come, in ms. */
   readonly faces?: number;
+  /** How late the stop's view comes, in ms. */
+  readonly view?: number;
+  /** The files the host refuses, and how. */
+  readonly refused?: ReadonlyArray<
+    readonly [files: RegExp, refuse: (route: Route) => Promise<void>]
+  >;
 }
 
 /** Opens a page, runs `check` on it, and holds it to no error of its own. */
 const opened = async (
-  { path, size = WIDTHS[2], reducedMotion = 'no-preference', held = 0, faces = 0 }: Opened,
+  {
+    path,
+    host = server.url,
+    size = WIDTHS[2],
+    reducedMotion = 'no-preference',
+    held = 0,
+    faces = 0,
+    view = 0,
+    refused = [],
+  }: Opened,
   check: (page: Page) => Promise<void>,
 ) => {
   const context = await browser.newContext({ viewport: size, reducedMotion });
@@ -64,13 +84,24 @@ const opened = async (
   for (const [late, by] of [
     [/\/stop-the-seven-times-[^/]*\.json/, held],
     [/\.woff2$/, faces],
+    [VIEW, view],
   ] as const)
-    await page.route(late, async (route) => {
-      const asked = await page.evaluate(() => performance.now());
-      await page.waitForFunction((at) => performance.now() >= at, asked + by);
-      await route.continue();
-    });
-  await page.goto(new URL(path, server.url).href);
+    if (by > 0)
+      await page.route(late, async (route) => {
+        const asked = await page.evaluate(() => performance.now());
+        await page.waitForFunction((at) => performance.now() >= at, asked + by);
+        await route.continue();
+      });
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelectorAll('.story, .scene').length > 0)
+        document.documentElement.dataset['opened'] = 'the opening';
+    }).observe(document, { childList: true, subtree: true });
+  });
+  for (const [files, refuse] of refused) await page.route(files, refuse);
+  await page.goto(new URL(path, host).href, {
+    waitUntil: (['load', 'commit'] as const)[Number(view > 0)],
+  });
   await check(page);
   expect(errors).toEqual([]);
   await page.unrouteAll({ behavior: 'ignoreErrors' });
@@ -130,6 +161,338 @@ describe('a link into a stop', () => {
         await page.waitForSelector('.story');
         expect(await page.locator('[data-stop]').count()).toBe(0);
       });
+  });
+});
+
+/** What stands in the page while the stop's view is not here: its words, and whether they are seen on the stop's ground. */
+const waiting = (page: Page) =>
+  page.evaluate(() => {
+    const note = document.querySelector('.stop > .source-note');
+    return {
+      said: note?.textContent ?? '',
+      seen: note?.checkVisibility({ opacityProperty: true }) ?? false,
+      opening: document.querySelectorAll('.story, .scene').length,
+      ground: getComputedStyle(document.querySelector('.stop') ?? document.body).backgroundColor,
+    };
+  });
+const WAITS = { seen: true, opening: 0, ground: 'rgb(255, 255, 255)' } as const;
+const COMING = { ...WAITS, said: 'Fetching the stop…' } as const;
+const FAILED = { ...WAITS, said: 'The stop did not load.' } as const;
+
+/** The stop opened from within the page, at `to` in it, as a link to it or Forward opens it. */
+const followed = (page: Page, to = '') =>
+  page.evaluate((href) => {
+    window.history.pushState({ key: 'followed' }, '', href);
+    window.dispatchEvent(new PopStateEvent('popstate', { state: { key: 'followed' } }));
+  }, `${STOP}${to}`);
+const tryAgain = (page: Page) => page.getByRole('button', { name: 'Try again' });
+/** Answers with a script that runs, holding `body`. */
+const ran = (body: string) => (route: Route) =>
+  route.fulfill({ contentType: 'text/javascript', body });
+
+describe('the view of a stop', () => {
+  test('is not asked for by a reader who opens none', () =>
+    opened({ path: '/' }, async (page) => {
+      await page.waitForSelector('.story');
+      expect(await page.locator('html').getAttribute('data-opened')).toBe('the opening');
+      await page.waitForLoadState('networkidle');
+      const asked = await page.evaluate(() =>
+        performance.getEntriesByType('resource').map((entry) => entry.name),
+      );
+      expect(asked.length).toBeGreaterThan(0);
+      expect(asked.filter((name) => /\/stop-|Archivo|Literata/.test(name))).toEqual([]);
+      const coming = page.waitForRequest(VIEW);
+      await followed(page);
+      await coming;
+      await atRest(page);
+      expect(await focused(page)).toBe('Seven times over');
+      await page.goBack();
+      await page.waitForSelector('.story');
+      expect(await page.title()).toStartWith('How long?');
+      await page.goForward();
+      await atRest(page);
+      expect(await page.title()).toBe('The seven times, stop 4 of 20');
+    }));
+
+  for (const size of WIDTHS)
+    test(`half a second late at ${String(size.width)}, is waited for on the stop's own ground, never on the opening`, () =>
+      opened({ path: `${STOP}#${SECTION}`, size, view: HELD }, async (page) => {
+        await page.waitForSelector('.stop > .source-note');
+        expect(await waiting(page)).toEqual(COMING);
+        expect(await page.locator('main').getAttribute('aria-busy')).toBe('true');
+        await atRest(page);
+        await expectAtTop(page, SECTION);
+        expect(await page.title()).toBe('The seven times, stop 4 of 20');
+        expect(await page.locator('html').getAttribute('data-opened')).toBeNull();
+      }));
+
+  test('late, has the reader at the headline, or where he is if he moved', async () => {
+    for (const [moves, at] of [
+      [false, 'Seven times over'],
+      [true, ''],
+    ] as const)
+      await opened({ path: STOP, view: HELD }, async (page) => {
+        await page.waitForSelector('.stop > .source-note');
+        if (moves) await page.keyboard.press('ArrowDown');
+        await atRest(page);
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+        expect(
+          await page.evaluate(() => document.activeElement?.closest('h1')?.textContent ?? ''),
+        ).toBe(at);
+      });
+  });
+
+  for (const [how, parts, refuse] of [
+    ['not found', ['js', 'css'], (route: Route) => route.fulfill({ status: 404, body: 'None' })],
+    ['cut off', ['js', 'css'], (route: Route) => route.abort()],
+    ['empty', ['js'], ran('')],
+    ['another script', ['js'], ran('export const Sheet = () => null;')],
+    ['a script whose view is no view', ['js'], ran('export const Stop = {};')],
+  ] as const)
+    for (const part of parts)
+      test(`says so when its ${part} is ${how}, and a press of Try again brings it`, () => {
+        const refused = new RegExp(`/stop-view-[^/]*\\.${part}$`);
+        return opened(
+          { path: `${STOP}#${SECTION}`, refused: [[refused, refuse]] },
+          async (page) => {
+            await tryAgain(page).waitFor();
+            expect(await waiting(page)).toEqual(FAILED);
+            await page.waitForFunction(
+              (said) => document.querySelector('[role="status"]')?.textContent === said,
+              FAILED.said,
+            );
+            await tryAgain(page).click();
+            await page.waitForEvent('load');
+            await tryAgain(page).waitFor();
+            expect(await waiting(page)).toEqual(FAILED);
+            await page.unroute(refused);
+            await tryAgain(page).click();
+            await atRest(page);
+            await expectAtTop(page, SECTION);
+            expect(
+              await page.locator('h1').evaluate((el) => getComputedStyle(el).lineHeight),
+            ).not.toBe('normal');
+          },
+        );
+      });
+
+  test('that came empty gives the story back on Back', () =>
+    opened({ path: '/', refused: [[VIEW, ran('')]] }, async (page) => {
+      await page.waitForSelector('.story');
+      await followed(page);
+      await tryAgain(page).waitFor();
+      await page.goBack();
+      await page.waitForSelector('.story');
+      expect(await page.locator('[data-stop]').count()).toBe(0);
+    }));
+
+  for (const [how, body] of [
+    ['throws as it is drawn', "export const Stop = () => { throw new Error('planted'); };"],
+    ['throws after it', "export const Stop = () => () => { throw new Error('planted'); };"],
+    ['draws nothing', 'export const Stop = () => {};'],
+    ['draws an empty box', "export const Stop = () => document.createElement('main');"],
+  ] as const)
+    test(`that ${how} says so, gives the page before it on Back, and comes on another try`, async () => {
+      for (const from of ['/', '/stops/rome'])
+        await opened({ path: from, refused: [[VIEW, ran(body)]] }, async (page) => {
+          await page.waitForSelector('.story');
+          if (from === '/') await followed(page);
+          else await page.goto(new URL(`${STOP}#${SECTION}`, server.url).href);
+          await tryAgain(page).waitFor();
+          expect(await waiting(page)).toEqual(FAILED);
+          await page.goBack();
+          await page.waitForSelector('.story');
+          expect(await page.locator('[data-stop]').count()).toBe(0);
+          await page.goForward();
+          await tryAgain(page).waitFor();
+          await page.unroute(VIEW);
+          await tryAgain(page).click();
+          await atRest(page);
+          if (from !== '/') await expectAtTop(page, SECTION);
+        });
+    });
+
+  test('that throws once its words are on the page says so, and Back gives the story', () =>
+    opened({ path: '/' }, async (page) => {
+      await page.waitForSelector('.story');
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'getElementById', { value: 'planted' });
+      });
+      await followed(page);
+      await tryAgain(page).waitFor();
+      expect(await waiting(page)).toEqual(FAILED);
+      await page.goBack();
+      await page.waitForSelector('.story');
+      expect(await page.locator('[data-stop]').count()).toBe(0);
+    }));
+
+  test('is asked for along with the words of the stop, neither after the other', () =>
+    opened({ path: STOP, view: HELD }, async (page) => {
+      await page.waitForSelector('.stop > .source-note');
+      await page.waitForFunction(() =>
+        performance.getEntriesByType('resource').some(({ name }) => name.endsWith('.json')),
+      );
+      expect(await waiting(page)).toEqual(COMING);
+      await atRest(page);
+      const asked = await page.evaluate(() =>
+        performance.getEntriesByType('resource').map(({ name }) => name),
+      );
+      expect(asked.filter((name) => name.includes('/stop-the-seven-times-'))).toHaveLength(1);
+    }));
+
+  test('here, with its words come empty, says so, and a press of Try again brings them', () => {
+    const words = /\/stop-the-seven-times-[^/]*\.json$/;
+    return opened(
+      { path: STOP, refused: [[words, (route) => route.fulfill({ body: '' })]] },
+      async (page) => {
+        await tryAgain(page).waitFor();
+        expect(await waiting(page)).toEqual(FAILED);
+        await page.unroute(words);
+        await tryAgain(page).click();
+        await atRest(page);
+        expect(await page.locator('h1').textContent()).toBe('Seven times over');
+      },
+    );
+  });
+
+  test('tried again offline, takes no copy of the page the browser kept for the host answering', async () => {
+    const keeps = Bun.serve({
+      port: 0,
+      hostname: '127.0.0.1',
+      fetch: async (request) => {
+        const { pathname } = new URL(request.url);
+        if (VIEW.test(pathname)) return new Response('None', { status: 404 });
+        const answer = await fetch(new URL(pathname, server.url));
+        const headers = { 'cache-control': 'max-age=600' };
+        return new Response(answer.body, {
+          headers: { ...headers, 'content-type': answer.headers.get('content-type') ?? '' },
+        });
+      },
+    });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(new URL(STOP, keeps.url).href);
+    await tryAgain(page).waitFor();
+    await context.setOffline(true);
+    await page.evaluate(() => document.documentElement.setAttribute('data-same', ''));
+    const refused = page.waitForEvent('console', (said) =>
+      said.text().includes('script.fetch.failed'),
+    );
+    await tryAgain(page).click();
+    await refused;
+    await tryAgain(page).waitFor();
+    expect(await waiting(page)).toEqual(FAILED);
+    expect(await page.locator('html[data-same]').count()).toBe(1);
+    await context.close();
+    await keeps.stop(true);
+  });
+
+  test('followed to offline, keeps the reader in the page until the line is back', () =>
+    opened({ path: '/' }, async (page) => {
+      await page.waitForSelector('.story');
+      await page.context().setOffline(true);
+      await followed(page);
+      await tryAgain(page).waitFor();
+      await tryAgain(page).click();
+      await tryAgain(page).waitFor();
+      expect(await waiting(page)).toEqual(FAILED);
+      await page.context().setOffline(false);
+      await tryAgain(page).click();
+      await atRest(page);
+      expect(page.url()).toBe(new URL(STOP, server.url).href);
+      expect(await focused(page)).toBe('Seven times over');
+    }));
+});
+
+const GREAT = '/stops/the-great-jubilee';
+const HEADLINE = 'Seven times over';
+
+/** The built files another build with other words in a stop names anew, and the mark in each name. */
+const marked = [
+  ...new Bun.Glob('{index,stop}-*.{js,json}').scanSync(`${import.meta.dir}/../dist/assets`),
+];
+const marks = marked.map((name) => name.replace(/\.\w+$/, '').slice(-8));
+const remarked = (text: string) =>
+  marks.reduce((now, mark) => now.replaceAll(mark, 'deployed'), text);
+
+/**
+ * A host of the built page which `deploy` gives a build where only the words of `changed` differ, so
+ * every name that held an old mark is gone. A browser may keep what it serves for `keeps` seconds.
+ */
+const deploying = (changed: string, keeps: number) => {
+  let deployed = false;
+  const host = Bun.serve({
+    port: 0,
+    hostname: '127.0.0.1',
+    fetch: async (request) => {
+      const { pathname } = new URL(request.url);
+      if (deployed && marks.some((mark) => pathname.includes(mark)))
+        return new Response('Not found', { status: 404 });
+      const was = marked.find((name) => `/assets/${remarked(name)}` === pathname);
+      const path = Option.match(Option.fromUndefinedOr(was), {
+        onNone: () => pathname,
+        onSome: (name) => `/assets/${name}`,
+      });
+      const answer = await fetch(new URL(path, server.url));
+      const headers = {
+        'content-type': answer.headers.get('content-type') ?? '',
+        'cache-control': ['no-cache', `max-age=${String(keeps)}`][Number(keeps > 0)] ?? '',
+      };
+      if (!deployed || !/html|javascript|json/.test(headers['content-type']))
+        return new Response(answer.body, { headers });
+      const text = remarked(await answer.text());
+      if (!pathname.startsWith(`/assets/stop-${changed}-`)) return new Response(text, { headers });
+      return new Response(text.replace(/"headline":"[^"]*/, '$& (put right)'), { headers });
+    },
+  });
+  return {
+    host,
+    deploy: () => {
+      deployed = true;
+    },
+  };
+};
+
+describe('a page older than its host', () => {
+  for (const [which, changed, headline] of [
+    ['another stop', 'the-great-jubilee', HEADLINE],
+    ['the stop gone to', 'the-seven-times', `${HEADLINE} (put right)`],
+  ] as const)
+    for (const [how, keeps] of [
+      ['left open', 0],
+      ['kept by the browser', 600],
+    ] as const)
+      test(`${how}, with the words of ${which} changed since, shows the stop on one press of Try again`, async () => {
+        const { host, deploy } = deploying(changed, keeps);
+        await opened({ path: GREAT, host: host.url }, async (page) => {
+          await atRest(page);
+          deploy();
+          if (keeps > 0) {
+            await page.goto('about:blank');
+            await page.goto(new URL(GREAT, host.url).href);
+            await atRest(page);
+          }
+          await page.getByRole('link', { name: 'Previous: 4. The seven times' }).click();
+          await tryAgain(page).waitFor();
+          await tryAgain(page).click();
+          await atRest(page);
+          expect(await page.locator('h1').textContent()).toBe(headline);
+          expect(page.url()).toBe(new URL(STOP, host.url).href);
+        });
+        await host.stop(true);
+      });
+
+  test('opens the stop at the section its address names, on one press of Try again', async () => {
+    const { host, deploy } = deploying('the-great-jubilee', 0);
+    await opened({ path: GREAT, host: host.url }, async (page) => {
+      await atRest(page);
+      deploy();
+      await followed(page, `#${SECTION}`);
+      await tryAgain(page).click();
+      await atRest(page);
+      await expectAtTop(page, SECTION);
+    });
+    await host.stop(true);
   });
 });
 

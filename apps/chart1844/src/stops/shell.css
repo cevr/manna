@@ -1,0 +1,40 @@
+/* What a stop stands on before its view and its words are here: its ground, the band its headline comes to, and the words of the wait. */
+html:has(.stop),
+body:has(.stop) {
+  background: none;
+}
+
+.stop {
+  min-height: 100dvh;
+
+  & > .source-note,
+  & > .source-again {
+    margin: 0;
+    border: 0;
+    padding: 0 var(--look-gutter);
+    font: 500 17px/1.4 var(--look-small);
+  }
+  & > .source-note {
+    max-width: none;
+    padding-block: 96px 44px;
+    background: var(--look-cell);
+    color: var(--look-mute);
+  }
+  & > .source-note[data-coming] {
+    animation: none;
+  }
+  & > .source-again {
+    min-height: 60px;
+    color: var(--look-accent);
+  }
+}
+
+.stop > .stop-heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

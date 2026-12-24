@@ -63,10 +63,6 @@ export const parseChart = (search: string): ChartState =>
     onSome: (value) => value.query,
   });
 
-/** The href of a state of the page. */
-export const chartHref = (state: ChartState): string =>
-  Place.href(Chart, { path: {}, query: state, hash: {} });
-
 /** The place of a stop of the tour: a path of its own, so each can be a page of its own when shared. */
 export const StopPlace = Place.make({
   path: '/stops/:stop',
@@ -94,10 +90,3 @@ export const stopAt = (href: string): Option.Option<StopLink> =>
     stop: path.stop,
     to: fragmentOf(href),
   }));
-
-/** The address of a stop, or of a section or quotation in it: the fragment on the stop's path. */
-export const stopHref = ({ stop, to }: StopLink): string => {
-  const page = Place.href(StopPlace, { path: { stop }, query: {}, hash: {} });
-  if (to === '') return page;
-  return `${page}#${encodeURIComponent(to)}`;
-};
