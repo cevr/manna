@@ -1,0 +1,17 @@
+// Package web is the network as a content.Web.
+
+import go manna.local/fetch
+import manna/content
+
+// Host asks over the host's network, through the proxy that the environment
+// names.
+type Host {} implements content.Web
+
+func Get(_ Host, address string, most int) content.Page fails content.Unreachable needs go.Foreign {
+	let page = fetch.Get(address, most) catch {
+	case go.Error:
+		return content.Unreachable
+	}
+	let body = if page.Over { content.Over } else if page.Broken { content.Broken } else { content.Whole{Text: page.Body} }
+	content.Page{Status: page.Status, Location: if page.Moves { Some[string]{Value: page.Location} } else { None }, Body: body}
+}

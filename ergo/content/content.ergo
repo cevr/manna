@@ -1,0 +1,72 @@
+// Package content is the update policy of the content that is published apart
+// from the program, the topics: what is installed, what the manifest offers,
+// and what this build does about it.
+
+// Entry is one release of an artifact in the manifest: the exact bytes, the
+// schema they are of, and the release's place in the order (Generation).
+type Entry { Revision string, URL string, Digest string, Size int, SchemaMajor int, Generation int }
+
+// Manifest is what the manifest offers of the topics, if anything.
+type Manifest { Topics Option[Entry] }
+
+// Arrival is a read of the manifest. Not arriving is no failure: the floor
+// this build was made with stands, and Detail is for the operator.
+type Arrival = Arrived{Manifest Manifest} | Away{Detail string}
+
+// Floor is what this build was made with: the pinned release and its
+// generation, when there was one, and the newest schema it reads.
+type Floor { Pinned Option[string], Generation Option[int], SchemaMajor int }
+
+// Installed is the release a host has verified and activated. A file that no
+// numbered release installed has no Generation.
+type Installed { Revision string, Generation Option[int] }
+
+// Decision is what this build does about the manifest: install a newer
+// release, nothing, or refuse one whose schema it cannot read.
+type Decision = Offer{Entry Entry} | UpToDate{} | Refused{Available Entry} | Offline{Detail string}
+
+// Status is what `manna topics status` reports.
+type Status { Installed Option[Installed], Floor Floor, Decision Decision }
+
+// TopicsFloor is this build's: no topics release is published yet.
+let TopicsFloor = Floor{Pinned: None, Generation: None, SchemaMajor: 1}
+
+// StatusOf is the status of a host with installed, a read of the manifest and
+// this build's floor.
+func StatusOf(installed Option[Installed], arrival Arrival) Status {
+	let held = match installed {
+	case Some as i:
+		i.Value.Generation
+	case None:
+		None
+	}
+	Status{Installed: installed, Floor: TopicsFloor, Decision: Decide(TopicsFloor, held, arrival)}
+}
+
+// Decide offers a release only when its schema is one this build reads and
+// its generation is above the pinned and the installed one.
+func Decide(floor Floor, installed Option[int], arrival Arrival) Decision {
+	match arrival {
+	case Away as away:
+		Offline{Detail: away.Detail}
+	case Arrived as arrived:
+		match arrived.Manifest.Topics {
+		case None:
+			UpToDate
+		case Some as entry:
+			if entry.Value.SchemaMajor > floor.SchemaMajor { return Refused{Available: entry.Value} }
+			if reaches(floor.Generation, entry.Value) || reaches(installed, entry.Value) { return UpToDate }
+			Offer{Entry: entry.Value}
+		}
+	}
+}
+
+// reaches reports whether a generation is the entry's or a later one.
+func reaches(generation Option[int], entry Entry) bool {
+	match generation {
+	case Some as g:
+		entry.Generation <= g.Value
+	case None:
+		false
+	}
+}

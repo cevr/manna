@@ -1,0 +1,76 @@
+import json
+import manna/javascript
+import strings
+
+let decisions = embedded[string]("testdata/manifest.json")
+
+// ReadIsTheReference: of each recorded address and web, Read and Decide say
+// what the TypeScript reader does (parity/manifest-record.ts).
+test ReadIsTheReference {
+	let cases = json.Decode(json.Codec[[]recorded]{MaxBytes: 0, MaxDepth: 0}, decisions) catch {
+	case _:
+		assert false
+		return
+	}
+	assert len(cases) > 80
+	for each in cases {
+		with context { Web: pages{all: each.Pages} } {
+			let installed = match each.Installed {
+			case json.Present as n:
+				Some[int]{Value: n.Value}
+			case json.Absent:
+				None
+			}
+			assert strings.TrimSuffix(javascript.JSON(decisionJSON(Decide(TopicsFloor, installed, Read(each.Address)))), "\n") == each.Decision
+		}
+	}
+}
+
+type recorded { Address string, Installed json.Optional[int], Pages []page, Decision string }
+type page { Address string, Status int, Location json.Optional[string], Body string, Size json.Optional[int], Broken json.Optional[bool] }
+
+// pages is a web of a few pages.
+type pages { all []page } implements Web
+
+func Get(p pages, address string, most int) Page fails Unreachable {
+	for each in p.all {
+		if each.Address != address && each.Address != address + "/" { continue }
+		return Page{
+			Status: each.Status,
+			Location: match each.Location {
+			case json.Present as location:
+				Some[string]{Value: location.Value}
+			case json.Absent:
+				None
+			},
+			Body: body(each, most),
+		}
+	}
+	Unreachable
+}
+
+func body(p page, most int) Body {
+	match p.Broken {
+	case json.Present:
+		return Broken
+	case json.Absent:
+	}
+	let size = match p.Size {
+	case json.Present as n:
+		n.Value
+	case json.Absent:
+		0
+	}
+	if size > most { return Over }
+	let mut text = p.Body
+	if len(text) < size { text = text + strings.Repeat(" ", size-len(text)) }
+	Whole{Text: text}
+}
+
+// ANewerReleaseIsOffered: of releases this build reads, only one above the
+// installed generation is offered.
+law ANewerReleaseIsOffered(installed uint8, offered uint8) {
+	let entry = Entry{Revision: "r", URL: "https://x", Digest: "", Size: 1, SchemaMajor: 1, Generation: int(offered)}
+	let decision = Decide(TopicsFloor, Some[int]{Value: int(installed)}, Arrived{Manifest: Manifest{Topics: Some[Entry]{Value: entry}}})
+	if offered > installed { decision == Offer{Entry: entry} } else { decision == UpToDate }
+}

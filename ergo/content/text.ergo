@@ -1,0 +1,101 @@
+import json
+import manna/javascript
+import strconv
+
+// StatusText is a status as `manna topics status` prints it.
+func StatusText(s Status) string {
+	let revision = match s.Installed {
+	case Some as i:
+		i.Value.Revision
+	case None:
+		"(none)"
+	}
+	"corpus     topics\ninstalled  " + revision + "\npinned     " + s.Floor.Pinned.GetOr("(none)") + "\nschema     " + strconv.Itoa(s.Floor.SchemaMajor) + "\n" + decisionText(s.Decision) + "\n"
+}
+
+func decisionText(d Decision) string {
+	match d {
+	case Offer as offer:
+		"update available: " + offer.Entry.Revision + " (" + strconv.Itoa(offer.Entry.Size) + " bytes)"
+	case UpToDate:
+		"up to date"
+	case Refused as refused:
+		"refused (schema-major): " + refused.Available.Revision + " needs a newer app"
+	case Offline as offline:
+		"offline: " + offline.Detail + " — the compiled pin stands"
+	}
+}
+
+// StatusJSON is a status as `manna topics status --json` prints it.
+func StatusJSON(s Status) string {
+	let mut revision Option[string] = None
+	let mut generation Option[int] = None
+	match s.Installed {
+	case Some as i:
+		revision = Some[string]{Value: i.Value.Revision}
+		generation = i.Value.Generation
+	case None:
+	}
+	javascript.JSON(object([]json.Member{
+		member("corpus", text("topics")),
+		member("installed", optionText(revision)),
+		member("installedGeneration", optionNumber(generation)),
+		member("floor", object([]json.Member{
+			member("pinned", optionText(s.Floor.Pinned)),
+			member("pinnedGeneration", optionNumber(s.Floor.Generation)),
+			member("schemaMajor", number(s.Floor.SchemaMajor)),
+		})),
+		member("decision", decisionJSON(s.Decision)),
+	}))
+}
+
+func decisionJSON(d Decision) json.Value {
+	match d {
+	case Offer as offer:
+		object([]json.Member{member("_tag", text("offer")), member("entry", entryJSON(offer.Entry))})
+	case UpToDate:
+		object([]json.Member{member("_tag", text("up-to-date"))})
+	case Refused as refused:
+		object([]json.Member{member("_tag", text("refused")), member("reason", text("schema-major")), member("available", entryJSON(refused.Available))})
+	case Offline as offline:
+		object([]json.Member{member("_tag", text("offline")), member("detail", text(offline.Detail))})
+	}
+}
+
+func entryJSON(e Entry) json.Value {
+	object([]json.Member{
+		member("revision", text(e.Revision)),
+		member("url", text(e.URL)),
+		member("sha256", text(e.Digest)),
+		member("size", number(e.Size)),
+		member("schema_major", number(e.SchemaMajor)),
+		member("generation", number(e.Generation)),
+	})
+}
+
+func object(members []json.Member) json.Value { json.Object{Members: members} }
+func member(key string, value json.Value) json.Member { json.Member{Key: key, Value: value} }
+func text(s string) json.Value { json.Str{Value: s} }
+func number(n int) json.Value { json.IntNumber(int64(n)) }
+
+// optionText and optionNumber are an Effect Option in JSON.
+func optionText(value Option[string]) json.Value {
+	match value {
+	case Some as s:
+		some(text(s.Value))
+	case None:
+		none()
+	}
+}
+
+func optionNumber(value Option[int]) json.Value {
+	match value {
+	case Some as n:
+		some(number(n.Value))
+	case None:
+		none()
+	}
+}
+
+func some(value json.Value) json.Value { object([]json.Member{member("_id", text("Option")), member("_tag", text("Some")), member("value", value)}) }
+func none() json.Value { object([]json.Member{member("_id", text("Option")), member("_tag", text("None"))}) }
