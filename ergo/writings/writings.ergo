@@ -1,0 +1,123 @@
+// Package writings is the corpus of the EGW writings: its publications, their
+// paragraphs, and what `manna egw books`, `lookup` and `commentary` answer
+// from them.
+
+import manna/egw
+import manna/javascript
+import strconv
+import strings
+
+// Publication is a book, a periodical's issue or a year of letters. Several
+// may have one Code: "PTUK" is each issue of a periodical.
+type Publication { ID int, Code string, Title string, Author string, Paragraphs int }
+
+// Paragraph is one paragraph of a publication. Page is the one the store files
+// it under, and Order its place in the publication. Element is its HTML element
+// ("p", "h2"), "" when none is known.
+type Paragraph { ID string, Order int, Refcode Option[string], Page Option[int], Element string, Nodes []egw.Node }
+
+// Passage is a paragraph with the publication it is in.
+type Passage { Publication Publication, Paragraph Paragraph }
+
+// Unavailable is a store that cannot answer, or that holds what no
+// publication or paragraph can be, with why.
+type Unavailable { Reason string }
+
+// Library is a store of the writings.
+type Library {
+	// Catalog is every publication, by author and then by title.
+	Catalog() []Publication fails Unavailable,
+	// Coded is the publications with a code, in any case, by their ids.
+	Coded(code string) []Publication fails Unavailable,
+	// Citing is the paragraphs whose reference code is key, or starts with it
+	// and "." or ", ": a page's paragraphs, a letter's. They come by
+	// publication and then in its order. Key is as KeyOf gives it.
+	Citing(key string) []Passage fails Unavailable,
+	// Between is a publication's paragraphs on the pages from start to end, by
+	// page and then in its order.
+	Between(publication int, start int, end int) []Paragraph fails Unavailable,
+	// Headings is a publication's chapter headings, in its order.
+	Headings(publication int) []Paragraph fails Unavailable,
+	// On is the paragraphs that comment on a verse, by their publication's
+	// code and then in its order.
+	On(book int, chapter int, verse int) []Passage fails Unavailable,
+
+	// CodesHaveNoCase: a code finds the same publications in either case, and
+	// each of them has it.
+	law CodesHaveNoCase(code string) {
+		let upper = Coded(strings.ToUpper(code)) catch {
+		case Unavailable:
+			return true
+		}
+		let lower = Coded(strings.ToLower(code)) catch {
+		case Unavailable:
+			return true
+		}
+		for each in upper {
+			if strings.ToLower(each.Code) != strings.ToLower(code) { return false }
+		}
+		upper == lower
+	},
+
+	// PagesStayInTheirRange: a range gives paragraphs of its own pages, which
+	// rise.
+	law PagesStayInTheirRange(publication uint8, start uint8, span uint8) {
+		let end = int(start) + int(span)
+		let found = Between(int(publication), int(start), end) catch {
+		case Unavailable:
+			return true
+		}
+		let mut last = int(start)
+		for each in found {
+			let page = each.Page.GetOr(-1)
+			if page < last || page > end { return false }
+			last = page
+		}
+		true
+	},
+}
+
+// KeyOf is a reference code as Citing takes it: in lower case, with one space
+// between its words.
+func KeyOf(refcode string) string { javascript.Lower(strings.Join(javascript.Fields(refcode), " ")) }
+
+// AKeyIsItsOwnKey: a key's key is itself.
+law AKeyIsItsOwnKey(refcode string) { KeyOf(KeyOf(refcode)) == KeyOf(refcode) }
+
+// TextOf is a paragraph's text on one line.
+func TextOf(p Paragraph) string { egw.PlainText(p.Nodes) }
+
+// cited is the page and the number that a reference code ends with: "PP 351.1"
+// has both, and "PP 351" the page alone.
+type cited { Page Option[int], Number Option[int] }
+
+func citedBy(refcode string) cited {
+	let last = digitsFrom(refcode)
+	if last == len(refcode) { return cited{Page: None, Number: None} }
+	let number = Some[int]{Value: valueOf(strings.Slice(refcode, last, len(refcode)))}
+	let head = strings.Slice(refcode, 0, last)
+	if spaced(head) { return cited{Page: number, Number: None} }
+	let before = strings.TrimSuffix(head, ".")
+	let first = digitsFrom(before)
+	if first == len(before) || !spaced(strings.Slice(before, 0, first)) { return cited{Page: None, Number: None} }
+	cited{Page: Some[int]{Value: valueOf(strings.Slice(before, first, len(before)))}, Number: number}
+}
+
+// digitsFrom is where the run of digits that ends text starts.
+func digitsFrom(text string) int {
+	let mut from = len(text)
+	for from > 0 && text[from-1] >= '0' && text[from-1] <= '9' { from -= 1 }
+	from
+}
+
+func spaced(text string) bool {
+	let runes = javascript.Runes(text)
+	len(runes) > 0 && javascript.Space(runes[len(runes)-1])
+}
+
+func valueOf(digits string) int {
+	strconv.Atoi(digits) catch {
+	case _:
+		9223372036854775807
+	}
+}

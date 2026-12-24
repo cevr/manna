@@ -1,0 +1,39 @@
+import manna/egw
+import strconv
+import strings
+
+test ACodeEndsWithItsPageAndNumber {
+	assert citedBy("PP 351.1") == cited{Page: Some[int]{Value: 351}, Number: Some[int]{Value: 1}}
+	assert citedBy("PP 351") == cited{Page: Some[int]{Value: 351}, Number: None}
+	assert citedBy("ODD 9.007") == cited{Page: Some[int]{Value: 9}, Number: Some[int]{Value: 7}}
+	for none in []string{"", "351", "PP", "PP x351", "PP x9.1", "PP 9.", "PP .1", "12LtMs, Lt 1, 1897, par. x"} { assert citedBy(none) == cited{Page: None, Number: None} }
+}
+
+// EveryPageAndNumberIsRead: whatever a code's words, a space, a page, a dot
+// and a number after them are read back.
+law EveryPageAndNumberIsRead(words string, page uint16, number uint16) {
+	let head = words + " " + strconv.Itoa(int(page))
+	citedBy(head+"."+strconv.Itoa(int(number))) == cited{Page: Some[int]{Value: int(page)}, Number: Some[int]{Value: int(number)}} && citedBy(head).Page == Some[int]{Value: int(page)}
+}
+
+test AKeyHasOneSpaceAndNoCase {
+	assert KeyOf("  PTUK February 4,\t 1897 ") == "ptuk february 4, 1897"
+}
+
+func said(element string, text string) Paragraph { Paragraph{ID: "1.1", Order: 1, Refcode: None, Page: Some[int]{Value: 1}, Element: element, Nodes: if text == "" { []egw.Node{} } else { []egw.Node{egw.Text{Text: text}} }} }
+
+test APagesHeadingIsItsFirst {
+	assert headingOf([]Paragraph{said("p", "a"), said("H2", "b"), said("h3", "c")}) == Some[string]{Value: "b"}
+	assert headingOf([]Paragraph{said("title", "a")}) == Some[string]{Value: "a"}
+	assert headingOf([]Paragraph{said("Chapter", "a")}) == Some[string]{Value: "a"}
+	assert headingOf([]Paragraph{said("h2", ""), said("h3", "c")}) == None
+	assert headingOf([]Paragraph{said("p", "a")}) == None
+}
+
+test ATableCutsALongAuthor {
+	let long = Publication{ID: 1, Code: "LONGERTHANTEN", Title: "T", Author: strings.Repeat("a", 32), Paragraphs: 12}
+	let row = strings.Split(BooksText([]Publication{long}, None), "\n")[4]
+	assert row == "LONGERTHANTEN | "+strings.Repeat("a", 28)+"…   | 12       | T"
+	let whole = strings.Split(BooksText([]Publication{Publication{ID: 1, Code: "A", Title: "T", Author: strings.Repeat("a", 31), Paragraphs: 1}}, None), "\n")[4]
+	assert whole == "A          | "+strings.Repeat("a", 31)+" | 1        | T"
+}
