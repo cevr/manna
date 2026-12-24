@@ -105,6 +105,55 @@
       "from": "near = near.Append(candidate)",
       "to": "near = []string{candidate}",
       "killers": ["ATieSuggestsBothFlags"]
+    },
+    {
+      "name": "an-attribute-is-dropped",
+      "file": "tagsoup/tagsoup.ergo",
+      "from": "attrs = attrs.Append(next.Attr)",
+      "to": "attrs = attrs",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "an-end-tag-closes-the-innermost",
+      "file": "tagsoup/tagsoup.ergo",
+      "from": "\t\t\tfor len(r.open) > depth+1 { r.pop(true) }\n",
+      "to": "",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "a-reference-stays-undecoded",
+      "file": "tagsoup/tagsoup.ergo",
+      "from": "if c == '&' && r.referenceAt(i) { return }",
+      "to": "if c == '&' && i < 0 && r.referenceAt(i) { return }",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "a-reference-in-an-attribute-needs-no-end",
+      "file": "tagsoup/reference.ergo",
+      "from": "if end < to && html[end] == '=' { return notFound }",
+      "to": "if end < to && html[end] == '=' && at < 0 { return notFound }",
+      "killers": ["EventsAreHtmlparser2", "AReferenceInAnAttributeNeedsItsEnd"]
+    },
+    {
+      "name": "a-paragraph-holds-a-paragraph",
+      "file": "tagsoup/elements.ergo",
+      "from": "\t\topen == \"p\"\n\tcase _:",
+      "to": "\t\topen == \"p\" && start != \"p\"\n\tcase _:",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "only-a-space-is-white-space",
+      "file": "webster/source.ergo",
+      "from": "let space = javascript.Space(r)",
+      "to": "let space = r == ' ' && javascript.Space(r)",
+      "killers": ["BlocksArePartedByAnEmptyLine"]
+    },
+    {
+      "name": "a-comment-parts-the-text",
+      "file": "egw/node.ergo",
+      "from": "\t\tcase tagsoup.Comment, tagsoup.Doctype:\n",
+      "to": "\t\tcase tagsoup.Comment, tagsoup.Doctype:\n\t\t\tnodes = withText(nodes, text)\n\t\t\ttext = []byte{}\n",
+      "killers": ["TextIsOneNodeAcrossReferencesAndComments"]
     }
   ]
 }
