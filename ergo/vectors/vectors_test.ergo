@@ -168,3 +168,11 @@ func scanOf(top int) Scan fails Malformed | OtherModel {
 	let index = try Read(fs.MapText(artifact(drawn{rows: [][]int8{zero, zero, zero}, query: zero, books: []Book{Book{Code: "A", Offset: 0, Count: 3}}, wanted: []string{}, top: 0, workers: 1, chunk: 1})))
 	Nearest(index, zero, Wanted{Top: top, Books: None, Workers: 1})
 }
+
+// ALoneSurrogateIsAMark: two ids that differ only in a lone upper half of a
+// pair read alike (DIFFERENCES.md).
+test ALoneSurrogateIsAMark {
+	let whole = Encode(Model, []Book{Book{Code: "A", Offset: 0, Count: 2}}, []string{"123450", "123451"}, slices.Repeat([]byte{0}, 2*Dimensions))
+	assert refusal(whole) == "none"
+	assert refusal(strings.ReplaceAll(whole, "12345", "\\ud80")) == "manifest repeats ids: 1 duplicates"
+}

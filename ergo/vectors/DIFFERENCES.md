@@ -11,3 +11,9 @@
 - TypeScript: `topK` below 0 throws a `RangeError`.
 - Ergo: finds nothing, as with 0.
 - Guard: `NoRowsAreKeptBelowZero`.
+
+## The upper half of a surrogate pair alone, escaped in an id
+
+- TypeScript: `"\ud800"` stays as it is.
+- Ergo: it reads as U+FFFD, so two such ids can count as repeated. Nothing writes such an id.
+- Guard: `ALoneSurrogateIsAMark`.
