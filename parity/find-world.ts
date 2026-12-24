@@ -24,7 +24,7 @@ const oneAtATime = Semaphore.makeUnsafe(1);
 /** Writes the name of each TypeScript program among this process's descendants
  *  to `STARTED` while the scope is open: a `manna-ts` or a Node anywhere, a Bun
  *  that a child started. A child itself may be the Bun of the reference. */
-const watchPrograms = Effect.fn('watchPrograms')(function* ({ dir }: World) {
+export const watchPrograms = Effect.fn('watchPrograms')(function* ({ dir }: World) {
   const fs = yield* FileSystem.FileSystem;
   const spawner = yield* ChildProcessSpawner;
   const look = Effect.gen(function* () {
