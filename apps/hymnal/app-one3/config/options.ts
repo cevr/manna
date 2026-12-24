@@ -1,0 +1,57 @@
+import { fileURLToPath } from 'node:url';
+
+import type { OneProjectOptions } from 'one';
+
+import { jsExtensionSources } from './js-extension';
+
+/** The workspace sources the native build reads whose imports carry a `.js` extension (`js-extension.ts`). */
+const jsExtensionDirs = [
+  '../../../../packages/hymnal/src',
+  '../../../../packages/core/src/bible',
+].map((dir) => fileURLToPath(new URL(dir, import.meta.url)));
+
+/**
+ * The bundled hymnal's replaced modules (`bun vite/hymnal-gen.ts`), read in
+ * place of v2's virtual modules, and One 3's key-value store in place of v2's
+ * (`state/key-value.ts`).
+ */
+const replaced = {
+  '~/key-value': './state/key-value.ts',
+  'virtual:hymnal': '../.one-hymnal/hymnal.js',
+  'virtual:hymnal-chords': '../.one-hymnal/hymnal-chords.js',
+  'virtual:hymnal-timing': '../.one-hymnal/hymnal-timing.js',
+  'virtual:hymnal-indexes': '../.one-hymnal/hymnal-indexes.js',
+};
+
+/** The app's home-screen name and its bundle id. */
+export interface AppIdentity {
+  readonly name: string;
+  readonly bundleId: string;
+}
+
+/**
+ * Every option One builds the app with, for the identity `one.config.ts` reads
+ * from the environment. Building them reads no variable and no generated file,
+ * so a test reads the options whole; One takes their paths from the app's folder.
+ */
+export const oneOptions = ({ name, bundleId }: AppIdentity): OneProjectOptions => ({
+  routesDirectory: 'routes',
+  web: { defaultRenderMode: 'ssg' },
+  config: { tsConfigPaths: true },
+  alias: {
+    web: replaced,
+    native: replaced,
+  },
+  nativeCompiler: { plugins: [jsExtensionSources(jsExtensionDirs)] },
+  app: { name, scheme: 'hymnal' },
+  native: {
+    reactNative: false,
+    app: {
+      ios: { bundleId, deploymentTarget: '17.0' },
+      audio: {
+        background: true,
+        microphone: 'Hymnal listens to your guitar to tune it. Nothing is recorded or kept.',
+      },
+    },
+  },
+});

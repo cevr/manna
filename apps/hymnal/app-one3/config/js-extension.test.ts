@@ -5,12 +5,10 @@ import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { OneProjectOptions } from 'one';
-
-import oneConfig from '../one.config';
 import { jsExtensionSources } from './js-extension';
+import { oneOptions } from './options';
 
-const config: OneProjectOptions = oneConfig;
+const config = oneOptions({ name: 'Hymnal', bundleId: 'im.cvr.hymnal.one3' });
 
 const tree = (files: ReadonlyArray<string>) => {
   const base = realpathSync(mkdtempSync(join(tmpdir(), 'js-ext-')));
