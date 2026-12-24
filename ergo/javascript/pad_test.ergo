@@ -1,0 +1,13 @@
+import strings
+
+// PadEndFillsToTheWidth: a text keeps its start and gets as many units as asked.
+law PadEndFillsToTheWidth(text string, width uint8) {
+	let n = int(width)
+	let padded = PadEnd(text, n)
+	let units = len(Units(text))
+	strings.HasPrefix(padded, text) && len(Units(padded)) == (if units > n { units } else { n })
+}
+
+test PadEndCountsUnits {
+	assert PadEnd("\U0001f600", 3) == "\U0001f600 "
+}

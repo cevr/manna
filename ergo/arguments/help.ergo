@@ -36,7 +36,7 @@ func usage(f Form, path []string) string {
 
 func kindName(k Kind) string {
 	match k {
-	case Text:
+	case Text, Texts:
 		"string"
 	case Whole:
 		"integer"

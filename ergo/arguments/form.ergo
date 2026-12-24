@@ -19,7 +19,9 @@ type Argument { Name string, Kind Kind, Count Count }
 // `--no-` form.
 type Flag { Name string, Kind Kind, About string }
 
-type Kind = Text{} | Whole{} | Switch{}
+// Kind is what a value is. Texts is a flag's text that may be given more than
+// once.
+type Kind = Text{} | Texts{} | Whole{} | Switch{}
 
 // Count is how many values an argument takes: exactly one, at most one, any
 // number, or at least one.

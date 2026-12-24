@@ -181,7 +181,7 @@ func settled(form Form, words []string, flags []given) Values fails Unfit {
 	}
 	for each in form.Flags {
 		let texts = Values{given: flags}.Texts(each.Name)
-		if len(texts) > 1 { return Unfit{Fault: tooMany(each.Name, len(texts))} }
+		if len(texts) > 1 && each.Kind != Texts { return Unfit{Fault: tooMany(each.Name, len(texts))} }
 		for text in texts {
 			match wrong(each.Kind, text) {
 			case Some as expected:
@@ -198,7 +198,7 @@ func settled(form Form, words []string, flags []given) Values fails Unfit {
 // wrong is what a kind expects of a text that is none of it.
 func wrong(k Kind, text string) Option[string] {
 	match k {
-	case Text:
+	case Text, Texts:
 		None
 	case Switch:
 		if isLiteral(text) { None } else { Some[string]{Value: "Expected " + quotedLiterals()} }

@@ -1,0 +1,5 @@
+test EncodeURIComponentWritesBytes {
+	assert EncodeURIComponent("a b/ü") == "a%20b%2F%C3%BC"
+	assert EncodeURIComponent("%21") == "%2521"
+	assert EncodeURIComponent("20261018T090012Z-_.!~*'()") == "20261018T090012Z-_.!~*'()"
+}

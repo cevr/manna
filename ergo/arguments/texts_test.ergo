@@ -1,0 +1,16 @@
+// OnlyTextsMayBeGivenAgain: a flag of several texts keeps each, in order, and
+// another is refused when it is given twice.
+test OnlyTextsMayBeGivenAgain {
+	let form = Form{Name: "study", About: "", Arguments: []Argument{}, Flags: []Flag{Flag{Name: "author", Kind: Texts, About: ""}, Flag{Name: "lang", Kind: Text, About: ""}}, Commands: []Form{}}
+	match Read(form, false, []string{"--author", "a", "--author=b"}) {
+	case Use as use:
+		assert use.Values.Texts("author") == []string{"a", "b"}
+	case _:
+		assert false
+	}
+	match Read(form, false, []string{"--lang", "a", "--lang", "b"}) {
+	case Refused:
+	case _:
+		assert false
+	}
+}

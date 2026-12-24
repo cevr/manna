@@ -1,0 +1,10 @@
+import strings
+import url
+
+// EncodeURIComponent is `encodeURIComponent(text)`: every byte but letters,
+// digits and `-_.~!*'()` as "%" and two digits.
+func EncodeURIComponent(text string) string {
+	let mut out = url.Escape(text)
+	for kept in []string{"!", "*", "'", "(", ")"} { out = strings.ReplaceAll(out, url.Escape(kept), kept) }
+	out
+}
