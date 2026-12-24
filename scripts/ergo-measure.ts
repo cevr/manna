@@ -15,11 +15,12 @@ const WARM = 3;
 const RUNS = 20;
 
 /** The command lines a package is measured on, in the world of a parity suite:
- *  `all` when none is named. */
+ *  `all` when none is named, with `env` besides the world's. */
 const Measured = Schema.fromJsonString(
   Schema.Struct({
     suite: Schema.optional(Schema.String),
     commands: Schema.Array(Schema.Array(Schema.String)),
+    env: Schema.optional(Schema.Record(Schema.String, Schema.String)),
   }),
 );
 
@@ -69,10 +70,15 @@ const measure = Effect.fn('measure')(function* (folder: string) {
   const path = yield* Path.Path;
   const root = path.resolve(import.meta.dir, '..');
   const ergoRoot = yield* Config.String('ERGO_ROOT');
-  const { commands, suite = 'all' } = yield* Schema.decodeEffect(Measured)(
+  const {
+    commands,
+    env: more = {},
+    suite = 'all',
+  } = yield* Schema.decodeEffect(Measured)(
     yield* fs.readFileString(path.join(root, 'ergo', folder, 'measure.json')),
   );
-  const { env } = yield* worldFor(yield* suiteNamed(suite));
+  const world = yield* worldFor(yield* suiteNamed(suite));
+  const env = { ...world.env, ...more };
   const load = shell('sysctl -n vm.loadavg | cut -d" " -f2');
   const before = yield* load;
   const rows = yield* Effect.forEach(commands, (args) =>

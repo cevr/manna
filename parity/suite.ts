@@ -5,12 +5,14 @@ import type * as Scope from 'effect/Scope';
 
 /** One command line of the CLI. A `usage` step's help layout is Ergo's own
  *  (ergo/arguments/DIFFERENCES.md): only its exit status and a non-empty stderr are
- *  compared. */
+ *  compared. A `fails` step ends in a failure that each CLI words in its own way
+ *  (`failed` in session.ts): all that it printed before that is compared. */
 export interface Step {
   readonly args: ReadonlyArray<string>;
   readonly stdin?: string;
   readonly env?: Environment;
   readonly usage?: boolean;
+  readonly fails?: boolean;
 }
 
 /** Environment variables, or files, by name. */
@@ -18,11 +20,13 @@ export type Environment = Readonly<{ [name: string]: string }>;
 
 /** Steps that share one scratch world, in order. `watch` names files under the
  *  world whose text at the session's end is compared too, such as
- *  `home/host-calls.log`, what the fake `osascript` was asked. */
+ *  `home/host-calls.log`, what the fake `osascript` was asked. `trees` names
+ *  folders of which every name, mode and byte is. */
 export interface Session {
   readonly name: string;
   readonly steps: ReadonlyArray<Step>;
   readonly watch?: ReadonlyArray<string>;
+  readonly trees?: ReadonlyArray<string>;
 }
 
 /** The scratch folder a session runs in. */

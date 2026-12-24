@@ -7,7 +7,8 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   the mutants it must catch, and sessions of steps (`args`, `stdin`, `env`),
   fixed ones and ones generated from a seed (42 and 7 are recorded). `all` gives
   each of the CLI's 21 commands a read-only step; `suite.ts` says what a suite may
-  ask for (home stores, files, a `setup` such as a replay server, watched files).
+  ask for (home stores, files, a `setup` such as a replay server, watched files,
+  watched folders: `trees`, every name, mode and byte).
 - `world.ts`: the world each session runs in: a scratch `HOME` with clones of the
   installed stores a suite names, `NO_COLOR=1`, `TERM=dumb`, a proxy nothing
   listens on, and fakes of `osascript`, `afplay`, `say` and `open` that write what
@@ -19,7 +20,8 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `run.ts --case=<suite> --seed=N [--binary=bin/manna-ergo]`: refuses to run when
   a store differs from the header, then compares stdout, stderr and the exit
   status byte for byte. A usage step compares only its exit status and that
-  stderr is not empty (help layout is Ergo's own).
+  stderr is not empty (help layout is Ergo's own). A step that `fails` compares
+  also all that was printed before the failure's own words.
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
   `mutate.ts` (drops the last newline, swaps the exit status, reorders JSON keys,
   drops stderr, empties stdout, reverses the arguments); each must fail `run.ts`, and the unchanged
@@ -27,6 +29,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `handoff.ts [--binary=…]`: a stub in place of the TypeScript binary shows that a
   command line handed on keeps its arguments, environment, folder, input,
   terminal, signals, exit status and process id.
+- `notes-text.ts --binary=<ergo/cmd/notes-text>`: asks the TypeScript functions
+  and the port the same questions about generated texts and every document of
+  `packages/cli/outputs`: front matter, HTML, sections, quotations, name order.
 - `*-record.ts`: a package's recorder writes the reference's answers into
   `ergo/<package>/testdata/`; its own comment names the test that reads them.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.
