@@ -134,7 +134,8 @@ when the tune does not play its notes in a row, or when no laying keeps every
 record (`src/page-slur.ts`). With no records the compile's output is byte for
 byte what it was.
 
-The file holds 2,156 records in 97 hymns, in three sets. The first is 229
+The file holds 2,166 records in 98 hymns: 2,156 in 97, in three sets, and ten
+that the page's tune, below, made possible. The first is 229
 records in 26 hymns: each stanza that had a line in `LAW` or `LOST`. The
 second is 364 more in 20 of those hymns, for the lines no pin had listed. The
 third is 1,563 in 71 hymns that had a line in the readers' list of lines wrong
@@ -163,23 +164,12 @@ started every word right but cut one too often: 281:1:6 and 281:1:8 given,
 
 What stays:
 
-- 255 line 2 of each stanza (`LAW`): the tune file plays an E after the G of
-  love that the page does not print, so love's slur is refused in stanza 1 and
-  the line's later words start a note late.
-- 255 lines 6 and 7 of each stanza (`LAW`): the tune file lacks the E of on-ly
-  in line 6. Line 7's slur (la G-E in stanza 1) would lay lines 7 and 8 right,
-  but leaves line 6 a note short, and the stanza falls from chords on syllables
-  to chords by the line. It is held out; one-note records lay line 8 right.
 - 330:3:2 and 376:5:2 (`LAW`): laid as printed the stanza holds more notes to a
   syllable than the line level allows (330 stanza 3: 46 notes over 35, against
   1.3), and falls to chords by the line. Their records are held out.
 - 150:4:2 (`LAW`): the page sings Geth-sem-a-ne on G, Bb, C, Bb. The splitter
   cuts the word in three, so a count of four is refused. Every word starts on
   its note; the second piece starts one late.
-- 174 line 4 of each stanza (`LAW`): the tune file plays B then C# where the
-  page prints one C# (How, And, Now, And), so the line starts a note early.
-- 424 line 5 of each stanza (`LAW`): the page sings two Ds (men-tion), and the
-  tune file plays one. One-note records start line 6 on its own note.
 - 210 stanza 1 lines 5, 8 and 9 (`LAW`): the page sings wheels C-D and roll
   B-A in line 5, and you C-D in line 9. With both lines recorded, stanza 1's
   accents no longer confirm the file's bars (`Placement.confirms`), so the
@@ -187,17 +177,42 @@ What stays:
   in line 5 of stanzas 1 and 3 and in line 2 of stanza 2. Those four records
   are held out until the guitar's rule is changed. Line 9 alone still moves: its
   C-D is one note later than on the page.
-- 311 and 73, no record: the tune file repeats a note the page prints once
-  (311: the D of line 4's last Je-sus; 73: the B of Lord and, in line 3, the A
-  of ho-ly), so the lines after it start a note off. A hold the page does not print
-  would hide the fault.
 - 172: the tune's stanzas start about a line late, and stanza 4 and the opening
   Alleluia are text only. By the readers' note, 41 lines 3-4
   and 116 are not the printed tune.
-- 189:3:1-2 (`LOST`): below. The page's Ev-ery in two lays all of stanza 3
-  and refrain lines 1-2 right, but the tune has no note for the refrain's
-  echo, "(to me;)": refrain line 3 goes wrong in that stanza and the stanza
-  falls to chords by the line. Held out.
+
+## The page's tune (`data/fixes/tunes.json`)
+
+At nine places in six hymns the notes the reader takes for the tune are not the
+melody the page prints. A record names the stanzas it corrects (every one when
+none is named), the notes the reader gives there, the notes the page prints
+there, and the page. The compile lays the words on the page's notes, after the
+file's own notes have split the verses. It refuses a record when the reader's
+notes are not the ones named, the page is not the hymn's, or two records meet
+(`src/tune.ts`). The harmony stays as the file plays it, and so do the
+recordings, which are rendered from the file.
+
+- 255 line 2 of each stanza: love is one G held for three quarters. The file
+  cuts it short, so the lower voice's E was taken for the tune.
+- 255 line 6 of each stanza: on-ly is G-E. The file holds the G over the E.
+  With both notes there, line 7's slur (la-bored G-E) is recorded in each
+  stanza.
+- 189 refrain line 2: "(to me;)" is sung on D-Eb under me's held F, so the
+  record gives the sung line, F-D-Eb.
+- 311 line 4 of each stanza: the last -sus is one D. The file strikes it again
+  for the lower voices' echo. Stanza 4 line 1 sings heav-en on two notes, which
+  one page slur records.
+- 174 line 4 of each stanza: its first word (How, And, Now, And) is one quarter
+  C#. The file plays B-C# in eighths.
+- 424 line 5 of each stanza: men-tion is a dotted D and an eighth D. The file
+  plays one D. The C-B-C of glo-ry is recorded in each stanza.
+- 73 line 1 of each stanza: Lord is one B. Line 2 of stanzas 1 to 3: morn is one
+  D. Stanza 4 sings "praise Thy" over it, a quarter each, as the file plays.
+  Line 3 of each stanza: ho-ly is A-A, not A-A-A.
+
+Still open: 174 line 4, the first word's beat (the bar's third). The page's four
+voices there are C#-E over one A, an A chord. The file's are B then C# over
+E-G#-E, so the guitar shows E.
 
 ## Losses of the cut at sounded vowel pairs
 
@@ -235,12 +250,12 @@ No part falls a level. Five parts rise from chords per line to chords on
 syllables: 115 stanza 1 and its refrain (115 has three stanzas), 189 stanza
 3, 194 stanza 3 and 233 stanza 3.
 
-- 189 stanza 3 lines 1-2 (`LOST`): page Ev F., ery F, need G, His F, hand
+- 189 stanza 3 lines 1-2 (`LOST` then, `HELD` since the page's tune): page Ev F., ery F, need G, His F, hand
   D, sup F, ply G, ing Bb; Ev A., ery G, good F, in G, Him A, I C, see Bb.
   With re-ly-ing in line 3 now cut in three, the compile sings Every in one,
   twice, and lays both lines a note early. The notes it gives stanza 3 end on
   to's C, without me's Bb (line 4), so the right count leaves the stanza a
-  note short. Cause: a MIDI note missing.
+  note short. Cause: the refrain's echo, hidden under me's held F.
 - 70 stanza 3 lines 1-2 (line 2 in `LOST`; line 1's words fall on the page's
   ticks, so only Israel's extra piece differs, which a pin cannot hold): page Is Ab, rael G; Sent C, of C, the C,
   Fa C.-Bb, ther Bb, as main. Head sings Is-ra-el in three, el on line 2's
@@ -265,7 +280,7 @@ syllables: 115 stanza 1 and its refrain (115 has three stanzas), 189 stanza
   4-7 are pinned in `HELD`. Still open: a held -ed word lets its stem share,
   so one word's cut can still pay for another's.
 - Wrong both ways, as each was read:
-  - 189:2:3: page Mer F., cy F, high G, er F, than D, the F, heav G, en Bb;
+  - 189:2:3 (`HELD` since the page's tune): page Mer F., cy F, high G, er F, than D, the F, heav G, en Bb;
     the line's notes start late on both, and head sings higher and heaven in
     one.
   - 211:2:6: listed below.
@@ -327,6 +342,10 @@ fewer syllable shares a note across words.
 - 446 stanza 1 line 4 (`MISPINNED`, was `HELD`): the engraving (bars 6-8) sings And
   G, the A, old A, roll D-E beamed, ing F#, skies G. The case had And on A, the
   A, old D, roll E.
+- 174 line 4 of each stanza (`MISPINNED`, was `LAW`): the engraving (bar 12)
+  prints one quarter C# over the first word, on the bar's third beat. The case
+  had the word on the file's C#, an eighth later. `HELD` has it on the beat, on
+  one note.
 - 537 stanza 4 line 2 (`MISPINNED`, was `HELD`): the hymnary scan (page 526, bars
   2-4) sings When A, by G., Thy E, grace E, the D-C beamed, vic E, tory's E, won
   D. The case had When G, by E, Thy E, grace D, the C. `HELD` has the page's

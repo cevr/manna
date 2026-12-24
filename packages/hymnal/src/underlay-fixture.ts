@@ -11,7 +11,8 @@ import * as Sung from './sung.js';
  * the page lays it under its note, and, where the page splits a word over
  * notes the compile can miss, the tick of one of its later syllables, and,
  * where the compile can sing a word in more syllables than the page, how
- * many the page sings it in. A word is matched by its printed text in the
+ * many the page sings it in, and, where the tune file plays more notes than
+ * the page prints, how many notes a syllable is sung on. A word is matched by its printed text in the
  * line, in order; `page` names the image the line was read from (a photo in
  * `data/photos`, a hymnary.org scan page, or an SDAHImages engraving at the
  * pinned commit).
@@ -28,6 +29,8 @@ export interface Underlay {
   readonly pieces?: ReadonlyArray<readonly [string, number, number]>;
   /** A word and how many syllables the page sings it in. */
   readonly sings?: ReadonlyArray<readonly [string, number]>;
+  /** A word's syllable (its place from 0 in the word) and how many notes the page sings it on. */
+  readonly holds?: ReadonlyArray<readonly [string, number, number]>;
 }
 
 const SCAN = 'https://hymnary.org/page/fetch/SDAH1985/';
@@ -37,213 +40,13 @@ const photo = (n: number) => `data/photos/sdah-1985/${String(n).padStart(3, '0')
 
 /**
  * Lines the compile lays a word off the page, each with a cause
- * (src/underlay-open.md). 255 line 2: the tune file has an E after the G of
- * love that the melody on the page does not. 255 line 6: it lacks the E of
- * on-ly, so the notes run out a line later, in line 7. 330:3:2 and 376:5:2:
- * the page's own laying drops the stanza to chords by the line. 150:4:2: the
- * page sings Geth-sem-a-ne in four and the word is cut in three. 174 line 4:
- * the tune file plays a B before the C# the page starts the line on. 424 line
- * 5: it plays one D where the page sings two. 210 stanza 1 lines 5, 8 and 9:
- * sung as printed, stanza 1's accents no longer confirm the file's bars, and
+ * (src/underlay-open.md). 330:3:2 and 376:5:2: the page's own laying drops
+ * the stanza to chords by the line. 150:4:2: the page sings Geth-sem-a-ne in
+ * four and the word is cut in three. 210 stanza 1 lines 5, 8 and 9: sung as
+ * printed, stanza 1's accents no longer confirm the file's bars, and
  * the guitar's chords, placed on them, come a beat late.
  */
 export const LAW: ReadonlyArray<Underlay> = [
-  {
-    hymn: 255,
-    part: 1,
-    line: 2,
-    page: photo(255),
-    words: [
-      ['Should', 2304],
-      ['set', 2352],
-      ['His', 2400],
-      ['love', 2448],
-      ['upon', 2592],
-      ['the', 2688],
-      ['souls', 2736],
-      ['of', 2784],
-      ['men,', 2832],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 1,
-    line: 6,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['When', 5376],
-      ["Bethlehem's", 5424],
-      ['manger', 5520],
-      ['was', 5712],
-      ['His', 5760],
-      ['only', 5808],
-      ['home,', 5904],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 1,
-    line: 7,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['And', 6144],
-      ['that', 6192],
-      ['He', 6240],
-      ['lived', 6288],
-      ['at', 6432],
-      ['Nazareth', 6480],
-      ['and', 6624],
-      ['labored;', 6672],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 2,
-    line: 2,
-    page: photo(255),
-    words: [
-      ['As', 8448],
-      ['with', 8496],
-      ['His', 8544],
-      ['peace', 8592],
-      ['He', 8736],
-      ['graced', 8784],
-      ['this', 8832],
-      ['place', 8880],
-      ['of', 8928],
-      ['tears,', 8976],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 2,
-    line: 6,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['And', 11520],
-      ['stays', 11568],
-      ['our', 11616],
-      ['sin', 11664],
-      ['and', 11808],
-      ['calms', 11856],
-      ['our', 11904],
-      ['lurking', 11952],
-      ['fear,', 12048],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 2,
-    line: 7,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['And', 12288],
-      ['lifts', 12336],
-      ['the', 12384],
-      ['burden', 12432],
-      ['from', 12624],
-      ['the', 12672],
-      ['heavy', 12720],
-      ['laden;', 12816],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 3,
-    line: 2,
-    page: photo(255),
-    words: [
-      ['How', 14592],
-      ['He', 14640],
-      ['will', 14688],
-      ['claim', 14736],
-      ['His', 14880],
-      ['earthly', 14928],
-      ['heritage,', 15024],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 3,
-    line: 6,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['And', 17664],
-      ['He', 17712],
-      ['shall', 17760],
-      ['reap', 17808],
-      ['the', 17952],
-      ['harvest', 18000],
-      ['He', 18096],
-      ['sown,', 18192],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 3,
-    line: 7,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['And', 18432],
-      ['some', 18480],
-      ['glad', 18528],
-      ['day', 18576],
-      ['His', 18720],
-      ['sun', 18768],
-      ['will', 18816],
-      ['shine', 18864],
-      ['in', 18912],
-      ['splendor', 18960],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 4,
-    line: 2,
-    page: photo(255),
-    words: [
-      ['When', 20736],
-      ['at', 20784],
-      ['His', 20832],
-      ['bidding', 20880],
-      ['every', 21072],
-      ['storm', 21168],
-      ['is', 21216],
-      ['stilled,', 21264],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 4,
-    line: 6,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['Ten', 23808],
-      ['thousand', 23856],
-      ['thousand', 23952],
-      ['human', 24144],
-      ['voices', 24240],
-      ['sing,', 24336],
-    ],
-  },
-  {
-    hymn: 255,
-    part: 4,
-    line: 7,
-    page: 'data/photos/sdah-1985/255-p2.jpg',
-    words: [
-      ['And', 24576],
-      ['earth', 24624],
-      ['to', 24672],
-      ['heaven,', 24720],
-      ['and', 24864],
-      ['heaven', 24912],
-      ['to', 24960],
-      ['earth', 25008],
-      ['will', 25056],
-      ['answer,', 25104],
-    ],
-  },
   {
     hymn: 330,
     part: 3,
@@ -285,151 +88,6 @@ export const LAW: ReadonlyArray<Underlay> = [
     pieces: [
       ['Gethsemane?', 1, 21024],
       ['Gethsemane?', 2, 21120],
-    ],
-  },
-  {
-    hymn: 174,
-    part: 1,
-    line: 4,
-    page: `${ENGRAVING}174.png`,
-    words: [
-      ['How', 6288],
-      ['welcome', 6336],
-      ['to', 6624],
-      ['the', 6816],
-      ['faithful', 6912],
-      ['soul!', 7200],
-    ],
-    pieces: [
-      ['welcome', 1, 6528],
-      ['faithful', 1, 7104],
-    ],
-  },
-  {
-    hymn: 174,
-    part: 2,
-    line: 4,
-    page: `${ENGRAVING}174.png`,
-    words: [
-      ['And', 10896],
-      ['in', 10944],
-      ['His', 11136],
-      ['highest', 11232],
-      ['glories', 11520],
-      ['shine.', 11808],
-    ],
-    pieces: [
-      ['highest', 1, 11424],
-      ['glories', 1, 11712],
-    ],
-  },
-  {
-    hymn: 174,
-    part: 3,
-    line: 4,
-    page: `${ENGRAVING}174.png`,
-    words: [
-      ['Now', 15504],
-      ['meet', 15552],
-      ['the', 15744],
-      ['Savior', 15840],
-      ['in', 16128],
-      ['the', 16320],
-      ['air.', 16416],
-    ],
-    pieces: [['Savior', 1, 16032]],
-  },
-  {
-    hymn: 174,
-    part: 4,
-    line: 4,
-    page: `${ENGRAVING}174.png`,
-    words: [
-      ['And', 20112],
-      ['hail', 20160],
-      ['Him', 20352],
-      ['their', 20448],
-      ['triumphant', 20640],
-      ['King.', 21024],
-    ],
-    pieces: [
-      ['triumphant', 1, 20736],
-      ['triumphant', 2, 20928],
-    ],
-  },
-  {
-    hymn: 424,
-    part: 1,
-    line: 5,
-    page: `${ENGRAVING}424.png`,
-    words: [
-      ['The', 4896],
-      ['mention', 4992],
-      ['of', 5184],
-      ['thy', 5280],
-      ['glory', 5376],
-    ],
-    pieces: [['glory', 1, 5568]],
-  },
-  {
-    hymn: 424,
-    part: 2,
-    line: 5,
-    page: `${ENGRAVING}424.png`,
-    words: [
-      ['Thy', 11040],
-      ['loveliness', 11136],
-      ['oppresses', 11424],
-    ],
-    pieces: [
-      ['oppresses', 1, 11520],
-      ['oppresses', 2, 11712],
-    ],
-  },
-  {
-    hymn: 424,
-    part: 3,
-    line: 5,
-    page: `${ENGRAVING}424.png`,
-    words: [
-      ['Thine', 17184],
-      ['ageless', 17280],
-      ['walls', 17472],
-      ['are', 17568],
-      ['bonded', 17664],
-    ],
-    pieces: [['bonded', 1, 17856]],
-  },
-  {
-    hymn: 424,
-    part: 4,
-    line: 5,
-    page: `${ENGRAVING}424.png`,
-    words: [
-      ['Upon', 23328],
-      ['Rock', 23616],
-      ['of', 23712],
-      ['Ages', 23808],
-    ],
-    pieces: [
-      ['Upon', 1, 23424],
-      ['Ages', 1, 24000],
-    ],
-  },
-  {
-    hymn: 424,
-    part: 5,
-    line: 5,
-    page: `${ENGRAVING}424.png`,
-    words: [
-      ['Jesus,', 29472],
-      ['mercy', 29760],
-      ['bring', 29952],
-      ['us', 30144],
-    ],
-    pieces: [
-      ['Jesus,', 1, 29568],
-      ['mercy', 1, 29856],
     ],
   },
   {
@@ -19961,17 +19619,286 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['every', 1, 24480],
     ],
   },
-];
-
-/**
- * Lines the compile laid as the page does until a change to the aligner or
- * the counts: each now lays a syllable off the page, the page's reading
- * pinned here. 189:3:1-2 sing Every in one once re-ly-ing is cut in three,
- * since the stanza's notes end before its last word's Bb. The page's Every in
- * two lays both lines right, and drops the stanza to chords by the line: the
- * tune has no note for the refrain's echo, "(to me;)".
- */
-export const LOST: ReadonlyArray<Underlay> = [
+  {
+    hymn: 255,
+    part: 1,
+    line: 2,
+    page: photo(255),
+    words: [
+      ['Should', 2304],
+      ['set', 2352],
+      ['His', 2400],
+      ['love', 2448],
+      ['upon', 2592],
+      ['the', 2688],
+      ['souls', 2736],
+      ['of', 2784],
+      ['men,', 2832],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 1,
+    line: 6,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['When', 5376],
+      ["Bethlehem's", 5424],
+      ['manger', 5520],
+      ['was', 5712],
+      ['His', 5760],
+      ['only', 5808],
+      ['home,', 5904],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 1,
+    line: 7,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['And', 6144],
+      ['that', 6192],
+      ['He', 6240],
+      ['lived', 6288],
+      ['at', 6432],
+      ['Nazareth', 6480],
+      ['and', 6624],
+      ['labored;', 6672],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 2,
+    line: 2,
+    page: photo(255),
+    words: [
+      ['As', 8448],
+      ['with', 8496],
+      ['His', 8544],
+      ['peace', 8592],
+      ['He', 8736],
+      ['graced', 8784],
+      ['this', 8832],
+      ['place', 8880],
+      ['of', 8928],
+      ['tears,', 8976],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 2,
+    line: 6,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['And', 11520],
+      ['stays', 11568],
+      ['our', 11616],
+      ['sin', 11664],
+      ['and', 11808],
+      ['calms', 11856],
+      ['our', 11904],
+      ['lurking', 11952],
+      ['fear,', 12048],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 2,
+    line: 7,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['And', 12288],
+      ['lifts', 12336],
+      ['the', 12384],
+      ['burden', 12432],
+      ['from', 12624],
+      ['the', 12672],
+      ['heavy', 12720],
+      ['laden;', 12816],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 3,
+    line: 2,
+    page: photo(255),
+    words: [
+      ['How', 14592],
+      ['He', 14640],
+      ['will', 14688],
+      ['claim', 14736],
+      ['His', 14880],
+      ['earthly', 14928],
+      ['heritage,', 15024],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 3,
+    line: 6,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['And', 17664],
+      ['He', 17712],
+      ['shall', 17760],
+      ['reap', 17808],
+      ['the', 17952],
+      ['harvest', 18000],
+      ['He', 18096],
+      ['sown,', 18192],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 3,
+    line: 7,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['And', 18432],
+      ['some', 18480],
+      ['glad', 18528],
+      ['day', 18576],
+      ['His', 18720],
+      ['sun', 18768],
+      ['will', 18816],
+      ['shine', 18864],
+      ['in', 18912],
+      ['splendor', 18960],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 4,
+    line: 2,
+    page: photo(255),
+    words: [
+      ['When', 20736],
+      ['at', 20784],
+      ['His', 20832],
+      ['bidding', 20880],
+      ['every', 21072],
+      ['storm', 21168],
+      ['is', 21216],
+      ['stilled,', 21264],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 4,
+    line: 6,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['Ten', 23808],
+      ['thousand', 23856],
+      ['thousand', 23952],
+      ['human', 24144],
+      ['voices', 24240],
+      ['sing,', 24336],
+    ],
+  },
+  {
+    hymn: 255,
+    part: 4,
+    line: 7,
+    page: 'data/photos/sdah-1985/255-p2.jpg',
+    words: [
+      ['And', 24576],
+      ['earth', 24624],
+      ['to', 24672],
+      ['heaven,', 24720],
+      ['and', 24864],
+      ['heaven', 24912],
+      ['to', 24960],
+      ['earth', 25008],
+      ['will', 25056],
+      ['answer,', 25104],
+    ],
+  },
+  {
+    hymn: 424,
+    part: 1,
+    line: 5,
+    page: `${ENGRAVING}424.png`,
+    words: [
+      ['The', 4896],
+      ['mention', 4992],
+      ['of', 5184],
+      ['thy', 5280],
+      ['glory', 5376],
+    ],
+    pieces: [
+      ['mention', 1, 5136],
+      ['glory', 1, 5568],
+    ],
+  },
+  {
+    hymn: 424,
+    part: 2,
+    line: 5,
+    page: `${ENGRAVING}424.png`,
+    words: [
+      ['Thy', 11040],
+      ['loveliness', 11136],
+      ['oppresses', 11424],
+    ],
+    pieces: [
+      ['loveliness', 1, 11280],
+      ['oppresses', 1, 11520],
+      ['oppresses', 2, 11712],
+    ],
+  },
+  {
+    hymn: 424,
+    part: 3,
+    line: 5,
+    page: `${ENGRAVING}424.png`,
+    words: [
+      ['Thine', 17184],
+      ['ageless', 17280],
+      ['walls', 17472],
+      ['are', 17568],
+      ['bonded', 17664],
+    ],
+    pieces: [
+      ['ageless', 1, 17424],
+      ['bonded', 1, 17856],
+    ],
+  },
+  {
+    hymn: 424,
+    part: 4,
+    line: 5,
+    page: `${ENGRAVING}424.png`,
+    words: [
+      ['Upon', 23328],
+      ['the', 23568],
+      ['Rock', 23616],
+      ['of', 23712],
+      ['Ages', 23808],
+    ],
+    pieces: [
+      ['Upon', 1, 23424],
+      ['Ages', 1, 24000],
+    ],
+  },
+  {
+    hymn: 424,
+    part: 5,
+    line: 5,
+    page: `${ENGRAVING}424.png`,
+    words: [
+      ['Jesus,', 29472],
+      ['in', 29712],
+      ['mercy', 29760],
+      ['bring', 29952],
+      ['us', 30144],
+    ],
+    pieces: [
+      ['Jesus,', 1, 29568],
+      ['mercy', 1, 29856],
+    ],
+  },
   {
     hymn: 189,
     part: 3,
@@ -20005,7 +19932,627 @@ export const LOST: ReadonlyArray<Underlay> = [
     ],
     pieces: [['Every', 1, 15120]],
   },
+  {
+    hymn: 174,
+    part: 1,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['How', 6240],
+      ['welcome', 6336],
+      ['to', 6624],
+      ['the', 6816],
+      ['faithful', 6912],
+      ['soul!', 7200],
+    ],
+    pieces: [
+      ['welcome', 1, 6528],
+      ['faithful', 1, 7104],
+    ],
+    holds: [['How', 0, 1]],
+  },
+  {
+    hymn: 174,
+    part: 2,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['And', 10848],
+      ['in', 10944],
+      ['His', 11136],
+      ['highest', 11232],
+      ['glories', 11520],
+      ['shine.', 11808],
+    ],
+    pieces: [
+      ['highest', 1, 11424],
+      ['glories', 1, 11712],
+    ],
+    holds: [['And', 0, 1]],
+  },
+  {
+    hymn: 174,
+    part: 3,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['Now', 15456],
+      ['meet', 15552],
+      ['the', 15744],
+      ['Savior', 15840],
+      ['in', 16128],
+      ['the', 16320],
+      ['air.', 16416],
+    ],
+    pieces: [['Savior', 1, 16032]],
+    holds: [['Now', 0, 1]],
+  },
+  {
+    hymn: 174,
+    part: 4,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['And', 20064],
+      ['hail', 20160],
+      ['Him', 20352],
+      ['their', 20448],
+      ['triumphant', 20640],
+      ['King.', 21024],
+    ],
+    pieces: [
+      ['triumphant', 1, 20736],
+      ['triumphant', 2, 20928],
+    ],
+    holds: [['And', 0, 1]],
+  },
+  {
+    hymn: 73,
+    part: 1,
+    line: 1,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Holy,', 3072],
+      ['holy,', 3264],
+      ['holy!', 3456],
+      ['Lord', 3840],
+      ['God', 4032],
+      ['Almighty!', 4128],
+    ],
+    pieces: [
+      ['Holy,', 1, 3168],
+      ['holy,', 1, 3360],
+      ['holy!', 1, 3648],
+      ['Almighty!', 1, 4224],
+      ['Almighty!', 2, 4416],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 1,
+    line: 2,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Early', 4608],
+      ['in', 4800],
+      ['the', 4896],
+      ['morning', 4992],
+      ['our', 5280],
+      ['song', 5376],
+      ['shall', 5472],
+      ['rise', 5568],
+      ['to', 5712],
+      ['Thee;', 5760],
+    ],
+    pieces: [
+      ['Early', 1, 4752],
+      ['morning', 1, 5184],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 1,
+    line: 3,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Holy,', 6144],
+      ['holy,', 6336],
+      ['holy!', 6528],
+      ['merciful', 6912],
+      ['and', 7200],
+      ['mighty!', 7296],
+    ],
+    pieces: [
+      ['Holy,', 1, 6240],
+      ['holy,', 1, 6432],
+      ['holy!', 1, 6720],
+      ['merciful', 1, 7056],
+      ['merciful', 2, 7104],
+      ['mighty!', 1, 7488],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 2,
+    line: 1,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Holy,', 9216],
+      ['holy,', 9408],
+      ['holy!', 9600],
+      ['Angels', 9984],
+      ['adore', 10272],
+      ['Thee,', 10560],
+    ],
+    pieces: [
+      ['Holy,', 1, 9312],
+      ['holy,', 1, 9504],
+      ['holy!', 1, 9792],
+      ['Angels', 1, 10176],
+      ['adore', 1, 10368],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 2,
+    line: 2,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Casting', 10752],
+      ['down', 10944],
+      ['their', 11040],
+      ['bright', 11136],
+      ['crowns', 11328],
+      ['around', 11424],
+      ['the', 11616],
+      ['glassy', 11712],
+      ['sea;', 11904],
+    ],
+    pieces: [
+      ['Casting', 1, 10896],
+      ['around', 1, 11520],
+      ['glassy', 1, 11856],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 2,
+    line: 3,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Thousands', 12288],
+      ['and', 12480],
+      ['ten', 12576],
+      ['thousands', 12672],
+      ['worship', 13056],
+      ['low', 13248],
+      ['before', 13344],
+      ['Thee,', 13632],
+    ],
+    pieces: [
+      ['Thousands', 1, 12384],
+      ['thousands', 1, 12864],
+      ['worship', 1, 13200],
+      ['before', 1, 13440],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 3,
+    line: 1,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Holy,', 15360],
+      ['holy,', 15552],
+      ['holy!', 15744],
+      ['Though', 16128],
+      ['darkness', 16320],
+      ['hide', 16512],
+      ['Thee,', 16704],
+    ],
+    pieces: [
+      ['Holy,', 1, 15456],
+      ['holy,', 1, 15648],
+      ['holy!', 1, 15936],
+      ['darkness', 1, 16416],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 3,
+    line: 2,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Though', 16896],
+      ['the', 17040],
+      ['eye', 17088],
+      ['of', 17184],
+      ['man', 17280],
+      ['Thy', 17472],
+      ['great', 17568],
+      ['glory', 17664],
+      ['may', 17856],
+      ['not', 18000],
+      ['see;', 18048],
+    ],
+    pieces: [['glory', 1, 17760]],
+  },
+  {
+    hymn: 73,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Only', 18432],
+      ['Thou', 18624],
+      ['art', 18720],
+      ['holy;', 18816],
+      ['there', 19200],
+      ['is', 19344],
+      ['none', 19392],
+      ['beside', 19488],
+      ['Thee,', 19776],
+    ],
+    pieces: [
+      ['Only', 1, 18528],
+      ['holy;', 1, 19008],
+      ['beside', 1, 19584],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 4,
+    line: 1,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Holy,', 21504],
+      ['holy,', 21696],
+      ['holy!', 21888],
+      ['Lord', 22272],
+      ['God', 22464],
+      ['Almighty!', 22560],
+    ],
+    pieces: [
+      ['Holy,', 1, 21600],
+      ['holy,', 1, 21792],
+      ['holy!', 1, 22080],
+      ['Almighty!', 1, 22656],
+      ['Almighty!', 2, 22848],
+    ],
+  },
+  {
+    hymn: 73,
+    part: 4,
+    line: 3,
+    page: `${ENGRAVING}073.png`,
+    words: [
+      ['Holy,', 24576],
+      ['holy,', 24768],
+      ['holy!', 24960],
+      ['merciful', 25344],
+      ['and', 25632],
+      ['mighty!', 25728],
+    ],
+    pieces: [
+      ['Holy,', 1, 24672],
+      ['holy,', 1, 24864],
+      ['holy!', 1, 25152],
+      ['merciful', 1, 25488],
+      ['merciful', 2, 25536],
+      ['mighty!', 1, 25920],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 'refrain',
+    line: 2,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['He', 5760],
+      ['is', 5904],
+      ['more', 5952],
+      ['than', 6000],
+      ['life', 6048],
+      ['to', 6096],
+      ['me;', 6144],
+      ['(to', 6240],
+      ['me;)', 6336],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 'refrain',
+    line: 3,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['And', 6528],
+      ['the', 6672],
+      ['fairest', 6720],
+      ['of', 6816],
+      ['ten', 6864],
+      ['thousand,', 6912],
+    ],
+    pieces: [
+      ['fairest', 1, 6768],
+      ['thousand,', 1, 7104],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 'refrain',
+    line: 4,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['In', 7296],
+      ['my', 7440],
+      ['blessed', 7488],
+      ['Lord', 7584],
+      ['I', 7632],
+      ['see.', 7680],
+    ],
+    pieces: [['blessed', 1, 7536]],
+  },
+  {
+    hymn: 189,
+    part: 2,
+    line: 3,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['Mercy', 9600],
+      ['higher', 9792],
+      ['than', 9888],
+      ['the', 9936],
+      ['heaven,', 9984],
+    ],
+    pieces: [
+      ['Mercy', 1, 9744],
+      ['higher', 1, 9840],
+      ['heaven,', 1, 10176],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 2,
+    line: 4,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['Deeper', 10368],
+      ['than', 10560],
+      ['the', 10608],
+      ['deepest', 10656],
+      ['sea.', 10752],
+    ],
+    pieces: [
+      ['Deeper', 1, 10512],
+      ['deepest', 1, 10704],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['On', 15744],
+      ['His', 15888],
+      ['strength', 15936],
+      ['divine', 15984],
+      ['relying,', 16080],
+    ],
+    pieces: [
+      ['divine', 1, 16032],
+      ['relying,', 1, 16128],
+      ['relying,', 2, 16320],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 3,
+    line: 4,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['He', 16512],
+      ['is', 16656],
+      ['All', 16704],
+      ['in', 16752],
+      ['All', 16800],
+      ['to', 16848],
+      ['me.', 16896],
+    ],
+  },
+  {
+    hymn: 311,
+    part: 1,
+    line: 1,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['Earthly', 3456],
+      ['pleasures', 3744],
+      ['vainly', 4032],
+      ['call', 4320],
+      ['me;', 4512],
+    ],
+    pieces: [
+      ['Earthly', 1, 3648],
+      ['pleasures', 1, 3936],
+      ['vainly', 1, 4224],
+    ],
+  },
+  {
+    hymn: 311,
+    part: 1,
+    line: 2,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['I', 4608],
+      ['would', 4800],
+      ['be', 4896],
+      ['like', 5088],
+      ['Jesus;', 5184],
+    ],
+    pieces: [['Jesus;', 1, 5472]],
+  },
+  {
+    hymn: 311,
+    part: 1,
+    line: 3,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['Nothing', 5760],
+      ['worldly', 6048],
+      ['shall', 6336],
+      ['enthrall', 6528],
+      ['me;', 6816],
+    ],
+    pieces: [
+      ['Nothing', 1, 5952],
+      ['worldly', 1, 6240],
+      ['enthrall', 1, 6624],
+    ],
+  },
+  {
+    hymn: 311,
+    part: 1,
+    line: 4,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['I', 6912],
+      ['would', 7104],
+      ['be', 7200],
+      ['like', 7392],
+      ['Jesus.', 7488],
+    ],
+    pieces: [['Jesus.', 1, 7776]],
+  },
+  {
+    hymn: 311,
+    part: 2,
+    line: 1,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['He', 12672],
+      ['has', 12864],
+      ['broken', 12960],
+      ['every', 13248],
+      ['fetter,', 13536],
+    ],
+    pieces: [
+      ['broken', 1, 13152],
+      ['every', 1, 13440],
+      ['fetter,', 1, 13728],
+    ],
+  },
+  {
+    hymn: 311,
+    part: 2,
+    line: 2,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['I', 13824],
+      ['would', 14016],
+      ['be', 14112],
+      ['like', 14304],
+      ['Jesus;', 14400],
+    ],
+    pieces: [['Jesus;', 1, 14688]],
+  },
+  {
+    hymn: 311,
+    part: 2,
+    line: 3,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['That', 14976],
+      ['my', 15168],
+      ['soul', 15264],
+      ['may', 15456],
+      ['serve', 15552],
+      ['Him', 15744],
+      ['better,', 15840],
+    ],
+    pieces: [['better,', 1, 16032]],
+  },
+  {
+    hymn: 311,
+    part: 2,
+    line: 4,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['I', 16128],
+      ['would', 16320],
+      ['be', 16416],
+      ['like', 16608],
+      ['Jesus.', 16704],
+    ],
+    pieces: [['Jesus.', 1, 16992]],
+  },
+  {
+    hymn: 311,
+    part: 4,
+    line: 1,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['That', 31104],
+      ['in', 31296],
+      ['heaven', 31392],
+      ['He', 31680],
+      ['may', 31872],
+      ['meet', 31968],
+      ['me,', 32160],
+    ],
+    pieces: [['heaven', 1, 31584]],
+  },
+  {
+    hymn: 311,
+    part: 4,
+    line: 2,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['I', 32256],
+      ['would', 32448],
+      ['be', 32544],
+      ['like', 32736],
+      ['Jesus;', 32832],
+    ],
+    pieces: [['Jesus;', 1, 33120]],
+  },
+  {
+    hymn: 311,
+    part: 4,
+    line: 3,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['That', 33408],
+      ['His', 33600],
+      ['words', 33696],
+      ['"Well', 33888],
+      ['done"', 33984],
+      ['may', 34176],
+      ['greet', 34272],
+      ['me,', 34464],
+    ],
+  },
+  {
+    hymn: 311,
+    part: 4,
+    line: 4,
+    page: `${ENGRAVING}311.png`,
+    words: [
+      ['I', 34560],
+      ['would', 34752],
+      ['be', 34848],
+      ['like', 35040],
+      ['Jesus.', 35136],
+    ],
+    pieces: [['Jesus.', 1, 35424]],
+  },
 ];
+
+/**
+ * Lines the compile laid as the page does until a change to the aligner or
+ * the counts, the page's reading pinned here: none now.
+ */
+export const LOST: ReadonlyArray<Underlay> = [];
 
 /**
  * A line HELD once pinned from the compile's own output: the engraving sings
@@ -20032,8 +20579,10 @@ export const MISREAD: ReadonlyArray<Underlay> = [
  * Pins once in HELD that the page they cite contradicts, kept as they stood.
  * 446:1:4: the page sings And on G, the and old on A and roll on the D-E beam.
  * 537:4:2: it sings When on A, by on G, Thy and grace on E and the on the D-C
- * beam. Each pin starts the line's words a note late; HELD has the page's
- * laying.
+ * beam. 174 line 4: it prints one quarter C# over the line's first word, on
+ * the beat; the pin starts it on the C# the tune file plays half a beat later,
+ * after a B the page does not print. The first two start the line's words a
+ * note late; HELD has the page's laying of each.
  */
 export const MISPINNED: ReadonlyArray<Underlay> = [
   {
@@ -20066,6 +20615,76 @@ export const MISPINNED: ReadonlyArray<Underlay> = [
     ],
     pieces: [['rolling', 1, 3408]],
   },
+  {
+    hymn: 174,
+    part: 1,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['How', 6288],
+      ['welcome', 6336],
+      ['to', 6624],
+      ['the', 6816],
+      ['faithful', 6912],
+      ['soul!', 7200],
+    ],
+    pieces: [
+      ['welcome', 1, 6528],
+      ['faithful', 1, 7104],
+    ],
+  },
+  {
+    hymn: 174,
+    part: 2,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['And', 10896],
+      ['in', 10944],
+      ['His', 11136],
+      ['highest', 11232],
+      ['glories', 11520],
+      ['shine.', 11808],
+    ],
+    pieces: [
+      ['highest', 1, 11424],
+      ['glories', 1, 11712],
+    ],
+  },
+  {
+    hymn: 174,
+    part: 3,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['Now', 15504],
+      ['meet', 15552],
+      ['the', 15744],
+      ['Savior', 15840],
+      ['in', 16128],
+      ['the', 16320],
+      ['air.', 16416],
+    ],
+    pieces: [['Savior', 1, 16032]],
+  },
+  {
+    hymn: 174,
+    part: 4,
+    line: 4,
+    page: `${ENGRAVING}174.png`,
+    words: [
+      ['And', 20112],
+      ['hail', 20160],
+      ['Him', 20352],
+      ['their', 20448],
+      ['triumphant', 20640],
+      ['King.', 21024],
+    ],
+    pieces: [
+      ['triumphant', 1, 20736],
+      ['triumphant', 2, 20928],
+    ],
+  },
 ];
 
 const decode = Schema.decodeEffect(Schema.fromJsonString(Hymn));
@@ -20073,8 +20692,8 @@ const decode = Schema.decodeEffect(Schema.fromJsonString(Hymn));
 /**
  * A listed line as the compiled hymn in `folder` lays it: each listed word
  * with the tick its first syllable starts on (`undefined` when the line has
- * no such word there), each listed later syllable with its tick, and each
- * counted word with the syllables it is sung in.
+ * no such word there), each listed later syllable with its tick, each counted
+ * word with the syllables it is sung in, and each held syllable with its notes.
  */
 export const laid = (
   underlay: Underlay,
@@ -20097,6 +20716,7 @@ export const laid = (
       return {
         text: ks.map((k) => syllables[k]?.text ?? '').join(''),
         ticks: ks.map((k) => times[k]),
+        notes: ks.map((k) => syllables[k]?.notes),
       };
     });
     let from = 0;
@@ -20111,7 +20731,10 @@ export const laid = (
     const sings = (underlay.sings ?? []).map(
       ([text]) => [text, words.find((w) => w.text === text)?.ticks.length] as const,
     );
-    return { words: found, pieces, sings };
+    const holds = (underlay.holds ?? []).map(
+      ([text, k]) => [text, k, words.find((w) => w.text === text)?.notes[k]] as const,
+    );
+    return { words: found, pieces, sings, holds };
   });
 
 /** Hymns whose verse 1, read alone, keeps its opening though its closing phrase repeats it. */

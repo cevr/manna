@@ -18,14 +18,15 @@ const OPEN = [...LAW, ...LOST, ...MISREAD];
 
 const id = (underlay: Underlay) => `${underlay.hymn}:${underlay.part}:${underlay.line}`;
 
-/** Whether the compiled hymn lays every listed word and piece of the line on the page's tick, each counted word in the page's syllables. */
+/** Whether the compiled hymn lays every listed word and piece of the line on the page's tick, each counted word in the page's syllables and each held syllable on the page's notes. */
 const matches = (underlay: Underlay) =>
   laid(underlay).pipe(
     Effect.map(
-      ({ words, pieces, sings }) =>
+      ({ words, pieces, sings, holds }) =>
         words.every(([, tick], i) => tick === underlay.words[i]?.[1]) &&
         pieces.every(([, , tick], i) => tick === underlay.pieces?.[i]?.[2]) &&
-        sings.every(([, count], i) => count === underlay.sings?.[i]?.[1]),
+        sings.every(([, count], i) => count === underlay.sings?.[i]?.[1]) &&
+        holds.every(([, , notes], i) => notes === underlay.holds?.[i]?.[2]),
     ),
   );
 
@@ -35,6 +36,7 @@ const pinned = (underlay: Underlay) =>
     ...underlay.words.map(([text, tick]) => `${text}@${tick}`),
     ...(underlay.pieces ?? []).map(([text, k, tick]) => `${text}#${k}@${tick}`),
     ...(underlay.sings ?? []).map(([text, count]) => `${text}x${count}`),
+    ...(underlay.holds ?? []).map(([text, k, notes]) => `${text}#${k}~${notes}`),
   ].join(' ');
 
 /** Hymns whose verse 1, read alone, opens on notes the closing-intro rule takes for an intro. */

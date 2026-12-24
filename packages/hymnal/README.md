@@ -67,7 +67,10 @@ voices sound, named and placed on the melody note where it changes.
   note of its own holds that note (`saved_2`, not `sav-ed`). The files carry
   no slurs, so a dotted note and its short neighbour can go either way,
   unless `data/fixes/page-slurs.json` records the notes the page prints for
-  the syllable: it is laid on exactly those (`src/page-slur.ts`).
+  the syllable: it is laid on exactly those (`src/page-slur.ts`). Where the
+  file's tune is not the page's, `data/fixes/tunes.json` gives the page's
+  notes, and the words are laid on them (`src/tune.ts`); the harmony and the
+  recordings stay as the file plays them.
 - `Chord` keeps a root and bass as degrees above the tonic, so a hymn
   transposes by changing its key alone, and spells them in any key as a
   score does: a bass that is one of the chord's notes on the letter its

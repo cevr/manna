@@ -225,7 +225,9 @@ const compileOne = (n: number, orders: ReadonlyMap<number, Order>) =>
                   ? `${n}: page-counts.json refused at ${e.part}:${e.line} "${e.word}" (${e.reason})`
                   : e._tag === 'PageSlurError'
                     ? `${n}: page-slurs.json refused at ${e.part}:${e.line} "${e.word}" (${e.reason})`
-                    : `${n}: verse layout refused (${e.reason}; ids ${e.ids.join(' ')})`,
+                    : e._tag === 'TuneError'
+                      ? `${n}: tunes.json refused at ${e.at} (${e.reason})`
+                      : `${n}: verse layout refused (${e.reason}; ids ${e.ids.join(' ')})`,
           }),
       ),
     );

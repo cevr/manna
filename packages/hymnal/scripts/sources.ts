@@ -8,7 +8,8 @@
  * hymn with no refrain, is refused, never filled with a default. The counts
  * the page prints for words sung both ways come from
  * `data/fixes/page-counts.json`, and the notes it gives a syllable from
- * `data/fixes/page-slurs.json`, each record read off its page.
+ * `data/fixes/page-slurs.json`, and the notes of its tune where the reader
+ * does not give them from `data/fixes/tunes.json`, each record read off its page.
  */
 
 import { Effect, Schema } from 'effect';
@@ -20,6 +21,7 @@ import type { compile } from '../src/compile.js';
 import { Order } from '../src/hymn.js';
 import { PageCounts } from '../src/page-count.js';
 import { PageSlurs } from '../src/page-slur.js';
+import { PAGE_TUNES } from '../src/tune.js';
 
 type Source = Parameters<typeof compile>[0];
 
@@ -67,7 +69,7 @@ const pagesOf = (n: number): ReadonlyArray<string> => [
     .map(({ file }) => `photos/sdah-1985/${file}`),
 ];
 
-/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung, the counts and slurs its page prints, and its pages. */
+/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung, the counts, slurs and tune notes its page prints, and its pages. */
 export const sourceOf = (
   row: {
     readonly number: number;
@@ -78,6 +80,7 @@ export const sourceOf = (
   orders: ReadonlyMap<number, Order>,
   counts: ReadonlyMap<number, Source['counts']> = PAGE_COUNTS,
   slurs: ReadonlyMap<number, Source['slurs']> = PAGE_SLURS,
+  tunes: ReadonlyMap<number, Source['tunes']> = PAGE_TUNES,
 ): Effect.Effect<Source, RefrainPlaceError> => {
   const order = orders.get(row.number);
   const refrain = row.verses.some((verse) => verse.id < 0);
@@ -99,6 +102,7 @@ export const sourceOf = (
     order,
     counts: counts.get(row.number),
     slurs: slurs.get(row.number),
+    tunes: tunes.get(row.number),
     pages: pagesOf(row.number),
   });
 };

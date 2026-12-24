@@ -8,6 +8,7 @@ import { type Hymn, PER_BEAT, type Syllable, sung, type Timing } from './hymn.js
 import * as Midi from './midi.js';
 import * as Placement from './placement.js';
 import * as Sung from './sung.js';
+import * as Tune from './tune.js';
 
 /** A fixed-seed source of numbers in [0, 1) (mulberry32), so each run draws the same lines. */
 const seeded = (seed: number) => {
@@ -511,12 +512,13 @@ const walked = ({ hymn }: Loaded): Walked[] => {
 /** The times are whole units: a change can sit a unit off the file's tick. */
 const UNIT_SLACK = PER_BEAT / 16;
 
-/** The melody of each hymn's sung file in the timing's units, each key a degree above its tonic. */
+/** The melody of each hymn's sung file, the page's notes in it (`Tune.correct`), in the timing's units, each key a degree above its tonic. */
 const melodies = new Map<number, Placement.Note[]>();
 const melodyOf = ({ hymn, bytes }: Pick<Loaded, 'hymn' | 'bytes'>): Placement.Note[] => {
   const found = melodies.get(hymn.number);
   if (found !== undefined) return found;
-  const { score } = Sung.of(Effect.runSync(Midi.parse(bytes)), hymn.verses.text);
+  const read = Sung.of(Effect.runSync(Midi.parse(bytes)), hymn.verses.text).score;
+  const score = Effect.runSync(Tune.correct(read, Tune.PAGE_TUNES.get(hymn.number) ?? []));
   const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
   const tonic = Chord.pitchClass(hymn.key.tonic);
   const melody = score.melody.map((note) => ({

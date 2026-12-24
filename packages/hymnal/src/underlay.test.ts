@@ -15,6 +15,7 @@ describe('lines the compile lays as the printed page does', () => {
             words: [...underlay.words],
             pieces: (underlay.pieces ?? []).map(([text, k, tick]) => [text, k, tick]),
             sings: [...(underlay.sings ?? [])],
+            holds: [...(underlay.holds ?? [])],
           });
         }).pipe(Effect.provide(BunServices.layer)),
     );

@@ -13,6 +13,7 @@ import { type compile, compilePlacements } from './compile.js';
 import { Hymn, type Syllable, sung } from './hymn.js';
 import { Playback, PlacementData, metadataOf, placementPatches } from './playback.js';
 import { secondsAt, timingOf } from './timing.js';
+import * as Tune from './tune.js';
 import { readPlayback } from '../scripts/playback.js';
 import { decodeOrders, sourceOf } from '../scripts/sources.js';
 import { decodeSourceText } from '../scripts/source-text.js';
@@ -664,7 +665,10 @@ for (const [from, to] of [
           )
             faults.push([row.number, 2]);
           const midi = yield* Midi.parse(bytes);
-          const score = Score.fromMidi(midi, source.verses.filter((v) => v.id >= 0).length);
+          const score = yield* Tune.correct(
+            Score.fromMidi(midi, source.verses.filter((v) => v.id >= 0).length),
+            source.tunes ?? [],
+          );
           const aligned = yield* alignedStanzas(score, source);
           const placementsChecked = placementFaults(modes, score, source, aligned);
           placementLines += placementsChecked.lines;

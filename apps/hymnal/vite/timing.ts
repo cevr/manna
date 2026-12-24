@@ -52,6 +52,7 @@ import { Array as Arr, Effect, Option } from 'effect';
 
 import * as Midi from '../../../packages/hymnal/src/midi';
 import * as Sung from '../../../packages/hymnal/src/sung';
+import * as Tune from '../../../packages/hymnal/src/tune';
 
 import { readPlaybackHymns } from './chords';
 
@@ -69,7 +70,7 @@ const midiFolder = new URL('../data/midi/', import.meta.resolve('@manna/hymnal/h
 /** Each sung file read so far, by hymn number and stanza count: the build and the tests read one many times. */
 const versesRead = new Map<string, Verses>();
 
-/** Hymn `hymn`'s sung file (`Sung.of`, a verse for each stanza) read into its verses' melodies. */
+/** Hymn `hymn`'s sung file (`Sung.of`, a verse for each stanza) read into its verses' melodies, the page's notes where the compile reads them (`Tune.correct`). */
 export const versesOf = (hymn: Hymn): Verses => {
   const id = `${hymn.number}/${hymn.stanzas.length}`;
   return Option.getOrElse(Option.fromUndefinedOr(versesRead.get(id)), () => {
@@ -82,7 +83,8 @@ export const versesOf = (hymn: Hymn): Verses => {
 const readVerses = (hymn: Hymn): Verses => {
   const file = new URL(`${String(hymn.number).padStart(3, '0')}.mid`, midiFolder);
   const midi = Effect.runSync(Midi.parse(new Uint8Array(readFileSync(file))));
-  const { midi: sungMidi, score } = Sung.of(midi, hymn.stanzas.length);
+  const { midi: sungMidi, score: read } = Sung.of(midi, hymn.stanzas.length);
+  const score = Effect.runSync(Tune.correct(read, Tune.PAGE_TUNES.get(hymn.number) ?? []));
   const unit = (tick: number) => Math.round((tick * PER_BEAT) / sungMidi.ticksPerBeat);
   return score.verses.spans.map((span) =>
     score.melody

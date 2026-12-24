@@ -2520,6 +2520,17 @@
     {
       "hymn": 255,
       "part": 1,
+      "line": 7,
+      "word": "labored;",
+      "syllable": 1,
+      "of": 2,
+      "mark": "slur",
+      "notes": ["G", "E"],
+      "page": "photos/sdah-1985/255-p2.jpg"
+    },
+    {
+      "hymn": 255,
+      "part": 1,
       "line": 8,
       "word": "world,",
       "syllable": 1,
@@ -2563,6 +2574,17 @@
     },
     {
       "hymn": 255,
+      "part": 2,
+      "line": 7,
+      "word": "laden;",
+      "syllable": 1,
+      "of": 2,
+      "mark": "slur",
+      "notes": ["G", "E"],
+      "page": "photos/sdah-1985/255-p2.jpg"
+    },
+    {
+      "hymn": 255,
       "part": 3,
       "line": 1,
       "word": "nations,",
@@ -2596,6 +2618,17 @@
     },
     {
       "hymn": 255,
+      "part": 3,
+      "line": 7,
+      "word": "splendor",
+      "syllable": 1,
+      "of": 2,
+      "mark": "slur",
+      "notes": ["G", "E"],
+      "page": "photos/sdah-1985/255-p2.jpg"
+    },
+    {
+      "hymn": 255,
       "part": 4,
       "line": 1,
       "word": "worship,",
@@ -2621,6 +2654,17 @@
       "part": 4,
       "line": 5,
       "word": "praises,",
+      "syllable": 1,
+      "of": 2,
+      "mark": "slur",
+      "notes": ["G", "E"],
+      "page": "photos/sdah-1985/255-p2.jpg"
+    },
+    {
+      "hymn": 255,
+      "part": 4,
+      "line": 7,
+      "word": "answer,",
       "syllable": 1,
       "of": 2,
       "mark": "slur",
@@ -14254,6 +14298,17 @@
       "page": "306.png"
     },
     {
+      "hymn": 311,
+      "part": 4,
+      "line": 1,
+      "word": "heaven",
+      "syllable": 1,
+      "of": 2,
+      "mark": "note",
+      "notes": ["A#"],
+      "page": "311.png"
+    },
+    {
       "hymn": 325,
       "part": 1,
       "line": 1,
@@ -18186,6 +18241,17 @@
     {
       "hymn": 424,
       "part": 1,
+      "line": 5,
+      "word": "glory",
+      "syllable": 1,
+      "of": 2,
+      "mark": "beam",
+      "notes": ["C", "B", "C"],
+      "page": "424.png"
+    },
+    {
+      "hymn": 424,
+      "part": 1,
       "line": 6,
       "word": "Is",
       "syllable": 1,
@@ -18270,6 +18336,17 @@
       "of": 2,
       "mark": "beam",
       "notes": ["F#", "E"],
+      "page": "424.png"
+    },
+    {
+      "hymn": 424,
+      "part": 2,
+      "line": 5,
+      "word": "oppresses",
+      "syllable": 2,
+      "of": 3,
+      "mark": "beam",
+      "notes": ["C", "B", "C"],
       "page": "424.png"
     },
     {
@@ -18442,6 +18519,17 @@
     {
       "hymn": 424,
       "part": 3,
+      "line": 5,
+      "word": "bonded",
+      "syllable": 1,
+      "of": 2,
+      "mark": "beam",
+      "notes": ["C", "B", "C"],
+      "page": "424.png"
+    },
+    {
+      "hymn": 424,
+      "part": 3,
       "line": 6,
       "word": "With",
       "syllable": 1,
@@ -18514,6 +18602,17 @@
       "of": 1,
       "mark": "beam",
       "notes": ["F#", "E"],
+      "page": "424.png"
+    },
+    {
+      "hymn": 424,
+      "part": 4,
+      "line": 5,
+      "word": "Ages",
+      "syllable": 1,
+      "of": 2,
+      "mark": "beam",
+      "notes": ["C", "B", "C"],
       "page": "424.png"
     },
     {
@@ -18602,6 +18701,17 @@
       "of": 2,
       "mark": "beam",
       "notes": ["F#", "E"],
+      "page": "424.png"
+    },
+    {
+      "hymn": 424,
+      "part": 5,
+      "line": 5,
+      "word": "bring",
+      "syllable": 1,
+      "of": 1,
+      "mark": "beam",
+      "notes": ["C", "B", "C"],
       "page": "424.png"
     },
     {

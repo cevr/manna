@@ -49,6 +49,7 @@ const inputsHash = (source: string, fixes: string) => {
     'sung',
     'syllables',
     'timing',
+    'tune',
   ]) {
     hash.update(readFileSync(new URL(`../src/${file}.ts`, import.meta.url)));
   }
@@ -56,6 +57,7 @@ const inputsHash = (source: string, fixes: string) => {
     './sources.ts',
     './source-text.ts',
     './playback.ts',
+    '../data/fixes/tunes.json',
     '../package.json',
     '../../../bun.lock',
   ])

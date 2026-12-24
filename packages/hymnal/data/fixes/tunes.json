@@ -1,0 +1,88 @@
+{
+  "print": "Each place read by eye at the page named, where the notes the reader gives (`reads`) are not the melody the page prints (`prints`): a note is its pitch (C4 the middle C), its start from the verse's first note and its length, in 96ths of the tune file's beat. 189's is the sung line, which leaves the held top note for the echo's own notes under it, \"(to me;)\". 73 line 2 is one D in stanzas 1 to 3; stanza 4 sings two words over it, \"praise Thy\". Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png) or a photo of the book in data/photos/sdah-1985.",
+  "places": [
+    {
+      "hymn": 73,
+      "reads": [
+        ["B4", 768, 96],
+        ["B4", 864, 96]
+      ],
+      "prints": [["B4", 768, 192]],
+      "page": "073.png"
+    },
+    {
+      "hymn": 73,
+      "stanzas": [1, 2, 3],
+      "reads": [
+        ["D5", 1920, 96],
+        ["D5", 2016, 96]
+      ],
+      "prints": [["D5", 1920, 192]],
+      "page": "073.png"
+    },
+    {
+      "hymn": 73,
+      "reads": [
+        ["A4", 3456, 96],
+        ["A4", 3552, 96]
+      ],
+      "prints": [["A4", 3456, 192]],
+      "page": "073.png"
+    },
+    {
+      "hymn": 174,
+      "reads": [
+        ["B4", 3456, 48],
+        ["C#5", 3504, 48]
+      ],
+      "prints": [["C#5", 3456, 96]],
+      "page": "174.png"
+    },
+    {
+      "hymn": 189,
+      "reads": [["F4", 4224, 383]],
+      "prints": [
+        ["F4", 4224, 96],
+        ["D4", 4320, 96],
+        ["Eb4", 4416, 96]
+      ],
+      "page": "189.png"
+    },
+    {
+      "hymn": 255,
+      "reads": [
+        ["G4", 912, 47],
+        ["E4", 1008, 47]
+      ],
+      "prints": [["G4", 912, 144]],
+      "page": "photos/sdah-1985/255.jpg"
+    },
+    {
+      "hymn": 255,
+      "reads": [["G4", 4272, 46]],
+      "prints": [
+        ["G4", 4272, 48],
+        ["E4", 4320, 48]
+      ],
+      "page": "photos/sdah-1985/255-p2.jpg"
+    },
+    {
+      "hymn": 311,
+      "reads": [
+        ["D4", 4320, 189],
+        ["D4", 4512, 94]
+      ],
+      "prints": [["D4", 4320, 288]],
+      "page": "311.png"
+    },
+    {
+      "hymn": 424,
+      "reads": [["D5", 3168, 191]],
+      "prints": [
+        ["D5", 3168, 144],
+        ["D5", 3312, 48]
+      ],
+      "page": "424.png"
+    }
+  ]
+}

@@ -79,6 +79,7 @@ import * as PageCount from './page-count.js';
 import * as PageSlur from './page-slur.js';
 import * as Sung from './sung.js';
 import * as Timing from './timing.js';
+import * as Tune from './tune.js';
 
 interface Source {
   readonly book: 'sdah-1985';
@@ -95,7 +96,9 @@ interface Source {
   readonly counts?: ReadonlyArray<PageCount.PageCount> | undefined;
   /** The notes the page gives a syllable, at the places it was read (`PageSlur`). */
   readonly slurs?: ReadonlyArray<PageSlur.PageSlur> | undefined;
-  /** The page images that show the hymn, as a record names one: a slur read off any other is refused. */
+  /** The notes the page prints where the reader gives the tune others (`Tune`). */
+  readonly tunes?: ReadonlyArray<Tune.PageTune> | undefined;
+  /** The page images that show the hymn, as a record names one: a slur or a tune read off any other is refused. */
   readonly pages?: ReadonlyArray<string> | undefined;
 }
 
@@ -757,7 +760,11 @@ export const compilePlacements = (
   naming: Naming = 'strum',
 ): Effect.Effect<
   Record<Placement.Placement, Hymn>,
-  Midi.MidiParseError | VerseLayoutError | PageCount.PageCountError | PageSlur.PageSlurError
+  | Midi.MidiParseError
+  | VerseLayoutError
+  | PageCount.PageCountError
+  | PageSlur.PageSlurError
+  | Tune.TuneError
 > =>
   Effect.gen(function* () {
     const { stanzas, refrain } = yield* versesOf(source);
@@ -779,7 +786,9 @@ export const compilePlacements = (
       stanzas.length,
       Sung.need([...stanzas[0], ...tail(0)]),
     );
-    const { midi, score } = sung;
+    const { midi } = sung;
+    yield* Tune.check(source.tunes ?? [], stanzas.length, source.pages ?? []);
+    const score = yield* Tune.correct(sung.score, source.tunes ?? []);
     const spans = score.verses.spans;
     /** The hymn with its timing: each stanza on its verse of the sung file. */
     const timed = (hymn: Mutable<Hymn>, starts: (n: number) => number[][] | undefined): Hymn => {
@@ -908,5 +917,9 @@ export const compile = (
   source: Source,
 ): Effect.Effect<
   Hymn,
-  Midi.MidiParseError | VerseLayoutError | PageCount.PageCountError | PageSlur.PageSlurError
+  | Midi.MidiParseError
+  | VerseLayoutError
+  | PageCount.PageCountError
+  | PageSlur.PageSlurError
+  | Tune.TuneError
 > => compilePlacements(source).pipe(Effect.map((modes) => modes.beat));
