@@ -1,6 +1,6 @@
 /* oxlint-disable effect/noGlobals, effect/noNodeBuiltinImport -- the check starts One 3's own dev server and reads it over loopback HTTP, and lists the app's route files and the server's bundle from disk. */
 
-import { type Browser, chromium, type Locator, type Page } from '@playwright/test';
+import { type Browser, chromium, type Locator, type Page, type Request } from '@playwright/test';
 import { Effect, Schedule } from 'effect';
 import { expect, it } from 'effect-bun-test';
 import { readFileSync } from 'node:fs';
@@ -172,6 +172,35 @@ const moduleOf = (url: string) => {
   return (searchParams.get('id') ?? pathname).replace(app, '');
 };
 
+/** The requests each tab waits on, and when the last of them began or ended. */
+const asking = new WeakMap<Page, { readonly open: Set<Request>; last: number }>();
+
+const watchRequests = (page: Page) => {
+  const asked = { open: new Set<Request>(), last: performance.now() };
+  asking.set(page, asked);
+  const ended = (request: Request) => {
+    asked.open.delete(request);
+    asked.last = performance.now();
+  };
+  page.on('request', (request) => {
+    asked.open.add(request);
+    asked.last = performance.now();
+  });
+  page.on('requestfinished', ended);
+  page.on('requestfailed', ended);
+};
+
+/** Waits until the tab has waited on no request for 300 ms, so that leaving its page cuts none short: Playwright's `networkidle` settles once a document, before what a later page of it asks for. */
+const quiet = (page: Page) =>
+  Effect.sync(() => {
+    const asked = asking.get(page);
+    return asked?.open.size === 0 && performance.now() - asked.last > 300;
+  }).pipe(
+    Effect.repeat({ until: (still) => still, schedule: Schedule.spaced(50) }),
+    Effect.timeout(8_000),
+    Effect.mapError(() => `requests of ${page.url()} do not end`),
+  );
+
 /** Opens `route`'s page in a tab of its own, does `visit` in it, and tells what went wrong: what `visit` failed with, a page error, a request that failed, a complaint in the console. A page declared a 404 may answer its own document with one, and the browser say so. */
 const faultsOf = (
   browser: Browser,
@@ -182,6 +211,7 @@ const faultsOf = (
   Effect.gen(function* () {
     const page = yield* Effect.promise(() => browser.newPage());
     page.setDefaultTimeout(8_000);
+    watchRequests(page);
     const faults = new Set<string>();
     const fault = (said: string) => void faults.add(`${route}: ${said}`);
     const own = (url: string) => status === 404 && url === origin + address;
@@ -201,7 +231,10 @@ const faultsOf = (
       if (response.status() >= 400 && !declared)
         fault(`${response.status()} ${moduleOf(response.url())}`);
     });
-    yield* visit(page).pipe(Effect.catch((said) => Effect.sync(() => fault(said))));
+    yield* visit(page).pipe(
+      Effect.andThen(quiet(page)),
+      Effect.catch((said) => Effect.sync(() => fault(said))),
+    );
     return [...faults];
   });
 
@@ -269,9 +302,6 @@ const router = `(() => {
     if (at.memoizedProps?.value?.navigation?.push) return at.memoizedProps.value.navigation;
 })()`;
 
-/** Waits until the page asks for nothing more, so that leaving it cuts no request short. */
-const quiet = (page: Page) => step(() => page.waitForLoadState('networkidle'));
-
 /** A hymn far enough down home's list that only a scroll shows it. */
 const farDown = (page: Page) => page.getByRole('link', { name: /^60, / });
 
@@ -311,7 +341,7 @@ const hymn = '/hymns/60';
 
 const drawnHymn: Drawn = { ...drawn['hymns/[number].tsx'], address: hymn, words: '‹ Hymns' };
 
-/** Waits for the hymn to be the page shown. */
+/** Waits for the hymn to be the page shown, whole. */
 const showsHymn = (page: Page, origin: string, when: string) =>
   Effect.gen(function* () {
     yield* step(() => page.getByLabel('About this hymn').waitFor({ timeout: 8_000 })).pipe(
@@ -319,6 +349,7 @@ const showsHymn = (page: Page, origin: string, when: string) =>
     );
     if (page.url() !== origin + hymn)
       return yield* Effect.fail(`Done ${when} went to ${page.url()}`);
+    yield* quiet(page);
   });
 
 /** Opens home, a hymn over it and the page over the hymn. */
@@ -335,7 +366,8 @@ const reloads = (page: Page) => step(() => page.reload()).pipe(Effect.andThen(qu
 
 /** Presses `Done` until the browser leaves the page, which must be to the hymn. */
 const doneToHymn = (page: Page, origin: string, when: string) =>
-  answers(pressed(doneOn(page)), page.getByLabel('About this hymn')).pipe(
+  quiet(page).pipe(
+    Effect.andThen(answers(pressed(doneOn(page)), page.getByLabel('About this hymn'))),
     Effect.mapError(() => `Done ${when} went to ${page.url()}`),
     Effect.andThen(showsHymn(page, origin, when)),
   );
@@ -405,9 +437,12 @@ it.scopedLive(
       const [server, browser] = yield* Effect.all([devServer, chrome]);
       const first = yield* Effect.promise(() => server.stdout.getReader().read());
       const origin = new TextDecoder().decode(first.value).trim().replace(/\/$/, '');
-      yield* get(origin).pipe(
+      const started = yield* get(origin).pipe(
         Effect.repeat({ while: ({ status }) => status === 503, schedule: Schedule.spaced(100) }),
       );
+      expect({ 'the dev server starts answering': started.status }).toEqual({
+        'the dev server starts answering': 200,
+      });
 
       const pages = Object.entries<Drawn>(drawn);
       const faults = yield* Effect.forEach(
