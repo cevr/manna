@@ -17,6 +17,7 @@ const anchor = `${root}/packages/hymnal/scripts/playback.ts`;
 const inputs = [
   'packages/hymnal/data/source-text.json',
   'packages/hymnal/data/fixes/refrains.json',
+  'packages/hymnal/data/fixes/tunes.json',
   ...[
     'align',
     'chord',
@@ -29,6 +30,7 @@ const inputs = [
     'score',
     'syllables',
     'timing',
+    'tune',
   ].map((name) => `packages/hymnal/src/${name}.ts`),
   ...['sources', 'source-text', 'playback'].map((name) => `packages/hymnal/scripts/${name}.ts`),
   'packages/hymnal/package.json',
@@ -148,6 +150,7 @@ const cloneInputs = (checkout: string) => {
     'packages/hymnal/data/midi',
     'packages/hymnal/data/source-text.json',
     'packages/hymnal/data/fixes/refrains.json',
+    'packages/hymnal/data/fixes/tunes.json',
   ])
     copy(relative);
   for (const name of ['syllable', 'cmu-pronouncing-dictionary'])

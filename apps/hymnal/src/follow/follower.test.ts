@@ -480,10 +480,17 @@ describe('the bundled timing of line-level parts, against the sung file', () => 
     ).toBe(24);
   });
 
-  it('marks hymn 189’s refrain lines 0 to 2 whole after stanzas 2 and 3, sung there two notes off', () => {
+  it('lights hymn 189’s refrain word by word after every stanza, its echo on its own notes', () => {
     const lines = timelineOfHymn(189).lines;
-    const lit = [12, 13, 14, 20, 21, 22].map((i) => lines[i]?.syllables.length ?? -1);
-    expect(lit).toEqual([0, 0, 0, 0, 0, 0]);
+    const lit = [4, 12, 20, 28].map((from) =>
+      lines.slice(from, from + 4).map((line) => line.syllables.length),
+    );
+    expect(lit).toEqual([
+      [8, 9, 8, 7],
+      [8, 9, 8, 7],
+      [8, 9, 8, 7],
+      [8, 9, 8, 7],
+    ]);
   });
 
   it('lights no line-level line whose words another lit singing on the same notes lays elsewhere', () => {
