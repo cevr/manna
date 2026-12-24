@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noAsyncFunction, eslint/no-await-in-loop, effect/noTestLifecycleHooks, effect/noNewPromise, effect/noGlobals, effect/noNullish -- a browser harness, a host boundary: it serves the built page and drives a Chromium of its own one step after another through Playwright's promises. */
+/* oxlint-disable effect/noAsyncFunction, eslint/no-await-in-loop, effect/noTestLifecycleHooks, effect/noGlobals -- a browser harness, a host boundary: it serves the built page and drives a Chromium of its own one step after another through Playwright's promises. */
 
 /**
  * A stop of the tour in the built page, in a Chromium this file starts for itself. A link to a

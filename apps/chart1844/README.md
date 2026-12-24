@@ -79,7 +79,7 @@ The tour tells the same data as articles read one after the other. `src/data/sto
 
 `src/data/stops/law.ts` holds the rules and `law.test.ts` shows each red on a planted fault; `cut.ts` resolves a stop's pointers into its file of words (`src/stops/words.ts`).
 
-- **Addresses.** A stop is `/stops/<id>`, and a section or a quotation of it is the fragment: `/stops/the-seven-times#edson`. The ids handed out are kept in `src/data/stops/links/`, one file a stop, so a heading or a quotation may change and an old link still finds its place (`src/data/stops/links.ts`). The build's assets are named from the root (`base: '/'`), and a host answers a stop's path with `index.html`, as the dev server, `vite preview` and `scripts/serve.ts` do.
+- **Addresses.** A stop is `/stops/<id>`, and a section or a quotation of it is the fragment: `/stops/the-seven-times#edson`. The ids handed out are kept in `src/data/stops/links/`, one file for each part of the tour, so a heading or a quotation may change and an old link still finds its place (`src/data/stops/links.ts`). The build's assets are named from the root (`base: '/'`), and a host answers a stop's path with `index.html`, as the dev server, `vite preview` and `scripts/serve.ts` do.
 - **Arriving.** `src/stops/arrive.ts` puts the reader at the place his link names once the words are here, holds it there while the letterforms move the text, and never moves a reader who has moved himself.
 - **The look.** `src/stops/look.css` holds the type, colours and spacing as `--look-*` on the class `look`, for the chart and its reader to take on; `stop.css` holds only a stop's own layout. Archivo and Literata are served from `public/fonts/` with their licences (SIL Open Font License 1.1).
 
