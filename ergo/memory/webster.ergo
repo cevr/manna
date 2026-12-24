@@ -1,0 +1,24 @@
+import manna/javascript
+import manna/webster
+import strings
+
+// Dictionary is a webster.Dictionary over a list. Defining keeps its order.
+type Dictionary { Entries []webster.Entry } implements webster.Dictionary
+
+func Under(d Dictionary, key string) []webster.Entry fails webster.Unavailable {
+	let mut out = []webster.Entry{}
+	for entry in d.Entries {
+		if javascript.Lower(javascript.Trim(entry.Headword)) == key { out = out.Append(entry) }
+	}
+	out
+}
+
+func Defining(d Dictionary, terms []string, limit int) []webster.Entry fails webster.Unavailable {
+	let mut out = []webster.Entry{}
+	for entry in d.Entries {
+		let mut all = len(out) < limit
+		for term in terms { all = all && strings.Contains(" "+strings.ToLower(entry.Definition)+" ", " "+term+" ") }
+		if all { out = out.Append(entry) }
+	}
+	out
+}

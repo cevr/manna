@@ -1,4 +1,65 @@
+import io
+import manna/arguments
 import manna/command
+import manna/webster
+import manna/webster/sqlite
+import os
+import strings
 
 // `manna webster`.
-let websterCommand = command.Command{Words: []string{"webster"}, Answer: command.Unported}
+let websterCommand = command.Command{Words: []string{"webster"}, Answer: command.Ported{Run: dictionary}}
+
+let entriesJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit JSON with query and entries"}
+
+let websterForm = arguments.Form{
+	Name:      "webster",
+	About:     "Look up Webster 1828 words or search their definitions",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "word", Kind: arguments.Text, Count: arguments.Maybe}},
+	Flags:     []arguments.Flag{entriesJSON},
+	Commands: []arguments.Form{arguments.Form{
+		Name:      "search",
+		About:     "Search Webster 1828 definitions for all supplied words",
+		Arguments: []arguments.Argument{arguments.Argument{Name: "words", Kind: arguments.Text, Count: arguments.Many}},
+		Flags:     []arguments.Flag{arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Maximum results, 1–100 (default 20)"}, entriesJSON},
+		Commands:  []arguments.Form{},
+	}},
+}
+
+func dictionary(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match try read(websterForm, call.Args, call) {
+	case Some as use:
+		let store = try openWebster()
+		let text = with context { webster.Dictionary: store } {
+			websterText(len(use.Value.Path) > 1, use.Value.Values) catch {
+			case webster.Unavailable as e:
+				return noWebster(e)
+			case webster.WrongLimit:
+				return os.Exit{Code: 1, Message: "manna: --limit must be a whole number from 1 to 100"}
+			}
+		}
+		io.NewHost().Print(text)
+	case None:
+	}
+}
+
+// websterText is what a lookup or, with search, a search prints.
+func websterText(search bool, values arguments.Values) string fails webster.Unavailable | webster.WrongLimit needs webster.Dictionary {
+	if search {
+		let query = strings.Join(values.Texts("words"), " ")
+		let entries = try webster.Search(query, values.Number("limit").GetOr(20))
+		return if values.On("json") { webster.EntriesJSON(query, entries) } else { webster.EntriesText(query, entries) }
+	}
+	let words = values.Texts("word")
+	if len(words) == 0 { return webster.UsageText }
+	let found = try webster.Look(words[0])
+	if values.On("json") { webster.LookupJSON(found) } else { webster.LookupText(found) }
+}
+
+func openWebster() sqlite.Store fails os.Exit needs os.Ambient | go.Foreign {
+	sqlite.Open(try storeAt("WEBSTER_DB_PATH", "webster.db")) catch {
+	case webster.Unavailable as e:
+		return noWebster(e)
+	}
+}
+
+func noWebster(e webster.Unavailable) os.Exit { os.Exit{Code: 1, Message: "manna: Webster's dictionary cannot answer (`manna init` installs it): " + e.Reason} }

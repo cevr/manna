@@ -1,0 +1,52 @@
+import manna/javascript
+
+// LookupText is a lookup as `manna webster` prints it.
+func LookupText(l Lookup) string {
+	let how = match l.Match {
+	case Inflection:
+		l.Query + " → " + l.Key + " (KJV inflection heuristic)\n"
+	case Alias:
+		l.Query + " → " + l.Key + " (audited KJV alias)\n"
+	case _:
+		""
+	}
+	how + EntriesText(l.Query, l.Entries)
+}
+
+// EntriesText is the entries that query found, as `manna webster search`
+// prints them.
+func EntriesText(query string, entries []Entry) string {
+	if len(entries) == 0 { return "No Webster 1828 entry for \"" + query + "\".\n" }
+	let mut text = ""
+	for entry in entries { text = text + entry.Headword + "\n" + entry.Definition + "\n\n" }
+	text
+}
+
+// UsageText is what `manna webster` prints with no word.
+let UsageText = "Webster 1828\nUsage: manna webster <word> [--json]\n       manna webster search <definition words> [--limit 20] [--json]\n"
+
+type lookupOut { Query string, Entries []entryOut, Match string, Key string }
+type searchOut { Query string, Entries []entryOut }
+type entryOut { Id int, Headword string, Definition string }
+
+func LookupJSON(l Lookup) string {
+	let how = match l.Match {
+	case Exact:
+		"exact"
+	case Alias:
+		"kjv-alias"
+	case Inflection:
+		"kjv-inflection"
+	case Unfound:
+		"none"
+	}
+	javascript.Compact(lookupOut{Query: l.Query, Entries: out(l.Entries), Match: how, Key: l.Key}) + "\n"
+}
+
+func EntriesJSON(query string, entries []Entry) string { javascript.Compact(searchOut{Query: query, Entries: out(entries)}) + "\n" }
+
+func out(entries []Entry) []entryOut {
+	let mut all = []entryOut{}
+	for entry in entries { all = all.Append(entryOut{Id: entry.ID, Headword: entry.Headword, Definition: entry.Definition}) }
+	all
+}
