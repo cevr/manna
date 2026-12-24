@@ -1,4 +1,4 @@
-import { Duration, Effect, Option, Schema, Stream } from 'effect';
+import { Duration, Effect, Option, Predicate, Schema, Stream } from 'effect';
 import { FetchHttpClient, HttpClient } from 'effect/http';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
@@ -45,7 +45,7 @@ export type Fetched<A> = Atom.Atom<AsyncResult.AsyncResult<A, unknown>>;
  */
 export const onDemand = <A>(
   kind: string,
-  addresses: ReadonlyMap<string, string>,
+  addresses: Pick<ReadonlyMap<string, string>, 'get'>,
   read: (text: string) => Option.Option<A>,
 ): ((name: string) => Fetched<A>) =>
   Atom.family((name: string) =>
@@ -63,20 +63,31 @@ export const onDemand = <A>(
 /**
  * The page asked for once more, whole, once its host answers. A browser may keep a script that did
  * not come as failed for the life of the page, and a page older than its host names scripts the host
- * no longer has, so only a page opened again can have them.
+ * no longer has, so only a page opened again can have them. A copy the browser kept is no answer.
  */
 const reopened = Effect.suspend(() => fetchFile(document.baseURI, Option.some)).pipe(
+  Effect.provideService(FetchHttpClient.RequestInit, { cache: 'no-store' }),
   Effect.andThen(Effect.sync(() => window.location.reload())),
   Effect.andThen(Effect.never),
 );
 
-/** A script the opening leaves out, with its sheet, run when first read and kept; refreshing a failed one opens the page again. */
-const scriptOnDemand = <A>(name: string, load: () => Promise<A>): Fetched<A> => {
+/**
+ * A script the opening leaves out, with its sheet, run when first read and kept; refreshing a failed
+ * one opens the page again. One that runs and is not what `holds` knows has not come.
+ */
+const scriptOnDemand = <A>(
+  name: string,
+  load: () => Promise<A>,
+  holds: (script: A) => boolean,
+): Fetched<A> => {
   let failed = false;
   return Atom.make(
     Effect.suspend(() => {
       if (failed) return reopened;
-      return Effect.tryPromise({ try: load, catch: () => FileMissing.make({ address: name }) });
+      const missing = () => FileMissing.make({ address: name });
+      return Effect.tryPromise({ try: load, catch: missing }).pipe(
+        Effect.filterOrFail(holds, missing),
+      );
     }).pipe(
       Effect.tapError((error) =>
         Effect.sync(() => {
@@ -93,7 +104,9 @@ const scriptOnDemand = <A>(name: string, load: () => Promise<A>): Fetched<A> => 
 const loadStopView = () => import('../stops/stop-view.tsx');
 
 /** The view of a stop of the tour, which only a reader who opens one downloads. */
-export const stopView: Fetched<typeof StopView> = scriptOnDemand('stop', loadStopView);
+export const stopView: Fetched<typeof StopView> = scriptOnDemand('stop', loadStopView, (script) =>
+  Predicate.isFunction(script.Stop),
+);
 
 /** A thing the page shows from a file: on its way, here, or not come. */
 export type Arrival<A> =

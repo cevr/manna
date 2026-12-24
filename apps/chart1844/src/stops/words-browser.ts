@@ -1,21 +1,18 @@
-import { Option, Schema } from 'effect';
+import { Schema } from 'effect';
 import * as Atom from 'effect/reactivity/Atom';
-import addresses from 'virtual:stop-files';
 
-import { announced, arrivalOf, onDemand, sentenceOf } from '../page/loader.ts';
-import { StopFile, stopFileOf } from './words.ts';
+import { announced, arrivalOf, sentenceOf, type Arrival } from '../page/loader.ts';
+import { stopText } from '../page/stop-text.ts';
+import { StopFile, type StopWords } from './words.ts';
 
-const stopFile = onDemand('stop', new Map(addresses), Schema.decodeUnknownOption(StopFile));
+const read = Schema.decodeUnknownOption(StopFile);
 
 /** The words of the stop `id`, fetched when it is opened, or when the one before it is read. */
-export const stopWords = Atom.family((id: string) => stopFile(stopFileOf(id)));
+export const stopWords = Atom.family((id: string) =>
+  Atom.make((get): Arrival<StopWords> => arrivalOf(get(stopText(id)), read)),
+);
 
 /** The words of a stop's live region while they are fetched. */
 export const stopAnnouncement = Atom.family((id: string) =>
-  announced(
-    sentenceOf(
-      'the stop',
-      Atom.make((get) => arrivalOf(get(stopWords(id)), Option.some)),
-    ),
-  ),
+  announced(sentenceOf('the stop', stopWords(id))),
 );

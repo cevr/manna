@@ -10,8 +10,9 @@ import { createEffect, createMemo, createSignal, onSettled, untrack } from 'soli
 import { STOP_IDS, WORDS_QUOTED, type StopId } from '../data/stops/ids.ts';
 import { Actor } from '../page/actor.tsx';
 import { Awaited, busyOf } from '../page/arriving.tsx';
-import { arrivalOf, arrived } from '../page/loader.ts';
+import { arrived } from '../page/loader.ts';
 import { whenMoved } from '../page/moved.ts';
+import { stopText } from '../page/stop-text.ts';
 import { Chart, START, stopAt, StopPlace } from '../page/url.ts';
 import { chartHref, stopHref } from './address.ts';
 import { ArriveEvent, arriveMachine } from './arrive.ts';
@@ -497,9 +498,8 @@ const Reading = (props: StopProps & { readonly actor: ArriveActor }) => {
   const send = useAtomSet(() => machine);
   const href = useAtomValue(() => UrlAtom.href);
   const entry = useAtomValue(() => UrlAtom.entry);
-  const file = useAtomValue(() => stopWords(props.stop));
+  const arrival = useAtomValue(() => stopWords(props.stop));
   const heard = useAtomValue(() => stopAnnouncement(props.stop));
-  const arrival = createMemo(() => arrivalOf(file(), Option.some));
   const words = createMemo(() => arrived(arrival()));
   let article = Option.none<HTMLElement>();
   let gone = false;
@@ -650,7 +650,7 @@ const Reading = (props: StopProps & { readonly actor: ArriveActor }) => {
       <Awaited
         what="the stop"
         arrival={arrival()}
-        again={() => registry.refresh(stopWords(props.stop))}
+        again={() => registry.refresh(stopText(props.stop))}
       >
         {(stop) => (
           <article>

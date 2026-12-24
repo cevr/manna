@@ -5,8 +5,8 @@ declare module 'virtual:record-files' {
 }
 
 declare module 'virtual:stop-files' {
-  /** Where the file of each written stop's words is served, by its name. */
-  const addresses: ReadonlyArray<readonly [string, string]>;
+  /** Where the file of a stop's words is served, by the stop's id: a rule, so no stop added lengthens it. */
+  const addresses: Pick<ReadonlyMap<string, string>, 'get'>;
   export default addresses;
 }
 

@@ -182,6 +182,9 @@ const followed = (page: Page) =>
     window.dispatchEvent(new PopStateEvent('popstate', { state: { key: 'followed' } }));
   }, STOP);
 const tryAgain = (page: Page) => page.getByRole('button', { name: 'Try again' });
+/** Answers with a script that runs, holding `body`. */
+const ran = (body: string) => (route: Route) =>
+  route.fulfill({ contentType: 'text/javascript', body });
 
 describe('the view of a stop', () => {
   test('is not asked for by a reader who opens none', () =>
@@ -235,11 +238,14 @@ describe('the view of a stop', () => {
       });
   });
 
-  for (const [how, refuse] of [
-    ['not found', (route: Route) => route.fulfill({ status: 404, body: 'Not found' })],
-    ['cut off', (route: Route) => route.abort()],
+  for (const [how, parts, refuse] of [
+    ['not found', ['js', 'css'], (route: Route) => route.fulfill({ status: 404, body: 'None' })],
+    ['cut off', ['js', 'css'], (route: Route) => route.abort()],
+    ['empty', ['js'], ran('')],
+    ['another script', ['js'], ran('export const Sheet = () => null;')],
+    ['a script whose view is no view', ['js'], ran('export const Stop = {};')],
   ] as const)
-    for (const part of ['js', 'css'] as const)
+    for (const part of parts)
       test(`says so when its ${part} is ${how}, and a press of Try again brings it`, () => {
         const refused = new RegExp(`/stop-view-[^/]*\\.${part}$`);
         return opened(
@@ -265,6 +271,77 @@ describe('the view of a stop', () => {
           },
         );
       });
+
+  test('that came empty gives the story back on Back', () =>
+    opened({ path: '/', refused: [[VIEW, ran('')]] }, async (page) => {
+      await page.waitForSelector('.story');
+      await followed(page);
+      await tryAgain(page).waitFor();
+      await page.goBack();
+      await page.waitForSelector('.story');
+      expect(await page.locator('[data-stop]').count()).toBe(0);
+    }));
+
+  test('is asked for along with the words of the stop, neither after the other', () =>
+    opened({ path: STOP, view: HELD }, async (page) => {
+      await page.waitForSelector('.stop > .source-note');
+      await page.waitForFunction(() =>
+        performance.getEntriesByType('resource').some(({ name }) => name.endsWith('.json')),
+      );
+      expect(await waiting(page)).toEqual(COMING);
+      await atRest(page);
+      const asked = await page.evaluate(() =>
+        performance.getEntriesByType('resource').map(({ name }) => name),
+      );
+      expect(asked.filter((name) => name.includes('/stop-the-seven-times-'))).toHaveLength(1);
+    }));
+
+  test('here, with its words come empty, says so, and a press of Try again brings them', () => {
+    const words = /\/stop-the-seven-times-[^/]*\.json$/;
+    return opened(
+      { path: STOP, refused: [[words, (route) => route.fulfill({ body: '' })]] },
+      async (page) => {
+        await tryAgain(page).waitFor();
+        expect(await waiting(page)).toEqual(FAILED);
+        await page.unroute(words);
+        await tryAgain(page).click();
+        await atRest(page);
+        expect(await page.locator('h1').textContent()).toBe('Seven times over');
+      },
+    );
+  });
+
+  test('tried again offline, takes no copy of the page the browser kept for the host answering', async () => {
+    const keeps = Bun.serve({
+      port: 0,
+      hostname: '127.0.0.1',
+      fetch: async (request) => {
+        const { pathname } = new URL(request.url);
+        if (VIEW.test(pathname)) return new Response('None', { status: 404 });
+        const answer = await fetch(new URL(pathname, server.url));
+        const headers = { 'cache-control': 'max-age=600' };
+        return new Response(answer.body, {
+          headers: { ...headers, 'content-type': answer.headers.get('content-type') ?? '' },
+        });
+      },
+    });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(new URL(STOP, keeps.url).href);
+    await tryAgain(page).waitFor();
+    await context.setOffline(true);
+    await page.evaluate(() => document.documentElement.setAttribute('data-same', ''));
+    const refused = page.waitForEvent('console', (said) =>
+      said.text().includes('script.fetch.failed'),
+    );
+    await tryAgain(page).click();
+    await refused;
+    await tryAgain(page).waitFor();
+    expect(await waiting(page)).toEqual(FAILED);
+    expect(await page.locator('html[data-same]').count()).toBe(1);
+    await context.close();
+    await keeps.stop(true);
+  });
 
   test('followed to offline, keeps the reader in the page until the line is back', () =>
     opened({ path: '/' }, async (page) => {

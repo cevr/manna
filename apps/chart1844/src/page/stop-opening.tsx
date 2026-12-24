@@ -9,6 +9,7 @@ import type { StopId } from '../data/stops/ids.ts';
 import { busyOf, Waiting } from './arriving.tsx';
 import { announced, arrivalOf, arrived, sentenceOf, stopView } from './loader.ts';
 import { whenMoved } from './moved.ts';
+import { stopText } from './stop-text.ts';
 import '../stops/look.css';
 import '../stops/shell.css';
 
@@ -18,11 +19,12 @@ export const hasStop = (id: StopId): boolean => !unwritten.includes(id);
 const view = Atom.make((get) => arrivalOf(get(stopView), Option.some));
 const announcement = announced(sentenceOf('the stop', view));
 
-/** The stop's ground while its view is on its way, and what became of it when it does not come. */
+/** The stop's ground while its view is on its way, its words asked for along with it, and what became of it when it does not come. */
 const Shell = (props: { readonly stop: StopId; readonly moved: () => void }) => {
   const registry = useRegistry();
   const arrival = useAtomValue(() => view);
   const heard = useAtomValue(() => announcement);
+  useAtomValue(() => stopText(props.stop));
   onSettled(() => whenMoved(props.moved));
   return (
     <main class="look stop" data-stop={props.stop} data-awaits aria-busy={busyOf(arrival())}>
