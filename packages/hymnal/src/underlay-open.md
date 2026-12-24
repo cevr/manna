@@ -195,6 +195,9 @@ recordings, which are rendered from the file. An Amen's record names the last
 notes the reader gives after the last stanza, and the stanza ends where they
 start, so its last word keeps its own note and chord. It is refused when those
 are not the reader's last notes, or for its page or a meeting record as above.
+It is refused too when the words sing the Amen, and when it does not start
+where the tune ends: up to there the last stanza has the keys of every stanza
+before it, and a one-stanza hymn's Amen is the one the reader finds.
 
 - 191 stanza 4: the page ends on praise, a half note, and prints no Amen. The
   file plays one, Db then Ab, which praise held as two more chords.

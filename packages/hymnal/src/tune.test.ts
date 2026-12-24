@@ -45,12 +45,29 @@ const record = (over: Partial<Tune.PageTune>): Tune.PageTune => ({
   ...over,
 });
 
-/** The last E4 of verse 2 and what follows it, named as an Amen. */
+/** The score with two notes more after verse 2's tune: an Amen the file plays. */
+const closed: Score = {
+  ...score,
+  melody: [
+    ...score.melody,
+    { start: 4608, end: 4992, key: 65, channel: 0 },
+    { start: 4992, end: 5376, key: 64, channel: 0 },
+  ],
+  verses: {
+    spans: [
+      { start: 1536, end: 3072 },
+      { start: 3072, end: 5376 },
+    ],
+    exact: false,
+  },
+};
+
+/** The two notes after verse 2's tune in `closed`, named as an Amen. */
 const amen = (over: Partial<Tune.PageAmen> = {}): Tune.PageAmen => ({
   hymn: 1,
   amen: [
-    ['D4', 192, 96],
-    ['E4', 288, 96],
+    ['F4', 384, 96],
+    ['E4', 480, 96],
   ],
   page: '001.png',
   ...over,
@@ -63,7 +80,7 @@ const reasonOf = <A>(effect: Effect.Effect<A, Tune.TuneError>) =>
   );
 
 const refused = (...records: ReadonlyArray<Tune.Record>) =>
-  reasonOf(Tune.check(records, 2, ['001.png']));
+  reasonOf(Tune.check(records, 2, ['001.png'], ['Bless us all.']));
 
 const keysOf = (notes: ReadonlyArray<Note>) =>
   notes.map((note) => [note.key, note.start, note.end]);
@@ -132,42 +149,86 @@ describe('Tune.correct', () => {
 
   it.effect('ends the last verse where the Amen starts, and leaves every note', () =>
     Effect.gen(function* () {
-      const out = yield* Tune.correct(score, [amen()]);
-      expect(out).toEqual({
-        ...score,
-        verses: {
-          ...score.verses,
-          spans: [
-            { start: 1536, end: 3072 },
-            { start: 3072, end: 3840 },
-          ],
-        },
-      });
+      const out = yield* Tune.correct(closed, [amen()]);
+      expect(out).toEqual({ ...closed, verses: { ...closed.verses, spans: score.verses.spans } });
     }),
   );
 
   it.effect('refuses an Amen that is not the last notes the reader gives', () =>
     Effect.gen(function* () {
       const wrong: ReadonlyArray<Tune.PageAmen['amen']> = [
-        [['D4', 192, 96]],
+        [['F4', 384, 96]],
         [
-          ['D4', 192, 96],
-          ['F4', 288, 96],
+          ['F4', 384, 96],
+          ['G4', 480, 96],
         ],
         [
-          ['D4', 192, 96],
-          ['E4', 288, 90],
+          ['F4', 384, 96],
+          ['E4', 480, 90],
         ],
         [
-          ['D4', 190, 96],
-          ['E4', 288, 96],
+          ['F4', 382, 96],
+          ['E4', 480, 96],
         ],
       ];
       for (const notes of wrong)
-        expect(yield* reasonOf(Tune.correct(score, [amen({ amen: notes })]))).toBe(
+        expect(yield* reasonOf(Tune.correct(closed, [amen({ amen: notes })]))).toBe(
           'the reader does not give these notes',
         );
     }),
+  );
+
+  it.effect("refuses an Amen that takes in the last word's note", () =>
+    Effect.gen(function* () {
+      const long = amen({ amen: [['E4', 288, 96], ...amen().amen] });
+      expect(yield* reasonOf(Tune.correct(closed, [long]))).toBe(
+        'the Amen does not start where the tune ends',
+      );
+    }),
+  );
+
+  it.effect('refuses the last Amen note alone', () =>
+    Effect.gen(function* () {
+      const short = amen({ amen: [['E4', 480, 96]] });
+      expect(yield* reasonOf(Tune.correct(closed, [short]))).toBe(
+        'the Amen does not start where the tune ends',
+      );
+    }),
+  );
+
+  it.effect("holds the Amen to the file's own tune where another record corrects the verses", () =>
+    Effect.gen(function* () {
+      const out = yield* Tune.correct(closed, [record({ stanzas: [1] }), amen()]);
+      expect(out.verses.spans).toEqual(score.verses.spans);
+      expect(out.melody).toHaveLength(9);
+    }),
+  );
+
+  it.effect(
+    'holds a one-stanza hymn to the closing Amen the reader finds, as 694 and 695 are',
+    () =>
+      Effect.gen(function* () {
+        const single: Score = {
+          ...closed,
+          melody: closed.melody.slice(4),
+          verses: { spans: [{ start: 3072, end: 5376 }], exact: true, amen: 4608 },
+        };
+        yield* Tune.check([amen()], 1, ['001.png'], ['Praise Father, Son, and Holy Ghost.']);
+        const out = yield* Tune.correct(single, [amen()]);
+        expect(out.verses).toEqual({ ...single.verses, spans: [{ start: 3072, end: 4608 }] });
+        const wrong: ReadonlyArray<Tune.PageAmen['amen']> = [
+          [['E4', 288, 96], ...amen().amen],
+          [['E4', 480, 96]],
+        ];
+        for (const notes of wrong)
+          expect(yield* reasonOf(Tune.correct(single, [amen({ amen: notes })]))).toBe(
+            'the Amen does not start where the tune ends',
+          );
+        const unfound = { ...single, verses: { spans: single.verses.spans, exact: true } };
+        expect(yield* reasonOf(Tune.correct(unfound, [amen()]))).toBe(
+          'the Amen does not start where the tune ends',
+        );
+      }),
   );
 });
 
@@ -175,9 +236,8 @@ describe('Tune.check', () => {
   it.effect('passes records on listed pages that correct different notes or stanzas', () =>
     Effect.gen(function* () {
       const other = record({ reads: [['E4', 288, 96]], prints: [['F4', 288, 96]] });
-      yield* Tune.check([record({ stanzas: [1] }), record({ stanzas: [2] }), other], 2, [
-        '001.png',
-      ]);
+      const records = [record({ stanzas: [1] }), record({ stanzas: [2] }), other];
+      yield* Tune.check(records, 2, ['001.png'], ['Bless us all. Amen.']);
     }),
   );
 
@@ -202,11 +262,27 @@ describe('Tune.check', () => {
     Effect.gen(function* () {
       expect(yield* refused(amen({ page: '002.png' }))).toBe('a page not listed for its hymn');
       expect(yield* refused(amen(), amen())).toBe('another record corrects the same notes');
-      expect(yield* refused(record({ stanzas: [2] }), amen())).toBe(
+      const last = { reads: amen().amen, prints: amen().amen };
+      expect(yield* refused(record({ ...last, stanzas: [2] }), amen())).toBe(
         'another record corrects the same notes',
       );
-      expect(yield* refused(amen(), record({}))).toBe('another record corrects the same notes');
-      yield* Tune.check([record({ stanzas: [1] }), amen()], 2, ['001.png']);
+      expect(yield* refused(amen(), record(last))).toBe('another record corrects the same notes');
+      const words = ['Bless us all.'];
+      yield* Tune.check([record({ ...last, stanzas: [1] }), amen()], 2, ['001.png'], words);
+    }),
+  );
+
+  it.effect('refuses an Amen the words sing', () =>
+    Effect.gen(function* () {
+      const sings = (...lines: ReadonlyArray<string>) =>
+        Tune.check([amen()], 2, ['001.png'], lines);
+      for (const lines of [
+        ['Our full homage to demand. Amen.'],
+        ['The rest is in Thy hand.', 'Amen.'],
+        ['Hallelujah! AMEN!”'],
+      ])
+        expect(yield* reasonOf(sings(...lines))).toBe('the words sing the Amen');
+      yield* sings('Amen, we sing', 'before all women.');
     }),
   );
 });

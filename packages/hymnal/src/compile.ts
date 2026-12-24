@@ -787,7 +787,8 @@ export const compilePlacements = (
       Sung.need([...stanzas[0], ...tail(0)]),
     );
     const { midi } = sung;
-    yield* Tune.check(source.tunes ?? [], stanzas.length, source.pages ?? []);
+    const words = [...Arr.lastNonEmpty(stanzas), ...tail(stanzas.length - 1)];
+    yield* Tune.check(source.tunes ?? [], stanzas.length, source.pages ?? [], words);
     const score = yield* Tune.correct(sung.score, source.tunes ?? []);
     const spans = score.verses.spans;
     /** The hymn with its timing: each stanza on its verse of the sung file. */

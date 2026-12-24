@@ -5,7 +5,8 @@
  * part hides the sung voice under another; each record is read off the page
  * it names. The compile lays the words on the page's notes. A file can also
  * play an Amen after the last stanza that the hymn's words do not sing: a
- * record of its notes ends that verse where they start. The harmony's notes,
+ * record of its notes ends that verse where they start, refused when the words
+ * sing the Amen or the tune does not end there. The harmony's notes,
  * and the recordings rendered from the file, stay as the file plays them.
  */
 import { Effect, Schema } from 'effect';
@@ -61,6 +62,8 @@ const TuneReason = Schema.Literals([
   'printed notes that do not follow one another',
   'another record corrects the same notes',
   'the reader does not give these notes',
+  'the words sing the Amen',
+  'the Amen does not start where the tune ends',
 ]);
 
 /** A record the page list, the hymn or its tune cannot hold: `at` is its first note's start in the verse. */
@@ -105,11 +108,19 @@ const meets = (a: Record, b: Record, stanzas: number): boolean => {
   return shared && one.start < other.end && other.start < one.end;
 };
 
-/** Holds a hymn's records to its pages and its stanzas, and each stretch of a verse to one record. */
+/** Whether the words end on "Amen", as the aligner reads them (`Align`). */
+const singsAmen = (lines: ReadonlyArray<string>): boolean => /\bamen\W*$/iu.test(lines.join(' '));
+
+/**
+ * Holds a hymn's records to its pages and its stanzas, each stretch of a verse
+ * to one record, and an Amen's to a hymn whose last stanza, its lines `last`
+ * with the refrain sung after it, does not sing one.
+ */
 export const check = (
   records: ReadonlyArray<Record>,
   stanzas: number,
   pages: ReadonlyArray<string>,
+  last: ReadonlyArray<string>,
 ): Effect.Effect<void, TuneError> =>
   Effect.forEach(
     records,
@@ -117,7 +128,9 @@ export const check = (
       const refuse = (reason: typeof TuneReason.Type) =>
         Effect.fail(TuneError.make({ hymn: record.hymn, at: stretchOf(record).start, reason }));
       if (!pages.includes(record.page)) return refuse('a page not listed for its hymn');
-      if (!('amen' in record)) {
+      if ('amen' in record) {
+        if (singsAmen(last)) return refuse('the words sing the Amen');
+      } else {
         if (record.stanzas?.some((stanza) => stanza < 1 || stanza > stanzas) === true)
           return refuse('a stanza the hymn does not have');
         if (!follows(record.prints)) return refuse('printed notes that do not follow one another');
@@ -130,49 +143,80 @@ export const check = (
   );
 
 /**
+ * Whether the last verse's tune ends at tick `at`, by the file's own notes: up
+ * to there it has the keys of each verse before it, no fewer and no more. The
+ * one verse of a file has none before it, so its tune ends at the closing Amen
+ * the reader finds (`Score.Verses.amen`), or nowhere.
+ */
+const tuneEnds = ({ melody, verses }: Score, at: number): boolean => {
+  const last = verses.spans.at(-1);
+  const before = verses.spans.slice(0, -1);
+  if (last === undefined || before.length === 0) return verses.amen === at;
+  const keysOf = (span: Span) =>
+    melody.filter(({ start }) => start >= span.start && start < span.end).map(({ key }) => key);
+  const keys = keysOf({ start: last.start, end: at });
+  return before.every((span) => {
+    const sung = keysOf(span);
+    return sung.length === keys.length && sung.every((key, i) => key === keys[i]);
+  });
+};
+
+/** Why the notes `given` where a record corrects the verse that starts at tick `from` are not what it names, if they are not. */
+const faultOf = (
+  score: Score,
+  record: Record,
+  given: ReadonlyArray<Note>,
+  from: number,
+): typeof TuneReason.Type | undefined => {
+  const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
+  const named = 'amen' in record ? record.amen : record.reads;
+  const same =
+    given.length === named.length &&
+    named.every(([pitch, at, length], i) => {
+      const note = given[i];
+      return (
+        note !== undefined &&
+        note.key === keyOf(pitch) &&
+        units(note.start - from) === at &&
+        units(note.end - note.start) === length
+      );
+    });
+  if (!same) return 'the reader does not give these notes';
+  const amen = 'amen' in record ? given[0]?.start : undefined;
+  return amen === undefined || tuneEnds(score, amen)
+    ? undefined
+    : 'the Amen does not start where the tune ends';
+};
+
+/**
  * The score with the page's notes in its melody: each record's, in every verse
  * it names. Its verses are already split, so a record for some stanzas leaves
  * the split as the file's own notes give it. An Amen's record ends the last
  * verse where the Amen starts, so neither its notes nor its chords reach the
  * words. A record fails when the notes the reader gives in its stretch, or an
- * Amen's to the verse's end, are not the ones it names.
+ * Amen's to the verse's end, are not the ones it names, or when an Amen does
+ * not start where the tune ends (`tuneEnds`).
  */
 export const correct = (
   score: Score,
   records: ReadonlyArray<Record>,
 ): Effect.Effect<Score, TuneError> =>
   Effect.gen(function* () {
-    const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
     const ticks = (unit: number) => (unit * score.ticksPerBeat) / PER_BEAT;
     const count = score.verses.spans.length;
     let melody = score.melody;
     let spans = score.verses.spans;
     for (const record of records) {
       const stretch = stretchOf(record);
-      const named = 'amen' in record ? record.amen : record.reads;
       for (const [n, span] of score.verses.spans.entries()) {
         if (!corrects(record, n + 1, count)) continue;
         const until = 'amen' in record ? span.end : span.start + ticks(stretch.end);
         const inside = ({ start }: Note) =>
           start >= span.start + ticks(stretch.start) && start < until;
         const given = melody.filter(inside);
-        const same =
-          given.length === named.length &&
-          named.every(([pitch, at, length], i) => {
-            const note = given[i];
-            return (
-              note !== undefined &&
-              note.key === keyOf(pitch) &&
-              units(note.start - span.start) === at &&
-              units(note.end - note.start) === length
-            );
-          });
-        if (!same)
-          return yield* TuneError.make({
-            hymn: record.hymn,
-            at: stretch.start,
-            reason: 'the reader does not give these notes',
-          });
+        const reason = faultOf(score, record, given, span.start);
+        if (reason !== undefined)
+          return yield* TuneError.make({ hymn: record.hymn, at: stretch.start, reason });
         if ('amen' in record) {
           spans = spans.with(n, { ...span, end: given[0]?.start ?? span.end });
           continue;
