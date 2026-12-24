@@ -1,0 +1,4 @@
+import manna/command
+
+// `manna wiki`.
+let wikiCommand = command.Command{Words: []string{"wiki"}, Answer: command.Unported}

@@ -1,0 +1,67 @@
+import os
+
+func answered(_ Call) fails os.Exit needs os.Ambient | go.Foreign | Original {}
+
+let portedBooks = Command{Words: []string{"egw", "books"}, Answer: Ported{Run: answered}}
+let unportedGroup = Command{Words: []string{"egw"}, Answer: Unported}
+let portedGroup = Command{Words: []string{"egw"}, Answer: Ported{Run: answered}}
+let unportedBooks = Command{Words: []string{"egw", "books"}, Answer: Unported}
+
+// taken is the arguments of the command that runs, or how else the line is
+// answered.
+func taken(line []string, known []Command) []string {
+	match RouteOf(line, known) {
+	case Run as run:
+		run.Call.Args
+	case Overview:
+		[]string{"overview"}
+	case Usage:
+		[]string{"usage"}
+	case HandOff:
+		[]string{"handed off"}
+	}
+}
+
+// AnUnportedCommandIsHandedOff: whatever follows an unported command, a help
+// flag included, is the original's.
+law AnUnportedCommandIsHandedOff(rest []string) {
+	let mut line = []string{"egw", "books"}
+	for arg in rest {
+		line = line.Append(arg)
+	}
+	taken(line, []Command{unportedGroup, unportedBooks}) == []string{"handed off"}
+}
+
+// APortedCommandGetsItsArguments: a ported command gets what follows its
+// words, in order, and the whole line.
+law APortedCommandGetsItsArguments(rest []string) {
+	let mut line = []string{"--verbose", "egw", "books"}
+	for arg in rest {
+		line = line.Append(arg)
+	}
+	match RouteOf(line, []Command{portedBooks}) {
+	case Run as run:
+		run.Call.Args == rest && run.Call.Line == line && run.Call.Verbose
+	case _:
+		false
+	}
+}
+
+test TheCommandWithTheMostWordsAnswers {
+	assert taken([]string{"egw", "books", "x"}, []Command{unportedGroup, portedBooks}) == []string{"x"}
+	assert taken([]string{"egw", "books", "x"}, []Command{portedBooks, unportedGroup}) == []string{"x"}
+	assert taken([]string{"egw", "books"}, []Command{portedGroup, unportedBooks}) == []string{"handed off"}
+	assert taken([]string{"egw", "GC 1"}, []Command{portedGroup, unportedBooks}) == []string{"GC 1"}
+}
+
+test ALineNoCommandNamesIsHandedOff {
+	for line in [][]string{[]string{"nope"}, []string{"--version"}, []string{"--help", "egw"}, []string{"eg"}, []string{""}} {
+		assert taken(line, []Command{portedGroup}) == []string{"handed off"}
+	}
+}
+
+test TheRootAnswersItself {
+	assert taken([]string{}, []Command{portedGroup}) == []string{"overview"}
+	assert taken([]string{"--help"}, []Command{portedGroup}) == []string{"usage"}
+	assert taken([]string{"-h"}, []Command{portedGroup}) == []string{"usage"}
+}

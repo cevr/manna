@@ -1,0 +1,28 @@
+Bible study tools
+
+Usage: manna <command> [options]
+
+Commands:
+  verse             Read or search Bible text
+  find              Find verses from an idea or half-remembered wording
+  ties              The verses the pioneers cite beside a verse, with their sources
+  concordance       Search Strong's concordance entries
+  egw               Read or search Ellen G. White writings
+  check             Verify a document's quotations against the corpus
+  studies           Generate and manage studies
+  sabbath-school    Generate Sabbath School outlines
+  messages          Generate sermon messages
+  readings          Manage reading material
+  slides            Build presentation decks
+  handbook          Generate handbook studies
+  hymns             Search hymns
+  webster           Look up Webster 1828 words or search definitions
+  notes             Export and organize Apple Notes
+  export            Export generated output
+  init              Initialize local data
+  sync              Synchronize local data
+  study             Study one verse or one Strong's number
+  topics            Report or install runtime topic content
+  wiki              Browse compiled topic pages
+
+Run 'manna <command> --help' for command-specific help.

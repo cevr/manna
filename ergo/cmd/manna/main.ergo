@@ -1,0 +1,31 @@
+// manna is the Bible study CLI. Each command is answered here once it is
+// ported and by the TypeScript binary beside this one until then.
+
+import io
+import manna/command
+import manna/typescript
+import os
+
+// overview is what `manna` alone prints; usage is `manna --help`
+// anywhere but on a terminal, where the original colours it.
+let overview = embedded[string]("overview.txt")
+let usage = embedded[string]("usage.txt")
+
+func main() fails os.Exit needs os.Ambient | go.Foreign {
+	let line = os.NewHost().Args()
+	with context { command.Original: typescript.Beside() } {
+		match command.RouteOf(line, commands) {
+		case command.Overview:
+			io.NewHost().Print(overview)
+		case command.Usage:
+			if io.NewHost().IsTerminal() {
+				try command.Original.Answer(line)
+			}
+			io.NewHost().Print(usage)
+		case command.Run as run:
+			try run.Answer(run.Call)
+		case command.HandOff:
+			try command.Original.Answer(line)
+		}
+	}
+}

@@ -1,0 +1,4 @@
+import manna/command
+
+// `manna study`.
+let studyCommand = command.Command{Words: []string{"study"}, Answer: command.Unported}

@@ -1,0 +1,30 @@
+// Package command is manna's command line: what a command is, which one a
+// line names, and the contract of the binary that answers the rest.
+
+import os
+
+// Command is one command of the CLI: the words that name it after `manna`
+// and who answers it.
+type Command {
+	Words  []string,
+	Answer Answer,
+}
+
+// Answer is who answers a command: this binary (Ported), or the TypeScript
+// binary (Unported), which gets the whole command line.
+type Answer = Ported{Run func(call Call) fails os.Exit needs os.Ambient | go.Foreign | Original} | Unported{}
+
+// Call is one use of a command. Args is what follows the command's words.
+// Line is the whole command line after `manna`: `Original.Answer(call.Line)`
+// has the TypeScript binary answer a form that a ported command does not.
+type Call {
+	Args    []string,
+	Verbose bool,
+	Line    []string,
+}
+
+// Original is the TypeScript manna. Answer has it answer the command line
+// after `manna`: its output, exit status and signals are the answer.
+type Original {
+	Answer(line []string) fails os.Exit,
+}
