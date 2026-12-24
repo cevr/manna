@@ -1,4 +1,36 @@
+import io
+import manna/arguments
 import manna/command
+import manna/writings
+import os
 
 // `manna egw commentary`.
-let egwCommentaryCommand = command.Command{Words: []string{"egw", "commentary"}, Answer: command.Unported}
+let egwCommentaryCommand = command.Command{Words: []string{"egw", "commentary"}, Answer: command.Ported{Run: func(call) { try egwAs("commentary", call) }}}
+
+let egwCommentaryForm = arguments.Form{
+	Name:      "commentary",
+	About:     "",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "verse", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{jsonOutput},
+	Commands:  []arguments.Form{},
+}
+
+func egwCommentary(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let text = egwWords(values, "verse")
+	if text == "" {
+		io.NewHost().Print(writings.CommentaryUsage)
+		return
+	}
+	let answer = with context { writings.Library: try openWritings() } {
+		writings.CommentOn(text) catch {
+		case writings.Unavailable as e:
+			return noWritings(e)
+		}
+	}
+	match answer {
+	case writings.NotAVerse as other:
+		return os.Exit{Code: 1, Message: writings.NotAVerseText(other.Named)}
+	case writings.OnVerse as on:
+		io.NewHost().Print(if values.On("json") { writings.CommentaryJSON(on) } else { writings.CommentaryText(text, on.Passages) })
+	}
+}

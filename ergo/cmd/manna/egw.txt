@@ -1,0 +1,23 @@
+Usage: manna egw <refcode>
+       manna egw books
+       manna egw catalog --search <term>
+       manna egw download <code>
+       manna egw study <subject>
+       manna egw search <query> [--remote]
+       manna egw sync [--json]
+       manna egw relink [code...]
+       manna egw add <folder> [--db <path>] [--dry-run] [--json]
+       manna egw remove <code> [--db <path>] [--json]
+       manna egw report [name] [--web]
+
+Examples:
+  manna egw "PP 351.1"          # Single paragraph
+  manna egw "PP 351.1-5"        # Paragraph range
+  manna egw "PP 351"            # Full page
+  manna egw "PP 351-355"        # Page range
+  manna egw "PP"                # Book info + TOC
+  manna egw search "great controversy"
+  manna egw search "daniel" --remote
+  manna egw catalog --search "uriah smith"
+  manna egw download DAR
+  manna egw study "seven last plagues"

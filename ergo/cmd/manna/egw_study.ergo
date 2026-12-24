@@ -1,4 +1,38 @@
+import io
+import manna/arguments
 import manna/command
+import os
 
 // `manna egw study`.
-let egwStudyCommand = command.Command{Words: []string{"egw", "study"}, Answer: command.Unported}
+let egwStudyCommand = command.Command{Words: []string{"egw", "study"}, Answer: command.Ported{Run: func(call) { try egwAs("study", call) }}}
+
+let egwStudyForm = arguments.Form{
+	Name:      "study",
+	About:     "",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "subject", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Max books to download, ranked by hit count (default: 15)"},
+		arguments.Flag{Name: "min-hits", Kind: arguments.Whole, About: "Only download books with at least this many remote hits (default: 2)"},
+		arguments.Flag{Name: "scan", Kind: arguments.Whole, About: "Remote hits to scan when ranking (paged in 100s; default: 200)"},
+		arguments.Flag{Name: "author", Kind: arguments.Texts, About: "Only rank/download books whose author matches (case-insensitive substring). Repeatable."},
+		arguments.Flag{Name: "pioneers", Kind: arguments.Switch, About: "Preset --author filter for the nine SDA pioneers"},
+		arguments.Flag{Name: "lang", Kind: arguments.Text, About: "Language code (default: en)"},
+		arguments.Flag{Name: "dry-run", Kind: arguments.Switch, About: "Rank and list the books that WOULD be downloaded; download nothing"},
+		arguments.Flag{Name: "results", Kind: arguments.Whole, About: "Local result snippets to print after downloading (default: 30)"},
+		arguments.Flag{Name: "export", Kind: arguments.Text, About: "Write the local hits to a refcode-tagged markdown corpus at this path"},
+		arguments.Flag{Name: "full", Kind: arguments.Switch, About: "In --export, write the full paragraph text (not the console snippet)"},
+	},
+	Commands: []arguments.Form{},
+}
+
+let egwStudyUsage = embedded[string]("egw_study.txt")
+
+// egwStudy leaves a subject to the original: it searches the EGW library over
+// the network before it reads the store.
+func egwStudy(values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	if egwWords(values, "subject") == "" {
+		io.NewHost().Print(egwStudyUsage)
+	} else {
+		try command.Original.Answer(call.Line)
+	}
+}

@@ -1,4 +1,41 @@
+import exec
+import io
+import manna/arguments
 import manna/command
+import manna/javascript
+import os
+import strings
 
 // `manna egw report`.
-let egwReportCommand = command.Command{Words: []string{"egw", "report"}, Answer: command.Unported}
+let egwReportCommand = command.Command{Words: []string{"egw", "report"}, Answer: command.Ported{Run: func(call) { try egwAs("report", call) }}}
+
+let egwReportForm = arguments.Form{
+	Name:      "report",
+	About:     "Read the weekly corpus sync's report",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "name", Kind: arguments.Text, Count: arguments.Maybe}},
+	Flags:     []arguments.Flag{arguments.Flag{Name: "web", Kind: arguments.Switch, About: "Open the report in the browser"}},
+	Commands:  []arguments.Form{},
+}
+
+// egwReportHelp is a help text with what the report's name is, which the form
+// of an argument does not say.
+func egwReportHelp(help string) string {
+	let row = "\n  name string    "
+	strings.ReplaceAll(help, row, row+"The report, by name (20261018T090012Z); the newest when left out")
+}
+
+// egwReport opens a report's page in the browser. The text of one is the
+// original's to fetch and to draw.
+func egwReport(values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	if !values.On("web") {
+		try command.Original.Answer(call.Line)
+		return
+	}
+	let named = values.Texts("name")
+	let page = "https://egw.cvr.im/sync/" + javascript.EncodeURIComponent(if len(named) == 0 { "latest" } else { named[0] })
+	let _ = exec.NewHost().Run(exec.New("open", []string{page}).WithEnvFrom(os.NewHost().Environ())) catch {
+	case exec.NotFound, exec.Denied, exec.Failed:
+		return os.Exit{Code: 1, Message: "manna: could not open " + page}
+	}
+	io.NewHost().Print(page + "\n")
+}

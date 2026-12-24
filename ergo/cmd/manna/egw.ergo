@@ -1,4 +1,133 @@
+import io
+import manna/arguments
 import manna/command
+import manna/egw
+import manna/javascript
+import manna/writings
+import manna/writings/sqlite
+import os
+import slices
+import strings
 
 // `manna egw`.
-let egwCommand = command.Command{Words: []string{"egw"}, Answer: command.Unported}
+let egwCommand = command.Command{Words: []string{"egw"}, Answer: command.Ported{Run: egwGroup}}
+
+let egwForm = arguments.Form{
+	Name:      "egw",
+	About:     "",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "query", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{},
+	Commands:  []arguments.Form{
+		egwBooksForm,
+		egwNamed("catalog", ""),
+		egwNamed("download", ""),
+		egwStudyForm,
+		egwNamed("search", ""),
+		egwLookupForm,
+		egwCommentaryForm,
+		egwNamed("sync", "Mirror the remote EGW catalog into the local corpus"),
+		egwNamed("relink", "Read the Bible links of installed books again from their paragraphs"),
+		egwReportForm,
+		egwNamed("daemon", ""),
+		egwNamed("add", "Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus"),
+		egwNamed("remove", "Remove a book that egw add added; a library book is refused"),
+	},
+}
+
+// egwNamed is a command that the original answers, as the group's help lists
+// it.
+func egwNamed(name string, about string) arguments.Form { arguments.Form{Name: name, About: about, Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}} }
+
+let egwTheirs = []string{"catalog", "download", "search", "sync", "relink", "daemon", "add", "remove"}
+
+func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	for arg in call.Args {
+		if strings.HasPrefix(arg, "-") { continue }
+		if slices.Contains(egwTheirs, arg) {
+			try command.Original.Answer(call.Line)
+			return
+		}
+		break
+	}
+	try readEgw(call.Args, call)
+}
+
+// egwAs answers a command of the group by its name.
+func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let mut args = []string{name}
+	for arg in call.Args { args = args.Append(arg) }
+	try readEgw(args, call)
+}
+
+// readEgw answers `manna egw` with args, the command's own name in them.
+func readEgw(args []string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match arguments.Read(egwForm, call.Verbose, args) {
+	case arguments.Use as use:
+		try egwAnswer(if len(use.Path) == 1 { "" } else { use.Path[1] }, use.Values, call)
+	case arguments.Help as help:
+		try printHelp(egwReportHelp(help.Text), call)
+	case arguments.Refused as refused:
+		try printHelp(egwReportHelp(refused.Help), call)
+		io.NewErrors().Eprint(refused.Message)
+		return os.Exit{Code: 1, Message: ""}
+	case arguments.Theirs:
+		try command.Original.Answer(call.Line)
+	}
+}
+
+func egwAnswer(name string, values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	if name == "" {
+		try egwOpen(egwWords(values, "query"), call)
+	} else if name == "books" {
+		try egwBooks(values)
+	} else if name == "lookup" {
+		try egwLookup(values)
+	} else if name == "commentary" {
+		try egwCommentary(values)
+	} else if name == "study" {
+		try egwStudy(values, call)
+	} else if name == "report" {
+		try egwReport(values, call)
+	} else {
+		try command.Original.Answer(call.Line)
+	}
+}
+
+// egwWords is the words given for name, joined and trimmed.
+func egwWords(values arguments.Values, name string) string { javascript.Trim(strings.Join(values.Texts(name), " ")) }
+
+// egwOpen opens the page or book that text names; a search is the original's.
+func egwOpen(text string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	if text == "" {
+		io.NewHost().Print(egwUsage)
+		return
+	}
+	let ref = egw.ParseRef(text)
+	match ref {
+	case egw.Search:
+		try command.Original.Answer(call.Line)
+	case _:
+		let answer = with context { writings.Library: try openWritings() } {
+			writings.Open(ref) catch {
+			case writings.Unavailable as e:
+				return noWritings(e)
+			case writings.Ambiguous as e:
+				return os.Exit{Code: 1, Message: "manna: " + writings.AmbiguousText(e)}
+			case writings.NoSuchPage as e:
+				return os.Exit{Code: 1, Message: "manna: no book has a page \(e.Page)"}
+			}
+		}
+		io.NewHost().Print(writings.AnswerText(answer))
+	}
+}
+
+func openWritings() sqlite.Library fails os.Exit needs os.Ambient | go.Foreign {
+	sqlite.Open(try storeAt("EGW_PARAGRAPH_DB", "egw-paragraphs.db")) catch {
+	case writings.Unavailable as e:
+		return noWritings(e)
+	}
+}
+
+func noWritings(e writings.Unavailable) os.Exit { os.Exit{Code: 1, Message: "manna: the store of the writings cannot answer: " + e.Reason} }
+
+let egwUsage = embedded[string]("egw.txt")

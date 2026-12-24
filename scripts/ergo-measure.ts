@@ -14,9 +14,13 @@ import { SUMMARY, summaryRow } from './ergo-beside.ts';
 const WARM = 3;
 const RUNS = 20;
 
-/** The command lines a package is measured on. */
+/** The command lines a package is measured on, in the world of a parity suite:
+ *  `all` when none is named. */
 const Measured = Schema.fromJsonString(
-  Schema.Struct({ commands: Schema.Array(Schema.Array(Schema.String)) }),
+  Schema.Struct({
+    suite: Schema.optional(Schema.String),
+    commands: Schema.Array(Schema.Array(Schema.String)),
+  }),
 );
 
 class RunFailed extends Schema.TaggedError<RunFailed>()('RunFailed', { line: Schema.String }) {
@@ -65,10 +69,10 @@ const measure = Effect.fn('measure')(function* (folder: string) {
   const path = yield* Path.Path;
   const root = path.resolve(import.meta.dir, '..');
   const ergoRoot = yield* Config.String('ERGO_ROOT');
-  const { commands } = yield* Schema.decodeEffect(Measured)(
+  const { commands, suite = 'all' } = yield* Schema.decodeEffect(Measured)(
     yield* fs.readFileString(path.join(root, 'ergo', folder, 'measure.json')),
   );
-  const { env } = yield* worldFor(yield* suiteNamed('all'));
+  const { env } = yield* worldFor(yield* suiteNamed(suite));
   const load = shell('sysctl -n vm.loadavg | cut -d" " -f2');
   const before = yield* load;
   const rows = yield* Effect.forEach(commands, (args) =>

@@ -1,4 +1,40 @@
+import io
+import manna/arguments
 import manna/command
+import manna/writings
+import os
 
 // `manna egw lookup`.
-let egwLookupCommand = command.Command{Words: []string{"egw", "lookup"}, Answer: command.Unported}
+let egwLookupCommand = command.Command{Words: []string{"egw", "lookup"}, Answer: command.Ported{Run: func(call) { try egwAs("lookup", call) }}}
+
+let egwLookupForm = arguments.Form{
+	Name:      "lookup",
+	About:     "",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "ref", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{jsonOutput},
+	Commands:  []arguments.Form{},
+}
+
+func egwLookup(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let text = egwWords(values, "ref")
+	if text == "" {
+		io.NewHost().Print(writings.LookupUsage)
+		return
+	}
+	let answer = with context { writings.Library: try openWritings() } {
+		writings.Look(text) catch {
+		case writings.Unavailable as e:
+			return noWritings(e)
+		case writings.Ambiguous as e:
+			return os.Exit{Code: 1, Message: "manna: " + writings.AmbiguousText(e)}
+		case writings.NoSuchPage as e:
+			return os.Exit{Code: 1, Message: "manna: no book has a page \(e.Page)"}
+		}
+	}
+	match answer {
+	case writings.NoCitation as none:
+		return os.Exit{Code: 1, Message: writings.NoCitationText(none.Text)}
+	case _:
+		io.NewHost().Print(if values.On("json") { writings.AnswerJSON(answer) } else { writings.AnswerText(answer) })
+	}
+}
