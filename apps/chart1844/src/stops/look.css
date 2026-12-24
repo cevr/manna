@@ -1,0 +1,58 @@
+/* The tour's look, for whatever carries the class `look`: its faces, its colours in light and dark, and its measures. The chart is to take it from here. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo.woff2') format('woff2');
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('/fonts/Literata.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('/fonts/Literata-Italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.look {
+  --look-ground: #ffffff;
+  --look-ink: #121212;
+  --look-mute: #626262;
+  --look-accent: #c8231b;
+  --look-rule: #d9d9d9;
+  --look-cell: #f3f3f3;
+  --look-hit: #ffe9e6;
+  --look-text: 'Literata', Georgia, serif;
+  --look-small: 'Archivo', Helvetica, Arial, sans-serif;
+  --look-column: 620px;
+  --look-wide: 1080px;
+  --look-margin: 200px;
+  --look-gutter: 28px;
+  background: var(--look-ground);
+  color: var(--look-ink);
+  font: 400 19px/1.62 var(--look-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .look {
+    --look-ground: #101011;
+    --look-ink: #f1efec;
+    --look-mute: #a5a3a0;
+    --look-accent: #ff6455;
+    --look-rule: #343436;
+    --look-cell: #1b1b1d;
+    --look-hit: #3a1c19;
+  }
+}
+
+@media (width <= 820px) {
+  .look {
+    --look-gutter: 18px;
+  }
+}
