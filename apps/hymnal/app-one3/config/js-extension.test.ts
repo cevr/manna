@@ -1,26 +1,35 @@
 /* oxlint-disable effect/noNodeBuiltinImport -- the test lays out package directories on disk, which the resolver reads. */
 
-import { expect, test } from 'bun:test';
+import { Effect } from 'effect';
+import { expect, it, test } from 'effect-bun-test';
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { jsExtensionSources } from './js-extension';
+import { jsExtensionBrowserSources, jsExtensionSources } from './js-extension';
 import { oneOptions } from './options';
 
-const config = oneOptions({ name: 'Hymnal', bundleId: 'im.cvr.hymnal.one3' });
+const optionsOf = (command: string) =>
+  oneOptions({ name: 'Hymnal', bundleId: 'im.cvr.hymnal.one3', command });
 
-const tree = (files: ReadonlyArray<string>) => {
+const config = optionsOf('build');
+
+const tree = (files: Readonly<Record<string, string>>) => {
   const base = realpathSync(mkdtempSync(join(tmpdir(), 'js-ext-')));
-  for (const file of files) {
+  for (const [file, text] of Object.entries(files)) {
     mkdirSync(join(base, file, '..'), { recursive: true });
-    writeFileSync(join(base, file), '');
+    writeFileSync(join(base, file), text);
   }
   return base;
 };
 
 test("an import of ./model.js reaches the importer's own model, in a listed package and outside one", () => {
-  const base = tree(['hymnal/hymn.ts', 'hymnal/model.ts', 'effect/schema.js', 'effect/model.js']);
+  const base = tree({
+    'hymnal/hymn.ts': '',
+    'hymnal/model.ts': '',
+    'effect/schema.js': '',
+    'effect/model.js': '',
+  });
   const { resolve } = jsExtensionSources([join(base, 'hymnal')]);
   expect(resolve('./model.js', join(base, 'hymnal/hymn.ts'))).toEqual({
     kind: 'file',
@@ -39,9 +48,47 @@ test('no platform aliases a relative import, which would reach every package in 
   expect(relative).toEqual([]);
 });
 
-test('the .js resolver is given to the native build alone', () => {
-  const names = (plugins: ReadonlyArray<{ readonly name: string }> = []) =>
-    plugins.map(({ name }) => name);
-  expect(names(config.nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
-  expect(names(config.bun?.plugins)).toEqual([]);
+const names = (plugins: ReadonlyArray<{ readonly name: string }> = []) =>
+  plugins.map(({ name }) => name);
+
+test('a build gives the .js resolver to the native compiler alone, whatever command but dev runs it', () => {
+  for (const command of ['build', 'export', 'test', '']) {
+    const { nativeCompiler, bun } = optionsOf(command);
+    expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
+    expect(names(bun?.plugins)).toEqual([]);
+  }
 });
+
+test("the dev server gives the .js resolver to the browser's bundle too, and not to the server's", () => {
+  const { nativeCompiler, bun } = optionsOf('dev');
+  expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
+  expect(bun?.plugins?.map(({ name, target }) => `${name} ${target}`)).toEqual([
+    'js-extension-sources browser',
+  ]);
+});
+
+it.live("in a browser bundle too, an import of ./model.js reaches the importer's own model", () =>
+  Effect.gen(function* () {
+    const base = tree({
+      'entry.ts': "import './hymnal/hymn.ts'; import './effect/schema.js';",
+      'hymnal/hymn.ts': "import './model.js';",
+      'hymnal/model.ts': "console.log('ours');",
+      'hymnal/model.js': "console.log('wrong');",
+      'effect/schema.js': "import './model.js';",
+      'effect/model.js': "console.log('theirs');",
+      'effect/model.ts': "console.log('wrong');",
+    });
+    const { outputs } = yield* Effect.promise(() =>
+      Bun.build({
+        entrypoints: [join(base, 'entry.ts')],
+        target: 'browser',
+        plugins: [jsExtensionBrowserSources([join(base, 'hymnal')])],
+      }),
+    );
+    const code = yield* Effect.promise(() => new Response(outputs[0]).text());
+    expect([...code.matchAll(/console\.log\("(\w+)"\)/g)].map(([, said]) => said)).toEqual([
+      'ours',
+      'theirs',
+    ]);
+  }),
+);

@@ -46,7 +46,12 @@ with the workspace's React: One 3.2.1 gives its own code the React 19.3.0
 inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's
 imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
-holds each page to a 200 and both bundles to that one version.
+opens every page the app declares in a browser: each shows its words, answers
+a press with its own running code and loads every module, and both bundles hold
+that one version. The dev server's browser bundler, unlike `one build`'s,
+does not read `./chord.js` as `chord.ts`, so for `one dev` alone
+`config/options.ts` gives it the native build's resolver
+(`config/js-extension.ts`).
 
 On One 3 the tuner is `app-one3/tuner/Tuner.tsx` at `/tuner`, a
 full-screen modal over the shared session, focus and pitch
