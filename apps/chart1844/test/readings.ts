@@ -6,18 +6,18 @@ import {
   isOurs,
   type LABELS,
   LOADING,
+  type MARKS,
   texts,
   type Text,
 } from '../src/data/stops/approval.ts';
-import { stopWordsOf } from '../src/data/stops/cut.ts';
-import { chapterOf, quotationOf, recordOf, verseOf } from '../src/data/stops/find.ts';
+import { chartElements, periods, story, toCome, witnesses, works } from '../src/data/index.ts';
+import { quotationId } from '../src/data/stops/find.ts';
 import { STOP_IDS, WORDS_QUOTED } from '../src/data/stops/ids.ts';
+import { stops } from '../src/data/stops/index.ts';
 import { numbered } from '../src/data/stops/links.ts';
-import { momentOf, quotationsOf, readingOf } from '../src/data/stops/read.ts';
+import { quotationsOf, readingOf } from '../src/data/stops/read.ts';
 import type { Block, Fact, Section, Stop } from '../src/data/stops/stop.ts';
-import { shortName } from '../src/records/drawn-types.ts';
-import { workOf } from '../src/records/whole.ts';
-import type { Quote } from '../src/schema.ts';
+import type { Moment, Quote } from '../src/schema.ts';
 
 /** Words a reader or a screen reader is given: the part of the stop they stand in, what gives them, and the words. */
 export interface Piece {
@@ -64,7 +64,7 @@ const computed = (rule: keyof typeof RULES, value: string | number): Parts => [
 ];
 const record = (of: string, text: string): Parts => [{ class: 'record', of, text }];
 
-type Lists = typeof LABELS & typeof LOADING;
+type Lists = typeof LABELS & typeof LOADING & typeof MARKS;
 type LabelText = Lists[keyof Lists][number];
 
 /** A label of the shared lists, each "…" in it filled with what it stands for. */
@@ -83,9 +83,77 @@ const joined = (by: Mark, each: ReadonlyArray<Parts>): Parts =>
   });
 
 const shortly = (by: string) => by.replace(/ \(.*$/, '');
+/** The surname in a reckoner's name, or his initials where he signed no more. */
+const surname = (who: string) => shortly(who).match(/^(?:[A-Z]\. ?)+$|\S+$/)?.[0] ?? '';
 const writer = (by: string) => record('a writer', by);
 const reference = (ref: string) => record('a reference', ref);
 const references = (refs: ReadonlyArray<string>) => joined('; ', refs.map(reference));
+
+const SEASONS: ReadonlyArray<string> = ['spring', 'summer', 'autumn', 'winter'];
+
+/** A year: its season, if it has one of the four, its figures, and its era where it is not plain. */
+const moment = ({ year, era, season }: Pick<Moment, 'year' | 'era' | 'season'>): string => {
+  const figures = String(year);
+  const dated = [
+    [era === 'BC', `${figures} B.C.`],
+    [era === 'AD' && year < 1000, `A.D. ${figures}`],
+    [era === 'AD' && year >= 1000, figures],
+  ] as const;
+  return [
+    ...SEASONS.filter((each) => each === season),
+    ...dated.filter(([is]) => is).map(([, words]) => words),
+  ].join(' ');
+};
+
+const recordOf = (id: string) =>
+  [...witnesses, ...toCome, ...chartElements, ...periods].filter((each) => each.id === id);
+const periodOf = (id: string) => periods.filter((each) => each.id === id);
+const chapterOf = (id: string) => story.filter((each) => each.id === id);
+const lineOf = (at: { readonly chapter: string; readonly line: number }) =>
+  chapterOf(at.chapter).flatMap(({ lines }) => lines.slice(at.line, at.line + 1));
+
+const quotations: ReadonlyArray<Quote> = [
+  ...periods.flatMap(({ quotes, arithmetic, standing }) => [
+    ...quotes,
+    arithmetic.quote,
+    ...standing.quotes,
+  ]),
+  ...[...witnesses, ...chartElements, ...toCome].flatMap(({ quotes }) => quotes),
+  ...story.flatMap(({ lines }) => lines.flatMap(({ quotes }) => quotes)),
+];
+const quotationOf = (id: string) =>
+  quotations.filter((quote) => quotationId(quote) === id).slice(0, 1);
+
+/** The words a heading is, as the data has them. */
+const headingWords = (heading: Section['heading']): ReadonlyArray<string> => {
+  if (heading._tag === 'Title') return recordOf(heading.record).map(({ title }) => title);
+  if (heading._tag === 'Chapter') return chapterOf(heading.chapter).map(({ title }) => title);
+  return [heading.text];
+};
+
+/** The words a block sets as a paragraph, as the data has them, one for each text of it. */
+const blockWords = (block: Block): ReadonlyArray<string> => {
+  if (block._tag === 'Joining') return block.sentences.map(({ text }) => text);
+  if (block._tag === 'Line') return lineOf(block).map(({ text }) => text);
+  if (block._tag === 'Paragraph') return recordOf(block.record).map(({ depth }) => depth.paragraph);
+  if (block._tag === 'Standing')
+    return periodOf(block.record).map(({ standing }) => standing.summary);
+  return [];
+};
+
+/** Words without what setting them in type changes: the curl of a quotation mark, and the stops of an era. */
+const unset = (text: string) =>
+  text
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/\b(?:BC|B\.C)\./g, 'BC')
+    .replace(/\bA\.D\. /g, 'AD ');
+
+const A_MINUTE = 220;
+
+/** The minutes the words of a stop take: its headings, paragraphs and verses, as the page draws them. */
+export const minutesOf = (drawn: ReadonlyArray<string>): number =>
+  Math.max(1, Math.round(drawn.flatMap((text) => text.match(/\S+/g) ?? []).length / A_MINUTE));
 
 const minutes = (count: number): Parts => {
   if (count === 1) return label('1 minute');
@@ -105,12 +173,11 @@ const stopAt = (number: number) => [
 
 /** The year a quotation's work was printed, where its reference does not give it. */
 const yearOf = ({ work, ref }: Quote): ReadonlyArray<Parts> =>
-  Option.toArray(Option.flatMap(workOf(work), ({ year }) => Option.fromUndefinedOr(year)))
+  works
+    .filter(({ id }) => id === work)
+    .flatMap(({ year }) => Option.toArray(Option.fromUndefinedOr(year)))
     .filter((year) => !ref.includes(String(year)))
     .map((year) => record('a year', String(year)));
-
-/** Whether a piece is no words: marks and spaces alone. */
-export const isMarks = ({ text }: Piece): boolean => /^[\p{P}\s]*$/u.test(text);
 
 /** What the live region may say of the stop, beside nothing. */
 export const loading: ReadonlyArray<Known> = Object.values(LOADING)
@@ -118,28 +185,36 @@ export const loading: ReadonlyArray<Known> = Object.values(LOADING)
   .map((text) => piece('stop-heard', 'text', label(text)));
 
 /**
- * Every piece the data has a stop give at rest, as often as it gives it, but for marks alone.
- * `opened` says whether its list of quotations is. `store` is the texts the approval store holds,
- * approved or waiting: words of ours are taken from it by name, so words it does not hold are in
- * no piece.
+ * Every piece the data has a stop give at rest, as often as it gives it. `opened` says whether its
+ * list of quotations is; `read` gives the minutes of each written stop, counted on its page.
+ * `store` is the texts the approval store holds, approved or waiting: words of ours are taken from
+ * it by name, and only where they are the data's own, so words that either does not hold are in no
+ * piece. Nothing the page prints with makes a piece: a year, a name or a count is worked out here.
  */
 export const knownOf = (
   stop: Stop,
   opened: boolean,
+  read: ReadonlyMap<string, number>,
   store: ReadonlyArray<Pick<Text, 'name' | 'text'>> = texts,
 ): ReadonlyArray<Known> => {
   const held = (name: string): Parts =>
     store
       .filter((text) => text.name === name)
       .map(({ name: of, text }) => ({ class: 'text', of, text }));
-  const own = (name: string) => held(`${stop.id}/${name}`);
+  const as = (name: string, words: string): Parts =>
+    held(name).filter((part) => !Predicate.isString(part) && unset(part.text) === unset(words));
+  const own = (name: string, words: string) => as(`${stop.id}/${name}`, words);
+  const minutesFor = (id: string) =>
+    Option.toArray(Option.fromUndefinedOr(read.get(id))).flatMap(minutes);
   const every = (name: string) => held(`every-stop/${name}`);
   const order = numbered(stop);
-  const words = stopWordsOf(stop, (quote) => quote);
+  const place = STOP_IDS.indexOf(stop.id) + 1;
+  const written = (number: number) =>
+    stops.filter(({ id }) => number > 0 && STOP_IDS.indexOf(id) + 1 === number);
 
   const quoted = (ids: ReadonlyArray<string>) =>
     ids.flatMap((id) =>
-      Option.toArray(quotationOf(id)).map((quote) => ({
+      quotationOf(id).map((quote) => ({
         id,
         quote,
         number: computed('place', order.indexOf(id) + 1),
@@ -171,10 +246,12 @@ export const knownOf = (
 
   const blockPieces = (where: string, block: Block, at: number): ReadonlyArray<Known> => {
     if (block._tag === 'Verse')
-      return Option.toArray(verseOf(block)).flatMap(({ ref, text }) => [
-        piece(where, 'text', record('a verse', text)),
-        piece(where, 'text', reference(ref)),
-      ]);
+      return lineOf(block)
+        .flatMap(({ scriptures }) => scriptures.filter(({ ref }) => ref === block.ref).slice(0, 1))
+        .flatMap(({ ref, text }) => [
+          piece(where, 'text', record('a verse', text)),
+          piece(where, 'text', reference(ref)),
+        ]);
     if (block._tag === 'Pull')
       return quoted([block.quotation]).flatMap((each) => [
         piece(where, 'text', '“', record('a quotation', each.quote.text), '”'),
@@ -182,19 +259,16 @@ export const knownOf = (
         piece(where, 'text', ', ', reference(each.quote.ref)),
         ...note(where, each),
       ]);
-    const { behind, refs } = Option.getOrThrow(readingOf(block));
+    const { behind } = Option.getOrThrow(readingOf(block));
     const notes = quoted(quotationsOf(block));
     const lead = (['behind', 'also'] as const)[Number(behind.length < notes.length)] ?? 'behind';
-    const ours = blockTexts(`${where}/block-${String(at + 1)}`, block);
+    const names = blockTexts(`${where}/block-${String(at + 1)}`, block).map(({ name }) => name);
+    const refs = [block].flatMap((each) => {
+      if (each._tag !== 'Line') return [];
+      return Arr.dedupe(lineOf(each).flatMap(({ scriptures }) => scriptures.map(({ ref }) => ref)));
+    });
     return [
-      piece(
-        where,
-        'text',
-        joined(
-          ' ',
-          ours.map(({ name }) => own(name)),
-        ),
-      ),
+      piece(where, 'text', joined(' ', Arr.zipWith(names, blockWords(block), own))),
       ...behind.slice(0, 1).map(() => piece(where, 'text', every(lead))),
       piece(where, 'text', references(refs)),
       ...notes.flatMap((each) => note(where, each)),
@@ -203,24 +277,27 @@ export const knownOf = (
   };
 
   const section = ({ id, heading, blocks }: Section) => {
-    const title = headingOf(id, heading).flatMap(({ name }) => own(name));
+    const names = headingOf(id, heading).map(({ name }) => name);
+    const title = Arr.zipWith(names, headingWords(heading), own).flat();
     return [
       piece(id, 'text', title),
+      piece(id, 'text', label('§')),
       piece(id, 'aria-label', label('Link to …', title)),
       ...blocks.flatMap((block, at) => blockPieces(id, block, at)),
     ];
   };
 
   const nameOf = ({ name }: Fact, row: string) => {
-    if (isOurs(name)) return own(`${row}/name`);
-    return writer(shortName(Option.getOrThrow(recordOf(name.record)).who));
+    if (isOurs(name)) return own(`${row}/name`, name.text);
+    return periodOf(name.record).flatMap(({ reckonedBy }) => writer(surname(reckonedBy)));
   };
   const valueOf = ({ value }: Fact, row: string) => {
-    if (isOurs(value)) return own(`${row}/value`);
+    if (isOurs(value)) return own(`${row}/value`, value.text);
     if (value._tag === 'References') return references(value.refs);
-    const { start, end } = Option.getOrThrow(Option.getOrThrow(recordOf(value.record)).span);
-    const years = `${momentOf(start)} to ${momentOf(end)}`;
-    return computed('years', `${years.charAt(0).toUpperCase()}${years.slice(1)}`);
+    return periodOf(value.record).flatMap(({ start, end }) => {
+      const years = `${moment(start)} to ${moment(end)}`;
+      return computed('years', `${years.charAt(0).toUpperCase()}${years.slice(1)}`);
+    });
   };
 
   const quotation = ({ id, quote, number }: Noted) => [
@@ -232,43 +309,39 @@ export const knownOf = (
     piece(id, 'text', label('Copy link')),
   ];
 
+  const title = own('title', stop.title.text);
   const opening = Option.match(stop.opening, {
-    onNone: () => [piece('stop-head', 'text', own('title'))],
+    onNone: () => [piece('stop-head', 'text', title)],
     onSome: ({ headline, standfirst }) => [
-      piece('stop-head', 'text', own('headline')),
+      piece('stop-head', 'text', own('headline', headline.text)),
       ...[stop.title]
-        .filter((title) => title.text !== headline.text)
-        .map(() => piece('stop-head', 'text', own('title'))),
+        .filter(({ text }) => text !== headline.text)
+        .map(() => piece('stop-head', 'text', title)),
       piece(
         'stop-head',
         'text',
         joined(
           ' ',
-          standfirst.map((_, at) => own(`standfirst-${String(at + 1)}`)),
+          standfirst.map(({ text }, at) => own(`standfirst-${String(at + 1)}`, text)),
         ),
       ),
     ],
   });
-  const when = Option.flatMap(chapterOf(stop.chapter), ({ at }) => Option.fromUndefinedOr(at));
+  const when = chapterOf(stop.chapter).flatMap(({ at }) =>
+    Option.toArray(Option.fromUndefinedOr(at)),
+  );
   const summary = (['Open', 'Close'] as const)[Number(opened)] ?? 'Open';
 
   return [
     piece(
       'page',
       'title',
-      label(
-        '…, stop … of …',
-        own('title'),
-        computed('place', words.number),
-        computed('count', STOP_IDS.length),
-      ),
+      label('…, stop … of …', title, computed('place', place), computed('count', STOP_IDS.length)),
     ),
-    piece('stop-head', 'text', label('Stop'), ' ', ...stopAt(words.number)),
-    ...Option.toArray(when).map(({ start }) =>
-      piece('stop-head', 'text', computed('years', momentOf(start))),
-    ),
+    piece('stop-head', 'text', label('Stop'), ' ', ...stopAt(place)),
+    ...when.map(({ start }) => piece('stop-head', 'text', computed('years', moment(start)))),
     ...opening,
-    piece('stop-head', 'text', minutes(words.minutes)),
+    piece('stop-head', 'text', minutesFor(stop.id)),
     piece('stop-facts', 'text', every('glance')),
     ...stop.facts.flatMap((fact, at) => {
       const row = `fact-${String(at + 1)}`;
@@ -279,30 +352,45 @@ export const knownOf = (
     }),
     ...stop.sections.flatMap(section),
     piece(WORDS_QUOTED, 'text', every('quoted')),
-    piece(WORDS_QUOTED, 'text', computed('count', order.length), ' ', every('each')),
+    piece(WORDS_QUOTED, 'text', computed('count', quoted(order).length), ' ', every('each')),
     piece(WORDS_QUOTED, '::after', label(summary)),
     ...quoted(order).flatMap(quotation),
     piece('stop-see', 'text', every('see')),
-    ...stop.see.map((id) => piece('stop-see', 'text', own(`record/${id}/title`))),
+    ...stop.see.map((id) =>
+      piece(
+        'stop-see',
+        'text',
+        headingWords({ _tag: 'Title', record: id }).flatMap((words) =>
+          own(`record/${id}/title`, words),
+        ),
+      ),
+    ),
     piece('stop-ours', 'text', every('ours')),
     piece('stop-onward', 'aria-label', label('The tour')),
-    ...Option.toArray(words.next).flatMap((next) => [
-      piece('stop-onward', 'text', label('Next: stop'), ' ', ...stopAt(next.number)),
-      piece('stop-onward', 'text', held(`${next.id}/title`)),
-      piece('stop-onward', 'text', held(`${next.id}/line`), ' ', minutes(next.minutes), '.'),
+    ...written(place + 1).flatMap(({ id, title: named, opening: opens }) => [
+      piece('stop-onward', 'text', label('Next: stop'), ' ', ...stopAt(place + 1)),
+      piece('stop-onward', 'text', as(`${id}/title`, named.text)),
+      piece(
+        'stop-onward',
+        'text',
+        Option.toArray(opens).flatMap(({ line }) => as(`${id}/line`, line.text)),
+        ' ',
+        minutesFor(id),
+        '.',
+      ),
     ]),
-    ...Option.toArray(words.previous).map(({ id, number }) =>
+    ...written(place - 1).map(({ id, title: named }) =>
       piece(
         'stop-onward',
         'text',
         label('Previous:'),
         ' ',
-        computed('place', number),
+        computed('place', place - 1),
         '. ',
-        held(`${id}/title`),
+        as(`${id}/title`, named.text),
       ),
     ),
-  ].filter((each) => !isMarks(each));
+  ].filter(({ text }) => text !== '');
 };
 
 const sameAs = (one: Piece) => (other: Piece) =>

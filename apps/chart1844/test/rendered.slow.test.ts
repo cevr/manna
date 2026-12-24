@@ -16,7 +16,7 @@ import { stops } from '../src/data/stops/index.ts';
 import type { Stop } from '../src/data/stops/stop.ts';
 import { serveDist } from '../scripts/serve.ts';
 import { launch } from './chromium.ts';
-import { isMarks, knownOf, loading, placed, strangers, type Piece } from './readings.ts';
+import { knownOf, loading, minutesOf, placed, strangers, type Piece } from './readings.ts';
 
 const WIDTHS = [
   { width: 390, height: 844 },
@@ -33,8 +33,10 @@ afterAll(async () => {
 
 /**
  * Every piece of text in the document as it stands: its title; of each element its own text, what
- * its `::before`, `::after` and `::marker` draw, and the attributes that name or describe it. What
- * generated content is given by anything but strings stands as the sheet computes it.
+ * its `::before`, `::after` and `::marker` draw, the value of a field, and the attributes that name
+ * or describe it. What generated content is given by anything but strings stands as the sheet
+ * computes it. A page within the page, and a list numbered by anything but its items, are pieces no
+ * stop is known to give.
  */
 const readPieces = (page: Page): Promise<ReadonlyArray<Piece>> =>
   page.evaluate(() => {
@@ -61,9 +63,20 @@ const readPieces = (page: Page): Promise<ReadonlyArray<Piece>> =>
     const numbered = (el: Element, type: string) => {
       if (type === 'none') return '';
       if (type !== 'decimal') return type;
-      const items = [...(el.parentElement?.children ?? [])].filter(
-        ({ localName }) => localName === 'li',
-      );
+      const list = el.parentElement ?? document.body;
+      const each = [...list.children];
+      const set = [list, ...each].flatMap((one) => {
+        const { counterReset, counterSet, counterIncrement } = getComputedStyle(one);
+        return [counterReset, counterSet, counterIncrement].filter((by) => /list-item/.test(by));
+      });
+      const given = ['start', 'reversed']
+        .filter((name) => list.hasAttribute(name))
+        .concat(
+          ['value'].filter((name) => el.hasAttribute(name)),
+          set,
+        );
+      if (given.length > 0) return `numbered by ${given.join(', ')}`;
+      const items = each.filter((one) => getComputedStyle(one).display.includes('list-item'));
       return String(items.indexOf(el) + 1);
     };
     const marker = (el: Element) => {
@@ -81,6 +94,17 @@ const readPieces = (page: Page): Promise<ReadonlyArray<Piece>> =>
         .filter((node) => node instanceof Text)
         .map(({ data }) => data)
         .join('');
+    const within = (el: Element) => {
+      if (el.matches('iframe, frame, object, embed')) return el.localName;
+      if (el.matches('details:not(:has(> summary))')) return 'a summary of the browser’s';
+      return '';
+    };
+    const valued = (el: Element) => {
+      if (el instanceof HTMLTextAreaElement) return el.value;
+      if (!(el instanceof HTMLInputElement)) return '';
+      if (el.matches('[type="submit" i], [type="reset" i]')) return el.value || el.type;
+      return el.value;
+    };
     const unread = (el: Element) =>
       el.matches('head, head *, script, style, template') &&
       getComputedStyle(el).display === 'none';
@@ -96,17 +120,19 @@ const readPieces = (page: Page): Promise<ReadonlyArray<Piece>> =>
             { where, kind: '::before', text: around(el, '::before') },
             { where, kind: '::after', text: around(el, '::after') },
             { where, kind: '::marker', text: marker(el) },
+            { where, kind: 'value', text: valued(el) },
+            { where, kind: 'within', text: within(el) },
             ...NAMING.map((name) => ({ where, kind: name, text: el.getAttribute(name) ?? '' })),
           ];
         }),
     ].map((piece) => ({ ...piece, text: piece.text.replace(/^[ \n]+|[ \n]+$/g, '') }));
   });
 
-/** The pieces of the page that are words, but for what its live region says of the stop's coming. */
+/** The pieces of the page, marks alone among them, but for what its live region says of the stop's coming. */
 const pieces = async (page: Page): Promise<ReadonlyArray<Piece>> => {
   const said = loading.map(placed);
   return (await readPieces(page)).filter(
-    (piece) => !isMarks(piece) && !said.includes(placed(piece)),
+    (piece) => piece.text !== '' && !said.includes(placed(piece)),
   );
 };
 
@@ -121,6 +147,24 @@ const opened = async (
   await check(page);
   await page.close();
 };
+
+/** The minutes a stop takes, by the words its own page draws. */
+const minutesRead = async (written: Stop) => {
+  const minutes: number[] = [];
+  await opened(written, WIDTHS[1], async (page) => {
+    const drawn = await page.evaluate(() =>
+      [...document.querySelectorAll('section[id] > h2, .stop-row > p, .stop-verse > p')].map((el) =>
+        [...el.childNodes]
+          .filter((node) => node instanceof Text)
+          .map(({ data }) => data)
+          .join(''),
+      ),
+    );
+    minutes.push(minutesOf(drawn));
+  });
+  return minutes.map((each) => [written.id, each] as const);
+};
+const read = new Map((await Array.fromAsync(stops, minutesRead)).flat());
 
 const SHUT = '[aria-expanded="false"], details:not([open]) > summary';
 /** Presses everything on the page that opens something, until nothing is shut. */
@@ -138,9 +182,9 @@ describe('every piece of text a stop gives is known', () => {
     for (const size of WIDTHS)
       test(`${stop.id} at ${String(size.width)}, shut and with everything opened`, () =>
         opened(stop, size, async (page) => {
-          expect(strangers(await pieces(page), knownOf(stop, false))).toEqual(NONE);
+          expect(strangers(await pieces(page), knownOf(stop, false, read))).toEqual(NONE);
           await openAll(page);
-          expect(strangers(await pieces(page), knownOf(stop, true))).toEqual(NONE);
+          expect(strangers(await pieces(page), knownOf(stop, true, read))).toEqual(NONE);
         }));
 });
 
@@ -167,13 +211,18 @@ describe('words the data does not have a stop give', () => {
           '<img alt="Read the picture." /><i title="Read the title." aria-label="Read the name."></i>',
         );
         put('<input placeholder="Read the field." />');
+        put('<input type="button" value="Read the button." /><textarea>Read the box.</textarea>');
+        put('<iframe srcdoc="<p>Read the frame.</p>"></iframe><p>(?)</p>');
+        put('<ol start="5" style="list-style:decimal"><li></li></ol>');
+        put('<ol style="list-style:decimal"><li value="6"></li></ol>');
+        put('<ol style="list-style:decimal;counter-reset:list-item 6"><li></li></ol>');
         document.querySelector('#edson .stop-row > p')?.append(' Read the paragraph.');
         const heading = document.querySelector('#at-a-glance');
         heading?.after(heading.cloneNode(true));
         document.body.append('Read the page.');
         document.title = 'Read the tab.';
       });
-      const { unknown, missing } = strangers(await pieces(page), knownOf(stop, false));
+      const { unknown, missing } = strangers(await pieces(page), knownOf(stop, false, read));
       expect(unknown).toEqual([
         'page, title: Read the tab.',
         'page, text: Read the page.',
@@ -193,6 +242,14 @@ describe('words the data does not have a stop give', () => {
         'edson, aria-label: Read the name.',
         'edson, title: Read the title.',
         'edson, placeholder: Read the field.',
+        'edson, value: Read the button.',
+        'edson, text: Read the box.',
+        'edson, value: Read the box.',
+        'edson, within: iframe',
+        'edson, text: (?)',
+        'edson, ::marker: numbered by start',
+        'edson, ::marker: numbered by value',
+        'edson, ::marker: numbered by list-item 6',
       ]);
       expect(missing).toEqual([
         'page, title: The seven times, stop 4 of 20',
@@ -210,7 +267,7 @@ describe('words the data does not have a stop give', () => {
     });
     await page.goto(new URL(`/stops/${stop.id}`, server.url).href);
     await page.waitForSelector('[data-arriving="Reading"] article');
-    const { unknown } = strangers(await pieces(page), knownOf(stop, false));
+    const { unknown } = strangers(await pieces(page), knownOf(stop, false, read));
     expect(unknown).toEqual([expect.stringMatching(/^edson, text: .* Read on\. In 1856/)]);
     await page.close();
   });
@@ -226,7 +283,7 @@ describe('words the data does not have a stop give', () => {
         ['the-great-jubilee/title', ['stop-onward, text: The great jubilee']],
       ] as const) {
         const store = texts.filter((text) => text.name !== name);
-        expect(strangers(given, knownOf(stop, false, store)).unknown).toEqual([...found]);
+        expect(strangers(given, knownOf(stop, false, read, store)).unknown).toEqual([...found]);
       }
     }));
 });

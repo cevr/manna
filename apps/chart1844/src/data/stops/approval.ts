@@ -105,6 +105,11 @@ export const LOADING = {
   ],
 } as const;
 
+/** The marks the view draws alone, by why each is no text the owner approves. */
+export const MARKS = {
+  'the link to a section, which its label names in words': ['§'],
+} as const;
+
 /** Words of ours, as against a pointer at the data's. */
 export const isOurs = Predicate.or(Predicate.isTagged('Sentence'), Predicate.isTagged('Label'));
 
