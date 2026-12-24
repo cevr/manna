@@ -1,7 +1,9 @@
 #!/usr/bin/env bun
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
-import { Array as Arr, Console, Data, Duration, Effect, Order } from 'effect';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Array as Arr, Console, Data, Duration, Effect, Option, Order } from 'effect';
+import { Command, Flag } from 'effect/cli';
 
 const WARM = 3;
 const RUNS = 20;
@@ -35,22 +37,38 @@ const summary = (values: ReadonlyArray<number>) => {
   return { median, least: sorted[0] ?? 0 };
 };
 
-const main = Effect.gen(function* () {
+const measure = Effect.fn('measure')(function* (program: string, args: ReadonlyArray<string>) {
+  yield* Effect.replicateEffect(run(program, args), WARM);
+  const runs = yield* Effect.replicateEffect(run(program, args), RUNS);
+  const ms = summary(runs.map((r) => r.ms));
+  const bytes = summary(runs.map((r) => r.bytes / 1e6));
+  yield* Console.log(
+    `| \`${args.join(' ')}\` | ${program} | ${ms.median.toFixed(1)} and ${ms.least.toFixed(1)} | ${bytes.median.toFixed(1)} and ${bytes.least.toFixed(1)} |`,
+  );
+});
+
+const main = Effect.fn('main')(function* (native: Option.Option<string>) {
   yield* Console.log(
     '| Command | Binary | Time, ms: median and minimum | Peak memory, MB: median and minimum |',
   );
   yield* Console.log('| --- | --- | --- | --- |');
   for (const args of COMMANDS) {
-    for (const program of ['bin/manna-ts', 'bin/manna-ergo']) {
-      yield* Effect.replicateEffect(run(program, args), WARM);
-      const runs = yield* Effect.replicateEffect(run(program, args), RUNS);
-      const ms = summary(runs.map((r) => r.ms));
-      const bytes = summary(runs.map((r) => r.bytes / 1e6));
-      yield* Console.log(
-        `| \`${args.join(' ')}\` | ${program} | ${ms.median.toFixed(1)} and ${ms.least.toFixed(1)} | ${bytes.median.toFixed(1)} and ${bytes.least.toFixed(1)} |`,
-      );
-    }
+    yield* measure('bin/manna-ts', args);
+    yield* measure('bin/manna-ergo', args);
+  }
+  if (Option.isSome(native)) {
+    yield* measure('bin/manna-ergo', ['--help']);
+    yield* measure(native.value, ['--help']);
   }
 });
 
-BunRuntime.runMain(main);
+const native = Flag.String('native').pipe(
+  Flag.withDescription('A native image without the store commands, timed on --help'),
+  Flag.optional,
+);
+
+Command.make('ergo-measure-bible', { native }, (flags) => main(flags.native)).pipe(
+  Command.run({ version: '1' }),
+  Effect.provide(BunServices.layer),
+  BunRuntime.runMain,
+);

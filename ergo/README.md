@@ -59,4 +59,4 @@ bun parity/run.ts --case=all --binary=bin/manna-ergo
 bun parity/handoff.ts
 ```
 
-`scripts/ergo-build.sh native` builds the native image instead (`GAPS.md`, row 1).
+`scripts/ergo-build.sh native` would build the native image; Ergo refuses it since a command opens a store (`GAPS.md`, rows 2 and 6).
