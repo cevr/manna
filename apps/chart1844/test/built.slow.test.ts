@@ -34,8 +34,8 @@ const contains = (haystack: Uint8Array, needle: Uint8Array) =>
 
 /**
  * The most the page's opening scripts may weigh gzipped, in bytes (`Bun.gzipSync`, level 6): the
- * page of 24 December 2026, with its records, its sources and the view of a stop out, weighs 181,137,
- * and this is that and 5%. What a page grows by is loaded on demand.
+ * page of 24 December 2026, with its records, its sources and the view of a stop out, weighed 181,137
+ * when this was set, and this is that and 5%. What a page grows by is loaded on demand.
  */
 const OPENING_BUDGET = 190_193;
 
