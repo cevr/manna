@@ -5,6 +5,7 @@ import { it } from 'effect-bun-test';
 
 import {
   LABELS,
+  MARKS,
   approved,
   approvedFiles,
   digestOf,
@@ -460,9 +461,14 @@ describe('the words of the view', () => {
   });
 
   test('are labels only with a reason given', () => {
-    expect(unreasoned(LABELS)).toEqual([]);
+    expect([LABELS, MARKS].flatMap(unreasoned)).toEqual([]);
     expect(unreasoned({ '': ['He waited'], ' ': ['He waited'], '-': [] })).toEqual(['', ' ', '-']);
   });
+});
+
+test('a mark that stands alone holds no letter and no figure', () => {
+  const marks = Object.values(MARKS).flat();
+  expect(marks.filter((mark) => /[\p{L}\p{N}]/u.test(mark))).toEqual([]);
 });
 
 describe("the owner's document", () => {

@@ -14,8 +14,6 @@ import { chartElements, periods, story, toCome, witnesses, works } from '../src/
 import { quotationId } from '../src/data/stops/find.ts';
 import { STOP_IDS, WORDS_QUOTED } from '../src/data/stops/ids.ts';
 import { stops } from '../src/data/stops/index.ts';
-import { numbered } from '../src/data/stops/links.ts';
-import { quotationsOf, readingOf } from '../src/data/stops/read.ts';
 import type { Block, Fact, Section, Stop } from '../src/data/stops/stop.ts';
 import type { Moment, Quote } from '../src/schema.ts';
 
@@ -64,7 +62,7 @@ const computed = (rule: keyof typeof RULES, value: string | number): Parts => [
 ];
 const record = (of: string, text: string): Parts => [{ class: 'record', of, text }];
 
-type Lists = typeof LABELS & typeof LOADING & typeof MARKS;
+type Lists = typeof LABELS & typeof LOADING;
 type LabelText = Lists[keyof Lists][number];
 
 /** A label of the shared lists, each "…" in it filled with what it stands for. */
@@ -75,6 +73,10 @@ const label = (text: LabelText, ...values: ReadonlyArray<Parts>): Parts =>
       { class: 'label', of: text, text: words } as const,
       ...values.slice(at, at + 1).flat(),
     ]);
+
+/** A mark that stands alone: a letter or a figure is none, and stands for nothing. */
+const mark = (text: (typeof MARKS)[keyof typeof MARKS][number]): Parts =>
+  [{ class: 'label', of: text, text } as const].filter((each) => !/[\p{L}\p{N}]/u.test(each.text));
 
 const joined = (by: Mark, each: ReadonlyArray<Parts>): Parts =>
   each.flatMap((parts, at) => {
@@ -149,6 +151,54 @@ const unset = (text: string) =>
     .replace(/\b(?:BC|B\.C)\./g, 'BC')
     .replace(/\bA\.D\. /g, 'AD ');
 
+/** The shortest words between quotation marks that get the note of the quotation they are from. */
+const A_PHRASE = 16;
+
+const spoken = (text: string) => unset(text).toLowerCase();
+
+/** The quotations a paragraph's phrases are from, each phrase in the first that has it, its own first. */
+const phrased = (text: string, own: ReadonlyArray<Quote>): ReadonlyArray<Quote> =>
+  [...unset(text).matchAll(/"([^"]+)"/g)]
+    .map(([, phrase = '']) => phrase)
+    .filter((phrase) => phrase.length >= A_PHRASE)
+    .map((phrase) => spoken(phrase.replace(/[.,;]$/, '')))
+    .flatMap((phrase) =>
+      [...own, ...quotations].filter((quote) => spoken(quote.text).includes(phrase)).slice(0, 1),
+    );
+
+/** The quotations a paragraph rests on, by id: those its phrases are from, then the rest behind it. */
+interface Resting {
+  readonly phrases: ReadonlyArray<string>;
+  readonly behind: ReadonlyArray<string>;
+}
+const restingOn = (
+  words: string,
+  own: ReadonlyArray<Quote>,
+  shown: ReadonlyArray<Quote> = own,
+): Resting => {
+  const phrases = Arr.dedupe(phrased(words, own).map((quote) => quotationId(quote)));
+  const behind = Arr.dedupe(shown.map((quote) => quotationId(quote)));
+  return { phrases, behind: behind.filter((id) => !phrases.includes(id)) };
+};
+
+/** The quotations a block shows, by the record or the line it points at. */
+const restingOf = (block: Block): ReadonlyArray<Resting> => {
+  if (block._tag === 'Pull') return [{ phrases: [block.quotation], behind: [] }];
+  if (block._tag === 'Line')
+    return lineOf(block).map(({ text, quotes }) => restingOn(text, quotes));
+  if (block._tag === 'Paragraph')
+    return recordOf(block.record).map(({ depth, quotes }) =>
+      restingOn(depth.paragraph, quotes, quotes.slice(0, block.quotations)),
+    );
+  if (block._tag === 'Standing')
+    return periodOf(block.record).map(({ standing }) =>
+      restingOn(standing.summary, standing.quotes),
+    );
+  return [];
+};
+const shownBy = (block: Block): ReadonlyArray<string> =>
+  restingOf(block).flatMap(({ phrases, behind }) => [...phrases, ...behind]);
+
 const A_MINUTE = 220;
 
 /** The minutes the words of a stop take: its headings, paragraphs and verses, as the page draws them. */
@@ -207,7 +257,7 @@ export const knownOf = (
   const minutesFor = (id: string) =>
     Option.toArray(Option.fromUndefinedOr(read.get(id))).flatMap(minutes);
   const every = (name: string) => held(`every-stop/${name}`);
-  const order = numbered(stop);
+  const order = Arr.dedupe(stop.sections.flatMap(({ blocks }) => blocks.flatMap(shownBy)));
   const place = STOP_IDS.indexOf(stop.id) + 1;
   const written = (number: number) =>
     stops.filter(({ id }) => number > 0 && STOP_IDS.indexOf(id) + 1 === number);
@@ -259,8 +309,8 @@ export const knownOf = (
         piece(where, 'text', ', ', reference(each.quote.ref)),
         ...note(where, each),
       ]);
-    const { behind } = Option.getOrThrow(readingOf(block));
-    const notes = quoted(quotationsOf(block));
+    const behind = restingOf(block).flatMap((each) => each.behind);
+    const notes = quoted(shownBy(block));
     const lead = (['behind', 'also'] as const)[Number(behind.length < notes.length)] ?? 'behind';
     const names = blockTexts(`${where}/block-${String(at + 1)}`, block).map(({ name }) => name);
     const refs = [block].flatMap((each) => {
@@ -281,7 +331,7 @@ export const knownOf = (
     const title = Arr.zipWith(names, headingWords(heading), own).flat();
     return [
       piece(id, 'text', title),
-      piece(id, 'text', label('§')),
+      piece(id, 'text', mark('§')),
       piece(id, 'aria-label', label('Link to …', title)),
       ...blocks.flatMap((block, at) => blockPieces(id, block, at)),
     ];
