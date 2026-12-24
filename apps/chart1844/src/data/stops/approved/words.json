@@ -1,0 +1,10 @@
+[
+  {
+    "question": "q275",
+    "date": "2026-12-24",
+    "asked": "Read stop 4, 'Seven times over', at /stops/the-seven-times. Is its text approved as it stands?",
+    "answered": "Approved",
+    "page": "/stops/the-seven-times",
+    "commit": "c4da72dba1498c12dd1441c684356c6de5751a65"
+  }
+]

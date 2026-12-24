@@ -87,6 +87,8 @@ The tour tells the same data as articles read one after the other. `src/data/sto
 
 `test/stops.slow.test.ts` opens the links in the built page at 390, 1024 and 1280 wide, with the words, the view or the letterforms late, refuses the view and tries again, reloads it there, measures every block of text and every target from 320 to 1920 wide, and walks a stop by keyboard alone, with motion and without.
 
+**What the owner has approved.** Every text of ours in the tour waits until the owner approves it, and only he may. `src/data/stops/approval.ts` gives each text a name and a digest of its words, those the view sets on every stop (`src/stops/frame.ts`) included; quotations, record texts, computed years, counts and the labels of controls are not texts of ours. `bun scripts/stops-print.ts <file>.md` writes the document he reads, each text with its grounds, state and digest. When he has answered, his word goes into `src/data/stops/approved/words.json` (the question's id, its date, what was asked and answered, the page he read and the commit that served it), and the digest of each text he read is copied by hand from the document into the file of its group beside it; no code writes there. One changed character makes a text unapproved again. `--check` names the texts that wait and passes; `--approved` fails while one waits.
+
 ## The page
 
 `bun run dev` serves the page; `bun run build` writes `dist/`, and `bun scripts/serve.ts` serves it. It draws every period on one time axis from creation (4157 B.C.) to the tenth day of the seventh month, October 22, 1844, with no year zero and the years before 800 B.C. squeezed. Nothing is drawn past 1844 but Revelation 10:6.
