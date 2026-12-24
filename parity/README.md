@@ -30,6 +30,10 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `*-record.ts`: a package's recorder writes the reference's answers into
   `ergo/<package>/testdata/`; its own comment names the test that reads them.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.
+- `embed.ts`: the rows of `bin/manna-embed` against the TypeScript embedders' for the
+  100 texts of `embed-texts.ts`, recorded in `frozen/embed.json`; `embed-mutants.ts`
+  its mutants, `embed-testdata.ts` the fixtures of `ergo/embed`'s own tests,
+  `embed-measure.ts` the TypeScript side of `ergo/embed/MEASURE.md`.
 
 Differences the port keeps on purpose are in `ergo/<package>/DIFFERENCES.md`
 (`bun scripts/ergo-gather.ts differences` prints all of them).

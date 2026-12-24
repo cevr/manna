@@ -1,0 +1,155 @@
+// Joins is the merge table of a byte-pair vocabulary: which pairs of
+// neighbouring ids become one, and in what order.
+
+// Join is what a pair becomes, and its rank: the lowest joins first.
+type Join { Rank int, Into int }
+
+// Joins is the joins by pairKey.
+type Joins { Table Map[int, Join] }
+
+// pairKey is a pair of ids as one key. An id is below 2^31; a negative one is
+// a character with no id, which joins nothing.
+func pairKey(left int, right int) int { left*(1<<31) + right }
+
+// joinOf is the join of the pair at at and its follower, if they join.
+func joinOf(joins Joins, ids []int, follower []int, at int) Option[Join] {
+	let after = follower[at]
+	if after >= len(ids) || ids[at] < 0 || ids[after] < 0 { return None }
+	joins.Table.Get(pairKey(ids[at], ids[after]))
+}
+
+// JoinAll joins neighbours until no pair is left to join: the lowest rank
+// first, the leftmost of equal ranks first. It keeps the candidates in a heap
+// and the ids as a linked list, so a text of n characters takes n log n steps.
+func JoinAll(joins Joins, characters []int) []int {
+	let n = len(characters)
+	let mut ids = characters
+	let mut follower = []int{}
+	let mut before = []int{}
+	for at in 0..n {
+		follower = follower.Append(at + 1)
+		before = before.Append(at - 1)
+	}
+	let mut gone = []bool{}
+	for _ in 0..n { gone = gone.Append(false) }
+	let mut heap = []int{}
+	for at in 0..n {
+		match joins.joinOf(ids, follower, at) {
+		case Some as join:
+			push(&heap, candidate(join.Value.Rank, at))
+		case None:
+		}
+	}
+	for len(heap) > 0 {
+		let first = pop(&heap)
+		let at = first % (1 << 32)
+		if gone[at] { continue }
+		let join = match joins.joinOf(ids, follower, at) {
+		case Some as found:
+			found.Value
+		case None:
+			continue
+		}
+		// The pair at at changed since this candidate was kept: its own
+		// candidate is in the heap.
+		if candidate(join.Rank, at) != first { continue }
+		let eaten = follower[at]
+		ids[at] = join.Into
+		gone[eaten] = true
+		follower[at] = follower[eaten]
+		if follower[at] < n { before[follower[at]] = at }
+		for place in []int{before[at], at} {
+			if place < 0 { continue }
+			match joins.joinOf(ids, follower, place) {
+			case Some as next:
+				push(&heap, candidate(next.Value.Rank, place))
+			case None:
+			}
+		}
+	}
+	let mut out = []int{}
+	let mut at = 0
+	for at < n {
+		out = out.Append(ids[at])
+		at = follower[at]
+	}
+	out
+}
+
+// candidate orders joins by rank, then by place.
+func candidate(rank int, at int) int { rank*(1<<32) + at }
+
+// push adds v to a binary heap whose least value is first.
+func push(heap mut []int, v int) {
+	*heap = (*heap).Append(v)
+	let mut at = len(*heap) - 1
+	for at > 0 {
+		let above = (at - 1) / 2
+		if (*heap)[above] <= v { break }
+		(*heap)[at] = (*heap)[above]
+		at = above
+	}
+	(*heap)[at] = v
+}
+
+// pop takes the least value of a heap that holds one.
+func pop(heap mut []int) int {
+	let least = (*heap)[0]
+	let last = (*heap)[len(*heap)-1]
+	*heap = (*heap).Slice(0, len(*heap)-1)
+	let n = len(*heap)
+	if n == 0 { return least }
+	let mut at = 0
+	for {
+		let mut below = 2*at + 1
+		if below >= n { break }
+		if below+1 < n && (*heap)[below+1] < (*heap)[below] { below += 1 }
+		if (*heap)[below] >= last { break }
+		(*heap)[at] = (*heap)[below]
+		at = below
+	}
+	(*heap)[at] = last
+	least
+}
+
+// joinOneByOne is JoinAll as its rule reads: find the best pair, join it,
+// start again.
+func joinOneByOne(joins Joins, characters []int) []int {
+	let mut ids = characters
+	for {
+		let mut best = 0 - 1
+		let mut chosen = Join{Rank: 0, Into: 0}
+		for at in 0..len(ids)-1 {
+			match joins.Table.Get(pairKey(ids[at], ids[at+1])) {
+			case Some as join:
+				if best < 0 || join.Value.Rank < chosen.Rank {
+					best = at
+					chosen = join.Value
+				}
+			case None:
+			}
+		}
+		if best < 0 { return ids }
+		let mut next = []int{}
+		for at in 0..len(ids) {
+			if at == best { next = next.Append(chosen.Into) } else if at != best+1 { next = next.Append(ids[at]) }
+		}
+		ids = next
+	}
+}
+
+// JoinAllIsJoinOneByOne: the heap joins what the plain rule joins, for drawn
+// texts over four characters and drawn tables of joins.
+law JoinAllIsJoinOneByOne(text []uint8, pairs []uint8) {
+	let mut joins = Map[int, Join]{}
+	for rank in 0..len(pairs) {
+		let pair = int(pairs[rank])
+		let into = 4 + rank
+		let left = pair / 16 % (4 + rank)
+		let right = pair % 16 % (4 + rank)
+		if joins.Get(pairKey(left, right)) == None { joins[pairKey(left, right)] = Join{Rank: rank, Into: into} }
+	}
+	let mut ids = []int{}
+	for c in text { ids = ids.Append(int(c) % 4) }
+	Joins{Table: joins}.JoinAll(ids) == joinOneByOne(Joins{Table: joins}, ids)
+}

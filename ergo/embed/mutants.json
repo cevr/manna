@@ -1,0 +1,67 @@
+{
+  "mutants": [
+    {
+      "name": "embed-joins-rightmost-first",
+      "file": "merges.ergo",
+      "from": "int { rank*(1<<32) + at }",
+      "to": "int { rank*(1<<32) + (1<<31) - at }",
+      "killers": ["JoinAllIsJoinOneByOne"]
+    },
+    {
+      "name": "embed-heap-keeps-stale-joins",
+      "file": "merges.ergo",
+      "from": "if candidate(join.Rank, at) != first { continue }",
+      "to": "",
+      "killers": ["AJoinWaitsForItsRank"]
+    },
+    {
+      "name": "embed-first-added-token-not-longest",
+      "file": "tokenizer.ergo",
+      "from": "length > longest && ",
+      "to": "longest == 0 && ",
+      "killers": ["EncodeIsTheOriginal"]
+    },
+    {
+      "name": "embed-run-of-spaces-is-joined",
+      "file": "tokenizer.ergo",
+      "from": "return []int{whole.Value}",
+      "to": "let _ = whole",
+      "killers": ["EncodeIsTheOriginal"]
+    },
+    {
+      "name": "embed-end-token-kept-by-the-cut",
+      "file": "tokenizer.ergo",
+      "from": "ids.Slice(0, window)",
+      "to": "ids.Slice(0, window - 1).Append(t.end)",
+      "killers": ["EncodeIsTheOriginal"]
+    },
+    {
+      "name": "embed-half-rounds-away-from-zero",
+      "file": "geometry.ergo",
+      "from": "math.Floor(float64(x)*127.0 + 0.5)",
+      "to": "math.Round(float64(x) * 127.0)",
+      "killers": ["RowIsTheOriginal"]
+    },
+    {
+      "name": "embed-row-not-a-unit",
+      "file": "geometry.ergo",
+      "from": "for x in scaled(head, length)",
+      "to": "for x in head",
+      "killers": ["RowIsTheOriginal"]
+    },
+    {
+      "name": "embed-pads-on-the-left",
+      "file": "embed.ergo",
+      "from": "mask = mask.Append(if at < len(row) { int64(1) }",
+      "to": "mask = mask.Append(if at > 0 { int64(1) }",
+      "killers": ["BatchPadsOnTheRight"]
+    },
+    {
+      "name": "embed-one-prompt-for-both-sides",
+      "file": "embed.ergo",
+      "from": "\"title: none | text: \" + text",
+      "to": "\"task: search result | query: \" + text",
+      "killers": ["EmbedAsksForThePromptedText"]
+    }
+  ]
+}

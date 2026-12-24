@@ -1,0 +1,46 @@
+// The int8 geometry manna stores a vector in: the first Width of the model's
+// 768 numbers, made a unit vector again, each scaled to -127..127. The steps
+// round where the TypeScript embedder's round: sums in float64, vectors in
+// float32, halves up.
+
+import math
+
+// Width is how many numbers a stored vector holds.
+let Width = 256
+
+// Unusable is a model answer no vector can be made of.
+type Unusable { Reason string }
+
+// Unit is v divided by its length; a vector of zeros is itself.
+func Unit(v []float32) []float32 {
+	let length = lengthOf(v)
+	if length == 0.0 { v } else { scaled(v, length) }
+}
+
+// Row is a model's sentence vector as it is stored. A vector that is too
+// short, all zero or not finite is refused: padded or saturated, it would
+// rank like an answer.
+func Row(v []float32) []int8 fails Unusable {
+	if len(v) < Width { return Unusable{Reason: "the model answered fewer than 256 numbers"} }
+	let head = v.Slice(0, Width)
+	let length = lengthOf(head)
+	if length == 0.0 || math.IsNaN(length) || math.IsInf(length, 0) { return Unusable{Reason: "the model answered zeros or no finite numbers"} }
+	let mut row = []int8{}
+	for x in scaled(head, length) {
+		let whole = math.Floor(float64(x)*127.0 + 0.5)
+		row = row.Append(int8(math.Max(-127.0, math.Min(127.0, whole))))
+	}
+	row
+}
+
+func lengthOf(v []float32) float64 {
+	let mut sum = 0.0
+	for x in v { sum += float64(x) * float64(x) }
+	math.Sqrt(sum)
+}
+
+func scaled(v []float32, length float64) []float32 {
+	let mut out = []float32{}
+	for x in v { out = out.Append(float32(float64(x) / length)) }
+	out
+}

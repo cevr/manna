@@ -1,0 +1,151 @@
+// Tokenizer turns text into the ids of EmbeddingGemma's vocabulary, as
+// @huggingface/tokenizers does for the model's tokenizer.json: the added
+// tokens are cut out of the text first, the longest at each place; then each
+// piece between them, its spaces written as "▁", is one word whose
+// characters are joined by the merges (merges.ergo); a character no token
+// holds is written as the tokens of its UTF-8 bytes. Nothing splits a piece
+// into words before the merges.
+
+import json
+import maps
+import slices
+import strconv
+import strings
+import utf8
+
+// Tokenizer is a loaded tokenizer.json.
+type Tokenizer {
+	ids   Map[string, int],
+	joins Joins,
+	added Map[string, int],
+	// addedLengths is, by first byte, the byte lengths of the added tokens
+	// that start with it.
+	addedLengths Map[byte, []int],
+	// bytes is the id of each byte's token, "<0x00>" to "<0xFF>".
+	bytes []int,
+	start int,
+	end   int,
+}
+
+// Malformed is a tokenizer file that cannot be read as the original reads it.
+type Malformed { Reason string }
+
+// The parts of tokenizer.json the port reads.
+type tokenizerFile { AddedTokens []addedToken "added_tokens", Model bpeModel "model" }
+
+type addedToken { ID int "id", Content string "content" }
+
+type bpeModel { Vocab Map[string, int] "vocab", Merges [](string, string) "merges" }
+
+// spaceMark is how the vocabulary writes a space.
+let spaceMark = "▁"
+
+// ParseTokenizer reads the text of a tokenizer.json.
+func ParseTokenizer(text string) Tokenizer fails Malformed {
+	let file = json.Decode[tokenizerFile](json.Codec[tokenizerFile]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return Malformed{Reason: "it is no tokenizer.json"}
+	}
+	let ids = file.Model.Vocab
+	let mut joins = Map[int, Join]{}
+	for rank in 0..len(file.Model.Merges) {
+		let (left, right) = file.Model.Merges[rank]
+		let pair = pairKey(try idOf(ids, left), try idOf(ids, right))
+		joins[pair] = Join{Rank: rank, Into: try idOf(ids, left+right)}
+	}
+	let mut added = Map[string, int]{}
+	let mut lengths = Map[byte, []int]{}
+	for token in file.AddedTokens {
+		if token.Content == "" { return Malformed{Reason: "an added token is empty"} }
+		added[token.Content] = token.ID
+		let first = token.Content[0]
+		lengths[first] = slices.AppendUnique(maps.GetOr(lengths, first, []int{}), len(token.Content))
+	}
+	let mut bytes = []int{}
+	for b in 0..256 { bytes = bytes.Append(try idOf(ids, byteToken(b))) }
+	Tokenizer{
+		ids:          ids,
+		joins:        Joins{Table: joins},
+		added:        added,
+		addedLengths: lengths,
+		bytes:        bytes,
+		start:        try idOf(ids, "<bos>"),
+		end:          try idOf(ids, "<eos>"),
+	}
+}
+
+// Encode is text as ids between the start and end tokens, cut at window ids.
+// The cut takes the end token too, as the original's does.
+func Encode(t Tokenizer, text string, window int) []int {
+	let mut ids = []int{t.start}
+	let mut from = 0
+	let mut at = 0
+	for at < len(text) {
+		let length = t.addedAt(text, at)
+		if length == 0 {
+			at += 1
+			continue
+		}
+		ids = ids.Concat(t.piece(strings.Slice(text, from, at)))
+		ids = ids.Append(maps.GetOr(t.added, strings.Slice(text, at, at+length), t.start))
+		at += length
+		from = at
+	}
+	ids = ids.Concat(t.piece(strings.Slice(text, from, len(text)))).Append(t.end)
+	if len(ids) > window { ids.Slice(0, window) } else { ids }
+}
+
+// addedAt is the length of the longest added token that starts at byte at of
+// text, or 0.
+func addedAt(t Tokenizer, text string, at int) int {
+	let mut longest = 0
+	for length in maps.GetOr(t.addedLengths, text[at], []int{}) {
+		if length > longest && at+length <= len(text) && t.added.Get(strings.Slice(text, at, at+length)).IsSome() { longest = length }
+	}
+	longest
+}
+
+// piece is the ids of a text that holds no added token. Written with marks
+// for its spaces it may be one (a run of spaces), and then it is that token.
+func piece(t Tokenizer, text string) []int {
+	let marked = strings.ReplaceAll(text, " ", spaceMark)
+	match t.added.Get(marked) {
+	case Some as whole:
+		return []int{whole.Value}
+	case None:
+	}
+	let mut characters = []string{}
+	let mut ids = []int{}
+	let mut at = 0
+	for at < len(marked) {
+		let size = utf8.DecodeRuneInString(strings.Slice(marked, at, len(marked))).Size
+		let character = strings.Slice(marked, at, at+size)
+		ids = ids.Append(maps.GetOr(t.ids, character, 0-1-len(characters)))
+		characters = characters.Append(character)
+		at += size
+	}
+	let mut out = []int{}
+	for id in t.joins.JoinAll(ids) {
+		if id >= 0 {
+			out = out.Append(id)
+			continue
+		}
+		for b in strings.Bytes(characters[0-1-id]) { out = out.Append(t.bytes[int(b)]) }
+	}
+	out
+}
+
+func idOf(ids Map[string, int], token string) int fails Malformed {
+	match ids.Get(token) {
+	case Some as id:
+		id.Value
+	case None:
+		Malformed{Reason: "the vocabulary lacks " + strconv.Quote(token)}
+	}
+}
+
+// byteToken is the token of one byte: "<0x0A>".
+func byteToken(b int) string {
+	let digits = "0123456789ABCDEF"
+	"<0x" + strings.Slice(digits, b/16, b/16+1) + strings.Slice(digits, b%16, b%16+1) + ">"
+}
