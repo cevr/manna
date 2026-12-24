@@ -34,7 +34,12 @@ const mismatch = (reason: string, number?: number): never => {
     `playback: metadata mismatch reason=${reason}${number === undefined ? '' : ` hymn=${number}`} regenerate="${regenerate}"`,
   );
 };
-const inputsHash = (source: string, fixes: string) => {
+/** One hash over the source text, the refrain orders and the files listed here, each file read with `bytesOf`. */
+export const inputsHash = (
+  source: string,
+  fixes: string,
+  bytesOf: (file: URL) => Uint8Array = (file) => readFileSync(file),
+) => {
   const hash = new Bun.CryptoHasher('sha256').update('playback-v1\0').update(source).update(fixes);
   for (const file of [
     'align',
@@ -51,7 +56,7 @@ const inputsHash = (source: string, fixes: string) => {
     'timing',
     'tune',
   ]) {
-    hash.update(readFileSync(new URL(`../src/${file}.ts`, import.meta.url)));
+    hash.update(bytesOf(new URL(`../src/${file}.ts`, import.meta.url)));
   }
   for (const file of [
     './sources.ts',
@@ -61,10 +66,10 @@ const inputsHash = (source: string, fixes: string) => {
     '../package.json',
     '../../../bun.lock',
   ])
-    hash.update(readFileSync(new URL(file, import.meta.url)));
+    hash.update(bytesOf(new URL(file, import.meta.url)));
   for (const name of ['syllable', 'cmu-pronouncing-dictionary'])
-    hash.update(readFileSync(new URL(import.meta.resolve(name))));
-  hash.update(readFileSync(new URL('./problematic.js', import.meta.resolve('syllable'))));
+    hash.update(bytesOf(new URL(import.meta.resolve(name))));
+  hash.update(bytesOf(new URL('./problematic.js', import.meta.resolve('syllable'))));
   return hash.digest('hex');
 };
 const fingerprint = (number: number) => {

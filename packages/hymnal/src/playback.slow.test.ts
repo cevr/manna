@@ -14,7 +14,7 @@ import { Hymn, type Syllable, sung } from './hymn.js';
 import { Playback, PlacementData, metadataOf, placementPatches } from './playback.js';
 import { secondsAt, timingOf } from './timing.js';
 import * as Tune from './tune.js';
-import { readPlayback } from '../scripts/playback.js';
+import { inputsHash, readPlayback } from '../scripts/playback.js';
 import { decodeOrders, sourceOf } from '../scripts/sources.js';
 import { decodeSourceText } from '../scripts/source-text.js';
 
@@ -835,4 +835,18 @@ it.effect(
         );
       expect(faults).toEqual([]);
     }),
+);
+
+it.effect("hashes the page's tunes and the module that applies them among the data's inputs", () =>
+  Effect.sync(() => {
+    const now = inputsHash('', '');
+    for (const input of ['/src/tune.ts', '/data/fixes/tunes.json']) {
+      const changed = inputsHash('', '', (file) => {
+        const bytes = readFileSync(file);
+        if (!file.pathname.endsWith(input)) return bytes;
+        return Buffer.concat([bytes, Buffer.from('\n')]);
+      });
+      expect(changed, input).not.toBe(now);
+    }
+  }),
 );
