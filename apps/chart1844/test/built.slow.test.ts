@@ -14,6 +14,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 import { toCome } from '../src/data/index.ts';
+import { stops } from '../src/data/stops/index.ts';
+import { stopFileOf } from '../src/stops/words.ts';
 import { bodyWords } from '../src/records/words.ts';
 import { drawn } from '../src/records/drawn.ts';
 import { filesOf } from '../src/records/bodies.ts';
@@ -39,7 +41,7 @@ const OPENING_BUDGET = 245_000;
 
 /** The scripts index.html names, which every reader downloads before the page draws. */
 const opening = [
-  ...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/(?:src|href)="\.\/([^"]+\.js)"/g),
+  ...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/(?:src|href)="\/([^"]+\.js)"/g),
 ].map((match) => readFileSync(join(dist, match[1] ?? '')));
 
 /**
@@ -66,6 +68,12 @@ const FILE_BUDGETS = new Map(
  * reader asks for is heavy; an event that outgrows this is due to be cut by depth.
  */
 const EVENT_BUDGET = 6_704;
+
+/**
+ * The most the file of any one stop of the tour may weigh gzipped, in bytes: the heaviest file of
+ * words the page already served when the first stop was written, so no stop asks more of a reader.
+ */
+const STOP_BUDGET = 20_362;
 
 const recordFiles = filesOf(readFileSync(join(charts, '1850.transcription.md'), 'utf8'));
 
@@ -124,14 +132,16 @@ describe('what the page downloads to open', () => {
     expect(astray.map(([name]) => name)).toEqual([]);
   });
 
-  test('no file of words weighs more than its ceiling, nor any event more than the one they share', () => {
+  test('no file of words weighs more than its ceiling, nor any event or stop more than the one each kind shares', () => {
     const events = toCome.map((event) => `event-${event.id}`);
-    expect([...FILE_BUDGETS.keys(), ...events].toSorted()).toEqual(
+    const told = stops.map((stop) => stopFileOf(stop.id));
+    expect([...FILE_BUDGETS.keys(), ...events, ...told].toSorted()).toEqual(
       [...recordFiles.keys()].toSorted(),
     );
     const ceilings = new Map([
       ...FILE_BUDGETS,
       ...events.map((name) => [name, EVENT_BUDGET] as const),
+      ...told.map((name) => [name, STOP_BUDGET] as const),
     ]);
     const over = [...recordFiles].filter(
       ([name, text]) =>

@@ -10,6 +10,7 @@ import {
   Proofs,
   type Body,
 } from '../records/body.ts';
+import { StopFile, stopFileOf } from '../stops/words.ts';
 import { announced, arrivalOf, onDemand, sentenceOf, type Arrival } from './loader.ts';
 import { entryById, wordsFileOf, type Entry } from './records.ts';
 
@@ -59,6 +60,24 @@ export const bodyOf = Atom.family((id: string) =>
           Arr.findFirst(bodies, (body) => body.id === id),
         ),
     }),
+  ),
+);
+
+/** Whether the page has the stop `id`: one not written yet has no file. */
+export const hasStop = (id: string): boolean => served.has(stopFileOf(id));
+
+const stopFile = onDemand('stop', served, Schema.decodeUnknownOption(StopFile));
+
+/** The words of the stop `id`, fetched when it is opened, or when the one before it is read. */
+export const stopWords = Atom.family((id: string) => stopFile(stopFileOf(id)));
+
+/** The words of a stop's live region while they are fetched. */
+export const stopAnnouncement = Atom.family((id: string) =>
+  announced(
+    sentenceOf(
+      'the stop',
+      Atom.make((get) => arrivalOf(get(stopWords(id)), Option.some)),
+    ),
   ),
 );
 

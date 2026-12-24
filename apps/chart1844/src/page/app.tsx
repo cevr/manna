@@ -11,9 +11,10 @@ import { createEffect, createMemo, createSignal, onSettled, untrack } from 'soli
 import scanUrl from '../../sources/charts/1843.jpg?url';
 import type { DrawnStep } from '../records/drawn-types.ts';
 import type { Box } from '../schema.ts';
+import { Stop } from '../stops/stop-view.tsx';
 import { Actor } from './actor.tsx';
 import { Awaited, busyOf } from './arriving.tsx';
-import { journeyWords, type Block, type Calc, type Words } from './bodies-browser.ts';
+import { hasStop, journeyWords, type Block, type Calc, type Words } from './bodies-browser.ts';
 import type { View as Axis } from './layout.ts';
 import { arrivalOf, arrived, type Arrival } from './loader.ts';
 import { drawThread, mountLeaders, type Leaders } from './leaders.ts';
@@ -48,7 +49,7 @@ import {
 import { Procession } from './to-come.tsx';
 import { lightsOf, NAV } from './story.ts';
 import { Story } from './story-view.tsx';
-import { Chart, opensStory, SHEETS, START, type ChartState } from './url.ts';
+import { Chart, opensStory, SHEETS, START, stopAt, type ChartState } from './url.ts';
 
 const place = UrlAtom.place(Chart);
 const runtime = Atom.runtime(Layer.empty);
@@ -148,9 +149,26 @@ export const App = () => {
   );
   const write = (patch: Partial<ChartState>) =>
     setUrl({ path: {}, query: { ...untrack(query), ...patch }, hash: {} });
+  const href = useAtomValue(() => UrlAtom.href);
+  const stop = createMemo(() =>
+    Option.getOrUndefined(
+      Option.map(
+        Option.filter(stopAt(href()), (at) => hasStop(at.stop)),
+        (at) => at.stop,
+      ),
+    ),
+  );
   return (
-    <Show when={opensStory(query())} fallback={<ChartPage />}>
-      <Story query={query} write={write} />
+    <Show
+      when={stop()}
+      keyed
+      fallback={
+        <Show when={opensStory(query())} fallback={<ChartPage />}>
+          <Story query={query} write={write} />
+        </Show>
+      }
+    >
+      {(id) => <Stop stop={id} />}
     </Show>
   );
 };
