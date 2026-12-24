@@ -7,11 +7,20 @@ import { Command, Flag } from 'effect/cli';
 
 const WARM = 3;
 const RUNS = 20;
-const COMMANDS = [
-  ['verse', 'john 3:16'],
-  ['verse', 'kingdom of heaven', '--limit', '100'],
-  ['concordance', 'H157', '--json'],
-];
+const COMMANDS = {
+  bible: [
+    ['verse', 'john 3:16'],
+    ['verse', 'kingdom of heaven', '--limit', '100'],
+    ['concordance', 'H157', '--json'],
+  ],
+  hymnal: [
+    ['hymns', 'get', '118'],
+    ['hymns', 'search', 'amazing grace', '--json'],
+    ['webster', 'search', 'divine', 'favor', '--limit', '100', '--json'],
+    ['webster', 'loveth'],
+    ['topics', 'status', '--json'],
+  ],
+};
 
 class RunFailed extends Data.TaggedError('RunFailed')<{ readonly line: string }> {
   override get message() {
@@ -47,12 +56,15 @@ const measure = Effect.fn('measure')(function* (program: string, args: ReadonlyA
   );
 });
 
-const main = Effect.fn('main')(function* (native: Option.Option<string>) {
+const main = Effect.fn('main')(function* (
+  domain: keyof typeof COMMANDS,
+  native: Option.Option<string>,
+) {
   yield* Console.log(
     '| Command | Binary | Time, ms: median and minimum | Peak memory, MB: median and minimum |',
   );
   yield* Console.log('| --- | --- | --- | --- |');
-  for (const args of COMMANDS) {
+  for (const args of COMMANDS[domain]) {
     yield* measure('bin/manna-ts', args);
     yield* measure('bin/manna-ergo', args);
   }
@@ -67,8 +79,8 @@ const native = Flag.String('native').pipe(
   Flag.optional,
 );
 
-Command.make('ergo-measure-bible', { native }, (flags) => main(flags.native)).pipe(
-  Command.run({ version: '1' }),
-  Effect.provide(BunServices.layer),
-  BunRuntime.runMain,
-);
+const domain = Flag.Literals('domain', ['bible', 'hymnal']).pipe(Flag.withDefault('bible'));
+
+Command.make('ergo-measure-bible', { domain, native }, (flags) =>
+  main(flags.domain, flags.native),
+).pipe(Command.run({ version: '1' }), Effect.provide(BunServices.layer), BunRuntime.runMain);
