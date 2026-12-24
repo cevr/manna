@@ -13,7 +13,7 @@ import { pioneerBook } from '@manna/core/pioneer-line';
 import { foldedParagraphs, inPassage, isBare, isThin, tiesIn } from '@manna/core/ties';
 import { tiesReaderOf } from '@manna/core/ties/bun';
 import type { Database } from 'bun:sqlite';
-import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
+import { Clock, Console, Effect, Option, Schema } from 'effect';
 import {
   loadEncoder,
   loadReranker,
@@ -24,6 +24,7 @@ import {
 } from './embed.ts';
 import type { FindGroup, FindItem, TiePair } from './extract.ts';
 import { fnv } from './sample.ts';
+import { bothReadings } from './bible-readings.ts';
 import { DEPTH, findToday, tiesToday } from './score.ts';
 import { rulingLines } from './scratch.ts';
 import {
@@ -70,7 +71,10 @@ const SPLITS = ['dev', 'held-out'] as const;
 
 /** The find table of one leg: per group and split, the item count, top-1, top-3 and top-10 hit
  *  rates in percent with their 95% bootstrap interval, and the median time per query. */
-export const findLines = (leg: Scored, items: readonly FindItem[]): readonly string[] => [
+export const findLines = (leg: Scored, all: readonly FindItem[]): readonly string[] =>
+  bothReadings(all, (items) => findTable(leg, items));
+
+const findTable = (leg: Scored, items: readonly FindItem[]): readonly string[] => [
   `\nfind, leg ${leg.name}: ${leg.about}`,
   `  ${pad('group', 8)} ${pad('split', 9)} ${pad('n', 4)} ${pad('top1', 13)} ${pad('top3', 13)} ${pad('top10', 13)} ms`,
   ...GROUPS.flatMap((group) =>
@@ -86,7 +90,10 @@ export const findLines = (leg: Scored, items: readonly FindItem[]): readonly str
 
 /** The ties table of one leg: per split, the pair count and the top-10 hit rate with its interval
  *  (and, for a leg with no depth, the rate at any depth). */
-const tieLines = (leg: Scored, pairs: readonly TiePair[], k: number): readonly string[] => [
+const tieLines = (leg: Scored, all: readonly TiePair[], k: number): readonly string[] =>
+  bothReadings(all, (pairs) => tieTable(leg, pairs, k));
+
+const tieTable = (leg: Scored, pairs: readonly TiePair[], k: number): readonly string[] => [
   `\nties, leg ${leg.name}: ${leg.about}`,
   `  ${pad('split', 9)} ${pad('n', 4)} ${pad(`top${k}`, 13)} ms`,
   ...(['all', ...SPLITS] as const).map((split) => {
@@ -108,17 +115,17 @@ const witnessLines = (
     items.map((item, at) => [item.id, (answers[at]?.ids ?? []).indexOf(item.paragraph) + 1]),
   );
   const ms = new Map(items.map((item, at) => [item.id, answers[at]?.ms ?? 0]));
-  return [
+  return bothReadings(items, (shown) => [
     `\nwitness, leg ${name}: ${about}`,
     `  ${pad('split', 9)} ${pad('n', 4)} ${pad('top1', 13)} ${pad('top5', 13)} ${pad('top20', 13)} ms`,
     ...(['all', ...SPLITS] as const).map((split) => {
-      const rows = items.filter((item) => split === 'all' || item.split === split);
+      const rows = shown.filter((item) => split === 'all' || item.split === split);
       const got = rows.map((item) => ranks.get(item.id) ?? 0);
       const seed = (k: number) => fnv(`witness:${name}:${split}:${k}`);
       const median_ms = median(rows.map((item) => ms.get(item.id) ?? 0));
       return `  ${pad(split, 9)} ${pad(rows.length, 4)} ${pad(cell(got, 1, seed(1)), 13)} ${pad(cell(got, 5, seed(5)), 13)} ${pad(cell(got, WITNESS_DEPTH, seed(20)), 13)} ${median_ms.toFixed(1)}`;
     }),
-  ];
+  ]);
 };
 
 const print = (lines: readonly string[]) => Effect.forEach(lines, (line) => Console.log(line));
@@ -337,18 +344,35 @@ const RanksFile = Schema.fromJsonString(
   ),
 );
 
-/** Each item with the rank every leg gave its verse, for picking examples. */
-const ranksJson = (legs: readonly Scored[], items: readonly FindItem[]): string =>
-  Schema.encodeSync(RanksFile)(
-    items.map((item) => ({
+/** Each find item and tie with the rank every leg gave its verse, for picking examples and for
+ *  comparing two runs item by item. */
+export const ranksJson = (
+  find: readonly Scored[],
+  items: readonly FindItem[],
+  ties: readonly Scored[],
+  pairs: readonly TiePair[],
+): string => {
+  const ranksOf = (legs: readonly Scored[], id: string) =>
+    Object.fromEntries(legs.map((leg) => [leg.name, leg.ranks.get(id) ?? 0]));
+  return Schema.encodeSync(RanksFile)([
+    ...items.map((item) => ({
       id: item.id,
       group: item.group,
       split: item.split,
       query: item.query,
       verse: item.verse,
-      ranks: Object.fromEntries(legs.map((leg) => [leg.name, leg.ranks.get(item.id) ?? 0])),
+      ranks: ranksOf(find, item.id),
     })),
-  );
+    ...pairs.map((pair) => ({
+      id: pair.id,
+      group: pair.kind,
+      split: pair.split,
+      query: pair.from,
+      verse: pair.to,
+      ranks: ranksOf(ties, pair.id),
+    })),
+  ]);
+};
 
 /** Which legs a run prints. */
 export type LegName =
@@ -358,6 +382,7 @@ export type LegName =
   | 'fusion'
   | 'rerank'
   | 'ties'
+  | 'ties-shipped'
   | 'ties-candidates'
   | 'today'
   | 'find';
@@ -520,6 +545,13 @@ const readLines = (
   name: string,
   about: string,
   read: TiesRead,
+  all: readonly TiePair[],
+): readonly string[] => bothReadings(all, (pairs) => readTable(name, about, read, pairs));
+
+const readTable = (
+  name: string,
+  about: string,
+  read: TiesRead,
   pairs: readonly TiePair[],
 ): readonly string[] => [
   `\nties, leg ${name}: ${about}`,
@@ -537,7 +569,10 @@ const readLines = (
 
 /** Every candidate ranking on the dev pairs alone: top 1, 3 and 10 and the three reading
  *  measures, in percent; held-out is never read here. */
-const candidateLines = (inputs: Inputs, pairs: readonly TiePair[]): readonly string[] => {
+const candidateLines = (inputs: Inputs, all: readonly TiePair[]): readonly string[] =>
+  bothReadings(all, (pairs) => candidateTable(inputs, pairs));
+
+const candidateTable = (inputs: Inputs, pairs: readonly TiePair[]): readonly string[] => {
   const dev = pairs.filter((pair) => pair.split === 'dev');
   const prepared = candidateInputs(inputs, dev);
   return [
@@ -583,7 +618,6 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
   inputs: Inputs,
   items: readonly FindItem[],
   pairs: readonly TiePair[],
-  ranksFile: Option.Option<string>,
 ) {
   const wants = (name: LegName) => names.has(name);
   const combined = wants('fusion') || wants('rerank');
@@ -620,29 +654,27 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
   const base = fused.find((leg) => leg.name === 'loose+gemma+cocite');
   if (wants('rerank') && base) find.push(yield* rerankLeg(base, inputs, items));
   yield* Effect.forEach(find, (leg) => print(findLines(leg, items)));
-  if (Option.isSome(ranksFile)) {
-    const fs = yield* FileSystem.FileSystem;
-    yield* fs.writeFileString(ranksFile.value, ranksJson(find, items));
-  }
   if (wants('ties-candidates')) yield* print(candidateLines(inputs, pairs));
-  if (!wants('ties')) return;
+  if (!wants('ties') && !wants('ties-shipped')) return { find, ties: [] };
+  if (wants('ties')) {
+    ties.unshift(...(yield* crossRefTies(pairs)));
+    yield* print(ties.flatMap(({ leg, k }) => tieLines(leg, pairs, k)));
+  }
+  const about =
+    'manna ties as shipped (@manna/core/ties tiesIn, the call the CLI makes): its top 10 for the from-verse';
+  const shipped = yield* cociteTies(inputs, pairs);
+  yield* print(readLines('cocite', about, shipped, pairs));
+  const scored = [...ties.map(({ leg }) => leg), { name: 'cocite', about, ...shipped }];
+  if (!wants('ties')) return { find, ties: scored };
   yield* print(
-    [...(yield* crossRefTies(pairs)), ...ties].flatMap(({ leg, k }) => tieLines(leg, pairs, k)),
-  );
-  yield* print([
-    ...readLines(
-      'cocite',
-      'manna ties as shipped (@manna/core/ties tiesIn, the call the CLI makes): its top 10 for the from-verse',
-      yield* cociteTies(inputs, pairs),
-      pairs,
-    ),
-    ...readLines(
+    readLines(
       'cocite-today',
       'the ranking f7a1987b8 shipped, rebuilt here: most paragraphs first, the source order of that commit',
       candidateRead(TODAY, candidateInputs(inputs, pairs)),
       pairs,
     ),
-  ]);
+  );
+  return { find, ties: scored };
 });
 
 /** Prints the witness tables. */

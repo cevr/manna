@@ -333,7 +333,22 @@ const tableStamp = (db: Database, sql: string): string =>
 const bibleStamp = (db: Database): string =>
   tableStamp(db, "SELECT key || char(9) || coalesce(value, '') AS line FROM meta ORDER BY key");
 
-/** An egw-paragraphs.db's stamp: its schema versions and every book's sync record. */
+/** A stamp of a table an older corpus may lack; an empty table reads as an absent one, so opening
+ *  an older corpus with a build that creates the table changes nothing. */
+const optionalStamp = (db: Database, table: string, line: string): string => {
+  const { held = 0 } =
+    db
+      .query<{ readonly held: number }, [string]>(
+        "SELECT count(*) AS held FROM sqlite_master WHERE type = 'table' AND name = ?",
+      )
+      .get(table) ?? {};
+  const rows = `FROM ${table} ORDER BY 1`;
+  if (held === 0 || !db.query(`SELECT 1 ${rows}`).get()) return 'none';
+  return tableStamp(db, `SELECT ${line} AS line ${rows}`);
+};
+
+/** An egw-paragraphs.db's stamp: its schema versions, every book's sync record, every local book's
+ *  digest, and the link rows' revision (`link_revision`, renewed by each relink). */
 const writingsStamp = (db: Database): string =>
   [
     tableStamp(
@@ -344,6 +359,8 @@ const writingsStamp = (db: Database): string =>
       db,
       "SELECT book_id || char(9) || coalesce(revision, '') || char(9) || coalesce(digest, '') || char(9) || coalesce(paragraph_count, '') || char(9) || last_attempt AS line FROM sync_status ORDER BY book_id",
     ),
+    optionalStamp(db, 'local_books', 'book_code || char(9) || digest'),
+    optionalStamp(db, 'link_revision', 'value'),
   ].join(':');
 
 export type Stamp = Readonly<Record<string, string>>;

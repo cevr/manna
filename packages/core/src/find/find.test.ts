@@ -265,4 +265,56 @@ describe('manna find', () => {
       ).toBe(true);
     }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
   );
+
+  it.effect('a corpus relinked, or given or losing a local book, makes the index stale', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { join } = yield* Path.Path;
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'find-stale-' });
+      const { bible, egw, list } = fixture(4);
+      egw.run(
+        'CREATE TABLE sync_status (book_id INT, revision TEXT, digest TEXT, paragraph_count INT, last_attempt TEXT)',
+      );
+      egw.run('CREATE TABLE schema_versions (name TEXT, version INT)');
+      const paths = {
+        dir: join(dir, 'data'),
+        bible: join(dir, 'bible.db'),
+        writings: join(dir, 'egw.db'),
+        models: join(dir, 'models'),
+      };
+      bible.run(`VACUUM INTO '${paths.bible}'`);
+      egw.run(`VACUUM INTO '${paths.writings}'`);
+      const encode: Encode = (texts) => Effect.succeed(texts.map(() => new Float32Array(768)));
+      const build = buildFind(paths, Effect.succeed(encode), list);
+      const corpusRun = Effect.fn('corpusRun')(function* (sql: string) {
+        const corpus = new Database(paths.writings);
+        corpus.run(sql);
+        corpus.close();
+        const opened = yield* Effect.exit(openIndexes(paths));
+        const stale = Option.match(Exit.getCause(opened), { onNone: () => '', onSome: String });
+        const rebuilt = (yield* build).map((one) => one.built);
+        yield* openIndexes(paths);
+        return { stale, rebuilt };
+      });
+      yield* build;
+      const current = { stale: '', rebuilt: [false, false] };
+      const outdated = {
+        stale: expect.stringMatching(/egw-paragraphs\.db changed[^]*manna find --build/u),
+        rebuilt: [false, true],
+      };
+      expect(
+        yield* corpusRun('CREATE TABLE link_revision (id INTEGER PRIMARY KEY, value TEXT)'),
+      ).toEqual(current);
+      expect(yield* corpusRun("INSERT INTO link_revision VALUES (1, 'first')")).toEqual(outdated);
+      expect(yield* corpusRun("UPDATE link_revision SET value = 'second'")).toEqual(outdated);
+      expect(yield* corpusRun('CREATE TABLE local_books (book_code TEXT, digest TEXT)')).toEqual(
+        current,
+      );
+      expect(yield* corpusRun("INSERT INTO local_books VALUES ('MINE', 'sha256:a')")).toEqual(
+        outdated,
+      );
+      expect(yield* corpusRun("UPDATE local_books SET digest = 'sha256:b'")).toEqual(outdated);
+      expect(yield* corpusRun('DROP TABLE local_books')).toEqual(outdated);
+    }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
+  );
 });

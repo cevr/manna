@@ -64,6 +64,8 @@ export const PioneerBook = Schema.Struct({
     }),
   ),
   apparatus: Schema.optionalKey(Schema.Array(LaterApparatus)),
+  /** The book is in a corpus only where someone added it (`manna egw add`), so a corpus may lack it. */
+  local: Schema.optionalKey(Schema.Literal(true)),
 });
 export type PioneerBook = typeof PioneerBook.Type;
 
@@ -98,13 +100,14 @@ interface CorpusBookRow {
   readonly code: string;
 }
 
-/** The corpus books the list has no row for, and the list rows whose book the corpus no longer holds. */
+/** The corpus books the list has no row for, and the list rows whose book the corpus no longer
+ *  holds; a `local` row's book is not missed, since only a corpus it was added to holds it. */
 export const listCoverage = (list: readonly PioneerBook[], corpus: readonly CorpusBookRow[]) => {
   const listed = new Set(list.map((book) => book.id));
   const held = new Set(corpus.map((book) => book.id));
   return {
     unlisted: corpus.filter((book) => !listed.has(book.id)),
-    gone: list.filter((book) => !held.has(book.id)),
+    gone: list.filter((book) => !held.has(book.id) && !book.local),
   };
 };
 
