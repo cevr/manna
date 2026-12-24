@@ -1,4 +1,9 @@
+import manna/arguments
 import manna/command
+import manna/notes
+import os
 
 // `manna studies`.
-let studiesCommand = command.Command{Words: []string{"studies"}, Answer: command.Unported}
+let studiesCommand = command.Command{Words: []string{"studies"}, Answer: command.Ported{Run: runStudies}}
+
+func runStudies(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(shelfForm("studies", []arguments.Form{}), notes.Studies(), call) }

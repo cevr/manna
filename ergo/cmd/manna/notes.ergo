@@ -1,4 +1,76 @@
+import fs
+import io
+import manna/arguments
 import manna/command
+import manna/frontmatter
+import manna/notes
+import os
 
 // `manna notes`.
-let notesCommand = command.Command{Words: []string{"notes"}, Answer: command.Unported}
+let notesCommand = command.Command{Words: []string{"notes"}, Answer: command.Ported{Run: runNotes}}
+
+let notesForm = arguments.Form{Name: "notes", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
+	acting("list", []arguments.Flag{asJSON}),
+	acting("export", []arguments.Flag{
+		arguments.Flag{Name: "file", Kind: arguments.Needed{Kind: arguments.Short{Letter: "f", Kind: arguments.File}}, About: "Path to file"},
+		arguments.Flag{Name: "note-id", Kind: arguments.Short{Letter: "n", Kind: arguments.Text}, About: "Apple Note ID"},
+		inFolder,
+	}),
+	acting("organize", []arguments.Flag{someFiles, arguments.Flag{Name: "folder", Kind: arguments.Needed{Kind: arguments.Text}, About: "Target folder in Apple Notes"}}),
+}}
+
+let asJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output as JSON"}
+
+let someFiles = arguments.Flag{Name: "files", Kind: arguments.Short{Letter: "f", Kind: arguments.Files}, About: "Files to process"}
+
+let inFolder = arguments.Flag{Name: "folder", Kind: arguments.Text, About: "Target folder in Apple Notes"}
+
+let dryRun = arguments.Flag{Name: "dry-run", Kind: arguments.Switch, About: "Preview without making changes"}
+
+// acting is the form of a command that only takes flags.
+func acting(name string, flags []arguments.Flag) arguments.Form { arguments.Form{Name: name, About: "", Arguments: []arguments.Argument{}, Flags: flags, Commands: []arguments.Form{}} }
+
+func runNotes(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let use = match try read(notesForm, call.Args, call) {
+	case Some as asked:
+		asked.Value
+	case None:
+		return
+	}
+	if len(use.Path) == 1 {
+		try printHelp(arguments.HelpText(notesForm, use.Path), call)
+		return
+	}
+	let values = use.Values
+	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable needs notes.AppleScript | notes.Files | io.Stdout | io.Stderr {
+		match use.Path[1] {
+		case "list":
+			let recent = try notes.Recent()
+			io.Stdout.Print(if values.On("json") { notes.RecentJSON(recent) } else { notes.RecentText(recent) })
+		case "export":
+			try notes.ExportFile(given(values, "file").GetOr(""), given(values, "note-id"), given(values, "folder"))
+		case _:
+			try notes.Organize(values.Texts("files"), given(values, "folder").GetOr(""))
+		}
+	})
+}
+
+// noting runs act on this Mac. Its failure ends the command.
+func noting(act func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | os.Exit needs notes.AppleScript | notes.Files | io.Stdout | io.Stderr | os.Ambient | go.Foreign) fails os.Exit needs os.Ambient | go.Foreign {
+	with context { notes.AppleScript: notes.NewOsascript(), notes.Files: notes.NewDisk(fs.NewHost()), io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		try act() catch {
+		case notes.Refused as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+		case notes.Lost as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+		case frontmatter.Unreadable as e:
+			return os.Exit{Code: 1, Message: "manna: the front matter cannot be read: " + e.Reason}
+		}
+	}
+}
+
+// given is the text of a flag that is given once at most.
+func given(values arguments.Values, name string) Option[string] {
+	let texts = values.Texts(name)
+	if len(texts) == 0 { None } else { Some[string]{Value: texts[0]} }
+}

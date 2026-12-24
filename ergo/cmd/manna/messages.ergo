@@ -1,4 +1,9 @@
+import manna/arguments
 import manna/command
+import manna/notes
+import os
 
 // `manna messages`.
-let messagesCommand = command.Command{Words: []string{"messages"}, Answer: command.Unported}
+let messagesCommand = command.Command{Words: []string{"messages"}, Answer: command.Ported{Run: runMessages}}
+
+func runMessages(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(shelfForm("messages", []arguments.Form{acting("link", []arguments.Flag{dryRun})}), notes.Messages(), call) }

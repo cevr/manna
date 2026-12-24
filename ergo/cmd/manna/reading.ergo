@@ -8,7 +8,7 @@ import os
 // help text and a refusal are printed here, and then there is no Use. The
 // original answers what only it does, and any help text that it would colour.
 func read(form arguments.Form, args []string, call command.Call) Option[arguments.Use] fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match arguments.Read(form, call.Verbose, args) {
+	match arguments.ReadPlaced(form, call.Verbose, args, placed) {
 	case arguments.Use as use:
 		Some[arguments.Use]{Value: use}
 	case arguments.Help as help:

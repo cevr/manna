@@ -1,0 +1,48 @@
+import io
+import manna/arguments
+import manna/command
+import manna/frontmatter
+import manna/notes
+import os
+import slices
+
+// shelfForm is the form of the command for a kind of document, with what it has
+// besides the four commands that they all have.
+func shelfForm(name string, more []arguments.Form) arguments.Form {
+	arguments.Form{Name: name, About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: slices.Concat(more, []arguments.Form{
+		acting("sync", []arguments.Flag{someFiles}),
+		acting("list", []arguments.Flag{asJSON}),
+		acting("export", []arguments.Flag{someFiles, inFolder}),
+		acting("delete", []arguments.Flag{someFiles}),
+	})}
+}
+
+func shelved(form arguments.Form, shelf notes.Shelf, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let use = match try read(form, call.Args, call) {
+	case Some as asked:
+		asked.Value
+	case None:
+		return
+	}
+	if len(use.Path) == 1 {
+		try printHelp(arguments.HelpText(form, use.Path), call)
+		return
+	}
+	let values = use.Values
+	let files = values.Texts("files")
+	let root = (try cliRoot()) + "/outputs"
+	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable needs notes.AppleScript | notes.Files | io.Stdout | go.Foreign {
+		match use.Path[1] {
+		case "sync":
+			try notes.Sync(shelf, files)
+		case "list":
+			notes.List(shelf, root, values.On("json"))
+		case "export":
+			try notes.Export(shelf, files, given(values, "folder"))
+		case "delete":
+			try notes.DeleteNotes(files)
+		case _:
+			try notes.Link(root, values.On("dry-run"))
+		}
+	})
+}

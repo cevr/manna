@@ -1,4 +1,64 @@
+import io
+import manna/arguments
+import manna/bible
 import manna/command
+import manna/frontmatter
+import manna/notes
+import manna/quotations
+import manna/writings
+import os
+import slices
 
 // `manna export`.
-let exportCommand = command.Command{Words: []string{"export"}, Answer: command.Unported}
+let exportCommand = command.Command{Words: []string{"export"}, Answer: command.Ported{Run: runExport}}
+
+let exportForm = acting("export", []arguments.Flag{
+	someFiles,
+	inFolder,
+	arguments.Flag{Name: "force-create", Kind: arguments.Switch, About: "Create a new note even if the file already has an apple_note_id in frontmatter"},
+	arguments.Flag{
+		Name:  "split",
+		Kind:  arguments.Switch,
+		About: "Export each top-level section as its own note, using the document title as the folder. Per-section note ids are tracked in frontmatter so re-exports update in place.",
+	},
+	dryRun,
+})
+
+func runExport(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let values = match try read(exportForm, call.Args, call) {
+	case Some as asked:
+		asked.Value.Values
+	case None:
+		return
+	}
+	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | os.Exit needs notes.AppleScript | notes.Files | io.Stdout | io.Stderr | os.Ambient | go.Foreign {
+		let files = values.Texts("files")
+		if len(files) == 0 {
+			notes.Fault("No files specified. Use --files or -f to specify files to export.")
+			return
+		}
+		let documents = try notes.Documents(files)
+		try refuseMisquoted(documents)
+		try notes.ExportAll(documents, notes.Asked{Folder: given(values, "folder"), Force: values.On("force-create"), Split: values.On("split"), Dry: values.On("dry-run")})
+	})
+}
+
+// refuseMisquoted checks every document before any is exported, so that a
+// refusal leaves Notes as it was. A document that quotes nothing opens no
+// store.
+func refuseMisquoted(documents []notes.Document) fails os.Exit needs os.Ambient | io.Stderr | go.Foreign {
+	let quoting = slices.Filter(documents, func(each notes.Document) bool needs go.Foreign { len(quotations.Citations(each.Text)) > 0 })
+	if len(quoting) == 0 { return }
+	let mut problems = []quotations.Problem{}
+	with context { bible.Corpus: try openBible(), writings.Library: try openWritings() } {
+		for each in quoting {
+			let report = quotations.Check(each.Path, each.Text) catch {
+			case writings.Unavailable as e:
+				return noWritings(e)
+			}
+			problems = slices.Concat(problems, report.Problems)
+		}
+	}
+	for problem in problems { notes.Fault(quotations.ProblemText(problem)) }
+	if len(problems) > 0 { return os.Exit{Code: 1, Message: "manna: Export refused: \(len(problems)) quotation problem(s). Fix them until `manna check` reports 0 problems."} }
+}
