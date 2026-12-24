@@ -41,6 +41,17 @@ describe('the pioneer line', () => {
     }),
   );
 
+  it.effect('a book added locally may be absent, but still needs its row', () =>
+    Effect.sync(() => {
+      const list = [row(1, 'DAR'), row(9, 'LOCAL', { local: true })];
+      expect(listCoverage(list, [{ id: 1, code: 'DAR' }])).toEqual({ unlisted: [], gone: [] });
+      expect(listCoverage([row(1, 'DAR')], [{ id: 9, code: 'LOCAL' }])).toEqual({
+        unlisted: [{ id: 9, code: 'LOCAL' }],
+        gone: [row(1, 'DAR')],
+      });
+    }),
+  );
+
   it.effect('dates an item from its ref code: a day where it gives one, a letter by its year', () =>
     Effect.sync(() => {
       expect(itemDate('RH July 16, 1915, par. 3')).toEqual(Option.some('1915-07-16'));

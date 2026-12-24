@@ -20055,6 +20055,20 @@
       "yearFrom": "none in the book",
       "yearBasis": "none",
       "evidence": "2ChS 11.2: \"Christian Service and Welfare Ministry have been treasured sources of wisdom on serving the hurt and destitute for decades. The Trustees of Ellen G. White’s literary estate have thought it best to pair these two excellent volumes under the \""
+    },
+    {
+      "id": 904289791,
+      "code": "BRHC89",
+      "title": "Bible Readings for the Home Circle",
+      "author": "Review and Herald (J. O. Corliss, ed.)",
+      "kind": "book",
+      "ruling": "kept",
+      "rule": "pioneer-era item (owner, q267)",
+      "year": 1889,
+      "yearFrom": "BRHC89 1.4: \"1889.\"; BRHC89 1.5: \"Copyrighted 1888, by Review and Herald. All rights reserved.\"",
+      "yearBasis": "imprint",
+      "evidence": "BRHC89 1.11: \"These readings have been contributed by a large number of Bible workers, … Prominent among these contributors is J. O. Corliss, who, assisted by others, carefully edited and revised the entire collection\"; published by the Review and Herald Publishing Co. (BRHC89 1.3); the owner ruled it in, 2026-12-23: \"In, by my ruling\" (q267)",
+      "local": true
     }
   ]
 }
