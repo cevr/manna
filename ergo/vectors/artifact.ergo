@@ -1,0 +1,182 @@
+// Package vectors finds the paragraphs whose vectors are nearest to a query's:
+// it reads vectors.bvi, one row of 256 signed bytes for each EGW paragraph, and
+// scans every row by its dot product. The file is mapped, so the rows are read
+// where the page cache holds them, and only the paragraphs' ids are copied.
+//
+// The artifact, its numbers little-endian:
+//
+//	magic          4 bytes  "BVI1"
+//	format major   2 bytes
+//	dimensions     2 bytes  256
+//	count          4 bytes  how many rows
+//	fingerprint    2 bytes  its length
+//	manifest       4 bytes  its length
+//	fingerprint             the model that made the rows
+//	manifest                JSON: each book's rows, and the paragraph of each row
+//	rows                    count times 256 signed bytes
+
+import fs
+import json
+import manna/javascript
+import maps
+import slices
+
+let magic = "BVI1"
+
+let formatMajor = 1
+
+// Dimensions is how many signed bytes a row and a query have.
+let Dimensions = 256
+
+let headerBytes = 18
+
+// Model is the fingerprint of the one model whose rows this package compares.
+let Model = "EmbeddingGemma-300M/sentence-embedding/retrieval/256d-mrl/int8-fixed"
+
+// Book is the rows of one book.
+type Book { Code string, Offset int, Count int }
+
+// Index is an artifact that was read and found whole. It holds the file mapped.
+type Index {
+	file       fs.Mapped,
+	rowsAt     int,
+	Books      []Book,
+	Paragraphs []string,
+} implements Closer
+
+// Close unmaps the file.
+func Close(index Index) {}
+
+// Count is how many rows the index has.
+func Count(index Index) int { len(index.Paragraphs) }
+
+// Malformed is a file that is not a whole artifact.
+type Malformed { Detail string }
+
+// OtherModel is an artifact whose rows another model made.
+type OtherModel { Found string }
+
+type bookWire { Code string "bookCode", Offset float64 "offset", Count float64 "count" }
+
+type manifestWire { Books []bookWire "books", Paragraphs []string "paragraphIds" }
+
+// Open maps the artifact at path and reads all of it but its rows.
+func Open(host fs.Host, path string) Index fails fs.NotFound | fs.Denied | fs.Failed | Malformed | OtherModel { try Read(try fs.MapFile(host, path)) }
+
+// Read is the index of a mapped artifact, which it closes when it refuses it.
+func Read(file own fs.Mapped) Index fails Malformed | OtherModel {
+	let head = read(file.Text()) catch {
+	case Malformed as e:
+		file.Close()
+		return e
+	case OtherModel as e:
+		file.Close()
+		return e
+	}
+	Index{file: file, rowsAt: head.rowsAt, Books: head.books, Paragraphs: head.paragraphs}
+}
+
+type contents { rowsAt int, books []Book, paragraphs []string }
+
+func read(text fs.Text) contents fails Malformed | OtherModel {
+	if len(text) < headerBytes { return Malformed{Detail: "shorter than the header"} }
+	let found = javascript.Decoded(fs.Clone(text[0:4]))
+	if found != magic { return Malformed{Detail: "magic " + javascript.Compact(found)} }
+	let major = number(text, 4, 2)
+	if major != formatMajor { return Malformed{Detail: "format major \(major)"} }
+	let dimensions = number(text, 6, 2)
+	if dimensions != Dimensions { return Malformed{Detail: "dimensions \(dimensions)"} }
+	let count = number(text, 8, 4)
+	let manifestAt = headerBytes + number(text, 12, 2)
+	let rowsAt = manifestAt + number(text, 14, 4)
+	let expected = rowsAt + count*Dimensions
+	if len(text) != expected { return Malformed{Detail: "length \(len(text)) bytes, \(expected) expected"} }
+	let model = javascript.Decoded(fs.Clone(text[headerBytes:manifestAt]))
+	if model != Model { return OtherModel{Found: model} }
+	let (books, paragraphs) = try manifest(javascript.Decoded(fs.Clone(text[manifestAt:rowsAt])))
+	try whole(books, paragraphs, count)
+	contents{rowsAt: rowsAt, books: books, paragraphs: paragraphs}
+}
+
+// number is the little-endian number of so many bytes at i.
+func number(text fs.Text, i int, bytes int) int {
+	let mut n = 0
+	for b in 0..bytes { n += int(text[i+b]) << (8 * b) }
+	n
+}
+
+func manifest(text string) ([]Book, []string) fails Malformed {
+	let none = Malformed{Detail: "manifest is not a VectorManifest"}
+	let form = json.Decode(json.Codec[manifestWire]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return none
+	}
+	let mut books = []Book{}
+	for book in form.Books {
+		if book.Code == "" || !counts(book.Offset) || !counts(book.Count) { return none }
+		books = books.Append(Book{Code: book.Code, Offset: int(book.Offset), Count: int(book.Count)})
+	}
+	for paragraph in form.Paragraphs {
+		if paragraph == "" { return none }
+	}
+	(books, form.Paragraphs)
+}
+
+// largest is Number.MAX_SAFE_INTEGER.
+let largest float64 = 9007199254740991
+
+// counts is whether n is a whole number that JavaScript holds exactly, 0 or
+// more.
+func counts(n float64) bool { n >= 0 && n <= largest && float64(int(n)) == n }
+
+// whole refuses a manifest that does not give each row one paragraph and one
+// book.
+func whole(books []Book, paragraphs []string, count int) fails Malformed {
+	if len(paragraphs) != count { fail Malformed{Detail: "manifest names \(len(paragraphs)) ids for \(count) vectors"} }
+	let again = repeated(paragraphs)
+	if again > 0 { fail Malformed{Detail: "manifest repeats ids: \(again) duplicates"} }
+	let mut cursor = 0
+	for book in slices.SortStableFunc(books, func(a Book, b Book) int { a.Offset - b.Offset }) {
+		if book.Offset != cursor {
+			let relation = if book.Offset > cursor { "gap" } else { "overlap" }
+			fail Malformed{Detail: "\(relation) at vector \(cursor): \(javascript.Compact(book.Code)) starts at \(book.Offset)"}
+		}
+		cursor += book.Count
+		if cursor > count { fail Malformed{Detail: "\(javascript.Compact(book.Code)) ends at \(cursor), past the \(count) vectors"} }
+	}
+	if cursor != count { fail Malformed{Detail: "books cover \(cursor) of \(count) vectors"} }
+}
+
+// repeated is how many of the texts an earlier one equals. It keeps a number
+// for each text, in a table with open addressing: a Map of a million texts
+// would take several times the memory.
+func repeated(texts []string) int {
+	let mut size = 2
+	for size < 2*len(texts) { size *= 2 }
+	let mut slots = slices.Repeat([]int32{-1}, size)
+	let mut again = 0
+	for i, text in texts {
+		let mut slot = int(maps.Hash(text) % uint64(size))
+		for slots[slot] >= 0 && texts[int(slots[slot])] != text { slot = (slot + 1) % size }
+		if slots[slot] >= 0 { again += 1 } else { slots[slot] = int32(i) }
+	}
+	again
+}
+
+// Encode is the artifact of these books, paragraphs and rows, the rows one
+// after another.
+func Encode(model string, books []Book, paragraphs []string, rows []byte) string {
+	let form = manifestWire{Books: slices.Transform(books, func(b Book) bookWire { bookWire{Code: b.Code, Offset: float64(b.Offset), Count: float64(b.Count)} }), Paragraphs: paragraphs}
+	let manifest = javascript.Compact(form)
+	let mut out = []byte{}.AppendString(magic)
+	out = numbered(numbered(numbered(out, formatMajor, 2), Dimensions, 2), len(paragraphs), 4)
+	out = numbered(numbered(out, len(model), 2), len(manifest), 4)
+	out.AppendString(model).AppendString(manifest).Text() + rows.Text()
+}
+
+// numbered is out with n after it, as number reads it.
+func numbered(out []byte, n int, bytes int) []byte {
+	let mut next = out
+	for b in 0..bytes { next = next.Append(byte((n >> (8 * b)) & 0xff)) }
+	next
+}

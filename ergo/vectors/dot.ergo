@@ -1,0 +1,54 @@
+import bits
+import fs
+
+// The dot product of a row and a query, in one register: std has no vector
+// instructions (GAPS.md). A signed byte r is read as r + 128, by turning its
+// high bit over, so it is never below 0. Bytes 4 apart then go into one word,
+// a + b<<32, and that word times q(b) + q(a)<<32 holds a*q(a) + b*q(b) in its
+// upper half. The sum of the 128 products holds the whole row's there, and the
+// lower halves' sum below it, both in two's complement: 128 products of 255 by
+// 128 stay far inside 32 bits.
+
+// words is how many products a row takes.
+let words = Dimensions / 2
+
+// key is a query made ready to be multiplied.
+type key { words []uint64, bias int }
+
+let lanes uint64 = 0x000000ff000000ff
+
+let highBits uint64 = 0x8080808080808080
+
+func keyOf(query []int8) key {
+	let mut out = []uint64{}
+	let mut bias = 0
+	for i in 0..Dimensions { bias += 128 * int(query[i]) }
+	for at in 0..Dimensions {
+		if at%8 < 4 { out = out.Append(bits.Unsigned64(int64(query[at+4]) + int64(query[at])<<32)) }
+	}
+	key{words: out, bias: bias}
+}
+
+// dot is the dot product of the row at i of text and the query of k.
+func dot(text fs.Text, i int, k key) int {
+	let row = text[i : i+Dimensions]
+	let query = k.words[0:words]
+	let mut sum uint64 = 0
+	for w in 0..Dimensions/8 {
+		let r = word(row[8*w:8*w+8]) ^ highBits
+		let q = query[4*w : 4*w+4]
+		sum += (r&lanes)*q[0] + ((r>>uint64(8))&lanes)*q[1] + ((r>>uint64(16))&lanes)*q[2] + ((r>>uint64(24))&lanes)*q[3]
+	}
+	upper(sum) - k.bias
+}
+
+// word is eight bytes as one little-endian word: one load.
+func word(t fs.Text) uint64 { uint64(t[0]) | uint64(t[1])<<uint64(8) | uint64(t[2])<<uint64(16) | uint64(t[3])<<uint64(24) | uint64(t[4])<<uint64(32) | uint64(t[5])<<uint64(40) | uint64(t[6])<<uint64(48) | uint64(t[7])<<uint64(56) }
+
+// upper is the upper half of a sum of two signed halves. A lower half below 0
+// took one from it.
+func upper(sum uint64) int {
+	let whole = int(bits.Signed64(sum))
+	let lower = whole & 0xffffffff
+	(whole >> 32) + (lower >> 31)
+}

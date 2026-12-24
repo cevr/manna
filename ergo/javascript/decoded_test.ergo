@@ -1,0 +1,24 @@
+import strings
+
+// broken is the text of these bytes.
+func broken(bytes []byte) string { bytes.Text() }
+
+// ABrokenPieceIsOneMark: the pieces of the Encoding Standard, as Bun gives them.
+test ABrokenPieceIsOneMark {
+	let mark = "\ufffd"
+	assert Decoded("a\u00e9\u2028\U0001f600") == "a\u00e9\u2028\U0001f600"
+	assert Decoded("\ufeff\ufeffa") == "\ufeffa"
+	assert Decoded(broken([]byte{0xe2, 0x82, 0x41})) == mark+"A"
+	assert Decoded(broken([]byte{0xf0, 0x9f, 0x98})) == mark
+	assert Decoded(broken([]byte{0xed, 0xa0, 0x80})) == mark+mark+mark
+	assert Decoded(broken([]byte{0xc0, 0xaf})) == mark+mark
+	assert Decoded(broken([]byte{0xf4, 0x90, 0x80, 0x80})) == mark+mark+mark+mark
+}
+
+// UTF8IsLeftAsItIs: a text with no mark at its start is read as it is, and so
+// is the text before and after a byte that is never UTF-8.
+law UTF8IsLeftAsItIs(a string, b string) {
+	let before = strings.ToValidUTF8(strings.ReplaceAll(a, "\ufeff", ""), "")
+	let after = strings.ToValidUTF8(b, "")
+	Decoded(before) == before && Decoded(before+broken([]byte{0xff})+after) == before+"\ufffd"+after
+}
