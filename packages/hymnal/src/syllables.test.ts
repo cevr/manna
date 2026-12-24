@@ -165,13 +165,16 @@ describe('Syllables.endsOnAmen', () => {
   it.effect('reads an Amen whole or broken for singing, and no other word', () =>
     Effect.sync(() => {
       const ends = (text: string) => Syllables.endsOnAmen(text.split(' / '));
-      for (const text of ['Amen.', 'AMEN!”', 'A-men.', 'A - men.', 'A–men!', 'A / men.', 'Ah-men.'])
+      for (const text of ['Amen.', 'AMEN!”', 'A-men.', 'A - men.', 'A–men!', 'Ah-men.'])
         expect([text, ends(`Praise Him. ${text}`)]).toEqual([text, true]);
       for (const text of [
         'Carmen.',
         'women.',
         'Ah, men.',
         'ah men',
+        'A men.',
+        'Praise a men.',
+        'A / men.',
         'a. Men',
         "a men's",
         'Amen to Him.',

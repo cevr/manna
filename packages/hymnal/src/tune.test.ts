@@ -285,7 +285,6 @@ describe('Tune.check', () => {
         ['Praise Him. A–men!'],
         ['Praise Him. (A-men.)'],
         ['A-men, A-men.'],
-        ['Praise Him. A', 'men.'],
         ['Praise Him. Ah-men.'],
       ])
         expect(yield* reasonOf(sings(...lines)), lines.join(' / ')).toBe('the words sing the Amen');
@@ -293,6 +292,8 @@ describe('Tune.check', () => {
       yield* sings('Carmen.');
       yield* sings('stamen');
       yield* sings("a men's");
+      yield* sings('Praise Him. A men.');
+      yield* sings('Praise Him. A', 'men.');
     }),
   );
 });
