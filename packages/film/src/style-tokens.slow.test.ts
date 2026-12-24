@@ -58,12 +58,11 @@ const cssSetting = (name: string) => `${name}(?:['"\`]?\\s*:|['"\`]\\s*\\]\\s*=)
 const NOT_TOKEN = `(?!\\s*['"\`]?\\s*(?:var\\(|inherit))`;
 
 /**
- * A value that names a typeface, from where its text begins: a family list
- * with a capitalised name (`Geist Mono`) or a CSS generic
- * (`inter, sans-serif`) in it. A constant named `…_FAMILY` may hold a family
- * of something else (switches, films), whose text names neither.
+ * A value that names no typeface, from where its text begins: one word ending
+ * in a hyphen, the start of longer words (`remote-debugging-`, a family of
+ * switches). Any other word may be a typeface's name, `inter` as `Inter`.
  */
-const FAMILY_LIST = `(?:[^'"\`]*,)?\\s*['"]?(?:[A-Z]|(?:serif|sans-serif|monospace|cursive|fantasy|math|emoji|system-ui|-apple-system|ui-[a-z-]+)\\s*['"\`,])`;
+const NOT_PREFIX = `(?![\\w-]*-['"\`])`;
 
 /** What a line may not hold: each with the reason a reader gets, and any file it spares. */
 const RULES: ReadonlyArray<{
@@ -112,12 +111,9 @@ const RULES: ReadonlyArray<{
   },
   {
     why: 'a font family',
-    pattern: new RegExp(`${setting('(?:family|Family|FONT_FAMILY)')}\\s*['"\`]${NOT_TOKEN}`),
-    spares: [FACE],
-  },
-  {
-    why: 'a font family',
-    pattern: new RegExp(`${setting('FAMILY')}\\s*['"\`]${FAMILY_LIST}`),
+    pattern: new RegExp(
+      `${setting('(?:family|Family|FAMILY)')}\\s*['"\`]${NOT_TOKEN}${NOT_PREFIX}`,
+    ),
     spares: [FACE],
   },
   { why: 'a font family', pattern: /new FontFace\(\s*['"`]/ },
@@ -240,6 +236,7 @@ describe('the studio reads its look only through its tokens', () => {
         'el.style[`backgroundColor`] = `black`;',
         "const WORDS_FAMILY = 'Geist';",
         "const TITLE_FAMILY = 'Inter';",
+        "const TITLE_FAMILY = 'inter';",
         "const TITLE_FAMILY = 'inter, sans-serif';",
         'const TITLE_FAMILY = \'"Geist Mono", monospace\';',
         "const TITLE_FAMILY = 'monospace';",
