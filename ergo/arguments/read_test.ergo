@@ -1,9 +1,9 @@
 let words = Form{
-	Name: "webster", About: "", Arguments: []Argument{Argument{Name: "word", Kind: Text, Count: Maybe}},
-	Flags: []Flag{Flag{Name: "json", Kind: Switch, About: ""}},
+	Name:     "webster", About: "", Arguments: []Argument{Argument{Name: "word", Kind: Text, Count: Maybe}},
+	Flags:    []Flag{Flag{Name: "json", Kind: Switch, About: ""}},
 	Commands: []Form{Form{
-		Name: "search", About: "", Arguments: []Argument{Argument{Name: "words", Kind: Text, Count: Many}},
-		Flags: []Flag{Flag{Name: "limit", Kind: Whole, About: ""}, Flag{Name: "json", Kind: Switch, About: ""}},
+		Name:     "search", About: "", Arguments: []Argument{Argument{Name: "words", Kind: Text, Count: Many}},
+		Flags:    []Flag{Flag{Name: "limit", Kind: Whole, About: ""}, Flag{Name: "json", Kind: Switch, About: ""}},
 		Commands: []Form{},
 	}},
 }

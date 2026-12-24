@@ -14,7 +14,7 @@ import strings
 // writes beside it is read as a copy, for SQLite would write to the original.
 func Installed(path string) Option[content.Installed] needs os.Ambient | go.Foreign {
 	let files = fs.NewHost()
-	let log = files.Stat(path+"-wal") catch {
+	let log = files.Stat(path + "-wal") catch {
 	case fs.NotFound, fs.Denied, fs.Failed:
 		return readFrom(path, false)
 	}

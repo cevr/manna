@@ -73,10 +73,10 @@ func entryJSON(e Entry) json.Value {
 	})
 }
 
-func object(members []json.Member) json.Value { json.Object{Members: members} }
+func object(members []json.Member) json.Value         { json.Object{Members: members} }
 func member(key string, value json.Value) json.Member { json.Member{Key: key, Value: value} }
-func text(s string) json.Value { json.Str{Value: s} }
-func number(n int) json.Value { json.IntNumber(int64(n)) }
+func text(s string) json.Value                        { json.Str{Value: s} }
+func number(n int) json.Value                         { json.IntNumber(int64(n)) }
 
 // optionText and optionNumber are an Effect Option in JSON.
 func optionText(value Option[string]) json.Value {
@@ -98,4 +98,4 @@ func optionNumber(value Option[int]) json.Value {
 }
 
 func some(value json.Value) json.Value { object([]json.Member{member("_id", text("Option")), member("_tag", text("Some")), member("value", value)}) }
-func none() json.Value { object([]json.Member{member("_id", text("Option")), member("_tag", text("None"))}) }
+func none() json.Value                 { object([]json.Member{member("_id", text("Option")), member("_tag", text("None"))}) }

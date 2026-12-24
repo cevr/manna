@@ -15,7 +15,7 @@ func form(command string) arguments.Form {
 		Name:      command,
 		About:     "",
 		Arguments: []arguments.Argument{arguments.Argument{Name: "query", Kind: arguments.Text, Count: arguments.Any}},
-		Flags: []arguments.Flag{
+		Flags:     []arguments.Flag{
 			arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output JSON instead of formatted text"},
 			arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Max results for search/list output"},
 		},

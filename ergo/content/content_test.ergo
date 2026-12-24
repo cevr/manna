@@ -34,9 +34,9 @@ type pages { all []page } implements Web
 
 func Get(p pages, address string, most int) Page fails Unreachable {
 	for each in p.all {
-		if each.Address != address && each.Address != address + "/" { continue }
+		if each.Address != address && each.Address != address+"/" { continue }
 		return Page{
-			Status: each.Status,
+			Status:   each.Status,
 			Location: match each.Location {
 			case json.Present as location:
 				Some[string]{Value: location.Value}

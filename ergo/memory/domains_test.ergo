@@ -82,6 +82,8 @@ func namesOf(query string, letter string) []string needs topics.Catalog {
 	for each in topics.List(query, letter) catch {
 	case topics.Unavailable:
 		return names
-	} { names = names.Append(each.Name) }
+	} {
+		names = names.Append(each.Name)
+	}
 	names
 }

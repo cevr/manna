@@ -16,7 +16,7 @@ let websterForm = arguments.Form{
 	About:     "Look up Webster 1828 words or search their definitions",
 	Arguments: []arguments.Argument{arguments.Argument{Name: "word", Kind: arguments.Text, Count: arguments.Maybe}},
 	Flags:     []arguments.Flag{entriesJSON},
-	Commands: []arguments.Form{arguments.Form{
+	Commands:  []arguments.Form{arguments.Form{
 		Name:      "search",
 		About:     "Search Webster 1828 definitions for all supplied words",
 		Arguments: []arguments.Argument{arguments.Argument{Name: "words", Kind: arguments.Text, Count: arguments.Many}},

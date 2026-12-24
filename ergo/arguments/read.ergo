@@ -226,4 +226,3 @@ func quotedLiterals() string {
 	}
 	strings.Join(quoted, " | ")
 }
-

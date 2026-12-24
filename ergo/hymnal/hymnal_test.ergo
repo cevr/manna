@@ -25,5 +25,5 @@ test AFirstLineSkipsTheRefrain {
 	assert firstLine([]Verse{Verse{ID: -1, Text: "Refrain"}}) == "Refrain"
 	assert firstLine([]Verse{}) == ""
 	assert firstLine([]Verse{Verse{ID: 0, Text: strings.Repeat("a", 60)}}) == strings.Repeat("a", 60)
-	assert firstLine([]Verse{Verse{ID: 0, Text: strings.Repeat("a", 61)}}) == strings.Repeat("a", 60) + "..."
+	assert firstLine([]Verse{Verse{ID: 0, Text: strings.Repeat("a", 61)}}) == strings.Repeat("a", 60)+"..."
 }
