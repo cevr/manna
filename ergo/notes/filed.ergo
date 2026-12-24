@@ -1,6 +1,7 @@
 import io
 import manna/frontmatter
 import manna/javascript
+import signal
 import slices
 import strconv
 import strings
@@ -81,8 +82,9 @@ func decoded(path string) string fails Lost needs Files { javascript.Decoded(try
 
 // Export makes a note of each file that names none, and writes the note's id
 // in the file.
-func Export(shelf Shelf, paths []string, folder Option[string]) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+func Export(shelf Shelf, paths []string, folder Option[string]) fails Refused | Lost | frontmatter.Unreadable | signal.Stopped needs AppleScript | Files | Turns | io.Stdout {
 	for path in paths {
+		try Turns.Next()
 		let text = try decoded(path)
 		let d = try frontmatter.Read(text)
 		if idIn(d) != None {
@@ -100,8 +102,9 @@ func filed(path string, text string, content string, folder string) string fails
 }
 
 // Sync puts each file in its note, and makes a note for a file that names none.
-func Sync(shelf Shelf, paths []string) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+func Sync(shelf Shelf, paths []string) fails Refused | Lost | frontmatter.Unreadable | signal.Stopped needs AppleScript | Files | Turns | io.Stdout {
 	for path in paths {
+		try Turns.Next()
 		let text = try decoded(path)
 		let d = try frontmatter.Read(text)
 		match idIn(d) {
@@ -115,8 +118,9 @@ func Sync(shelf Shelf, paths []string) fails Refused | Lost | frontmatter.Unread
 }
 
 // DeleteNotes deletes the note of each file, and the id in the file.
-func DeleteNotes(paths []string) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+func DeleteNotes(paths []string) fails Refused | Lost | frontmatter.Unreadable | signal.Stopped needs AppleScript | Files | Turns | io.Stdout {
 	for path in paths {
+		try Turns.Next()
 		let text = try decoded(path)
 		match idIn(try frontmatter.Read(text)) {
 		case Some as note:
@@ -130,7 +134,7 @@ func DeleteNotes(paths []string) fails Refused | Lost | frontmatter.Unreadable n
 }
 
 // Link finds the note of each message that names none, by its title.
-func Link(root string, dry bool) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+func Link(root string, dry bool) fails Refused | Lost | frontmatter.Unreadable | signal.Stopped needs AppleScript | Files | Turns | io.Stdout {
 	let shelf = Messages()
 	let names = documents(shelf, root)
 	if len(names) == 0 {
@@ -142,6 +146,7 @@ func Link(root string, dry bool) fails Refused | Lost | frontmatter.Unreadable n
 	let mut skipped = 0
 	let mut missing = 0
 	for name in names {
+		try Turns.Next()
 		let path = root + "/" + shelf.Folder + "/" + name
 		let text = try decoded(path)
 		let d = try frontmatter.Read(text)

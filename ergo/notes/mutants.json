@@ -1,6 +1,13 @@
 {
   "mutants": [
     {
+      "name": "a-stop-does-not-wait",
+      "file": "turn.ergo",
+      "from": "\tt.begun.Set(true)",
+      "to": "\tt.begun.Set(false)",
+      "killers": ["AStopWaitsForTheDocument"]
+    },
+    {
       "name": "a-failed-script-is-a-note",
       "file": "script.ergo",
       "from": "if result.Status != 0 {",

@@ -7,6 +7,7 @@ import manna/notes
 import manna/quotations
 import manna/writings
 import os
+import signal
 import slices
 
 // `manna export`.
@@ -31,7 +32,7 @@ func runExport(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | 
 	case None:
 		return
 	}
-	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | os.Exit needs notes.AppleScript | notes.Files | io.Stdout | io.Stderr | os.Ambient | go.Foreign {
+	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped | os.Exit needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | io.Stderr | os.Ambient | go.Foreign {
 		let files = values.Texts("files")
 		if len(files) == 0 {
 			notes.Fault("No files specified. Use --files or -f to specify files to export.")

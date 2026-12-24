@@ -1,6 +1,9 @@
 // manna is the Bible study CLI. Each command is answered here once it is
 // ported and by the TypeScript binary beside this one until then.
 
+import go gos os
+import go os/signal
+import go syscall
 import io
 import manna/command
 import manna/typescript
@@ -12,6 +15,7 @@ let overview = embedded[string]("overview.txt")
 let usage = embedded[string]("usage.txt")
 
 func main() fails os.Exit needs os.Ambient | go.Foreign {
+	signal.Ignore([]gos.Signal{syscall.SIGPIPE})
 	let line = os.NewHost().Args()
 	with context { command.Original: typescript.Beside() } {
 		match command.RouteOf(line, commands) {

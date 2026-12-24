@@ -6,11 +6,17 @@
 - Ergo: `manna: osascript ended with status 1: …`, status 1, and the file does not change.
 - Guard: `AScriptThatEndsBadlyHasFailed`.
 
-## A write that stops in the middle
+## A run that is asked to stop
 
-- TypeScript: the file is emptied and written over, so a write that stops leaves part of it. With `ulimit -f 100`, `studies export` of a file of 260 004 bytes left 102 400.
-- Ergo: a new file takes the old one's place, so the old text stays whole. The same command left 260 004 bytes, and status 1. The file has a new inode: a second hard link keeps the old text. In a folder that takes no new file, the file is written over as in TypeScript.
-- Guard: the sessions of `parity/notes-shelf.ts` compare names, modes and bytes, with a read-only folder, a link and files of modes 600, 755 and 444.
+- TypeScript: an interrupt ends it at once, and ends `osascript` too. A note that Notes made by then is in no file.
+- Ergo: with SIGINT, SIGTERM or SIGHUP the run ends the document that it is at, says so on stderr, saves the note's id and ends with status 128 and the signal's number. Before its first document, or asked a second time, it ends at once and ends `osascript` too.
+- Guard: `AStopWaitsForTheDocument`; law `interrupted` of `parity/writers-disk.ts`.
+
+## A run that is killed after the note is made
+
+- Both: the file is written over in place, at once after Notes gave the id. No program can close the time between: the note is in Notes, and a process killed then (SIGKILL, a power cut) leaves no id in the file. The next run of the same command makes a second note, and saves that one's id; the first stays in Notes with no file, to be deleted by hand. With `--split` this holds for the notes of all sections, whose ids are written together.
+- Ergo: the time is shorter: about 2.3 ms against 4.9 ms for a document of 450 KB, most of it `osascript` ending. `osascript` outlives a program that is killed, in both, so a kill while it runs can leave a note too. A kill between the emptying of the file and its one write, microseconds, leaves the file empty, in both.
+- Guard: laws `window` and `interrupted` of `parity/writers-disk.ts`, which count both programs and compare what the next run leaves.
 
 ## A failure's words
 

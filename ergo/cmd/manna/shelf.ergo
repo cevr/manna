@@ -4,6 +4,7 @@ import manna/command
 import manna/frontmatter
 import manna/notes
 import os
+import signal
 import slices
 
 // shelfForm is the form of the command for a kind of document, with what it has
@@ -31,7 +32,7 @@ func shelved(form arguments.Form, shelf notes.Shelf, call command.Call) fails os
 	let values = use.Values
 	let files = values.Texts("files")
 	let root = (try cliRoot()) + "/outputs"
-	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable needs notes.AppleScript | notes.Files | io.Stdout | go.Foreign {
+	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | go.Foreign {
 		match use.Path[1] {
 		case "sync":
 			try notes.Sync(shelf, files)

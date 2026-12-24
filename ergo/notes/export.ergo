@@ -1,5 +1,7 @@
 import io
 import manna/frontmatter
+import signal
+import slices
 
 // Asked is what an export was asked: the folder in Notes, whether to make new
 // notes for files that have one, a note for each section, and no change at all.
@@ -17,7 +19,7 @@ func Documents(paths []string) []Document fails Lost needs Files {
 
 // ExportAll writes each document to its note, or to a new one, whose id it then
 // writes in the file.
-func ExportAll(documents []Document, ask Asked) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+func ExportAll(documents []Document, ask Asked) fails Refused | Lost | frontmatter.Unreadable | signal.Stopped needs AppleScript | Files | Turns | io.Stdout {
 	let named = match ask.Folder {
 	case Some as folder:
 		" (folder: " + folder.Value + ")"
@@ -25,7 +27,10 @@ func ExportAll(documents []Document, ask Asked) fails Refused | Lost | frontmatt
 		""
 	}
 	Info((if ask.Dry { "[dry-run] Would export" } else { "Exporting" }) + " \(len(documents)) file(s) to Apple Notes" + (if ask.Split { " (split per section)" } else { "" }) + named + "...")
-	for each in documents { if ask.Split { try exportSections(each, ask) } else { try exportWhole(each, ask) } }
+	for each in documents {
+		try Turns.Next()
+		if ask.Split { try exportSections(each, ask) } else { try exportWhole(each, ask) }
+	}
 	Info(if ask.Dry { "[dry-run] No changes made. \(len(documents)) file(s) previewed." } else { "Successfully exported \(len(documents)) file(s) to Apple Notes." })
 }
 
@@ -80,25 +85,37 @@ func exportSections(document Document, ask Asked) fails Refused | Lost | frontma
 	let folder = ask.Folder.GetOr(sections.Title)
 	let known = if ask.Force { []frontmatter.Entry{} } else { d.Texts("apple_note_split").GetOr([]frontmatter.Entry{}) }
 	Info("  " + (if ask.Dry { "[dry-run] Would split" } else { "Splitting" }) + " \"" + document.Path + "\" → \(len(sections.Parts)) note(s) in folder \"" + folder + "\"...")
+	// Every script is ready before the first note, whose id waits for the last.
+	let steps = slices.Transform(sections.Parts, func(section Section) step { stepOf(section, known, folder, ask.Dry) })
 	let mut ids = []frontmatter.Entry{}
-	for section in sections.Parts {
-		let mut note = ""
-		for each in known { if each.Name == section.Slug { note = each.Text } }
+	for each in steps {
+		let section = each.Section
+		let mut note = each.Note
 		if ask.Dry {
 			Info("    Would " + (if note == "" { "create: " + section.Title } else { "update: " + section.Title + " → " + note }))
 			continue
 		}
-		let title = Some[string]{Value: section.Title}
 		if note == "" {
-			note = (try Create(Promoted(section), title, Some[string]{Value: folder})).Note
+			note = (try create(section.Title, each.Script, Some[string]{Value: folder})).Note
 			Info("    Created: " + section.Title + " → " + note)
 		} else {
-			let _ = try Update(note, Promoted(section), title)
+			try update(note, section.Title, each.Script)
 			Info("    Updated: " + section.Title + " → " + note)
 		}
 		ids = ids.Append(frontmatter.Entry{Name: section.Slug, Text: note})
 	}
 	if !ask.Dry { try Files.Write(document.Path, try frontmatter.UpdatedTexts(document.Text, "apple_note_split", ids)) }
+}
+
+// step is a section, its note when it has one, and the script that writes it.
+type step { Section Section, Note string, Script string }
+
+func stepOf(section Section, known []frontmatter.Entry, folder string, dry bool) step {
+	let mut note = ""
+	for each in known { if each.Name == section.Slug { note = each.Text } }
+	if dry { return step{Section: section, Note: note, Script: ""} }
+	let body = Body(Promoted(section))
+	step{Section: section, Note: note, Script: if note == "" { creating(section.Title, body, Some[string]{Value: folder}) } else { updating(note, section.Title, body) }}
 }
 
 // ExportFile puts a file as it is, its front matter too, in a note, or makes

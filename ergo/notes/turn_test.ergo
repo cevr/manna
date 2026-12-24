@@ -1,0 +1,20 @@
+import signal
+
+func ended(t Turn) bool {
+	t.Next() catch {
+	case signal.Stopped:
+		return true
+	}
+	false
+}
+
+// AStopWaitsForTheDocument: a stop before the first document ends the run at
+// once, and one within a document only keeps the next from being begun.
+test AStopWaitsForTheDocument {
+	let idle = NewTurn()
+	assert !idle.Ask(signal.Interrupt)
+	let busy = NewTurn()
+	assert !ended(busy)
+	assert busy.Ask(signal.Terminate)
+	assert ended(busy)
+}

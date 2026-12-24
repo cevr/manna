@@ -8,9 +8,14 @@ type Made { Title string, Note string }
 // Create makes a note of Markdown, in the folder named or in the one that Notes
 // opens with. With no title given, the Markdown's first heading is the title.
 func Create(markdown string, title Option[string], folder Option[string]) Made fails Refused needs AppleScript | io.Stdout {
+	let named = heading(markdown, title)
+	try create(named, creating(named, Body(markdown), folder), folder)
+}
+
+// create runs the script that makes a note of that title.
+func create(named string, script string, folder Option[string]) Made fails Refused needs AppleScript | io.Stdout {
 	Info("🔄 Converting Markdown to HTML...")
-	let named = titled(markdown, title)
-	let script = creating(named, Body(markdown), folder)
+	Info("ℹ️  Using note title: \"" + named + "\"")
 	Info("🔨 Constructing AppleScript command for default location...")
 	let where = match folder {
 	case Some as f:
@@ -25,24 +30,25 @@ func Create(markdown string, title Option[string], folder Option[string]) Made f
 	Made{Title: named, Note: javascript.Trim(answer)}
 }
 
-func titled(markdown string, title Option[string]) string needs io.Stdout {
-	let named = title.GetOr(Title(markdown).GetOr("Untitled Note"))
-	Info("ℹ️  Using note title: \"" + named + "\"")
-	named
-}
+func heading(markdown string, title Option[string]) string { title.GetOr(Title(markdown).GetOr("Untitled Note")) }
 
 // Update puts Markdown in the place of a note's title and body, and gives the
 // title.
 func Update(note string, markdown string, title Option[string]) string fails Refused needs AppleScript | io.Stdout {
+	let named = heading(markdown, title)
+	try update(note, named, updating(note, named, Body(markdown)))
+	named
+}
+
+// update runs the script that gives a note that title and its body.
+func update(note string, named string, script string) fails Refused needs AppleScript | io.Stdout {
 	Info("🔄 Converting Markdown to HTML for update...")
-	let named = titled(markdown, title)
-	let script = updating(note, named, Body(markdown))
+	Info("ℹ️  Using note title: \"" + named + "\"")
 	Info("🔨 Constructing AppleScript command to update note ID: " + note + "...")
 	Info("🚀 Executing AppleScript to update note...")
 	let answer = try AppleScript.Run(script)
 	if strings.HasPrefix(answer, "Error:") { return Refused{Reason: "Failed to update note: " + javascript.Trim(answer)} }
 	Info("✅ Success! Note \"" + named + "\" updated in Apple Notes.")
-	named
 }
 
 // Move puts a note in a folder, which is made when there is none of its name.
