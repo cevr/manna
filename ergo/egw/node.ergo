@@ -1,0 +1,130 @@
+// Package egw is what the EGW writings are read as: the text of a paragraph
+// (Node, from the inline HTML the API sends), a reference code (ParseRef),
+// and the API's records.
+
+import json
+import manna/javascript
+import manna/tagsoup
+import strconv
+import strings
+
+// Node is one piece of a paragraph. An element with no meaning here is
+// Unknown, with its tag and class, so that no text is lost.
+type Node = Text{Text string} | LineBreak{} | PageBreak{Page float64} | Emphasis{Children []Node} | Comment{Children []Node} | ScriptureRef{Title string, DataLink string, Children []Node} | BookRef{Title string, DataLink string, Children []Node} | Unknown{Tag string, ClassName string, Children []Node}
+
+// ParseContent reads a paragraph's HTML. HTML comments and declarations are
+// dropped.
+func ParseContent(html string) []Node {
+	let mut reader = tagsoup.NewReader(html)
+	content(&reader)
+}
+
+// content reads nodes up to the end of the element the reader is in.
+func content(reader mut tagsoup.Reader) []Node {
+	let mut nodes = []Node{}
+	let mut text = []byte{}
+	for {
+		match reader.Next() {
+		case tagsoup.Text as t:
+			text = text.AppendString(t.Text)
+		case tagsoup.Open as o:
+			nodes = withText(nodes, text)
+			text = []byte{}
+			nodes = nodes.Append(if o.Name == "br" { LineBreak } else { element(o, content(reader)) })
+		case tagsoup.Close as c:
+			if c.Name != "br" { break }
+		case tagsoup.End:
+			break
+		case tagsoup.Comment, tagsoup.Doctype:
+		}
+	}
+	withText(nodes, text)
+}
+
+// withText is nodes with the text gathered since the last one.
+func withText(nodes []Node, text []byte) []Node { if len(text) == 0 { nodes } else { nodes.Append(Text{Text: text.Text()}) } }
+
+func element(o tagsoup.Open, children []Node) Node {
+	let class = attribute(o, "class")
+	if o.Name == "em" { return Emphasis{Children: children} }
+	if o.Name != "span" { return Unknown{Tag: o.Name, ClassName: class, Children: children} }
+	let classes = javascript.Words(class)
+	if has(classes, "page-break") {
+		PageBreak{Page: pageOf(attribute(o, "data-page"))}
+	} else if has(classes, "egwlink_bible") {
+		ScriptureRef{Title: attribute(o, "title"), DataLink: attribute(o, "data-link"), Children: children}
+	} else if has(classes, "egwlink_book") {
+		BookRef{Title: attribute(o, "title"), DataLink: attribute(o, "data-link"), Children: children}
+	} else if has(classes, "non-egw-comment") {
+		Comment{Children: children}
+	} else {
+		Unknown{Tag: "span", ClassName: class, Children: children}
+	}
+}
+
+func attribute(o tagsoup.Open, name string) string {
+	match tagsoup.Attribute(o.Attrs, name) {
+	case Some as v:
+		v.Value
+	case None:
+		""
+	}
+}
+
+func has(classes []string, class string) bool {
+	for c in classes {
+		if c == class { return true }
+	}
+	false
+}
+
+// pageOf is the number a text starts with, as JavaScript's parseInt reads it,
+// or 0 for none and for one too great.
+func pageOf(text string) float64 {
+	let t = javascript.Trim(text)
+	let from = if strings.HasPrefix(t, "-") || strings.HasPrefix(t, "+") { 1 } else { 0 }
+	let mut to = from
+	for to < len(t) && t[to] >= '0' && t[to] <= '9' { to += 1 }
+	let n = strconv.ParseFloat(strings.Slice(t, from, to)) catch {
+	case _:
+		return 0.0
+	}
+	if n == 0.0 { return 0.0 }
+	if strings.HasPrefix(t, "-") { -n } else { n }
+}
+
+// PlainText is the text of nodes on one line: a line break is a space and a
+// page break its number.
+func PlainText(nodes []Node) string {
+	let mut out = strings.NewBuilder()
+	writePlain(nodes, &out)
+	out.String()
+}
+
+func writePlain(nodes []Node, out mut strings.Builder) {
+	for node in nodes {
+		match node {
+		case Text as t:
+			out.WriteString(t.Text)
+		case LineBreak:
+			out.WriteByte(' ')
+		case PageBreak as p:
+			out.WriteString(json.Encode(json.Codec[float64]{MaxBytes: 0, MaxDepth: 0}, p.Page))
+		case Emphasis as e:
+			writePlain(e.Children, out)
+		case Comment as c:
+			writePlain(c.Children, out)
+		case ScriptureRef as s:
+			writePlain(s.Children, out)
+		case BookRef as b:
+			writePlain(b.Children, out)
+		case Unknown as u:
+			writePlain(u.Children, out)
+		}
+	}
+}
+
+let stored = json.Codec[[]Node]{MaxBytes: 0, MaxDepth: 0}
+
+// NodesJSON is nodes as the store holds them, the text of JSON.stringify.
+func NodesJSON(nodes []Node) string { javascript.Stringified(json.Encode(stored, nodes)) }

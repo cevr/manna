@@ -1,0 +1,102 @@
+// Package javascript is JavaScript's reading of text where Go's differs: its
+// white space, its lower case, and JSON.stringify's escapes.
+
+import strings
+import utf8
+
+// Space is JavaScript's \s: its white space and line terminators.
+func Space(r rune) bool {
+	if r < 128 { return r == ' ' || (r >= '\t' && r <= '\r') }
+	r == '\u00a0' || r == '\u1680' || (r >= '\u2000' && r <= '\u200a') || r == '\u2028' || r == '\u2029' || r == '\u202f' || r == '\u205f' || r == '\u3000' || r == '\ufeff'
+}
+
+// Trim is s as String.prototype.trim gives it.
+func Trim(s string) string { strings.TrimFunc(s, Space) }
+
+// Words is s cut as s.split(/\s+/) cuts it, without the empty parts.
+func Words(s string) []string { strings.FieldsFunc(s, Space) }
+
+// Lower is s as String.prototype.toLowerCase gives it. It differs from Go's
+// in two letters: U+0130 is "i" and U+0307, and a sigma that ends a word is
+// U+03C2.
+func Lower(s string) string {
+	if ascii(s) { return strings.ToLower(s) }
+	let mut out = strings.NewBuilder()
+	let mut inWord = false
+	for i, r in s {
+		if r == '\u0130' {
+			out.WriteString("i\u0307")
+		} else if r == '\u03a3' && inWord && !startsCased(strings.Slice(s, i+2, len(s))) {
+			out.WriteString("\u03c2")
+		} else {
+			out.WriteString(strings.ToLower(utf8.RuneText(r)))
+		}
+		if !ignorable(r) { inWord = cased(r) }
+	}
+	out.String()
+}
+
+func ascii(s string) bool {
+	for i in 0..len(s) {
+		if s[i] >= 128 { return false }
+	}
+	true
+}
+
+// startsCased tells whether the first rune of s that is not passed over is a
+// letter with a case.
+func startsCased(s string) bool {
+	for r in s {
+		if !ignorable(r) { return cased(r) }
+	}
+	false
+}
+
+func cased(r rune) bool {
+	let s = utf8.RuneText(r)
+	strings.ToLower(s) != s || strings.ToUpper(s) != s
+}
+
+// ignorable is a rune Unicode's final sigma rule passes over: marks and the
+// punctuation that stands inside words.
+func ignorable(r rune) bool {
+	r == '\'' || r == '.' || r == ':' || r == '^' || r == '`' || r == '\u00a8' || r == '\u00ad' || r == '\u00b7' || (r >= '\u0300' && r <= '\u036f') || r == '\u2019' || (r >= '\u200b' && r <= '\u200f')
+}
+
+// Stringified is JSON as std json writes it, with the four escapes that
+// JSON.stringify writes otherwise put in its form (GAPS.md, row 7).
+func Stringified(json string) string {
+	if !strings.Contains(json, "\\u") { return json }
+	let mut out = strings.NewBuilder()
+	let mut from = 0
+	let mut i = 0
+	for i < len(json) {
+		if json[i] != '\\' {
+			i += 1
+		} else if json[i+1] != 'u' {
+			i += 2
+		} else {
+			out.WriteString(strings.Slice(json, from, i))
+			out.WriteString(escape(strings.Slice(json, i, i+6)))
+			i += 6
+			from = i
+		}
+	}
+	out.WriteString(strings.Slice(json, from, len(json)))
+	out.String()
+}
+
+func escape(written string) string {
+	match written {
+	case "\\u0008":
+		"\\b"
+	case "\\u000c":
+		"\\f"
+	case "\\u2028":
+		"\u2028"
+	case "\\u2029":
+		"\u2029"
+	case _:
+		written
+	}
+}

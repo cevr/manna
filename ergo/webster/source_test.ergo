@@ -1,0 +1,12 @@
+// CitationsAreThoseOfTheScan: a corrected citation stands in its own entry
+// only.
+test CitationsAreThoseOfTheScan {
+	assert Definition(" Prevent ", "<p>Mine eyes prevent. Psalms 119:148.</p>") == "Mine eyes prevent. Psalms 119."
+	assert Definition("eye", "<p>Mine eyes prevent. Psalms 119:148.</p>") == "Mine eyes prevent. Psalms 119:148."
+}
+
+// BlocksArePartedByAnEmptyLine: the tags leave paragraphs, a script leaves
+// nothing, and a reference that is white space is a space of its own.
+test BlocksArePartedByAnEmptyLine {
+	assert Definition("a", "<p>one\n  two<br>three</p><script>x</script><div>four &nbsp;five") == "one two\n\nthree\n\nfour  five"
+}
