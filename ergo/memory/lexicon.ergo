@@ -1,0 +1,30 @@
+import manna/bible
+import manna/bible/concordance
+import strings
+
+// Lexicon is a concordance.Lexicon over lists: of two entries with one
+// number the first counts, as a store's key keeps one, and Matching keeps
+// the entries' order.
+type Lexicon { Entries []concordance.Entry, Verses []concordance.Hit } implements concordance.Lexicon
+
+func Numbered(l Lexicon, number string) Option[concordance.Entry] fails bible.Unavailable {
+	for entry in l.Entries {
+		if entry.Number == number { return Some[concordance.Entry]{Value: entry} }
+	}
+	None
+}
+
+func Matching(l Lexicon, text string, limit int) []concordance.Entry fails bible.Unavailable {
+	let mut out = []concordance.Entry{}
+	let mut seen = []string{}
+	for entry in l.Entries {
+		let known = strings.Contains(strings.Join(seen, "\n")+"\n", entry.Number+"\n")
+		seen = seen.Append(entry.Number)
+		if known || limit >= 0 && len(out) >= limit { continue }
+		if strings.Contains(strings.ToLower(entry.Lemma+"\n"+entry.Definition), strings.ToLower(text)) { out = out.Append(entry) }
+	}
+	out
+}
+
+// Hits is every verse of the list: the sample has one word.
+func Hits(l Lexicon, _ string) []concordance.Hit fails bible.Unavailable { l.Verses }

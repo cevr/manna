@@ -1,0 +1,156 @@
+// Package sqlite is the Bible store as a file, `~/.bible/bible.db`: the
+// bible.Corpus and the concordance.Lexicon over SQLite. It alone names the
+// driver, modules/sqlite/sqlite (the Go route's), so the native binding,
+// modules/sqlite/native/sqlite, takes its place here (GAPS.md, row 6).
+
+import github.com/cevr/ergo/modules/sqlite/sqlite
+import manna/bible
+import manna/bible/concordance
+import sql
+import strings
+
+// Store is an open Bible store. Nothing writes to it.
+type Store { db sql.DB } implements bible.Corpus, concordance.Lexicon
+
+// Open opens the store at path, an absolute one, for reading only: SQLite
+// takes no lock on it and writes nothing beside it. The process holds it to
+// its end.
+func Open(path string) Store fails bible.Unavailable needs go.Foreign {
+	let options = sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: ""}
+	let db = sqlite.OpenWith("file:"+escaped(path)+"?mode=ro&immutable=1", options) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	Store{db: db}
+}
+
+// escaped is path as the path of a URI.
+func escaped(path string) string {
+	strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(path, "%", "%25"), "?", "%3f"), "#", "%23")
+}
+
+func query(s Store, statement string, args []sql.Value) []sql.Row fails bible.Unavailable {
+	s.db.Query(statement, args) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+}
+
+func unavailable(e sql.Failure) bible.Unavailable {
+	let reason = match e {
+	case sql.Unique as f:
+		f.Constraint
+	case sql.NoRows as f:
+		f.Statement
+	case sql.Serialization as f:
+		f.Message
+	case sql.Deadlock as f:
+		f.Message
+	case sql.Timeout as f:
+		f.Message
+	case sql.Closed as f:
+		f.Message
+	case sql.Other as f:
+		f.Message
+	}
+	bible.Unavailable{Reason: reason}
+}
+
+func Chapter(s Store, book int, chapter int) []bible.Verse fails bible.Unavailable {
+	verses(try s.query(
+		"SELECT book, chapter, verse, text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? ORDER BY verse",
+		[]sql.Value{sql.Int{N: int64(book)}, sql.Int{N: int64(chapter)}},
+	))
+}
+
+// Search finds text as one phrase of SQLite's full-text index, best first by
+// its rank. Quotes and asterisks are no part of a phrase.
+func Search(s Store, text string, limit int) []bible.Verse fails bible.Unavailable {
+	let phrase = bible.Trimmed(strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(text, "'", ""), "\"", ""), "*", ""))
+	if phrase == "" { return []bible.Verse{} }
+	verses(try s.query(
+		"SELECT v.book, v.chapter, v.verse, v.text FROM verses AS v JOIN verses_fts AS fts ON v.rowid = fts.rowid WHERE verses_fts MATCH ? AND v.version_code = 'KJV' ORDER BY rank LIMIT ?",
+		[]sql.Value{sql.Text{S: "\"" + phrase + "\""}, sql.Int{N: int64(limit)}},
+	))
+}
+
+func verses(rows []sql.Row) []bible.Verse {
+	let mut out = []bible.Verse{}
+	for row in rows {
+		out = out.Append(bible.Verse{Book: integer(row, 0), Chapter: integer(row, 1), Verse: integer(row, 2), Text: text(row, 3)})
+	}
+	out
+}
+
+let entryColumns = "SELECT number, language, lemma, transliteration, pronunciation, definition, kjv_definition FROM strongs "
+
+func Numbered(s Store, number string) Option[concordance.Entry] fails bible.Unavailable {
+	let found = entries(try s.query(entryColumns+"WHERE number = ?", []sql.Value{sql.Text{S: number}}))
+	if len(found) == 0 { return None }
+	Some[concordance.Entry]{Value: found[0]}
+}
+
+func Matching(s Store, text string, limit int) []concordance.Entry fails bible.Unavailable {
+	let like = sql.Text{S: "%" + text + "%"}
+	entries(try s.query(
+		entryColumns+"WHERE lemma LIKE ? COLLATE NOCASE OR transliteration LIKE ? COLLATE NOCASE OR definition LIKE ? COLLATE NOCASE ORDER BY number LIMIT ?",
+		[]sql.Value{like, like, like, sql.Int{N: int64(limit)}},
+	))
+}
+
+func entries(rows []sql.Row) []concordance.Entry {
+	let mut out = []concordance.Entry{}
+	for row in rows {
+		out = out.Append(concordance.Entry{
+			Number:          text(row, 0),
+			Language:        if text(row, 1) == "greek" { concordance.Greek } else { concordance.Hebrew },
+			Lemma:           text(row, 2),
+			Transliteration: optional(row, 3),
+			Pronunciation:   optional(row, 4),
+			Definition:      text(row, 5),
+			KjvDefinition:   optional(row, 6),
+		})
+	}
+	out
+}
+
+func Hits(s Store, number string) []concordance.Hit fails bible.Unavailable {
+	let rows = try s.query(
+		"SELECT sv.book, b.name, sv.chapter, sv.verse, v.text, MIN(sv.word_text) FROM strongs_verses AS sv JOIN verses AS v ON v.book = sv.book AND v.chapter = sv.chapter AND v.verse = sv.verse AND v.version_code = 'KJV' JOIN books AS b ON b.number = sv.book WHERE sv.strongs_number = ? GROUP BY sv.book, sv.chapter, sv.verse, b.name, v.text ORDER BY sv.book, sv.chapter, sv.verse",
+		[]sql.Value{sql.Text{S: number}},
+	)
+	let mut out = []concordance.Hit{}
+	for row in rows {
+		out = out.Append(concordance.Hit{Book: integer(row, 0), BookName: text(row, 1), Chapter: integer(row, 2), Verse: integer(row, 3), Text: text(row, 4), Word: text(row, 5)})
+	}
+	out
+}
+
+// integer, text and optional are a row's column as the schema declares it. A
+// NULL is no text, or the empty one where a text must be.
+func integer(row sql.Row, at int) int {
+	match row.Values[at] {
+	case sql.Int as n:
+		int(n.N)
+	case _:
+		0
+	}
+}
+
+func text(row sql.Row, at int) string {
+	match optional(row, at) {
+	case Some as t:
+		t.Value
+	case None:
+		""
+	}
+}
+
+func optional(row sql.Row, at int) Option[string] {
+	match row.Values[at] {
+	case sql.Text as t:
+		Some[string]{Value: t.S}
+	case _:
+		None
+	}
+}

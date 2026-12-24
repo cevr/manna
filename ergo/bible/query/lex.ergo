@@ -1,0 +1,101 @@
+import strings
+import utf8
+
+// token is one piece of a command line. A short flag's Raw is its own dash
+// and letter, and a long flag's the whole argument.
+type token = word{Text string} | flag{Name string, Raw string, Long bool, HasValue bool, Value string}
+
+// lexed is the arguments up to `--` as tokens, and what follows it as given.
+type lexed { Tokens []token, Operands []string }
+
+// lex cuts arguments into tokens: `--name`, `--name=value`, `-x`, a cluster
+// `-xyz` (its last letter takes `=value`), or a word. A lone dash, a negative
+// number and `--=x` are words.
+func lex(args []string) lexed {
+	let mut tokens = []token{}
+	for i in 0..len(args) {
+		let arg = args[i]
+		if arg == "--" { return lexed{Tokens: tokens, Operands: args[i+1 : len(args)]} }
+		if !strings.HasPrefix(arg, "-") || arg == "-" || strings.HasPrefix(arg, "--=") || negative(arg) {
+			tokens = tokens.Append(word{Text: arg})
+			continue
+		}
+		let equals = strings.Index(arg, "=")
+		let end = if equals < 0 { len(arg) } else { equals }
+		let value = if equals < 0 { "" } else { strings.Slice(arg, equals+1, len(arg)) }
+		if strings.HasPrefix(arg, "--") {
+			tokens = tokens.Append(flag{Name: strings.Slice(arg, 2, end), Raw: arg, Long: true, HasValue: equals >= 0, Value: value})
+			continue
+		}
+		let cluster = letters(strings.Slice(arg, 1, end))
+		if len(cluster) == 0 { tokens = tokens.Append(flag{Name: "", Raw: "-", Long: false, HasValue: true, Value: value}) }
+		for k in 0..len(cluster) {
+			let last = k == len(cluster)-1 && equals >= 0
+			tokens = tokens.Append(flag{Name: cluster[k], Raw: "-" + cluster[k], Long: false, HasValue: last, Value: if last { value } else { "" }})
+		}
+	}
+	lexed{Tokens: tokens, Operands: []string{}}
+}
+
+// negative reports whether arg is -(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?, whole.
+func negative(arg string) bool {
+	let whole = digits(arg, 1)
+	let mut i = whole
+	if i < len(arg) && arg[i] == '.' {
+		i = digits(arg, i+1)
+		if whole == 1 && i == 2 { return false }
+	} else if whole == 1 {
+		return false
+	}
+	if i < len(arg) && (arg[i] == 'e' || arg[i] == 'E') {
+		let exponent = signed(arg, i+1)
+		i = digits(arg, exponent)
+		if i == exponent { return false }
+	}
+	i == len(arg)
+}
+
+// isWord reports whether the token at i is a word; wordAt is its text, or ""
+// for a flag and past the end.
+func isWord(tokens []token, i int) bool {
+	if i >= len(tokens) { return false }
+	match tokens[i] {
+	case word:
+		true
+	case flag:
+		false
+	}
+}
+
+func wordAt(tokens []token, i int) string {
+	if i >= len(tokens) { return "" }
+	match tokens[i] {
+	case word as w:
+		w.Text
+	case flag:
+		""
+	}
+}
+
+func runes(text string) []rune {
+	let mut out = []rune{}
+	let mut i = 0
+	for i < len(text) {
+		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
+		out = out.Append(d.Rune)
+		i += d.Size
+	}
+	out
+}
+
+// letters is text's characters, each as a text.
+func letters(text string) []string {
+	let mut out = []string{}
+	let mut i = 0
+	for i < len(text) {
+		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
+		out = out.Append(strings.Slice(text, i, i+d.Size))
+		i += d.Size
+	}
+	out
+}

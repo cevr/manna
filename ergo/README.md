@@ -34,12 +34,17 @@ Do not print before handing a line on: the original prints its whole answer.
   contract with its laws, `Look` and the text forms. `reference.ergo` holds
   `ParseIsTheReference`, which checks `Parse` against the TypeScript parser's
   recorded answers (`testdata/parse-42.tsv`, `parity/parse-record.ts`).
-- `memory/`: an in-memory `Corpus` (the laws' provider).
+  `query/` reads the arguments of `verse` and `concordance` as the TypeScript
+  CLI's parser does, `concordance/` is Strong's concordance and its `Lexicon`
+  contract, and `sqlite/` is both contracts over `bible.db`, the one package
+  that names the SQLite driver. `MEASURE.md`: their time and memory, from
+  `scripts/ergo-measure-bible.ts`.
+- `memory/`: an in-memory `Corpus` and `Lexicon` (the laws' providers).
 - `cmd/parse-receipt/`: the receipt driver of `Parse` (`floor/parse` is its Go
   floor).
 - `ergo.bind/`, `go.mod`, `go.sum`: the Go modules the ports import: SQLite, and
-  Unicode normal forms (`golang.org/x/text/unicode/norm`). Nothing uses them
-  yet, and an unused one adds nothing to the binary. The Ergo modules are
+  Unicode normal forms (`golang.org/x/text/unicode/norm`). Nothing uses
+  the normal forms yet, and an unused module adds nothing to the binary. The Ergo modules are
   private: set `GOPRIVATE='github.com/cevr/*'`.
 - `mutants.json`: the port's mutant ledger (`ERGO=… bun scripts/ergo-mutants.ts`).
 - `MEASUREMENTS.md`: size, memory, time and agreement against the TypeScript CLI,

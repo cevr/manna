@@ -1,0 +1,6 @@
+// JSONIsJavaScripts: control characters are escaped as JSON.stringify does,
+// the line separators stand as they are, and an escape the text itself
+// writes stays.
+test JSONIsJavaScripts {
+	assert JSON([]string{"\u0008\u000c\n\u001f\u007f<\u2028\\u2028\u2029"}) == "[\n  \"\\b\\f\\n\\u001f\u007f<\u2028\\\\u2028\u2029\"\n]\n"
+}

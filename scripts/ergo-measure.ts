@@ -141,7 +141,7 @@ const measure = Effect.fn('measure')(function* (input: {
     [
       ['`--help`, answered by Ergo', PORTED],
       ['`webster grace`, handed on', PASSED],
-      ['`verse` search, handed on (the workload)', WORKLOAD],
+      ['`verse` search, answered by Ergo (the workload)', WORKLOAD],
     ] as const,
     ([what, args]) => commandRows(what, args, root, env),
   );

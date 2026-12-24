@@ -1,0 +1,177 @@
+// Package query reads the arguments of a command that takes words, --json and
+// --limit, as the TypeScript CLI's parser reads them: the same spellings, the
+// same refusals and the same help text.
+
+import manna/bible
+import math
+import slices
+import strconv
+import strings
+
+// Asked is what the arguments ask for: an answer to Words (joined and
+// trimmed), the help text, a refusal with its text, or a form that only the
+// original answers (Theirs: --version, --completions, --wizard, --log-level,
+// and --help with a value of its own or given twice).
+type Asked = Ask{Words string, JSON bool, Limit Option[int]} | Help{} | Refused{Message string} | Theirs{}
+
+// fault is one thing wrong with the arguments. Unknown is an unrecognized
+// flag, else a value that is missing or wrong; the text groups them.
+type fault { Unknown bool, Text string }
+
+// given is the values each flag was given and what went wrong so far.
+type given { json []string, limit []string, help int, theirs bool, faults []fault, words []string }
+
+// Read reads the arguments that follow the words of command. verbose is
+// whether the root flag --verbose stood before it, which no such command takes.
+func Read(command string, verbose bool, args []string) Asked {
+	let line = lex(args)
+	let mut got = given{json: []string{}, limit: []string{}, help: 0, theirs: false, faults: []fault{}, words: []string{}}
+	if verbose { got.faults = got.faults.Append(unknown("--verbose", "verbose", command)) }
+	let mut at = 0
+	for at < len(line.Tokens) {
+		match line.Tokens[at] {
+		case word as w:
+			got.words = got.words.Append(w.Text)
+			at += 1
+		case flag as f:
+			at += 1 + take(&got, f, line.Tokens, at+1, command)
+		}
+	}
+	if got.theirs || got.help > 1 { return Theirs }
+	if got.help == 1 { return Help }
+	if len(got.faults) > 0 { return Refused{Message: refusal(got.faults)} }
+	for operand in line.Operands { got.words = got.words.Append(operand) }
+	settled(got)
+}
+
+// take reads one flag into got; it is how many tokens after the flag it read
+// as the flag's value.
+func take(got mut given, f flag, tokens []token, next int, command string) int {
+	let following = wordAt(tokens, next)
+	let literal = isLiteral(following)
+	if f.Name == "json" {
+		if f.HasValue {
+			got.json = got.json.Append(f.Value)
+			return 0
+		}
+		got.json = got.json.Append(if literal { following } else { "true" })
+		return if literal { 1 } else { 0 }
+	}
+	if f.Name == "no-json" {
+		if f.HasValue || literal {
+			let value = if f.HasValue { f.Value } else { following }
+			got.faults = got.faults.Append(wrong("json", value, "Expected: omit the value and use "+f.Raw+" by itself to set --json to false"))
+			return if f.HasValue { 0 } else { 1 }
+		}
+		got.json = got.json.Append("false")
+		return 0
+	}
+	if f.Name == "limit" {
+		if f.HasValue {
+			got.limit = got.limit.Append(f.Value)
+			return 0
+		}
+		if !isWord(tokens, next) {
+			got.faults = got.faults.Append(wrong("limit", "", "Expected: integer"))
+			return 0
+		}
+		got.limit = got.limit.Append(following)
+		return 1
+	}
+	if f.Name == "help" || f.Name == "h" || f.Name == "no-help" {
+		got.help += 1
+		if f.HasValue || f.Name == "no-help" && literal { got.theirs = true }
+		return if literal { 1 } else { 0 }
+	}
+	if slices.Contains(rootFlags, f.Name) {
+		got.theirs = true
+		return 0
+	}
+	got.faults = got.faults.Append(unknown(if f.Long { "--" + f.Name } else { f.Raw }, f.Name, command))
+	0
+}
+
+// rootFlags are the flags the original takes with any command.
+let rootFlags = []string{"version", "v", "no-version", "wizard", "no-wizard", "completions", "log-level"}
+
+// settled reads the flags' values, --json before --limit: the first one that
+// is wrong is the refusal.
+func settled(got given) Asked {
+	if len(got.json) > 1 { return Refused{Message: refusal([]fault{tooMany("json", len(got.json))})} }
+	if len(got.json) == 1 && !isLiteral(got.json[0]) {
+		return Refused{Message: refusal([]fault{wrong("json", got.json[0], "Expected "+quotedLiterals())})}
+	}
+	if len(got.limit) > 1 { return Refused{Message: refusal([]fault{tooMany("limit", len(got.limit))})} }
+	let words = bible.Trimmed(strings.Join(got.words, " "))
+	let json = len(got.json) == 1 && slices.Contains(yes, got.json[0])
+	if len(got.limit) == 0 { return Ask{Words: words, JSON: json, Limit: None} }
+	match integer(got.limit[0]) {
+	case whole as n:
+		Ask{Words: words, JSON: json, Limit: Some[int]{Value: n.N}}
+	case fraction:
+		Refused{Message: refusal([]fault{wrong("limit", got.limit[0], "Expected an integer")})}
+	case noNumber:
+		Refused{Message: refusal([]fault{wrong("limit", got.limit[0], "Expected a string representing a finite number")})}
+	}
+}
+
+let yes = []string{"true", "yes", "on", "1", "y"}
+let no = []string{"false", "no", "off", "0", "n"}
+
+func isLiteral(text string) bool { slices.Contains(yes, text) || slices.Contains(no, text) }
+
+func quotedLiterals() string {
+	let mut quoted = []string{}
+	for group in [][]string{yes, no} {
+		for text in group { quoted = quoted.Append("\"" + text + "\"") }
+	}
+	strings.Join(quoted, " | ")
+}
+
+// number is a text read as an integer: a decimal number with a whole value
+// that JavaScript holds exactly, another decimal number, or no number.
+type number = whole{N int} | fraction{} | noNumber{}
+
+// largest is JavaScript's greatest safe integer.
+let largest = 9007199254740991.0
+
+func integer(text string) number {
+	if !decimal(text) { return noNumber }
+	let f = strconv.ParseFloat(text) catch {
+	case strconv.Malformed:
+		return noNumber
+	case strconv.OutOfRange:
+		return fraction
+	}
+	if math.Trunc(f) != f || math.Abs(f) > largest { return fraction }
+	whole{N: int(f)}
+}
+
+// decimal reports whether text is [+-]?\d*\.?\d+([eE][+-]?\d+)?, whole.
+func decimal(text string) bool {
+	let n = len(text)
+	let mut i = signed(text, 0)
+	let before = digits(text, i)
+	let point = before < n && text[before] == '.'
+	let from = if point { before + 1 } else { i }
+	i = digits(text, from)
+	if i == from { return false }
+	if i < n && (text[i] == 'e' || text[i] == 'E') {
+		let exponent = signed(text, i+1)
+		i = digits(text, exponent)
+		if i == exponent { return false }
+	}
+	i == n
+}
+
+// signed is where text goes on after an optional sign at i.
+func signed(text string, i int) int {
+	if i < len(text) && (text[i] == '+' || text[i] == '-') { i + 1 } else { i }
+}
+
+// digits is where the digits of text from i end.
+func digits(text string, i int) int {
+	let mut at = i
+	for at < len(text) && text[at] >= '0' && text[at] <= '9' { at += 1 }
+	at
+}

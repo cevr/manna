@@ -10,24 +10,32 @@ func Look(text string, limit int) Answer fails Unavailable needs Corpus {
 	case Search as s:
 		Searched{Query: s.Text, Verses: try Corpus.Search(s.Text, limit)}
 	case Single as q:
-		Referenced{Query: text, Verses: within(try Corpus.Chapter(q.Book, q.Chapter), q.Verse, q.Verse)}
+		Referenced{Query: text, Verses: within(try chapterIn(q.Book, q.Chapter), q.Verse, q.Verse)}
 	case VerseRange as q:
-		Referenced{Query: text, Verses: within(try Corpus.Chapter(q.Book, q.Chapter), q.Start, q.End)}
+		Referenced{Query: text, Verses: within(try chapterIn(q.Book, q.Chapter), q.Start, q.End)}
 	case Chapter as q:
-		Referenced{Query: text, Verses: try Corpus.Chapter(q.Book, q.Chapter)}
+		Referenced{Query: text, Verses: try chapterIn(q.Book, q.Chapter)}
 	case ChapterRange as q:
 		let mut verses = []Verse{}
 		for c in q.Start..q.End+1 {
-			for v in try Corpus.Chapter(q.Book, c) { verses = verses.Append(v) }
+			for v in try chapterIn(q.Book, c) { verses = verses.Append(v) }
 		}
 		Referenced{Query: text, Verses: verses}
 	case FullBook as q:
 		let mut verses = []Verse{}
 		for c in 1..chaptersOf(q.Book)+1 {
-			for v in try Corpus.Chapter(q.Book, c) { verses = verses.Append(v) }
+			for v in try chapterIn(q.Book, c) { verses = verses.Append(v) }
 		}
 		Referenced{Query: text, Verses: verses}
 	}
+}
+
+// chapterIn is a chapter of the canon: a corpus without its verses is not a
+// whole one, which is no empty answer.
+func chapterIn(book int, chapter int) []Verse fails Unavailable needs Corpus {
+	let verses = try Corpus.Chapter(book, chapter)
+	if len(verses) == 0 { return Unavailable{Reason: "it holds no " + Name(book) + " \(chapter)"} }
+	verses
 }
 
 func within(verses []Verse, from int, to int) []Verse {

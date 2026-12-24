@@ -1,0 +1,17 @@
+let one = Hit{Book: 1, BookName: "Genesis", Chapter: 1, Verse: 1, Text: "In the beginning", Word: "beginning"}
+
+// ALimitBelowZeroLeavesOutTheEnd: a limit shows that many verses, and one
+// below zero all but that many.
+law ALimitBelowZeroLeavesOutTheEnd(size uint8, limit int8) {
+	let mut hits = []Hit{}
+	for _ in 0..int(size) { hits = hits.Append(one) }
+	let n = int(size)
+	let shown = len(first(hits, int(limit)))
+	if limit < 0 { shown == (if n+int(limit) < 0 { 0 } else { n + int(limit) }) } else { shown == (if n < int(limit) { n } else { int(limit) }) }
+}
+
+// AnEntryWithNoTransliterationIsNamedByItsLemma, and one no verse holds says so.
+test AnEntryWithNoTransliterationIsNamedByItsLemma {
+	let entry = Entry{Number: "G1", Language: Greek, Lemma: "alpha", Transliteration: None, Pronunciation: None, Definition: "the first", KjvDefinition: None}
+	assert AnswerText(Found{Entry: entry, Hits: []Hit{}}, 50) == "G1 - alpha (alpha) [Greek]\nthe first\n\nNo verses found with this word.\n"
+}

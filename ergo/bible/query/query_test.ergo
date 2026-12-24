@@ -1,0 +1,33 @@
+import strings
+
+// WordsAfterTheDashesAreWords: whatever follows `--` is the query, a flag's
+// text included.
+law WordsAfterTheDashesAreWords(rest []string) {
+	let mut line = []string{"--json", "--"}
+	for word in rest { line = line.Append(word) }
+	match Read("verse", false, line) {
+	case Ask as ask:
+		ask.JSON && ask.Limit == None && strings.Contains(strings.Join(rest, " "), ask.Words)
+	case _:
+		false
+	}
+}
+
+// AnIntegerIsItsOwnLimit: a limit is the number its digits write, as far as
+// JavaScript holds it exactly.
+law AnIntegerIsItsOwnLimit(n int32) {
+	Read("verse", false, []string{"--limit", "\(n)", "grace"}) == Ask{Words: "grace", JSON: false, Limit: Some[int]{Value: int(n)}}
+}
+
+test ATieSuggestsBothFlags {
+	assert nearest("nxjson") == []string{"json", "no-json"}
+	assert nearest("limits") == []string{"limit"}
+	assert nearest("lim") == []string{"limit"}
+	assert nearest("li") == []string{}
+}
+
+test TheOriginalKeepsItsOwnFlags {
+	for line in [][]string{[]string{"-v"}, []string{"grace", "--log-level", "debug"}, []string{"--help", "-h"}, []string{"--no-help", "true"}, []string{"--bad", "--wizard"}} {
+		assert Read("verse", false, line) == Theirs
+	}
+}

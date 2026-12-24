@@ -120,6 +120,10 @@ func trimmed(t text) text {
 	text{runes: runes, offs: offs, whole: strings.Slice(t.whole, t.offs[a], t.offs[b])}
 }
 
+// Trimmed is query without JavaScript white space at either end, as the CLI
+// reads the words it was given.
+func Trimmed(query string) string { trimmed(scan(query)).whole }
+
 // Split is a text cut as /^(.+?)\s*(\d+)(\s*SEP\s*(\d+))*$/ cuts it: the
 // shortest book part, then the numbers.
 type Split { Book string, Numbers []int }
