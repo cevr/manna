@@ -31,5 +31,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   (fixed edge rows, then generated ones) into `ergo/bible/testdata/parse-42.tsv`,
   which the port's test `ParseIsTheReference` reads.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.
+- `embed.ts`: the rows of `bin/manna-embed` against the TypeScript embedders' for the
+  100 texts of `embed-texts.ts`, recorded in `frozen/embed.json`; `embed-mutants.ts`
+  its mutants, `embed-testdata.ts` the fixtures of `ergo/embed`'s own tests,
+  `embed-measure.ts` the TypeScript side of `ergo/embed/MEASURE.md`.
 
 Differences the port keeps on purpose are in `declared-differences.md`.

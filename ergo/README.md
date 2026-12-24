@@ -37,6 +37,8 @@ Do not print before handing a line on: the original prints its whole answer.
 - `memory/`: an in-memory `Corpus` (the laws' provider).
 - `cmd/parse-receipt/`: the receipt driver of `Parse` (`floor/parse` is its Go
   floor).
+- `embed/`: a text as the int8 row of a vector index, the model run in this
+  process (`embed/README.md`, `embed/MEASURE.md`).
 - `ergo.bind/`, `go.mod`, `go.sum`: the Go modules the ports import: SQLite, and
   Unicode normal forms (`golang.org/x/text/unicode/norm`). Nothing uses them
   yet, and an unused one adds nothing to the binary. The Ergo modules are

@@ -1,0 +1,37 @@
+// Package gemma is EmbeddingGemma 300M (onnx-community, fp32) in onnxruntime,
+// as an embed.Model.
+
+import go manna/embed/ort
+import manna/embed
+
+// Model is the loaded graph.
+type Model { session go.Ref[ort.Session] } implements embed.Model
+
+// output is the graph's trained pooling head. Its other output,
+// last_hidden_state, is not an embedding.
+let output = "sentence_embedding"
+
+// Load loads the graph in folder (config.json's folder, the graph in onnx/)
+// with the onnxruntime library at library, run on threads CPU threads.
+func Load(library string, folder string, threads int) Model fails embed.Unavailable needs go.Foreign {
+	let session = ort.Open(library, folder+"/onnx/model.onnx", threads) catch {
+	case go.Error as e:
+		return embed.Unavailable{Reason: e.Text}
+	}
+	Model{session: session}
+}
+
+// Shutdown frees the graph and its weights.
+func Shutdown(m Model) needs go.Foreign { m.session.Shutdown() }
+
+func Sentences(m Model, batch embed.Batch) [][]float32 fails embed.Unavailable needs go.Foreign {
+	let flat = m.session.Run(batch.Rows, batch.Ids, batch.Mask, output) catch {
+	case go.Error as e:
+		return embed.Unavailable{Reason: e.Text}
+	}
+	if batch.Rows == 0 || len(flat)%batch.Rows != 0 { return embed.Unavailable{Reason: "the model's answer is not one row for each text"} }
+	let width = len(flat) / batch.Rows
+	let mut out = [][]float32{}
+	for row in 0..batch.Rows { out = out.Append(flat.Slice(row*width, (row+1)*width)) }
+	out
+}
