@@ -108,8 +108,9 @@ const meets = (a: Record, b: Record, stanzas: number): boolean => {
   return shared && one.start < other.end && other.start < one.end;
 };
 
-/** Whether the words end on "Amen", as the aligner reads them (`Align`). */
-const singsAmen = (lines: ReadonlyArray<string>): boolean => /\bamen\W*$/iu.test(lines.join(' '));
+/** Whether the words end on "Amen", whole or broken for singing ("A-men."). */
+const singsAmen = (lines: ReadonlyArray<string>): boolean =>
+  /(?<!\p{L})a\P{L}*men\P{L}*$/iu.test(lines.join(' '));
 
 /**
  * Holds a hymn's records to its pages and its stanzas, each stretch of a verse

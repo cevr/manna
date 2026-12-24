@@ -280,9 +280,18 @@ describe('Tune.check', () => {
         ['Our full homage to demand. Amen.'],
         ['The rest is in Thy hand.', 'Amen.'],
         ['Hallelujah! AMEN!”'],
+        ['Praise Him. A-men.'],
+        ['Praise Him. A - men.'],
+        ['Praise Him. A–men!'],
+        ['Praise Him. (A-men.)'],
+        ['A-men, A-men.'],
+        ['Praise Him. A', 'men.'],
       ])
-        expect(yield* reasonOf(sings(...lines))).toBe('the words sing the Amen');
+        expect(yield* reasonOf(sings(...lines)), lines.join(' / ')).toBe('the words sing the Amen');
       yield* sings('Amen, we sing', 'before all women.');
+      yield* sings('Carmen.');
+      yield* sings('stamen');
+      yield* sings("a men's");
     }),
   );
 });
