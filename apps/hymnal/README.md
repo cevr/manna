@@ -50,15 +50,14 @@ opens every page the app declares in a browser: each shows its words, answers
 a press with its own running code, loads every module and writes no error or
 warning to the console, and both bundles hold that one version. It presses
 each page's `Done` too (the tuner, About this hymn, the chord sheet;
-`app-one3/ui/done.ts`): back to the screen under it, or home when the page was
-opened by its address or loaded again. The dev server's browser bundler, unlike `one build`'s,
-does not read `./chord.js` as `chord.ts`, so for `one dev` alone
-`config/options.ts` gives it the native build's resolver
-(`config/js-extension.ts`).
+`app-one3/ui/done.ts`, the web's `done.web.ts`): back to the page of the app the
+browser holds under it, loaded again or not, or home when there is none. The
+dev server's browser bundler, unlike `one build`'s, does not read `./chord.js`
+as `chord.ts`, so for `one dev` alone `config/options.ts` gives it the native
+build's resolver (`config/js-extension.ts`).
 
-`bun run typecheck` reads `app-one3` and its tests by `app-one3/tsconfig.json`,
-against the types One writes in `app-one3/.one/types`; where there are none yet
-it has One write them (`one check --no-types`).
+`bun run typecheck:one3` (needs One 3) typechecks `app-one3`, its tests and its web-only files; `test:slow:one3-dev`
+runs it first, and `typecheck` leaves `app-one3` out.
 
 On One 3 the tuner is `app-one3/tuner/Tuner.tsx` at `/tuner`, a
 full-screen modal over the shared session, focus and pitch

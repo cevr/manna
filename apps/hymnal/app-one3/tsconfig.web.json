@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "files": ["./.one/types/packages/one/env/web.d.ts"],
+  "include": ["./**/*.web.ts", "./**/*.web.tsx", "../src/virtual.d.ts"],
+  "exclude": ["./.one", "./dist"],
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsxImportSource": "react"
+  }
+}

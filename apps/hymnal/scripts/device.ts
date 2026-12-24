@@ -229,11 +229,11 @@ if (import.meta.main)
     const home = yield* Config.String('HOME');
 
     const root = path.join(app, 'app-one3');
-    const one = path.join(home, '.local/bin/one');
+    const one = path.join(app, 'scripts/one3-bin.sh');
     const built = path.join(root, '.one', 'native', 'ios', `${APP_NAME}.app`);
     const buildApp = Effect.gen(function* () {
       yield* spawn('bun', ['vite/hymnal-gen.ts'], app, 'inherit');
-      yield* spawn(one, ['build', '--target', 'ios'], root, 'inherit', sideBySideEnv);
+      yield* spawn('sh', [one, 'build', '--target', 'ios'], root, 'inherit', sideBySideEnv);
       if (!(yield* fs.exists(built)))
         return yield* DeviceFailed.make({ message: `one build wrote no ${built}` });
     });
