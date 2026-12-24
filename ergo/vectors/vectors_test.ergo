@@ -1,0 +1,170 @@
+import bits
+import fs
+import slices
+import strings
+
+type drawn { rows [][]int8, query []int8, books []Book, wanted []string, top int, workers int, chunk int }
+
+// noise is the n-th of a run of numbers that seed starts.
+func noise(seed uint64, n int) uint64 {
+	let mut x = seed + bits.Unsigned64(int64(n))*0x9e3779b97f4a7c15
+	x = (x ^ (x >> uint64(30))) * 0xbf58476d1ce4e5b9
+	x = (x ^ (x >> uint64(27))) * 0x94d049bb133111eb
+	x ^ (x >> uint64(31))
+}
+
+func bytesOf(seed uint64, at int, small bool) []int8 {
+	let mut out = []int8{}
+	for i in 0..Dimensions {
+		let n = noise(seed, at*Dimensions+i)
+		// Small numbers in few places make rows that are alike; the others hold
+		// the smallest and the largest signed byte often.
+		let v = if small { if i%64 == 0 { int(n%3) - 1 } else { 0 } } else if n%8 == 0 { -128 } else if n%8 == 1 { 127 } else { int((n>>uint64(8))%256) - 128 }
+		out = out.Append(int8(v))
+	}
+	out
+}
+
+// draw is up to 40 rows in up to 5 books, given out of order when seed is odd.
+func draw(seed uint64) drawn {
+	let n = int(noise(seed, -2) % 41)
+	let small = seed%3 != 0
+	let mut rows = [][]int8{}
+	for r in 0..n { rows = rows.Append(bytesOf(seed, r+1, small)) }
+	let mut books = []Book{}
+	let mut at = 0
+	for b in 0..5 {
+		let size = if b == 4 { n - at } else { int(noise(seed, -3-b) % uint64(n-at+1)) }
+		books = books.Append(Book{Code: "B\(b)", Offset: at, Count: size})
+		at += size
+	}
+	// An empty book after one that starts where it does is an overlap, so books
+	// out of order are not empty.
+	if seed%2 == 1 { books = slices.Filter([]Book{books[3], books[0], books[4], books[2], books[1]}, func(b Book) bool { b.Count > 0 }) }
+	drawn{rows: rows, query: bytesOf(seed, 0, small), books: books, wanted: []string{"B0", "B3", "B4", "none"}, top: int(noise(seed, -9) % 45), workers: 1 + int(seed%4), chunk: 1 + int(noise(seed, -10)%9)}
+}
+
+func names(n int) []string {
+	let mut out = []string{}
+	for i in 0..n { out = out.Append("7.\(i)") }
+	out
+}
+
+func artifact(d drawn) string {
+	let mut rows = []byte{}
+	for row in d.rows {
+		for v in row { rows = rows.Append(bits.Unsigned8(v)) }
+	}
+	Encode(Model, d.books, names(len(d.rows)), rows)
+}
+
+// answer is what the scan is meant to give: every row read, in the order of the
+// books, sorted by the plain sum of its products, those alike as they came.
+func answer(d drawn, books []Book) Scan {
+	let mut all = []Neighbor{}
+	for b in books {
+		for r in b.Offset..b.Offset+b.Count {
+			let mut sum = 0
+			for i in 0..Dimensions { sum += int(d.rows[r][i]) * int(d.query[i]) }
+			all = all.Append(Neighbor{Paragraph: "7.\(r)", Similarity: sum})
+		}
+	}
+	let sorted = slices.SortStableFunc(all, func(a Neighbor, b Neighbor) int { b.Similarity - a.Similarity })
+	Scan{Neighbors: if len(sorted) > d.top { sorted[0:d.top] } else { sorted }, Scanned: len(all)}
+}
+
+// NearestIsTheSortedRows: the scan gives what sorting every row's plain sum
+// gives, for all rows and for some books, whatever the tasks and their share.
+law NearestIsTheSortedRows(seed uint64) {
+	let d = draw(seed)
+	let index = Read(fs.MapText(artifact(d))) catch {
+	case Malformed, OtherModel:
+		return false
+	}
+	let all = nearest(index, d.query, Wanted{Top: d.top, Books: None, Workers: d.workers}, d.chunk)
+	let some = nearest(index, d.query, Wanted{Top: d.top, Books: Some[[]string]{Value: d.wanted}, Workers: d.workers}, d.chunk)
+	index.Close()
+	all == answer(d, []Book{Book{Code: "", Offset: 0, Count: len(d.rows)}}) && some == answer(d, slices.Filter(d.books, func(b Book) bool { slices.Contains(d.wanted, b.Code) }))
+}
+
+// UpperIsTheUpperHalf: two signed halves added into one word come apart again.
+law UpperIsTheUpperHalf(high int16, low int32) { upper(bits.Unsigned64(int64(high)<<32+int64(low))) == int(high) }
+
+// CutKeepsTheRows: the spans cut are the rows given, in order.
+law CutKeepsTheRows(from uint8, size uint8, chunk uint8) {
+	let mut at = int(from)
+	for rows in cut([]span{span{from: at, to: at + int(size)}}, int(chunk)+1) {
+		if rows.from != at || rows.to <= rows.from || rows.to-rows.from > int(chunk)+1 { return false }
+		at = rows.to
+	}
+	at == int(from)+int(size)
+}
+
+func refusal(text string) string {
+	let index = Read(fs.MapText(text)) catch {
+	case Malformed as e:
+		return e.Detail
+	case OtherModel as e:
+		return "model " + e.Found
+	}
+	index.Close()
+	"none"
+}
+
+// AShorterOrLongerFileIsRefused: an artifact cut anywhere, or with more after it.
+law AShorterOrLongerFileIsRefused(seed uint64, at uint32) {
+	let text = artifact(draw(seed))
+	let cut = strings.Slice(text, 0, int(at)%len(text))
+	let short = refusal(cut)
+	let length = "length \(len(cut)) bytes, \(len(text)) expected"
+	refusal(text) == "none" && (if len(cut) < headerBytes { short == "shorter than the header" } else { short == length }) && refusal(text+"x") == "length \(len(text) + 1) bytes, \(len(text)) expected"
+}
+
+func of(books []Book, ids []string) string { refusal(Encode(Model, books, ids, slices.Repeat([]byte{1}, len(ids)*Dimensions))) }
+
+test AManifestGivesEachRowOneParagraphAndOneBook {
+	let two = []string{"a", "b"}
+	assert of([]Book{Book{Code: "A", Offset: 0, Count: 2}}, two) == "none"
+	assert of([]Book{Book{Code: "A", Offset: 0, Count: 2}}, []string{"a", "a"}) == "manifest repeats ids: 1 duplicates"
+	assert of([]Book{Book{Code: "A", Offset: 1, Count: 1}}, two) == "gap at vector 0: \"A\" starts at 1"
+	assert of([]Book{Book{Code: "A", Offset: 0, Count: 2}, Book{Code: "B", Offset: 1, Count: 1}}, two) == "overlap at vector 2: \"B\" starts at 1"
+	assert of([]Book{Book{Code: "A", Offset: 0, Count: 3}}, two) == "\"A\" ends at 3, past the 2 vectors"
+	assert of([]Book{Book{Code: "A", Offset: 0, Count: 1}}, two) == "books cover 1 of 2 vectors"
+	assert of([]Book{Book{Code: "", Offset: 0, Count: 2}}, two) == "manifest is not a VectorManifest"
+	assert of([]Book{Book{Code: "A", Offset: 0, Count: 2}}, []string{"a", ""}) == "manifest is not a VectorManifest"
+}
+
+test AnotherModelIsRefused {
+	assert refusal(Encode("other", []Book{}, []string{}, []byte{})) == "model other"
+	assert refusal(strings.ReplaceAll(Encode(Model, []Book{}, []string{}, []byte{}), "BVI1", "BVI2")) == "magic \"BVI2\""
+}
+
+test QuantizeRoundsAHalfUp {
+	assert Quantize([]float64{0, 1, -1, 2, -2, 0.5, -0.5}) == []int8{0, 127, -127, 127, -127, 64, -63}
+}
+
+func withManifest(manifest string) string {
+	let whole = Encode(Model, []Book{}, []string{}, []byte{})
+	let short = strings.Slice(whole, 0, headerBytes-4) + numbered([]byte{}, len(manifest), 4).Text()
+	refusal(short + Model + manifest)
+}
+
+// EachOfAKeyIsRead: of two members with one key the last is taken, but the
+// first is read too (DIFFERENCES.md).
+test EachOfAKeyIsRead {
+	assert withManifest("{\"books\":[],\"books\":[],\"paragraphIds\":[]}") == "none"
+	assert withManifest("{\"books\":3,\"books\":[],\"paragraphIds\":[]}") == "manifest is not a VectorManifest"
+}
+
+test NoRowsAreKeptBelowZero {
+	assert admit([]candidate{}, candidate{row: 0, similarity: 1}, 0) == []candidate{}
+	assert try scanOf(-1) == Scan{Neighbors: []Neighbor{}, Scanned: 3}
+	assert try scanOf(1) == Scan{Neighbors: []Neighbor{Neighbor{Paragraph: "7.0", Similarity: 0}}, Scanned: 3}
+}
+
+// scanOf keeps so many of three rows that all tie.
+func scanOf(top int) Scan fails Malformed | OtherModel {
+	let zero = slices.Repeat([]int8{0}, Dimensions)
+	let index = try Read(fs.MapText(artifact(drawn{rows: [][]int8{zero, zero, zero}, query: zero, books: []Book{Book{Code: "A", Offset: 0, Count: 3}}, wanted: []string{}, top: 0, workers: 1, chunk: 1})))
+	Nearest(index, zero, Wanted{Top: top, Books: None, Workers: 1})
+}

@@ -1,0 +1,97 @@
+import fs
+import slices
+import tasks
+
+// Neighbor is a paragraph and the dot product of its row and the query.
+type Neighbor { Paragraph string, Similarity int }
+
+// Scan is what one scan found, the nearest first, and how many rows it read.
+type Scan { Neighbors []Neighbor, Scanned int }
+
+// Wanted is which rows a scan reads and how many it keeps: the Top nearest, of
+// the books named, or of all. Workers is how many tasks read rows at once.
+type Wanted {
+	Top     int,
+	Books   Option[[]string],
+	Workers int,
+}
+
+// span is rows that follow one another.
+type span { from int, to int }
+
+type candidate { row int, similarity int }
+
+// chunk is how many rows one task reads before it takes more: 16 MB of them.
+let chunk = 65536
+
+// Nearest is the rows of the index with the largest dot products with query. Of
+// two alike, the one read first comes first: rows are read book by book, in the
+// manifest's order. A query of another length than a row's finds nothing.
+func Nearest(index Index, query []int8, wanted Wanted) Scan { nearest(index, query, wanted, chunk) }
+
+func nearest(index Index, query []int8, wanted Wanted, chunk int) Scan {
+	if len(query) != Dimensions { return Scan{Neighbors: []Neighbor{}, Scanned: 0} }
+	let read = spans(index, wanted.Books)
+	let k = keyOf(query)
+	let text = index.file.Text()
+	let mut best = []candidate{}
+	for found in tasks.Transform(cut(read, chunk), wanted.Workers, func(rows span) []candidate { scan(text, index.rowsAt, rows, k, wanted.Top) }) {
+		for c in found { best = admit(best, c, wanted.Top) }
+	}
+	let mut scanned = 0
+	for rows in read { scanned += rows.to - rows.from }
+	Scan{
+		Neighbors: slices.Transform(best, func(c candidate) Neighbor { Neighbor{Paragraph: index.Paragraphs[c.row], Similarity: c.similarity} }),
+		Scanned:   scanned,
+	}
+}
+
+// spans is the rows of the books named, or every row.
+func spans(index Index, books Option[[]string]) []span {
+	match books {
+	case None:
+		[]span{span{from: 0, to: Count(index)}}
+	case Some as named:
+		let mut out = []span{}
+		for b in index.Books {
+			if slices.Contains(named.Value, b.Code) { out = out.Append(span{from: b.Offset, to: b.Offset + b.Count}) }
+		}
+		out
+	}
+}
+
+// cut is the same rows in the same order, in spans of at most chunk.
+func cut(read []span, chunk int) []span {
+	let mut out = []span{}
+	for rows in read {
+		let mut from = rows.from
+		for from < rows.to {
+			let to = if from+chunk < rows.to { from + chunk } else { rows.to }
+			out = out.Append(span{from: from, to: to})
+			from = to
+		}
+	}
+	out
+}
+
+func scan(text fs.Text, rowsAt int, rows span, k key, top int) []candidate {
+	let mut best = []candidate{}
+	for row in rows.from..rows.to {
+		let similarity = dot(text, rowsAt+row*Dimensions, k)
+		if len(best) < top || (top > 0 && similarity > best[top-1].similarity) { best = admit(best, candidate{row: row, similarity: similarity}, top) }
+	}
+	best
+}
+
+// admit is best, sorted from the largest, with c after those it does not
+// exceed, and no longer than top.
+func admit(best []candidate, c candidate, top int) []candidate {
+	let mut out = best.Append(c)
+	let mut at = len(out) - 1
+	for at > 0 && out[at-1].similarity < c.similarity {
+		out[at] = out[at-1]
+		at -= 1
+	}
+	out[at] = c
+	if len(out) > top { out[0:if top < 0 { 0 } else { top }] } else { out }
+}

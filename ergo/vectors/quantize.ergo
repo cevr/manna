@@ -1,0 +1,16 @@
+import math
+import slices
+
+// Quantize is a vector of length 1 as signed bytes, 127 for 1. The scale is the
+// same for every vector: one that followed a vector's own largest number would
+// change the order of the dot products. A number out of range is the nearest
+// one in it, and no number is 0.
+func Quantize(values []float64) []int8 {
+	slices.Transform(values, func(v float64) int8 {
+		let scaled = v * 127
+		if math.IsNaN(scaled) { return 0 }
+		// JavaScript rounds a half up, below 0 too.
+		let down = math.Floor(scaled)
+		int8(math.Max(-127, math.Min(127, if scaled-down >= 0.5 { down + 1 } else { down })))
+	})
+}
