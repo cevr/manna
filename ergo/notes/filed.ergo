@@ -1,0 +1,211 @@
+import io
+import manna/frontmatter
+import manna/javascript
+import slices
+import strconv
+import strings
+
+// Shelf is a kind of document that the CLI keeps: the folder of its files,
+// which is the name of its folder in Notes too, and its name in a list.
+type Shelf { Folder string, Name string, Order Order }
+
+// Order is how a list of a shelf's files goes: the latest date first, or by the
+// number of the chapter.
+type Order = Latest{} | Chapters{}
+
+let noteKey = "apple_note_id"
+
+func Messages() Shelf { Shelf{Folder: "messages", Name: "Message", Order: Latest} }
+
+func Studies() Shelf { Shelf{Folder: "studies", Name: "Study", Order: Latest} }
+
+func Readings() Shelf { Shelf{Folder: "readings", Name: "Reading", Order: Chapters} }
+
+// documents is the Markdown files of a shelf under root.
+func documents(shelf Shelf, root string) []string needs Files { slices.Filter(Files.Names(root + "/" + shelf.Folder), func(name string) bool { strings.HasSuffix(name, ".md") }) }
+
+// List prints a shelf's files: their names, or their paths as JSON.
+func List(shelf Shelf, root string, json bool) needs Files | io.Stdout | go.Foreign {
+	let names = sorted(documents(shelf, root), shelf.Order)
+	if json {
+		io.Stdout.Print(javascript.JSON(slices.Transform(names, func(name string) string { root + "/" + shelf.Folder + "/" + name })))
+		return
+	}
+	if len(names) == 0 {
+		Info("No " + javascript.Lower(shelf.Name) + "s found.")
+		return
+	}
+	Info(shelf.Name + "s:")
+	for name in names { Info("  " + name) }
+}
+
+func sorted(names []string, order Order) []string needs go.Foreign {
+	match order {
+	case Latest:
+		javascript.CollatedDown(names)
+	case Chapters:
+		slices.SortStableFunc(names, func(a string, b string) int { chapter(a) - chapter(b) })
+	}
+}
+
+// chapter is the number after the first `chapter-` that has one, else 0.
+func chapter(name string) int {
+	let mut rest = name
+	for true {
+		let at = strings.Index(rest, "chapter-")
+		if at < 0 { break }
+		rest = strings.Slice(rest, at+8, len(rest))
+		let mut end = 0
+		for end < len(rest) && rest[end] >= '0' && rest[end] <= '9' { end += 1 }
+		if end > 0 {
+			return strconv.Atoi(strings.Slice(rest, 0, end)) catch {
+			case _:
+				4611686018427387903
+			}
+		}
+	}
+	0
+}
+
+// idIn is the id of the note that a file was exported to, when it is a text.
+func idIn(d frontmatter.Document) Option[string] {
+	match d.Field(noteKey) {
+	case frontmatter.Word as word:
+		Some[string]{Value: word.Text}
+	case _:
+		None
+	}
+}
+
+func decoded(path string) string fails Lost needs Files { javascript.Decoded(try Files.Read(path)) }
+
+// Export makes a note of each file that names none, and writes the note's id
+// in the file.
+func Export(shelf Shelf, paths []string, folder Option[string]) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	for path in paths {
+		let text = try decoded(path)
+		let d = try frontmatter.Read(text)
+		if idIn(d) != None {
+			Info("Skipped (already exported): " + path)
+			continue
+		}
+		Info("Exported: " + path + " -> " + try filed(path, text, d.Content, folder.GetOr(shelf.Folder)))
+	}
+}
+
+func filed(path string, text string, content string, folder string) string fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	let made = try Create(content, None, Some[string]{Value: folder})
+	try Files.Write(path, try frontmatter.Updated(text, noteKey, made.Note))
+	made.Note
+}
+
+// Sync puts each file in its note, and makes a note for a file that names none.
+func Sync(shelf Shelf, paths []string) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	for path in paths {
+		let text = try decoded(path)
+		let d = try frontmatter.Read(text)
+		match idIn(d) {
+		case Some as note:
+			let _ = try Update(note.Value, d.Content, None)
+			Info("Synced (updated): " + path)
+		case None:
+			Info("Synced (created): " + path + " -> " + try filed(path, text, d.Content, shelf.Folder))
+		}
+	}
+}
+
+// DeleteNotes deletes the note of each file, and the id in the file.
+func DeleteNotes(paths []string) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	for path in paths {
+		let text = try decoded(path)
+		match idIn(try frontmatter.Read(text)) {
+		case Some as note:
+			try Delete(note.Value)
+			try Files.Write(path, try frontmatter.Removed(text, noteKey))
+			Info("Deleted note and removed apple_note_id: " + path)
+		case None:
+			Info("Skipped (no apple_note_id): " + path)
+		}
+	}
+}
+
+// Link finds the note of each message that names none, by its title.
+func Link(root string, dry bool) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	let shelf = Messages()
+	let names = documents(shelf, root)
+	if len(names) == 0 {
+		Info("No messages found to sync.")
+		return
+	}
+	Info("Found \(len(names)) message files to check...")
+	let mut synced = 0
+	let mut skipped = 0
+	let mut missing = 0
+	for name in names {
+		let path = root + "/" + shelf.Folder + "/" + name
+		let text = try decoded(path)
+		let d = try frontmatter.Read(text)
+		if d.Field(noteKey) != frontmatter.Absent {
+			skipped += 1
+			continue
+		}
+		let title = match Title(d.Content) {
+		case Some as found:
+			found.Value
+		case None:
+			Info("No title found in " + name)
+			missing += 1
+			continue
+		}
+		match try Find(title, shelf.Folder) {
+		case Some as note:
+			if !dry { try Files.Write(path, try frontmatter.Updated(text, noteKey, note.Value)) }
+			Info((if dry { "Would sync: " } else { "Synced: " }) + title + " -> " + note.Value)
+			synced += 1
+		case None:
+			Info("No matching note for: " + title)
+			missing += 1
+		}
+	}
+	Info("")
+	Info("Sync complete:")
+	Info("  Synced: \(synced)")
+	Info("  Skipped (already synced): \(skipped)")
+	Info("  Not found in Notes: \(missing)")
+}
+
+// Organize moves the note of each file to a folder.
+func Organize(paths []string, folder string) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout | io.Stderr {
+	if len(paths) == 0 {
+		Fault("No files specified. Use --files or -f to specify files to organize.")
+		return
+	}
+	Info("Organizing \(len(paths)) file(s) into Apple Notes folder \"" + folder + "\"...")
+	let mut moved = 0
+	let mut skipped = 0
+	for path in paths {
+		match try noteOf(try frontmatter.Read(try decoded(path))) {
+		case Some as note:
+			try Move(note.Value, folder)
+			Info("  Moved: " + path + " → \"" + folder + "\"")
+			moved += 1
+		case None:
+			Warn("  Skipped: " + path + " (no apple_note_id in frontmatter)")
+			skipped += 1
+		}
+	}
+	Info("Done. Moved \(moved), skipped \(skipped).")
+}
+
+// noteOf is the note that a file names, if it names one. A name that is no
+// text is refused.
+func noteOf(d frontmatter.Document) Option[string] fails Refused {
+	match d.Field(noteKey) {
+	case frontmatter.Absent:
+		None
+	case frontmatter.Word as word:
+		if word.Text == "" { None } else { Some[string]{Value: word.Text} }
+	case frontmatter.Other as other:
+		return Refused{Reason: "apple_note_id is no text: " + other.Text}
+	}
+}

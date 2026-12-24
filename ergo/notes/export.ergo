@@ -1,0 +1,122 @@
+import io
+import manna/frontmatter
+
+// Asked is what an export was asked: the folder in Notes, whether to make new
+// notes for files that have one, a note for each section, and no change at all.
+type Asked { Folder Option[string], Force bool, Split bool, Dry bool }
+
+// Document is a file to export, read.
+type Document { Path string, Text string }
+
+// Documents is files as Notes is to have them.
+func Documents(paths []string) []Document fails Lost needs Files {
+	let mut out = []Document{}
+	for path in paths { out = out.Append(Document{Path: path, Text: try decoded(path)}) }
+	out
+}
+
+// ExportAll writes each document to its note, or to a new one, whose id it then
+// writes in the file.
+func ExportAll(documents []Document, ask Asked) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	let named = match ask.Folder {
+	case Some as folder:
+		" (folder: " + folder.Value + ")"
+	case None:
+		""
+	}
+	Info((if ask.Dry { "[dry-run] Would export" } else { "Exporting" }) + " \(len(documents)) file(s) to Apple Notes" + (if ask.Split { " (split per section)" } else { "" }) + named + "...")
+	for each in documents { if ask.Split { try exportSections(each, ask) } else { try exportWhole(each, ask) } }
+	Info(if ask.Dry { "[dry-run] No changes made. \(len(documents)) file(s) previewed." } else { "Successfully exported \(len(documents)) file(s) to Apple Notes." })
+}
+
+func exportWhole(document Document, ask Asked) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	let d = try frontmatter.Read(document.Text)
+	let field = d.Field(noteKey)
+	if !ask.Force && field != frontmatter.Absent && field != (frontmatter.Word{Text: ""}) {
+		if ask.Dry {
+			Info("  Would update: " + document.Path + " → " + textIn(field))
+			return
+		}
+		match try noteOf(d) {
+		case Some as note:
+			let _ = try Update(note.Value, d.Content, None)
+			Info("  Updated: " + document.Path + " → " + note.Value)
+		case None:
+		}
+		return
+	}
+	if ask.Dry {
+		let topic = d.Field("topic")
+		let place = match ask.Folder {
+		case Some as folder:
+			" in folder \"" + folder.Value + "\""
+		case None:
+			""
+		}
+		Info("  Would create note \"" + (if topic == frontmatter.Absent { document.Path } else { textIn(topic) }) + "\"" + place)
+		return
+	}
+	let made = try Create(d.Content, None, ask.Folder)
+	try Files.Write(document.Path, try frontmatter.Updated(document.Text, noteKey, made.Note))
+	Info("  Exported: " + document.Path + " → " + made.Note)
+}
+
+func textIn(field frontmatter.Field) string {
+	match field {
+	case frontmatter.Word as word:
+		word.Text
+	case frontmatter.Other as other:
+		other.Text
+	case frontmatter.Absent:
+		""
+	}
+}
+
+// exportSections writes each section of a document to a note of its own, and
+// their ids in the file.
+func exportSections(document Document, ask Asked) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	let d = try frontmatter.Read(document.Text)
+	let sections = Split(d.Content)
+	let folder = ask.Folder.GetOr(sections.Title)
+	let known = if ask.Force { []frontmatter.Entry{} } else { d.Texts("apple_note_split").GetOr([]frontmatter.Entry{}) }
+	Info("  " + (if ask.Dry { "[dry-run] Would split" } else { "Splitting" }) + " \"" + document.Path + "\" → \(len(sections.Parts)) note(s) in folder \"" + folder + "\"...")
+	let mut ids = []frontmatter.Entry{}
+	for section in sections.Parts {
+		let mut note = ""
+		for each in known { if each.Name == section.Slug { note = each.Text } }
+		if ask.Dry {
+			Info("    Would " + (if note == "" { "create: " + section.Title } else { "update: " + section.Title + " → " + note }))
+			continue
+		}
+		let title = Some[string]{Value: section.Title}
+		if note == "" {
+			note = (try Create(Promoted(section), title, Some[string]{Value: folder})).Note
+			Info("    Created: " + section.Title + " → " + note)
+		} else {
+			let _ = try Update(note, Promoted(section), title)
+			Info("    Updated: " + section.Title + " → " + note)
+		}
+		ids = ids.Append(frontmatter.Entry{Name: section.Slug, Text: note})
+	}
+	if !ask.Dry { try Files.Write(document.Path, try frontmatter.UpdatedTexts(document.Text, "apple_note_split", ids)) }
+}
+
+// ExportFile puts a file as it is, its front matter too, in a note, or makes
+// one of it. The file does not change.
+func ExportFile(path string, note Option[string], folder Option[string]) fails Refused | Lost needs AppleScript | Files | io.Stdout {
+	Info("Reading file: " + path)
+	let text = try decoded(path)
+	match note {
+	case Some as it:
+		Info("Updating existing note: " + it.Value)
+		io.Stdout.Println("Updated note: \"" + try Update(it.Value, text, None) + "\"")
+	case None:
+		Info("Creating new note" + (match folder {
+		case Some as named:
+			" in folder \"" + named.Value + "\""
+		case None:
+			""
+		}) + "...")
+		io.Stdout.Println("Created note: \"" + (try Create(text, None, folder)).Title + "\"")
+	}
+}

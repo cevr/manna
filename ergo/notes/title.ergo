@@ -1,0 +1,60 @@
+// Package notes is what the TypeScript CLI makes of a Markdown file for Apple
+// Notes: a note's title, its HTML, the AppleScript that writes, moves, finds
+// and deletes it, and the files that hold a note's id.
+
+import manna/javascript
+import strings
+
+// breaks reports whether r ends a line of a regular expression.
+func breaks(r rune) bool { r == '\n' || r == '\r' || r == 0x2028 || r == 0x2029 }
+
+// Title is the text of the first line that starts with one `#`, without the
+// `#`s that close it: the match of
+//
+//	/^\s*#\s+(.*?)(\s+#*)?$/m
+//
+// whose white space runs over line ends too, so a `#` alone takes the next
+// line that is not empty.
+func Title(markdown string) Option[string] {
+	let letters = javascript.Letters(markdown)
+	let runes = javascript.Runes(markdown)
+	let mut i = 0
+	for i < len(runes) {
+		if i > 0 && !breaks(runes[i-1]) {
+			i += 1
+			continue
+		}
+		let mark = spaceEnd(runes, i)
+		if mark+1 < len(runes) && runes[mark] == '#' && javascript.Space(runes[mark+1]) {
+			let from = spaceEnd(runes, mark+1)
+			return Some[string]{Value: javascript.Trim(strings.Join(letters[from:titleEnd(runes, from)], ""))}
+		}
+		i = if mark > i { mark } else { i + 1 }
+	}
+	None
+}
+
+func spaceEnd(runes []rune, from int) int {
+	let mut i = from
+	for i < len(runes) && javascript.Space(runes[i]) { i += 1 }
+	i
+}
+
+// titleEnd is where a heading's text ends: at the line's end, or at white
+// space with nothing but `#`s after it there.
+func titleEnd(runes []rune, from int) int {
+	let mut i = from
+	for i < len(runes) && !breaks(runes[i]) {
+		if javascript.Space(runes[i]) {
+			let after = spaceEnd(runes, i)
+			for k in i..after { if breaks(runes[k]) { return i } }
+			let mut end = after
+			for end < len(runes) && runes[end] == '#' { end += 1 }
+			if end == len(runes) || breaks(runes[end]) { return i }
+			i = after
+			continue
+		}
+		i += 1
+	}
+	i
+}

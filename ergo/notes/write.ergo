@@ -1,0 +1,72 @@
+import io
+import manna/javascript
+import strings
+
+// Made is a note that was written: its title, and the id that Notes gave it.
+type Made { Title string, Note string }
+
+// Create makes a note of Markdown, in the folder named or in the one that Notes
+// opens with. With no title given, the Markdown's first heading is the title.
+func Create(markdown string, title Option[string], folder Option[string]) Made fails Refused needs AppleScript | io.Stdout {
+	Info("🔄 Converting Markdown to HTML...")
+	let named = titled(markdown, title)
+	let script = creating(named, Body(markdown), folder)
+	Info("🔨 Constructing AppleScript command for default location...")
+	let where = match folder {
+	case Some as f:
+		"folder \"" + f.Value + "\""
+	case None:
+		"default location"
+	}
+	Info("🚀 Executing AppleScript to create note in " + where + "...")
+	let answer = try AppleScript.Run(script)
+	Info(answer)
+	Info("✅ Success! Note \"" + named + "\" created in Apple Notes (" + where + ").")
+	Made{Title: named, Note: javascript.Trim(answer)}
+}
+
+func titled(markdown string, title Option[string]) string needs io.Stdout {
+	let named = title.GetOr(Title(markdown).GetOr("Untitled Note"))
+	Info("ℹ️  Using note title: \"" + named + "\"")
+	named
+}
+
+// Update puts Markdown in the place of a note's title and body, and gives the
+// title.
+func Update(note string, markdown string, title Option[string]) string fails Refused needs AppleScript | io.Stdout {
+	Info("🔄 Converting Markdown to HTML for update...")
+	let named = titled(markdown, title)
+	let script = updating(note, named, Body(markdown))
+	Info("🔨 Constructing AppleScript command to update note ID: " + note + "...")
+	Info("🚀 Executing AppleScript to update note...")
+	let answer = try AppleScript.Run(script)
+	if strings.HasPrefix(answer, "Error:") { return Refused{Reason: "Failed to update note: " + javascript.Trim(answer)} }
+	Info("✅ Success! Note \"" + named + "\" updated in Apple Notes.")
+	named
+}
+
+// Move puts a note in a folder, which is made when there is none of its name.
+func Move(note string, folder string) fails Refused needs AppleScript {
+	let answer = javascript.Trim(try AppleScript.Run(moving(note, folder)))
+	if strings.HasPrefix(answer, "Error:") { return Refused{Reason: "Failed to move note " + note + " to \"" + folder + "\": " + answer} }
+}
+
+func Delete(note string) fails Refused needs AppleScript | io.Stdout {
+	Info("🔄 Deleting note ID: " + note + "...")
+	let answer = javascript.Trim(try AppleScript.Run(deleting(note)))
+	if !strings.HasPrefix(answer, "Success") { return Refused{Reason: "Failed to delete note ID " + note + ": " + answer} }
+	Info("✅ Note deleted: " + note + ".")
+}
+
+// Find is the id of the first note in a folder with a title.
+func Find(title string, folder string) Option[string] fails Refused needs AppleScript | io.Stdout {
+	Info("🔍 Searching for note \"" + title + "\" in folder \"" + folder + "\"...")
+	let answer = javascript.Trim(try AppleScript.Run(finding(title, folder)))
+	if answer == "NOT_FOUND" {
+		Info("📭 Note \"" + title + "\" not found in folder \"" + folder + "\".")
+		return None
+	}
+	if strings.HasPrefix(answer, "Error:") { return Refused{Reason: "Failed to find note \"" + title + "\": " + answer} }
+	Info("✅ Found note \"" + title + "\" with ID: " + answer)
+	Some[string]{Value: answer}
+}

@@ -1,0 +1,90 @@
+import manna/bible
+import manna/javascript
+import manna/writings
+import slices
+import strings
+
+// Problem is a quotation that is not what its source says, or whose source is
+// not found.
+type Problem { File string, Line int, Kind string, Detail string }
+
+func ProblemText(p Problem) string { p.File + ":\(p.Line) " + p.Kind + " " + p.Detail }
+
+// Report is what a check of a document found: how many quotations it makes,
+// and those that are wrong.
+type Report { File string, Checked int, Problems []Problem }
+
+// Check compares each quotation of a document with its source.
+func Check(file string, markdown string) Report fails writings.Unavailable needs bible.Corpus | writings.Library | go.Foreign {
+	let citations = Citations(markdown)
+	let mut problems = []Problem{}
+	for citation in citations {
+		match citation {
+		case Scripture as verse:
+			for each in ofScripture(verse) { problems = problems.Append(Problem{..each, File: file}) }
+		case Witness as witness:
+			for each in try ofWitness(witness) { problems = problems.Append(Problem{..each, File: file}) }
+		}
+	}
+	Report{File: file, Checked: len(citations), Problems: problems}
+}
+
+func ofScripture(cited Scripture) []Problem needs bible.Corpus | go.Foreign {
+	let text = verseText(cited.Reference)
+	if text == "" { return []Problem{Problem{File: "", Line: cited.Line, Kind: "verse-unresolved", Detail: cited.Reference}} }
+	if Appears(text, cited.Quote) { return []Problem{} }
+	[]Problem{Problem{File: "", Line: cited.Line, Kind: "verse-mismatch", Detail: cited.Reference + ": " + preview(cited.Quote)}}
+}
+
+// verseText is the verses of a reference on one line, or "" when it names none.
+// A book of one chapter is cited `Jude 14`, which is `Jude 1:14`.
+func verseText(reference string) string needs bible.Corpus {
+	let text = versesOf(reference)
+	if text != "" { return text }
+	let words = javascript.Fields(reference)
+	if len(words) < 2 || !numbered(words[len(words)-1]) { return "" }
+	let verse = words[len(words)-1]
+	versesOf(javascript.Trim(strings.Slice(reference, 0, len(reference)-len(verse))) + " 1:" + verse)
+}
+
+// numbered reports whether text is a number or two with a dash between them.
+func numbered(text string) bool {
+	let first = digitsBefore(text, len(text))
+	if first == len(text) { return false }
+	first == 0 || text[first-1] == '-' && first > 1 && digitsBefore(text, first-1) == 0
+}
+
+func versesOf(reference string) string needs bible.Corpus {
+	let answer = bible.Look(reference, 0) catch {
+	case bible.Unavailable:
+		return ""
+	}
+	match answer {
+	case bible.Referenced as found:
+		strings.Join(slices.Transform(found.Verses, func(verse bible.Verse) string { verse.Text }), " ")
+	case bible.Searched:
+		""
+	}
+}
+
+func ofWitness(cited Witness) []Problem fails writings.Unavailable needs writings.Library | go.Foreign {
+	let mut out = []Problem{}
+	let named = if len(cited.Refcodes) == 0 { "" } else { cited.Refcodes[len(cited.Refcodes)-1] }
+	if spliced(cited.Quote) { out = out.Append(Problem{File: "", Line: cited.Line, Kind: "witness-spliced", Detail: named}) }
+	let count = WordCount(cited.Quote)
+	if count > WordLimit { out = out.Append(Problem{File: "", Line: cited.Line, Kind: "witness-too-long", Detail: named + ": \(count) words"}) }
+	for refcode in cited.Refcodes {
+		let found = try writings.Library.Citing(writings.KeyOf(refcode))
+		if len(found) == 0 { continue }
+		let mut texts = []string{}
+		for each in found { texts = texts.Append(writings.TextOf(each.Paragraph)) }
+		if !Appears(strings.Join(texts, " "), cited.Quote) { out = out.Append(Problem{File: "", Line: cited.Line, Kind: "witness-mismatch", Detail: refcode + ": " + preview(cited.Quote)}) }
+		return out
+	}
+	out.Append(Problem{File: "", Line: cited.Line, Kind: "witness-unresolved", Detail: cited.Kind + " " + (if len(cited.Refcodes) == 0 { "" } else { cited.Refcodes[0] })})
+}
+
+func preview(quote string) string {
+	let cut = javascript.Cut(quote, 70)
+	"\"" + cut + (if cut == quote { "" } else { "…" }) + "\""
+}

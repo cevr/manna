@@ -1,0 +1,13 @@
+test ACitationIsALineOfItsShape {
+	let found = Citations("- _Heb 1:1, 2._ \"God, who at sundry times\" — gloss\ntext\n[SOP DA 25.2] \"Christ was treated\" — gloss\n[PIONEER Waggoner, GCDB March 11, 1891, page 75.13] \"a\"")
+	assert len(found) == 3
+	assert found[0] == Scripture{Line: 1, Reference: "Heb 1:1-2", Quote: "God, who at sundry times"}
+	assert len(Citations("- _Heb 1:1._ \"open")) == 0
+}
+
+// ASplicedQuotationIsLookedForInPieces: how the words are compared is held by
+// parity/notes-text.ts, since a test may not call Go's normal forms.
+test ASplicedQuotationIsLookedForInPieces {
+	assert pieces("the word [is] God") == []string{"the word ", " God"}
+	assert pieces("an open [bracket") == []string{"an open [bracket"}
+}

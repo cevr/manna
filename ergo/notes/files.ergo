@@ -1,0 +1,84 @@
+import fs
+
+// Files is the documents that notes are made of.
+type Files {
+	Read(path string) string fails Lost,
+	// Write makes a file that is there hold text.
+	Write(path string, text string) fails Lost,
+	// Names is what a folder holds, by name; none when it cannot be read.
+	Names(folder string) []string,
+}
+
+// Lost is a file that cannot be read or written, and why.
+type Lost { Path string, Reason string }
+
+// Disk is the files of this computer.
+type Disk { host fs.Host } implements Files
+
+func NewDisk(host fs.Host) Disk { Disk{host: host} }
+
+func Read(d Disk, path string) string fails Lost {
+	d.host.ReadFile(path) catch {
+	case fs.NotFound:
+		return Lost{Path: path, Reason: "it is not there"}
+	case fs.Denied:
+		return Lost{Path: path, Reason: "it may not be read"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+}
+
+// Write puts a new file in the old one's place, so that a write that stops
+// leaves the old text. In a folder that takes no new file it writes over the
+// old one, as the original always does.
+func Write(d Disk, path string, text string) fails Lost {
+	try d.writable(path)
+	d.host.WriteFile(path, text) catch {
+	case fs.Denied:
+		try d.over(path, text)
+	case fs.NotFound:
+		return Lost{Path: path, Reason: "it is not there"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+}
+
+// writable opens the file to add to it, and adds nothing: a file that may not
+// be written is not to be replaced.
+func writable(d Disk, path string) fails Lost {
+	let file = d.host.OpenAppend(path, fs.Shared()) catch {
+	case fs.NotFound:
+		return Lost{Path: path, Reason: "it is not there"}
+	case fs.Denied:
+		return Lost{Path: path, Reason: "it may not be written"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+	file.Close()
+}
+
+func over(d Disk, path string, text string) fails Lost {
+	let real = d.host.Resolve(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		path
+	}
+	let file = d.host.OpenExisting(real) catch {
+	case fs.NotFound, fs.Denied:
+		return Lost{Path: path, Reason: "it may not be written"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+	file.Write(text) catch {
+	case fs.Denied:
+		return Lost{Path: path, Reason: "it may not be written"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+}
+
+func Names(d Disk, folder string) []string {
+	d.host.ReadDir(folder) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		[]string{}
+	}
+}

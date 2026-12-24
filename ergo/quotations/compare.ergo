@@ -1,0 +1,54 @@
+import go golang.org/x/text/unicode/norm
+import manna/javascript
+import strings
+
+// WordLimit is the most words of a witness: a punchline, one clause.
+let WordLimit = 30
+
+// words is a text as a quotation must keep it: its words in order, without
+// their case, their marks and the signs between them. `[is]`, a word that the
+// King James supplies, stays a word.
+func words(text string) string needs go.Foreign {
+	let mut out = strings.NewBuilder()
+	for letter in javascript.Letters(norm.NFKD.String(text)) {
+		if javascript.Mark(letter) || strings.Contains("[]‹›¶", letter) { continue }
+		out.WriteString(if strings.Contains("'‘’ʼ", letter) { "'" } else if javascript.Letter(letter) || javascript.Digit(letter) { letter } else { " " })
+	}
+	javascript.Lower(strings.Join(javascript.Fields(out.String()), " "))
+}
+
+// Appears reports whether a quotation is word for word in source. What it holds
+// in square brackets is the quoter's own: the pieces around it are looked for,
+// one after the other.
+func Appears(source string, quote string) bool needs go.Foreign {
+	let mut rest = words(source)
+	let mut any = false
+	for piece in pieces(quote) {
+		let wanted = words(piece)
+		if wanted == "" { continue }
+		let at = strings.Index(rest, wanted)
+		if at < 0 { return false }
+		rest = from(rest, at+len(wanted))
+		any = true
+	}
+	any
+}
+
+// pieces is a quotation parted at what it holds in square brackets.
+func pieces(quote string) []string {
+	let mut out = []string{}
+	let mut rest = quote
+	for true {
+		let open = strings.Index(rest, "[")
+		let close = if open < 0 { -1 } else { strings.Index(from(rest, open), "]") }
+		if close < 0 { break }
+		out = out.Append(strings.Slice(rest, 0, open))
+		rest = from(rest, open+close+1)
+	}
+	out.Append(rest)
+}
+
+func spliced(quote string) bool { strings.Contains(quote, "...") || strings.Contains(quote, "…") }
+
+// WordCount is the number of words that a quotation takes from its source.
+func WordCount(quote string) int needs go.Foreign { len(javascript.Fields(words(strings.Join(pieces(quote), " ")))) }

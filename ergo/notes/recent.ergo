@@ -1,0 +1,35 @@
+import io
+import manna/javascript
+import strings
+
+// Note is a note as Notes lists it.
+type Note { ID string "id", Name string "name", Created string "creationDate", Modified string "modificationDate" }
+
+// Recent is the twenty notes that Notes lists first.
+func Recent() []Note fails Refused needs AppleScript | io.Stdout | io.Stderr {
+	Info("🔄 Fetching list of notes...")
+	let answer = javascript.Trim(try AppleScript.Run(listScript))
+	Info("📊 Parsing note list...")
+	let mut notes = []Note{}
+	let mut odd = []string{}
+	for line in strings.Split(answer, "\n") {
+		if javascript.Trim(line) == "" { continue }
+		let parts = strings.Split(line, "|")
+		if len(parts) == 4 { notes = notes.Append(Note{ID: parts[0], Name: parts[1], Created: parts[2], Modified: parts[3]}) } else { odd = odd.Append(line) }
+	}
+	if len(odd) > 0 { Warn("Skipped \(len(odd)) malformed lines: " + strings.Join(odd, "; ")) }
+	Info("✅ Found \(len(notes)) notes.")
+	notes
+}
+
+// RecentText is notes as a table.
+func RecentText(notes []Note) string {
+	if len(notes) == 0 { return "No notes found.\n" }
+	let mut out = "Recent Apple Notes:\n\nID                                                              | Name                                     | Modified\n----------------------------------------------------------------|------------------------------------------|--------------------\n"
+	for note in notes { out += celled(note.ID, 64) + "| " + celled(note.Name, 40) + "| " + javascript.Cut(note.Modified, 20) + "\n" }
+	out + "\nTotal: \(len(notes)) notes (showing most recent 20)\n"
+}
+
+func celled(text string, width int) string { if len(javascript.Units(text)) > width { javascript.Cut(text, width-3) + "..." } else { javascript.PadEnd(text, width) } }
+
+func RecentJSON(notes []Note) string { javascript.JSON(notes) }

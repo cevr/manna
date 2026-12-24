@@ -1,0 +1,160 @@
+import manna/bunmarkdown
+import manna/javascript
+import strings
+
+let styles = embedded[string]("styles.txt")
+
+// Body is Markdown as the HTML of a note's body.
+func Body(text string) string {
+	"<html>\n    <head>\n      <meta charset=\"utf-8\">\n      <style>\n" + styles + "</style>\n    </head>\n    <body>\n      " + styled(bunmarkdown.HTML(spaced(text))) + "\n    </body>\n    </html>"
+}
+
+// spaced is Markdown with three empty lines before a heading's two to four
+// `#`s, for each `#` that two or more follow to its space, and two after the
+// line that holds them.
+func spaced(text string) string {
+	let runes = javascript.Runes(text)
+	let letters = javascript.Letters(text)
+	let mut opened = strings.NewBuilder()
+	for i in 0..len(runes) {
+		let mut end = i
+		for end < len(runes) && runes[end] == '#' { end += 1 }
+		if end-i >= 2 && end-i <= 4 && end < len(runes) && javascript.Space(runes[end]) { opened.WriteString("\n\n\n") }
+		opened.WriteString(letters[i])
+	}
+	let mut out = strings.NewBuilder()
+	let mut heading = false
+	let mut last = ""
+	for letter in javascript.Letters(opened.String()) {
+		out.WriteString(letter)
+		if letter == "\n" && heading { out.WriteString("\n\n") }
+		heading = !broken(letter) && (heading || letter == "#" && last == "#")
+		last = letter
+	}
+	out.String()
+}
+
+// styled marks a teaching's lines, so that a glance tells them apart: a
+// verse's reference bold and its gloss muted, each line of a paragraph a
+// paragraph, and each kind of marker line in its colour.
+func styled(html string) string {
+	let mut out = glossed(tight(html))
+	out = parted(out)
+	out = threads(out)
+	out = strings.ReplaceAll(out, "<p>? ", "<p>" + coloured("#b5762a", "?") + " ")
+	out = strings.ReplaceAll(out, "<p>Ask: ", "<p>" + coloured("#5c8f4e", "Ask:") + " ")
+	for mark in []string{"▸ builds on:", "⇄"} { out = strings.ReplaceAll(out, "<p>" + mark + " ", "<p>" + coloured("#8a74b8", mark) + " ") }
+	out
+}
+
+func coloured(colour string, text string) string { "<font color=\"" + colour + "\"><b>" + text + "</b></font>" }
+
+func from(text string, at int) string { strings.Slice(text, at, len(text)) }
+
+// upTo is where end first is in text from at on, with no line end before it,
+// or -1.
+func upTo(text string, at int, end string) int {
+	let found = strings.Index(from(text, at), end)
+	if found < 0 || broken(strings.Slice(text, at, at+found)) { -1 } else { at + found }
+}
+
+func broken(text string) bool { strings.ContainsRune(text, '\n') || strings.ContainsRune(text, '\r') || strings.ContainsRune(text, '\u2028') || strings.ContainsRune(text, '\u2029') }
+
+// tight takes the paragraph tags from a list item that starts with one:
+// /<li>\s*<p>(.*?)<\/p>/g.
+func tight(html string) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for true {
+		let item = strings.Index(from(html, at), "<li>")
+		if item < 0 { break }
+		let start = at + item + 4
+		out.WriteString(strings.Slice(html, at, start))
+		at = start
+		let spaces = len(from(html, start)) - len(strings.TrimLeft(from(html, start), " \t\n\v\f\r\u00A0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF"))
+		if !strings.HasPrefix(from(html, start+spaces), "<p>") { continue }
+		let end = upTo(html, start+spaces+3, "</p>")
+		if end < 0 { continue }
+		out.WriteString(strings.Slice(html, start+spaces+3, end))
+		at = end + 4
+	}
+	out.WriteString(from(html, at))
+	out.String()
+}
+
+// glossed marks a verse bullet: its reference, its quotation and its gloss.
+func glossed(html string) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for true {
+		let item = strings.Index(from(html, at), "<li><em>")
+		if item < 0 { break }
+		let start = at + item
+		out.WriteString(strings.Slice(html, at, start))
+		at = start + 8
+		let closed = strings.Index(from(html, at), "<")
+		let quote = at + closed + 6
+		if closed > 0 && strings.HasPrefix(from(html, at+closed), "</em> &quot;") {
+			let dash = upTo(html, quote+6, "&quot; — ")
+			if dash >= 0 {
+				let gloss = dash + len("&quot; — ")
+				let end = glossEnd(html, gloss)
+				if end >= 0 {
+					out.WriteString("<li><b>" + strings.Slice(html, at, at+closed) + "</b> " + strings.Slice(html, quote, dash+6) + " <font color=\"#8a8a8e\"><i>— " + strings.Slice(html, gloss, end) + "</i></font>")
+					at = end
+					continue
+				}
+			}
+		}
+		out.WriteString("<li><em>")
+	}
+	out.WriteString(from(html, at))
+	out.String()
+}
+
+// glossEnd is the first line feed or item's end from at on, or -1 when neither
+// comes before another line end.
+func glossEnd(html string, at int) int {
+	let item = strings.Index(from(html, at), "</li>")
+	let feed = strings.Index(from(html, at), "\n")
+	let end = if item < 0 || feed >= 0 && feed < item { feed } else { item }
+	if end < 0 || broken(strings.Slice(html, at, at+end)) { -1 } else { at + end }
+}
+
+// parted makes each line of a paragraph a paragraph.
+func parted(html string) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for true {
+		let open = strings.Index(from(html, at), "<p>")
+		if open < 0 { break }
+		let end = strings.Index(from(html, at+open), "</p>")
+		if end < 0 { break }
+		out.WriteString(strings.Slice(html, at, at+open))
+		out.WriteString(strings.ReplaceAll(strings.Slice(html, at+open, at+open+end), "\n", "</p><p>"))
+		out.WriteString("</p>")
+		at += open + end + 4
+	}
+	out.WriteString(from(html, at))
+	out.String()
+}
+
+// threads colours a thread's name, from its arrow to the next tag or line end.
+func threads(html string) string {
+	let mut out = strings.NewBuilder()
+	let mut at = 0
+	for true {
+		let arrow = strings.Index(from(html, at), ">↗ ")
+		if arrow < 0 { break }
+		let name = at + arrow + 1
+		out.WriteString(strings.Slice(html, at, name))
+		at = name
+		let before = strings.Slice(html, 0, name)
+		if !strings.HasSuffix(before, "<li>") && !strings.HasSuffix(before, "<p>") { continue }
+		let end = strings.IndexAny(from(html, name), "<\n")
+		at = if end < 0 { len(html) } else { name + end }
+		out.WriteString(coloured("#2f8f8f", strings.Slice(html, name, at)))
+	}
+	out.WriteString(from(html, at))
+	out.String()
+}

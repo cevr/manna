@@ -1,0 +1,112 @@
+// Package quotations finds what a teaching document quotes and compares it, word
+// for word, with what its sources say. A document quotes in two shapes of line:
+//
+//	- _Rom 4:3._ "Abraham believed God" — gloss
+//	[SOP DA 25.2] "punchline" — gloss
+//	[PIONEER Waggoner, GCDB March 11, 1891, page 75.13] "punchline" — gloss
+
+import manna/javascript
+import strings
+
+// Citation is one quotation and the line that it is on. A witness names one or
+// more reference codes, the most likely first: a name and a periodical's code
+// both hold commas, so each comma may be where the name ends.
+type Citation = Scripture{Line int, Reference string, Quote string} | Witness{Line int, Kind string, Refcodes []string, Quote string}
+
+// Citations is what a document quotes, by its lines.
+func Citations(markdown string) []Citation {
+	let mut out = []Citation{}
+	for i, line in strings.Split(markdown, "\n") {
+		let text = trimmedLeft(line)
+		let found = if strings.HasPrefix(text, "-") { scripture(from(text, 1), i+1) } else if strings.HasPrefix(text, "[") { witness(from(text, 1), i+1) } else { None }
+		match found {
+		case Some as citation:
+			out = out.Append(citation.Value)
+		case None:
+		}
+	}
+	out
+}
+
+func from(text string, at int) string { strings.Slice(text, at, len(text)) }
+
+func trimmedLeft(text string) string { strings.TrimSuffix(javascript.Trim(text+"x"), "x") }
+
+func trimmedRight(text string) string { strings.TrimPrefix(javascript.Trim("x"+text), "x") }
+
+func spaced(text string) bool { trimmedLeft(text) != text }
+
+func scripture(text string, line int) Option[Citation] {
+	let named = trimmedLeft(text)
+	if !spaced(text) || !strings.HasPrefix(named, "_") { return None }
+	let end = strings.Index(from(named, 1), "_")
+	if end < 2 || named[end] != '.' { return None }
+	let after = from(named, end+2)
+	if !spaced(after) { return None }
+	match quoteIn(after) {
+	case Some as quote:
+		Some[Citation]{Value: Scripture{Line: line, Reference: reference(strings.Slice(named, 1, end)), Quote: quote.Value}}
+	case None:
+		None
+	}
+}
+
+func witness(text string, line int) Option[Citation] {
+	let kind = if strings.HasPrefix(text, "SOP") { "SOP" } else if strings.HasPrefix(text, "PIONEER") { "PIONEER" } else { return None }
+	let body = from(text, len(kind))
+	let end = strings.Index(body, "]")
+	if end < 2 || !spaced(body) { return None }
+	match quoteIn(from(body, end+1)) {
+	case Some as quote:
+		Some[Citation]{Value: Witness{Line: line, Kind: kind, Refcodes: refcodes(kind, strings.Slice(body, 0, end)), Quote: quote.Value}}
+	case None:
+		None
+	}
+}
+
+// quoteIn is the quotation that text starts with: up to the first quotation
+// mark that a dash or the line's end follows.
+func quoteIn(text string) Option[string] {
+	let quoted = trimmedLeft(text)
+	if !strings.HasPrefix(quoted, "\"") { return None }
+	let mut end = 2
+	for end < len(quoted) {
+		let next = strings.Index(from(quoted, end), "\"")
+		if next < 0 { return None }
+		end += next
+		let quote = strings.Slice(quoted, 1, end)
+		if strings.ContainsRune(quote, '\r') || strings.ContainsRune(quote, '\u2028') || strings.ContainsRune(quote, '\u2029') { return None }
+		let after = trimmedLeft(from(quoted, end+1))
+		if after == "" || strings.HasPrefix(after, "—") { return Some[string]{Value: quote} }
+		end += 1
+	}
+	None
+}
+
+// reference is a reference as the Bible's reader takes it: `Heb 1:1, 2` is
+// `Heb 1:1-2`.
+func reference(written string) string {
+	let text = javascript.Trim(written)
+	let last = digitsBefore(text, len(text))
+	if last == len(text) { return text }
+	let comma = len(trimmedRight(strings.Slice(text, 0, last))) - 1
+	if comma < 1 || text[comma] != ',' { return text }
+	let first = digitsBefore(text, comma)
+	if first == comma || first < 1 || text[first-1] != ':' { return text }
+	strings.Slice(text, 0, comma) + "-" + from(text, last)
+}
+
+// digitsBefore is where the digits that end at end start.
+func digitsBefore(text string, end int) int {
+	let mut i = end
+	for i > 0 && text[i-1] >= '0' && text[i-1] <= '9' { i -= 1 }
+	i
+}
+
+func refcodes(kind string, body string) []string {
+	if kind == "SOP" { return []string{javascript.Trim(body)} }
+	let parts = strings.Split(body, ",")
+	let mut out = []string{}
+	for i in 1..len(parts) { out = out.Append(javascript.Trim(strings.Join(parts[i:len(parts)], ","))) }
+	out
+}

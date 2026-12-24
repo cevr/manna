@@ -1,0 +1,116 @@
+// The driver of the notes' parity (parity/notes-text.ts): answers each line of
+// standard input with one line. A line is a question and its texts, parted by
+// tabs, each text a JSON string. parity/notes-text-original.ts is the same
+// program over the TypeScript CLI's own functions.
+import io
+import json
+import manna/frontmatter
+import manna/javascript
+import manna/notes
+import manna/quotations
+import strings
+
+type NoQuestion { Line string }
+
+func decoded[T wire](written string) T fails NoQuestion needs wired[T] {
+	json.Decode(json.Codec[T]{MaxBytes: 0, MaxDepth: 0}, written) catch {
+	case _:
+		return NoQuestion{Line: written}
+	}
+}
+
+func list(texts []string) string { javascript.Compact(texts) }
+
+func field(d frontmatter.Document, name string) string {
+	match d.Field(name) {
+	case frontmatter.Absent:
+		"absent"
+	case frontmatter.Word as word:
+		"text " + word.Text
+	case frontmatter.Other as other:
+		"other " + other.Text
+	}
+}
+
+func matter(text string) string {
+	let d = frontmatter.Read(text) catch {
+	case frontmatter.Unreadable:
+		return "refused"
+	}
+	let mut split = []string{}
+	for each in d.Texts("apple_note_split").GetOr([]frontmatter.Entry{}) { split = split.Append(each.Name).Append(each.Text) }
+	list([]string{d.Content, field(d, "apple_note_id"), field(d, "topic")}) + list(split)
+}
+
+func updated(text string) string {
+	let one = frontmatter.Updated(text, "apple_note_id", "x-coredata://A/ICNote/p1") catch {
+	case frontmatter.Unreadable:
+		"refused"
+	}
+	let several = frontmatter.UpdatedTexts(text, "apple_note_split", []frontmatter.Entry{frontmatter.Entry{Name: "b", Text: "x-coredata://A/ICNote/p1"}, frontmatter.Entry{Name: "10", Text: "yes"}, frontmatter.Entry{Name: "9", Text: ""}}) catch {
+	case frontmatter.Unreadable:
+		"refused"
+	}
+	let none = frontmatter.Removed(text, "apple_note_id") catch {
+	case frontmatter.Unreadable:
+		"refused"
+	}
+	list([]string{one, several, none})
+}
+
+func sections(text string) string {
+	let split = notes.Split(text)
+	let mut out = []string{split.Title}
+	for each in split.Parts { out = out.Append(each.Slug).Append(each.Title).Append(each.Markdown).Append(notes.Promoted(each)) }
+	list(out)
+}
+
+func note(text string) string { list([]string{notes.Title(text).GetOr("no title"), notes.Body(text)}) }
+
+func citations(text string) string needs go.Foreign {
+	let mut out = []string{}
+	for each in quotations.Citations(text) {
+		match each {
+		case quotations.Scripture as verse:
+			out = out.Append(list([]string{"\(verse.Line)", verse.Reference, verse.Quote, "\(quotations.WordCount(verse.Quote))"}))
+		case quotations.Witness as witness:
+			out = out.Append(list([]string{"\(witness.Line)", witness.Kind, witness.Quote, "\(quotations.WordCount(witness.Quote))"}.Concat(witness.Refcodes)))
+		}
+	}
+	strings.Join(out, " ")
+}
+
+func answer(line string) string fails NoQuestion needs go.Foreign {
+	let (question, rest) = strings.CutOrAll(line, "\t")
+	let (first, second) = strings.CutOrAll(rest, "\t")
+	match question {
+	case "matter":
+		matter(try decoded[string](first))
+	case "updated":
+		updated(try decoded[string](first))
+	case "sections":
+		sections(try decoded[string](first))
+	case "note":
+		note(try decoded[string](first))
+	case "citations":
+		citations(try decoded[string](first))
+	case "appears":
+		"\(quotations.Appears(try decoded[string](first), try decoded[string](second)))"
+	case "sorted":
+		list(javascript.Collated(strings.Split(try decoded[string](first), "\n")))
+	case _:
+		NoQuestion{Line: question}
+	}
+}
+
+func main() fails NoQuestion needs Ambient | go.Foreign {
+	let mut out = []byte{}
+	for line in io.NewStdin().Lines() {
+		out = out.AppendString(try answer(line)).Append('\n')
+		if len(out) >= 65536 {
+			io.NewHost().Print(out.Text())
+			out = []byte{}
+		}
+	}
+	io.NewHost().Print(out.Text())
+}
