@@ -1,0 +1,22 @@
+import go unicode
+
+// Letter, Mark and Digit report whether a character is of Unicode's class L, M
+// or N: \p{L}, \p{M}, \p{N}.
+func Letter(letter string) bool { unicode.IsLetter(Runes(letter)[0]) }
+func Mark(letter string) bool   { unicode.IsMark(Runes(letter)[0]) }
+func Digit(letter string) bool  { unicode.IsNumber(Runes(letter)[0]) }
+
+// Words is the runs of letters and digits in text, `text.match(/[\p{L}\p{N}]+/gu)`.
+func Words(text string) []string {
+	let mut out = []string{}
+	let mut run = ""
+	for letter in Letters(text) {
+		if Letter(letter) || Digit(letter) {
+			run = run + letter
+			continue
+		}
+		if run != "" { out = out.Append(run) }
+		run = ""
+	}
+	if run != "" { out.Append(run) } else { out }
+}

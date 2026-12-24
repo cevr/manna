@@ -1,0 +1,31 @@
+import strings
+
+// CutCountsUnits: what is cut has n units, or is the whole text.
+law CutCountsUnits(text string, n uint8) {
+	let whole = Units(text)
+	let cut = Units(Cut(text, int(n)))
+	len(cut) == (if len(whole) < int(n) { len(whole) } else { int(n) })
+}
+
+test LowerIsJavaScripts {
+	assert Lower("ABC\u0130 \u03a3\u0391\u03a3 \u03a3") == "abci\u0307 \u03c3\u03b1\u03c2 \u03c3"
+	assert Lower("\u0391\u03a3'\u0391 \u0391\u03a3'") == "\u03b1\u03c3'\u03b1 \u03b1\u03c2'"
+	assert Lower("\u00c9A") == "\u00e9a"
+}
+
+test WordsAreLettersAndDigits {
+	assert Words("Christ's  1st \u00e6on\u2014x") == []string{"Christ", "s", "1st", "\u00e6on", "x"}
+	assert Words("*\"-") == []string{}
+}
+
+// TrimTakesOnlySpace: what Trim leaves starts and ends with no space, and
+// spaces around it do not change it.
+law TrimTakesOnlySpace(text string) {
+	let left = Trim(text)
+	Trim(" \n"+text+"\u00a0") == left && Trim(left) == left && strings.Contains(text, left)
+}
+
+test SpaceIsJavaScripts {
+	assert Trim("\u00a0\ufeff\u2003a b\u3000\u2028\t") == "a b"
+	assert Trim("\u200ba\u0085") == "\u200ba\u0085"
+}

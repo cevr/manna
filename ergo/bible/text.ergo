@@ -1,4 +1,4 @@
-import json
+import manna/javascript
 import strconv
 import strings
 
@@ -49,38 +49,5 @@ func outs(verses []Verse) []VerseOut {
 	out
 }
 
-// JSON is v as JavaScript's JSON.stringify(v, null, 2) writes it, and a line
-// feed.
-func JSON[T wire](v T) string needs wired[T] {
-	let text = json.EncodeIndent(json.Codec[T]{MaxBytes: 0, MaxDepth: 0}, v, "", "  ") + "\n"
-	if !strings.Contains(text, "\\u") { return text }
-	let mut parts = []string{}
-	let mut from = 0
-	let mut i = 0
-	for i < len(text) {
-		if text[i] != '\\' {
-			i += 1
-			continue
-		}
-		if text[i+1] != 'u' {
-			i += 2
-			continue
-		}
-		parts = parts.Append(strings.Slice(text, from, i))
-		parts = parts.Append(javaScript(strings.Slice(text, i, i+6)))
-		i += 6
-		from = i
-	}
-	parts = parts.Append(strings.Slice(text, from, len(text)))
-	strings.Join(parts, "")
-}
-
-// javaScript is std's escape of a character as JSON.stringify writes that
-// character: four of them differ.
-func javaScript(escape string) string {
-	if escape == "\\u0008" { return "\\b" }
-	if escape == "\\u000c" { return "\\f" }
-	if escape == "\\u2028" { return "\u2028" }
-	if escape == "\\u2029" { return "\u2029" }
-	escape
-}
+// JSON is javascript.JSON, as this package's callers know it.
+func JSON[T wire](v T) string needs wired[T] { javascript.JSON(v) }

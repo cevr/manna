@@ -1,4 +1,3 @@
-import filepath
 import io
 import manna/bible
 import manna/bible/query
@@ -38,13 +37,7 @@ func coloured() bool needs os.Ambient { io.NewHost().IsTerminal() || variable("F
 // openBible opens the Bible store that BIBLE_DB_PATH names, or the installed
 // one.
 func openBible() sqlite.Store fails os.Exit needs os.Ambient | go.Foreign {
-	let named = variable("BIBLE_DB_PATH")
-	let path = if named == "" { filepath.Join([]string{home(), ".bible", "bible.db"}) } else { named }
-	let folder = os.NewHost().Getwd() catch {
-	case os.NoWorkdir as e:
-		return os.Exit{Code: 1, Message: "manna: cannot find the working directory: " + e.Message}
-	}
-	sqlite.Open(filepath.AbsFrom(folder, path)) catch {
+	sqlite.Open(try storeAt("BIBLE_DB_PATH", "bible.db")) catch {
 	case bible.Unavailable as e:
 		return unavailable(e)
 	}

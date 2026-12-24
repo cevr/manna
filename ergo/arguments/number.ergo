@@ -1,0 +1,50 @@
+import math
+import strconv
+
+// number is a text read as an integer: a decimal number with a whole value
+// that JavaScript holds exactly, another decimal number, or no number.
+type number = whole{N int} | fraction{} | noNumber{}
+
+// largest is JavaScript's greatest safe integer.
+let largest = 9007199254740991.0
+
+func integer(text string) number {
+	if !decimal(text) { return noNumber }
+	let f = strconv.ParseFloat(text) catch {
+	case strconv.Malformed:
+		return noNumber
+	case strconv.OutOfRange:
+		return fraction
+	}
+	if math.Trunc(f) != f || math.Abs(f) > largest { return fraction }
+	whole{N: int(f)}
+}
+
+// decimal reports whether text is [+-]?\d*\.?\d+([eE][+-]?\d+)?, whole.
+func decimal(text string) bool {
+	let n = len(text)
+	let mut i = signed(text, 0)
+	let before = digits(text, i)
+	let point = before < n && text[before] == '.'
+	let from = if point { before + 1 } else { i }
+	i = digits(text, from)
+	if i == from { return false }
+	if i < n && (text[i] == 'e' || text[i] == 'E') {
+		let exponent = signed(text, i+1)
+		i = digits(text, exponent)
+		if i == exponent { return false }
+	}
+	i == n
+}
+
+// signed is where text goes on after an optional sign at i.
+func signed(text string, i int) int {
+	if i < len(text) && (text[i] == '+' || text[i] == '-') { i + 1 } else { i }
+}
+
+// digits is where the digits of text from i end.
+func digits(text string, i int) int {
+	let mut at = i
+	for at < len(text) && text[at] >= '0' && text[at] <= '9' { at += 1 }
+	at
+}

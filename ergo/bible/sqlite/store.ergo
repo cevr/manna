@@ -1,59 +1,30 @@
 // Package sqlite is the Bible store as a file, `~/.bible/bible.db`: the
-// bible.Corpus and the concordance.Lexicon over SQLite. It alone names the
-// driver, modules/sqlite/sqlite (the Go route's), so the native binding,
-// modules/sqlite/native/sqlite, takes its place here (GAPS.md, row 6).
+// bible.Corpus and the concordance.Lexicon over SQLite.
 
-import github.com/cevr/ergo/modules/sqlite/sqlite
 import manna/bible
 import manna/bible/concordance
+import manna/javascript
+import manna/store
 import sql
 import strings
 
 // Store is an open Bible store. Nothing writes to it.
-type Store { db sql.DB } implements bible.Corpus, concordance.Lexicon
+type Store { file store.Store } implements bible.Corpus, concordance.Lexicon
 
-// Open opens the store at path, an absolute one, for reading only: SQLite
-// takes no lock on it and writes nothing beside it. The process holds it to
-// its end.
+// Open opens the store at path, an absolute one.
 func Open(path string) Store fails bible.Unavailable needs go.Foreign {
-	let options = sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: ""}
-	let db = sqlite.OpenWith("file:"+escaped(path)+"?mode=ro&immutable=1", options) catch {
-	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
-		return unavailable(e)
+	let file = store.Open(path) catch {
+	case store.Unavailable as e:
+		return bible.Unavailable{Reason: e.Reason}
 	}
-	Store{db: db}
-}
-
-// escaped is path as the path of a URI.
-func escaped(path string) string {
-	strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(path, "%", "%25"), "?", "%3f"), "#", "%23")
+	Store{file: file}
 }
 
 func query(s Store, statement string, args []sql.Value) []sql.Row fails bible.Unavailable {
-	s.db.Query(statement, args) catch {
-	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
-		return unavailable(e)
+	s.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return bible.Unavailable{Reason: e.Reason}
 	}
-}
-
-func unavailable(e sql.Failure) bible.Unavailable {
-	let reason = match e {
-	case sql.Unique as f:
-		f.Constraint
-	case sql.NoRows as f:
-		f.Statement
-	case sql.Serialization as f:
-		f.Message
-	case sql.Deadlock as f:
-		f.Message
-	case sql.Timeout as f:
-		f.Message
-	case sql.Closed as f:
-		f.Message
-	case sql.Other as f:
-		f.Message
-	}
-	bible.Unavailable{Reason: reason}
 }
 
 func Chapter(s Store, book int, chapter int) []bible.Verse fails bible.Unavailable {
@@ -66,7 +37,7 @@ func Chapter(s Store, book int, chapter int) []bible.Verse fails bible.Unavailab
 // Search finds text as one phrase of SQLite's full-text index, best first by
 // its rank. Quotes and asterisks are no part of a phrase.
 func Search(s Store, text string, limit int) []bible.Verse fails bible.Unavailable {
-	let phrase = bible.Trimmed(strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(text, "'", ""), "\"", ""), "*", ""))
+	let phrase = javascript.Trim(strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(text, "'", ""), "\"", ""), "*", ""))
 	if phrase == "" { return []bible.Verse{} }
 	verses(try s.query(
 		"SELECT v.book, v.chapter, v.verse, v.text FROM verses AS v JOIN verses_fts AS fts ON v.rowid = fts.rowid WHERE verses_fts MATCH ? AND v.version_code = 'KJV' ORDER BY rank LIMIT ?",
@@ -77,7 +48,7 @@ func Search(s Store, text string, limit int) []bible.Verse fails bible.Unavailab
 func verses(rows []sql.Row) []bible.Verse {
 	let mut out = []bible.Verse{}
 	for row in rows {
-		out = out.Append(bible.Verse{Book: integer(row, 0), Chapter: integer(row, 1), Verse: integer(row, 2), Text: text(row, 3)})
+		out = out.Append(bible.Verse{Book: store.Integer(row, 0), Chapter: store.Integer(row, 1), Verse: store.Integer(row, 2), Text: store.Text(row, 3)})
 	}
 	out
 }
@@ -102,13 +73,13 @@ func entries(rows []sql.Row) []concordance.Entry {
 	let mut out = []concordance.Entry{}
 	for row in rows {
 		out = out.Append(concordance.Entry{
-			Number:          text(row, 0),
-			Language:        if text(row, 1) == "greek" { concordance.Greek } else { concordance.Hebrew },
-			Lemma:           text(row, 2),
-			Transliteration: optional(row, 3),
-			Pronunciation:   optional(row, 4),
-			Definition:      text(row, 5),
-			KjvDefinition:   optional(row, 6),
+			Number:          store.Text(row, 0),
+			Language:        if store.Text(row, 1) == "greek" { concordance.Greek } else { concordance.Hebrew },
+			Lemma:           store.Text(row, 2),
+			Transliteration: store.Optional(row, 3),
+			Pronunciation:   store.Optional(row, 4),
+			Definition:      store.Text(row, 5),
+			KjvDefinition:   store.Optional(row, 6),
 		})
 	}
 	out
@@ -121,36 +92,7 @@ func Hits(s Store, number string) []concordance.Hit fails bible.Unavailable {
 	)
 	let mut out = []concordance.Hit{}
 	for row in rows {
-		out = out.Append(concordance.Hit{Book: integer(row, 0), BookName: text(row, 1), Chapter: integer(row, 2), Verse: integer(row, 3), Text: text(row, 4), Word: text(row, 5)})
+		out = out.Append(concordance.Hit{Book: store.Integer(row, 0), BookName: store.Text(row, 1), Chapter: store.Integer(row, 2), Verse: store.Integer(row, 3), Text: store.Text(row, 4), Word: store.Text(row, 5)})
 	}
 	out
-}
-
-// integer, text and optional are a row's column as the schema declares it. A
-// NULL is no text, or the empty one where a text must be.
-func integer(row sql.Row, at int) int {
-	match row.Values[at] {
-	case sql.Int as n:
-		int(n.N)
-	case _:
-		0
-	}
-}
-
-func text(row sql.Row, at int) string {
-	match optional(row, at) {
-	case Some as t:
-		t.Value
-	case None:
-		""
-	}
-}
-
-func optional(row sql.Row, at int) Option[string] {
-	match row.Values[at] {
-	case sql.Text as t:
-		Some[string]{Value: t.S}
-	case _:
-		None
-	}
 }

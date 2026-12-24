@@ -1,0 +1,45 @@
+import filepath
+import io
+import manna/arguments
+import manna/command
+import os
+
+// read is what a line asks of the command form, whose arguments are args. The
+// help text and a refusal are printed here, and then there is no Use. The
+// original answers what only it does, and any help text that it would colour.
+func read(form arguments.Form, args []string, call command.Call) Option[arguments.Use] fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match arguments.Read(form, call.Verbose, args) {
+	case arguments.Use as use:
+		Some[arguments.Use]{Value: use}
+	case arguments.Help as help:
+		try printHelp(help.Text, call)
+		None
+	case arguments.Refused as refused:
+		try printHelp(refused.Help, call)
+		io.NewErrors().Eprint(refused.Message)
+		return os.Exit{Code: 1, Message: ""}
+	case arguments.Theirs:
+		try command.Original.Answer(call.Line)
+		None
+	}
+}
+
+func printHelp(text string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	if coloured() { try command.Original.Answer(call.Line) }
+	io.NewHost().Print(text)
+}
+
+// storeAt is the path of a store: the one the variable names, or name in the
+// folder `manna init` fills.
+func storeAt(override string, name string) string fails os.Exit needs os.Ambient | go.Foreign {
+	let named = variable(override)
+	let folder = os.NewHost().Getwd() catch {
+	case os.NoWorkdir as e:
+		return os.Exit{Code: 1, Message: "manna: cannot find the working directory: " + e.Message}
+	}
+	filepath.AbsFrom(folder, if named == "" { installed(name) } else { named })
+}
+
+func installed(name string) string needs os.Ambient { filepath.Join([]string{home(), ".bible", name}) }
+
+let jsonOutput = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output JSON instead of formatted text"}

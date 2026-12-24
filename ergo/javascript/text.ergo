@@ -1,0 +1,108 @@
+import strings
+import utf8
+
+// Runes is text's characters.
+func Runes(text string) []rune {
+	let mut out = []rune{}
+	let mut i = 0
+	for i < len(text) {
+		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
+		out = out.Append(d.Rune)
+		i += d.Size
+	}
+	out
+}
+
+// Letters is text's characters, each as a text.
+func Letters(text string) []string {
+	let mut out = []string{}
+	let mut i = 0
+	for i < len(text) {
+		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
+		out = out.Append(strings.Slice(text, i, i+d.Size))
+		i += d.Size
+	}
+	out
+}
+
+// Units is text's UTF-16 units, what JavaScript counts a text in.
+func Units(text string) []int {
+	let mut out = []int{}
+	for r in Runes(text) {
+		let n = int(r)
+		if n > 65535 {
+			out = out.Append((n-65536)/1024 + 55296)
+			out = out.Append((n-65536)%1024 + 56320)
+		} else {
+			out = out.Append(n)
+		}
+	}
+	out
+}
+
+// Cut is the first n units of text, `text.slice(0, n)`. Half a character at
+// the end is U+FFFD, as it prints.
+func Cut(text string, n int) string {
+	let mut out = ""
+	let mut at = 0
+	for letter in Letters(text) {
+		if at >= n { break }
+		at += len(Units(letter))
+		out = out + (if at > n { "\ufffd" } else { letter })
+	}
+	out
+}
+
+// Lower is `text.toLowerCase()`. It differs from std's ToLower in two
+// letters: a dotted capital I keeps its dot, and a sigma that ends a word is
+// the final one.
+func Lower(text string) string {
+	if !strings.Contains(text, "\u0130") && !strings.Contains(text, "\u03a3") { return strings.ToLower(text) }
+	let from = Letters(text)
+	let mut out = ""
+	for i in 0..len(from) {
+		if from[i] == "\u0130" {
+			out = out + "i\u0307"
+		} else if from[i] == "\u03a3" && cased(from, i, -1) && !cased(from, i, 1) {
+			out = out + "\u03c2"
+		} else {
+			out = out + strings.ToLower(from[i])
+		}
+	}
+	out
+}
+
+// cased reports whether the next letter of a word from i, that way, has a
+// case. Marks and the signs that stand inside a word are passed over.
+func cased(letters []string, i int, way int) bool {
+	let mut at = i + way
+	for at >= 0 && at < len(letters) {
+		let letter = letters[at]
+		if strings.ToLower(letter) != strings.ToUpper(letter) { return true }
+		if !Mark(letter) && !strings.Contains("'.:^`\u00a8\u00ad\u00af\u00b4\u00b7\u00b8\u2018\u2019\u2024\u2027", letter) { return false }
+		at += way
+	}
+	false
+}
+
+// Space is JavaScript's \s: its white space and line terminators.
+func Space(r rune) bool {
+	r == ' ' || (r >= '\t' && r <= '\r') || r == '\u00a0' || r == '\u1680' || (r >= '\u2000' && r <= '\u200a') || r == '\u2028' || r == '\u2029' || r == '\u202f' || r == '\u205f' || r == '\u3000' || r == '\ufeff'
+}
+
+// Trim is `text.trim()`.
+func Trim(text string) string {
+	let letters = Letters(text)
+	let mut from = 0
+	let mut to = len(text)
+	for letter in letters {
+		if !Space(Runes(letter)[0]) { break }
+		from += len(letter)
+	}
+	let mut i = len(letters)
+	for i > 0 && to > from && Space(Runes(letters[i-1])[0]) {
+		i -= 1
+		to -= len(letters[i])
+	}
+	strings.Slice(text, from, to)
+}

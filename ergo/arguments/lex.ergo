@@ -1,5 +1,5 @@
+import manna/javascript
 import strings
-import utf8
 
 // token is one piece of a command line. A short flag's Raw is its own dash
 // and letter, and a long flag's the whole argument.
@@ -27,7 +27,7 @@ func lex(args []string) lexed {
 			tokens = tokens.Append(flag{Name: strings.Slice(arg, 2, end), Raw: arg, Long: true, HasValue: equals >= 0, Value: value})
 			continue
 		}
-		let cluster = letters(strings.Slice(arg, 1, end))
+		let cluster = javascript.Letters(strings.Slice(arg, 1, end))
 		if len(cluster) == 0 { tokens = tokens.Append(flag{Name: "", Raw: "-", Long: false, HasValue: true, Value: value}) }
 		for k in 0..len(cluster) {
 			let last = k == len(cluster)-1 && equals >= 0
@@ -75,27 +75,4 @@ func wordAt(tokens []token, i int) string {
 	case flag:
 		""
 	}
-}
-
-func runes(text string) []rune {
-	let mut out = []rune{}
-	let mut i = 0
-	for i < len(text) {
-		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
-		out = out.Append(d.Rune)
-		i += d.Size
-	}
-	out
-}
-
-// letters is text's characters, each as a text.
-func letters(text string) []string {
-	let mut out = []string{}
-	let mut i = 0
-	for i < len(text) {
-		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
-		out = out.Append(strings.Slice(text, i, i+d.Size))
-		i += d.Size
-	}
-	out
 }

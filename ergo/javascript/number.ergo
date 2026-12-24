@@ -1,0 +1,39 @@
+import strconv
+import strings
+
+// Natural is the whole number from 0 to the greatest safe integer that
+// `Number(text)` is, if it is one: "" is 0, " 12 " is 12, "0x10" is 16 and
+// "1e3" is 1000.
+func Natural(text string) Option[int] {
+	let digits = Trim(text)
+	if digits == "" { return Some[int]{Value: 0} }
+	let prefix = strings.ToLower(strings.Slice(digits, 0, if len(digits) < 2 { len(digits) } else { 2 }))
+	for base in []int{16, 8, 2} {
+		if prefix != (if base == 16 { "0x" } else if base == 8 { "0o" } else { "0b" }) { continue }
+		let rest = strings.Slice(digits, 2, len(digits))
+		if !drawn(rest, "0123456789abcdefABCDEF") { return None }
+		let n = strconv.ParseInt(rest, base, 64) catch {
+		case strconv.Malformed, strconv.OutOfRange:
+			return None
+		}
+		return safe(float64(n))
+	}
+	if !drawn(digits, "0123456789+-.eE") { return None }
+	let f = strconv.ParseFloat(digits) catch {
+	case strconv.Malformed, strconv.OutOfRange:
+		return None
+	}
+	safe(f)
+}
+
+func safe(f float64) Option[int] {
+	if f >= 0.0 && f <= 9007199254740991.0 && float64(int(f)) == f { Some[int]{Value: int(f)} } else { None }
+}
+
+// drawn reports whether text is of letters only, one of them at least.
+func drawn(text string, letters string) bool {
+	for letter in Letters(text) {
+		if !strings.Contains(letters, letter) { return false }
+	}
+	text != ""
+}

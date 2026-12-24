@@ -1,3 +1,4 @@
+import manna/javascript
 import strings
 import utf8
 
@@ -65,7 +66,7 @@ func reference(t text) Option[Query] {
 	case None:
 	}
 	for r in t.runes {
-		if !asciiLetter(r) && !space(r) { return None }
+		if !asciiLetter(r) && !javascript.Space(r) { return None }
 	}
 	match resolve(t.whole) {
 	case Some as b:
@@ -107,8 +108,8 @@ func scan(s string) text {
 func trimmed(t text) text {
 	let mut a = 0
 	let mut b = len(t.runes)
-	for a < b && space(t.runes[a]) { a += 1 }
-	for b > a && space(t.runes[b-1]) { b -= 1 }
+	for a < b && javascript.Space(t.runes[a]) { a += 1 }
+	for b > a && javascript.Space(t.runes[b-1]) { b -= 1 }
 	let mut runes = []rune{}
 	let mut offs = []int{}
 	let base = t.offs[a]
@@ -119,10 +120,6 @@ func trimmed(t text) text {
 	offs = offs.Append(t.offs[b] - base)
 	text{runes: runes, offs: offs, whole: strings.Slice(t.whole, t.offs[a], t.offs[b])}
 }
-
-// Trimmed is query without JavaScript white space at either end, as the CLI
-// reads the words it was given.
-func Trimmed(query string) string { trimmed(scan(query)).whole }
 
 // Split is a text cut as /^(.+?)\s*(\d+)(\s*SEP\s*(\d+))*$/ cuts it: the
 // shortest book part, then the numbers.
@@ -146,16 +143,16 @@ func split(t text, seps []rune) Option[Split] {
 		start = i
 		numbers = numbers.Append(value(r, i, end))
 		if k == 0 { break }
-		for i > 0 && space(r[i-1]) { i -= 1 }
+		for i > 0 && javascript.Space(r[i-1]) { i -= 1 }
 		if i == 0 || r[i-1] != seps[k-1] { return None }
 		i -= 1
-		for i > 0 && space(r[i-1]) { i -= 1 }
+		for i > 0 && javascript.Space(r[i-1]) { i -= 1 }
 		k -= 1
 	}
 	// numbers holds the values right to left; first is the leftmost one.
 	let mut first = numbers[len(numbers)-1]
 	let mut cut = start
-	for cut > 0 && space(r[cut-1]) { cut -= 1 }
+	for cut > 0 && javascript.Space(r[cut-1]) { cut -= 1 }
 	if cut == 0 {
 		// The first number starts the text: the book is its first digit.
 		let end = firstEnd(r)
@@ -226,7 +223,7 @@ func collapse(s string) string {
 	let mut pending = false
 	let mut wrote = false
 	for r in t.runes {
-		if space(r) {
+		if javascript.Space(r) {
 			pending = true
 			continue
 		}
@@ -255,11 +252,6 @@ func spaceAfterDigit(s string) string {
 func digit(r rune) bool { r >= '0' && r <= '9' }
 
 func asciiLetter(r rune) bool { (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') }
-
-// space is JavaScript's \s: its white space and line terminators.
-func space(r rune) bool {
-	r == ' ' || (r >= '\t' && r <= '\r') || r == '\u00a0' || r == '\u1680' || (r >= '\u2000' && r <= '\u200a') || r == '\u2028' || r == '\u2029' || r == '\u202f' || r == '\u205f' || r == '\u3000' || r == '\ufeff'
-}
 
 // lineEnd is a rune JavaScript's "." does not match.
 func lineEnd(r rune) bool { r == '\n' || r == '\r' || r == '\u2028' || r == '\u2029' }

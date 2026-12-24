@@ -1,0 +1,142 @@
+import manna/javascript
+import strconv
+import strings
+
+// fault is one thing wrong with the arguments; the refusal's text groups them
+// by Kind.
+type fault { Kind Wrong, Text string }
+
+type Wrong = NoSuchFlag{} | NoSuchCommand{} | BadValue{}
+
+// badFlag is a flag's value that is refused, or missing when it is empty.
+func badFlag(name string, value string, expected string) fault {
+	let text = if value == "" {
+		"Missing value for flag --" + name + ". " + expected
+	} else {
+		"Invalid value for flag --" + name + ": \"" + value + "\". " + expected
+	}
+	fault{Kind: BadValue, Text: text}
+}
+
+func badArgument(name string, value string, expected string) fault {
+	fault{Kind: BadValue, Text: "Invalid value for argument <" + name + ">: \"" + value + "\". " + expected}
+}
+
+func missing(name string) fault { fault{Kind: BadValue, Text: "Missing required argument: " + name} }
+
+func unexpected(words []string) fault {
+	let mut quoted = []string{}
+	for word in words { quoted = quoted.Append(javascript.Compact(word)) }
+	fault{Kind: BadValue, Text: "Unexpected positional argument" + (if len(words) == 1 { "" } else { "s" }) + ": " + strings.Join(quoted, ", ")}
+}
+
+func tooMany(name string, times int) fault { badFlag(name, strconv.Itoa(times)+" occurrences", "Expected: at most 1 value") }
+
+// noFlag is a flag that the command at path does not have. near is what it has
+// instead.
+func noFlag(printed string, path []string, near []string) fault {
+	let mut names = []string{}
+	for name in near { names = names.Append("--" + name) }
+	fault{Kind: NoSuchFlag, Text: "Unrecognized flag: " + printed + " in command manna " + strings.Join(path, " ") + suggestion(names)}
+}
+
+func noCommand(name string, path []string, near []string) fault {
+	fault{Kind: NoSuchCommand, Text: "Unknown subcommand \"" + name + "\" for \"manna " + strings.Join(path, " ") + "\"" + suggestion(near)}
+}
+
+func suggestion(near []string) string {
+	if len(near) == 0 { "" } else { "\n\n  Did you mean this?\n    " + strings.Join(near, "\n    ") }
+}
+
+// refusal is the faults as stderr shows them: by kind, in the order the kinds
+// came, and with control characters written out.
+func refusal(faults []fault) string {
+	let mut kinds = []Wrong{}
+	for f in faults {
+		let mut known = false
+		for kind in kinds { known = known || kind == f.Kind }
+		if !known { kinds = kinds.Append(f.Kind) }
+	}
+	let mut text = if len(faults) == 1 { "\nERROR\n" } else { "\nERRORS\n" }
+	for kind in kinds {
+		for f in faults {
+			if f.Kind == kind { text = text + "  " + shown(f.Text) + "\n" }
+		}
+	}
+	text
+}
+
+let hex = "0123456789abcdef"
+
+// shown is text with its control characters, tab and line ends apart, as \xNN.
+func shown(text string) string {
+	let mut out = ""
+	for letter in javascript.Letters(text) {
+		let n = int(letter[0])
+		if n < 32 && letter != "\t" && letter != "\n" && letter != "\r" || n == 127 {
+			out = out + "\\x" + strings.Slice(hex, n/16, n/16+1) + strings.Slice(hex, n%16, n%16+1)
+		} else {
+			out = out + letter
+		}
+	}
+	out
+}
+
+// flagNames are the names a wrong flag of f is compared with.
+func flagNames(f Form) []string {
+	let mut names = []string{}
+	for each in f.Flags {
+		names = names.Append(each.Name)
+		if each.Kind == Switch { names = names.Append("no-" + each.Name) }
+	}
+	names
+}
+
+func commandNames(f Form) []string {
+	let mut names = []string{}
+	for each in f.Commands { names = names.Append(each.Name) }
+	names
+}
+
+// nearest is the candidates at the least edit distance from name, when it is
+// at most two.
+func nearest(name string, candidates []string) []string {
+	let mut near = []string{}
+	let mut best = 2
+	for candidate in candidates {
+		let d = distance(name, candidate)
+		if d < best {
+			near = []string{candidate}
+			best = d
+		} else if d == best {
+			near = near.Append(candidate)
+		}
+	}
+	near
+}
+
+// distance is the Levenshtein distance of two texts in JavaScript's
+// characters, UTF-16 units.
+func distance(a string, b string) int {
+	let from = javascript.Units(a)
+	let to = javascript.Units(b)
+	let mut row = []int{}
+	for j in 0..len(to)+1 { row = row.Append(j) }
+	for i in 1..len(from)+1 {
+		let mut next = []int{i}
+		for j in 1..len(to)+1 {
+			let cost = if from[i-1] == to[j-1] { 0 } else { 1 }
+			next = next.Append(least(least(row[j]+1, next[j-1]+1), row[j-1]+cost))
+		}
+		row = next
+	}
+	row[len(to)]
+}
+
+func least(a int, b int) int { if a < b { a } else { b } }
+
+// DistanceIsZeroOnlyForItself: a text is at distance zero from itself alone,
+// and the distance is the same both ways.
+law DistanceIsZeroOnlyForItself(a string, b string) {
+	distance(a, a) == 0 && (distance(a, b) == 0) == (javascript.Units(a) == javascript.Units(b)) && distance(a, b) == distance(b, a)
+}
