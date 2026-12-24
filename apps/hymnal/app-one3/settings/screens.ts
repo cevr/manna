@@ -10,12 +10,11 @@ import { pick } from '../player/pick';
 import { playerSheet } from '../player/screen';
 import { onWeb } from '../ui/platform';
 
+/** A screen's options on either platform: a title and no header, and on a phone the sheet's own. */
+type SheetScreen = Pick<typeof playerSheet, 'title' | 'headerShown'> & Partial<typeof playerSheet>;
+
 const sheetTitled = (title: string) =>
-  pick<{ readonly title: string; readonly headerShown: boolean }>(
-    onWeb,
-    { title, headerShown: false },
-    { ...playerSheet, title },
-  );
+  pick<SheetScreen>(onWeb, { title, headerShown: false }, { ...playerSheet, title });
 
 export const settingsScreen = sheetTitled('Settings');
 
