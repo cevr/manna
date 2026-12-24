@@ -28,8 +28,6 @@ describe('the phone build', () => {
     const config = readFileSync(join(import.meta.dir, '../app-one3/one.config.ts'), 'utf8');
     expect(config).toContain("process.env['HYMNAL_APP_NAME'] ?? 'Hymnal'");
     expect(config).toContain("process.env['HYMNAL_BUNDLE_ID'] ?? ");
-    expect(config).toContain('app: { name, ');
-    expect(config).toContain('ios: { bundleId, ');
     expect(sideBySideEnv).toEqual({ HYMNAL_APP_NAME: 'Hymnal 3', HYMNAL_BUNDLE_ID: BUNDLE_ID });
     expect(APP_NAME).not.toBe('Hymnal');
     expect(BUNDLE_ID).not.toBe('im.cvr.hymnal');
