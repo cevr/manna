@@ -73,7 +73,7 @@ describe("the watches, as a build's reads change", () => {
   );
 
   it.live(
-    "a package's source folders are watched by one watch of its src, and a save in any of them is heard",
+    "a package's source folders are watched by one watch of its src, any other folder for its own files alone, and a save in any of them is heard",
     () =>
       Effect.gen(function* () {
         const { spec } = yield* appFolder;
@@ -143,7 +143,7 @@ describe("the watches, as a build's reads change", () => {
         );
         expect(heard.build).toBeGreaterThan(0);
         expect((yield* Ref.get(watched)).filter((dir) => !dir.startsWith('..'))).toEqual([
-          'loose true',
+          'loose false',
           'src true',
         ]);
       }).pipe(Effect.scoped, Effect.provide(Platform)),
