@@ -22,6 +22,7 @@ import { describe, fingeringOf } from '~/hymns/shapes';
 import { available } from '~/tuner/native';
 
 import { useGivesWay } from '../player/givesWay';
+import { useDone } from '../ui/done';
 import { ChordBox } from './ChordBox';
 import { type ChordParams, type Shown, shownOf } from './href';
 import './chords.css';
@@ -33,6 +34,7 @@ export function ChordScreen() {
 
 function ChordSheet({ shown }: { readonly shown: Option.Option<Shown> }) {
   const router = useRouter();
+  const done = useDone();
   return (
     <div data-testid="chord-sheet" className="chord-sheet">
       <div className="chord-head">
@@ -46,12 +48,7 @@ function ChordSheet({ shown }: { readonly shown: Option.Option<Shown> }) {
             Tuner
           </button>
         )}
-        <button
-          type="button"
-          aria-label="Done"
-          className="chord-done"
-          onClick={() => router.back()}
-        >
+        <button type="button" aria-label="Done" className="chord-done" onClick={done}>
           Done
         </button>
       </div>

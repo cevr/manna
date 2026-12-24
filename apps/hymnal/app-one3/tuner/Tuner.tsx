@@ -22,7 +22,7 @@ import { useAtomSet, useAtomValue } from '@effect/atom-react';
 import type { Cause } from 'effect';
 import { Clock, Data, Duration, Effect, Fiber, Match, Option } from 'effect';
 import * as Atom from 'effect/reactivity/Atom';
-import { One, useIsFocused, useParams, useRouter } from 'one';
+import { One, useIsFocused, useParams } from 'one';
 import { useDerive, useValue, Values, type Value } from 'one/values';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -70,6 +70,7 @@ import { type Reading, reading, readingOn, type StringId } from '~/tuner/tuning'
 
 import { pick as either } from '../player/pick';
 import { announce } from '../reader/announce';
+import { useDone } from '../ui/done';
 import { feedOn } from './feed';
 import { pickedName } from './pickedName';
 import './tuner.css';
@@ -245,7 +246,7 @@ function Tuner({
   readonly sounding: boolean;
   readonly pause: () => void;
 }) {
-  const router = useRouter();
+  const done = useDone();
   const focusedScreen = useIsFocused();
   const [phase, setPhase] = useState<Phase['_tag']>('Checking');
   const [shown, setShown] = useState<Shown>(nothing);
@@ -477,12 +478,7 @@ function Tuner({
   return (
     <div data-testid="tuner-screen" className="tuner-screen">
       <div className="tuner-head">
-        <button
-          type="button"
-          aria-label="Done"
-          className="tuner-done"
-          onClick={() => router.back()}
-        >
+        <button type="button" aria-label="Done" className="tuner-done" onClick={done}>
           Done
         </button>
         <button

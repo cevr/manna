@@ -32,6 +32,7 @@ import { ABOUT_GROUPS, MORE_LIKE } from '~/reader/about-rules';
 import { openAtTopic, searchAt, searchOpen, searchQuery } from '~/reader/place';
 
 import { useGivesWay } from '../player/givesWay';
+import { useDone } from '../ui/done';
 import { hymnHref } from '../ui/href';
 import { PressArea } from '../ui/Press';
 import { onWeb } from '../ui/platform';
@@ -46,6 +47,7 @@ export function AboutScreen() {
 
 function AboutSheet({ hymn }: { readonly hymn: Option.Option<HymnText> }) {
   const router = useRouter();
+  const done = useDone();
   const navigation = useNavigation();
   const setQuery = useAtomSet(searchQuery);
   const setSearching = useAtomSet(searchOpen);
@@ -76,12 +78,7 @@ function AboutSheet({ hymn }: { readonly hymn: Option.Option<HymnText> }) {
   return (
     <div data-testid="about-sheet" className="about-sheet">
       <div className="about-head">
-        <button
-          type="button"
-          aria-label="Done"
-          className="about-done"
-          onClick={() => router.back()}
-        >
+        <button type="button" aria-label="Done" className="about-done" onClick={done}>
           Done
         </button>
       </div>

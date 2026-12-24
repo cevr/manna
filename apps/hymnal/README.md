@@ -47,11 +47,18 @@ inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's
 imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
 opens every page the app declares in a browser: each shows its words, answers
-a press with its own running code and loads every module, and both bundles hold
-that one version. The dev server's browser bundler, unlike `one build`'s,
+a press with its own running code, loads every module and writes no error or
+warning to the console, and both bundles hold that one version. It presses
+each page's `Done` too (the tuner, About this hymn, the chord sheet;
+`app-one3/ui/done.ts`): back to the screen under it, or home when the page was
+opened by its address or loaded again. The dev server's browser bundler, unlike `one build`'s,
 does not read `./chord.js` as `chord.ts`, so for `one dev` alone
 `config/options.ts` gives it the native build's resolver
 (`config/js-extension.ts`).
+
+`bun run typecheck` reads `app-one3` and its tests by `app-one3/tsconfig.json`,
+against the types One writes in `app-one3/.one/types`; where there are none yet
+it has One write them (`one check --no-types`).
 
 On One 3 the tuner is `app-one3/tuner/Tuner.tsx` at `/tuner`, a
 full-screen modal over the shared session, focus and pitch
