@@ -1430,12 +1430,10 @@ const ROOT = Effect.map(Path.Path, (path) => path.join(import.meta.dir, '..', '.
 /** Every doc the test reads, listed as the file loads: a test each. */
 const PLACES = docPlaces(`${import.meta.dir}/../../..`);
 
-const codeRead = Effect.runPromiseExit(
+// oxlint-disable-next-line effect/noAsyncFunction -- the repo's code as the docs name it, read once for every doc's test as the file loads, so no case's time limit holds its cost
+const repoCode = await Effect.runPromiseExit(
   Effect.flatMap(ROOT, readCode).pipe(Effect.provide(BunServices.layer)),
 );
-
-/** The repo's code as the docs name it, read once (`readCode`). */
-const repoCode = Effect.flatten(Effect.promise(() => codeRead));
 
 const TOKENS_CSS = 'packages/film/src/player/tokens.css';
 
