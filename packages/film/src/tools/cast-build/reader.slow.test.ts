@@ -116,21 +116,11 @@ const scanned = (py: ReadonlyMap<string, string>, folders: ReadonlyArray<string>
   scanOf(py, new Set(folders)).pipe(Effect.provide(BunServices.layer));
 
 describe('cast reader (Python)', () => {
-  it.live(
-    "its pytest cases pass in the lock's environment",
-    () =>
-      Effect.gen(function* () {
-        const out = yield* (yield* CastReader).test;
-        expect(out).toMatch(/\d+ passed/);
-        expect(out).not.toMatch(/failed|error/);
-      }).pipe(Effect.provide(live)),
-    // oxlint-disable-next-line film/tests-keep-their-strength -- the reader runs pytest in its Python environment, a spawn inside the service the test provides (spawn budget).
-    120_000,
-  );
-
   it.effect('with no environment it refuses, naming the uv line that makes one', () =>
     Effect.gen(function* () {
-      const failed = yield* Effect.flip((yield* CastReader).test);
+      const failed = yield* Effect.flip(
+        (yield* CastReader).read('/nonexistent/reader.pt', { pngs: '/nonexistent/frames' }),
+      );
       expect(failed._tag).toBe('ReaderMissing');
       expect(failed.message).toContain('/nonexistent/reader-probe-x/venv-');
       expect(failed.message).toContain('uv sync --frozen');

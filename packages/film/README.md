@@ -3098,6 +3098,15 @@ the reader was trained on. `film concept reader import|read|eval|chain`
 (`tools/cast-build/reader-cli.ts`) reads with a checkpoint by name, by
 hash, or as `current`: the reader the committed reader lock names.
 
+The reader's own pytest cases (`reader/tests/`) need that environment, and
+no script or check runs them. Run them by hand after a change to the
+Python, from the repository's root; the command makes the environment when
+it is not there (torch and transformers, a large download):
+
+```sh
+cd packages/film/reader && UV_PROJECT_ENVIRONMENT="${FILM_READER_HOME:-$HOME/.cache/bible-film/reader}/venv-$(shasum -a 256 uv.lock | cut -c1-12)" uv run --frozen --python 3.12 pytest -q
+```
+
 ### The review: `film review`, and keep needs evidence
 
 `film review <film> --set <name> --scene <id> --at <place> --at <place>

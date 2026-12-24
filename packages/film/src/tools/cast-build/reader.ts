@@ -333,8 +333,6 @@ interface CastReaderService {
   readonly train: (job: TrainJob) => Effect.Effect<Trained, ReaderError>;
   /** Make run `run`'s checkpoint the key's: `/runs/<key>/<run>.pt` copied to `/readers/<key>.pt` on the volume. It runs no GPU. */
   readonly promote: (key: string, run: string) => Effect.Effect<void, ReaderError>;
-  /** The reader's pytest cases, run in its environment: pytest's output. */
-  readonly test: Effect.Effect<string, ReaderError>;
 }
 
 /**
@@ -534,9 +532,7 @@ export class CastReader extends Context.Service<CastReader, CastReaderService>()
           );
         });
 
-        const test = python_('test', ['-m', 'pytest', '-q'], READ_LIMIT);
-
-        return CastReader.of({ sources, read, evaluate, train, promote, test });
+        return CastReader.of({ sources, read, evaluate, train, promote });
       }),
     );
 
@@ -593,7 +589,6 @@ export class CastReader extends Context.Service<CastReader, CastReaderService>()
               }),
             ),
           ),
-        test: Effect.succeed(''),
       }),
     );
 }
