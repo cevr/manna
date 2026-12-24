@@ -20576,7 +20576,7 @@ export const MISREAD: ReadonlyArray<Underlay> = [
 ];
 
 /**
- * Pins once in HELD that the page they cite contradicts, kept as they stood.
+ * Pins once in HELD or LAW that the page they cite contradicts, kept as they stood.
  * 446:1:4: the page sings And on G, the and old on A and roll on the D-E beam.
  * 537:4:2: it sings When on A, by on G, Thy and grace on E and the on the D-C
  * beam. 174 line 4: it prints one quarter C# over the line's first word, on
