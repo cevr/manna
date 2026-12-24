@@ -30,6 +30,7 @@
   --look-hit: #ffe9e6;
   --look-text: 'Literata', Georgia, serif;
   --look-small: 'Archivo', Helvetica, Arial, sans-serif;
+  --look-measure: 56ch;
   --look-column: 620px;
   --look-wide: 1080px;
   --look-margin: 200px;

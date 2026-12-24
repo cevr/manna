@@ -14,6 +14,9 @@ body:has(.stop) {
     padding: 0;
     font-weight: inherit;
   }
+  & :where(h1, h2, p, li, dt, dd, blockquote, figcaption, footer, small, b, span, q) {
+    max-width: var(--look-measure);
+  }
   & :where(ul, ol) {
     list-style: none;
   }
@@ -142,10 +145,13 @@ body:has(.stop) {
   & dl {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px 36px;
+    gap: 2px 36px;
   }
   & dt {
     font-weight: 700;
+  }
+  & dd {
+    min-height: 44px;
   }
   & a {
     display: inline-block;
@@ -166,22 +172,36 @@ body:has(.stop) {
   margin: 0 auto 1.15em;
 }
 .stop-note {
-  padding: 0.6em 0.22em;
-  font: 600 0.68em/0 var(--look-small);
+  display: inline-block;
+  min-width: 44px;
+  font: 600 1em/44px var(--look-small);
   font-variant-numeric: tabular-nums;
-  vertical-align: super;
   color: var(--look-accent);
 
   &:hover {
     text-decoration: underline;
   }
 }
+/* A number inside a sentence: 24 px and more to press, drawn no wider than the number. */
+.stop-row > p .stop-note {
+  --beside: calc((25px - 1ch) / 2);
+  display: inline;
+  padding: 0.5em var(--beside);
+  margin-inline: calc(0.22em - var(--beside));
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+}
 .stop-behind {
   font: 400 0.8em/1 var(--look-small);
   color: var(--look-mute);
+}
+.stop-row > p .stop-behind .stop-note {
+  margin-inline: 0;
+  font-size: 0.85em;
 
-  & .stop-note {
-    font-size: 0.85em;
+  &:first-of-type {
+    margin-left: calc(0.22em - var(--beside));
   }
 }
 
@@ -205,23 +225,13 @@ body:has(.stop) {
     color: var(--look-ink);
   }
   & li > span {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
     color: var(--look-mute);
   }
-  & .stop-note {
-    font-size: 1em;
-    line-height: inherit;
-    vertical-align: baseline;
-    padding: 0.2em 0.22em 0.2em 0;
-  }
-}
-
-@media (width < 1180px) {
-  .stop-sources li > span .stop-note {
-    display: inline-block;
-    min-width: 32px;
-    line-height: 44px;
-    padding: 0;
+  & li > span > span:last-child {
+    flex: 1 1 100px;
+    padding: 12px 0 4px;
   }
 }
 
@@ -278,6 +288,10 @@ body:has(.stop) {
     margin-top: 18px;
     font: 600 16px/1.4 var(--look-small);
     color: var(--look-mute);
+  }
+  & .stop-note {
+    margin-block: -11px;
+    text-align: center;
   }
   & b {
     font-weight: 600;

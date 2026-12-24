@@ -14,6 +14,7 @@ import { stopAnnouncement, stopWords } from '../page/bodies-browser.ts';
 import { arrivalOf, arrived } from '../page/loader.ts';
 import { Chart, chartHref, START, stopAt, stopHref, StopPlace } from '../page/url.ts';
 import { ArriveEvent, arriveMachine } from './arrive.ts';
+import { holdKey, keep, keptAt, restore, store } from './kept.ts';
 import './look.css';
 import './stop.css';
 import {
@@ -37,9 +38,6 @@ type ArriveActor = Effect.Success<typeof spawnArriving>;
 
 /** Keys that move the page, or the place a reader is at on it. */
 const MOVING = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab']);
-
-/** Where each history entry was left by a link, so Back returns to the line it was followed from. */
-const left = new Map<string, number>();
 
 /** A press that follows a link in this page, and not into another tab or a download. */
 const plain = (event: MouseEvent) =>
@@ -142,7 +140,10 @@ const Sources = (props: { readonly notes: ReadonlyArray<Numbered> }) => {
                 <For each={source.pages}>
                   {(page) => (
                     <span>
-                      <For each={page.notes}>{(note) => <Note {...note} />}</For> {page.ref}
+                      <span>
+                        <For each={page.notes}>{(note) => <Note {...note} />}</For>
+                      </span>{' '}
+                      <span>{page.ref}</span>
                     </span>
                   )}
                 </For>
@@ -178,7 +179,14 @@ const Words = (props: { readonly stop: StopWords; readonly passage: Passage }) =
           <span class="stop-behind">
             {' '}
             {lead()}
-            <For each={behind()}>{(note) => <Note {...note} />}</For>
+            <For each={behind()}>
+              {(note) => (
+                <>
+                  {' '}
+                  <Note {...note} />
+                </>
+              )}
+            </For>
           </span>
         </Show>
         <Show when={props.passage.refs.length > 0}>
@@ -362,10 +370,12 @@ const Foot = (props: { readonly stop: StopWords }) => (
         </For>
       </ul>
     </section>
-    <p class="stop-ours">
-      The headings, the opening and the joining lines are ours. The rest is the page’s own account
-      of its sources, and the words in quotation marks are the writers’.
-    </p>
+    <div class="stop-ours">
+      <p>
+        The headings, the opening and the joining lines are ours. The rest is the page’s own account
+        of its sources, and the words in quotation marks are the writers’.
+      </p>
+    </div>
     <nav class="stop-onward" aria-label="The tour">
       <For each={Option.toArray(props.stop.next)}>
         {(next) => <NextStop stop={props.stop} next={next} />}
@@ -435,7 +445,7 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
       untrack(() => known(id)),
     );
 
-  const place = () => {
+  const place = (kept: boolean) => {
     const at = target();
     const head = Option.flatMap(article, (el) => Option.fromNullishOr(el.querySelector('h1')));
     for (const el of Option.toArray(at))
@@ -444,8 +454,9 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
         ...el.querySelectorAll('details'),
       ])
         closed.open = true;
-    Option.match(Option.fromUndefinedOr(left.get(untrack(entry).key)), {
-      onSome: (top) => window.scrollTo({ top, behavior: 'instant' }),
+    const left = Option.filter(keptAt(untrack(entry).key), () => kept);
+    Option.match(Option.all([left, article]), {
+      onSome: ([was, el]) => restore(was, el),
       onNone: () =>
         Option.match(at, {
           onNone: () => window.scrollTo({ top: 0, behavior: 'instant' }),
@@ -458,6 +469,22 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
     }
   };
 
+  /** Back where he was, when this history entry was left at a place; else to the one it names. */
+  const arriving = (key: string) =>
+    Option.match(keptAt(key), {
+      onNone: () => ArriveEvent.Asked,
+      onSome: () => ArriveEvent.Returned,
+    });
+  let last = '';
+  createEffect(
+    () => entry().key,
+    (key) => {
+      if (key === last) return;
+      last = key;
+      holdKey(key);
+      send(arriving(key));
+    },
+  );
   createEffect(
     () => Option.isSome(words()),
     (here) => {
@@ -467,24 +494,15 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
   createEffect(words, (stop) =>
     Option.match(stop, { onNone: () => () => {}, onSome: (here) => named(here) }),
   );
-  let last = untrack(entry).key;
-  createEffect(
-    () => entry().key,
-    (key) => {
-      if (key === last) return;
-      last = key;
-      send(ArriveEvent.Asked);
-    },
-  );
   createEffect(
     () => {
       const now = state();
-      if (now._tag === 'Placing') return now.time;
-      return 0;
+      if (now._tag === 'Placing') return now;
+      return { time: 0, kept: false };
     },
-    (time) => {
+    ({ time, kept }) => {
       if (time === 0) return;
-      place();
+      place(kept);
       const settled = () => {
         if (!gone) send(ArriveEvent.Settled({ time }));
       };
@@ -496,11 +514,22 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
 
   onSettled(() => {
     const moved = () => send(ArriveEvent.Moved);
+    const keeping = () => {
+      if (untrack(state)._tag !== 'Reading') return;
+      for (const el of Option.toArray(article)) keep(untrack(entry).key, el);
+    };
+    const leaving = () => {
+      keeping();
+      store();
+    };
     const onKey = (event: KeyboardEvent) => {
       if (MOVING.has(event.key)) moved();
     };
     const sized = new ResizeObserver(() => send(ArriveEvent.Shifted));
     for (const el of Option.toArray(article)) sized.observe(el);
+    window.addEventListener('scroll', keeping, { passive: true });
+    window.addEventListener('pagehide', leaving);
+    window.addEventListener('click', keeping, { capture: true });
     window.addEventListener('wheel', moved, { passive: true });
     window.addEventListener('touchmove', moved, { passive: true });
     window.addEventListener('pointerdown', moved, { passive: true });
@@ -508,6 +537,9 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
     return () => {
       gone = true;
       sized.disconnect();
+      window.removeEventListener('scroll', keeping);
+      window.removeEventListener('pagehide', leaving);
+      window.removeEventListener('click', keeping, { capture: true });
       window.removeEventListener('wheel', moved);
       window.removeEventListener('touchmove', moved);
       window.removeEventListener('pointerdown', moved);
@@ -540,7 +572,6 @@ const Reading = (props: { readonly stop: StopId; readonly actor: ArriveActor }) 
       ref={(el) => {
         article = Option.some(el);
       }}
-      onClick={() => left.set(untrack(entry).key, window.scrollY)}
     >
       <p class="stop-heard" role="status">
         {heard()}

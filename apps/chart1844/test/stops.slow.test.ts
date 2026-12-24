@@ -19,6 +19,13 @@ const WIDTHS = [
   { width: 1024, height: 768 },
   { width: 1280, height: 800 },
 ] as const;
+/** Every width a layout of the stop changes at, and the ends of the range it is read at. */
+const READ_AT = [320, 390, 768, 820, 1024, 1179, 1180, 1280, 1920] as const;
+/**
+ * The numbers inside a running sentence, the inline exception of WCAG 2.5.8: a target of 24 px where
+ * every other is one of 44.
+ */
+const IN_SENTENCE = '.stop-row > p .stop-note';
 const MOTION = ['no-preference', 'reduce'] as const;
 const STOP = '/stops/the-seven-times';
 const SECTION = 'edson';
@@ -35,25 +42,31 @@ afterAll(async () => {
 
 interface Opened {
   readonly path: string;
-  readonly size?: (typeof WIDTHS)[number];
+  readonly size?: { readonly width: number; readonly height: number };
   readonly reducedMotion?: (typeof MOTION)[number];
   readonly held?: number;
+  /** How late the letterforms come, in ms. */
+  readonly faces?: number;
 }
 
 /** Opens a page, runs `check` on it, and holds it to no error of its own. */
 const opened = async (
-  { path, size = WIDTHS[2], reducedMotion = 'no-preference', held = 0 }: Opened,
+  { path, size = WIDTHS[2], reducedMotion = 'no-preference', held = 0, faces = 0 }: Opened,
   check: (page: Page) => Promise<void>,
 ) => {
   const context = await browser.newContext({ viewport: size, reducedMotion });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route(/\/stop-the-seven-times-[^/]*\.json/, async (route) => {
-    const asked = await page.evaluate(() => performance.now());
-    await page.waitForFunction((at) => performance.now() >= at, asked + held);
-    await route.continue();
-  });
+  for (const [late, by] of [
+    [/\/stop-the-seven-times-[^/]*\.json/, held],
+    [/\.woff2$/, faces],
+  ] as const)
+    await page.route(late, async (route) => {
+      const asked = await page.evaluate(() => performance.now());
+      await page.waitForFunction((at) => performance.now() >= at, asked + by);
+      await route.continue();
+    });
   await page.goto(new URL(path, server.url).href);
   await check(page);
   expect(errors).toEqual([]);
@@ -117,6 +130,72 @@ describe('a link into a stop', () => {
   });
 });
 
+/** The block of the text nearest the top of the screen, and how far from it: where a reader is. */
+const readingAt = (page: Page) =>
+  page.evaluate(() => {
+    const [nearest] = [...document.querySelectorAll('.stop-row, .stop-quoted li, .stop-onward')]
+      .map((el) => ({ el, top: el.getBoundingClientRect().top }))
+      .filter(({ el }) => el.checkVisibility())
+      .toSorted((one, two) => Math.abs(one.top) - Math.abs(two.top));
+    return { text: nearest?.el.textContent ?? '', top: nearest?.top ?? -1 };
+  });
+
+/** Reloads, and holds the reader to within a line of where he was. */
+const reloadsInPlace = async (page: Page) => {
+  const before = await readingAt(page);
+  await page.reload();
+  await atRest(page);
+  await page.waitForFunction(() => document.fonts.status === 'loaded');
+  const after = await readingAt(page);
+  expect(after.text).toBe(before.text);
+  expect(Math.abs(after.top - before.top)).toBeLessThan(24);
+};
+const readOn = (page: Page, by: number) =>
+  page.evaluate((down) => window.scrollBy({ top: down, behavior: 'instant' }), by);
+
+describe('a reload', () => {
+  for (const size of WIDTHS)
+    for (const [late, held, faces] of [
+      ['nothing', 0, 0],
+      ['the words', HELD, 0],
+      ['the letterforms', 0, HELD],
+    ] as const)
+      for (const to of ['', `#${SECTION}`])
+        test(`keeps the reader's place at ${String(size.width)}, ${late} late, the address ${STOP}${to}`, () =>
+          opened({ path: `${STOP}${to}`, size, held, faces }, async (page) => {
+            await atRest(page);
+            await readOn(page, 1400);
+            await reloadsInPlace(page);
+            await readOn(page, 500);
+            await reloadsInPlace(page);
+          }));
+
+  test('keeps the place after a link within the stop, with what was opened above it', () =>
+    opened({ path: STOP, size: WIDTHS[0] }, async (page) => {
+      await atRest(page);
+      await page.locator('.stop-sources button').first().click();
+      const link = page.getByRole('link', { name: 'Link to Edson begins again' });
+      await link.scrollIntoViewIfNeeded();
+      const from = await readingAt(page);
+      await link.click();
+      await page.waitForFunction((at) => location.hash === `#${at}`, SECTION);
+      await atRest(page);
+      await readOn(page, 500);
+      await reloadsInPlace(page);
+      await page.locator('.stop-quoted summary').click();
+      await page.locator(`#${QUOTATION}`).evaluate((el) => el.scrollIntoView());
+      await reloadsInPlace(page);
+      await page.goBack();
+      await atRest(page);
+      expect(new URL(page.url()).hash).toBe('');
+      expect((await readingAt(page)).text).toBe(from.text);
+      await page.goto('about:blank');
+      await page.goto(new URL(`${STOP}#${SECTION}`, server.url).href);
+      await atRest(page);
+      await expectAtTop(page, SECTION);
+    }));
+});
+
 describe('a stop', () => {
   test('names its document, and gives the page its name back when it is left for the chart', () =>
     opened({ path: STOP }, async (page) => {
@@ -151,39 +230,72 @@ describe('a stop', () => {
       expect(await focused(page)).toBe((await number.textContent()) ?? '');
     }));
 
-  for (const size of WIDTHS)
-    test(`at ${String(size.width)} keeps to the width, to lines of 75 letters and to targets of 44 px`, () =>
-      opened({ path: `${STOP}#the-words-quoted`, size }, async (page) => {
+  for (const width of READ_AT)
+    test(`at ${String(width)} keeps to the width, every block of text to lines of 75 letters and every target to its size`, () =>
+      opened({ path: `${STOP}#the-words-quoted`, size: { width, height: 800 } }, async (page) => {
         await atRest(page);
-        const sources = page.locator('.stop-sources ul').first();
-        expect(await sources.isVisible()).toBe(size.width >= 1180);
+        await page.waitForFunction(() => document.fonts.status === 'loaded');
+        expect(await page.locator('.stop-sources ul').first().isVisible()).toBe(width >= 1180);
         for (const button of await page.locator('.stop-sources button:visible').all())
           await button.click();
-        const { over, longest, small, touching } = await page.evaluate(() => {
-          const lineOf = (el: Element) => {
-            const lines = new Map<number, number>();
-            const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-            const range = document.createRange();
-            while (walk.nextNode())
-              for (let at = 0; at < (walk.currentNode.textContent ?? '').length; at += 1) {
-                range.setStart(walk.currentNode, at);
-                range.setEnd(walk.currentNode, at + 1);
-                const row = Math.round(range.getBoundingClientRect().bottom / 12);
-                lines.set(row, (lines.get(row) ?? 0) + 1);
-              }
-            return Math.max(...lines.values());
+        const { over, blocks, long, small, crossed, touching } = await page.evaluate((inline) => {
+          const blockOf = (node: Node): Element => {
+            const el = node.parentElement ?? document.body;
+            if (getComputedStyle(el).display.startsWith('inline')) return blockOf(el);
+            return el;
           };
+          const texts = new Map<Element, { last: number; line: number; longest: number }>();
+          const walk = document.createTreeWalker(
+            document.querySelector('.stop') ?? document.body,
+            NodeFilter.SHOW_TEXT,
+          );
+          const range = document.createRange();
+          while (walk.nextNode()) {
+            const block = blockOf(walk.currentNode);
+            if (block.matches('.stop-heard')) continue;
+            const seen = texts.get(block) ?? { last: -Infinity, line: 0, longest: 0 };
+            for (let at = 0; at < (walk.currentNode.textContent ?? '').length; at += 1) {
+              range.setStart(walk.currentNode, at);
+              range.setEnd(walk.currentNode, at + 1);
+              const { left, width: wide } = range.getBoundingClientRect();
+              if (wide === 0) continue;
+              if (left < seen.last) seen.line = 0;
+              seen.line += 1;
+              seen.last = left;
+              seen.longest = Math.max(seen.longest, seen.line);
+            }
+            if (seen.longest > 0) texts.set(block, seen);
+          }
+          const named = (el: Element) =>
+            `${el.tagName}.${el.className} ${(el.textContent ?? '').slice(0, 30)}`;
+          const targets = [...document.querySelectorAll('.stop a, .stop button, .stop summary')]
+            .map((el) => ({ el, box: el.getBoundingClientRect() }))
+            .filter(({ box }) => box.width > 0);
           const boxes = [...document.querySelectorAll('.stop-row, .stop-pull, .stop-verse')];
           return {
             over: document.documentElement.scrollWidth - window.innerWidth,
-            longest: Math.max(
-              ...[...document.querySelectorAll('.stop-row > p, .stop-verse > p')].map(lineOf),
+            blocks: texts.size,
+            long: [...texts]
+              .filter(([, { longest }]) => longest > 75)
+              .map(([el, { longest }]) => `${String(longest)} ${named(el)}`),
+            small: targets
+              .filter(({ el, box }) => {
+                const least = 44 - 20 * Number(el.matches(inline));
+                return box.width < least - 0.01 || box.height < least - 0.01;
+              })
+              .map(
+                ({ el, box }) => `${box.width.toFixed(1)}x${box.height.toFixed(1)} ${named(el)}`,
+              ),
+            crossed: targets.flatMap((one, at) =>
+              targets
+                .slice(at + 1)
+                .filter(
+                  ({ box }) =>
+                    Math.min(box.right, one.box.right) - Math.max(box.left, one.box.left) > 0.5 &&
+                    Math.min(box.bottom, one.box.bottom) - Math.max(box.top, one.box.top) > 0.5,
+                )
+                .map((two) => `${named(one.el)} / ${named(two.el)}`),
             ),
-            small: [...document.querySelectorAll('.stop a, .stop button, .stop summary')]
-              .filter((el) => !el.matches('p .stop-note, figcaption .stop-note'))
-              .map((el) => ({ el, box: el.getBoundingClientRect() }))
-              .filter(({ box }) => box.width > 0 && box.height < 43.5)
-              .map(({ el }) => `${el.className} ${el.textContent}`),
             touching: boxes.filter((el, at) => {
               const next = boxes[at + 1]?.getBoundingClientRect().top ?? Infinity;
               return [...el.children].some(
@@ -191,10 +303,12 @@ describe('a stop', () => {
               );
             }).length,
           };
-        });
+        }, IN_SENTENCE);
         expect(over).toBeLessThanOrEqual(0);
-        expect(longest).toBeLessThanOrEqual(75);
-        if (size.width < 1180) expect(small).toEqual([]);
+        expect(blocks).toBeGreaterThan(60);
+        expect(long).toEqual([]);
+        expect(small).toEqual([]);
+        expect(crossed).toEqual([]);
         expect(touching).toBe(0);
       }));
 
