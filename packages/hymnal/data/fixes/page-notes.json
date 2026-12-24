@@ -1,0 +1,93 @@
+{
+  "print": "The notes the page prints each syllable on, a stanza whole: one list a line, one number a syllable, counted by eye from the melody notes standing over the syllable up to the next one's, under its beam, slur or hyphens (hc-amen-words). 41 is read off the photo's systems 1 to 3 (data/crops/041), 116 off the scan's systems 1 to 4 (data/crops/116). In 116 stanza 3 line 3 the page sets the third-last syllable a note later than stanzas 1 and 2 do: its word's first syllable stands under A flat and holds the G, its second stands under F alone.",
+  "stanzas": [
+    {
+      "hymn": 41,
+      "part": 1,
+      "page": "041.jpg",
+      "lines": [
+        [1, 1, 1, 1, 2, 1, 1, 1],
+        [1, 1, 1, 1, 1, 2, 2, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [2, 2, 2, 1, 1, 1, 1, 1]
+      ]
+    },
+    {
+      "hymn": 41,
+      "part": 2,
+      "page": "041.jpg",
+      "lines": [
+        [1, 1, 1, 1, 2, 1, 1, 1],
+        [1, 1, 1, 1, 1, 2, 2, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [2, 2, 2, 1, 1, 1, 1, 1]
+      ]
+    },
+    {
+      "hymn": 41,
+      "part": 3,
+      "page": "041.jpg",
+      "lines": [
+        [1, 1, 1, 1, 2, 1, 1, 1],
+        [1, 1, 1, 1, 1, 2, 2, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [2, 2, 2, 1, 1, 1, 1, 1]
+      ]
+    },
+    {
+      "hymn": 41,
+      "part": 4,
+      "page": "041.jpg",
+      "lines": [
+        [1, 1, 1, 1, 2, 1, 1, 1],
+        [1, 1, 1, 1, 1, 2, 2, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [2, 2, 2, 1, 1, 1, 1, 1],
+        [4, 1]
+      ]
+    },
+    {
+      "hymn": 116,
+      "part": 1,
+      "page": "p113.jpg",
+      "lines": [
+        [1, 1, 1, 1, 1, 1, 2, 1],
+        [1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1, 1, 2, 1],
+        [1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1, 1, 5, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 2]
+      ]
+    },
+    {
+      "hymn": 116,
+      "part": 2,
+      "page": "p113.jpg",
+      "lines": [
+        [1, 1, 1, 1, 1, 1, 2, 1],
+        [1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1, 1, 2, 1],
+        [1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1, 1, 5, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 2]
+      ]
+    },
+    {
+      "hymn": 116,
+      "part": 3,
+      "page": "p113.jpg",
+      "lines": [
+        [1, 1, 1, 1, 1, 1, 2, 1],
+        [1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1, 1, 5, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 2],
+        [3, 2]
+      ]
+    }
+  ]
+}

@@ -178,8 +178,11 @@ What stays:
   are held out until the guitar's rule is changed. Line 9 alone still moves: its
   C-D is one note later than on the page.
 - 172: the tune's stanzas start about a line late, and stanza 4 and the opening
-  Alleluia are text only. By the readers' note, 41 lines 3-4
-  and 116 are not the printed tune.
+  Alleluia are text only.
+- 41 and 116 (`HELD`, every line): the file plays the printed tune note for
+  note. 41's True and Our (stanzas 1 and 3, line 4) and each held syllable of 116
+  are recorded, and both hymns lie on the page's notes
+  (`data/fixes/page-notes.json`).
 
 ## The page's tune (`data/fixes/tunes.json`)
 

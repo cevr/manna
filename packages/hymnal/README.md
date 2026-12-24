@@ -76,6 +76,8 @@ voices sound, named and placed on the melody note where it changes.
   An Amen the page prints is words: `data/fixes/amens.json` surveys every
   hymn's page, and where it prints one after the last stanza, "Amen." is that
   stanza's own last line with the page's chords (`src/amens.test.ts`).
+  41 and 116 are counted whole: `data/fixes/page-notes.json` has the notes the
+  page prints each syllable on, and `src/page-notes.test.ts` holds the compile to it.
 - `Chord` keeps a root and bass as degrees above the tonic, so a hymn
   transposes by changing its key alone, and spells them in any key as a
   score does: a bass that is one of the chord's notes on the letter its
@@ -260,8 +262,8 @@ is gone. Its own fixes keep the row they replace as `replaces`: 82, each
 145 and 258) that change no word and write the refrain the page varies by
 stanza as `varies`; and nine of `matches` hymns (3, 18, 41, 116, 162, 207,
 402, 662 and 668) that change no word and divide their lines as the page
-does (the closing Amen of 41, 116, 662 and 668 on its own line), where the
-owner answered a `disputed` ruling for the page. A line the
+does (the closing Amen of 41, 116, 662 and 668 on its own line), where a
+`disputed` ruling is answered for the page. A line the
 page prints once and the music sings again is written where it is sung:
 440's lines 3 and 4 again at the end of each of its three stanzas.
 Each part says how far its placement can be trusted:
@@ -687,8 +689,9 @@ opens no poem line, or a metre the header names and the music does not
 keep. A ruling that finds the
 page lays the row out otherwise (`disputed`) settles it too, and leaves the
 hymn `unsettled` for the owner; a ruling that settles a line the census no
-longer prints is a problem. The owner's `answer` to a `disputed` ruling
-names which the row keeps. `source`: the row keeps its words and layout,
+longer prints is a problem. The `answer` to a `disputed` ruling, the owner's
+or, where only a line breaks at the page's place and no word changes, a unit's
+`brief` (41, 116, 662 and 668), names which the row keeps. `source`: the row keeps its words and layout,
 and the ruling still settles its lines (58 and 243). `page`: the
 printed source is redivided at the page's line starts, each line's `from`
 naming the system and row its first word is printed in, no word changed;
