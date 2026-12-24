@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "a-comment-parts-the-text",
+      "file": "node.ergo",
+      "from": "\t\tcase tagsoup.Comment, tagsoup.Doctype:\n",
+      "to": "\t\tcase tagsoup.Comment, tagsoup.Doctype:\n\t\t\tnodes = withText(nodes, text)\n\t\t\ttext = []byte{}\n",
+      "killers": ["TextIsOneNodeAcrossReferencesAndComments"]
+    }
+  ]
+}

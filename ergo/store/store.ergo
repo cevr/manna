@@ -1,7 +1,7 @@
 // Package store reads a SQLite file that nothing writes to: the Bible, the
 // hymnal, Webster's dictionary and the topics are one each. It alone names the
 // driver, modules/sqlite/sqlite (the Go route's), so the native binding,
-// modules/sqlite/native/sqlite, takes its place here (GAPS.md, row 6).
+// modules/sqlite/native/sqlite, takes its place here (GAPS.md).
 
 import github.com/cevr/ergo/modules/sqlite/sqlite
 import sql

@@ -1,0 +1,101 @@
+import manna/javascript
+import manna/tagsoup
+import strings
+
+// Edition, SchemaVersion and ProjectionVersion name the source and the form of
+// webster.db, and a store of another is refused.
+let Edition = "1828"
+let SchemaVersion = "1"
+let ProjectionVersion = "1-scan-references"
+
+// Key is the key a headword is looked up by.
+func Key(headword string) string { javascript.Lower(javascript.Trim(headword)) }
+
+// Definition is the text of a headword's HTML, its citations put right where
+// the scan differs. Paragraphs are parted by an empty line.
+func Definition(headword string, html string) string {
+	let text = plain(html)
+	let key = Key(headword)
+	for c in corrections {
+		if c.Key == key {
+			match strings.Cut(text, c.From) {
+			case Some as h:
+				return h.Value.Before + c.To + h.Value.After
+			case None:
+			}
+		}
+	}
+	text
+}
+
+// correction is a citation read from the scan of the 1828 edition at Scan.
+type correction { Key string, From string, To string, Scan string }
+
+let corrections = []correction{
+	correction{Key: "charity", From: "1 Corinthians 8:1.", To: "1 Corinthians 13.", Scan: "https://archive.org/details/americandictiona01websrich/page/n373/mode/1up"},
+	correction{Key: "love", From: "God is love 1 John 4:7.", To: "God is love. 1 John 4.", Scan: "https://archive.org/details/americandictiona02websrich/page/n83/mode/1up"},
+	correction{Key: "prevent", From: "Psalms 119:148.", To: "Psalms 119.", Scan: "https://archive.org/details/americandictiona02websrich/page/n353/mode/1up"},
+}
+
+// plain is html's text with no script or style. White space within one Text
+// event is one space, so two may meet where a character reference stood.
+func plain(html string) string {
+	let mut reader = tagsoup.NewReader(html)
+	let mut out = strings.NewBuilder()
+	let mut hidden = 0
+	for {
+		match reader.Next() {
+		case tagsoup.Open as o:
+			if hides(o.Name) { hidden += 1 }
+			if hidden == 0 && block(o.Name) { out.WriteString("\n\n") }
+		case tagsoup.Close as c:
+			if hides(c.Name) { hidden -= 1 }
+			if hidden == 0 && block(c.Name) { out.WriteString("\n\n") }
+		case tagsoup.Text as t:
+			if hidden == 0 { writeCollapsed(t.Text, &out) }
+		case tagsoup.Comment, tagsoup.Doctype:
+		case tagsoup.End:
+			break
+		}
+	}
+	javascript.Trim(paragraphs(out.String()))
+}
+
+func hides(name string) bool { name == "script" || name == "style" }
+
+func block(name string) bool { name == "p" || name == "div" || name == "li" || name == "br" }
+
+func writeCollapsed(text string, out mut strings.Builder) {
+	let mut from = 0
+	let mut spaces = false
+	for i, r in text {
+		let space = javascript.Space(r)
+		if space && !spaces {
+			out.WriteString(strings.Slice(text, from, i))
+			out.WriteByte(' ')
+		}
+		if !space && spaces { from = i }
+		spaces = space
+	}
+	if !spaces { out.WriteString(strings.Slice(text, from, len(text))) }
+}
+
+// paragraphs is text with each run of line feeds, and the spaces on both sides
+// of it, one empty line.
+func paragraphs(text string) string {
+	let mut out = strings.NewBuilder()
+	let mut i = 0
+	for i < len(text) {
+		let from = i
+		for i < len(text) && text[i] == ' ' { i += 1 }
+		if i < len(text) && text[i] == '\n' {
+			for i < len(text) && text[i] == '\n' { i += 1 }
+			for i < len(text) && text[i] == ' ' { i += 1 }
+			out.WriteString("\n\n")
+		} else {
+			for i < len(text) && text[i] != ' ' && text[i] != '\n' { i += 1 }
+			out.WriteString(strings.Slice(text, from, i))
+		}
+	}
+	out.String()
+}

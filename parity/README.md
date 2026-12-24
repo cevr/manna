@@ -27,12 +27,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `handoff.ts [--binary=…]`: a stub in place of the TypeScript binary shows that a
   command line handed on keeps its arguments, environment, folder, input,
   terminal, signals, exit status and process id.
-- `parse-record.ts --seed=42`: the reference parser's answers for 5,000 queries
-  (fixed edge rows, then generated ones) into `ergo/bible/testdata/parse-42.tsv`,
-  which the port's test `ParseIsTheReference` reads.
-- `manifest-record.ts`: what the reference reader makes of 93 manifests,
-  addresses and redirects into `ergo/content/testdata/manifest.json`, which the
-  port's test `ReadIsTheReference` reads.
+- `*-record.ts`: a package's recorder writes the reference's answers into
+  `ergo/<package>/testdata/`; its own comment names the test that reads them.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.
 
-Differences the port keeps on purpose are in `declared-differences.md`.
+Differences the port keeps on purpose are in `ergo/<package>/DIFFERENCES.md`
+(`bun scripts/ergo-gather.ts differences` prints all of them).

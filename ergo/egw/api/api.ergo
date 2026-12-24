@@ -1,0 +1,168 @@
+// Package api is the records of the EGW API, as its JSON writes them. A key the API leaves
+// out and one it writes as null stay two things; Given reads both, and an
+// empty text, as no value. A key that is not named here is passed over.
+
+import json
+import manna/egw
+import strings
+
+type Direction string where matches(it, `ltr|rtl`)
+
+type Permission string where matches(it, `hidden|public|authenticated|purchased`)
+
+type Language { Code string "code", Name string "name", Direction Direction "direction" }
+
+type Folder {
+	ID         int "folder_id",
+	Name       string "name",
+	AddClass   string "add_class",
+	Books      int "nbooks",
+	AudioBooks int "naudiobooks",
+	SortOrder  json.Optional[int] "sort_order",
+	ParentID   json.Optional[int] "parent_id",
+	Children   json.Optional[[]Folder] "children",
+}
+
+type Cover { Small json.Optional[json.Nullable[string]] "small", Large json.Optional[json.Nullable[string]] "large" }
+
+type Files { MP3 json.Optional[json.Nullable[string]] "mp3", PDF json.Optional[json.Nullable[string]] "pdf", EPUB json.Optional[json.Nullable[string]] "epub", Mobi json.Optional[json.Nullable[string]] "mobi" }
+
+// Book is a book of the catalogue. Type is one of "book", "devotional",
+// "bibleCommentary", "bible", "manuscript", "periodical", "dictionary",
+// "topicalindex", or a name the API adds.
+type Book {
+	ID               int "book_id",
+	Code             string "code",
+	Lang             string "lang",
+	Type             string "type",
+	Subtype          json.Optional[json.Nullable[string]] "subtype",
+	Title            string "title",
+	FirstPara        json.Optional[json.Nullable[string]] "first_para",
+	Author           string "author",
+	Description      json.Optional[json.Nullable[string]] "description",
+	Pages            int "npages",
+	ISBN             json.Optional[json.Nullable[string]] "isbn",
+	Publisher        json.Optional[json.Nullable[string]] "publisher",
+	Year             string "pub_year",
+	BuyLink          json.Optional[json.Nullable[string]] "buy_link",
+	FolderID         int "folder_id",
+	FolderColorGroup json.Optional[json.Nullable[string]] "folder_color_group",
+	Cover            Cover "cover",
+	Files            Files "files",
+	Download         json.Optional[json.Nullable[string]] "download",
+	LastModified     json.Optional[json.Nullable[string]] "last_modified",
+	Permission       Permission "permission_required",
+	Sort             int "sort",
+	IsAudiobook      bool "is_audiobook",
+	Cite             json.Optional[json.Nullable[string]] "cite",
+	OriginalBook     json.Optional[json.Nullable[string]] "original_book",
+	TranslatedInto   json.Optional[json.Nullable[[]string]] "translated_into",
+	Elements         int "nelements",
+}
+
+// TocItem is a line of a book's contents. A PubOrder need not be whole.
+type TocItem {
+	ParaID       json.Optional[json.Nullable[string]] "para_id",
+	Level        int "level",
+	Title        json.Optional[json.Nullable[string]] "title",
+	RefcodeShort json.Optional[json.Nullable[string]] "refcode_short",
+	Dup          json.Optional[json.Nullable[string]] "dup",
+	MP3          json.Optional[json.Nullable[string]] "mp3",
+	PubOrder     float64 "puborder",
+}
+
+type SearchHit {
+	Index          json.Optional[int] "index",
+	Lang           string "lang",
+	ParaID         json.Optional[json.Nullable[string]] "para_id",
+	PubCode        string "pub_code",
+	PubName        string "pub_name",
+	RefcodeLong    json.Optional[json.Nullable[string]] "refcode_long",
+	RefcodeShort   json.Optional[json.Nullable[string]] "refcode_short",
+	Year           json.Optional[json.Nullable[string]] "pub_year",
+	Snippet        json.Optional[json.Nullable[string]] "snippet",
+	Weight         json.Optional[float64] "weight",
+	Group          json.Optional[string] "group",
+	ActionRequired json.Optional[string] "action_required",
+}
+
+// SearchResponse is one page of a remote search. Next and Previous are the
+// addresses of the pages beside it.
+type SearchResponse {
+	Next     json.Nullable[string] "next",
+	Previous json.Nullable[string] "previous",
+	Total    int "total",
+	Count    int "count",
+	Results  []SearchHit "results",
+}
+
+// Paragraph is a paragraph as the API sends it. Content is HTML: Nodes reads it.
+type Paragraph {
+	ParaID         json.Optional[json.Nullable[string]] "para_id",
+	PrevID         json.Optional[json.Nullable[string]] "id_prev",
+	NextID         json.Optional[json.Nullable[string]] "id_next",
+	Refcode1       json.Optional[json.Nullable[string]] "refcode_1",
+	Refcode2       json.Optional[json.Nullable[string]] "refcode_2",
+	Refcode3       json.Optional[json.Nullable[string]] "refcode_3",
+	Refcode4       json.Optional[json.Nullable[string]] "refcode_4",
+	RefcodeShort   json.Optional[json.Nullable[string]] "refcode_short",
+	RefcodeLong    json.Optional[json.Nullable[string]] "refcode_long",
+	ElementType    json.Optional[json.Nullable[string]] "element_type",
+	ElementSubtype json.Optional[json.Nullable[string]] "element_subtype",
+	Content        json.Optional[json.Nullable[string]] "content",
+	PubOrder       float64 "puborder",
+}
+
+// Nodes is the paragraph's content, read.
+func Nodes(p Paragraph) []egw.Node {
+	match Given(p.Content) {
+	case Some as html:
+		egw.ParseContent(html.Value)
+	case None:
+		[]egw.Node{}
+	}
+}
+
+// Token is the API's answer to a sign in.
+type Token {
+	Access    string "access_token",
+	Refresh   json.Optional[string] "refresh_token",
+	Type      string "token_type",
+	ExpiresIn int "expires_in",
+	Scope     string "scope",
+}
+
+// Given is the text of a key that may be left out, null or empty.
+func Given(v json.Optional[json.Nullable[string]]) Option[string] {
+	match v {
+	case json.Present as p:
+		match p.Value {
+		case json.NonNull as t:
+			if t.Value == "" { None } else { Some[string]{Value: t.Value} }
+		case json.Null:
+			None
+		}
+	case json.Absent:
+		None
+	}
+}
+
+// ChapterID is the id a chapter's content is asked for by: the digits after
+// the last dot of the contents item's para_id ("84.155" gives "155"), or its
+// place in the book. The whole para_id gives another chapter and no failure.
+func ChapterID(item TocItem) string {
+	match Given(item.ParaID) {
+	case Some as id:
+		let after = strings.AfterLast(id.Value, ".")
+		if strings.Contains(id.Value, ".") && digits(after) { return after }
+	case None:
+	}
+	json.Encode(json.Codec[float64]{MaxBytes: 0, MaxDepth: 0}, item.PubOrder)
+}
+
+func digits(s string) bool {
+	for i in 0..len(s) {
+		if s[i] < '0' || s[i] > '9' { return false }
+	}
+	s != ""
+}

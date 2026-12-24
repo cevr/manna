@@ -1,0 +1,7 @@
+{
+  "commands": [
+    ["verse", "john 3:16"],
+    ["verse", "kingdom of heaven", "--limit", "100"],
+    ["concordance", "H157", "--json"]
+  ]
+}

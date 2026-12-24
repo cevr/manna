@@ -1,0 +1,31 @@
+import strings
+import utf8
+
+// Lower is `text.toLowerCase()`. It differs from std's ToLower in two
+// letters: a dotted capital I keeps its dot, and a sigma that ends a word is
+// the final one.
+func Lower(text string) string {
+	if !strings.Contains(text, "\u0130") && !strings.Contains(text, "\u03a3") { return strings.ToLower(text) }
+	let mut out = strings.NewBuilder()
+	let mut inWord = false
+	for i, r in text {
+		if r == '\u0130' {
+			out.WriteString("i\u0307")
+		} else if r == '\u03a3' && inWord && !startsCased(strings.Slice(text, i+2, len(text))) {
+			out.WriteString("\u03c2")
+		} else {
+			out.WriteString(strings.ToLower(utf8.RuneText(r)))
+		}
+		if !within(ignorables, r) { inWord = within(caseds, r) }
+	}
+	out.String()
+}
+
+// startsCased tells whether the first character of text that is not passed
+// over is a letter with a case.
+func startsCased(text string) bool {
+	for r in text {
+		if !within(ignorables, r) { return within(caseds, r) }
+	}
+	false
+}

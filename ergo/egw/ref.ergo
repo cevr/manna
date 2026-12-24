@@ -1,0 +1,121 @@
+import manna/javascript
+import strconv
+import strings
+
+// Ref is a reference code as a reader types it, or a text to search for when
+// it is none: "PP", "PP 351", "PP 351-355", "PP 351.1", "PP 351.1-5".
+type Ref = Paragraph{Book string, Page int, Paragraph int} | ParagraphRange{Book string, Page int, Start int, End int} | Page{Book string, Page int} | PageRange{Book string, Start int, End int} | Book{Code string} | Search{Query string}
+
+// ParseRef reads a reference code. Its book code is letters and digits, in
+// capitals however it was typed.
+func ParseRef(input string) Ref {
+	let text = javascript.Trim(input)
+	let search = Search{Query: text}
+	let to = wordEnd(text)
+	if to == 0 { return search }
+	let code = strings.ToUpper(strings.Slice(text, 0, to))
+	if to == len(text) { return Book{Code: code} }
+	let numbers = javascript.Trim(strings.Slice(text, to, len(text)))
+	if len(numbers) == len(text)-to { return search }
+	match strings.Cut(numbers, ".") {
+	case Some as dot:
+		let (first, last) = strings.CutOrAll(dot.Value.After, "-")
+		if !number(dot.Value.Before) || !number(first) { return search }
+		if !strings.Contains(numbers, "-") { return Paragraph{Book: code, Page: valueOf(dot.Value.Before), Paragraph: valueOf(first)} }
+		if !number(last) { return search }
+		ParagraphRange{Book: code, Page: valueOf(dot.Value.Before), Start: valueOf(first), End: valueOf(last)}
+	case None:
+		let (first, last) = strings.CutOrAll(numbers, "-")
+		if !number(first) { return search }
+		if !strings.Contains(numbers, "-") { return Page{Book: code, Page: valueOf(first)} }
+		if !number(last) { return search }
+		PageRange{Book: code, Start: valueOf(first), End: valueOf(last)}
+	}
+}
+
+func wordEnd(s string) int {
+	let mut i = 0
+	for i < len(s) && ((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z') || digit(s[i])) { i += 1 }
+	i
+}
+
+func digit(c byte) bool { c >= '0' && c <= '9' }
+
+func number(s string) bool {
+	for i in 0..len(s) {
+		if !digit(s[i]) { return false }
+	}
+	s != ""
+}
+
+// valueOf is the number of a run of digits, the greatest int for one too long.
+func valueOf(digits string) int {
+	strconv.Atoi(digits) catch {
+	case _:
+		9223372036854775807
+	}
+}
+
+// FormatRef writes a reference as ParseRef reads it.
+func FormatRef(ref Ref) string {
+	match ref {
+	case Paragraph as r:
+		"\(r.Book) \(r.Page).\(r.Paragraph)"
+	case ParagraphRange as r:
+		"\(r.Book) \(r.Page).\(r.Start)-\(r.End)"
+	case Page as r:
+		"\(r.Book) \(r.Page)"
+	case PageRange as r:
+		"\(r.Book) \(r.Start)-\(r.End)"
+	case Book as r:
+		r.Code
+	case Search as r:
+		r.Query
+	}
+}
+
+// ParseRefInvertsFormatRef: a reference reads back as itself.
+law ParseRefInvertsFormatRef(shape uint8, code uint16, first uint16, second uint8, third uint8) {
+	let book = "B\(code)"
+	let ref Ref = match int(shape) % 5 {
+	case 0:
+		Paragraph{Book: book, Page: int(first), Paragraph: int(second)}
+	case 1:
+		ParagraphRange{Book: book, Page: int(first), Start: int(second), End: int(third)}
+	case 2:
+		Page{Book: book, Page: int(first)}
+	case 3:
+		PageRange{Book: book, Start: int(first), End: int(second)}
+	case _:
+		Book{Code: book}
+	}
+	ParseRef(FormatRef(ref)) == ref && ParseRef(strings.ToLower(" "+FormatRef(ref)+"\u00a0")) == ref
+}
+
+// HeadingLevel is 1 to 6 for the element types "h1" to "h6", the digit of any
+// other "h<digit>", and 0 for no heading.
+func HeadingLevel(elementType string) int {
+	let t = javascript.Lower(elementType)
+	if len(t) == 2 && t[0] == 'h' && digit(t[1]) { int(t[1] - '0') } else { 0 }
+}
+
+// IsChapterHeading tells whether an element type is one of a chapter's head.
+func IsChapterHeading(elementType string) bool {
+	let level = HeadingLevel(elementType)
+	if level >= 1 && level <= 6 { return true }
+	let t = javascript.Lower(elementType)
+	t == "chapter" || t == "heading" || t == "title"
+}
+
+// IsFurniture tells whether an element subtype frames a text and says nothing
+// of its own: a letter's date and address, a byline, a caption, a quotation at
+// the head of a reading. Each is short and often made of the words of the
+// query, so a text search ranks it above the prose it frames.
+func IsFurniture(elementSubtype string) bool {
+	match javascript.Lower(elementSubtype) {
+	case "addressee", "bibletext", "center", "date", "devotionaltext", "egwsignatureline", "introquote", "letterhead", "ltaddress", "ltaddressee", "ltdate", "ltplace", "ltpubinfo", "ltsalutation", "msdate", "msplace", "mspubinfo", "mssalutation", "mstitle", "periodicalauthor", "picture", "place", "right", "salutation", "signaturedate", "signatureline", "signatureplace", "signaturesource", "thoughtbreak":
+		true
+	case _:
+		false
+	}
+}

@@ -30,7 +30,7 @@ type Dictionary {
 			return true
 		}
 		for entry in found {
-			let named = Under(keyOf(entry.Headword)) catch {
+			let named = Under(Key(entry.Headword)) catch {
 			case Unavailable:
 				return true
 			}
@@ -51,7 +51,7 @@ type Match = Exact{} | Alias{} | Inflection{} | Unfound{}
 
 // Look finds a word's entries.
 func Look(query string) Lookup fails Unavailable needs Dictionary {
-	let key = keyOf(query)
+	let key = Key(query)
 	let known = aliasOf(key)
 	let first = match known {
 	case overrides:
@@ -80,8 +80,6 @@ func alias(query string, key string, lemma string) Lookup fails Unavailable need
 	if len(entries) == 0 { return Lookup{Query: query, Entries: entries, Match: Unfound, Key: key} }
 	Lookup{Query: query, Entries: entries, Match: Alias, Key: lemma}
 }
-
-func keyOf(word string) string { javascript.Lower(javascript.Trim(word)) }
 
 // stems is the words that a verb in -eth or -est may be a form of: "loveth" is
 // love or lov, "runneth" runn or run.

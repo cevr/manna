@@ -7,15 +7,7 @@ import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-/** One change to a file of ergo/, and the tests or laws that must fail on it. */
-const Mutant = Schema.Struct({
-  name: Schema.String,
-  file: Schema.String,
-  from: Schema.String,
-  to: Schema.String,
-  killers: Schema.Array(Schema.String),
-});
-const Ledger = Schema.fromJsonString(Schema.Struct({ mutants: Schema.Array(Mutant) }));
+import { mutants } from './ergo-beside.ts';
 
 /** Mutants that no named killer killed. */
 class MutantsSurvived extends Schema.TaggedError<MutantsSurvived>()('MutantsSurvived', {
@@ -50,7 +42,10 @@ const failedIn = (out: string) =>
     .map((line) => line.slice(5).replace(/^law /, '').split(/[: ]/)[0] ?? '');
 
 /** Applies a mutant, tests its package and puts the file back. */
-const judge = Effect.fn('judge')(function* (root: string, mutant: typeof Mutant.Type) {
+const judge = Effect.fn('judge')(function* (
+  root: string,
+  mutant: Effect.Success<ReturnType<typeof mutants>>[number],
+) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const file = path.join(root, mutant.file);
@@ -81,18 +76,16 @@ const judge = Effect.fn('judge')(function* (root: string, mutant: typeof Mutant.
   return false;
 });
 
-/** Runs the Ergo port's mutant ledger, ergo/mutants.json: each mutant must be
- *  killed by one of its named killers. ERGO names the `ergo` to run. */
+/** Runs the mutant ledger of every package, ergo/<package>/mutants.json: each
+ *  mutant must be killed by one of its named killers. ERGO names the `ergo` to run. */
 const run = Effect.fn('run')(function* (only: Option.Option<string>) {
-  const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = path.join(import.meta.dir, '..', 'ergo');
-  const ledger = yield* Schema.decodeEffect(Ledger)(
-    yield* fs.readFileString(path.join(root, 'mutants.json')),
+  const root = path.join(import.meta.dir, '..');
+  const chosen = (yield* mutants(root)).filter(
+    ({ name }) => Option.getOrElse(only, () => name) === name,
   );
-  const chosen = ledger.mutants.filter(({ name }) => Option.getOrElse(only, () => name) === name);
   const judged = yield* Effect.forEach(chosen, (mutant) =>
-    Effect.map(judge(root, mutant), (killed) => ({ name: mutant.name, killed })),
+    Effect.map(judge(path.join(root, 'ergo'), mutant), (killed) => ({ name: mutant.name, killed })),
   );
   const names = judged.filter(({ killed }) => !killed).map(({ name }) => name);
   if (names.length > 0) return yield* MutantsSurvived.make({ names });

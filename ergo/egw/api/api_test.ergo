@@ -1,0 +1,30 @@
+import json
+import manna/egw
+
+func paragraph(text string) Paragraph fails json.Malformed | WireWrongKind | WireMissingField | WireUnknownTag { try json.Decode(json.Codec[Paragraph]{MaxBytes: 0, MaxDepth: 0}, text) }
+
+// NoValueIsNone: a key left out, a null and an empty text are no value.
+test NoValueIsNone {
+	assert Given(try paragraph("{\"puborder\":1}").ParaID) == None
+	assert Given(try paragraph("{\"para_id\":null,\"puborder\":1}").ParaID) == None
+	assert Given(try paragraph("{\"para_id\":\"\",\"puborder\":1}").ParaID) == None
+	assert Given(try paragraph("{\"para_id\":\"84.155\",\"puborder\":1}").ParaID) == Some[string]{Value: "84.155"}
+}
+
+// ContentIsRead: a paragraph's HTML is read as nodes, and one without content
+// has none.
+test ContentIsRead {
+	assert try paragraph("{\"content\":\"<em>a</em>\",\"puborder\":1}").Nodes() == []egw.Node{egw.Emphasis{Children: []egw.Node{egw.Text{Text: "a"}}}}
+	assert try paragraph("{\"content\":null,\"puborder\":1}").Nodes() == []egw.Node{}
+}
+
+func chapter(para string) string fails json.Malformed | WireWrongKind | WireMissingField | WireUnknownTag { ChapterID(try json.Decode(json.Codec[TocItem]{MaxBytes: 0, MaxDepth: 0}, "{\"para_id\":\(para),\"level\":1,\"puborder\":7}")) }
+
+// AChapterIsAskedForByItsLastNumber: never by the whole para_id, which the API
+// answers with another chapter.
+test AChapterIsAskedForByItsLastNumber {
+	assert try chapter("\"84.155\"") == "155"
+	assert try chapter("\"84.\"") == "7"
+	assert try chapter("\"84\"") == "7"
+	assert try chapter("null") == "7"
+}

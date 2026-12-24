@@ -1,0 +1,120 @@
+import strings
+import utf8
+
+// found is a character reference: how many bytes it takes, and the one or two
+// runes it stands for. Size 0 is no reference.
+type found { Size int, First rune, Second rune }
+
+let notFound = found{Size: 0, First: 0, Second: 0}
+
+// decoded is the attribute value between two offsets.
+func decoded(html string, from int, to int) string {
+	let value = strings.Slice(html, from, to)
+	if strings.IndexByte(value, '&') < 0 { return value }
+	let mut out = strings.NewBuilder()
+	let mut start = 0
+	let mut i = 0
+	for i < len(value) {
+		let r = if value[i] == '&' { reference(value, i, len(value), true) } else { notFound }
+		if r.Size == 0 {
+			i += 1
+			continue
+		}
+		out.WriteString(strings.Slice(value, start, i))
+		out.WriteString(utf8.RuneText(r.First))
+		if r.Second != 0 { out.WriteString(utf8.RuneText(r.Second)) }
+		i += r.Size
+		start = i
+	}
+	out.WriteString(strings.Slice(value, start, len(value)))
+	out.String()
+}
+
+// reference reads the character reference at a "&". Some names stand without
+// their semicolon, but in an attribute not before "=", a letter or a digit,
+// so that "?a=1&copy=2" keeps its text.
+func reference(html string, at int, to int, attribute bool) found {
+	if at+1 < to && html[at+1] == '#' { return numeric(html, at, to) }
+	let mut end = at + 1
+	for end < to && end-at <= longest && nameByte(html[end]) { end += 1 }
+	if end < to && html[end] == ';' {
+		match lookup(strings.Slice(html, at+1, end)) {
+		case Some as n:
+			return found{Size: end + 1 - at, First: n.Value.First, Second: n.Value.Second}
+		case None:
+		}
+	}
+	if attribute {
+		if end < to && html[end] == '=' { return notFound }
+		return bare(html, at, end)
+	}
+	let mut stop = if end-at-1 > longestBare { at + 1 + longestBare } else { end }
+	for stop > at+1 {
+		let r = bare(html, at, stop)
+		if r.Size > 0 { return r }
+		stop -= 1
+	}
+	notFound
+}
+
+// longest and longestBare are the most letters a name has, and one that may
+// stand without its semicolon.
+let longest = 31
+let longestBare = 6
+
+func bare(html string, at int, end int) found {
+	match lookup(strings.Slice(html, at+1, end)) {
+	case Some as n:
+		if n.Value.Bare { found{Size: end - at, First: n.Value.First, Second: n.Value.Second} } else { notFound }
+	case None:
+		notFound
+	}
+}
+
+func lookup(name string) Option[named] {
+	let mut low = 0
+	let mut high = len(names)
+	for low < high {
+		let middle = (low + high) / 2
+		if names[middle].Name == name { return Some[named]{Value: names[middle]} }
+		if names[middle].Name < name { low = middle + 1 } else { high = middle }
+	}
+	None
+}
+
+func nameByte(c byte) bool { letter(c) || (c >= '0' && c <= '9') }
+
+// numeric reads "&#8212;" or "&#x2014;", with or without the semicolon.
+func numeric(html string, at int, to int) found {
+	let hex = at+2 < to && (html[at+2] == 'x' || html[at+2] == 'X')
+	let start = if hex { at + 3 } else { at + 2 }
+	let base = if hex { 16 } else { 10 }
+	let mut code = 0
+	let mut i = start
+	for i < to {
+		let digit = digitOf(html[i])
+		if digit >= base { break }
+		code = if code > 0x10ffff { code } else { code*base + digit }
+		i += 1
+	}
+	if i == start { return notFound }
+	if i < to && html[i] == ';' { i += 1 }
+	found{Size: i - at, First: scalar(code), Second: 0}
+}
+
+func digitOf(c byte) int {
+	if c >= '0' && c <= '9' { return int(c - '0') }
+	let lower = c | 0x20
+	if lower >= 'a' && lower <= 'f' { return int(lower-'a') + 10 }
+	16
+}
+
+// scalar is the rune of a numeric reference: U+FFFD for no character, and
+// Windows-1252's for the C1 controls, as the HTML Standard has it.
+func scalar(code int) rune {
+	if code == 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) { return '\ufffd' }
+	if code >= 128 && code <= 159 && windows1252[code-128] != 0 { return windows1252[code-128] }
+	rune(code)
+}
+
+let windows1252 = []rune{8364, 0, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 0, 381, 0, 0, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250, 339, 0, 382, 376}

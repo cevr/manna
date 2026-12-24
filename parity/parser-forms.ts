@@ -72,7 +72,7 @@ export const INTEGERS = [
 
 /** A store that is not there, or is no database: the CLI logs the failure with
  *  the time and its own stack, so only the exit status and a message on stderr
- *  are held (declared-differences.md). */
+ *  are held (DIFFERENCES.md). */
 export const brokenStore = (
   variable: string,
   ...args: ReadonlyArray<string>

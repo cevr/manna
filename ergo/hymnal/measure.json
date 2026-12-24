@@ -1,0 +1,6 @@
+{
+  "commands": [
+    ["hymns", "get", "118"],
+    ["hymns", "search", "amazing grace", "--json"]
+  ]
+}

@@ -1,0 +1,90 @@
+import embed
+import json
+import manna/javascript
+import strings
+
+// htmlparser2's events for generated documents, by parity/egw-events-record.ts:
+// "<document as a JSON string>\t<events>" on each line.
+let recorded = embedded[embed.FS]("testdata")
+
+func wordsOf(html string) [][]string {
+	let mut reader = NewReader(html)
+	let mut out = [][]string{}
+	for {
+		match reader.Next() {
+		case End:
+			break
+		case e:
+			out = out.Append(e.Words())
+		}
+	}
+	out
+}
+
+func written(html string) string {
+	let mut out = []string{}
+	for words in wordsOf(html) { out = out.Append(javascript.Compact(words)) }
+	strings.Join(out, " ")
+}
+
+// EventsAreHtmlparser2: a generated document gives the recorded events.
+test EventsAreHtmlparser2 {
+	for file in []string{"testdata/events-42.tsv", "testdata/events-7.tsv"} {
+		let tsv = try recorded.ReadFile(file)
+		let mut cases = 0
+		let mut wrong = []string{}
+		for line in strings.Split(tsv, "\n") {
+			match strings.Cut(line, "\t") {
+			case Some as row:
+				let html = try json.Decode(json.Codec[string]{MaxBytes: 0, MaxDepth: 0}, row.Value.Before)
+				let got = written(html)
+				if got != row.Value.After && len(wrong) < 5 { wrong = wrong.Append("\(row.Value.Before)\n  gave \(got)\n  not  \(row.Value.After)") }
+				cases += 1
+			case None:
+			}
+		}
+		assert strings.Join(wrong, "\n") == ""
+		assert cases == 2000
+	}
+}
+
+// broken is any run of the pieces HTML is broken with.
+func broken(picks []uint8) string {
+	let pieces = []string{"<", ">", "/", "</", "<p", "<b>", "</b>", "<svg>", "<title>", "</title", "<br/>", "=", "\"", "'", " ", "a", "&", "&amp", ";", "#", "x41", "<!--", "--", "!", "<![CDATA[", "]]>", "<?", "\u00e9"}
+	let mut out = strings.NewBuilder()
+	for pick in picks { out.WriteString(pieces[int(pick)%len(pieces)]) }
+	out.String()
+}
+
+// EveryDocumentEndsAndCloses: whatever the text, the reader comes to its end,
+// each element opened is closed, and no Text is empty.
+law EveryDocumentEndsAndCloses(picks []uint8) {
+	let mut reader = NewReader(broken(picks))
+	let mut open = 0
+	for {
+		match reader.Next() {
+		case Open:
+			open += 1
+		case Close:
+			open -= 1
+		case Text as t:
+			if t.Text == "" { return false }
+		case Comment, Doctype:
+		case End:
+			break
+		}
+	}
+	// A tag cut off by the end closes once with no Open.
+	open <= 0 && open >= -1 && reader.Next() == End
+}
+
+// TextWithoutMarkupIsItself: text with neither "<" nor "&" is given whole.
+law TextWithoutMarkupIsItself(s string) {
+	let text = strings.ReplaceAll(strings.ReplaceAll(s, "<", ""), "&", "")
+	wordsOf(text) == if text == "" { [][]string{} } else { [][]string{[]string{"text", text}} }
+}
+
+// AReferenceInAnAttributeNeedsItsEnd: so an address keeps its parameters.
+test AReferenceInAnAttributeNeedsItsEnd {
+	assert wordsOf("<a href='?a=1&copy=2&lt' x=&amp;>&copy=") == [][]string{[]string{"open", "a", "href", "?a=1&copy=2<", "x", "&"}, []string{"text", "\u00a9"}, []string{"text", "="}, []string{"implied close", "a"}}
+}

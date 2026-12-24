@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "an-attribute-is-dropped",
+      "file": "tagsoup.ergo",
+      "from": "attrs = attrs.Append(next.Attr)",
+      "to": "attrs = attrs",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "an-end-tag-closes-the-innermost",
+      "file": "tagsoup.ergo",
+      "from": "\t\t\tfor len(r.open) > depth+1 { r.pop(true) }\n",
+      "to": "",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "a-reference-stays-undecoded",
+      "file": "tagsoup.ergo",
+      "from": "if c == '&' && r.referenceAt(i) { return }",
+      "to": "if c == '&' && i < 0 && r.referenceAt(i) { return }",
+      "killers": ["EventsAreHtmlparser2"]
+    },
+    {
+      "name": "a-reference-in-an-attribute-needs-no-end",
+      "file": "reference.ergo",
+      "from": "if end < to && html[end] == '=' { return notFound }",
+      "to": "if end < to && html[end] == '=' && at < 0 { return notFound }",
+      "killers": ["EventsAreHtmlparser2", "AReferenceInAnAttributeNeedsItsEnd"]
+    },
+    {
+      "name": "a-paragraph-holds-a-paragraph",
+      "file": "elements.ergo",
+      "from": "\t\topen == \"p\"\n\tcase _:",
+      "to": "\t\topen == \"p\" && start != \"p\"\n\tcase _:",
+      "killers": ["EventsAreHtmlparser2"]
+    }
+  ]
+}

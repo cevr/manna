@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "no-break-space-is-not-space",
+      "file": "text.ergo",
+      "from": "r == '\\u00a0' || ",
+      "to": "",
+      "killers": ["SpaceIsJavaScripts"]
+    },
+    {
+      "name": "backspace-keeps-std-escape",
+      "file": "json.ergo",
+      "from": "\tif escape == \"\\\\u0008\" { return \"\\\\b\" }\n",
+      "to": "",
+      "killers": ["JSONIsJavaScripts"]
+    },
+    {
+      "name": "hexadecimal-is-no-number",
+      "file": "number.ergo",
+      "from": "[]int{16, 8, 2}",
+      "to": "[]int{8, 2}",
+      "killers": ["NaturalIsJavaScriptsNumber"]
+    },
+    {
+      "name": "a-sharp-s-has-no-case",
+      "file": "lower.ergo",
+      "from": "if !within(ignorables, r) { inWord = within(caseds, r) }",
+      "to": "if !within(ignorables, r) { inWord = strings.ToLower(utf8.RuneText(r)) != strings.ToUpper(utf8.RuneText(r)) }",
+      "killers": ["TextIsJavaScripts"]
+    },
+    {
+      "name": "a-mark-parts-a-word",
+      "file": "lower.ergo",
+      "from": "if !within(ignorables, r) { return within(caseds, r) }",
+      "to": "return within(caseds, r)",
+      "killers": ["TextIsJavaScripts", "LowerIsJavaScripts"]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import type { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 import type * as Scope from 'effect/Scope';
 
 /** One command line of the CLI. A `usage` step's help layout is Ergo's own
- *  (declared-differences.md): only its exit status and a non-empty stderr are
+ *  (ergo/arguments/DIFFERENCES.md): only its exit status and a non-empty stderr are
  *  compared. */
 export interface Step {
   readonly args: ReadonlyArray<string>;

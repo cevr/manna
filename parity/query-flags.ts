@@ -77,7 +77,7 @@ export const flagSteps = (command: string, exact: string, many: string): Readonl
 
 /** A store that is not there, or is no database. The CLI logs the failure with
  *  the time and its own stack, so only the exit status and a message on stderr
- *  are held (declared-differences.md). */
+ *  are held (DIFFERENCES.md). */
 export const missingStore = (command: string, exact: string): ReadonlyArray<Step> =>
   ['../nothing-here.db', '../bin/say'].map((file) => ({
     args: [command, exact],

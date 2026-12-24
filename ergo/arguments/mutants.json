@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "tie-suggests-the-last-flag",
+      "file": "refusal.ergo",
+      "from": "near = near.Append(candidate)",
+      "to": "near = []string{candidate}",
+      "killers": ["ATieSuggestsBothFlags"]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+// The driver of the HTML readers' parity (parity/egw-text.ts): answers each
+// line of standard input with one line. A line is a question and its texts,
+// parted by tabs, each text a JSON string. parity/egw-text-original.ts is the
+// same program over the TypeScript readers.
+import io
+import json
+import manna/egw
+import manna/egw/api
+import manna/javascript
+import manna/tagsoup
+import manna/webster
+import strings
+
+type NoQuestion { Line string }
+
+func textOf(written string) string fails NoQuestion {
+	json.Decode(json.Codec[string]{MaxBytes: 0, MaxDepth: 0}, written) catch {
+	case _:
+		return NoQuestion{Line: strings.Slice(written, 0, if len(written) > 80 { 80 } else { len(written) })}
+	}
+}
+
+func quoted(text string) string { javascript.Compact(text) }
+
+func list(words []string) string { javascript.Compact(words) }
+
+func nodes(html string) string {
+	let read = egw.ParseContent(html)
+	egw.NodesJSON(read) + "\t" + quoted(egw.PlainText(read))
+}
+
+func events(html string) string {
+	let mut out = []string{}
+	let mut reader = tagsoup.NewReader(html)
+	for {
+		match reader.Next() {
+		case tagsoup.End:
+			break
+		case e:
+			out = out.Append(list(e.Words()))
+		}
+	}
+	strings.Join(out, " ")
+}
+
+func reference(text string) string {
+	let ref = egw.ParseRef(text)
+	let shape = match ref {
+	case egw.Paragraph:
+		"paragraph"
+	case egw.ParagraphRange:
+		"paragraph-range"
+	case egw.Page:
+		"page"
+	case egw.PageRange:
+		"page-range"
+	case egw.Book:
+		"book"
+	case egw.Search:
+		"search"
+	}
+	list([]string{shape, egw.FormatRef(ref)})
+}
+
+func kinds(elementType string) string { "\(egw.HeadingLevel(elementType)) \(egw.IsChapterHeading(elementType)) \(egw.IsFurniture(elementType))" }
+
+func given(v json.Optional[json.Nullable[string]]) string {
+	match api.Given(v) {
+	case Some as t:
+		quoted(t.Value)
+	case None:
+		"none"
+	}
+}
+
+func fits[T wire](text string) string needs wired[T] {
+	let _ = json.Decode(json.Codec[T]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return "refused"
+	}
+	"read"
+}
+
+func paragraph(text string) string {
+	let p = json.Decode(json.Codec[api.Paragraph]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return "refused"
+	}
+	strings.Join([]string{given(p.ParaID), given(p.RefcodeShort), egw.NodesJSON(p.Nodes())}, " ")
+}
+
+func contents(text string) string {
+	let item = json.Decode(json.Codec[api.TocItem]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return "refused"
+	}
+	strings.Join([]string{given(item.ParaID), given(item.RefcodeShort), api.ChapterID(item)}, " ")
+}
+
+func answer(line string) string fails NoQuestion {
+	let (question, rest) = strings.CutOrAll(line, "\t")
+	match question {
+	case "nodes":
+		nodes(try textOf(rest))
+	case "definition":
+		let (headword, html) = strings.CutOrAll(rest, "\t")
+		quoted(webster.Definition(try textOf(headword), try textOf(html)))
+	case "events":
+		events(try textOf(rest))
+	case "reference":
+		reference(try textOf(rest))
+	case "kinds":
+		kinds(try textOf(rest))
+	case "paragraph":
+		paragraph(try textOf(rest))
+	case "contents":
+		contents(try textOf(rest))
+	case "book":
+		fits[api.Book](try textOf(rest))
+	case "folder":
+		fits[api.Folder](try textOf(rest))
+	case "language":
+		fits[api.Language](try textOf(rest))
+	case "search":
+		fits[api.SearchResponse](try textOf(rest))
+	case "token":
+		fits[api.Token](try textOf(rest))
+	case _:
+		NoQuestion{Line: question}
+	}
+}
+
+// written is how many bytes of answers one write holds.
+let written = 65536
+
+func run() fails NoQuestion needs io.Stdin | io.Stdout {
+	let mut out = []byte{}
+	for line in io.Stdin.Lines() {
+		out = out.AppendString(try answer(line))
+		out = out.Append('\n')
+		if len(out) >= written {
+			io.Stdout.Print(out.Text())
+			out = []byte{}
+		}
+	}
+	io.Stdout.Print(out.Text())
+}
+
+func main() fails NoQuestion needs Ambient {
+	with context { io.Stdin: io.NewStdin(), io.Stdout: io.NewHost() } {
+		try run()
+	}
+}

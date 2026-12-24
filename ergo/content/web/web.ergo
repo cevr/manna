@@ -1,8 +1,8 @@
 // Package web is the network as a content.Web, by the system's curl.
 //
 // Std's http reaches no proxy, and any TLS linked into this program loads
-// macOS's Security framework at every start, whatever the command (GAPS.md,
-// row 11). curl is in macOS, and only the commands that ask pay for it.
+// macOS's Security framework at every start, whatever the command
+// (GAPS.md). curl is in macOS, and only the commands that ask pay for it.
 
 import exec
 import json
