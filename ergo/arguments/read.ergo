@@ -190,7 +190,7 @@ func settled[R](form Form, words []string, flags []given, place func(path string
 		for text in texts {
 			match wrong(is.Kind, text) {
 			case Some as expected:
-				return Unfit{Fault: badFlag(each.Name, text, expected.Value)}
+				return Unfit{Fault: badFlag(each.Name, judged(is.Kind, text), expected.Value)}
 			case None:
 			}
 			if is.Kind == File || is.Kind == Files {
@@ -220,6 +220,8 @@ func wrong(k Kind, text string) Option[string] {
 		wrong(needed.Kind, text)
 	case Switch:
 		if isLiteral(text) { None } else { Some[string]{Value: "Expected " + quotedLiterals()} }
+	case Positive:
+		positive(text)
 	case Whole:
 		match integer(text) {
 		case whole:

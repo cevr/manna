@@ -1,0 +1,24 @@
+import strconv
+
+// positive is what Positive expects of a text that is none of it: first a whole
+// number, then one above 0.
+func positive(text string) Option[string] {
+	match integer(text) {
+	case whole as n:
+		if n.N > 0 { None } else { Some[string]{Value: "Expected: Schema validation failed: Expected a value greater than 0"} }
+	case _:
+		wrong(Whole, text)
+	}
+}
+
+// judged is what a refusal quotes of a flag's text: of a Positive that is a
+// whole number that number, so "0" for "-0", and else the text itself.
+func judged(k Kind, text string) string {
+	if k != Positive { return text }
+	match integer(text) {
+	case whole as n:
+		strconv.Itoa(n.N)
+	case _:
+		text
+	}
+}

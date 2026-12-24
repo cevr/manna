@@ -39,7 +39,7 @@ func kindName(k Kind) string {
 	match k {
 	case Text, Texts:
 		"string"
-	case Whole:
+	case Whole, Positive:
 		"integer"
 	case Switch:
 		"boolean"

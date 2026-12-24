@@ -1,3 +1,4 @@
+import slices
 import strings
 
 // About is what an argument of a command is for.
@@ -15,11 +16,18 @@ func ReadWith(f Form, abouts []About, verbose bool, args []string) Reading {
 	}
 }
 
+// argumentsOf is the arguments of a command and of those it groups.
+func argumentsOf(f Form) []Argument {
+	let mut out = f.Arguments
+	for each in f.Commands { out = slices.Concat(out, argumentsOf(each)) }
+	out
+}
+
 // stated is the help text with each argument's use at the end of its line,
 // before " (optional)".
 func stated(f Form, abouts []About, help string) string {
 	let mut out = help
-	for argument in f.Arguments {
+	for argument in argumentsOf(f) {
 		for about in abouts {
 			if about.Argument != argument.Name { continue }
 			let named = "\n  " + argument.Name + (if variadic(argument) { "... " } else { " " }) + kindName(argument.Kind)

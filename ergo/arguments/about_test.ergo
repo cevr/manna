@@ -14,3 +14,15 @@ test AnArgumentsUseIsInTheHelp {
 	let one = Form{Name: "get", About: "", Arguments: []Argument{Argument{Name: "id", Kind: Whole, Count: One}}, Flags: []Flag{}, Commands: []Form{}}
 	assert strings.Contains(stated(one, []About{About{Argument: "id", Text: "Its number"}}, HelpText(one, []string{"get"})), "  id integer    Its number\n")
 }
+
+// AGroupsHelpSaysItsCommandsArguments: the help is of the command that a group's
+// next word names.
+test AGroupsHelpSaysItsCommandsArguments {
+	let one = Form{Name: "get", About: "", Arguments: []Argument{Argument{Name: "id", Kind: Whole, Count: One}}, Flags: []Flag{}, Commands: []Form{}}
+	match ReadWith(Form{Name: "all", About: "", Arguments: []Argument{}, Flags: []Flag{}, Commands: []Form{one}}, []About{About{Argument: "id", Text: "Its number"}}, false, []string{"get", "--help"}) {
+	case Help as help:
+		assert strings.Contains(help.Text, "  id integer    Its number\n")
+	case _:
+		assert false
+	}
+}

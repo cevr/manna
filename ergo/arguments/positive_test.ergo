@@ -1,0 +1,23 @@
+import strings
+
+let ranked = Form{Name: "rank", About: "", Arguments: []Argument{Argument{Name: "word", Kind: Text, Count: One}}, Flags: []Flag{Flag{Name: "limit", Kind: Positive, About: ""}, Flag{Name: "json", Kind: Switch, About: ""}}, Commands: []Form{}}
+
+// APositiveIsAboveZero, and what is no whole number is refused as a Whole is.
+test APositiveIsAboveZero {
+	match Read(ranked, false, []string{"a", "--limit", "1"}) {
+	case Use as use:
+		assert use.Values.Number("limit") == (Some[int]{Value: 1})
+	case _:
+		assert false
+	}
+	for (text, expected) in [](string, string){("0", "Expected: Schema validation failed: Expected a value greater than 0"), ("-1", "Expected: Schema validation failed: Expected a value greater than 0"), ("1.5", "Expected an integer"), ("x", "Expected a string representing a finite number")} {
+		match Read(ranked, false, []string{"a", "--json=maybe", "--limit", text}) {
+		case Refused as refused:
+			assert refused.Message == "\nERROR\n  Invalid value for flag --limit: \""+text+"\". "+expected+"\n"
+			assert strings.Contains(refused.Help, "--limit integer")
+		case _:
+			assert false
+		}
+	}
+	assert judged(Positive, "-1e2") == "-100" && judged(Positive, "-0") == "0" && judged(Whole, "-0") == "-0"
+}
