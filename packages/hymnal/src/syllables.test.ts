@@ -161,6 +161,26 @@ describe('Syllables.sungCounts', () => {
   );
 });
 
+describe('Syllables.endsOnAmen', () => {
+  it.effect('reads an Amen whole or broken for singing, and no other word', () =>
+    Effect.sync(() => {
+      const ends = (text: string) => Syllables.endsOnAmen(text.split(' / '));
+      for (const text of ['Amen.', 'AMEN!”', 'A-men.', 'A - men.', 'A–men!', 'A / men.', 'Ah-men.'])
+        expect([text, ends(`Praise Him. ${text}`)]).toEqual([text, true]);
+      for (const text of [
+        'Carmen.',
+        'women.',
+        'Ah, men.',
+        'ah men',
+        'a. Men',
+        "a men's",
+        'Amen to Him.',
+      ])
+        expect([text, ends(`Praise Him. ${text}`)]).toEqual([text, false]);
+    }),
+  );
+});
+
 describe('Syllables.split, hyphened words and -led', () => {
   it.effect(
     'cuts a hyphened word part by part, each part its share of the count, a consonant-l stem before -ed, and a stem sung short before its ending as printed',

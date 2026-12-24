@@ -66,6 +66,29 @@ describe('align', () => {
     }),
   );
 
+  it.effect(
+    'sings the closing Amen however it is broken, and leaves it to the organ with no Amen',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* tune([
+          [60, 1],
+          [64, 1],
+          [62, 1],
+          [60, 1],
+          [60, 2],
+          [60, 2],
+        ]);
+        const [, , , , at] = score.melody;
+        const closed = { ...score, verses: { ...score.verses, amen: at?.start ?? 0 } };
+        const played = (words: string) =>
+          align(closed, 0, ['Glory be Thine.', words]).melody.length;
+        for (const words of ['Amen.', 'A-men.', 'A - men.', 'Ah-men.'])
+          expect([words, played(words)]).toEqual([words, 6]);
+        expect(align(closed, 0, ['Glory be Thine.']).melody.length).toBe(4);
+        expect(played('Women.')).toBe(4);
+      }),
+  );
+
   it.effect('sings a word shorter where the tune has fewer notes, cut again for print', () =>
     Effect.gen(function* () {
       const score = yield* tune([

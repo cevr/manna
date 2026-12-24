@@ -449,8 +449,7 @@ const dropsFor = (
 const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
   const end = score.verses.spans[verse]?.end ?? 0;
   const amen = score.verses.amen;
-  const sungAmen = /\bamen\W*$/iu.test(lines.join(' '));
-  return amen !== undefined && amen < end && !sungAmen ? amen : end;
+  return amen !== undefined && amen < end && !Syllables.endsOnAmen(lines) ? amen : end;
 };
 
 /**

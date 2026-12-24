@@ -770,3 +770,12 @@ export const split = (token: string, count: number): readonly string[] => {
     (piece, i) => `${i === 0 ? lead : ''}${piece}${i === pieces.length - 1 ? trail : ''}`,
   );
 };
+
+/**
+ * Whether the words end on a sung "Amen", whole ("Amen.") or broken for
+ * singing ("A-men.", "A - men.", "Ah-men."). Its syllables are parted by
+ * dashes or spaces alone, and "Ah" is joined by a dash, so "Ah, men" is two
+ * words.
+ */
+export const endsOnAmen = (lines: ReadonlyArray<string>): boolean =>
+  /(?<!\p{L})(?:a[\s\p{Pd}]*|ah(?:\s*\p{Pd}+\s*)?)men\P{L}*$/iu.test(lines.join(' '));

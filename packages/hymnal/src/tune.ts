@@ -17,6 +17,7 @@ import { PER_BEAT } from './hymn.js';
 import type { Note } from './midi.js';
 import { Pitch } from './page-slur.js';
 import type { Score, Span } from './score.js';
+import { endsOnAmen } from './syllables.js';
 
 /** A pitch with its octave, C4 the middle C. */
 const Key = Schema.TemplateLiteral([Pitch, Schema.Literals(['2', '3', '4', '5', '6'])]);
@@ -108,10 +109,6 @@ const meets = (a: Record, b: Record, stanzas: number): boolean => {
   return shared && one.start < other.end && other.start < one.end;
 };
 
-/** Whether the words end on "Amen", whole or broken for singing ("A-men."). */
-const singsAmen = (lines: ReadonlyArray<string>): boolean =>
-  /(?<!\p{L})a\P{L}*men\P{L}*$/iu.test(lines.join(' '));
-
 /**
  * Holds a hymn's records to its pages and its stanzas, each stretch of a verse
  * to one record, and an Amen's to a hymn whose last stanza, its lines `last`
@@ -130,7 +127,7 @@ export const check = (
         Effect.fail(TuneError.make({ hymn: record.hymn, at: stretchOf(record).start, reason }));
       if (!pages.includes(record.page)) return refuse('a page not listed for its hymn');
       if ('amen' in record) {
-        if (singsAmen(last)) return refuse('the words sing the Amen');
+        if (endsOnAmen(last)) return refuse('the words sing the Amen');
       } else {
         if (record.stanzas?.some((stanza) => stanza < 1 || stanza > stanzas) === true)
           return refuse('a stanza the hymn does not have');
