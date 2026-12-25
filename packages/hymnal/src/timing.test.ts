@@ -2,7 +2,8 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
-import { compiled } from './compiled-fixture.js';
+import amens from '../data/fixes/amens.json' with { type: 'json' };
+import { compiled, linesOf } from './compiled-fixture.js';
 import { type Hymn, type Order, type Part, sung } from './hymn.js';
 import { type Clock, type Laying, secondsAt, timingOf } from './timing.js';
 
@@ -290,6 +291,20 @@ const faults = (hymn: Hymn): string[] => {
     out.push(`the last line ends at ${last.until}, not the file's end ${timing.end}`);
   return out;
 };
+
+describe('the Amen each page prints (data/fixes/amens.json)', () => {
+  it.effect('surveys every hymn whose words sing an Amen', () =>
+    Effect.gen(function* () {
+      const sings = (yield* compiled)
+        .filter(({ stanzas, refrain }) =>
+          [...stanzas, refrain?.part].some((part) => /\bamen\b/i.test(linesOf(part).join(' '))),
+        )
+        .map(({ number }) => number);
+      const surveyed = [...amens.closing, ...amens.words].map(({ hymn }) => hymn);
+      expect(sings).toEqual(surveyed.toSorted((a, b) => a - b));
+    }).pipe(Effect.provide(BunServices.layer)),
+  );
+});
 
 describe('the committed timing', () => {
   it.effect('times every sung line of every hymn by the rules', () =>

@@ -1,6 +1,7 @@
-import { Effect, FileSystem, Schema } from 'effect';
+import { Effect, FileSystem } from 'effect';
 
-import { Hymn, sung } from './hymn.js';
+import { compiledHymn } from './compiled-fixture.js';
+import { sung } from './hymn.js';
 import * as Midi from './midi.js';
 import * as Score from './score.js';
 import * as Sung from './sung.js';
@@ -21433,23 +21434,15 @@ export const MISPINNED: ReadonlyArray<Underlay> = [
   },
 ];
 
-const decode = Schema.decodeEffect(Schema.fromJsonString(Hymn));
-
 /**
- * A listed line as the compiled hymn in `folder` lays it: each listed word
+ * A listed line as the committed compiled hymn lays it: each listed word
  * with the tick its first syllable starts on (`undefined` when the line has
  * no such word there), each listed later syllable with its tick, each counted
  * word with the syllables it is sung in, and each held syllable with its notes.
  */
-export const laid = (
-  underlay: Underlay,
-  folder = new URL('../data/sdah-1985/', import.meta.url).pathname,
-) =>
+export const laid = (underlay: Underlay) =>
   Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const hymn = yield* decode(
-      yield* fs.readFileString(`${folder}${String(underlay.hymn).padStart(3, '0')}.json`),
-    );
+    const hymn = yield* compiledHymn(underlay.hymn);
     const at = sung(hymn).findIndex(
       (l) => l.verse === underlay.part && l.line === underlay.line - 1,
     );
@@ -21491,9 +21484,7 @@ export const keepsOpening = (n: number) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const name = String(n).padStart(3, '0');
-    const hymn = yield* decode(
-      yield* fs.readFileString(new URL(`../data/sdah-1985/${name}.json`, import.meta.url).pathname),
-    );
+    const hymn = yield* compiledHymn(n);
     const midi = yield* Midi.parse(
       yield* fs.readFile(new URL(`../data/midi/${name}.mid`, import.meta.url).pathname),
     );
