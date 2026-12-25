@@ -1,0 +1,102 @@
+// impliedEnd tells whether an element's end tag may be left out in any place.
+func impliedEnd(name string) bool {
+	match name {
+	case "dd", "dt", "li", "optgroup", "option", "p", "rb", "rp", "rt", "rtc":
+		true
+	case _:
+		false
+	}
+}
+
+func tablePart(name string) bool {
+	match name {
+	case "caption", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr":
+		true
+	case _:
+		false
+	}
+}
+
+// tableStructure tells whether an element of a table holds only the next smaller
+// one: what else is put in it goes before the table.
+func tableStructure(name string) bool {
+	match name {
+	case "table", "tbody", "tfoot", "thead", "tr":
+		true
+	case _:
+		false
+	}
+}
+
+func heading(name string) bool {
+	match name {
+	case "h1", "h2", "h3", "h4", "h5", "h6":
+		true
+	case _:
+		false
+	}
+}
+
+let headings = []string{"h1", "h2", "h3", "h4", "h5", "h6"}
+
+// formats tells whether an element is about looks: it goes on in the next block
+// when it is not closed.
+func formats(name string) bool {
+	match name {
+	case "a", "b", "big", "code", "em", "font", "i", "nobr", "s", "small", "strike", "strong", "tt", "u":
+		true
+	case _:
+		false
+	}
+}
+
+// block is an element that a paragraph cannot hold, with no rule of its own.
+func block(name string) bool {
+	match name {
+	case "address", "article", "aside", "blockquote", "center", "details", "dialog", "dir", "div", "dl", "fieldset", "figcaption", "figure", "footer", "header", "hgroup", "main", "menu", "nav", "ol", "p", "search", "section", "summary", "ul":
+		true
+	case _:
+		false
+	}
+}
+
+// ofHead is an element whose rules are the head's wherever it stands.
+func ofHead(name string) bool {
+	match name {
+	case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template", "title":
+		true
+	case _:
+		false
+	}
+}
+
+// special is the elements that an end tag of another does not close.
+func special(n node) bool {
+	match n.Space {
+	case InSVG:
+		svgPoint(n.Name)
+	case InMathML:
+		mathText(n.Name) || n.Name == "annotation-xml"
+	case InHTML:
+		if n.Name != "dialog" && n.Name != "search" && block(n.Name) || heading(n.Name) || ofHead(n.Name) || tablePart(n.Name) { return true }
+		match n.Name {
+		case "applet", "area", "body", "br", "button", "col", "dd", "dt", "embed", "form", "frame", "frameset", "head", "hr", "html", "iframe", "img", "input", "li", "listing", "marquee", "noembed", "noscript", "object", "param", "plaintext", "pre", "select", "source", "table", "textarea", "track", "wbr", "xmp":
+			true
+		case _:
+			false
+		}
+	}
+}
+
+// svgPoint is an SVG element that holds HTML.
+func svgPoint(name string) bool { name == "foreignObject" || name == "desc" || name == "title" }
+
+// mathText is a MathML element that holds text.
+func mathText(name string) bool {
+	match name {
+	case "mi", "mn", "mo", "ms", "mtext":
+		true
+	case _:
+		false
+	}
+}

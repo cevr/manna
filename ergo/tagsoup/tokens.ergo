@@ -1,0 +1,233 @@
+import manna/javascript
+import strings
+import utf8
+
+// Token is what the HTML Standard's tokenizer gives its tree builder: a tag as
+// it stands in the text, with nothing said of what it opens or closes. A comment's text
+// is left out. SelfClosing is a "/" right before a start tag's ">".
+type Token = Start{Name string, Attrs []Attr, SelfClosing bool} | Finish{Name string} | Text | Comment | Doctype | End
+
+// Tokens is a place in a document that a tree builder reads. The builder says
+// when an element's text is no markup, and when it is in SVG or MathML.
+type Tokens { reader Reader, raw string, decodes bool, zeros bool }
+
+// NewTokens reads html from its start, its lines ended by "\n" alone.
+func NewTokens(html string) Tokens {
+	let text = if strings.IndexByte(html, '\r') < 0 { html } else { strings.ReplaceAll(strings.ReplaceAll(html, "\r\n", "\n"), "\r", "\n") }
+	Tokens{reader: NewReader(text), raw: "", decodes: false, zeros: strings.IndexByte(text, 0) >= 0}
+}
+
+// Raw says that no markup follows up to the end tag of the element called name,
+// and whether character references are read there. A <plaintext> has no end.
+func Raw(t mut Tokens, name string, decodes bool) {
+	t.raw = name
+	t.decodes = decodes
+}
+
+// SVGName is an SVG element's name with its capitals, or the name as it is.
+func SVGName(name string) string { svgName(name) }
+
+// Next is the next token. foreign tells whether the innermost element is SVG's or
+// MathML's, where a CDATA section is text. After End it gives End again.
+func Next(t mut Tokens, foreign bool) Token {
+	if t.raw != "" { return t.rawText() }
+	let html = t.reader.html
+	for t.reader.at < len(html) {
+		let at = t.reader.at
+		if html[at] != '<' || !startsMarkup(html, at+1) { return t.text() }
+		let c = html[at+1]
+		if letter(c) { return t.startTag(at + 1) }
+		if c == '/' && letter(html[at+2]) { return t.endTag(at + 2) }
+		if c == '/' && html[at+2] == '>' {
+			t.reader.textFrom(at + 3)
+			continue
+		} else if c == '/' {
+			t.reader.bogus(at+2, at+2)
+		} else if c == '?' {
+			t.reader.bogus(at+1, at+1)
+		} else {
+			let rest = strings.Slice(html, at+2, len(html))
+			if strings.HasPrefix(rest, "[CDATA[") {
+				if !foreign {
+					t.reader.bogus(at+2, at+2)
+				} else {
+					let from = at + 9
+					let length = strings.Index(strings.Slice(html, from, len(html)), "]]>")
+					let end = if length < 0 { len(html) } else { from + length }
+					t.reader.textFrom(if length < 0 { end } else { end + 3 })
+					if from < end { return Text{Text: strings.Slice(html, from, end)} }
+					continue
+				}
+			} else if len(rest) >= 7 && strings.ToLower(strings.Slice(rest, 0, 7)) == "doctype" {
+				let close = find(html, '>', at+9)
+				t.reader.textFrom(if close == len(html) { close } else { close + 1 })
+				return Doctype{Text: strings.Slice(html, at+9, close)}
+			} else {
+				t.reader.declaration(at + 2)
+			}
+		}
+		t.reader.events = []Event{}
+		if t.reader.ended { t.reader.at = len(html) }
+		return Comment{Text: ""}
+	}
+	End
+}
+
+// startsMarkup tells whether what follows a "<" makes it more than text.
+func startsMarkup(html string, at int) bool {
+	if at >= len(html) { return false }
+	let c = html[at]
+	letter(c) || c == '!' || c == '?' || c == '/' && at+1 < len(html)
+}
+
+// text is the text up to the next markup, its references decoded.
+func text(t mut Tokens) Token {
+	let html = t.reader.html
+	let from = t.reader.at
+	let mut end = from
+	for end < len(html) && !(html[end] == '<' && startsMarkup(html, end+1)) { end += 1 }
+	t.reader.textFrom(end)
+	Text{Text: referenced(html, from, end)}
+}
+
+// referenced is the text between two offsets with its references decoded.
+func referenced(html string, from int, to int) string {
+	let written = strings.Slice(html, from, to)
+	if strings.IndexByte(written, '&') < 0 { return written }
+	let mut out = strings.NewBuilder()
+	let mut start = from
+	let mut i = from
+	for i < to {
+		let found = if html[i] == '&' { reference(html, i, to, false) } else { notFound }
+		if found.Size == 0 {
+			i += 1
+			continue
+		}
+		out.WriteString(strings.Slice(html, start, i))
+		out.WriteString(utf8.RuneText(found.First))
+		if found.Second != 0 { out.WriteString(utf8.RuneText(found.Second)) }
+		i += found.Size
+		start = i
+	}
+	out.WriteString(strings.Slice(html, start, to))
+	out.String()
+}
+
+// named is a name, with U+FFFD for each U+0000.
+func named(t mut Tokens, name string) string { if t.zeros { strings.ReplaceAll(name, "\x00", "\ufffd") } else { name } }
+
+// startTag reads the start tag whose name starts at an offset; one that the
+// document's end cuts off is left out.
+func startTag(t mut Tokens, at int) Token {
+	let html = t.reader.html
+	let to = nameEnd(html, at)
+	let name = t.named(javascript.Lower(strings.Slice(html, at, to)))
+	let mut attrs = []Attr{}
+	let mut i = to
+	for i < len(html) && html[i] != '>' {
+		if html[i] == '/' || space(html[i]) {
+			i += 1
+			continue
+		}
+		let next = t.reader.attribute(i)
+		let given = Attr{Name: t.named(next.Attr.Name), Value: t.named(next.Attr.Value)}
+		if Attribute(attrs, given.Name) == None { attrs = attrs.Append(given) }
+		i = next.End
+	}
+	if i >= len(html) {
+		t.reader.textFrom(len(html))
+		return End
+	}
+	t.reader.textFrom(i + 1)
+	Start{Name: name, Attrs: attrs, SelfClosing: html[i-1] == '/' && !t.endsValue(attrs, i)}
+}
+
+// endsValue tells whether the "/" before an offset is the end of an unquoted
+// value and not of the tag.
+func endsValue(t mut Tokens, attrs []Attr, at int) bool {
+	if len(attrs) == 0 { return false }
+	let html = t.reader.html
+	let mut i = at - 1
+	for i > 0 && !space(html[i]) && html[i] != '"' && html[i] != '\'' && html[i] != '=' { i -= 1 }
+	html[i] == '='
+}
+
+func endTag(t mut Tokens, at int) Token {
+	let html = t.reader.html
+	let to = nameEnd(html, at)
+	let name = t.named(javascript.Lower(strings.Slice(html, at, to)))
+	// An end tag may have attributes, which nobody reads, and a ">" in one.
+	let mut i = to
+	for i < len(html) && html[i] != '>' { i = if html[i] == '/' || space(html[i]) { i + 1 } else { t.reader.attribute(i).End } }
+	if i >= len(html) {
+		t.reader.textFrom(len(html))
+		return End
+	}
+	t.reader.textFrom(i + 1)
+	Finish{Name: name}
+}
+
+// rawText is the text of an element that holds no markup, up to its end tag.
+func rawText(t mut Tokens) Token {
+	let html = t.reader.html
+	let from = t.reader.at
+	let end = if t.raw == "plaintext" { len(html) } else if t.raw == "script" { scriptEnd(html, from) } else { rawEnd(html, t.raw, from) }
+	t.raw = ""
+	t.reader.textFrom(end)
+	if from == end { return t.Next(false) }
+	Text{Text: t.named(if t.decodes { referenced(html, from, end) } else { strings.Slice(html, from, end) })}
+}
+
+// tagAt tells whether html has before ("<" or "</") and a name at an offset, in
+// either case and as a whole.
+func tagAt(html string, at int, before string, name string) bool {
+	let mut i = at
+	for text in []string{before, name} {
+		for k in 0..len(text) {
+			if i >= len(html) || lower(html[i]) != text[k] { return false }
+			i += 1
+		}
+	}
+	i < len(html) && endsName(html[i])
+}
+
+func rawEnd(html string, name string, from int) int {
+	let mut i = find(html, '<', from)
+	for i < len(html) && !tagAt(html, i, "</", name) { i = find(html, '<', i+1) }
+	i
+}
+
+// scriptEnd is where a script ends: a "</script>" inside a "<!--" that a
+// "<script" followed ends only that one.
+func scriptEnd(html string, from int) int {
+	let mut i = from
+	let mut dashes = 0
+	let mut escaped = false
+	let mut nested = false
+	for i < len(html) {
+		let c = html[i]
+		if c == '-' {
+			dashes += 1
+		} else {
+			if c == '>' && dashes >= 2 {
+				escaped = false
+				nested = false
+			}
+			dashes = 0
+			if c == '<' {
+				if nested {
+					if tagAt(html, i, "</", "script") { nested = false }
+				} else if tagAt(html, i, "</", "script") {
+					return i
+				} else if escaped {
+					nested = tagAt(html, i, "<", "script")
+				} else if strings.HasPrefix(strings.Slice(html, i, len(html)), "<!--") {
+					escaped = true
+					i += 2
+				}
+			}
+		}
+		i += 1
+	}
+	len(html)
+}

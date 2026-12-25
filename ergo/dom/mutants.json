@@ -1,0 +1,32 @@
+{
+  "mutants": [
+    {
+      "name": "what-a-table-cannot-hold-stays-in-it",
+      "file": "table.ergo",
+      "from": "\tlet was = b.fostering\n\tb.fostering = true\n",
+      "to": "\tlet was = b.fostering\n",
+      "killers": ["TreesAreParse5s"]
+    },
+    {
+      "name": "a-row-stands-in-a-table",
+      "file": "table.ergo",
+      "from": "\t\tlet _ = b.insertHTML(\"tbody\", []tagsoup.Attr{})\n",
+      "to": "",
+      "killers": ["TreesAreParse5s"]
+    },
+    {
+      "name": "a-caption-leaves-no-mark",
+      "file": "table.ergo",
+      "from": "if start.Name == \"caption\" { b.formatting = b.formatting.Append(marker) }",
+      "to": "",
+      "killers": ["TreesAreParse5s"]
+    },
+    {
+      "name": "a-scripts-text-is-text",
+      "file": "tree.ergo",
+      "from": "case \"script\", \"style\":",
+      "to": "case \"style\":",
+      "killers": ["AScriptsTextIsNoText"]
+    }
+  ]
+}

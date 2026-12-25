@@ -1,0 +1,189 @@
+import manna/tagsoup
+
+func initialToken(b mut builder, token tagsoup.Token) {
+	b.quirks = true
+	b.again(beforeHTML, token)
+}
+
+func beforeHTMLToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		if start.Name == "html" {
+			b.root(start.Attrs)
+			return
+		}
+	case tagsoup.Finish as finish:
+		if !headMayEnd(finish.Name) { return }
+	case _:
+	}
+	b.root([]tagsoup.Attr{})
+	b.take(token)
+}
+
+func root(b mut builder, attrs []tagsoup.Attr) {
+	b.open = b.open.Append(b.make(node{Name: "html", Space: InHTML, Attrs: attrs, Text: ""}, 0, -1))
+	b.mode = beforeHead
+}
+
+// headMayEnd tells whether an end tag means that the head is over, or not to come.
+func headMayEnd(name string) bool { name == "head" || name == "body" || name == "html" || name == "br" }
+
+func beforeHeadToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		if start.Name == "html" {
+			b.bodyStart(start)
+			return
+		}
+		if start.Name == "head" {
+			b.openHead(start.Attrs)
+			return
+		}
+	case tagsoup.Finish as finish:
+		if !headMayEnd(finish.Name) { return }
+	case _:
+	}
+	b.openHead([]tagsoup.Attr{})
+	b.take(token)
+}
+
+func openHead(b mut builder, attrs []tagsoup.Attr) {
+	b.head = b.insertHTML("head", attrs)
+	b.mode = inHead
+}
+
+func headToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		let rest = afterSpace(text.Text)
+		b.insertText(beforeRest(text.Text, rest))
+		if rest != "" {
+			b.pop()
+			b.again(afterHead, tagsoup.Text{Text: rest})
+		}
+		return
+	case tagsoup.Start as start:
+		if start.Name == "html" {
+			b.bodyStart(start)
+			return
+		}
+		if start.Name == "head" { return }
+		if start.Name == "noscript" {
+			b.raw(start, false)
+			return
+		}
+		if ofHead(start.Name) {
+			b.headStart(start)
+			return
+		}
+	case tagsoup.Finish as finish:
+		if finish.Name == "template" {
+			b.templateFinish()
+			return
+		}
+		if finish.Name == "head" {
+			b.pop()
+			b.mode = afterHead
+			return
+		}
+		if !headMayEnd(finish.Name) { return }
+	case _:
+	}
+	b.pop()
+	b.again(afterHead, token)
+}
+
+// headStart puts an element of the head (ofHead) where the builder is.
+func headStart(b mut builder, start tagsoup.Start) {
+	match start.Name {
+	case "title":
+		b.raw(start, true)
+	case "noframes", "style", "script":
+		b.raw(start, false)
+	case "template":
+		let _ = b.insertHTML("template", start.Attrs)
+		b.formatting = b.formatting.Append(marker)
+		b.framesOk = false
+		b.mode = inTemplate
+		b.templates = b.templates.Append(inTemplate)
+	case _:
+		b.insertVoid(start.Name, start.Attrs)
+	}
+}
+
+func templateFinish(b mut builder) {
+	if b.last("template") < 0 { return }
+	b.closeImpliedAll()
+	b.closeTemplate()
+	b.resetMode()
+}
+
+func closeTemplate(b mut builder) {
+	b.popUntil([]string{"template"})
+	b.clearFormatting()
+	b.templates = b.templates[0 : len(b.templates)-1]
+}
+
+func afterHeadToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		let rest = afterSpace(text.Text)
+		b.insertText(beforeRest(text.Text, rest))
+		if rest != "" {
+			b.openBody([]tagsoup.Attr{})
+			b.bodyToken(tagsoup.Text{Text: rest})
+		}
+		return
+	case tagsoup.Start as start:
+		match start.Name {
+		case "html":
+			b.bodyStart(start)
+			return
+		case "body":
+			b.openBody(start.Attrs)
+			b.framesOk = false
+			return
+		case "frameset":
+			let _ = b.insertHTML("frameset", start.Attrs)
+			b.mode = inFrameset
+			return
+		case "head":
+			return
+		case _:
+			if ofHead(start.Name) {
+				b.open = b.open.Append(b.head)
+				b.headStart(start)
+				b.remove(b.head)
+				return
+			}
+		}
+	case tagsoup.Finish as finish:
+		if finish.Name == "template" {
+			b.templateFinish()
+			return
+		}
+		if finish.Name == "head" || !headMayEnd(finish.Name) { return }
+	case _:
+	}
+	b.openBody([]tagsoup.Attr{})
+	b.bodyToken(token)
+}
+
+func openBody(b mut builder, attrs []tagsoup.Attr) {
+	let _ = b.insertHTML("body", attrs)
+	b.mode = inBody
+}
+
+// textToken is a token inside an element that holds no markup.
+func textToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		b.insertText(text.Text)
+	case tagsoup.Finish:
+		b.pop()
+		b.mode = b.after
+	case _:
+		b.pop()
+		b.again(b.after, token)
+	}
+}

@@ -1,0 +1,407 @@
+import manna/tagsoup
+import slices
+import strings
+
+// mode is where in a document the builder is: what a tag does depends on it. The
+// names are the Standard's insertion modes.
+type mode = initial{} | beforeHTML{} | beforeHead{} | inHead{} | afterHead{} | inBody{} | inText{} | inTable{} | inTableText{} | inCaption{} | inColumnGroup{} | inTableBody{} | inRow{} | inCell{} | inSelect{} | inSelectInTable{} | inTemplate{} | afterBody{} | inFrameset{} | afterFrameset{} | afterAfterBody{} | afterAfterFrameset{}
+
+// marker is where the formatting elements of a table cell, a caption or an
+// object start.
+let marker = -1
+
+type builder {
+	tokens      tagsoup.Tokens,
+	nodes       []node,
+	kids        [][]int,
+	parents     []int,
+	open        []int,
+	formatting  []int,
+	mode        mode,
+	after       mode,
+	templates   []mode,
+	head        int,
+	form        int,
+	framesOk    bool,
+	quirks      bool,
+	fostering   bool,
+	skipNewline bool,
+	pending     string,
+	ended       bool,
+}
+
+// Parse is the tree of a document. No text is refused.
+func Parse(html string) Tree {
+	let mut b = builder{tokens: tagsoup.NewTokens(html), nodes: []node{node{Name: "#document", Space: InHTML, Attrs: []tagsoup.Attr{}, Text: ""}}, kids: [][]int{[]int{}}, parents: []int{-1}, open: []int{}, formatting: []int{}, mode: initial, after: initial, templates: []mode{}, head: -1, form: -1, framesOk: true, quirks: false, fostering: false, skipNewline: false, pending: "", ended: false}
+	for !b.ended {
+		let token = b.tokens.Next(b.foreign())
+		let skips = b.skipNewline
+		b.skipNewline = false
+		b.take(if skips { withoutNewline(token) } else { token })
+	}
+	Tree{nodes: b.nodes, kids: b.kids}
+}
+
+func withoutNewline(token tagsoup.Token) tagsoup.Token {
+	match token {
+	case tagsoup.Text as text:
+		tagsoup.Text{Text: strings.TrimPrefix(text.Text, "\n")}
+	case _:
+		token
+	}
+}
+
+// take puts one token in the tree: by the rules of SVG and MathML inside those,
+// else by those of the mode.
+func take(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Comment:
+		if b.mode == inTableText { b.tableTextToken(token) }
+	case tagsoup.Doctype as doctype:
+		if b.mode == initial {
+			b.quirks = quirks(doctype.Text)
+			b.mode = beforeHTML
+		} else if b.mode == inTableText {
+			b.tableTextToken(token)
+		}
+	case tagsoup.Text as text:
+		let shown = if b.mode == initial || b.mode == beforeHTML || b.mode == beforeHead { afterSpace(text.Text) } else { text.Text }
+		if shown == "" { return }
+		if b.foreign() { b.foreignText(shown) } else { b.byMode(b.mode, tagsoup.Text{Text: shown}) }
+	case tagsoup.Start as start:
+		if b.startsForeign(start.Name) { b.foreignStart(start) } else { b.byMode(b.mode, token) }
+	case tagsoup.Finish as finish:
+		if len(b.open) > 0 && b.nodes[b.current()].Space != InHTML { b.foreignFinish(finish) } else { b.byMode(b.mode, token) }
+	case tagsoup.End:
+		b.byMode(b.mode, token)
+	}
+}
+
+func byMode(b mut builder, m mode, token tagsoup.Token) {
+	match m {
+	case initial:
+		b.initialToken(token)
+	case beforeHTML:
+		b.beforeHTMLToken(token)
+	case beforeHead:
+		b.beforeHeadToken(token)
+	case inHead:
+		b.headToken(token)
+	case afterHead:
+		b.afterHeadToken(token)
+	case inBody:
+		b.bodyToken(token)
+	case inText:
+		b.textToken(token)
+	case inTable:
+		b.tableToken(token)
+	case inTableText:
+		b.tableTextToken(token)
+	case inCaption:
+		b.captionToken(token)
+	case inColumnGroup:
+		b.columnGroupToken(token)
+	case inTableBody:
+		b.tableBodyToken(token)
+	case inRow:
+		b.rowToken(token)
+	case inCell:
+		b.cellToken(token)
+	case inSelect:
+		b.selectToken(token)
+	case inSelectInTable:
+		b.selectInTableToken(token)
+	case inTemplate:
+		b.templateToken(token)
+	case afterBody:
+		b.afterBodyToken(token)
+	case inFrameset:
+		b.framesetToken(token)
+	case afterFrameset:
+		b.afterFramesetToken(token)
+	case afterAfterBody:
+		b.afterAfterBodyToken(token)
+	case afterAfterFrameset:
+		b.afterAfterFramesetToken(token)
+	}
+}
+
+// again goes on in another mode with the same token.
+func again(b mut builder, m mode, token tagsoup.Token) {
+	b.mode = m
+	b.take(token)
+}
+
+func current(b builder) int { b.open[len(b.open)-1] }
+
+// nameAt is the HTML element's name at a place in the stack of open elements, ""
+// for one of SVG or MathML.
+func nameAt(b builder, i int) string {
+	let n = b.nodes[b.open[i]]
+	if n.Space == InHTML { n.Name } else { "" }
+}
+
+// currentName is the innermost element's name, of whatever language it is.
+func currentName(b builder) string { if len(b.open) == 0 { "" } else { b.nodes[b.current()].Name } }
+
+func make(b mut builder, n node, parent int, before int) int {
+	let at = len(b.nodes)
+	b.nodes = b.nodes.Append(n)
+	b.kids = b.kids.Append([]int{})
+	b.parents = b.parents.Append(-1)
+	b.attach(at, parent, before)
+	at
+}
+
+// attach puts a node among its parent's kids: before the one at an index, or
+// last for -1.
+func attach(b mut builder, at int, parent int, before int) {
+	b.parents[at] = parent
+	if before < 0 {
+		b.kids[parent] = b.kids[parent].Append(at)
+	} else {
+		b.kids[parent] = inserted(b.kids[parent], before, at)
+	}
+}
+
+// inserted is a list with one more, before the one at an index.
+func inserted(all []int, before int, one int) []int { slices.Concat(all[0:before].Append(one), all[before:len(all)]) }
+
+func detach(b mut builder, at int) {
+	let parent = b.parents[at]
+	if parent < 0 { return }
+	b.kids[parent] = slices.Filter(b.kids[parent], func(kid int) bool { kid != at })
+	b.parents[at] = -1
+}
+
+// spot is where a new node goes.
+type spot { Parent int, Before int }
+
+// place is where a node goes: in the innermost element, or, for what a table
+// cannot hold, before the table.
+func place(b mut builder) spot { b.placeIn(b.current()) }
+
+func placeIn(b mut builder, target int) spot {
+	let n = b.nodes[target]
+	if !b.fostering || n.Space != InHTML || !tableStructure(n.Name) { return spot{Parent: target, Before: -1} }
+	let table = b.last("table")
+	let template = b.last("template")
+	if template >= 0 && template > table { return spot{Parent: b.open[template], Before: -1} }
+	if table < 0 { return spot{Parent: b.open[0], Before: -1} }
+	let parent = b.parents[b.open[table]]
+	if parent < 0 { return spot{Parent: b.open[table-1], Before: -1} }
+	spot{Parent: parent, Before: slices.Index(b.kids[parent], b.open[table])}
+}
+
+// last is the place in the stack of the innermost open element called name, or -1.
+func last(b builder, name string) int {
+	let mut i = len(b.open) - 1
+	for i >= 0 && b.nameAt(i) != name { i -= 1 }
+	i
+}
+
+func insert(b mut builder, name string, space Space, attrs []tagsoup.Attr) int {
+	let to = b.place()
+	let at = b.make(node{Name: name, Space: space, Attrs: attrs, Text: ""}, to.Parent, to.Before)
+	b.open = b.open.Append(at)
+	at
+}
+
+func insertHTML(b mut builder, name string, attrs []tagsoup.Attr) int { b.insert(name, InHTML, attrs) }
+
+func insertVoid(b mut builder, name string, attrs []tagsoup.Attr) {
+	let _ = b.insertHTML(name, attrs)
+	b.pop()
+}
+
+func insertText(b mut builder, text string) {
+	if text == "" { return }
+	let to = b.place()
+	let _ = b.make(node{Name: "", Space: InHTML, Attrs: []tagsoup.Attr{}, Text: text}, to.Parent, to.Before)
+}
+
+// raw opens an element whose text holds no markup.
+func raw(b mut builder, start tagsoup.Start, decodes bool) {
+	let _ = b.insertHTML(start.Name, start.Attrs)
+	b.tokens.Raw(start.Name, decodes)
+	b.after = b.mode
+	b.mode = inText
+}
+
+func pop(b mut builder) { b.open = b.open[0 : len(b.open)-1] }
+
+func popTo(b mut builder, length int) { b.open = b.open[0:length] }
+
+// popUntil closes elements up to the innermost one of these names, and that too.
+func popUntil(b mut builder, names []string) {
+	for len(b.open) > 0 {
+		let name = b.nameAt(len(b.open) - 1)
+		b.pop()
+		if slices.Contains(names, name) { return }
+	}
+}
+
+// clearTo closes elements down to one of these names, which stays open.
+func clearTo(b mut builder, names []string) {
+	for len(b.open) > 1 && !slices.Contains(names, b.nameAt(len(b.open)-1)) { b.pop() }
+}
+
+func remove(b mut builder, at int) { b.open = slices.Filter(b.open, func(each int) bool { each != at }) }
+
+// closeImplied closes the innermost elements whose end tag may be left out.
+func closeImplied(b mut builder) {
+	for impliedEnd(b.currentName()) { b.pop() }
+}
+
+// closeImpliedBut closes them, and parts of a table, down to one called except.
+func closeImpliedBut(b mut builder, except string) {
+	for b.currentName() != except && (impliedEnd(b.currentName()) || tablePart(b.currentName())) { b.pop() }
+}
+
+func closeImpliedAll(b mut builder) {
+	for impliedEnd(b.currentName()) || tablePart(b.currentName()) { b.pop() }
+}
+
+// scope is which elements hide those outside them from an end tag.
+type scope = anyScope{} | listScope{} | buttonScope{} | tableScope{} | selectScope{}
+
+func inScope(b builder, name string, s scope) bool { b.anyInScope([]string{name}, s) }
+
+func anyInScope(b builder, names []string, s scope) bool {
+	for i in 0..len(b.open) {
+		let n = b.nodes[b.open[len(b.open)-1-i]]
+		if n.Space == InHTML && slices.Contains(names, n.Name) { return true }
+		if hides(n, s) { return false }
+	}
+	false
+}
+
+// nodeInScope is inScope for one element.
+func nodeInScope(b builder, at int) bool {
+	for i in 0..len(b.open) {
+		let each = b.open[len(b.open)-1-i]
+		if each == at { return true }
+		if hides(b.nodes[each], anyScope) { return false }
+	}
+	false
+}
+
+func hides(n node, s scope) bool {
+	match s {
+	case tableScope:
+		n.Space == InHTML && (n.Name == "html" || n.Name == "table")
+	case selectScope:
+		n.Space == InHTML && n.Name != "optgroup" && n.Name != "option"
+	case listScope:
+		hides(n, anyScope) || n.Space == InHTML && (n.Name == "ol" || n.Name == "ul")
+	case buttonScope:
+		hides(n, anyScope) || n.Space == InHTML && n.Name == "button"
+	case anyScope:
+		match n.Space {
+		case InHTML:
+			match n.Name {
+			case "applet", "caption", "html", "table", "td", "th", "marquee", "object", "template":
+				true
+			case _:
+				false
+			}
+		case InSVG:
+			svgPoint(n.Name)
+		case InMathML:
+			mathText(n.Name) || n.Name == "annotation-xml"
+		}
+	}
+}
+
+// resetMode finds the mode again from the elements that are open.
+func resetMode(b mut builder) {
+	let mut i = len(b.open) - 1
+	for i >= 0 {
+		let outermost = i == 0
+		match b.nameAt(i) {
+		case "select":
+			b.mode = inSelect
+			let mut above = i - 1
+			for above > 0 {
+				let name = b.nameAt(above)
+				if name == "template" { break }
+				if name == "table" {
+					b.mode = inSelectInTable
+					break
+				}
+				above -= 1
+			}
+			return
+		case "td", "th":
+			if !outermost {
+				b.mode = inCell
+				return
+			}
+		case "tr":
+			b.mode = inRow
+			return
+		case "tbody", "thead", "tfoot":
+			b.mode = inTableBody
+			return
+		case "caption":
+			b.mode = inCaption
+			return
+		case "colgroup":
+			b.mode = inColumnGroup
+			return
+		case "table":
+			b.mode = inTable
+			return
+		case "template":
+			b.mode = b.templates[len(b.templates)-1]
+			return
+		case "head":
+			if !outermost {
+				b.mode = inHead
+				return
+			}
+		case "body":
+			b.mode = inBody
+			return
+		case "frameset":
+			b.mode = inFrameset
+			return
+		case "html":
+			b.mode = if b.head < 0 { beforeHead } else { afterHead }
+			return
+		case _:
+		}
+		i -= 1
+	}
+	b.mode = inBody
+}
+
+// afterSpace is a text from its first character that is no space on.
+func afterSpace(text string) string {
+	let mut i = 0
+	for i < len(text) && blank(text[i]) { i += 1 }
+	strings.Slice(text, i, len(text))
+}
+
+// beforeRest is a text up to the rest that ends it.
+func beforeRest(text string, rest string) string { strings.Slice(text, 0, len(text)-len(rest)) }
+
+// spacesOf is the spaces of a text.
+func spacesOf(text string) string {
+	let mut out = strings.NewBuilder()
+	for i in 0..len(text) {
+		if blank(text[i]) { out.WriteString(strings.Slice(text, i, i+1)) }
+	}
+	out.String()
+}
+
+func withoutZeros(text string) string { if strings.IndexByte(text, 0) < 0 { text } else { strings.ReplaceAll(text, "\x00", "") } }
+
+// addMissing gives an element the attributes that it has not.
+func addMissing(b mut builder, at int, attrs []tagsoup.Attr) {
+	let mut all = b.nodes[at].Attrs
+	for each in attrs {
+		if tagsoup.Attribute(all, each.Name) == None { all = all.Append(each) }
+	}
+	b.nodes[at] = node{..b.nodes[at], Attrs: all}
+}

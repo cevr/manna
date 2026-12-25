@@ -1,0 +1,58 @@
+// Package dom makes the tree of an HTML document as browsers make it, for any
+// text: the HTML Standard's tree construction, with scripting on, over
+// tagsoup's tokens. It is the tree that cheerio 1's `load` gives (parse5 7.3.0),
+// without comments (TreesAreParse5s). What tagsoup alone reads is htmlparser2's
+// shorter way: a stray tag moves nothing there, and here it does.
+
+import manna/tagsoup
+import strings
+
+// Space is the language an element is of.
+type Space = InHTML{} | InSVG{} | InMathML{}
+
+// node is an element, or a text when it has no name.
+type node { Name string, Space Space, Attrs []tagsoup.Attr, Text string }
+
+// Tree is a document: node 0 is the document itself. A node's kids are in the
+// order of the document.
+type Tree { nodes []node, kids [][]int }
+
+// Element is an element of a tree.
+type Element { tree Tree, at int }
+
+// Elements is every element called name, in the document's order.
+func Elements(t Tree, name string) []Element {
+	let mut out = []Element{}
+	let mut waiting = []int{0}
+	for len(waiting) > 0 {
+		let at = waiting[len(waiting)-1]
+		waiting = waiting[0 : len(waiting)-1]
+		if t.nodes[at].Name == name { out = out.Append(Element{tree: t, at: at}) }
+		let kids = t.kids[at]
+		for i in 0..len(kids) { waiting = waiting.Append(kids[len(kids)-1-i]) }
+	}
+	out
+}
+
+// Attribute is the value of an element's attribute.
+func Attribute(e Element, name string) Option[string] { tagsoup.Attribute(e.tree.nodes[e.at].Attrs, name) }
+
+// Text is all the text inside an element but that of a script or a style.
+func Text(e Element) string {
+	let mut out = strings.NewBuilder()
+	e.tree.write(&out, e.at)
+	out.String()
+}
+
+func write(t Tree, out mut strings.Builder, at int) {
+	let kids = t.kids[at]
+	for kid in kids {
+		match t.nodes[kid].Name {
+		case "":
+			out.WriteString(t.nodes[kid].Text)
+		case "script", "style":
+		case _:
+			t.write(&out, kid)
+		}
+	}
+}

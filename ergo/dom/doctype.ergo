@@ -1,0 +1,67 @@
+import strings
+
+// quirks tells whether a document with this doctype is one from before the
+// standards, in which a table stands inside a paragraph (the HTML Standard,
+// "The initial insertion mode").
+func quirks(doctype string) bool {
+	let text = strings.ToLower(doctype)
+	let (name, rest) = word(text)
+	if name != "html" { return true }
+	let (kind, ids) = keyword(rest)
+	if kind == "" { return unspaced(rest) != "" }
+	let first = quoted(ids)
+	if !first.Whole { return true }
+	if kind == "system" { return first.Text == legacy }
+	let second = quoted(first.Rest)
+	if !second.Whole && unspaced(first.Rest) != "" { return true }
+	let public = first.Text
+	if public == "html" || public == "-//w3o//dtd w3 html strict 3.0//en//" || public == "-/w3c/dtd html 4.0 transitional/en" { return true }
+	if second.Whole && second.Text == legacy { return true }
+	for old in strings.Split(strings.TrimSpace(oldest), "\n") {
+		if strings.HasPrefix(public, old) { return true }
+	}
+	!second.Whole && (strings.HasPrefix(public, "-//w3c//dtd html 4.01 frameset//") || strings.HasPrefix(public, "-//w3c//dtd html 4.01 transitional//"))
+}
+
+let legacy = "http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"
+
+// oldest is what the public names of doctypes from before the standards start with.
+let oldest = embedded[string]("quirks.txt")
+
+func word(text string) (string, string) {
+	let trimmed = unspaced(text)
+	let mut end = 0
+	for end < len(trimmed) && !blank(trimmed[end]) { end += 1 }
+	(strings.Slice(trimmed, 0, end), strings.Slice(trimmed, end, len(trimmed)))
+}
+
+func keyword(text string) (string, string) {
+	let trimmed = unspaced(text)
+	for name in []string{"public", "system"} {
+		if strings.HasPrefix(trimmed, name) { return (name, strings.TrimPrefix(trimmed, name)) }
+	}
+	("", trimmed)
+}
+
+// unspaced is a text without HTML's spaces before and after it.
+func unspaced(text string) string {
+	let mut from = 0
+	let mut to = len(text)
+	for from < to && blank(text[from]) { from += 1 }
+	for to > from && blank(text[to-1]) { to -= 1 }
+	strings.Slice(text, from, to)
+}
+
+func blank(c byte) bool { c == ' ' || c == '\n' || c == '\t' || c == '\f' }
+
+// id is a quoted name, whether it is there and ended, and what follows it.
+type id { Whole bool, Text string, Rest string }
+
+func quoted(text string) id {
+	let trimmed = unspaced(text)
+	if trimmed == "" || trimmed[0] != '"' && trimmed[0] != '\'' { return id{Whole: false, Text: "", Rest: trimmed} }
+	let after = strings.Slice(trimmed, 1, len(trimmed))
+	let end = strings.IndexByte(after, trimmed[0])
+	if end < 0 { return id{Whole: false, Text: "", Rest: ""} }
+	id{Whole: true, Text: strings.Slice(after, 0, end), Rest: strings.Slice(after, end+1, len(after))}
+}
