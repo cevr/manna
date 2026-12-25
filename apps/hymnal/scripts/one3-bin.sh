@@ -1,7 +1,10 @@
 #!/bin/sh
-one=$HOME/.local/bin/one
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+version=$(cat "$here/one3-version")
+prefix=$HOME/.local/share/one3/$version
+one=$prefix/bin/one
 if [ ! -x "$one" ]; then
-  echo "One 3 is not installed at $one: download https://onestack.dev/install.sh, read it, then run it with sh" >&2
-  exit 1
+  ONE_VERSION=$version ONE_CLI_PREFIX=$prefix ONE_NO_MODIFY_PATH=1 sh "$here/one3-install.sh" >&2
 fi
 exec "$one" "$@"

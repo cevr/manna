@@ -35,6 +35,13 @@ development profile at the run (`HYMNAL_DEVICE`, `HYMNAL_TEAM_ID`,
 `HYMNAL_PROFILE` override each); the build number is the commit count. The
 phone must be unlocked for the install.
 
+The One 3 it runs is the version `scripts/one3-version` names, from that
+version's own install (`~/.local/share/one3/<version>`), which
+`scripts/one3-bin.sh` puts there when it is absent with One's installer
+(`scripts/one3-install.sh`, One's file as served). Every script goes through
+`one3-bin.sh`: the `one` on the machine's path is every project's and may be
+any version.
+
 Its Swift (`native/tuner`, `native/feel`, `app-one3/offline/backup`) compiles only with the Xcode
 whose compilers One 3.2.1's runtime names, 27.2 (One 3.2.1 to 3.10 refuse
 any other; 3.11 fails on any Swift). `build:app-one3:ios` and
@@ -43,7 +50,7 @@ any other; 3.11 fails on any Swift). `build:app-one3:ios` and
 installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
 once 27.2 is the selected Xcode it changes nothing.
 
-On the web One 3's dev server (`cd app-one3 && ~/.local/bin/one dev`) renders
+On the web One 3's dev server (`cd app-one3 && sh ../scripts/one3-bin.sh dev`) renders
 with the workspace's React: One 3.2.1 gives its own code the React 19.3.0
 inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's

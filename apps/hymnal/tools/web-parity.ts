@@ -24,7 +24,7 @@
  * build into it with whichever config or routes directory it was built from;
  * `bun run build:one3` gives `one3:.one/web`). The default pair is `v2`
  * against `one3:.one/web`; `v2 v2` drives the v2 build against itself.
- * `ONE3` names One 3's binary (default `~/.local/bin/one`). `--steps` runs
+ * One 3 is the version `scripts/one3-version` pins. `--steps` runs
  * only the steps whose names match, for the screens a target has: steps in
  * one block run in order on one page, so a subset takes a block's steps from
  * its first (`--steps '^(load /player|bar: |tempo: )'`). The report is JSON
@@ -61,7 +61,7 @@ interface Target {
 }
 
 const dir = new URL('..', import.meta.url).pathname;
-const one3 = Bun.env['ONE3'] ?? `${Bun.env['HOME']}/.local/bin/one`;
+const one3 = ['sh', `${dir}scripts/one3-bin.sh`];
 
 const targetOf = (name: string): Target => {
   if (name === 'v2')
@@ -83,7 +83,7 @@ const targetOf = (name: string): Target => {
       name,
       one3: true,
       cwd: `${dir}app-one3`,
-      serve: (port) => [one3, 'serve', '--outdir', '.one/web', '--port', String(port)],
+      serve: (port) => [...one3, 'serve', '--outdir', '.one/web', '--port', String(port)],
     };
   const outdir = /^one3:(.+)$/.exec(name)?.[1];
   if (outdir === undefined) throw new Error(`a target is v2, pilot or one3:<outdir>, not ${name}`);
@@ -91,7 +91,7 @@ const targetOf = (name: string): Target => {
     name,
     one3: true,
     cwd: dir,
-    serve: (port) => [one3, 'serve', '--outdir', outdir, '--port', String(port)],
+    serve: (port) => [...one3, 'serve', '--outdir', outdir, '--port', String(port)],
   };
 };
 
