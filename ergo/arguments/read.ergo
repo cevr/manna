@@ -177,7 +177,7 @@ func settled[R](form Form, words []string, flags []given, place func(path string
 				return Unfit{Fault: badArgument(a.Name, words[at], expected.Value)}
 			case None:
 			}
-			out = out.Append(given{Name: a.Name, Text: words[at]})
+			out = out.Append(given{Name: a.Name, Text: try folder(a, words[at], place)})
 			at += 1
 			if !variadic(a) { break }
 		}
@@ -212,7 +212,7 @@ func settled[R](form Form, words []string, flags []given, place func(path string
 // wrong is what a kind expects of a text that is none of it.
 func wrong(k Kind, text string) Option[string] {
 	match k {
-	case Text, Texts, File, Files:
+	case Text, Texts, File, Files, Folder:
 		None
 	case Short as short:
 		wrong(short.Kind, text)
@@ -222,6 +222,8 @@ func wrong(k Kind, text string) Option[string] {
 		if isLiteral(text) { None } else { Some[string]{Value: "Expected " + quotedLiterals()} }
 	case Positive:
 		positive(text)
+	case Within as bounds:
+		within(bounds.Least, bounds.Most, text)
 	case Whole:
 		match integer(text) {
 		case whole:

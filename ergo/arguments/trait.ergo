@@ -11,11 +11,11 @@ func traits(k Kind) trait {
 		trait{..traits(needed.Kind), Needed: true}
 	case Texts, Files:
 		trait{Kind: k, Letter: "", Needed: false, Repeats: true}
-	case Text, Whole, Positive, Switch, File:
+	case Text, Whole, Positive, Within, Switch, File, Folder:
 		trait{Kind: k, Letter: "", Needed: false, Repeats: false}
 	}
 }
 
-// Place is where a path that a File names is: the path to use, or why it is no
-// file's.
+// Place is where a path that a File or a Folder names is: the path to use, or
+// why it is none's.
 type Place = At{Path string} | NoFile{Reason string}

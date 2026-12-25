@@ -11,10 +11,14 @@ func positive(text string) Option[string] {
 	}
 }
 
-// judged is what a refusal quotes of a flag's text: of a Positive that is a
-// whole number that number, so "0" for "-0", and else the text itself.
+// judged is what a refusal quotes of a flag's text: of a Positive or a Within that
+// is a whole number that number, so "0" for "-0", and else the text itself.
 func judged(k Kind, text string) string {
-	if k != Positive { return text }
+	match k {
+	case Positive, Within:
+	case _:
+		return text
+	}
 	match integer(text) {
 	case whole as n:
 		strconv.Itoa(n.N)

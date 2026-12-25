@@ -76,6 +76,18 @@ func decomposed(text string) weights {
 		let sign = strings.Index(collated, same)
 		if sign < 0 && (r < ' ' || r == 0x7F) { continue }
 		let small = Lower(letter)
+		let capital = if small == letter { 0 } else { 1 }
+		match spelled.Get(small) {
+		case Some as plain:
+			for i, each in Runes(plain.Value) {
+				out.Bases = out.Bases.Append(1000 + int(each))
+				out.Marks = out.Marks.Append(0)
+				if i == 0 { out.Marks = out.Marks.Append(1000 + int(r)) }
+				out.Cases = out.Cases.Append(capital)
+			}
+			continue
+		case None:
+		}
 		out.Bases = out.Bases.Append(if sign >= 0 { sign } else { 1000 + int(Runes(small)[0]) })
 		out.Marks = out.Marks.Append(0)
 		out.Cases = out.Cases.Append(if small == letter { variant } else { 1 })

@@ -19,10 +19,11 @@ type Argument { Name string, Kind Kind, Count Count }
 // `--no-` form.
 type Flag { Name string, Kind Kind, About string }
 
-// Kind is what a value is. Positive is a Whole above 0. Texts is a flag's text that may be given more than
+// Kind is what a value is. Positive is a Whole above 0, and Within one between
+// two bounds (within.ergo). Texts is a flag's text that may be given more than
 // once. File is the path of a file, and Files a flag's that may be given more
-// than once. Short and Needed say more of a flag of another kind (trait.ergo).
-type Kind = Text{} | Texts{} | Whole{} | Positive{} | Switch{} | File{} | Files{} | Short{Letter string, Kind Kind} | Needed{Kind Kind}
+// than once. Folder is an argument that is the path of a folder. Short and Needed say more of a flag of another kind (trait.ergo).
+type Kind = Text{} | Texts{} | Whole{} | Positive{} | Within{Least Option[int], Most Option[int]} | Switch{} | File{} | Files{} | Folder{} | Short{Letter string, Kind Kind} | Needed{Kind Kind}
 
 // Count is how many values an argument takes: exactly one, at most one, any
 // number, or at least one.

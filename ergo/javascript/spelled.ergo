@@ -1,0 +1,3 @@
+// spelled is the letters that ICU's root order reads as other ones with a mark
+// after the first: "æ" is "a", a mark, "e".
+let spelled = Map[string, string]{"æ": "ae", "œ": "oe", "ß": "ss", "ø": "o", "đ": "d", "ð": "d", "ł": "l", "ħ": "h"}

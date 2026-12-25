@@ -1,0 +1,16 @@
+import io
+import manna/frontmatter
+
+// ExportOutline makes a note in folder of the file at path, unless its data has
+// anything at all for the note's id, and writes the id in the file. Name is what
+// it is called where it is skipped.
+func ExportOutline(path string, name string, folder string) fails Refused | Lost | frontmatter.Unreadable needs AppleScript | Files | io.Stdout {
+	let text = try decoded(path)
+	let d = try frontmatter.Read(text)
+	if d.Field(noteKey) != frontmatter.Absent {
+		Info("Skipped (already exported): " + name)
+		return
+	}
+	Info("Exporting outline to Apple Notes...")
+	Info("Outline exported to Apple Notes -> " + try filed(path, text, d.Content, folder))
+}

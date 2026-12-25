@@ -39,12 +39,14 @@ func kindName(k Kind) string {
 	match k {
 	case Text, Texts:
 		"string"
-	case Whole, Positive:
+	case Whole, Positive, Within:
 		"integer"
 	case Switch:
 		"boolean"
 	case File, Files:
 		"file"
+	case Folder:
+		"directory"
 	case Short as short:
 		kindName(short.Kind)
 	case Needed as needed:
