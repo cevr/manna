@@ -12,7 +12,7 @@ Median, then minimum. The 1-minute load was not under 8 in 10 minutes of waiting
 
 ## Size of the binary
 
-Both built by `sh scripts/ergo-build.sh`'s own `ergo build` line: 10,912,290 bytes before `sabbath-school` and `handbook` were in it, 11,749,602 with both.
+Both built by `sh scripts/ergo-build.sh`'s own `ergo build` line: 10,912,290 bytes before `sabbath-school` and `handbook` were in it, 11,749,602 with both, 12,181,890 since `sabbath-school` decodes with std's `zlib`.
 
 ## Agreement
 
@@ -20,6 +20,6 @@ Byte for byte with the recorded TypeScript answers, by `bun parity/run.ts --case
 
 | Case       | Seed 42    | Seed 7     |
 | ---------- | ---------- | ---------- |
-| `handbook` | 165 of 165 | 165 of 165 |
+| `handbook` | 204 of 204 | 204 of 204 |
 
 Steps marked `usage` or `fails` hold only the exit status and what is said before the failure (`DIFFERENCES.md`).

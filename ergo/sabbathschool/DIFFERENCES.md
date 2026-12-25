@@ -4,6 +4,7 @@
 
 - TypeScript: writes to the file's own name. A run that is killed while it writes leaves a part of a PDF there, and every later run takes it for the whole and fetches it no more.
 - Ergo: a file is made whole under its name or not at all (`notes.Disk.Make`).
+- A run of Ergo that is stopped while it writes can leave a `….pdf.tmp<n>` beside the files. No later run takes it for a PDF, and none removes it.
 - Guard: step `the files` with a body that is cut: neither program leaves a file of it. The write itself has no parity step.
 
 ## The order of weeks whose files are all there
@@ -23,6 +24,24 @@
 - TypeScript: Bun's `fetch` also takes `file:`, `data:` and `blob:`, so a page could have a file of this computer copied to the outputs.
 - Ergo: refuses it.
 - Guard: `NoAddressIsRefused`.
+
+## An address with a user and a password in it
+
+- TypeScript: fetches a link of the form `http://user:password@host/…`.
+- Ergo: refuses it.
+- Guard: none; the site has no such link.
+
+## A redirect to an address with special letters
+
+- TypeScript: asks for it with capital hex digits and a space as `%20` (`%C3%BC%20b`).
+- Ergo: curl asks for it with small hex digits and a space as `+` (`%c3%bc+b`).
+- Guard: none; the addresses on a page itself are written as TypeScript writes them.
+
+## A lesson that is a link to itself
+
+- TypeScript: `sabbath-school export` ends with status 1.
+- Ergo: says that there are no lessons to export, with status 0. Neither writes anything.
+- Guard: none.
 
 ## An answer that stands still
 

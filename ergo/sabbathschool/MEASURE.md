@@ -15,9 +15,11 @@ The first command reads the real page of 373,710 bytes, the second a short page.
 
 With the tree copied into each link, as `dom.Elements` first gave it, the first command took 272 ms and 860 MB.
 
+A body in gzip is decoded in Ergo, not by curl: 4.5 MB of it to 6 MB take about 40 ms and 30 MB (`web.Decoded` alone, 3 runs). The pages above are in no coding.
+
 ## Size of the binary
 
-Both built by `sh scripts/ergo-build.sh`'s own `ergo build` line: 10,912,290 bytes before `sabbath-school` and `handbook` were in it, 11,749,602 with both.
+Both built by `sh scripts/ergo-build.sh`'s own `ergo build` line: 10,912,290 bytes before `sabbath-school` and `handbook` were in it, 11,749,602 with both, 12,181,890 since std's `zlib` decodes the answers.
 
 ## Agreement
 
@@ -25,6 +27,6 @@ Byte for byte with the recorded TypeScript answers, by `bun parity/run.ts --case
 
 | Case             | Seed 42    | Seed 7     |
 | ---------------- | ---------- | ---------- |
-| `sabbath-school` | 318 of 318 | 318 of 318 |
+| `sabbath-school` | 496 of 496 | 496 of 496 |
 
 Steps marked `usage` or `fails` hold only the exit status and what is said before the failure (`DIFFERENCES.md`).
