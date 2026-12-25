@@ -13,17 +13,20 @@ type Store { db sql.DB }
 // Unavailable is a store that cannot be opened or read.
 type Unavailable { Reason string }
 
-// Open opens the file at path, an absolute one, for reading only: SQLite
-// takes no lock on it and writes nothing beside it. The process holds it to
-// its end.
-func Open(path string) Store fails Unavailable needs go.Foreign { try open(path, "&immutable=1") }
+// Open opens the file at path, an absolute one, that is only ever replaced
+// whole, as the TypeScript CLI opens it (`immutable=1`): SQLite takes no lock
+// on it, writes nothing beside it and does not look for a log of last writes.
+// The process holds it to its end.
+func Open(path string) Store fails Unavailable needs go.Foreign { try open(path, "&immutable=1", 0) }
 
-// OpenLogged opens a file that this process alone has, with the log of last
-// writes beside it (`-wal`), which Open passes over. SQLite makes a file there.
-func OpenLogged(path string) Store fails Unavailable needs go.Foreign { try open(path, "") }
+// OpenShared opens a file that another process may be writing, for reading
+// only. SQLite locks it as it reads, takes in the log of last writes beside it
+// (`-wal`), and waits so many milliseconds at a lock before it says that the
+// file is locked: the time that the TypeScript CLI gives the same file.
+func OpenShared(path string, waitMs int) Store fails Unavailable needs go.Foreign { try open(path, "", waitMs) }
 
-func open(path string, how string) Store fails Unavailable needs go.Foreign {
-	let options = sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: ""}
+func open(path string, how string, waitMs int) Store fails Unavailable needs go.Foreign {
+	let options = sqlite.Options{BusyTimeoutMs: waitMs, WAL: false, ForeignKeys: false, Synchronous: ""}
 	let db = sqlite.OpenWith("file:"+escaped(path)+"?mode=ro"+how, options) catch {
 	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
 		return unavailable(e)

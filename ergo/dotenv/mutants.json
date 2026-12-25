@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    {
+      "name": "a-dotenv-line-replaces-the-environment",
+      "file": "dotenv.ergo",
+      "from": "if known.Get(name.Value) == None {",
+      "to": "if true {",
+      "killers": ["TheEnvironmentStays"]
+    },
+    {
+      "name": "a-dotenv-colon-needs-no-space",
+      "file": "dotenv.ergo",
+      "from": "c.At+1 < len(c.Text) && space(c.Text[c.At+1])",
+      "to": "c.At+1 < len(c.Text)",
+      "killers": ["ANameIsWhatMayStandBeforeTheSign"]
+    },
+    {
+      "name": "a-dotenv-quotation-always-escapes",
+      "file": "dotenv.ergo",
+      "from": "unquoted(inside, quote == '\"')",
+      "to": "unquoted(inside, true)",
+      "killers": ["AValueIsReadToItsEnd"]
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+// Package dotenv reads the text of `.env` files as Bun 1.4 does for every
+// program it starts (its src/dotenv/env_loader.rs), the compiled TypeScript CLI
+// among them.
+
+import strings
+
+// Files is the names that a program reads in its working directory, in the
+// order it reads them: the first to give a variable is the one that counts.
+func Files(environment Map[string, string]) []string {
+	let mode = match environment.Get("BUN_ENV") {
+	case Some as named:
+		named.Value
+	case None:
+		environment.Get("NODE_ENV").GetOr("")
+	}
+	match mode {
+	case "production":
+		[]string{".env.production.local", ".env.local", ".env.production", ".env"}
+	case "test":
+		[]string{".env.test.local", ".env.test", ".env"}
+	case _:
+		[]string{".env.development.local", ".env.local", ".env.development", ".env"}
+	}
+}
+
+// Added is what the texts of files, in the order they are read, add to an
+// environment. A variable that the environment has, an empty one too, stays.
+func Added(environment Map[string, string], texts []string) Map[string, string] {
+	let mut all = environment
+	let mut added = Map[string, string]{}
+	for text in texts {
+		for each in assignments(text, all) {
+			all[each.Name] = each.Value
+			added[each.Name] = each.Value
+		}
+	}
+	added
+}
+
+type assignment { Name string, Value string }
+
+// assignments is what a text gives to the names that known lacks. The last of a
+// name counts, in the place of its first. A value may name a variable above it
+// or below it, and one below is taken as it is written.
+func assignments(text string, known Map[string, string]) []assignment {
+	let mut at = cursor{Text: if strings.HasPrefix(text, "\xef\xbb\xbf") { strings.Slice(text, 3, len(text)) } else { text }, At: 0}
+	let mut all = known
+	let mut names = []string{}
+	for !at.ended() {
+		match at.name() {
+		case Some as name:
+			let value = at.value()
+			if known.Get(name.Value) == None {
+				if all.Get(name.Value) == None { names = names.Append(name.Value) }
+				all[name.Value] = value
+			}
+		case None:
+			at.skipLine()
+		}
+	}
+	let mut out = []assignment{}
+	for name in names {
+		let value = all.Get(name).GetOr("")
+		let whole = if len(value) < 2 { value } else { expanded(value, all, 0) }
+		all[name] = whole
+		out = out.Append(assignment{Name: name, Value: whole})
+	}
+	out
+}
+
+// cursor is a place in a text.
+type cursor { Text string, At int }
+
+func ended(c cursor) bool { c.At >= len(c.Text) }
+
+func skipLine(c mut cursor) {
+	for !c.ended() && !lineEnd(c.Text[c.At]) { c.At += 1 }
+	if !c.ended() { c.At += 1 }
+}
+
+func skipSpace(c mut cursor) { for !c.ended() && space(c.Text[c.At]) { c.At += 1 } }
+
+// name reads a name and the sign after it, `=` or a colon and a space, with
+// `export` before it or not. With no such thing here the cursor stays.
+func name(c mut cursor) Option[string] {
+	c.skipSpace()
+	let from = c.At
+	let first = c.word()
+	if first == "" || c.ended() {
+		c.At = from
+		return None
+	}
+	if first == "export" && space(c.Text[c.At-1]) {
+		let here = c.At
+		let second = c.word()
+		if second != "" && c.assigned() { return Some[string]{Value: second} }
+		c.At = here
+	}
+	if c.assigned() { return Some[string]{Value: first} }
+	c.At = from
+	None
+}
+
+// word reads a name and the space after it.
+func word(c mut cursor) string {
+	let from = c.At
+	for !c.ended() && (letter(c.Text[c.At]) || c.Text[c.At] == '-' || c.Text[c.At] == '.') { c.At += 1 }
+	let to = c.At
+	c.skipSpace()
+	strings.Slice(c.Text, from, to)
+}
+
+func assigned(c mut cursor) bool {
+	if c.ended() { return false }
+	if c.Text[c.At] == '=' {
+		c.At += 1
+		return true
+	}
+	if c.Text[c.At] == ':' && c.At+1 < len(c.Text) && space(c.Text[c.At+1]) {
+		c.At += 2
+		return true
+	}
+	false
+}
+
+// value reads a quoted value, with all after it on its line passed over, or
+// what is on the line before a `#`. A quotation that does not end is no
+// quotation.
+func value(c mut cursor) string {
+	let from = c.At
+	c.skipSpace()
+	if c.ended() { return "" }
+	let quote = c.Text[c.At]
+	if quote == '"' || quote == '\'' || quote == '`' {
+		match closing(c.Text, c.At+1, quote) {
+		case Some as end:
+			let inside = strings.Slice(c.Text, c.At+1, end.Value)
+			c.At = end.Value + 1
+			c.skipLine()
+			return unquoted(inside, quote == '"')
+		case None:
+		}
+	}
+	c.At = from
+	for !c.ended() && !lineEnd(c.Text[c.At]) && c.Text[c.At] != '#' { c.At += 1 }
+	trimmed(strings.Slice(c.Text, from, c.At))
+}
+
+// closing is where the quotation that began before from ends. A backslash
+// hides what follows it in every kind of quotation.
+func closing(text string, from int, quote byte) Option[int] {
+	let mut i = from
+	for i < len(text) {
+		if text[i] == quote { return Some[int]{Value: i} }
+		i += if text[i] == '\\' { 2 } else { 1 }
+	}
+	None
+}
+
+// unquoted is a quotation's text: its line ends are line feeds, and in double
+// quotes `\n` and `\r` are what they say. No other backslash is taken away.
+func unquoted(text string, escapes bool) string {
+	let mut out = strings.NewBuilder()
+	let mut i = 0
+	for i < len(text) {
+		let next = if i+1 < len(text) { text[i+1] } else { byte(0) }
+		if text[i] == '\\' && escapes && i+1 < len(text) {
+			if next == 'n' {
+				out.WriteByte('\n')
+			} else if next == 'r' {
+				out.WriteByte('\r')
+			} else {
+				out.WriteByte('\\')
+				out.WriteByte(next)
+			}
+			i += 2
+		} else if text[i] == '\r' {
+			if next != '\n' || i+1 == len(text) { out.WriteByte('\n') }
+			i += 1
+		} else {
+			out.WriteByte(text[i])
+			i += 1
+		}
+	}
+	out.String()
+}
+
+// deepest is how many defaults inside defaults are read before the next is
+// taken as it is written.
+let deepest = 200
+
+// expanded is a value with `$NAME`, `${NAME}` and `${NAME:-default}` replaced; a
+// variable that is not there is nothing. `\$` is a dollar sign.
+func expanded(value string, all Map[string, string], depth int) string {
+	let mut out = strings.NewBuilder()
+	let mut i = 0
+	for i < len(value) {
+		let next = if i+1 < len(value) { value[i+1] } else { byte(0) }
+		if value[i] == '\\' && next == '$' {
+			out.WriteByte('$')
+			i += 2
+		} else if value[i] == '$' && next == '{' {
+			let end = match brace(value, i+2) {
+			case Some as at:
+				at.Value
+			case None:
+				out.WriteString(strings.Slice(value, i, len(value)))
+				return out.String()
+			}
+			let to = nameEnd(value, i+2)
+			let found = all.Get(strings.Slice(value, i+2, to))
+			let rest = strings.Slice(value, to, end)
+			if rest == "" || (strings.HasPrefix(rest, ":-") && found != None) {
+				out.WriteString(found.GetOr(""))
+			} else if strings.HasPrefix(rest, ":-") {
+				let other = strings.Slice(rest, 2, len(rest))
+				out.WriteString(if depth < deepest { expanded(other, all, depth+1) } else { other })
+			} else {
+				out.WriteString(strings.Slice(value, i, end+1))
+			}
+			i = end + 1
+		} else if value[i] == '$' && letter(next) {
+			let to = nameEnd(value, i+1)
+			out.WriteString(all.Get(strings.Slice(value, i+1, to)).GetOr(""))
+			i = to
+		} else {
+			out.WriteByte(value[i])
+			i += 1
+		}
+	}
+	out.String()
+}
+
+// brace is where the `${` before from is closed, past those inside it.
+func brace(value string, from int) Option[int] {
+	let mut open = 1
+	let mut i = from
+	for i < len(value) {
+		if value[i] == '\\' && i+1 < len(value) {
+			i += 2
+		} else if value[i] == '$' && i+1 < len(value) && value[i+1] == '{' {
+			open += 1
+			i += 2
+		} else {
+			if value[i] == '}' { open -= 1 }
+			if open == 0 { return Some[int]{Value: i} }
+			i += 1
+		}
+	}
+	None
+}
+
+func nameEnd(value string, from int) int {
+	let mut to = from
+	for to < len(value) && letter(value[to]) { to += 1 }
+	to
+}
+
+func letter(c byte) bool { (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' }
+
+func lineEnd(c byte) bool { c == '\n' || c == '\r' }
+
+func space(c byte) bool { c == ' ' || (c >= '\t' && c <= '\r') }
+
+func trimmed(text string) string {
+	let mut from = 0
+	let mut to = len(text)
+	for from < to && space(text[from]) { from += 1 }
+	for to > from && space(text[to-1]) { to -= 1 }
+	strings.Slice(text, from, to)
+}

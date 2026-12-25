@@ -15,7 +15,7 @@ type Format = Legacy{} | Normalized{}
 
 // Open opens the hymnal at path, an absolute one.
 func Open(path string) Store fails hymnal.Unavailable needs go.Foreign {
-	let file = store.Open(path) catch {
+	let file = store.OpenShared(path, 0) catch {
 	case store.Unavailable as e:
 		return hymnal.Unavailable{Reason: e.Reason}
 	}

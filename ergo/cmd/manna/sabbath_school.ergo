@@ -43,7 +43,12 @@ func runSabbathSchool(call command.Call) fails os.Exit needs os.Ambient | go.For
 		return
 	}
 	let values = use.Values
-	let folder = (try cliRoot()) + "/outputs/sabbath-school"
+	let folder = match use.Path[1] {
+	case "fetch", "export":
+		(try cliRoot()) + "/outputs/sabbath-school"
+	case _:
+		""
+	}
 	let shelf = notes.Shelf{Folder: "sabbath school", Name: "Sabbath School", Order: notes.Latest}
 	let kept = sabbathschool.NewFolder(fs.NewHost())
 	match use.Path[1] {

@@ -25,3 +25,9 @@ A code that several publications have (`egw lookup PTUK`), a page 0 or past Java
 - TypeScript: signs in to the EGW library before it reads the line, so without `EGW_CLIENT_ID` or a network it fails with a log line.
 - Ergo: prints the usage text, which needs neither.
 - Guard: the `study` session records the usage text of a TypeScript CLI whose sign-in has not run out.
+
+## A store that another program is writing
+
+- TypeScript: every open writes the layout's version, so a program that keeps the write lock past 5 s fails every line that reads the writings.
+- Ergo: a line that reads writes nothing, so it answers at once from what was last committed. A lock that keeps readers out too ends both with status 1 and `database is locked` after 5 s.
+- Guard: the `past` law of `parity/locks.ts`.

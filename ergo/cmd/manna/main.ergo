@@ -27,6 +27,7 @@ func main() fails os.Exit needs os.Ambient | go.Foreign {
 			}
 			io.NewHost().Print(usage)
 		case command.Run as run:
+			readEnvironment()
 			try run.Answer(run.Call)
 		case command.HandOff:
 			try command.Original.Answer(line)

@@ -1,0 +1,49 @@
+func one(text string) string { Added(Map[string, string]{"HAS": "here", "EMPTY": ""}, []string{text}).Get("A").GetOr("(none)") }
+
+// AValueIsReadToItsEnd: a comment ends a bare value, and a quoted one keeps it.
+test AValueIsReadToItsEnd {
+	assert one("A= x y # z\nB=1") == "x y"
+	assert one("A='x # y' z\nB=1") == "x # y"
+	assert one("A=\"x\\ny\\t\"") == "x\ny\\t"
+	assert one("A='x\\ny'") == "x\\ny"
+	assert one("A=`x\r\ny\rz`") == "x\ny\nz"
+	assert one("A=\"x") == "\"x"
+	assert one("A=") == ""
+}
+
+// ANameIsWhatMayStandBeforeTheSign: with export or not, with an equals sign or
+// a colon and a space.
+test ANameIsWhatMayStandBeforeTheSign {
+	assert one("export A=1") == "1"
+	assert one("A: 1") == "1"
+	assert one("A:1") == "(none)"
+	assert one("#A=1") == "(none)"
+	assert one("no name\nA=1") == "1"
+	assert Added(Map[string, string]{}, []string{"export=1"}).Get("export") == Some[string]{Value: "1"}
+	assert one("\xef\xbb\xbfA=1") == "1"
+}
+
+// TheEnvironmentStays: a variable of the environment is not replaced, an empty
+// one neither; the first file wins, and the last line of a file.
+test TheEnvironmentStays {
+	let given = Map[string, string]{"HAS": "here", "EMPTY": ""}
+	let added = Added(given, []string{"HAS=1\nEMPTY=1\nA=1\nA=2", "A=3\nHAS=1\nB=$HAS"})
+	assert added.Len() == 2 && added.Get("A") == Some[string]{Value: "2"} && added.Get("B") == Some[string]{Value: "here"}
+}
+
+// AVariableInAValueIsReplaced: by its value, by a default, or by nothing.
+test AVariableInAValueIsReplaced {
+	assert one("A=$HAS/$NONE/x") == "here//x"
+	assert one("A='${HAS}${NONE}${NONE:-${HAS}!}${EMPTY:-y}'") == "herehere!"
+	assert one("A=\\$HAS${HAS+x}") == "$HAS${HAS+x}"
+	assert one("A=x${HAS") == "x${HAS"
+	assert one("B=$HAS\nA=$B$C\nC=$HAS") == "here$HAS"
+}
+
+// TheModeNamesTheFiles: BUN_ENV before NODE_ENV, and development without them.
+test TheModeNamesTheFiles {
+	assert Files(Map[string, string]{}) == Files(Map[string, string]{"NODE_ENV": "other"})
+	assert Files(Map[string, string]{"BUN_ENV": "", "NODE_ENV": "test"}) == Files(Map[string, string]{})
+	assert Files(Map[string, string]{"NODE_ENV": "test"}) == []string{".env.test.local", ".env.test", ".env"}
+	assert Files(Map[string, string]{"BUN_ENV": "production", "NODE_ENV": "test"})[0] == ".env.production.local"
+}

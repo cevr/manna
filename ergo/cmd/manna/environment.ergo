@@ -1,0 +1,47 @@
+import filepath
+import fs
+import go gos os
+import manna/dotenv
+import os
+
+// readEnvironment adds to this process's environment what the `.env` files of
+// the working directory say, as Bun does before the TypeScript CLI starts: a
+// store, a folder or a proxy that they name is meant for a ported command too.
+// A line handed on whole does not come here; that binary reads them itself.
+func readEnvironment() needs os.Ambient | go.Foreign {
+	let process = os.NewHost()
+	let folder = process.Getwd() catch {
+	case os.NoWorkdir:
+		return
+	}
+	let given = process.Environ()
+	let mut texts = []string{}
+	for name in dotenv.Files(given) { texts = texts.Append(ordinary(filepath.Join([]string{folder, name}))) }
+	for name, value in dotenv.Added(given, texts) {
+		gos.Setenv(name, value) catch {
+		case go.Error:
+		}
+	}
+}
+
+// ordinary is the text of a file, and nothing of what is no file or cannot be
+// read. A pipe of such a name is not waited for.
+func ordinary(path string) string needs os.Ambient {
+	let files = fs.NewHost()
+	let entry = files.ReadEntry(files.Resolve(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return ""
+	}) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return ""
+	}
+	match entry.Kind {
+	case fs.FileEntry:
+		files.ReadFile(path) catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+			""
+		}
+	case _:
+		""
+	}
+}
