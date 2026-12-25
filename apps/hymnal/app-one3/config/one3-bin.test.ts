@@ -79,9 +79,12 @@ describe('One 3 has one way in', () => {
     };
     says('.local/bin', "the machine's");
     says(`.local/share/one3/${read('scripts/one3-version').trim()}/bin`, 'the pinned');
-    const ran = Bun.spawnSync(['sh', join(root, 'scripts/one3-bin.sh'), 'check', '--no-types'], {
-      env: { ...Bun.env, HOME: home },
-    });
+    const ran = Bun.spawnSync(
+      ['/bin/sh', join(root, 'scripts/one3-bin.sh'), 'check', '--no-types'],
+      {
+        env: { HOME: home, PATH: '/usr/bin:/bin' },
+      },
+    );
     rmSync(home, { recursive: true });
     expect(ran.stdout.toString()).toBe('the pinned check --no-types\n');
   });

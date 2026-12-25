@@ -103,10 +103,11 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
     }
     return now;
   };
-  /** Presses the node named `label` as a finger does (`press.ts`), a hymn's row on its title's text and anything else at its middle, and once more if the screen has not changed (a press lost while the app settles). */
+  /** Presses the node named `label` as a finger does (`press.ts`), the one on the screen where the list holds another scrolled off it, a hymn's row on its title's text and anything else at its middle, and once more if the screen has not changed (a press lost while the app settles). */
   const tap = async (label: string) => {
     const before = await steady();
-    const node = find(before, label);
+    const node =
+      before.find((n) => n.label === label && (n.rect?.y ?? -1) >= 0) ?? find(before, label);
     if (!node?.rect) return `no ${label}`;
     const r = node.rect;
     const [x, y] = /^\d+, /.test(label) ? onTitle(r) : onTitle(r, r.width);
@@ -527,6 +528,8 @@ async function listsTabAndTabs(kit: Kit) {
     `tile=${trinity?.label ?? 'none'} first row=${firstRow(all, top + 30)?.label ?? 'none'} top band=${pinnedRead.map((l) => l.text).join(' | ')}`,
   );
   await pinnedAfterPick(kit);
+  await kit.pan(200, 400, 80, 400);
+  await Bun.sleep(900);
   await tap('Sections');
   await Bun.sleep(900);
 
