@@ -1,17 +1,43 @@
-import { Option } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
+import { quotationOf } from './find.ts';
+import { quotationsOf, readingOf } from './read.ts';
 import type { Block, Fact, Picture, Section, Stop } from './stop.ts';
+
+const sourceSaid = (id: string): string =>
+  Option.match(quotationOf(id), {
+    onNone: () => `no quotation ${id}`,
+    onSome: ({ by, ref }) => `${by}, ${ref} (${id})`,
+  });
 
 const blockSaid = (block: Block): string => {
   if (block._tag === 'Line')
     return `the story’s chapter ${block.chapter}, its line ${String(block.line)}`;
-  if (block._tag === 'Paragraph')
-    return `the record ${block.record}, its paragraph, with the first ${String(block.quotations)} of its quotations`;
+  if (block._tag === 'Paragraph') return `the record ${block.record}, its paragraph`;
   if (block._tag === 'Standing') return `the record ${block.record}, what became of it`;
-  if (block._tag === 'Pull') return `set large, the quotation ${block.quotation}`;
+  if (block._tag === 'Pull') return `a quotation set large: ${sourceSaid(block.quotation)}`;
   if (block._tag === 'Verse')
     return `the verse ${block.ref}, of the story’s chapter ${block.chapter}, its line ${String(block.line)}`;
   return `sentences of ours: ${String(block.sentences.length)}`;
+};
+
+/** A block, the verses named under it, and each quotation a reader is shown for it, in the order it is numbered. */
+const blockRows = (block: Block): ReadonlyArray<string> => {
+  if (block._tag === 'Pull') return [`  - ${blockSaid(block)}`];
+  const sources = quotationsOf(block);
+  const count = Arr.match(sources, {
+    onEmpty: () => [],
+    onNonEmpty: ({ length }) => [
+      `with ${String(length)} ${{ true: 'source', false: 'sources' }[`${length === 1}`]}`,
+    ],
+  });
+  const verses = Option.toArray(readingOf(block))
+    .filter(({ refs }) => refs.length > 0)
+    .map(({ refs }) => `naming ${refs.join('; ')}`);
+  return [
+    `  - ${[blockSaid(block), ...verses, ...count].join(', ')}`,
+    ...sources.map((id) => `    - ${sourceSaid(id)}`),
+  ];
 };
 
 const headingSaid = (heading: Section['heading']): string => {
@@ -51,8 +77,8 @@ const openingSaid = (opening: Stop['opening']): string =>
 
 /**
  * What a stop shows, in the order it is read, as a list the owner can read: each block by its kind,
- * every record, line, quotation and verse it points at, and every number it gives. Words of ours are
- * left out, and so is what no reader is shown: what a sentence rests on, and the lines told elsewhere.
+ * every record, line and verse it points at, and every quotation a reader is shown for it, those a
+ * phrase is from among them, by writer, reference and id. Words of ours are left out, and so is what no reader is shown: what a sentence rests on, and the lines told elsewhere.
  */
 export const outlineOf = (stop: Stop): string =>
   [
@@ -62,7 +88,7 @@ export const outlineOf = (stop: Stop): string =>
     ...stop.facts.map((fact) => `  - ${factSaid(fact)}`),
     ...stop.sections.flatMap(({ id, heading, blocks }) => [
       `- Section ${id}, headed by ${headingSaid(heading)}`,
-      ...blocks.map((block) => `  - ${blockSaid(block)}`),
+      ...blocks.flatMap(blockRows),
     ]),
     '- See also',
     ...stop.see.map((record) => `  - the record ${record}`),

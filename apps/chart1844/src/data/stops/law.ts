@@ -137,11 +137,24 @@ const factProblems = (stop: Stop): ReadonlyArray<string> =>
     }),
   ]);
 
-/** Rule 1: every pointer finds what it names, a ground's words among them, and no quotation id means two. */
+/** The paragraphs that ask for more of a record's quotations than it has. */
+const overAsked = (stop: Stop): ReadonlyArray<string> =>
+  blocksOf(stop).flatMap((block) => {
+    if (block._tag !== 'Paragraph') return [];
+    return Option.toArray(recordOf(block.record))
+      .filter(({ quotes }) => block.quotations > quotes.length)
+      .map(
+        ({ quotes }) =>
+          `${stop.id}: ${String(block.quotations)} quotations of ${block.record}, which has ${String(quotes.length)}`,
+      );
+  });
+
+/** Rule 1: every pointer finds what it names, a ground's words among them, no paragraph asks for more quotations than its record has, and no quotation id means two. */
 export const pointersResolve: Rule = (stop) => [
   ...blocksOf(stop)
     .filter((block) => !holds(block))
     .map((block) => `${stop.id}: no ${pointerOf(block)}`),
+  ...overAsked(stop),
   ...numbered(stop)
     .filter((id) => Option.isNone(quotationOf(id)))
     .map((id) => `${stop.id}: ${id} names no quotation, or two`),

@@ -20,13 +20,15 @@ import {
   texts,
   textsOf,
   unapproved,
+  wordForPage,
   type Store,
   type Text,
 } from './approval.ts';
+import { notesOf } from '../../stops/words.ts';
 import { stopWordsOf } from './cut.ts';
 import { first } from './first.ts';
 import { stops } from './index.ts';
-import { oursOf } from './law.ts';
+import { oursOf, pointersResolve } from './law.ts';
 import { outlineOf } from './outline.ts';
 import {
   label,
@@ -67,19 +69,95 @@ const stop = Option.getOrThrow(Option.fromUndefinedOr(first[0]));
 const opening = Option.getOrThrow(stop.opening);
 const word = Option.getOrThrow(Option.fromUndefinedOr(approved.words[0]));
 const entry = Option.getOrThrow(Option.fromUndefinedOr(approved.entries[0]));
-const stopFour = approvedFiles.flatMap(({ file, entries }) =>
-  entries.filter(() => file === 'first.json'),
-);
 
-/** The store with what waits of stop 4, its line and its shape, approved in it, for the law alone. */
-const withStopFour: Store = {
-  ...approved,
-  entries: [
-    ...approved.entries,
-    { text: 'the-seven-times/line', digest: '033d7b3e331a4e8f', word: word.question },
-    { text: 'the-seven-times/shape', digest: '615151368d0c16b3', word: word.question },
-  ],
+/** All that entering a word of the owner changes: the files of `approved/`, and the two lists above. */
+interface Approvals {
+  readonly words: Store['words'];
+  readonly files: typeof approvedFiles;
+  readonly seals: Readonly<Record<string, string>>;
+  readonly waiting: ReadonlyArray<string>;
+}
+
+const today: Approvals = {
+  words: approved.words,
+  files: approvedFiles,
+  seals: SEALS,
+  waiting: WAITING,
 };
+
+const storeIn = ({ words, files }: Approvals): Store => ({
+  words,
+  entries: files.flatMap(({ entries }) => entries),
+});
+
+/** The words of the owner whose seal is not the one pinned, each with the seal it has. */
+const sealProblems = ({ words, files, seals }: Approvals): ReadonlyArray<string> =>
+  words
+    .filter((each) => seals[each.question] !== sealOf(each, files))
+    .map((each) => `${each.question}: ${sealOf(each, files)} is not its pinned seal`);
+
+const NEW_WORD = { ...word, question: 'q9999', asked: 'Is this approved?', answered: 'Yes' };
+
+/** README, steps 1 and 2: his word joins `words.json`, and each text he read joins its file by the digest in the document. */
+const entered = (names: ReadonlyArray<string>): Approvals => {
+  const document = documentOf(storeIn(today));
+  const digestIn = (name: string) =>
+    Option.getOrThrow(
+      Option.fromUndefinedOr(document.split(`### ${name}\n`)[1]?.match(/- Digest: `(\w+)`/)?.[1]),
+    );
+  return {
+    ...today,
+    words: [...today.words, NEW_WORD],
+    files: today.files.map(({ file, entries }) => ({
+      file,
+      entries: [
+        ...entries,
+        ...names
+          .filter(() => file === 'first.json')
+          .map((text) => ({ text, digest: digestIn(text), word: NEW_WORD.question })),
+      ],
+    })),
+  };
+};
+
+/** README, steps 3 and 4: the seal the law asks for is pinned, and what he approved waits no more. */
+const closed = (names: ReadonlyArray<string>): Approvals => {
+  const open = entered(names);
+  return {
+    ...open,
+    seals: { ...open.seals, [NEW_WORD.question]: sealOf(NEW_WORD, open.files) },
+    waiting: open.waiting.filter((name) => !names.includes(name)),
+  };
+};
+
+/** What waits, as he may answer it: each text by itself, or all at once. */
+const ANSWERS = [...WAITING.map((name) => [name]), WAITING].filter((names) => names.length > 0);
+
+/** The approvals as they stand, and as each of those answers would leave them: the laws hold in all. */
+const STORES = [today, ...ANSWERS.map(closed)];
+
+const STOP_FOUR = {
+  'the-seven-times/line': '033d7b3e331a4e8f',
+  'the-seven-times/shape': 'bfc2cd52163103db',
+} as const;
+
+/** A store with what still waits of stop 4, its line and its shape, approved in it, for the law alone. */
+const stopFourIn = (store: Store): Store => ({
+  ...store,
+  entries: [
+    ...store.entries,
+    ...Object.entries(STOP_FOUR)
+      .filter(([text]) => !store.entries.some((each) => each.text === text))
+      .map(([text, digest]) => ({ text, digest, word: word.question })),
+  ],
+});
+const withStopFour = stopFourIn(approved);
+
+/** The word a text rests on in a store. */
+const wordUnder = (name: string, store: Store) =>
+  store.words.find(
+    ({ question }) => store.entries.find(({ text }) => text === name)?.word === question,
+  );
 
 /** A text with one character changed at its start, middle or end, one added, and one taken away. */
 const changesOf = (text: string): ReadonlyArray<string> =>
@@ -221,8 +299,11 @@ const valued = (from: string, to: string): Stop['facts'] =>
 describe('what the owner has approved', () => {
   test('every text of ours he read is approved, and the ones that wait are these', () => {
     expect(unapproved()).toEqual(WAITING);
-    expect(unapproved(textsOf(stop))).toEqual(['the-seven-times/line']);
     expect(storeProblems()).toEqual([]);
+    for (const each of STORES) {
+      expect(unapproved(texts, storeIn(each))).toEqual(each.waiting);
+      expect(storeProblems(storeIn(each))).toEqual([]);
+    }
   });
 
   test('no text of ours is left out of the reading', () => {
@@ -242,12 +323,11 @@ describe('what the owner has approved', () => {
         },
       ],
     };
-    expect(unapproved(textsOf(joined))).toEqual([
+    expect(unapproved(textsOf(joined), withStopFour)).toEqual([
       'the-seven-times/picture',
       'the-seven-times/planted/heading',
       'the-seven-times/planted/block-1-1',
       'the-seven-times/planted/block-1-2',
-      'the-seven-times/line',
     ]);
   });
 
@@ -274,9 +354,12 @@ describe('what the owner has approved', () => {
   });
 
   test('one character changed in any approved text makes that text, and no other, unapproved', () => {
+    for (const each of STORES) {
+      const store = stopFourIn(storeIn(each));
+      expect(texts.length - unapproved(texts, store).length).toBe(store.entries.length);
+    }
     const waiting = unapproved(texts, withStopFour);
     const held = texts.filter(({ name }) => !waiting.includes(name));
-    expect(held.length).toBe(withStopFour.entries.length);
     for (const { name, text } of held)
       for (const changed of changesOf(text)) {
         const each = texts.map((other) => {
@@ -371,7 +454,8 @@ const variantsOf = <A>(value: A): ReadonlyArray<unknown> => {
 };
 
 describe('the shape of a stop', () => {
-  const shown = (changed: Stop) => unapproved([outlineTextOf(changed)], withStopFour);
+  const shown = (changed: Stop, store = withStopFour) =>
+    unapproved([outlineTextOf(changed)], store);
   const blocked = (id: string, change: (blocks: ReadonlyArray<Block>) => ReadonlyArray<Block>) => ({
     ...stop,
     sections: stop.sections.map((section) => {
@@ -393,20 +477,41 @@ describe('the shape of a stop', () => {
         pull(edson),
       ]),
     } satisfies Readonly<Record<string, Stop>>;
-    expect(shown(stop)).toEqual([]);
-    for (const [plant, changed] of Object.entries(planted))
-      expect([plant, shown(changed)]).toEqual([plant, ['the-seven-times/shape']]);
-    expect(stateOf(outlineTextOf(blocked('edson', () => [])), withStopFour)).toEqual(
-      expect.objectContaining({ _tag: 'Changed', word }),
-    );
+    for (const each of STORES) {
+      const store = stopFourIn(storeIn(each));
+      const under = wordUnder('the-seven-times/shape', store);
+      expect(shown(stop, store)).toEqual([]);
+      for (const [plant, changed] of Object.entries(planted)) {
+        expect([plant, shown(changed, store)]).toEqual([plant, ['the-seven-times/shape']]);
+        expect(stateOf(outlineTextOf(changed), store)).toEqual(
+          expect.objectContaining({ _tag: 'Changed', word: under }),
+        );
+      }
+    }
   });
 
-  test('holds every pointer and number a stop has, one by one', () => {
+  test('lists the quotations of each block that the page draws, in the order it draws them', () => {
+    for (const each of stops) {
+      const { sections, quotations } = stopWordsOf(each, (quote) => quote);
+      const drawn = sections.flatMap(({ blocks }) =>
+        blocks.flatMap((block) => {
+          if (block._tag === 'Verse') return [];
+          if (block._tag === 'Pull') return [block.note];
+          return notesOf(block);
+        }),
+      );
+      expect([...outlineOf(each).matchAll(/ \(([\w-]+)\)$/gm)].map(([, id]) => id)).toEqual(
+        drawn.map((at) => quotations[at]?.id),
+      );
+    }
+  });
+
+  test('holds every pointer and number a stop has, one by one, or the law refuses it', () => {
     for (const { id, ...rest } of stops) {
       const outline = outlineOf({ id, ...rest });
-      const same = variantsOf(rest).filter(
-        (changed) => outlineOf({ id, ...rest, ...Object(changed) }) === outline,
-      );
+      const same = variantsOf(rest)
+        .map((changed): Stop => ({ id, ...rest, ...Object(changed) }))
+        .filter((changed) => outlineOf(changed) === outline && !pointersResolve(changed).length);
       expect(same).toEqual([]);
     }
   });
@@ -464,33 +569,63 @@ describe('the store of approvals', () => {
   });
 
   test('is closed under each word: nothing resting on one is changed, added, taken away or moved', () => {
-    expect(Object.fromEntries(approved.words.map((each) => [each.question, sealOf(each)]))).toEqual(
-      SEALS,
-    );
-    const from = (file: string, change: (entries: Store['entries']) => Store['entries']) =>
-      approvedFiles.map((each) => {
-        if (each.file !== file) return each;
-        return { ...each, entries: change(each.entries) };
-      });
-    const planted = { ...entry, text: 'the-seven-times/line' };
-    const opened = [
-      from('first.json', ([head = entry, ...rest]) => [
-        { ...head, digest: digestOf('Seven times') },
-        ...rest,
-      ]),
-      from('first.json', (entries) => [...entries, planted]),
-      from('to-come.json', () => [planted]),
-      from('first.json', (entries) => entries.slice(1)),
-      approvedFiles.map(({ file, entries }) => {
-        if (file === 'first.json') return { file, entries: entries.slice(0, -1) };
-        if (file === 'middle.json') return { file, entries: stopFour.slice(-1) };
-        return { file, entries };
-      }),
-    ];
-    for (const files of opened) expect(sealOf(word, files)).not.toBe(SEALS.q275);
-    expect(sealOf({ ...word, commit: '0'.repeat(40) })).not.toBe(SEALS.q275);
-    const later = from('to-come.json', () => [{ ...planted, word: 'q300' }]);
-    expect(sealOf(word, later)).toBe(SEALS.q275);
+    expect(Object.keys(SEALS)).toEqual(approved.words.map(({ question }) => question));
+    for (const each of STORES) expect(sealProblems(each)).toEqual([]);
+    for (const { files } of STORES) {
+      const from = (file: string, change: (entries: Store['entries']) => Store['entries']) =>
+        files.map((each) => {
+          if (each.file !== file) return each;
+          return { ...each, entries: change(each.entries) };
+        });
+      const planted = { ...entry, text: 'the-seven-times/planted' };
+      const last = files
+        .flatMap(({ file, entries }) => entries.filter(() => file === 'first.json'))
+        .filter((each) => each.word === word.question)
+        .slice(-1);
+      const opened = [
+        from('first.json', ([head = entry, ...rest]) => [
+          { ...head, digest: digestOf('Seven times') },
+          ...rest,
+        ]),
+        from('first.json', (entries) => [...entries, planted]),
+        from('to-come.json', () => [planted]),
+        from('first.json', (entries) => entries.slice(1)),
+        files.map(({ file, entries }) => {
+          if (file === 'first.json')
+            return { file, entries: entries.filter((each) => !last.includes(each)) };
+          if (file === 'middle.json') return { file, entries: last };
+          return { file, entries };
+        }),
+      ];
+      for (const changed of opened) expect(sealOf(word, changed)).not.toBe(SEALS.q275);
+      expect(sealOf({ ...word, commit: '0'.repeat(40) })).not.toBe(SEALS.q275);
+      const later = from('to-come.json', () => [{ ...planted, word: 'q300' }]);
+      expect(sealOf(word, later)).toBe(SEALS.q275);
+    }
+  });
+
+  test('takes a new word by the steps of the README, and holds what it covers from then on', () => {
+    for (const names of ANSWERS) {
+      const open = entered(names);
+      const seal = sealOf(NEW_WORD, open.files);
+      expect(sealProblems(open)).toEqual([`q9999: ${seal} is not its pinned seal`]);
+      const after = closed(names);
+      const store = storeIn(after);
+      expect(sealProblems(after)).toEqual([]);
+      expect(storeProblems(store)).toEqual([]);
+      expect(unapproved(texts, store)).toEqual(WAITING.filter((name) => !names.includes(name)));
+      for (const { name, text } of texts.filter((each) => names.includes(each.name))) {
+        const changed = { name, text: `${text}.` };
+        expect(unapproved([changed], store)).toEqual([name]);
+        expect(stateOf(changed, store)).toEqual(
+          expect.objectContaining({ _tag: 'Changed', word: NEW_WORD }),
+        );
+      }
+      expect([open, after].map(({ files }) => sealOf(word, files))).toEqual([
+        SEALS.q275,
+        SEALS.q275,
+      ]);
+    }
   });
 });
 
@@ -591,11 +726,25 @@ describe("the owner's document", () => {
       'the-seven-times/headline: not in the document as it stands',
       'the-seven-times/headline: the digest is of other words',
     ]);
-    expect(documentProblems(document.replace('the first 3 of', 'the first 4 of'))).toEqual([
+    expect(documentProblems(document.replace('with 3 sources', 'with 4 sources'))).toEqual([
       'the-seven-times/shape: not in the document as it stands',
       'the-seven-times/shape: the digest is of other words',
     ]);
     expect(document).toContain(`${texts.length} texts, ${WAITING.length} of them not approved`);
+  });
+
+  test('says whether a stop shows what it did on the page he read', () => {
+    const at = (outline: string) => documentOf(approved, { [stop.id]: { word, outline } });
+    const page = 'the page you read for q275, served at c4da72dba';
+    expect(wordForPage(stop.id, { words: [word], entries: [] })).toEqual(Option.some(word));
+    expect(wordForPage(stop.id, storeIn(closed([])))).toEqual(Option.some(NEW_WORD));
+    expect(wordForPage('the-great-jubilee', { words: [word], entries: [] })).toEqual(Option.none());
+    expect(at(outlineOf(stop))).toContain(`- Same as ${page}\n`);
+    expect(at('- Head')).toContain(
+      `- Differs from ${page}, whose list has the digest ${digestOf('- Head')}\n`,
+    );
+    expect(documentProblems(at('- Head'))).toEqual([]);
+    expect(documentOf()).not.toContain(page);
   });
 
   test('approves nothing: with an empty store every text waits, and the document is no store', () => {

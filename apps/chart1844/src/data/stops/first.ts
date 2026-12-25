@@ -174,7 +174,7 @@ const greatJubilee: Stop = {
     {
       id: 'forty-nine-jubilees',
       heading: titleOf('jubilee-miller'),
-      blocks: [paragraph('jubilee-miller', 4), line('great-jubilee', 2)],
+      blocks: [paragraph('jubilee-miller', 2), line('great-jubilee', 2)],
     },
     {
       id: 'whole-years',

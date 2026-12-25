@@ -391,12 +391,33 @@ const printed = (text: Text, about: ReadonlyArray<string>, store: Store): string
     '',
   ].join('\n');
 
-const OUTLINE_SAID = [
+/** What a stop showed at the commit that served the page of it the owner read. */
+export interface Served {
+  readonly word: Word;
+  readonly outline: string;
+}
+
+/** The last word of the owner for the page of a stop, if he has read one. */
+export const wordForPage = (id: string, store: Store = approved): Option.Option<Word> =>
+  Arr.findLast(store.words, ({ page }) => page === `/stops/${id}`);
+
+const outlineRests = (
+  stop: Stop,
+  served: Readonly<Record<string, Served>>,
+): ReadonlyArray<string> => [
   '- What the stop shows, in the order it is read; the words of ours in it stand above, each by itself',
+  ...Option.toArray(Option.fromUndefinedOr(served[stop.id])).map(({ word, outline }) => {
+    const page = `the page you read for ${word.question}, served at ${word.commit.slice(0, 9)}`;
+    if (outline === outlineOf(stop)) return `- Same as ${page}`;
+    return `- Differs from ${page}, whose list has the digest ${digestOf(outline)}`;
+  }),
 ];
 
-/** The document the owner reads: what is not approved, then every text of ours with its grounds, state and digest. */
-export const documentOf = (store: Store = approved): string => {
+/** The document the owner reads: what is not approved, then every text of ours with its grounds, state and digest, and whether each stop shows what it did on the page he read. */
+export const documentOf = (
+  store: Store = approved,
+  served: Readonly<Record<string, Served>> = {},
+): string => {
   const waiting = unapproved(texts, store);
   const part = (heading: string, each: ReadonlyArray<Text>) => [
     `## ${heading}\n`,
@@ -410,7 +431,7 @@ export const documentOf = (store: Store = approved): string => {
     ...part('On every stop', framed),
     ...stops.flatMap((stop) => [
       ...part(`Stop ${String(STOP_IDS.indexOf(stop.id) + 1)}: ${stop.title.text}`, textsOf(stop)),
-      printed(outlineTextOf(stop), OUTLINE_SAID, store),
+      printed(outlineTextOf(stop), outlineRests(stop, served), store),
     ]),
   ].join('\n');
 };
