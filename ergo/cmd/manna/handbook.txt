@@ -1,0 +1,9 @@
+Usage: manna handbook save <dir> [--out PATH] [--dry-run]
+
+Assemble a finished handbook from <dir>/handbook.json + its per-section .md files
+in one deterministic call (frontmatter, TOC, Part dividers, renumbered
+sections, and the Symbol Dictionary appendix).
+
+Examples:
+  manna handbook save outputs/studies/why-he-tarries/sections
+  manna handbook save ./sections --out /tmp/draft.md --dry-run

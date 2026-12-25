@@ -1,0 +1,13 @@
+{
+  "suite": "handbook",
+  "commands": [
+    [
+      "handbook",
+      "save",
+      "packages/cli/outputs/studies/laws-of-health",
+      "--manifest",
+      "ergo/handbook/testdata/laws-of-health.json",
+      "--dry-run"
+    ]
+  ]
+}

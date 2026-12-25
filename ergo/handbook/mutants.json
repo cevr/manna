@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "an-article-is-sorted-by",
+      "file": "assemble.ergo",
+      "from": "if len(rest) < len(after) { return rest }",
+      "to": "if len(rest) < 0 { return rest }",
+      "killers": ["ASymbolIsSortedWithoutItsArticle"]
+    },
+    {
+      "name": "a-number-stays-in-a-title",
+      "file": "section.ergo",
+      "from": "javascript.Trim(unnumbered(title))",
+      "to": "javascript.Trim(title)",
+      "killers": ["ASectionStartsAtItsHeading"]
+    },
+    {
+      "name": "a-symbols-second-line-is-lost",
+      "file": "section.ergo",
+      "from": "out[len(out)-1] = out[len(out)-1] + \" \" + line",
+      "to": "",
+      "killers": ["ASectionStartsAtItsHeading"]
+    },
+    {
+      "name": "a-key-that-is-missing-passes",
+      "file": "manifest.ergo",
+      "from": "return unfit(\"Missing key\", at(\"sections\"))",
+      "to": "return []Source{}",
+      "killers": ["AManifestsFirstFaultIsNamed"]
+    },
+    {
+      "name": "the-first-of-a-name-twice-stands",
+      "file": "../frontmatter/parsed.ergo",
+      "from": "let at = pairAt(object.Pairs, name)",
+      "to": "let at = if len(object.Pairs) > 1 { 0 } else { pairAt(object.Pairs, name) }",
+      "killers": ["ParsedIsReadAsJSONParseReadsIt"]
+    }
+  ]
+}

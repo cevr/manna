@@ -1,0 +1,44 @@
+import strings
+
+test ASectionStartsAtItsHeading {
+	let read = ReadSection("Here it is:\n\n## 12. The Well \n\nWater\n\n**SYMBOLS defined here:**\n\n- **The well** — the word\n  carried on\n- two\n\n- after a break\n")
+	assert read == Some[Section]{Value: Section{Title: "The Well", Body: "## 12. The Well \n\nWater\n\n**SYMBOLS defined here:**\n\n- **The well** — the word\n  carried on\n- two\n\n- after a break", Symbols: []string{"**The well** — the word carried on", "two"}}}
+	assert ReadSection("# Only a title\n### And a third\n##none") == None
+}
+
+test ASymbolIsSortedWithoutItsArticle {
+	assert sortKey("**The Well** — x") == "well"
+	assert sortKey("**An  Ox**") == "ox"
+	assert sortKey("**Theme**") == "theme"
+	assert sortKey("a plain one") == "plain one"
+	assert sortKey("** ** odd") == ""
+}
+
+func fault(text string) string {
+	let read = ReadManifest(text) catch {
+	case Unfit as e:
+		return e.Reason
+	}
+	read.Title
+}
+
+test AManifestsFirstFaultIsNamed {
+	assert fault("{\"title\":\"T\",\"thesis\":\"\",\"method\":\"\",\"sections\":[{\"file\":\"a\",\"part\":\"I\"}]}") == "T"
+	assert fault("[]") == "Expected object"
+	assert fault("{") == "Expected a valid JSON string"
+	assert fault("{\"title\":\"T\",\"thesis\":\"\",\"method\":\"\"}") == "Missing key\n  at [\"sections\"]"
+	assert fault("{}") == "Missing key\n  at [\"title\"]"
+	assert fault("{\"title\":\"T\",\"thesis\":\"\",\"method\":\"\",\"sections\":[{\"file\":1,\"part\":\"I\"}]}") == "Expected string\n  at [\"sections\"][0][\"file\"]"
+}
+
+// PartsStandInTheOrderOfTheirFirstSection, and sections have their numbers from the manifest.
+test PartsStandInTheOrderOfTheirFirstSection {
+	let one = func(title string, part string) Placed { Placed{Section: Section{Title: title, Body: "## " + title, Symbols: []string{"**" + title + "**"}}, Part: part} }
+	let text = Assemble(Manifest{Title: "T", Topic: None, CreatedAt: Some[string]{Value: "D"}, Thesis: "th", Method: "me", OutPath: None, Sections: []Source{}}, []Placed{one("Zeal", "II"), one("Æon", "I"), one("Ash", "II")}, "now", func(text string) string { text })
+	let mut from = -1
+	for each in []string{"created_at: 'D'", "**Part II**", "1. Zeal", "3. Ash", "**Part I**", "2. Æon", "# Part II", "- **Æon**", "- **Ash**", "- **Zeal**"} {
+		let found = strings.Index(text, each)
+		assert found > from
+		from = found
+	}
+}

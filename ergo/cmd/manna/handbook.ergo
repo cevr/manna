@@ -1,4 +1,123 @@
+import filepath
+import fs
+import go golang.org/x/text/unicode/norm
+import io
+import manna/arguments
 import manna/command
+import manna/handbook
+import manna/javascript
+import manna/notes
+import os
+import time
 
 // `manna handbook`.
-let handbookCommand = command.Command{Words: []string{"handbook"}, Answer: command.Unported}
+let handbookCommand = command.Command{Words: []string{"handbook"}, Answer: command.Ported{Run: runHandbook}}
+
+let handbookForm = arguments.Form{Name: "handbook", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
+	arguments.Form{Name: "save", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "dir", Kind: arguments.Folder, Count: arguments.One}}, Flags: []arguments.Flag{
+		arguments.Flag{Name: "out", Kind: arguments.Short{Letter: "o", Kind: arguments.Text}, About: "Output path (overrides the manifest outPath)"},
+		arguments.Flag{Name: "manifest", Kind: arguments.Text, About: "Path to the manifest JSON (default: <dir>/handbook.json)"},
+		arguments.Flag{Name: "dry-run", Kind: arguments.Switch, About: "Print the assembled handbook to stdout; write nothing"},
+	}, Commands: []arguments.Form{}},
+}}
+
+let handbookAbouts = []arguments.About{arguments.About{Argument: "dir", Text: "Directory containing handbook.json and the per-section .md files"}}
+
+// handbookUsage is the original's own text for the command alone.
+let handbookUsage = embedded[string]("handbook.txt")
+
+func runHandbook(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let reading = arguments.WithAbouts(handbookForm, handbookAbouts, arguments.ReadPlaced(handbookForm, call.Verbose, call.Args, handbookFolder))
+	let use = match try used(reading, call) {
+	case Some as asked:
+		asked.Value
+	case None:
+		return
+	}
+	if len(use.Path) == 1 {
+		io.NewHost().Print(handbookUsage)
+		return
+	}
+	with context { io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } { try saveHandbook(use.Values) }
+}
+
+// handbookFolder is where the folder of the sections is.
+func handbookFolder(path string) arguments.Place needs os.Ambient {
+	let folder = os.NewHost().Getwd() catch {
+	case os.NoWorkdir:
+		return arguments.NoFile{Reason: "a path from the working directory, which cannot be found"}
+	}
+	let whole = filepath.AbsFrom(folder, path)
+	let info = fs.NewHost().Stat(whole) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return arguments.NoFile{Reason: "Path does not exist: " + whole}
+	}
+	if info.Dir { arguments.At{Path: whole} } else { arguments.NoFile{Reason: "Path is not a directory: " + whole} }
+}
+
+// saveHandbook makes the document and writes it where the line or else the
+// manifest says. A refusal is printed in the original's words.
+func saveHandbook(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign | io.Stdout | io.Stderr {
+	let disk = notes.NewDisk(fs.NewHost())
+	let folder = given(values, "dir").GetOr("")
+	let path = given(values, "manifest").GetOr(folder + "/handbook.json")
+	if !disk.There(path) { return refuseHandbook("No manifest found at " + path + ".\nPass --manifest <path>, or drop a handbook.json in the sections dir. Shape:\n  { \"title\", \"thesis\", \"method\", \"outPath\", \"sections\": [ { \"file\", \"part\" } ] }") }
+	let manifest = handbook.ReadManifest(try handbookText(disk, path)) catch {
+	case handbook.Unfit as e:
+		return refuseHandbook("Could not parse handbook manifest: SchemaError(" + e.Reason + ")")
+	}
+	if len(manifest.Sections) == 0 { return refuseHandbook("Manifest has no sections[].") }
+	let mut sections = []handbook.Placed{}
+	let mut symbols = 0
+	for source in manifest.Sections {
+		let file = if source.File != "" && source.File[0] == '/' { source.File } else { folder + "/" + source.File }
+		if !disk.There(file) { return refuseHandbook("Section file missing: " + file) }
+		match handbook.ReadSection(try handbookText(disk, file)) {
+		case Some as section:
+			sections = sections.Append(handbook.Placed{Section: section.Value, Part: source.Part})
+			symbols += len(section.Value.Symbols)
+		case None:
+			return refuseHandbook("Section \"" + source.File + "\" has no \"## Title\" heading.")
+		}
+	}
+	let document = handbook.Assemble(manifest, sections, handbookNow(), func(text string) string needs go.Foreign { norm.NFD.String(text) })
+	let counted = "\(len(sections)) sections, \(symbols) symbols"
+	if values.On("dry-run") {
+		io.Stdout.Println(document)
+		io.Stderr.Eprintln("\n[dry-run] " + counted + " — not written.")
+		return
+	}
+	let out = match given(values, "out") {
+	case Some as named:
+		named.Value
+	case None:
+		match manifest.OutPath {
+		case Some as named:
+			named.Value
+		case None:
+			return refuseHandbook("No output path: set \"outPath\" in the manifest or pass --out.")
+		}
+	}
+	disk.Make(out, document) catch {
+	case notes.Lost as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+	}
+	io.Stdout.Println("✓ Assembled \"" + manifest.Title + "\" — " + counted + ".")
+	io.Stdout.Println("  → some(" + javascript.Compact(out) + ")")
+}
+
+func refuseHandbook(message string) os.Exit needs io.Stderr {
+	io.Stderr.Eprintln(message)
+	os.Exit{Code: 1, Message: ""}
+}
+
+func handbookText(disk notes.Disk, path string) string fails os.Exit {
+	let bytes = disk.Read(path) catch {
+	case notes.Lost as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+	}
+	javascript.Decoded(bytes)
+}
+
+// handbookNow is the time as JavaScript's toISOString writes it.
+func handbookNow() string needs os.Ambient { time.NewHost().Now().Format(time.Custom{Text: "2006-01-02T15:04:05.000Z"}) }
