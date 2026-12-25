@@ -24,7 +24,7 @@ import {
   type Store,
   type Text,
 } from './approval.ts';
-import { notesOf, shortly } from '../../stops/words.ts';
+import { notesOf } from '../../stops/words.ts';
 import { stopWordsOf } from './cut.ts';
 import { first } from './first.ts';
 import { stops } from './index.ts';
@@ -792,13 +792,21 @@ describe("the owner's document", () => {
     ]);
   });
 
+  test('names a writer in the view as the page does, without what stands in brackets', () => {
+    expect(readingViewOf(stop)).toContain(
+      '  - 18: Review and Herald editorial, ARSH January 26, 1864, page 68.12\n',
+    );
+  });
+
   test('gives a view of each stop that shows every item of the digested list and none other', () => {
     for (const each of stops) {
       const words = stopWordsOf(each, (quote) => quote);
       const sourceSaid = (number: number) =>
         words.quotations
           .slice(number - 1, number)
-          .map(({ by, ref }) => `${number}: ${shortly(by)}, ${ref.replace(/\s+/g, ' ')}`)
+          .map(
+            ({ by, ref }) => `${number}: ${by.replace(/ \(.*$/, '')}, ${ref.replace(/\s+/g, ' ')}`,
+          )
           .join('');
       const listed = outlineOf(each)
         .split('\n')

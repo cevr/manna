@@ -106,9 +106,6 @@ export const notesOf = (passage: Passage): ReadonlyArray<number> => [
   ...passage.behind,
 ];
 
-/** A writer without what stands in brackets after his name. */
-export const shortly = (by: string) => by.replace(/ \(.*$/, '');
-
 /** The writers of some quotations, each once, with the pages quoted from him and their numbers. */
 export interface Source {
   readonly by: string;

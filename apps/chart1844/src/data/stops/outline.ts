@@ -1,7 +1,7 @@
 import { Array as Arr, Option } from 'effect';
 
 import { frame } from '../../stops/frame.ts';
-import { shortly, sourcesOf, type Quoted, type StopWords } from '../../stops/words.ts';
+import { sourcesOf, type Quoted, type StopWords } from '../../stops/words.ts';
 import { stopWordsOf } from './cut.ts';
 import { partOf, quotationOf, verseOf } from './find.ts';
 import { quotationsOf, readingOf, typeset } from './read.ts';
@@ -94,6 +94,9 @@ const firstWords = (text: string): string => {
     .join(' ')
     .replace(/[.,;:]$/, '')}…”`;
 };
+
+/** A writer as the page's list of sources names him: without what stands in brackets after his name. */
+const shortly = (by: string): string => by.replace(/ \(.*$/, '');
 
 const placeOf = ({ by, ref }: Pick<Quoted, 'by' | 'ref'>): string =>
   `${shortly(by)}, ${ref.replace(/\s+/g, ' ')}`;
