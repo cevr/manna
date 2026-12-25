@@ -24,12 +24,12 @@ import {
   type Store,
   type Text,
 } from './approval.ts';
-import { notesOf } from '../../stops/words.ts';
+import { notesOf, shortly } from '../../stops/words.ts';
 import { stopWordsOf } from './cut.ts';
 import { first } from './first.ts';
 import { stops } from './index.ts';
 import { oursOf, pointersResolve } from './law.ts';
-import { outlineOf } from './outline.ts';
+import { differencesOf, outlineOf, readingViewOf, rowsOf } from './outline.ts';
 import {
   label,
   line,
@@ -96,25 +96,34 @@ const sealProblems = ({ words, files, seals }: Approvals): ReadonlyArray<string>
     .filter((each) => seals[each.question] !== sealOf(each, files))
     .map((each) => `${each.question}: ${sealOf(each, files)} is not its pinned seal`);
 
-const NEW_WORD = { ...word, question: 'q9999', asked: 'Is this approved?', answered: 'Yes' };
+/** A made-up word for some texts of one stop, of that stop's page. */
+const wordFor = ([name = '']: ReadonlyArray<string>) => ({
+  ...word,
+  question: 'q9999',
+  asked: 'Is this approved?',
+  answered: 'Yes',
+  page: `/stops/${name.split('/')[0]}`,
+});
+
+const read = documentOf(storeIn(today));
 
 /** README, steps 1 and 2: his word joins `words.json`, and each text he read joins its file by the digest in the document. */
 const entered = (names: ReadonlyArray<string>): Approvals => {
-  const document = documentOf(storeIn(today));
+  const newWord = wordFor(names);
   const digestIn = (name: string) =>
     Option.getOrThrow(
-      Option.fromUndefinedOr(document.split(`### ${name}\n`)[1]?.match(/- Digest: `(\w+)`/)?.[1]),
+      Option.fromUndefinedOr(read.split(`### ${name}\n`)[1]?.match(/- Digest: `(\w+)`/)?.[1]),
     );
   return {
     ...today,
-    words: [...today.words, NEW_WORD],
+    words: [...today.words, newWord],
     files: today.files.map(({ file, entries }) => ({
       file,
       entries: [
         ...entries,
         ...names
           .filter(() => file === 'first.json')
-          .map((text) => ({ text, digest: digestIn(text), word: NEW_WORD.question })),
+          .map((text) => ({ text, digest: digestIn(text), word: newWord.question })),
       ],
     })),
   };
@@ -123,15 +132,19 @@ const entered = (names: ReadonlyArray<string>): Approvals => {
 /** README, steps 3 and 4: the seal the law asks for is pinned, and what he approved waits no more. */
 const closed = (names: ReadonlyArray<string>): Approvals => {
   const open = entered(names);
+  const newWord = wordFor(names);
   return {
     ...open,
-    seals: { ...open.seals, [NEW_WORD.question]: sealOf(NEW_WORD, open.files) },
+    seals: { ...open.seals, [newWord.question]: sealOf(newWord, open.files) },
     waiting: open.waiting.filter((name) => !names.includes(name)),
   };
 };
 
-/** What waits, as he may answer it: each text by itself, or all at once. */
-const ANSWERS = [...WAITING.map((name) => [name]), WAITING].filter((names) => names.length > 0);
+/** What waits, as he may answer it: each text by itself, or all of a stop at once. */
+const ANSWERS = [
+  ...WAITING.map((name) => [name]),
+  ...stops.map(({ id }) => WAITING.filter((name) => name.startsWith(`${id}/`))),
+].filter((names) => names.length > 0);
 
 /** The approvals as they stand, and as each of those answers would leave them: the laws hold in all. */
 const STORES = [today, ...ANSWERS.map(closed)];
@@ -453,16 +466,18 @@ const variantsOf = <A>(value: A): ReadonlyArray<unknown> => {
     .flatMap(([key, held]) => variantsOf(held).map((changed) => ({ ...value, [key]: changed })));
 };
 
+/** Stop 4 with the blocks of one section changed. */
+const blocked = (id: string, change: (blocks: ReadonlyArray<Block>) => ReadonlyArray<Block>) => ({
+  ...stop,
+  sections: stop.sections.map((section) => {
+    if (section.id !== id) return section;
+    return { ...section, blocks: change(section.blocks) };
+  }),
+});
+
 describe('the shape of a stop', () => {
   const shown = (changed: Stop, store = withStopFour) =>
     unapproved([outlineTextOf(changed)], store);
-  const blocked = (id: string, change: (blocks: ReadonlyArray<Block>) => ReadonlyArray<Block>) => ({
-    ...stop,
-    sections: stop.sections.map((section) => {
-      if (section.id !== id) return section;
-      return { ...section, blocks: change(section.blocks) };
-    }),
-  });
 
   test('once approved waits again when what the stop points at changes, and is named', () => {
     const edson = 'arsh-may-1-1856-page-18-5-although-there-may-still';
@@ -607,7 +622,8 @@ describe('the store of approvals', () => {
   test('takes a new word by the steps of the README, and holds what it covers from then on', () => {
     for (const names of ANSWERS) {
       const open = entered(names);
-      const seal = sealOf(NEW_WORD, open.files);
+      const newWord = wordFor(names);
+      const seal = sealOf(newWord, open.files);
       expect(sealProblems(open)).toEqual([`q9999: ${seal} is not its pinned seal`]);
       const after = closed(names);
       const store = storeIn(after);
@@ -618,7 +634,7 @@ describe('the store of approvals', () => {
         const changed = { name, text: `${text}.` };
         expect(unapproved([changed], store)).toEqual([name]);
         expect(stateOf(changed, store)).toEqual(
-          expect.objectContaining({ _tag: 'Changed', word: NEW_WORD }),
+          expect.objectContaining({ _tag: 'Changed', word: newWord }),
         );
       }
       expect([open, after].map(({ files }) => sealOf(word, files))).toEqual([
@@ -734,17 +750,108 @@ describe("the owner's document", () => {
   });
 
   test('says whether a stop shows what it did on the page he read', () => {
-    const at = (outline: string) => documentOf(approved, { [stop.id]: { word, outline } });
+    const at = (then: Stop) => documentOf(approved, { [stop.id]: { word, rows: rowsOf(then) } });
     const page = 'the page you read for q275, served at c4da72dba';
+    const entire = storeIn(closed(['the-seven-times/shape']));
     expect(wordForPage(stop.id, { words: [word], entries: [] })).toEqual(Option.some(word));
-    expect(wordForPage(stop.id, storeIn(closed([])))).toEqual(Option.some(NEW_WORD));
+    expect(wordForPage(stop.id, entire)).toEqual(Option.some(wordFor(['the-seven-times/shape'])));
     expect(wordForPage('the-great-jubilee', { words: [word], entries: [] })).toEqual(Option.none());
-    expect(at(outlineOf(stop))).toContain(`- Same as ${page}\n`);
-    expect(at('- Head')).toContain(
-      `- Differs from ${page}, whose list has the digest ${digestOf('- Head')}\n`,
-    );
-    expect(documentProblems(at('- Head'))).toEqual([]);
+    expect(at(stop)).toContain(`- Same as ${page}\n`);
+    const swapped = at(blocked('miller', (blocks) => blocks.toReversed()));
+    expect(swapped).toContain(`- Differs from ${page}:\n  - Moved: Paragraph: `);
+    expect(documentProblems(swapped)).toEqual([]);
     expect(documentOf()).not.toContain(page);
+  });
+
+  test('names what a stop shows that the page he read did not, by the words he reads', () => {
+    const threat =
+      'Paragraph: “Leviticus 26 threatens Israel with punishment “seven times” for disobedience…”';
+    const years = 'Paragraph: “Miller saw them as the years God’s people would serve…”';
+    const edson = 'Paragraph: “Miller and Snow dated one 2520 from 677 B.C., the…”';
+    const from = (then: Stop) => differencesOf(rowsOf(then), rowsOf(stop));
+    expect(from(stop)).toEqual([]);
+    expect(
+      from({
+        ...stop,
+        sections: stop.sections.map((each) => ({ ...each, heading: label('A heading') })),
+      }),
+    ).toEqual([]);
+    expect(from(blocked('miller', (blocks) => blocks.toReversed()))).toEqual([
+      `Moved: ${years}; it now stands after ${threat} and before **Snow asks what season it was**`,
+    ]);
+    expect(from(blocked('miller', (blocks) => blocks.slice(0, 1)))).toEqual([`Added: ${years}`]);
+    expect(from(blocked('miller', (blocks) => [...blocks, ...blocks.slice(-1)]))).toEqual([
+      `Taken away: ${years}, again`,
+    ]);
+    expect(from(blocked('edson', () => [paragraph('2520-edson', 2)]))).toEqual([
+      expect.stringMatching(
+        new RegExp(
+          `^Added among the sources of ${edson}: Hiram Edson, ARSH January 10, 1856, page 114.2, “`,
+        ),
+      ),
+    ]);
+  });
+
+  test('gives a view of each stop that shows every item of the digested list and none other', () => {
+    for (const each of stops) {
+      const words = stopWordsOf(each, (quote) => quote);
+      const sourceSaid = (number: number) =>
+        words.quotations
+          .slice(number - 1, number)
+          .map(({ by, ref }) => `${number}: ${shortly(by)}, ${ref.replace(/\s+/g, ' ')}`)
+          .join('');
+      const listed = outlineOf(each)
+        .split('\n')
+        .map((row) => {
+          const id = row.match(/ \(([\w-]+)\)$/)?.[1];
+          const number = words.quotations.findIndex((quote) => quote.id === id) + 1;
+          if (row.startsWith('    - ')) return `source ${sourceSaid(number)}`;
+          if (row.startsWith('- ')) return 'part';
+          if (number > 0) return `item, ${sourceSaid(number)}`;
+          return 'item';
+        });
+      const view = readingViewOf(each)
+        .split('\n')
+        .filter((row) => row !== '');
+      const viewed = view.flatMap((row) => {
+        const [, numbers = '', place = ''] = row.match(/^  - ([\d, ]+): (.*)$/) ?? [];
+        if (numbers !== '')
+          return numbers.split(', ').map((number) => `source ${number}: ${place}`);
+        if (row.startsWith('**')) return ['part'];
+        const [, large = '', by = ''] = row.match(/^- Set large: .*” \((\d+)\), (.*)$/) ?? [];
+        if (large !== '') return [`item, ${large}: ${by}`];
+        return ['item'];
+      });
+      const grouped = (rows: ReadonlyArray<string>) =>
+        rows
+          .join('\n')
+          .split(/\n(?!source)/)
+          .map((group) => group.split('\n').toSorted());
+      expect(grouped(viewed)).toEqual(grouped(listed));
+      const read = view.filter((row) => !row.startsWith('  - '));
+      const known = [
+        words.headline,
+        'Picture',
+        'At a glance',
+        ...words.facts.map(({ name, value }) => `${name}: ${value}`),
+        ...words.sections.flatMap(({ heading, blocks }) => [
+          `**${heading}**`,
+          ...blocks.map((block) => {
+            if (block._tag === 'Verse') return `${block.ref}, “${block.text.slice(0, 20)}`;
+            if (block._tag === 'Pull') return `“${words.quotations[block.note]?.text.slice(0, 20)}`;
+            return `“${block.runs
+              .map(({ text }) => text)
+              .join('')
+              .slice(0, 20)}`;
+          }),
+        ]),
+        'See also',
+        ...words.see.map(({ title }) => title),
+      ];
+      expect(read.length).toBe(known.length);
+      expect(read.filter((row, at) => !row.includes(known[at] ?? 'nothing'))).toEqual([]);
+      expect(documentOf()).toContain(`\n\n${readingViewOf(each)}\n\n`);
+    }
   });
 
   test('approves nothing: with an empty store every text waits, and the document is no store', () => {

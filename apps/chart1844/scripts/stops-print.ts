@@ -14,7 +14,7 @@ import {
   type Served,
 } from '../src/data/stops/approval.ts';
 import { stops } from '../src/data/stops/index.ts';
-import type { outlineOf } from '../src/data/stops/outline.ts';
+import type { rowsOf } from '../src/data/stops/outline.ts';
 
 /** Why the document could not be written, or does not hold. */
 class PrintError extends Data.TaggedError('PrintError')<{ readonly message: string }> {}
@@ -24,9 +24,11 @@ const USAGE = 'usage: bun scripts/stops-print.ts <file>.md | [--check] [--approv
 
 const APP = `${import.meta.dir}/..`;
 const OUTLINE = 'src/data/stops/outline.ts';
+/** What reads a stop's rows, taken as it is today: it holds no word of a stop or a record. */
+const READERS = [OUTLINE, 'src/stops/words.ts', 'src/stops/frame.ts'];
 
-/** What each stop showed at `commit`: today's outline of that commit's stops and records. */
-const outlinesAt = Effect.fn('outlinesAt')(function* (commit: string) {
+/** What each stop showed at `commit`: today's rows of that commit's stops and records. */
+const rowsAt = Effect.fn('rowsAt')(function* (commit: string) {
   const fs = yield* FileSystem.FileSystem;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'stops-print-' });
@@ -39,7 +41,7 @@ const outlinesAt = Effect.fn('outlinesAt')(function* (commit: string) {
   });
   yield* run('git', 'archive', '-o', `${dir}/src.tar`, commit, 'src');
   yield* run('tar', '-xf', `${dir}/src.tar`, '-C', dir);
-  yield* fs.copyFile(`${APP}/${OUTLINE}`, `${dir}/${OUTLINE}`);
+  for (const file of READERS) yield* fs.copyFile(`${APP}/${file}`, `${dir}/${file}`);
   yield* fs.symlink(`${APP}/node_modules`, `${dir}/node_modules`);
   const importHere = <A>(file: string): Promise<A> => import(`${dir}/${file}`);
   const load = <A>(file: string) =>
@@ -47,9 +49,9 @@ const outlinesAt = Effect.fn('outlinesAt')(function* (commit: string) {
       try: () => importHere<A>(file),
       catch: (cause) => new PrintError({ message: `no outline at ${commit}: ${String(cause)}` }),
     });
-  const today = yield* load<{ readonly outlineOf: typeof outlineOf }>(OUTLINE);
+  const today = yield* load<{ readonly rowsOf: typeof rowsOf }>(OUTLINE);
   const then = yield* load<{ readonly stops: typeof stops }>('src/data/stops/index.ts');
-  return then.stops.map((stop) => ({ id: stop.id, outline: today.outlineOf(stop) }));
+  return then.stops.map((stop) => ({ id: stop.id, rows: today.rowsOf(stop) }));
 }, Effect.scoped);
 
 /** For each stop whose page he has read, what it showed at the commit that served it. */
@@ -58,10 +60,10 @@ const servedPages = Effect.gen(function* () {
     Option.toArray(wordForPage(id)).map((word) => ({ id, word })),
   );
   const pages = yield* Effect.forEach(read, ({ id, word }) =>
-    Effect.map(outlinesAt(word.commit), (each) =>
+    Effect.map(rowsAt(word.commit), (each) =>
       each
         .filter((stop) => stop.id === id)
-        .map(({ outline }): readonly [string, Served] => [id, { word, outline }]),
+        .map(({ rows }): readonly [string, Served] => [id, { word, rows }]),
     ),
   );
   return Object.fromEntries(pages.flat());
@@ -72,7 +74,7 @@ const servedPages = Effect.gen(function* () {
  * nothing: it fails where the document leaves a text out, the store holds a wrong entry, or the file
  * named is not the document as it is now. It names the texts not approved and passes, since a text
  * may wait for the owner; `--approved` is the same check, and fails while one waits. A document says
- * of each stop whose page he has read whether it shows the same now, worked out from that commit.
+ * of each stop whose page he has read whether it shows the same now, and if not what changed, worked out from that commit.
  */
 const print = Effect.gen(function* () {
   const args = yield* (yield* Stdio.Stdio).args;

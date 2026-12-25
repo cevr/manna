@@ -23,6 +23,7 @@ import { stopAnnouncement, stopWords } from './words-browser.ts';
 import {
   notesOf,
   quotedAt,
+  shortly,
   sourcesOf,
   type Block,
   type Neighbour,
@@ -131,9 +132,6 @@ const dated = ({ ref, year }: Quoted) =>
 
 /** Runs `then` in the frame after the next, when the next one's layout has been observed. */
 const afterLayout = (then: () => void) => requestAnimationFrame(() => requestAnimationFrame(then));
-
-/** A writer without what stands in brackets after his name. */
-const shortly = (by: string) => by.replace(/ \(.*$/, '');
 
 /** A link to another stop. */
 const ToStop = (props: {
