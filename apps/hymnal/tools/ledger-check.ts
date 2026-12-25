@@ -15,7 +15,7 @@
  * reading is shared with Heartseed's check (`apps/heartseed/tools`).
  *
  * `bun tools/ledger-check.ts [<ledger>]` from `apps/hymnal`; the ledger
- * defaults to the run's `one3-ledger.md`. It prints each item no row covers
+ * defaults to the committed `one3-ledger.md`. It prints each item no row covers
  * as `uncovered <class> <file>:<line> <text>`, and each "Not a behaviour"
  * entry with no reason as `unreasoned <entry>`.
  */
@@ -62,8 +62,7 @@ export const check = (root: string, ledgerText: string): Report =>
 
 if (import.meta.main) {
   const root = join(import.meta.dir, '..');
-  const ledgerPath =
-    process.argv[2] ?? '/Users/cvr/Developer/personal/manna/tmp/orchestrate/hymnapp/one3-ledger.md';
+  const ledgerPath = process.argv[2] ?? join(root, 'one3-ledger.md');
   const result = check(root, readFileSync(ledgerPath, 'utf8'));
   for (const line of result.lines) console.log(line);
   console.log(
