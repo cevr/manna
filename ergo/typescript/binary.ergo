@@ -33,6 +33,26 @@ func Answer(b Binary, line []string) fails os.Exit {
 	}
 }
 
+// Root is the folder that the TypeScript CLI keeps its `outputs` in: the one
+// above the folder of its binary, links followed, as that binary finds it. So
+// an installed manna writes where the TypeScript one does. With no such binary
+// beside this executable it is the folder above this executable's own.
+func Root(b Binary) string fails os.Exit {
+	let own = try b.folder()
+	let path = filepath.Join([]string{own, fileName})
+	let _ = b.files.Lstat(path) catch {
+	case fs.NotFound:
+		return filepath.Dir(own)
+	case fs.Denied, fs.Failed:
+		return os.Exit{Code: 1, Message: "manna: cannot read the TypeScript manna: " + path}
+	}
+	let real = b.files.Resolve(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return os.Exit{Code: 1, Message: "manna: the TypeScript manna, whose folder keeps the documents, is missing: " + path}
+	}
+	filepath.Dir(filepath.Dir(real))
+}
+
 // folder is this executable's folder with symbolic links followed: a link to
 // it on the PATH finds the files installed beside it.
 func folder(b Binary) string fails os.Exit {
