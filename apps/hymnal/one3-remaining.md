@@ -1,17 +1,8 @@
 # One 3 hymnal: what is left
 
-The 88 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of the first nine may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
+The 85 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of units 2 to 9 may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
 
 A unit is done when its Done line holds, each of its rows is `verified` with its check named, its check was seen red, and `app-one3/ledger.test.ts` is green. Its entry here then goes.
-
-## 1. `one3-chord-words`
-
-The one fault left among the words: on a playing hymn a chord held past the word-seek's hold opens no sheet as it lifts. And since abb6d2b36 a word with no chord carries a zero-width space on the web, so a line copied or searched is not v2's.
-
-- Rows: K8, F1, F6
-- Writes: `app-one3/reader/seek.tsx`, `SeekArea.ios.tsx`, `seekRules.ts`, `ChordName.tsx`, `chordTouch.ts`; `tools/ios-steps/one3-hy-pager.ts`
-- Simulator: yes
-- Done: the pager step holds a chord 1.8 s and 5 s over a playing hymn and reads the sheet opened on the lift, with no seek taken, five times of five; the step is red at the base; `bun tools/web-parity.ts v2 pilot --steps 'stored chords on'` is all green, with F18's simulator step still green.
 
 ## 2. `one3-gemma-terms`
 
