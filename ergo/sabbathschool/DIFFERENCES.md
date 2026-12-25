@@ -26,8 +26,8 @@
 
 ## An answer that stands still
 
-- TypeScript: STALLED_TS
-- Ergo: STALLED_ERGO
+- TypeScript: no limit in its own code; Bun's `fetch` gave up after 361 s, and the run ended with status 1.
+- Ergo: curl's limit of 300 s below 1 byte a second (`Idle`); the run ended after 307 s with status 1.
 - Guard: `BodyOfIsAWholeAnswer`; both measured once against a server that sends a part and no more.
 
 ## What the site is told of the asker

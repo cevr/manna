@@ -2,7 +2,7 @@
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Config, Console, Duration, Effect, FileSystem, Path, Schema } from 'effect';
+import { Config, Console, Duration, Effect, FileSystem, Option, Path, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
@@ -30,18 +30,31 @@ class RunFailed extends Schema.TaggedError<RunFailed>()('RunFailed', { line: Sch
   }
 }
 
-/** Milliseconds and peak resident megabytes of one run. */
+/** Milliseconds and peak resident megabytes of one run. It is awaited, not
+ *  spawned in sync: a suite's replayed pages are served from this process. */
 const run = Effect.fn('run')(function* (
   program: string,
   args: ReadonlyArray<string>,
   env: Environment,
 ) {
-  const [took, done] = yield* Effect.sync(() =>
-    // oxlint-disable-next-line effect/noGlobals -- no Effect service gives a child's peak memory
-    Bun.spawnSync([program, ...args], { env, stdin: 'ignore', stdout: 'ignore' }),
-  ).pipe(Effect.timed);
-  if (!done.success) return yield* RunFailed.make({ line: [program, ...args].join(' ') });
-  return { ms: Duration.toMillis(took), megabytes: done.resourceUsage.maxRSS / 1e6 };
+  const [took, child] = yield* Effect.gen(function* () {
+    const started = yield* Effect.sync(() =>
+      // oxlint-disable-next-line effect/noGlobals -- no Effect service gives a child's peak memory
+      Bun.spawn([program, ...args], {
+        env,
+        stdin: 'ignore',
+        stdout: 'ignore',
+        stderr: 'ignore',
+      }),
+    );
+    yield* Effect.promise(() => started.exited);
+    return started;
+  }).pipe(Effect.timed);
+  const used = Option.fromNullishOr(child.resourceUsage());
+  if (child.exitCode !== 0 || Option.isNone(used)) {
+    return yield* RunFailed.make({ line: [program, ...args].join(' ') });
+  }
+  return { ms: Duration.toMillis(took), megabytes: used.value.maxRSS / 1e6 };
 });
 
 const runs = Effect.fn('runs')(function* (

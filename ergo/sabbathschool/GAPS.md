@@ -10,7 +10,27 @@
 
 ## The compiler's inliner loses a type
 
-`ergo test` of a package fails in the Go build with `ergoir: def: *main.builder is not main.builder` when a function with a `mut` receiver calls one that takes the receiver by value and that calls another such one. `../dom/build.ergo`: `insert` to `place` to `placeIn`. `place` and `placeIn` take `b mut builder` instead. INLINER
+`ergo test` of a package fails in the Go build with `ergoir: def: *main.builder is not main.builder` when a function with a `mut` receiver calls one that takes the receiver by value and that calls another such one. `../dom/build.ergo`: `insert` to `place` to `placeIn`. `place` and `placeIn` take `b mut builder` instead. Smallest program, by `ergo build` (`ergo check` finds nothing):
+
+```ergo
+type box { n int }
+
+func one(b box) int { b.two(1) }
+func two(b box, k int) int { b.n + k }
+
+func three(b mut box) int {
+	let to = b.one()
+	b.n = to
+	to
+}
+
+func main() {
+	let mut b = box{n: 1}
+	let _ = b.three()
+}
+```
+
+Seen at 5b4af7e2ab.
 
 ## Known on this Mac
 
