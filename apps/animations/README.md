@@ -737,9 +737,11 @@ ElevenLabs (`narrate`), then read by a person beat by beat:
    each beat's line with its marks stripped, the file to save it as
    (`<beat>.wav`), quotations set apart with their source, `/` for a breath.
 2. The owner records in Photo Booth, each beat into its own file or the whole
-   script in one, and hands over the `.mov`. Taking the sound out of a `.mov`
-   is not built: the import reads sound files only (WAV, AIFF or FLAC; M4A or
-   MP3 with a warning; any rate, any room noise).
+   script in one, and hands over the `.mov`. `--whole` takes the `.mov` of the
+   whole script as it is, with a warning. An import by beat reads sound files
+   only (WAV, AIFF or FLAC; M4A or MP3 with a warning; any rate, any room
+   noise), so a `.mov` a beat has its sound saved as one of those first; no
+   command does that.
 3. `bun run takes import <film> <folder>` (or `<file> --whole`). Each
    recording is trimmed to the staging takes' padding and levelled to their
    loudness (numbers in `packages/film/README.md`), kept as a 24-bit FLAC
