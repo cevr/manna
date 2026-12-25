@@ -346,26 +346,25 @@ const window = Effect.fn('window')(function* ({ candidate, original, forms }: Bo
   for (const form of forms.filter(({ makes }) => makes)) {
     const start = startOf(form, NAME, 450_000);
     const open = Effect.fn('open')(function* (world: World) {
-      const spans = yield* Effect.forEach(Arr.range(1, 20), () =>
-        Effect.gen(function* () {
-          yield* world.reset(start);
-          yield* world.run(form, NAME);
-          const times = yield* world.shell(
-            'stat -f %Fc "$1" "$2" "$3"',
-            `${world.home}/asked`,
-            `${world.home}/made`,
-            `${world.content}/${NAME}`,
-          );
-          const [asked = 0, note = 0, written = 0] = times.trim().split('\n').map(Number);
-          return { script: (written - asked) * 1000, note: (written - note) * 1000 };
-        }),
+      yield* world.reset(start);
+      yield* world.run(form, NAME);
+      const times = yield* world.shell(
+        'stat -f %Fc "$1" "$2" "$3"',
+        `${world.home}/asked`,
+        `${world.home}/made`,
+        `${world.content}/${NAME}`,
       );
-      return {
-        script: median(spans.map(({ script }) => script)),
-        note: median(spans.map(({ note }) => note)),
-      };
+      const [asked = 0, note = 0, written = 0] = times.trim().split('\n').map(Number);
+      return { script: (written - asked) * 1000, note: (written - note) * 1000 };
     });
-    const [theirs, ours] = [yield* open(original), yield* open(candidate)];
+    const spans = yield* Effect.forEach(Arr.range(1, 20), () =>
+      Effect.all({ theirs: open(original), ours: open(candidate) }),
+    );
+    const middle = (of: 'theirs' | 'ours') => ({
+      script: median(spans.map((span) => span[of].script)),
+      note: median(spans.map((span) => span[of].note)),
+    });
+    const [theirs, ours] = [middle('theirs'), middle('ours')];
     for (const from of ['script', 'note'] as const) {
       const both = `${ours[from].toFixed(2)} ms, original ${theirs[from].toFixed(2)} ms`;
       yield* Console.log(`window: ${form.name}, from the ${from}: ${both}`);
