@@ -1,0 +1,43 @@
+// Package query reads the arguments of a command that takes words, --json and
+// --limit: `verse` and `concordance`.
+
+import manna/arguments
+import manna/javascript
+import strings
+
+// Asked is what the arguments ask for: an answer to Words (joined and
+// trimmed), the help text, a refusal with its text, or a form that only the
+// original answers.
+type Asked = Ask{Words string, JSON bool, Limit Option[int]} | Help{} | Refused{Message string} | Theirs{}
+
+func form(command string) arguments.Form {
+	arguments.Form{
+		Name:      command,
+		About:     "",
+		Arguments: []arguments.Argument{arguments.Argument{Name: "query", Kind: arguments.Text, Count: arguments.Any}},
+		Flags:     []arguments.Flag{
+			arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output JSON instead of formatted text"},
+			arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Max results for search/list output"},
+		},
+		Commands: []arguments.Form{},
+	}
+}
+
+// HelpText is what `manna <command> --help` prints, and a refusal before its
+// own text.
+func HelpText(command string) string { arguments.HelpText(form(command), []string{command}) }
+
+// Read reads the arguments that follow the words of command. verbose is
+// whether the root flag --verbose stood before it, which no such command takes.
+func Read(command string, verbose bool, args []string) Asked {
+	match arguments.Read(form(command), verbose, args) {
+	case arguments.Use as use:
+		Ask{Words: javascript.Trim(strings.Join(use.Values.Texts("query"), " ")), JSON: use.Values.On("json"), Limit: use.Values.Number("limit")}
+	case arguments.Help:
+		Help
+	case arguments.Refused as refused:
+		Refused{Message: refused.Message}
+	case arguments.Theirs:
+		Theirs
+	}
+}

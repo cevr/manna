@@ -1,0 +1,111 @@
+import { Effect, FileSystem, Path, Schema } from 'effect';
+import type * as PlatformError from 'effect/PlatformError';
+import type { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
+import type * as Scope from 'effect/Scope';
+
+/** One command line of the CLI. A `usage` step's help layout is Ergo's own
+ *  (ergo/arguments/DIFFERENCES.md): only its exit status and a non-empty stderr are
+ *  compared. A `fails` step ends in a failure that each CLI words in its own way
+ *  (`failed` in session.ts): all that it printed before that is compared. */
+export interface Step {
+  readonly args: ReadonlyArray<string>;
+  readonly stdin?: string;
+  readonly env?: Environment;
+  readonly usage?: boolean;
+  readonly fails?: boolean;
+}
+
+/** Environment variables, or files, by name. */
+export type Environment = Readonly<{ [name: string]: string }>;
+
+/** Steps that share one scratch world, in order. `watch` names files under the
+ *  world whose text at the session's end is compared too, such as
+ *  `home/host-calls.log`, what the fake `osascript` was asked. `trees` names
+ *  folders of which every name, mode and byte is. */
+export interface Session {
+  readonly name: string;
+  readonly steps: ReadonlyArray<Step>;
+  readonly watch?: ReadonlyArray<string>;
+  readonly trees?: ReadonlyArray<string>;
+}
+
+/** The scratch folder a session runs in. */
+export interface World {
+  readonly dir: string;
+  readonly env: Environment;
+}
+
+/** The named ways `mutate.ts` damages a candidate. */
+export const Mutant = Schema.Literals([
+  'none',
+  'drop-newline',
+  'swap-status',
+  'reorder-keys',
+  'drop-stderr',
+  'empty',
+  'reorder-arguments',
+]);
+
+/** One parity case, the `suite` export of `suites/<name>.ts`. */
+export interface Suite {
+  /** Store files read in place, by the variable that names each to the CLI,
+   *  from the repository's root. */
+  readonly stores: Environment;
+  /** Files of the installed `~/.bible` cloned into the world's own. */
+  readonly home?: ReadonlyArray<string>;
+  /** Text files written into the working directory, by path. */
+  readonly files?: Environment;
+  /** Work before a session's first step, such as a server that replays recorded
+   *  answers; it gives variables for the CLI and is released after the session. */
+  readonly setup?: (
+    world: World,
+  ) => Effect.Effect<
+    Environment,
+    PlatformError.PlatformError,
+    ChildProcessSpawner | FileSystem.FileSystem | Path.Path | Scope.Scope
+  >;
+  /** The mutants a run of this suite must catch. */
+  readonly mutants: ReadonlyArray<typeof Mutant.Type>;
+  readonly sessions: (seed: number) => ReadonlyArray<Session>;
+}
+
+/** A step of these arguments. */
+export const step = (...args: ReadonlyArray<string>): Step => ({ args });
+
+/** A linear congruential generator: a seed replays the same corpus anywhere. */
+export const generator = (seed: number) => {
+  let state = seed >>> 0;
+  const next = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state;
+  };
+  const pick = <T>(first: T, ...rest: ReadonlyArray<T>): T => {
+    const at = next() % (rest.length + 1);
+    return rest[at - 1] ?? first;
+  };
+  return { next, pick };
+};
+
+/** No suite file has this name. */
+class NoSuite extends Schema.TaggedError<NoSuite>()('NoSuite', {
+  name: Schema.String,
+  known: Schema.Array(Schema.String),
+}) {
+  override get message() {
+    return `no suite ${this.name}: parity/suites holds ${this.known.join(', ')}`;
+  }
+}
+
+/** The suite in `suites/<name>.ts`. */
+export const suiteNamed = Effect.fn('suiteNamed')(function* (name: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const folder = path.join(import.meta.dir, 'suites');
+  const known = (yield* fs.readDirectory(folder)).map((file) => path.basename(file, '.ts'));
+  if (!known.includes(name)) return yield* NoSuite.make({ name, known });
+  const loaded: { readonly suite: Suite } = yield* Effect.promise(
+    // oxlint-disable-next-line effect/noDynamicImports -- a suite is found by its file's name, so adding one edits no shared list
+    () => import(path.join(folder, `${name}.ts`)),
+  );
+  return loaded.suite;
+});

@@ -1,0 +1,9 @@
+// ALetterSpelledAsTwoSortsAsThem, after them and their marks, as Bun 1.4's
+// localeCompare has it.
+test ALetterSpelledAsTwoSortsAsThem {
+	for pair in []string{"ad æ", "æ af", "ae æ", "ae\u0301 æ", "a\u0301e æ", "æ Æ", "Æ æb", "ø Ø", "sr ß", "ß st", "ss ß", "oe œ", "o ø", "øa oz", "d đ", "l ł", "h ħ"} {
+		let two = Fields(pair)
+		assert Compare(two[0], two[1]) < 0
+		assert Compare(two[1], two[0]) > 0
+	}
+}

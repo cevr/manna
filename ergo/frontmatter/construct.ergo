@@ -1,0 +1,165 @@
+import manna/javascript
+import strconv
+import strings
+
+// imply gives a plain scalar the value that its words write.
+func imply(y mut yaml) fails Unreadable {
+	match y.result {
+	case Text as text:
+		match implying(text.Of) {
+		case same as value:
+			y.result = value.Value
+			y.tag = shortTag
+		case dated as date:
+			y.result = Node{At: y.hold(moment{Millis: date.Millis})}
+			y.tag = shortTag
+		case merging:
+			y.tag = shortTag + "merge"
+		case words:
+			return
+		}
+		y.name(y.result)
+	case Null:
+		y.tag = shortTag
+	case _:
+		return y.fault("unacceptable node kind for !<?> tag")
+	}
+}
+
+// construct gives the last node the type that its tag names, if it can have
+// it. A node with no content has the kind that the type asks for.
+func construct(y mut yaml) fails Unreadable {
+	if !strings.HasPrefix(y.tag, shortTag) { return y.fault("unknown tag !<" + y.tag + ">") }
+	let named = strings.TrimPrefix(y.tag, shortTag)
+	let empty = y.kind == noKind
+	let made = match named {
+	case "str", "null", "bool", "int", "float", "timestamp", "merge", "binary":
+		if !empty && y.kind != scalarKind { None } else { y.scalar(named) }
+	case "seq", "omap", "pairs":
+		if !empty && y.kind != listKind { None } else if empty { Some[Value]{Value: Node{At: y.hold(items{Values: []Value{}})}} } else { y.sequence(named) }
+	case "map", "set":
+		if !empty && y.kind != mapKind { None } else if empty { Some[Value]{Value: Node{At: y.hold(entries{Pairs: []pair{}})}} } else if named == "map" || y.allNull() { Some[Value]{Value: y.result} } else { None }
+	case _:
+		None
+	}
+	match made {
+	case Some as value:
+		y.result = value.Value
+		y.name(value.Value)
+	case None:
+		return y.fault("cannot resolve a node with !<" + y.tag + "> explicit tag")
+	}
+}
+
+func scalar(y mut yaml, named string) Option[Value] {
+	let text = match y.result {
+	case Text as given:
+		given.Of
+	case Null:
+		return if named == "str" { Some[Value]{Value: Text{Of: ""}} } else if named == "null" || named == "merge" { Some[Value]{Value: Null} } else { None }
+	case _:
+		return if named == "str" { Some[Value]{Value: y.result} } else { None }
+	}
+	match named {
+	case "str":
+		Some[Value]{Value: y.result}
+	case "null":
+		if nullWord(text) { Some[Value]{Value: Null} } else { None }
+	case "bool":
+		if booleanWord(text) { Some[Value]{Value: Bool{On: trueWord(text)}} } else { None }
+	case "int":
+		if integerForm(text) { Some[Value]{Value: Number{Of: integer(text)}} } else { None }
+	case "float":
+		if floatForm(text) { Some[Value]{Value: Number{Of: float(text)}} } else { None }
+	case "timestamp":
+		match dateOf(text) {
+		case Some as date:
+			Some[Value]{Value: Node{At: y.hold(moment{Millis: date.Value})}}
+		case None:
+			None
+		}
+	case "merge":
+		if text == "<<" { Some[Value]{Value: y.result} } else { None }
+	case _:
+		match decoded(text) {
+		case Some as bytes:
+			Some[Value]{Value: Node{At: y.hold(binary{Bytes: bytes.Value})}}
+		case None:
+			None
+		}
+	}
+}
+
+// sequence is a list whose tag asks that it hold maps of one pair: `omap`
+// keeps them, each with a key of its own, and `pairs` makes them lists of two.
+func sequence(y mut yaml, named string) Option[Value] {
+	if named == "seq" { return Some[Value]{Value: y.result} }
+	let mut seen = []string{}
+	let mut pairs = []Value{}
+	for each in y.values() {
+		match each {
+		case Node as at:
+			match y.nodes[at.At] {
+			case entries as object:
+				if len(object.Pairs) != 1 { return None }
+				let only = object.Pairs[0]
+				if named == "omap" {
+					for key in seen { if key == only.Key { return None } }
+					seen = seen.Append(only.Key)
+				}
+				pairs = pairs.Append(Node{At: y.hold(items{Values: []Value{Text{Of: only.Key}, only.Value}})})
+			case _:
+				return None
+			}
+		case _:
+			return None
+		}
+	}
+	Some[Value]{Value: if named == "omap" { y.result } else { Node{At: y.hold(items{Values: pairs})} }}
+}
+
+func values(y yaml) []Value {
+	match y.result {
+	case Node as at:
+		match y.nodes[at.At] {
+		case items as list:
+			list.Values
+		case _:
+			[]Value{}
+		}
+	case _:
+		[]Value{}
+	}
+}
+
+func allNull(y yaml) bool {
+	match y.result {
+	case Node as at:
+		for each in y.pairsOf(at.At) { if each.Value != Null { return false } }
+	case _:
+	}
+	true
+}
+
+// spread is the own keys of a value as JavaScript copies them into an object:
+// a map's pairs, a list's values and a text's units by their indexes, and none
+// of another value.
+func spread(value Value, nodes []node) []pair {
+	let mut out = []pair{}
+	match value {
+	case Text as text:
+		for unit in javascript.Units(text.Of) { out = out.Append(pair{Key: strconv.Itoa(len(out)), Value: Text{Of: javascript.FromUnits([]int{unit})}}) }
+	case Node as at:
+		match nodes[at.At] {
+		case entries as object:
+			out = ordered(object.Pairs)
+		case items as list:
+			for each in list.Values { out = out.Append(pair{Key: strconv.Itoa(len(out)), Value: each}) }
+		case binary as data:
+			for each in data.Bytes { out = out.Append(pair{Key: strconv.Itoa(len(out)), Value: Number{Of: float64(int(each))}}) }
+		case moment:
+		}
+	case _:
+	}
+	out
+}

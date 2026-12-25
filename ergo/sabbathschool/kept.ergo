@@ -1,0 +1,31 @@
+import filepath
+import fs
+import manna/notes
+import os
+
+// Folder is the files on this computer.
+type Folder { host fs.Host, disk notes.Disk } implements Kept
+
+func NewFolder(host fs.Host) Folder { Folder{host: host, disk: notes.NewDisk(host)} }
+
+func There(f Folder, path string) bool needs os.Ambient { f.disk.There(path) }
+
+func Has(f Folder, path string) bool fails notes.Lost needs os.Ambient {
+	let found = f.host.Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	if found.Dir { return notes.Lost{Path: path, Reason: "it is a folder"} }
+	true
+}
+
+func Keep(f Folder, path string, bytes string) fails notes.Lost needs os.Ambient | go.Foreign {
+	let folder = filepath.Dir(path)
+	f.host.MkdirAll(folder) catch {
+	case fs.Denied:
+		return notes.Lost{Path: folder, Reason: "it may not be made"}
+	case fs.Failed as e:
+		return notes.Lost{Path: folder, Reason: e.Reason}
+	}
+	try f.disk.Make(path, bytes)
+}

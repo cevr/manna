@@ -1,0 +1,62 @@
+import manna/bible
+import manna/javascript
+import strconv
+import strings
+
+// Commentary is what the writings say of a verse, or that the text names no
+// single verse but Named, the kind of reference it is.
+type Commentary = OnVerse{Book int, Chapter int, Verse int, Passages []Passage} | NotAVerse{Named string}
+
+// CommentOn is the commentary on the verse that text names.
+func CommentOn(text string) Commentary fails Unavailable needs Library {
+	match bible.Parse(text) {
+	case bible.Single as s:
+		OnVerse{Book: s.Book, Chapter: s.Chapter, Verse: s.Verse, Passages: try Library.On(s.Book, s.Chapter, s.Verse)}
+	case bible.VerseRange:
+		NotAVerse{Named: "verseRange"}
+	case bible.Chapter:
+		NotAVerse{Named: "chapter"}
+	case bible.ChapterRange:
+		NotAVerse{Named: "chapterRange"}
+	case bible.FullBook:
+		NotAVerse{Named: "fullBook"}
+	case bible.Search:
+		NotAVerse{Named: "search"}
+	}
+}
+
+// NotAVerseText is why a text that names no single verse has no commentary.
+func NotAVerseText(named string) string { "Commentary requires a single verse reference (e.g. \"john 3:16\"); got " + named + "." }
+
+// CommentaryText is the passages on the verse that text names, as `manna egw
+// commentary` prints them.
+func CommentaryText(text string, passages []Passage) string {
+	let n = len(passages)
+	if n == 0 { return "No EGW commentary found for " + text + ".\n" }
+	let mut parts = []string{strconv.Itoa(n) + " commentary " + (if n == 1 { "entry" } else { "entries" }) + " for " + text + ":\n\n"}
+	for each in passages { parts = parts.Append("  " + each.Paragraph.Refcode.GetOr("") + " (" + each.Publication.Title + ")\n  " + TextOf(each.Paragraph) + "\n\n") }
+	strings.Join(parts, "")
+}
+
+type commentaryOut { Verse verseOut, Entries []entryOut }
+type verseOut { Tag string "_tag", Book int, Chapter int, Verse int }
+type entryOut { Refcode string, BookCode string, BookTitle string, BookAuthor string, Content string, Puborder int }
+
+// CommentaryJSON is the commentary as `manna egw commentary --json` prints it.
+func CommentaryJSON(on OnVerse) string {
+	let mut entries = []entryOut{}
+	for each in on.Passages {
+		entries = entries.Append(entryOut{
+			Refcode:    each.Paragraph.Refcode.GetOr(""),
+			BookCode:   each.Publication.Code,
+			BookTitle:  each.Publication.Title,
+			BookAuthor: each.Publication.Author,
+			Content:    TextOf(each.Paragraph),
+			Puborder:   each.Paragraph.Order,
+		})
+	}
+	javascript.JSON(commentaryOut{Verse: verseOut{Tag: "verse", Book: on.Book, Chapter: on.Chapter, Verse: on.Verse}, Entries: entries})
+}
+
+// CommentaryUsage is what `manna egw commentary` prints with no verse.
+let CommentaryUsage = "Usage: manna egw commentary <book chapter:verse> [--json]\n\nExamples:\n  manna egw commentary \"john 3:16\"\n  manna egw commentary \"daniel 9:24\" --json\n"

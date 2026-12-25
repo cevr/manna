@@ -1,0 +1,94 @@
+// Package handbook makes one document of a study's sections: a front matter, a
+// table of contents, the sections by part and numbered, and an appendix of the
+// symbols that they define.
+
+import manna/frontmatter
+
+// Manifest is a study's `handbook.json`.
+type Manifest {
+	Title     string,
+	Topic     Option[string],
+	CreatedAt Option[string],
+	Thesis    string,
+	Method    string,
+	OutPath   Option[string],
+	Sections  []Source,
+}
+
+// Source is a file with a section, and the part of the study it is in.
+type Source { File string, Part string }
+
+// Unfit is why a text is no manifest: its first fault, in the original's words.
+type Unfit { Reason string }
+
+// ReadManifest reads a manifest's text. Names that it does not know are left out.
+func ReadManifest(text string) Manifest fails Unfit {
+	let whole = frontmatter.Parse(text) catch {
+	case frontmatter.Unreadable:
+		return Unfit{Reason: "Expected a valid JSON string"}
+	}
+	try object(whole, "")
+	let title = try needed(whole, "title", "")
+	let topic = try optional(whole, "topic")
+	let createdAt = try optional(whole, "createdAt")
+	let thesis = try needed(whole, "thesis", "")
+	let method = try needed(whole, "method", "")
+	let outPath = try optional(whole, "outPath")
+	Manifest{Title: title, Topic: topic, CreatedAt: createdAt, Thesis: thesis, Method: method, OutPath: outPath, Sections: try sources(whole)}
+}
+
+func sources(whole frontmatter.Parsed) []Source fails Unfit {
+	let given = match whole.Named("sections") {
+	case Some as found:
+		found.Value
+	case None:
+		return unfit("Missing key", at("sections"))
+	}
+	match given.List() {
+	case Some as list:
+		let mut out = []Source{}
+		for i, each in list.Value {
+			let path = at("sections") + "[\(i)]"
+			try object(each, path)
+			let file = try needed(each, "file", path)
+			out = out.Append(Source{File: file, Part: try needed(each, "part", path)})
+		}
+		out
+	case None:
+		return unfit("Expected array", at("sections"))
+	}
+}
+
+func object(value frontmatter.Parsed, path string) fails Unfit { if !value.IsObject() { return unfit("Expected object", path) } }
+
+func needed(of frontmatter.Parsed, name string, path string) string fails Unfit {
+	match of.Named(name) {
+	case Some as found:
+		match found.Value.Said() {
+		case Some as text:
+			text.Value
+		case None:
+			return unfit("Expected string", path+at(name))
+		}
+	case None:
+		return unfit("Missing key", path+at(name))
+	}
+}
+
+func optional(of frontmatter.Parsed, name string) Option[string] fails Unfit {
+	match of.Named(name) {
+	case Some as found:
+		match found.Value.Said() {
+		case Some as text:
+			text
+		case None:
+			return unfit("Expected string | undefined", at(name))
+		}
+	case None:
+		None
+	}
+}
+
+func at(name string) string { "[\"" + name + "\"]" }
+
+func unfit(what string, path string) Unfit { Unfit{Reason: if path == "" { what } else { what + "\n  at " + path }} }

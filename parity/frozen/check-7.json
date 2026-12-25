@@ -1,0 +1,771 @@
+{
+  "header": {
+    "reference": "4c5ecd137364cac08cce05bf0dd16846a6454286",
+    "stores": {
+      "bible.db": "7732bc8404641d6d170f56be166c1a4c8f4412729389df7efbbf96c1685c8726",
+      "egw-paragraphs.db": "90c9563a89e58bd4ed63a801f67fa76108c5e065c8da22239bca8183d5abbb96"
+    }
+  },
+  "cases": {
+    "documents#0": {
+      "out": "exact.md:7 verse-unresolved III John 1\nexact.md:14 witness-mismatch GCDB March 11, 1891, page 75.13: \"zzqx\"\nexact.md: 15 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#1": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"exact.md\",\n      \"checked\": 15,\n      \"problems\": [\n        {\n          \"file\": \"exact.md\",\n          \"line\": 7,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"III John 1\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 14,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"GCDB March 11, 1891, page 75.13: \\\"zzqx\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#2": {
+      "out": "near.md:5 verse-mismatch John 3:16: \"For God so loved ... his only begotten Son\"\nnear.md:6 verse-mismatch John 3:16: \"For God so loved … his only begotten Son\"\nnear.md:8 verse-mismatch John 3:16: \"For God so liked the world\"\nnear.md:9 verse-mismatch John 3:16: \"For God so the world loved\"\nnear.md:10 verse-mismatch John 3:16: \"For God loved the world\"\nnear.md:11 verse-mismatch John 3:16: \"For God so very loved the world\"\nnear.md:15 verse-mismatch John 3:16: \"so loved the world [and] For God\"\nnear.md:16 verse-mismatch John 3:16: \"[For God so loved]\"\nnear.md:17 verse-mismatch John 3:16: \"—\"\nnear.md:19 verse-mismatch Song 1:1: \"The song of songs, which is Solomons\"\nnear.md:21 verse-mismatch Dan 8:13: \"How long the vision the daily\"\nnear.md:24 witness-spliced DA 25.2\nnear.md:24 witness-mismatch DA 25.2: \"Christ was treated ... as He deserves\"\nnear.md:25 witness-spliced DA 25.2\nnear.md:25 witness-mismatch DA 25.2: \"Christ was treated … as He deserves\"\nnear.md:26 witness-mismatch DA 25.2: \"Christ was treated as He deserves\"\nnear.md:27 witness-mismatch DA 25.2: \"Christ was used as we deserve\"\nnear.md:28 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-spliced DA 25.2\nnear.md:29 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-mismatch DA 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nnear.md: 28 quotations checked, 21 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#3": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"near.md\",\n      \"checked\": 28,\n      \"problems\": [\n        {\n          \"file\": \"near.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved ... his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved … his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 9,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so the world loved\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so very loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 15,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"so loved the world [and] For God\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 16,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"[For God so loved]\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 17,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"—\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 19,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song 1:1: \\\"The song of songs, which is Solomons\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 21,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Dan 8:13: \\\"How long the vision the daily\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated ... as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated … as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 26,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 27,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used as we deserve\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 28,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#4": {
+      "out": "misattributed.md:2 verse-mismatch John 3:17: \"For God so loved the world, that he gave his only begotten Son\"\nmisattributed.md:3 verse-mismatch Rom 3:16: \"For God so loved the world, that he gave his only begotten Son\"\nmisattributed.md:4 witness-mismatch DA 25.1: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nmisattributed.md:5 witness-mismatch GC 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nmisattributed.md:6 witness-mismatch DAR 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nmisattributed.md: 5 quotations checked, 5 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#5": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"misattributed.md\",\n      \"checked\": 5,\n      \"problems\": [\n        {\n          \"file\": \"misattributed.md\",\n          \"line\": 2,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:17: \\\"For God so loved the world, that he gave his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"misattributed.md\",\n          \"line\": 3,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Rom 3:16: \\\"For God so loved the world, that he gave his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"misattributed.md\",\n          \"line\": 4,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.1: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        },\n        {\n          \"file\": \"misattributed.md\",\n          \"line\": 5,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"GC 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        },\n        {\n          \"file\": \"misattributed.md\",\n          \"line\": 6,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DAR 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#6": {
+      "out": "absent.md:2 verse-unresolved John 3:99\nabsent.md:3 verse-unresolved John 99:1\nabsent.md:4 verse-unresolved Jude 99\nabsent.md:5 verse-unresolved Hezekiah 3:16\nabsent.md:6 verse-unresolved Faith\nabsent.md:7 verse-mismatch John 3:16: \"zzqx word zzqx word zzqx word zzqx word zzqx word zzqx word zzqx word …\"\nabsent.md:8 verse-mismatch John 3:16: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀…\"\nabsent.md:9 witness-unresolved SOP XX 1.1\nabsent.md:10 witness-unresolved SOP DA 99999.1\nabsent.md:11 witness-unresolved SOP DA\nabsent.md:12 witness-unresolved SOP \nabsent.md:13 witness-unresolved PIONEER \nabsent.md:14 witness-unresolved PIONEER \nabsent.md: 13 quotations checked, 13 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#7": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"absent.md\",\n      \"checked\": 13,\n      \"problems\": [\n        {\n          \"file\": \"absent.md\",\n          \"line\": 2,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"John 3:99\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 3,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"John 99:1\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 4,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"Jude 99\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 5,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"Hezekiah 3:16\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 6,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"Faith\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"zzqx word zzqx word zzqx word zzqx word zzqx word zzqx word zzqx word …\\\"\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀…\\\"\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 9,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP XX 1.1\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 10,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP DA 99999.1\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 11,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP DA\"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 12,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP \"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 13,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"PIONEER \"\n        },\n        {\n          \"file\": \"absent.md\",\n          \"line\": 14,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"PIONEER \"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#8": {
+      "out": "shapes.md:11 verse-mismatch John 3:16: \"For God so liked\"\nshapes.md:12 witness-mismatch DA 25.2: \"Christ was used\"\nshapes.md:13 verse-mismatch John 3:16: \"For \"God\" so liked\"\nshapes.md: 3 quotations checked, 3 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#9": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"shapes.md\",\n      \"checked\": 3,\n      \"problems\": [\n        {\n          \"file\": \"shapes.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked\\\"\"\n        },\n        {\n          \"file\": \"shapes.md\",\n          \"line\": 12,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used\\\"\"\n        },\n        {\n          \"file\": \"shapes.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For \\\"God\\\" so liked\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#10": {
+      "out": "windows.md:2 verse-mismatch John 3:16: \"For God so liked\"\nwindows.md:3 verse-mismatch John 3:16: \"For God so liked\"\nwindows.md: 2 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#11": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"windows.md\",\n      \"checked\": 2,\n      \"problems\": [\n        {\n          \"file\": \"windows.md\",\n          \"line\": 2,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked\\\"\"\n        },\n        {\n          \"file\": \"windows.md\",\n          \"line\": 3,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#12": {
+      "out": "marked.md:1 verse-mismatch John 3:16: \"For God so liked\"\nmarked.md: 1 quotations checked, 1 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#13": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"marked.md\",\n      \"checked\": 1,\n      \"problems\": [\n        {\n          \"file\": \"marked.md\",\n          \"line\": 1,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#14": {
+      "out": "plain.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "documents#15": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "documents#16": {
+      "out": "empty.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "documents#17": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"empty.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "documents#18": {
+      "out": "a \"b\" é.md:1 verse-mismatch John 3:16: \"For God so liked\"\na \"b\" é.md: 1 quotations checked, 1 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#19": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"a \\\"b\\\" é.md\",\n      \"checked\": 1,\n      \"problems\": [\n        {\n          \"file\": \"a \\\"b\\\" é.md\",\n          \"line\": 1,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#20": {
+      "out": "scripture.md: 1 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "documents#21": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "documents#22": {
+      "out": "odd.md:1 witness-unresolved SOP ODD 1.1\nodd.md:2 witness-unresolved SOP Odd Rows 1.2\nodd.md:3 witness-unresolved SOP ODD\nodd.md:4 witness-unresolved SOP TWO 1.1\nodd.md: 4 quotations checked, 4 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#23": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"odd.md\",\n      \"checked\": 4,\n      \"problems\": [\n        {\n          \"file\": \"odd.md\",\n          \"line\": 1,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP ODD 1.1\"\n        },\n        {\n          \"file\": \"odd.md\",\n          \"line\": 2,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP Odd Rows 1.2\"\n        },\n        {\n          \"file\": \"odd.md\",\n          \"line\": 3,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP ODD\"\n        },\n        {\n          \"file\": \"odd.md\",\n          \"line\": 4,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP TWO 1.1\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#24": {
+      "out": "odd-fine.md:1 witness-unresolved SOP ODD 1.1\nodd-fine.md:2 witness-unresolved SOP TWO 1.1\nodd-fine.md: 2 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "documents#25": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"odd-fine.md\",\n      \"checked\": 2,\n      \"problems\": [\n        {\n          \"file\": \"odd-fine.md\",\n          \"line\": 1,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP ODD 1.1\"\n        },\n        {\n          \"file\": \"odd-fine.md\",\n          \"line\": 2,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP TWO 1.1\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "documents:home/started.log": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "files#0": {
+      "out": "plain.md: 0 quotations checked, 0 problems\nexact.md:7 verse-unresolved III John 1\nexact.md:14 witness-mismatch GCDB March 11, 1891, page 75.13: \"zzqx\"\nexact.md: 15 quotations checked, 2 problems\nnear.md:5 verse-mismatch John 3:16: \"For God so loved ... his only begotten Son\"\nnear.md:6 verse-mismatch John 3:16: \"For God so loved … his only begotten Son\"\nnear.md:8 verse-mismatch John 3:16: \"For God so liked the world\"\nnear.md:9 verse-mismatch John 3:16: \"For God so the world loved\"\nnear.md:10 verse-mismatch John 3:16: \"For God loved the world\"\nnear.md:11 verse-mismatch John 3:16: \"For God so very loved the world\"\nnear.md:15 verse-mismatch John 3:16: \"so loved the world [and] For God\"\nnear.md:16 verse-mismatch John 3:16: \"[For God so loved]\"\nnear.md:17 verse-mismatch John 3:16: \"—\"\nnear.md:19 verse-mismatch Song 1:1: \"The song of songs, which is Solomons\"\nnear.md:21 verse-mismatch Dan 8:13: \"How long the vision the daily\"\nnear.md:24 witness-spliced DA 25.2\nnear.md:24 witness-mismatch DA 25.2: \"Christ was treated ... as He deserves\"\nnear.md:25 witness-spliced DA 25.2\nnear.md:25 witness-mismatch DA 25.2: \"Christ was treated … as He deserves\"\nnear.md:26 witness-mismatch DA 25.2: \"Christ was treated as He deserves\"\nnear.md:27 witness-mismatch DA 25.2: \"Christ was used as we deserve\"\nnear.md:28 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-spliced DA 25.2\nnear.md:29 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-mismatch DA 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nnear.md: 28 quotations checked, 21 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "files#1": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    },\n    {\n      \"file\": \"exact.md\",\n      \"checked\": 15,\n      \"problems\": [\n        {\n          \"file\": \"exact.md\",\n          \"line\": 7,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"III John 1\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 14,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"GCDB March 11, 1891, page 75.13: \\\"zzqx\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"near.md\",\n      \"checked\": 28,\n      \"problems\": [\n        {\n          \"file\": \"near.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved ... his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved … his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 9,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so the world loved\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so very loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 15,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"so loved the world [and] For God\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 16,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"[For God so loved]\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 17,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"—\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 19,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song 1:1: \\\"The song of songs, which is Solomons\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 21,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Dan 8:13: \\\"How long the vision the daily\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated ... as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated … as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 26,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 27,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used as we deserve\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 28,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "files#2": {
+      "out": "plain.md: 0 quotations checked, 0 problems\nplain.md: 0 quotations checked, 0 problems\n./plain.md: 0 quotations checked, 0 problems\n../work/empty.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "files#3": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    },\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    },\n    {\n      \"file\": \"./plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    },\n    {\n      \"file\": \"../work/empty.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "files#4": {
+      "out": "scripture.md: 1 quotations checked, 0 problems\nexact.md:7 verse-unresolved III John 1\nexact.md:14 witness-mismatch GCDB March 11, 1891, page 75.13: \"zzqx\"\nexact.md: 15 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "files#5": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    },\n    {\n      \"file\": \"exact.md\",\n      \"checked\": 15,\n      \"problems\": [\n        {\n          \"file\": \"exact.md\",\n          \"line\": 7,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"III John 1\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 14,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"GCDB March 11, 1891, page 75.13: \\\"zzqx\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "files#6": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#7": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#8": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#9": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#10": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#11": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#12": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#13": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#14": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#15": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "files#16": {
+      "out": "-dash.md:1 verse-mismatch John 3:16: \"For God so liked\"\n-dash.md: 1 quotations checked, 1 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "files#17": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"-dash.md\",\n      \"checked\": 1,\n      \"problems\": [\n        {\n          \"file\": \"-dash.md\",\n          \"line\": 1,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "files#18": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "files#19": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing required argument: file\n",
+      "code": 1
+    },
+    "files#20": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing required argument: file\n",
+      "code": 1
+    },
+    "files:home/started.log": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "flags#0": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"near.md\",\n      \"checked\": 28,\n      \"problems\": [\n        {\n          \"file\": \"near.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved ... his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved … his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 9,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so the world loved\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so very loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 15,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"so loved the world [and] For God\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 16,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"[For God so loved]\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 17,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"—\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 19,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song 1:1: \\\"The song of songs, which is Solomons\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 21,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Dan 8:13: \\\"How long the vision the daily\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated ... as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated … as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 26,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 27,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used as we deserve\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 28,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#1": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"near.md\",\n      \"checked\": 28,\n      \"problems\": [\n        {\n          \"file\": \"near.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved ... his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved … his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 9,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so the world loved\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so very loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 15,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"so loved the world [and] For God\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 16,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"[For God so loved]\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 17,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"—\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 19,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song 1:1: \\\"The song of songs, which is Solomons\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 21,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Dan 8:13: \\\"How long the vision the daily\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated ... as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated … as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 26,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 27,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used as we deserve\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 28,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#2": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"near.md\",\n      \"checked\": 28,\n      \"problems\": [\n        {\n          \"file\": \"near.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved ... his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved … his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 9,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so the world loved\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so very loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 15,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"so loved the world [and] For God\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 16,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"[For God so loved]\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 17,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"—\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 19,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song 1:1: \\\"The song of songs, which is Solomons\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 21,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Dan 8:13: \\\"How long the vision the daily\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated ... as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated … as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 26,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 27,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used as we deserve\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 28,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#3": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"near.md\",\n      \"checked\": 28,\n      \"problems\": [\n        {\n          \"file\": \"near.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved ... his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so loved … his only begotten Son\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so liked the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 9,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so the world loved\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"For God so very loved the world\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 15,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"so loved the world [and] For God\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 16,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"[For God so loved]\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 17,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 3:16: \\\"—\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 19,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song 1:1: \\\"The song of songs, which is Solomons\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 21,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Dan 8:13: \\\"How long the vision the daily\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 24,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated ... as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 25,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated … as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 26,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as He deserves\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 27,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was used as we deserve\\\"\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 28,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"DA 25.2\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"DA 25.2: 40 words\"\n        },\n        {\n          \"file\": \"near.md\",\n          \"line\": 29,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"DA 25.2: \\\"Christ was treated as we deserve, that we might be treated as He deser…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#4": {
+      "out": "near.md:5 verse-mismatch John 3:16: \"For God so loved ... his only begotten Son\"\nnear.md:6 verse-mismatch John 3:16: \"For God so loved … his only begotten Son\"\nnear.md:8 verse-mismatch John 3:16: \"For God so liked the world\"\nnear.md:9 verse-mismatch John 3:16: \"For God so the world loved\"\nnear.md:10 verse-mismatch John 3:16: \"For God loved the world\"\nnear.md:11 verse-mismatch John 3:16: \"For God so very loved the world\"\nnear.md:15 verse-mismatch John 3:16: \"so loved the world [and] For God\"\nnear.md:16 verse-mismatch John 3:16: \"[For God so loved]\"\nnear.md:17 verse-mismatch John 3:16: \"—\"\nnear.md:19 verse-mismatch Song 1:1: \"The song of songs, which is Solomons\"\nnear.md:21 verse-mismatch Dan 8:13: \"How long the vision the daily\"\nnear.md:24 witness-spliced DA 25.2\nnear.md:24 witness-mismatch DA 25.2: \"Christ was treated ... as He deserves\"\nnear.md:25 witness-spliced DA 25.2\nnear.md:25 witness-mismatch DA 25.2: \"Christ was treated … as He deserves\"\nnear.md:26 witness-mismatch DA 25.2: \"Christ was treated as He deserves\"\nnear.md:27 witness-mismatch DA 25.2: \"Christ was used as we deserve\"\nnear.md:28 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-spliced DA 25.2\nnear.md:29 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-mismatch DA 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nnear.md: 28 quotations checked, 21 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#5": {
+      "out": "near.md:5 verse-mismatch John 3:16: \"For God so loved ... his only begotten Son\"\nnear.md:6 verse-mismatch John 3:16: \"For God so loved … his only begotten Son\"\nnear.md:8 verse-mismatch John 3:16: \"For God so liked the world\"\nnear.md:9 verse-mismatch John 3:16: \"For God so the world loved\"\nnear.md:10 verse-mismatch John 3:16: \"For God loved the world\"\nnear.md:11 verse-mismatch John 3:16: \"For God so very loved the world\"\nnear.md:15 verse-mismatch John 3:16: \"so loved the world [and] For God\"\nnear.md:16 verse-mismatch John 3:16: \"[For God so loved]\"\nnear.md:17 verse-mismatch John 3:16: \"—\"\nnear.md:19 verse-mismatch Song 1:1: \"The song of songs, which is Solomons\"\nnear.md:21 verse-mismatch Dan 8:13: \"How long the vision the daily\"\nnear.md:24 witness-spliced DA 25.2\nnear.md:24 witness-mismatch DA 25.2: \"Christ was treated ... as He deserves\"\nnear.md:25 witness-spliced DA 25.2\nnear.md:25 witness-mismatch DA 25.2: \"Christ was treated … as He deserves\"\nnear.md:26 witness-mismatch DA 25.2: \"Christ was treated as He deserves\"\nnear.md:27 witness-mismatch DA 25.2: \"Christ was used as we deserve\"\nnear.md:28 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-spliced DA 25.2\nnear.md:29 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-mismatch DA 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nnear.md: 28 quotations checked, 21 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#6": {
+      "out": "near.md:5 verse-mismatch John 3:16: \"For God so loved ... his only begotten Son\"\nnear.md:6 verse-mismatch John 3:16: \"For God so loved … his only begotten Son\"\nnear.md:8 verse-mismatch John 3:16: \"For God so liked the world\"\nnear.md:9 verse-mismatch John 3:16: \"For God so the world loved\"\nnear.md:10 verse-mismatch John 3:16: \"For God loved the world\"\nnear.md:11 verse-mismatch John 3:16: \"For God so very loved the world\"\nnear.md:15 verse-mismatch John 3:16: \"so loved the world [and] For God\"\nnear.md:16 verse-mismatch John 3:16: \"[For God so loved]\"\nnear.md:17 verse-mismatch John 3:16: \"—\"\nnear.md:19 verse-mismatch Song 1:1: \"The song of songs, which is Solomons\"\nnear.md:21 verse-mismatch Dan 8:13: \"How long the vision the daily\"\nnear.md:24 witness-spliced DA 25.2\nnear.md:24 witness-mismatch DA 25.2: \"Christ was treated ... as He deserves\"\nnear.md:25 witness-spliced DA 25.2\nnear.md:25 witness-mismatch DA 25.2: \"Christ was treated … as He deserves\"\nnear.md:26 witness-mismatch DA 25.2: \"Christ was treated as He deserves\"\nnear.md:27 witness-mismatch DA 25.2: \"Christ was used as we deserve\"\nnear.md:28 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-spliced DA 25.2\nnear.md:29 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-mismatch DA 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nnear.md: 28 quotations checked, 21 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#7": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"maybe\". Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags#8": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing value for flag --json. Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags#9": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags#10": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags#11": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"true\". Expected: omit the value and use --no-json by itself to set --json to false\n",
+      "code": 1
+    },
+    "flags#12": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"x\". Expected: omit the value and use --no-json=x by itself to set --json to false\n",
+      "code": 1
+    },
+    "flags#13": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#14": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#15": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#16": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#17": {
+      "out": "scripture.md: 1 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#18": {
+      "out": "scripture.md: 1 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#19": {
+      "out": "scripture.md: 1 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#20": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"maybe\". Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags#21": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing value for flag --json. Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags#22": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags#23": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags#24": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"true\". Expected: omit the value and use --no-json by itself to set --json to false\n",
+      "code": 1
+    },
+    "flags#25": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"x\". Expected: omit the value and use --no-json=x by itself to set --json to false\n",
+      "code": 1
+    },
+    "flags#26": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#27": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#28": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#29": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#30": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --bad in command manna check\n",
+      "code": 1
+    },
+    "flags#31": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --jsn in command manna check\n\n  Did you mean this?\n    --json\n",
+      "code": 1
+    },
+    "flags#32": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: --jsn in command manna check\n\n  Did you mean this?\n    --json\n  Unrecognized flag: -x in command manna check\n",
+      "code": 1
+    },
+    "flags#33": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: -x in command manna check\n  Unrecognized flag: -y in command manna check\n",
+      "code": 1
+    },
+    "flags#34": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --limt in command manna check\n",
+      "code": 1
+    },
+    "flags#35": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --b\\x07ad in command manna check\n",
+      "code": 1
+    },
+    "flags#36": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "flags#37": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "flags#38": {
+      "out": "near.md:5 verse-mismatch John 3:16: \"For God so loved ... his only begotten Son\"\nnear.md:6 verse-mismatch John 3:16: \"For God so loved … his only begotten Son\"\nnear.md:8 verse-mismatch John 3:16: \"For God so liked the world\"\nnear.md:9 verse-mismatch John 3:16: \"For God so the world loved\"\nnear.md:10 verse-mismatch John 3:16: \"For God loved the world\"\nnear.md:11 verse-mismatch John 3:16: \"For God so very loved the world\"\nnear.md:15 verse-mismatch John 3:16: \"so loved the world [and] For God\"\nnear.md:16 verse-mismatch John 3:16: \"[For God so loved]\"\nnear.md:17 verse-mismatch John 3:16: \"—\"\nnear.md:19 verse-mismatch Song 1:1: \"The song of songs, which is Solomons\"\nnear.md:21 verse-mismatch Dan 8:13: \"How long the vision the daily\"\nnear.md:24 witness-spliced DA 25.2\nnear.md:24 witness-mismatch DA 25.2: \"Christ was treated ... as He deserves\"\nnear.md:25 witness-spliced DA 25.2\nnear.md:25 witness-mismatch DA 25.2: \"Christ was treated … as He deserves\"\nnear.md:26 witness-mismatch DA 25.2: \"Christ was treated as He deserves\"\nnear.md:27 witness-mismatch DA 25.2: \"Christ was used as we deserve\"\nnear.md:28 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-spliced DA 25.2\nnear.md:29 witness-too-long DA 25.2: 40 words\nnear.md:29 witness-mismatch DA 25.2: \"Christ was treated as we deserve, that we might be treated as He deser…\"\nnear.md: 28 quotations checked, 21 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "flags#39": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --verbose in command manna check\n",
+      "code": 1
+    },
+    "flags#40": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: --verbose in command manna check\n  Unrecognized flag: --bad in command manna check\n",
+      "code": 1
+    },
+    "flags#41": {
+      "out": "DESCRIPTION\n  Verify a document's Scripture and witness quotations word for word against the corpus\n\nUSAGE\n  manna check [flags] <file...>\n\nARGUMENTS\n  file... string    Markdown documents to check\n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags#42": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "flags:home/started.log": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stores#0": {
+      "out": "plain.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#1": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#2": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "stores#3": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "stores#4": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "stores#5": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "stores#6": {
+      "out": "plain.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#7": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#8": {
+      "out": "plain.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#9": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#10": {
+      "out": "scripture.md: 1 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#11": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"scripture.md\",\n      \"checked\": 1,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#12": {
+      "out": "exact.md:7 verse-unresolved III John 1\nexact.md:11 witness-unresolved SOP DA 25.2\nexact.md:12 witness-unresolved SOP da  25.2\nexact.md:13 witness-unresolved SOP DA 25\nexact.md:14 witness-unresolved PIONEER GCDB March 11, 1891, page 75.13\nexact.md:15 witness-unresolved PIONEER DA 25.2\nexact.md:16 witness-unresolved PIONEER Smith, Bates, DA 25.2\nexact.md: 15 quotations checked, 7 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "stores#13": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"exact.md\",\n      \"checked\": 15,\n      \"problems\": [\n        {\n          \"file\": \"exact.md\",\n          \"line\": 7,\n          \"kind\": \"verse-unresolved\",\n          \"detail\": \"III John 1\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 11,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP DA 25.2\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 12,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP da  25.2\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 13,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP DA 25\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 14,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"PIONEER GCDB March 11, 1891, page 75.13\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 15,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"PIONEER DA 25.2\"\n        },\n        {\n          \"file\": \"exact.md\",\n          \"line\": 16,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"PIONEER Smith, Bates, DA 25.2\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "stores#14": {
+      "out": "plain.md: 0 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#15": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"plain.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#16": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "stores#17": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "stores#18": {
+      "out": "odd.md:1 witness-mismatch ODD 1.1: \"a b em in comment verse book\"\nodd.md:2 witness-unresolved SOP Odd Rows 1.2\nodd.md:3 witness-unresolved SOP ODD\nodd.md: 4 quotations checked, 3 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "stores#19": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"odd.md\",\n      \"checked\": 4,\n      \"problems\": [\n        {\n          \"file\": \"odd.md\",\n          \"line\": 1,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"ODD 1.1: \\\"a b em in comment verse book\\\"\"\n        },\n        {\n          \"file\": \"odd.md\",\n          \"line\": 2,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP Odd Rows 1.2\"\n        },\n        {\n          \"file\": \"odd.md\",\n          \"line\": 3,\n          \"kind\": \"witness-unresolved\",\n          \"detail\": \"SOP ODD\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "stores#20": {
+      "out": "odd-fine.md: 2 quotations checked, 0 problems\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#21": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"odd-fine.md\",\n      \"checked\": 2,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stores:home/started.log": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "drawn#0": {
+      "out": "drawn-7-1.md:7 verse-mismatch Acts 27:28: \"And sounded, and found verily twenty fathoms: and when they had gone a…\"\ndrawn-7-1.md:10 witness-mismatch TGL διαβάλλω.3: \"1. properly, to throw over or across, to send over, (τὶ διά xινος).\"\ndrawn-7-1.md: 9 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#1": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-1.md\",\n      \"checked\": 9,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-1.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Acts 27:28: \\\"And sounded, and found verily twenty fathoms: and when they had gone a…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-1.md\",\n          \"line\": 10,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TGL διαβάλλω.3: \\\"1. properly, to throw over or across, to send over, (τὶ διά xινος).\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#2": {
+      "out": "drawn-7-2.md:4 witness-mismatch HCon QREB.3: \"near Daniel 3:8 Daniel 3:26 Daniel 6:12 Daniel x:13 Daniel 7:16\"\ndrawn-7-2.md:5 verse-mismatch Joel 1:12: \"all the … the field, are withered: because joy is withered\"\ndrawn-7-2.md:8 witness-spliced HCon SHEBET.5\ndrawn-7-2.md:8 witness-too-long HCon SHEBET.5: 32 words\ndrawn-7-2.md:8 witness-mismatch HCon SHEBET.5: \"rod Exodus ... 27:32 2 Samuel 7:14 Job 9:34 Job 21:9 Psalms 2:9 Psalms…\"\ndrawn-7-2.md:10 verse-mismatch Luke 17:6: \"And the Lord said, ‹If ye had faith as a grain of mustard seed, ye mig…\"\ndrawn-7-2.md: 7 quotations checked, 6 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#3": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-2.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 4,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon QREB.3: \\\"near Daniel 3:8 Daniel 3:26 Daniel 6:12 Daniel x:13 Daniel 7:16\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Joel 1:12: \\\"all the … the field, are withered: because joy is withered\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 8,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"HCon SHEBET.5\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 8,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HCon SHEBET.5: 32 words\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon SHEBET.5: \\\"rod Exodus ... 27:32 2 Samuel 7:14 Job 9:34 Job 21:9 Psalms 2:9 Psalms…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Luke 17:6: \\\"And the Lord said, ‹If ye had faith as a grain of mustard seed, ye mig…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#4": {
+      "out": "drawn-7-3.md:4 witness-too-long HCon `EMEQ.4: 43 words\ndrawn-7-3.md:4 witness-mismatch HCon `EMEQ.4: \"1 Chronicles 11:15 1 Chronicles 14:9 1 Chronicles 14:13 2 Chronicles x…\"\ndrawn-7-3.md:6 verse-mismatch Song of Solomon 2:1: \"¶ I [am] the rose of Sharon, [and] the of the\"\ndrawn-7-3.md:7 witness-spliced NHEB — Exodus 34:3\ndrawn-7-3.md:8 witness-spliced NWAD CHEER.3\ndrawn-7-3.md:9 witness-mismatch WEB — Matthew 8:28: \"to the other side, into the country the Gergesenes, two people possess…\"\ndrawn-7-3.md: 7 quotations checked, 6 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#5": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-3.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 4,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HCon `EMEQ.4: 43 words\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 4,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon `EMEQ.4: \\\"1 Chronicles 11:15 1 Chronicles 14:9 1 Chronicles 14:13 2 Chronicles x…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song of Solomon 2:1: \\\"¶ I [am] the rose of Sharon, [and] the of the\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 7,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"NHEB — Exodus 34:3\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 8,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"NWAD CHEER.3\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"WEB — Matthew 8:28: \\\"to the other side, into the country the Gergesenes, two people possess…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#6": {
+      "out": "drawn-7-4.md:5 witness-too-long HST November 22,  1843, page 114.12: 31 words\ndrawn-7-4.md:5 witness-mismatch HST November 22,  1843, page 114.12: \"Scripture. And Luther, having deprived him of his support from Matthew…\"\ndrawn-7-4.md:6 verse-mismatch Luke 2:26: \"the Holy verily that he\"\ndrawn-7-4.md:13 witness-too-long RV1885 — Matthew 10:42: 31 words\ndrawn-7-4.md:14 witness-mismatch HCon KOR.3: \"measures 1 Kings 4:22 1 Kings 5:11 2 Chronicles 2:10 verily 2 Chronicl…\"\ndrawn-7-4.md: 10 quotations checked, 5 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#7": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-4.md\",\n      \"checked\": 10,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 5,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HST November 22,  1843, page 114.12: 31 words\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 5,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HST November 22,  1843, page 114.12: \\\"Scripture. And Luther, having deprived him of his support from Matthew…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Luke 2:26: \\\"the Holy verily that he\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 13,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"RV1885 — Matthew 10:42: 31 words\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 14,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon KOR.3: \\\"measures 1 Kings 4:22 1 Kings 5:11 2 Chronicles 2:10 verily 2 Chronicl…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#8": {
+      "out": "drawn-7-5.md:9 witness-mismatch HS 171.3: \"verily from here is not\"\ndrawn-7-5.md:10 verse-mismatch John 13:5: \"After that he poureth water into a bason, and verily began to wash the…\"\ndrawn-7-5.md: 7 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#9": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-5.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-5.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HS 171.3: \\\"verily from here is not\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-5.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 13:5: \\\"After that he poureth water into a bason, and verily began to wash the…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#10": {
+      "out": "drawn-7-6.md:8 verse-mismatch 1 Chronicles 13:5: \"So David gathered verily Israel together, from Shihor of Egypt even un…\"\ndrawn-7-6.md:13 witness-spliced OFC 112.5\ndrawn-7-6.md: 7 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#11": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-6.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-6.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"1 Chronicles 13:5: \\\"So David gathered verily Israel together, from Shihor of Egypt even un…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-6.md\",\n          \"line\": 13,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"OFC 112.5\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#12": {
+      "out": "drawn-7-7.md:10 witness-mismatch TopIndex .Scripture, Scriptures.1276: \"valuable than writings of all philosophers of verily all\"\ndrawn-7-7.md:11 verse-mismatch Psalms 145:11: \"no store has these words zzqx\"\ndrawn-7-7.md: 6 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#13": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-7.md\",\n      \"checked\": 6,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-7.md\",\n          \"line\": 10,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TopIndex .Scripture, Scriptures.1276: \\\"valuable than writings of all philosophers of verily all\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-7.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Psalms 145:11: \\\"no store has these words zzqx\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#14": {
+      "out": "drawn-7-8.md:4 verse-mismatch Lamentations 3:25: \"LORD verily [is] good unto them that wait for him, to the soul\"\ndrawn-7-8.md:5 witness-too-long Day of.13: 48 words\ndrawn-7-8.md:6 witness-mismatch 13MR 254.1: \"includes verily the whole circle of human obligations to\"\ndrawn-7-8.md: 5 quotations checked, 3 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#15": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-8.md\",\n      \"checked\": 5,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-8.md\",\n          \"line\": 4,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Lamentations 3:25: \\\"LORD verily [is] good unto them that wait for him, to the soul\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-8.md\",\n          \"line\": 5,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"Day of.13: 48 words\"\n        },\n        {\n          \"file\": \"drawn-7-8.md\",\n          \"line\": 6,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"13MR 254.1: \\\"includes verily the whole circle of human obligations to\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#16": {
+      "out": "drawn-7-9.md:3 witness-mismatch 6LtMs, Lt 88, 1889, par. 1: \"Pennsylvania, en route verily to Williamsport, [PA]. We have had most …\"\ndrawn-7-9.md:5 witness-mismatch TTI .Serpents.10: \"to eat their food mingled dust Genesis\"\ndrawn-7-9.md:7 verse-mismatch Jeremiah 46:12: \"heard of thy shame, verily\"\ndrawn-7-9.md:8 witness-mismatch LF 50.4: \"He pointed his hearers to the long of holy men condemned\"\ndrawn-7-9.md:11 witness-mismatch NWAD FIXITY.1: \"property of bodies which\"\ndrawn-7-9.md: 9 quotations checked, 5 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#17": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-9.md\",\n      \"checked\": 9,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 3,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"6LtMs, Lt 88, 1889, par. 1: \\\"Pennsylvania, en route verily to Williamsport, [PA]. We have had most …\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 5,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TTI .Serpents.10: \\\"to eat their food mingled dust Genesis\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Jeremiah 46:12: \\\"heard of thy shame, verily\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"LF 50.4: \\\"He pointed his hearers to the long of holy men condemned\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 11,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"NWAD FIXITY.1: \\\"property of bodies which\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#18": {
+      "out": "drawn-7-10.md:3 witness-too-long 365D 132.4: 31 words\ndrawn-7-10.md:6 verse-mismatch Judges 20:33: \"And all the men xf\"\ndrawn-7-10.md:7 witness-spliced HCon HUW.13\ndrawn-7-10.md:8 witness-mismatch TBI 268.2: \"which verily not their first estate and another class which have kept\"\ndrawn-7-10.md:13 verse-mismatch Acts 20:15: \"and xhe next [day] we\"\ndrawn-7-10.md: 7 quotations checked, 5 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#19": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-10.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 3,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"365D 132.4: 31 words\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Judges 20:33: \\\"And all the men xf\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 7,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"HCon HUW.13\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TBI 268.2: \\\"which verily not their first estate and another class which have kept\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Acts 20:15: \\\"and xhe next [day] we\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#20": {
+      "out": "drawn-7-11.md:7 verse-mismatch Numbers 11:35: \"[And] xhe people journeyed from Kibrothhattaavah unto Hazeroth; and ab…\"\ndrawn-7-11.md:8 witness-mismatch SITI July 30,  1885, page 455.8: \"no store has these words zzqx\"\ndrawn-7-11.md:9 witness-mismatch CFF2 575.1: \"conditional,—dependent God, and conditional upon conformity with his l…\"\ndrawn-7-11.md:11 verse-mismatch 2 Samuel 20:3: \"shut up unto verily the day of their death,\"\ndrawn-7-11.md: 8 quotations checked, 4 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#21": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-11.md\",\n      \"checked\": 8,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Numbers 11:35: \\\"[And] xhe people journeyed from Kibrothhattaavah unto Hazeroth; and ab…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"SITI July 30,  1885, page 455.8: \\\"no store has these words zzqx\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"CFF2 575.1: \\\"conditional,—dependent God, and conditional upon conformity with his l…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"2 Samuel 20:3: \\\"shut up unto verily the day of their death,\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#22": {
+      "out": "drawn-7-12.md:5 witness-spliced LP 188.1\ndrawn-7-12.md:6 witness-too-long HCon QLALAH.3: 35 words\ndrawn-7-12.md:13 verse-mismatch Genesis 9:28: \"¶ And Noah lived after the flood verily three hundred and fifty years.\"\ndrawn-7-12.md: 5 quotations checked, 3 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#23": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-12.md\",\n      \"checked\": 5,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-12.md\",\n          \"line\": 5,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"LP 188.1\"\n        },\n        {\n          \"file\": \"drawn-7-12.md\",\n          \"line\": 6,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HCon QLALAH.3: 35 words\"\n        },\n        {\n          \"file\": \"drawn-7-12.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Genesis 9:28: \\\"¶ And Noah lived after the flood verily three hundred and fifty years.\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#24": {
+      "out": "drawn-7-13.md:7 verse-mismatch Deuteronomy 16:13: \"that hast thou gathered in\"\ndrawn-7-13.md:8 witness-spliced MHBCC 602.4\ndrawn-7-13.md:8 witness-mismatch MHBCC 602.4: \"contemned. “Our … troubled to see how those that are at\"\ndrawn-7-13.md:11 witness-spliced JNN 336.2\ndrawn-7-13.md: 10 quotations checked, 4 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#25": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-13.md\",\n      \"checked\": 10,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Deuteronomy 16:13: \\\"that hast thou gathered in\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 8,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"MHBCC 602.4\"\n        },\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"MHBCC 602.4: \\\"contemned. “Our … troubled to see how those that are at\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 11,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"JNN 336.2\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#26": {
+      "out": "drawn-7-14.md:13 verse-mismatch 1 Chronicles 17:8: \"thee thou hast walked, and have cut off all thine enemies\"\ndrawn-7-14.md:14 witness-too-long HL 194.7: 41 words\ndrawn-7-14.md: 4 quotations checked, 2 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#27": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-14.md\",\n      \"checked\": 4,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-14.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"1 Chronicles 17:8: \\\"thee thou hast walked, and have cut off all thine enemies\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-14.md\",\n          \"line\": 14,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HL 194.7: 41 words\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#28": {
+      "out": "drawn-7-15.md:7 witness-mismatch KJVSD — Matthew 7:8: \"he that seeketh findeth to and him that knocketh it shall be\"\ndrawn-7-15.md: 6 quotations checked, 1 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#29": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-15.md\",\n      \"checked\": 6,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-15.md\",\n          \"line\": 7,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"KJVSD — Matthew 7:8: \\\"he that seeketh findeth to and him that knocketh it shall be\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#30": {
+      "out": "drawn-7-16.md:9 witness-mismatch CDSI, 1Kings 17:20: \"76; TCR TCR 113; TCR 139; TCR 7\"\ndrawn-7-16.md:13 witness-mismatch 24LtMs, Ms 141, 1909, par. 8: \"of caution, of holding back, verily that has deprived some cities of t…\"\ndrawn-7-16.md:14 verse-mismatch Acts 6:12: \"the people, and the elders, and the verily scribes, and came upon [him…\"\ndrawn-7-16.md: 6 quotations checked, 3 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn#31": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-16.md\",\n      \"checked\": 6,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-16.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"CDSI, 1Kings 17:20: \\\"76; TCR TCR 113; TCR 139; TCR 7\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-16.md\",\n          \"line\": 13,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"24LtMs, Ms 141, 1909, par. 8: \\\"of caution, of holding back, verily that has deprived some cities of t…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-16.md\",\n          \"line\": 14,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Acts 6:12: \\\"the people, and the elders, and the verily scribes, and came upon [him…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn:home/started.log": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "drawn together#0": {
+      "out": "drawn-7-1.md:7 verse-mismatch Acts 27:28: \"And sounded, and found verily twenty fathoms: and when they had gone a…\"\ndrawn-7-1.md:10 witness-mismatch TGL διαβάλλω.3: \"1. properly, to throw over or across, to send over, (τὶ διά xινος).\"\ndrawn-7-1.md: 9 quotations checked, 2 problems\ndrawn-7-2.md:4 witness-mismatch HCon QREB.3: \"near Daniel 3:8 Daniel 3:26 Daniel 6:12 Daniel x:13 Daniel 7:16\"\ndrawn-7-2.md:5 verse-mismatch Joel 1:12: \"all the … the field, are withered: because joy is withered\"\ndrawn-7-2.md:8 witness-spliced HCon SHEBET.5\ndrawn-7-2.md:8 witness-too-long HCon SHEBET.5: 32 words\ndrawn-7-2.md:8 witness-mismatch HCon SHEBET.5: \"rod Exodus ... 27:32 2 Samuel 7:14 Job 9:34 Job 21:9 Psalms 2:9 Psalms…\"\ndrawn-7-2.md:10 verse-mismatch Luke 17:6: \"And the Lord said, ‹If ye had faith as a grain of mustard seed, ye mig…\"\ndrawn-7-2.md: 7 quotations checked, 6 problems\ndrawn-7-3.md:4 witness-too-long HCon `EMEQ.4: 43 words\ndrawn-7-3.md:4 witness-mismatch HCon `EMEQ.4: \"1 Chronicles 11:15 1 Chronicles 14:9 1 Chronicles 14:13 2 Chronicles x…\"\ndrawn-7-3.md:6 verse-mismatch Song of Solomon 2:1: \"¶ I [am] the rose of Sharon, [and] the of the\"\ndrawn-7-3.md:7 witness-spliced NHEB — Exodus 34:3\ndrawn-7-3.md:8 witness-spliced NWAD CHEER.3\ndrawn-7-3.md:9 witness-mismatch WEB — Matthew 8:28: \"to the other side, into the country the Gergesenes, two people possess…\"\ndrawn-7-3.md: 7 quotations checked, 6 problems\ndrawn-7-4.md:5 witness-too-long HST November 22,  1843, page 114.12: 31 words\ndrawn-7-4.md:5 witness-mismatch HST November 22,  1843, page 114.12: \"Scripture. And Luther, having deprived him of his support from Matthew…\"\ndrawn-7-4.md:6 verse-mismatch Luke 2:26: \"the Holy verily that he\"\ndrawn-7-4.md:13 witness-too-long RV1885 — Matthew 10:42: 31 words\ndrawn-7-4.md:14 witness-mismatch HCon KOR.3: \"measures 1 Kings 4:22 1 Kings 5:11 2 Chronicles 2:10 verily 2 Chronicl…\"\ndrawn-7-4.md: 10 quotations checked, 5 problems\ndrawn-7-5.md:9 witness-mismatch HS 171.3: \"verily from here is not\"\ndrawn-7-5.md:10 verse-mismatch John 13:5: \"After that he poureth water into a bason, and verily began to wash the…\"\ndrawn-7-5.md: 7 quotations checked, 2 problems\ndrawn-7-6.md:8 verse-mismatch 1 Chronicles 13:5: \"So David gathered verily Israel together, from Shihor of Egypt even un…\"\ndrawn-7-6.md:13 witness-spliced OFC 112.5\ndrawn-7-6.md: 7 quotations checked, 2 problems\ndrawn-7-7.md:10 witness-mismatch TopIndex .Scripture, Scriptures.1276: \"valuable than writings of all philosophers of verily all\"\ndrawn-7-7.md:11 verse-mismatch Psalms 145:11: \"no store has these words zzqx\"\ndrawn-7-7.md: 6 quotations checked, 2 problems\ndrawn-7-8.md:4 verse-mismatch Lamentations 3:25: \"LORD verily [is] good unto them that wait for him, to the soul\"\ndrawn-7-8.md:5 witness-too-long Day of.13: 48 words\ndrawn-7-8.md:6 witness-mismatch 13MR 254.1: \"includes verily the whole circle of human obligations to\"\ndrawn-7-8.md: 5 quotations checked, 3 problems\ndrawn-7-9.md:3 witness-mismatch 6LtMs, Lt 88, 1889, par. 1: \"Pennsylvania, en route verily to Williamsport, [PA]. We have had most …\"\ndrawn-7-9.md:5 witness-mismatch TTI .Serpents.10: \"to eat their food mingled dust Genesis\"\ndrawn-7-9.md:7 verse-mismatch Jeremiah 46:12: \"heard of thy shame, verily\"\ndrawn-7-9.md:8 witness-mismatch LF 50.4: \"He pointed his hearers to the long of holy men condemned\"\ndrawn-7-9.md:11 witness-mismatch NWAD FIXITY.1: \"property of bodies which\"\ndrawn-7-9.md: 9 quotations checked, 5 problems\ndrawn-7-10.md:3 witness-too-long 365D 132.4: 31 words\ndrawn-7-10.md:6 verse-mismatch Judges 20:33: \"And all the men xf\"\ndrawn-7-10.md:7 witness-spliced HCon HUW.13\ndrawn-7-10.md:8 witness-mismatch TBI 268.2: \"which verily not their first estate and another class which have kept\"\ndrawn-7-10.md:13 verse-mismatch Acts 20:15: \"and xhe next [day] we\"\ndrawn-7-10.md: 7 quotations checked, 5 problems\ndrawn-7-11.md:7 verse-mismatch Numbers 11:35: \"[And] xhe people journeyed from Kibrothhattaavah unto Hazeroth; and ab…\"\ndrawn-7-11.md:8 witness-mismatch SITI July 30,  1885, page 455.8: \"no store has these words zzqx\"\ndrawn-7-11.md:9 witness-mismatch CFF2 575.1: \"conditional,—dependent God, and conditional upon conformity with his l…\"\ndrawn-7-11.md:11 verse-mismatch 2 Samuel 20:3: \"shut up unto verily the day of their death,\"\ndrawn-7-11.md: 8 quotations checked, 4 problems\ndrawn-7-12.md:5 witness-spliced LP 188.1\ndrawn-7-12.md:6 witness-too-long HCon QLALAH.3: 35 words\ndrawn-7-12.md:13 verse-mismatch Genesis 9:28: \"¶ And Noah lived after the flood verily three hundred and fifty years.\"\ndrawn-7-12.md: 5 quotations checked, 3 problems\ndrawn-7-13.md:7 verse-mismatch Deuteronomy 16:13: \"that hast thou gathered in\"\ndrawn-7-13.md:8 witness-spliced MHBCC 602.4\ndrawn-7-13.md:8 witness-mismatch MHBCC 602.4: \"contemned. “Our … troubled to see how those that are at\"\ndrawn-7-13.md:11 witness-spliced JNN 336.2\ndrawn-7-13.md: 10 quotations checked, 4 problems\ndrawn-7-14.md:13 verse-mismatch 1 Chronicles 17:8: \"thee thou hast walked, and have cut off all thine enemies\"\ndrawn-7-14.md:14 witness-too-long HL 194.7: 41 words\ndrawn-7-14.md: 4 quotations checked, 2 problems\ndrawn-7-15.md:7 witness-mismatch KJVSD — Matthew 7:8: \"he that seeketh findeth to and him that knocketh it shall be\"\ndrawn-7-15.md: 6 quotations checked, 1 problems\ndrawn-7-16.md:9 witness-mismatch CDSI, 1Kings 17:20: \"76; TCR TCR 113; TCR 139; TCR 7\"\ndrawn-7-16.md:13 witness-mismatch 24LtMs, Ms 141, 1909, par. 8: \"of caution, of holding back, verily that has deprived some cities of t…\"\ndrawn-7-16.md:14 verse-mismatch Acts 6:12: \"the people, and the elders, and the verily scribes, and came upon [him…\"\ndrawn-7-16.md: 6 quotations checked, 3 problems\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn together#1": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"drawn-7-1.md\",\n      \"checked\": 9,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-1.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Acts 27:28: \\\"And sounded, and found verily twenty fathoms: and when they had gone a…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-1.md\",\n          \"line\": 10,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TGL διαβάλλω.3: \\\"1. properly, to throw over or across, to send over, (τὶ διά xινος).\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-2.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 4,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon QREB.3: \\\"near Daniel 3:8 Daniel 3:26 Daniel 6:12 Daniel x:13 Daniel 7:16\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 5,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Joel 1:12: \\\"all the … the field, are withered: because joy is withered\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 8,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"HCon SHEBET.5\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 8,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HCon SHEBET.5: 32 words\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon SHEBET.5: \\\"rod Exodus ... 27:32 2 Samuel 7:14 Job 9:34 Job 21:9 Psalms 2:9 Psalms…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-2.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Luke 17:6: \\\"And the Lord said, ‹If ye had faith as a grain of mustard seed, ye mig…\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-3.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 4,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HCon `EMEQ.4: 43 words\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 4,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon `EMEQ.4: \\\"1 Chronicles 11:15 1 Chronicles 14:9 1 Chronicles 14:13 2 Chronicles x…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Song of Solomon 2:1: \\\"¶ I [am] the rose of Sharon, [and] the of the\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 7,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"NHEB — Exodus 34:3\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 8,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"NWAD CHEER.3\"\n        },\n        {\n          \"file\": \"drawn-7-3.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"WEB — Matthew 8:28: \\\"to the other side, into the country the Gergesenes, two people possess…\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-4.md\",\n      \"checked\": 10,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 5,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HST November 22,  1843, page 114.12: 31 words\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 5,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HST November 22,  1843, page 114.12: \\\"Scripture. And Luther, having deprived him of his support from Matthew…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Luke 2:26: \\\"the Holy verily that he\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 13,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"RV1885 — Matthew 10:42: 31 words\"\n        },\n        {\n          \"file\": \"drawn-7-4.md\",\n          \"line\": 14,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HCon KOR.3: \\\"measures 1 Kings 4:22 1 Kings 5:11 2 Chronicles 2:10 verily 2 Chronicl…\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-5.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-5.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"HS 171.3: \\\"verily from here is not\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-5.md\",\n          \"line\": 10,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"John 13:5: \\\"After that he poureth water into a bason, and verily began to wash the…\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-6.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-6.md\",\n          \"line\": 8,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"1 Chronicles 13:5: \\\"So David gathered verily Israel together, from Shihor of Egypt even un…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-6.md\",\n          \"line\": 13,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"OFC 112.5\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-7.md\",\n      \"checked\": 6,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-7.md\",\n          \"line\": 10,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TopIndex .Scripture, Scriptures.1276: \\\"valuable than writings of all philosophers of verily all\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-7.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Psalms 145:11: \\\"no store has these words zzqx\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-8.md\",\n      \"checked\": 5,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-8.md\",\n          \"line\": 4,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Lamentations 3:25: \\\"LORD verily [is] good unto them that wait for him, to the soul\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-8.md\",\n          \"line\": 5,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"Day of.13: 48 words\"\n        },\n        {\n          \"file\": \"drawn-7-8.md\",\n          \"line\": 6,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"13MR 254.1: \\\"includes verily the whole circle of human obligations to\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-9.md\",\n      \"checked\": 9,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 3,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"6LtMs, Lt 88, 1889, par. 1: \\\"Pennsylvania, en route verily to Williamsport, [PA]. We have had most …\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 5,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TTI .Serpents.10: \\\"to eat their food mingled dust Genesis\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Jeremiah 46:12: \\\"heard of thy shame, verily\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"LF 50.4: \\\"He pointed his hearers to the long of holy men condemned\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-9.md\",\n          \"line\": 11,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"NWAD FIXITY.1: \\\"property of bodies which\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-10.md\",\n      \"checked\": 7,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 3,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"365D 132.4: 31 words\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 6,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Judges 20:33: \\\"And all the men xf\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 7,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"HCon HUW.13\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"TBI 268.2: \\\"which verily not their first estate and another class which have kept\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-10.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Acts 20:15: \\\"and xhe next [day] we\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-11.md\",\n      \"checked\": 8,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Numbers 11:35: \\\"[And] xhe people journeyed from Kibrothhattaavah unto Hazeroth; and ab…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"SITI July 30,  1885, page 455.8: \\\"no store has these words zzqx\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"CFF2 575.1: \\\"conditional,—dependent God, and conditional upon conformity with his l…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-11.md\",\n          \"line\": 11,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"2 Samuel 20:3: \\\"shut up unto verily the day of their death,\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-12.md\",\n      \"checked\": 5,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-12.md\",\n          \"line\": 5,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"LP 188.1\"\n        },\n        {\n          \"file\": \"drawn-7-12.md\",\n          \"line\": 6,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HCon QLALAH.3: 35 words\"\n        },\n        {\n          \"file\": \"drawn-7-12.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Genesis 9:28: \\\"¶ And Noah lived after the flood verily three hundred and fifty years.\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-13.md\",\n      \"checked\": 10,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 7,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Deuteronomy 16:13: \\\"that hast thou gathered in\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 8,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"MHBCC 602.4\"\n        },\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 8,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"MHBCC 602.4: \\\"contemned. “Our … troubled to see how those that are at\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-13.md\",\n          \"line\": 11,\n          \"kind\": \"witness-spliced\",\n          \"detail\": \"JNN 336.2\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-14.md\",\n      \"checked\": 4,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-14.md\",\n          \"line\": 13,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"1 Chronicles 17:8: \\\"thee thou hast walked, and have cut off all thine enemies\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-14.md\",\n          \"line\": 14,\n          \"kind\": \"witness-too-long\",\n          \"detail\": \"HL 194.7: 41 words\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-15.md\",\n      \"checked\": 6,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-15.md\",\n          \"line\": 7,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"KJVSD — Matthew 7:8: \\\"he that seeketh findeth to and him that knocketh it shall be\\\"\"\n        }\n      ]\n    },\n    {\n      \"file\": \"drawn-7-16.md\",\n      \"checked\": 6,\n      \"problems\": [\n        {\n          \"file\": \"drawn-7-16.md\",\n          \"line\": 9,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"CDSI, 1Kings 17:20: \\\"76; TCR TCR 113; TCR 139; TCR 7\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-16.md\",\n          \"line\": 13,\n          \"kind\": \"witness-mismatch\",\n          \"detail\": \"24LtMs, Ms 141, 1909, par. 8: \\\"of caution, of holding back, verily that has deprived some cities of t…\\\"\"\n        },\n        {\n          \"file\": \"drawn-7-16.md\",\n          \"line\": 14,\n          \"kind\": \"verse-mismatch\",\n          \"detail\": \"Acts 6:12: \\\"the people, and the elders, and the verily scribes, and came upon [him…\\\"\"\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 1
+    },
+    "drawn together:home/started.log": {
+      "out": "",
+      "err": "",
+      "code": 0
+    }
+  }
+}

@@ -1,0 +1,89 @@
+import exec
+import manna/javascript
+import os
+import strings
+
+// AppleScript runs a script and gives what it prints.
+type AppleScript {
+	Run(script string) string fails Refused,
+}
+
+// Refused is a script that did not run to its end, or that Notes answered with
+// an error.
+type Refused { Reason string }
+
+let createScript = embedded[string]("create.applescript")
+let createInFolderScript = embedded[string]("create-in-folder.applescript")
+let updateScript = embedded[string]("update.applescript")
+let moveScript = embedded[string]("move.applescript")
+let listScript = embedded[string]("list.applescript")
+let deleteScript = embedded[string]("delete.applescript")
+let findScript = embedded[string]("find.applescript")
+
+type slot { Name string, Text string }
+
+// filled is a script with a text in each of its slots, `{name}`, once.
+func filled(script string, slots []slot) string {
+	let mut out = strings.NewBuilder()
+	let mut rest = script
+	for true {
+		let open = strings.Index(rest, "\"{")
+		if open < 0 { break }
+		let close = strings.Index(rest, "}\"")
+		let name = strings.Slice(rest, open+2, close)
+		out.WriteString(strings.Slice(rest, 0, open+1))
+		for each in slots { if each.Name == name { out.WriteString(each.Text) } }
+		rest = strings.Slice(rest, close+1, len(rest))
+	}
+	out.WriteString(rest)
+	out.String()
+}
+
+// quoted is a text inside AppleScript's quotation marks.
+func quoted(text string) string { marked(strings.ReplaceAll(text, "\\", "\\\\")) }
+
+// marked escapes the quotation marks alone, as the original does for the title
+// that it looks a note up by.
+func marked(text string) string { strings.ReplaceAll(text, "\"", "\\\"") }
+
+func creating(title string, body string, folder Option[string]) string {
+	let slots = []slot{slot{Name: "title", Text: quoted(title)}, slot{Name: "body", Text: quoted(body)}}
+	match folder {
+	case Some as named:
+		filled(createInFolderScript, slots.Append(slot{Name: "folder", Text: quoted(named.Value)}))
+	case None:
+		filled(createScript, slots)
+	}
+}
+
+func updating(note string, title string, body string) string { filled(updateScript, []slot{slot{Name: "note", Text: quoted(note)}, slot{Name: "title", Text: quoted(title)}, slot{Name: "body", Text: quoted(body)}}) }
+
+func moving(note string, folder string) string { filled(moveScript, []slot{slot{Name: "note", Text: quoted(note)}, slot{Name: "folder", Text: quoted(folder)}}) }
+
+func deleting(note string) string { filled(deleteScript, []slot{slot{Name: "note", Text: note}}) }
+
+func finding(title string, folder string) string { filled(findScript, []slot{slot{Name: "title", Text: marked(title)}, slot{Name: "folder", Text: marked(folder)}}) }
+
+// Osascript is this Mac's `osascript`, found on the PATH.
+type Osascript { programs exec.Host, process os.Host } implements AppleScript
+
+func NewOsascript() Osascript needs os.Ambient { Osascript{programs: exec.NewHost(), process: os.NewHost()} }
+
+// Run fails when osascript ends with another status than 0. The original takes
+// that for a script that printed nothing.
+func Run(o Osascript, script string) string fails Refused {
+	let result = o.programs.Run(exec.New("osascript", []string{"-e", script}).WithEnvFrom(o.process.Environ())) catch {
+	case exec.NotFound:
+		return Refused{Reason: "osascript is not on the PATH (Apple Notes needs macOS)"}
+	case exec.Denied:
+		return Refused{Reason: "osascript may not be run"}
+	case exec.Failed as e:
+		return Refused{Reason: "osascript did not start: " + e.Reason}
+	}
+	try answered(result)
+}
+
+func answered(result exec.Result) string fails Refused {
+	if result.Status != 0 { return Refused{Reason: "osascript ended with status \(result.Status): " + javascript.Trim(result.Stderr)} }
+	javascript.Decoded(result.Stdout)
+}

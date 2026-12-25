@@ -1,0 +1,146 @@
+import manna/javascript
+import slices
+import strings
+
+// Section is one part of a document that becomes a note of its own. Slug names
+// it in the file's data from one export to the next.
+type Section { Slug string, Title string, Markdown string }
+
+// Sections is a document in parts, and the title that names their folder.
+type Sections { Title string, Parts []Section }
+
+type opened { Title string, Lines []string }
+
+// Split parts a document at each `##` heading. What stands before the first is
+// an overview, `# Title` names the folder, and a `# Part` heading is put before
+// the numbered titles that follow it. A document with no `##` is one part.
+func Split(content string) Sections {
+	let mut folder = "Untitled"
+	let mut part = ""
+	let mut out = []Section{}
+	let mut before = []string{}
+	let mut now Option[opened] = None
+	for line in strings.Split(content, "\n") {
+		let mark = headingMark(line)
+		if mark == 1 && now == None && folder == "Untitled" {
+			folder = headingText(line)
+			continue
+		}
+		if mark == 2 {
+			match now {
+			case Some as section:
+				out = out.Append(sectionOf(section.Value))
+			case None:
+				let preface = joined(before)
+				if preface != "" { out = out.Append(Section{Slug: "overview", Title: "Overview", Markdown: preface}) }
+				before = []string{}
+			}
+			now = Some[opened]{Value: opened{Title: sectionTitle(headingText(line), part), Lines: []string{line}}}
+			continue
+		}
+		if partHeading(line) {
+			part = shortPart(headingText(line))
+			continue
+		}
+		match now {
+		case Some as section:
+			now = Some[opened]{Value: opened{..section.Value, Lines: section.Value.Lines.Append(line)}}
+		case None:
+			before = before.Append(line)
+		}
+	}
+	match now {
+	case Some as section:
+		out = out.Append(sectionOf(section.Value))
+	case None:
+	}
+	if len(out) == 0 {
+		let preface = joined(before)
+		out = out.Append(Section{Slug: "overview", Title: folder, Markdown: if preface == "" { javascript.Trim(content) } else { preface }})
+	}
+	Sections{Title: folder, Parts: out}
+}
+
+func joined(lines []string) string { javascript.Trim(strings.Join(lines, "\n")) }
+
+func sectionOf(section opened) Section { Section{Slug: slug(section.Title), Title: section.Title, Markdown: joined(section.Lines)} }
+
+func sectionTitle(text string, part string) string {
+	let mut digits = 0
+	for digits < len(text) && text[digits] >= '0' && text[digits] <= '9' { digits += 1 }
+	if part != "" && digits > 0 && digits < len(text) && text[digits] == '.' { part + " — " + text } else { text }
+}
+
+// headingMark is the number of `#`s that open a line, when white space and
+// then a word follow them on it, else 0.
+func headingMark(line string) int {
+	let bare = strings.TrimLeft(line, "#")
+	let text = strings.TrimFunc(bare, javascript.Space)
+	if text == "" || !javascript.Space(javascript.Runes(bare)[0]) { 0 } else { len(line) - len(bare) }
+}
+
+// partHeading reports whether a line is `# Part`, the word whole, in any case.
+func partHeading(line string) bool {
+	if !strings.HasPrefix(line, "#") || strings.HasPrefix(line, "##") { return false }
+	let text = javascript.Trim(strings.Slice(line, 1, len(line)))
+	let spaced = javascript.Space(javascript.Runes(strings.Slice(line, 1, len(line)) + "x")[0])
+	spaced && len(text) >= 4 && strings.ToLower(strings.Slice(text, 0, 4)) == "part" && (len(text) == 4 || !wordly(text[4]))
+}
+
+// wordly reports whether c is a letter, a digit or a `_` to a regular
+// expression.
+func wordly(c byte) bool { c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' }
+
+// headingText is a heading without the one to six `#`s that open it and those
+// that close it.
+func headingText(line string) string {
+	let bare = strings.TrimLeft(line, "#")
+	let marks = len(line) - len(bare)
+	let mut text = line
+	if marks >= 1 && marks <= 6 && bare != "" && javascript.Space(javascript.Runes(bare)[0]) { text = javascript.Trim(bare) }
+	let end = trimmedRight(text)
+	let unmarked = strings.TrimRight(end, "#")
+	let cut = trimmedRight(unmarked)
+	javascript.Trim(if len(cut) < len(unmarked) { cut } else { end })
+}
+
+func trimmedRight(text string) string { strings.TrimPrefix(javascript.Trim("x"+text), "x") }
+
+// shortPart is a part's label: "Part I" of "Part I — The Method".
+func shortPart(text string) string {
+	let runes = javascript.Runes(text)
+	let letters = javascript.Letters(text)
+	if len(text) < 6 || strings.ToLower(strings.Slice(text, 0, 4)) != "part" { return text }
+	let number = spaceEnd(runes, 4)
+	let mut end = number
+	for end < len(runes) && len(letters[end]) == 1 && letters[end] != "_" && wordly(letters[end][0]) { end += 1 }
+	if number == 4 || end == number || end < len(runes) && letters[end] == "_" { return text }
+	strings.Join(letters[0:end], "")
+}
+
+// slug is a title in small ASCII letters, digits and single dashes, of 60 at
+// most.
+func slug(title string) string {
+	let mut out = ""
+	for r in javascript.Lower(title) {
+		if slices.Contains([]rune{'*', '_', '`', '#', '>'}, r) { continue }
+		let plain = r >= 'a' && r <= 'z' || r >= '0' && r <= '9'
+		if plain { out += javascript.OfRune(r) } else if out != "" && !strings.HasSuffix(out, "-") { out += "-" }
+	}
+	let cut = strings.TrimRight(if len(out) > 60 { strings.Slice(out, 0, 60) } else { out }, "-")
+	if cut == "" { "section" } else { cut }
+}
+
+// Promoted is a section as a note of its own: its title as the one heading.
+func Promoted(section Section) string {
+	let text = section.Markdown
+	let mut body = text
+	let runes = javascript.Runes(text)
+	if strings.HasPrefix(text, "##") && len(runes) > 2 && javascript.Space(runes[2]) {
+		let letters = javascript.Letters(text)
+		let mut end = spaceEnd(runes, 2)
+		for end < len(runes) && !breaks(runes[end]) { end += 1 }
+		body = strings.Join(letters[end:len(letters)], "")
+	}
+	javascript.Trim("# " + section.Title + "\n\n" + javascript.Trim(body))
+}

@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "a-redirect-may-leave-the-origin",
+      "file": "manifest.ergo",
+      "from": " || strings.ToLower(u.Hostname()) != origin",
+      "to": "",
+      "killers": ["ReadIsTheReference"]
+    },
+    {
+      "name": "one-redirect-more",
+      "file": "manifest.ergo",
+      "from": "let mostRedirects = 3",
+      "to": "let mostRedirects = 4",
+      "killers": ["ReadIsTheReference"]
+    },
+    {
+      "name": "another-artifact-may-be-broken",
+      "file": "manifest.ergo",
+      "from": "[]string{\"bible\", \"topics\", \"vectors\", \"webster\"}",
+      "to": "[]string{\"topics\"}",
+      "killers": ["ReadIsTheReference"]
+    },
+    {
+      "name": "the-installed-release-is-offered",
+      "file": "content.ergo",
+      "from": "entry.Generation <= g.Value",
+      "to": "entry.Generation < g.Value",
+      "killers": ["ANewerReleaseIsOffered", "ReadIsTheReference"]
+    },
+    {
+      "name": "a-newer-schema-is-offered",
+      "file": "content.ergo",
+      "from": "\t\t\tif entry.Value.SchemaMajor > floor.SchemaMajor { return Refused{Available: entry.Value} }\n",
+      "to": "",
+      "killers": ["ReadIsTheReference"]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+// AVerbsStemsAreShorter: a King James verb is never its own stem, and a stem
+// has two letters or more.
+law AVerbsStemsAreShorter(word string, est bool) {
+	let key = word + (if est { "est" } else { "eth" })
+	for stem in stems(key) {
+		if len(stem) >= len(key) || len(stem) < 2 { return false }
+	}
+	true
+}
+
+test StemsUndoTheEnding {
+	assert stems("loveth") == []string{"love", "lov"}
+	assert stems("runnest") == []string{"runne", "runn", "run"}
+	assert stems("seeth") == []string{"see", "se"}
+	assert stems("beth") == []string{"be"}
+	assert stems("eth") == []string{}
+	assert stems("grace") == []string{}
+}
+
+test TheAuditedListNamesForms {
+	assert aliasOf("closest") == overrides{Key: "close"}
+	assert aliasOf("doth") == formOf{Key: "do"}
+	assert aliasOf("nazareth") == noForm
+	assert aliasOf("naz") == unknown
+	assert aliasOf("doth do") == unknown
+	assert aliasOf("") == unknown
+}

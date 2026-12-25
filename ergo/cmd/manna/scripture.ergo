@@ -1,0 +1,65 @@
+import io
+import manna/bible
+import manna/bible/query
+import manna/bible/sqlite
+import manna/command
+import os
+
+// asked is what a command that takes words was asked. With no words it prints
+// usage, for help the help text, and for wrong flags that text and a refusal:
+// the line is answered, and there is no Ask. The original answers what only it does, and any help text
+// that it would colour.
+func asked(name string, usage string, call command.Call) Option[query.Ask] fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match query.Read(name, call.Verbose, call.Args) {
+	case query.Ask as ask:
+		if ask.Words == "" {
+			io.NewHost().Print(usage)
+			return None
+		}
+		Some[query.Ask]{Value: ask}
+	case query.Help:
+		if coloured() { try command.Original.Answer(call.Line) }
+		io.NewHost().Print(query.HelpText(name))
+		None
+	case query.Refused as refused:
+		if coloured() { try command.Original.Answer(call.Line) }
+		io.NewHost().Print(query.HelpText(name))
+		io.NewErrors().Eprint(refused.Message)
+		return os.Exit{Code: 1, Message: ""}
+	case query.Theirs:
+		try command.Original.Answer(call.Line)
+		None
+	}
+}
+
+func coloured() bool needs os.Ambient { io.NewHost().IsTerminal() || variable("FORCE_COLOR") != "" }
+
+// openBible opens the Bible store that BIBLE_DB_PATH names, or the installed
+// one.
+func openBible() sqlite.Store fails os.Exit needs os.Ambient | go.Foreign {
+	sqlite.Open(try storeAt("BIBLE_DB_PATH", "bible.db")) catch {
+	case bible.Unavailable as e:
+		return unavailable(e)
+	}
+}
+
+func unavailable(e bible.Unavailable) os.Exit {
+	os.Exit{Code: 1, Message: "manna: the Bible store cannot answer (`manna init` installs it): " + e.Reason}
+}
+
+func home() string needs os.Ambient {
+	for name in []string{"HOME", "USERPROFILE"} {
+		if variable(name) != "" { return variable(name) }
+	}
+	"."
+}
+
+// variable is an environment variable's value, and "" when it is not set.
+func variable(name string) string needs os.Ambient {
+	match os.NewHost().Getenv(name) {
+	case Some as v:
+		v.Value
+	case None:
+		""
+	}
+}

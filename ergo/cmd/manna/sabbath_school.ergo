@@ -1,0 +1,79 @@
+import exec
+import fs
+import io
+import manna/arguments
+import manna/command
+import manna/frontmatter
+import manna/notes
+import manna/sabbathschool
+import manna/sabbathschool/web
+import os
+import signal
+import time
+
+// `manna sabbath-school`.
+let sabbathSchoolCommand = command.Command{Words: []string{"sabbath-school"}, Answer: command.Ported{Run: runSabbathSchool}}
+
+// sabbathSchoolForm is the command's form in the year that now is in.
+func sabbathSchoolForm(now time.Civil) arguments.Form {
+	let quarter = []arguments.Flag{
+		arguments.Flag{Name: "year", Kind: arguments.Short{Letter: "y", Kind: arguments.Within{Least: None, Most: Some[int]{Value: now.Year}}}, About: ""},
+		arguments.Flag{Name: "quarter", Kind: arguments.Short{Letter: "q", Kind: arguments.Within{Least: Some[int]{Value: 1}, Most: Some[int]{Value: 4}}}, About: ""},
+		arguments.Flag{Name: "week", Kind: arguments.Short{Letter: "w", Kind: arguments.Within{Least: Some[int]{Value: 1}, Most: Some[int]{Value: 13}}}, About: ""},
+	}
+	arguments.Form{Name: "sabbath-school", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
+		acting("fetch", quarter.Append(arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output JSON with paths and metadata instead of human-readable status"})),
+		acting("export", quarter),
+		acting("sync", []arguments.Flag{someFiles}),
+		acting("delete", []arguments.Flag{someFiles}),
+	}}
+}
+
+func runSabbathSchool(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let now = time.NewHost().Now().Calendar()
+	let form = sabbathSchoolForm(now)
+	let use = match try read(form, call.Args, call) {
+	case Some as asked:
+		asked.Value
+	case None:
+		return
+	}
+	if len(use.Path) == 1 {
+		try printHelp(arguments.HelpText(form, use.Path), call)
+		return
+	}
+	let values = use.Values
+	let folder = (try cliRoot()) + "/outputs/sabbath-school"
+	let shelf = notes.Shelf{Folder: "sabbath school", Name: "Sabbath School", Order: notes.Latest}
+	let kept = sabbathschool.NewFolder(fs.NewHost())
+	match use.Path[1] {
+	case "fetch":
+		try fetchQuarter(askedQuarter(values, now), folder, values.On("json"), kept)
+	case "export":
+		try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | os.Ambient | go.Foreign {
+			with context { sabbathschool.Kept: kept } { try sabbathschool.Export(askedQuarter(values, now), folder) }
+		})
+	case "sync":
+		try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout { try notes.Sync(shelf, values.Texts("files")) })
+	case _:
+		try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout { try notes.DeleteNotes(values.Texts("files")) })
+	}
+}
+
+// askedQuarter is the quarter that a line names, else the one that now is in.
+func askedQuarter(values arguments.Values, now time.Civil) sabbathschool.Quarter {
+	sabbathschool.Quarter{Year: values.Number("year").GetOr(now.Year), Quarter: values.Number("quarter").GetOr(sabbathschool.QuarterOf(time.MonthNumber(now.Month))), Week: values.Number("week")}
+}
+
+func fetchQuarter(asked sabbathschool.Quarter, folder string, json bool, kept sabbathschool.Folder) fails os.Exit needs os.Ambient | go.Foreign {
+	with context { sabbathschool.Site: web.Host{Programs: exec.NewHost(), Environment: os.NewHost().Environ()}, sabbathschool.Kept: kept, io.Stdout: io.NewHost() } {
+		sabbathschool.Fetch(asked, folder, json) catch {
+		case sabbathschool.Unreachable as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Address + ": " + e.Reason}
+		case sabbathschool.NoWeeks as e:
+			return os.Exit{Code: 1, Message: "manna: the Lesson Book has no PDFs for Q\(e.Quarter) \(e.Year)"}
+		case notes.Lost as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+		}
+	}
+}

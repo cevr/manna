@@ -1,0 +1,121 @@
+import manna/tagsoup
+import slices
+import strings
+
+// foreign tells whether the innermost element is SVG's or MathML's and holds no HTML.
+func foreign(b builder) bool {
+	if len(b.open) == 0 { return false }
+	let n = b.nodes[b.current()]
+	n.Space != InHTML && !holdsHTML(n) && !holdsText(n)
+}
+
+func holdsText(n node) bool { n.Space == InMathML && mathText(n.Name) }
+
+// holdsHTML tells whether an element of SVG or MathML holds HTML.
+func holdsHTML(n node) bool {
+	match n.Space {
+	case InSVG:
+		svgPoint(n.Name)
+	case InMathML:
+		if n.Name != "annotation-xml" { return false }
+		match tagsoup.Attribute(n.Attrs, "encoding") {
+		case Some as encoding:
+			let kind = strings.ToLower(encoding.Value)
+			kind == "text/html" || kind == "application/xhtml+xml"
+		case None:
+			false
+		}
+	case InHTML:
+		false
+	}
+}
+
+func startsForeign(b builder, name string) bool {
+	if len(b.open) == 0 { return false }
+	let n = b.nodes[b.current()]
+	if n.Space == InHTML || name == "svg" && n.Space == InMathML && n.Name == "annotation-xml" { return false }
+	b.foreign() || (name == "mglyph" || name == "malignmark") && !holdsHTML(n)
+}
+
+func foreignText(b mut builder, text string) {
+	b.insertText(zerosShown(text))
+	if afterSpace(withoutZeros(text)) != "" { b.framesOk = false }
+}
+
+// zerosShown is a text with U+FFFD for each run of U+0000.
+func zerosShown(text string) string {
+	if strings.IndexByte(text, 0) < 0 { return text }
+	let mut out = strings.NewBuilder()
+	for i in 0..len(text) {
+		if text[i] != 0 { out.WriteString(strings.Slice(text, i, i+1)) } else if i == 0 || text[i-1] != 0 { out.WriteString("\ufffd") }
+	}
+	out.String()
+}
+
+func foreignStart(b mut builder, start tagsoup.Start) {
+	if leavesForeign(start) {
+		b.leaveForeign()
+		b.byMode(b.mode, start)
+		return
+	}
+	let space = b.nodes[b.current()].Space
+	b.foreignInsert(if space == InSVG { tagsoup.Start{..start, Name: tagsoup.SVGName(start.Name)} } else { start }, space)
+}
+
+func foreignInsert(b mut builder, start tagsoup.Start, space Space) {
+	let _ = b.insert(start.Name, space, slices.Transform(start.Attrs, func(each tagsoup.Attr) tagsoup.Attr { tagsoup.Attr{..each, Name: unprefixed(each.Name)} }))
+	if start.SelfClosing { b.pop() }
+}
+
+// unprefixed is an attribute's name in SVG and MathML: "xlink:href" is "href".
+func unprefixed(name string) string {
+	match name {
+	case "xlink:actuate", "xlink:arcrole", "xlink:href", "xlink:role", "xlink:show", "xlink:title", "xlink:type":
+		strings.TrimPrefix(name, "xlink:")
+	case "xml:lang", "xml:space":
+		strings.TrimPrefix(name, "xml:")
+	case "xmlns:xlink":
+		"xlink"
+	case _:
+		name
+	}
+}
+
+func leaveForeign(b mut builder) {
+	for len(b.open) > 0 {
+		let n = b.nodes[b.current()]
+		if n.Space == InHTML || holdsHTML(n) || holdsText(n) { return }
+		b.pop()
+	}
+}
+
+func foreignFinish(b mut builder, finish tagsoup.Finish) {
+	if finish.Name == "p" || finish.Name == "br" {
+		b.leaveForeign()
+		b.byMode(b.mode, finish)
+		return
+	}
+	let mut i = len(b.open) - 1
+	for i > 0 && b.nodes[b.open[i]].Space != InHTML {
+		let n = b.nodes[b.open[i]]
+		if n.Name == finish.Name || n.Space == InSVG && n.Name == tagsoup.SVGName(finish.Name) {
+			b.popTo(i)
+			return
+		}
+		i -= 1
+	}
+	if i > 0 { b.byMode(b.mode, finish) }
+}
+
+// leavesForeign tells whether a start tag is so much HTML that it ends the SVG or
+// MathML around it.
+func leavesForeign(start tagsoup.Start) bool {
+	match start.Name {
+	case "font":
+		tagsoup.Attribute(start.Attrs, "color") != None || tagsoup.Attribute(start.Attrs, "face") != None || tagsoup.Attribute(start.Attrs, "size") != None
+	case "b", "big", "blockquote", "body", "br", "center", "code", "dd", "div", "dl", "dt", "em", "embed", "h1", "h2", "h3", "h4", "h5", "h6", "head", "hr", "i", "img", "li", "listing", "menu", "meta", "nobr", "ol", "p", "pre", "ruby", "s", "small", "span", "strong", "strike", "sub", "sup", "table", "tt", "u", "ul", "var":
+		true
+	case _:
+		false
+	}
+}

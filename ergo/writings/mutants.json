@@ -1,0 +1,53 @@
+{
+  "mutants": [
+    {
+      "name": "a-page-needs-no-space",
+      "file": "writings.ergo",
+      "from": "if first == len(before) || !spaced(strings.Slice(before, 0, first)) {",
+      "to": "if first == len(before) {",
+      "killers": ["ACodeEndsWithItsPageAndNumber"]
+    },
+    {
+      "name": "a-key-keeps-its-case",
+      "file": "writings.ergo",
+      "from": "{ javascript.Lower(strings.Join(javascript.Fields(refcode), \" \")) }",
+      "to": "{ strings.Join(javascript.Fields(refcode), \" \") }",
+      "killers": ["AKeyHasOneSpaceAndNoCase"]
+    },
+    {
+      "name": "an-empty-heading-gives-way-to-the-next",
+      "file": "lookup.ergo",
+      "from": "return if text == \"\" { None } else { Some[string]{Value: text} }",
+      "to": "if text != \"\" { return Some[string]{Value: text} }",
+      "killers": ["APagesHeadingIsItsFirst"]
+    },
+    {
+      "name": "a-table-cuts-an-author-that-fits",
+      "file": "books.ergo",
+      "from": "> 31",
+      "to": "> 30",
+      "killers": ["ATableCutsALongAuthor"]
+    },
+    {
+      "name": "a-text-flag-may-be-given-twice",
+      "file": "../arguments/read.ergo",
+      "from": "!is.Repeats",
+      "to": "is.Kind == Whole",
+      "killers": ["OnlyTextsMayBeGivenAgain"]
+    },
+    {
+      "name": "a-pad-counts-bytes",
+      "file": "../javascript/pad.ergo",
+      "from": "n - len(Units(text))",
+      "to": "n - len(text)",
+      "killers": ["PadEndFillsToTheWidth", "PadEndCountsUnits"]
+    },
+    {
+      "name": "a-uri-escapes-a-star",
+      "file": "../javascript/uri.ergo",
+      "from": "\"!\", \"*\",",
+      "to": "\"!\",",
+      "killers": ["EncodeURIComponentWritesBytes"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+// Package sqlite is Webster's dictionary as a file, `~/.bible/webster.db`: a
+// webster.Dictionary over SQLite.
+
+import manna/store
+import manna/webster
+import sql
+import strings
+
+// Store is an open dictionary.
+type Store { file store.Store } implements webster.Dictionary
+
+// Open opens the dictionary at path, an absolute one, when it is of the
+// schema and the edition this package reads.
+func Open(path string) Store fails webster.Unavailable needs go.Foreign {
+	let file = store.Open(path) catch {
+	case store.Unavailable as e:
+		return webster.Unavailable{Reason: e.Reason}
+	}
+	let s = Store{file: file}
+	let mut kind = ""
+	for row in try s.query("SELECT value FROM meta WHERE key IN ('schema_version', 'edition') ORDER BY key DESC", []sql.Value{}) { kind = kind + store.Text(row, 0) + "\n" }
+	if kind != "1\n1828\n" { return webster.Unavailable{Reason: "Unsupported Webster schema or edition"} }
+	s
+}
+
+func query(s Store, statement string, args []sql.Value) []sql.Row fails webster.Unavailable {
+	s.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return webster.Unavailable{Reason: e.Reason}
+	}
+}
+
+func Under(s Store, key string) []webster.Entry fails webster.Unavailable {
+	entries(try s.query("SELECT id, headword, definition FROM entries WHERE key = ? ORDER BY id", []sql.Value{sql.Text{S: key}}))
+}
+
+func Defining(s Store, terms []string, limit int) []webster.Entry fails webster.Unavailable {
+	let expression = "definition : (\"" + strings.Join(terms, "\" AND \"") + "\")"
+	entries(try s.query(
+		"SELECT e.id, e.headword, e.definition FROM entries_fts JOIN entries e ON e.id = entries_fts.rowid WHERE entries_fts MATCH ? ORDER BY bm25(entries_fts), e.id LIMIT ?",
+		[]sql.Value{sql.Text{S: expression}, sql.Int{N: int64(limit)}},
+	))
+}
+
+func entries(rows []sql.Row) []webster.Entry {
+	let mut out = []webster.Entry{}
+	for row in rows { out = out.Append(webster.Entry{ID: store.Integer(row, 0), Headword: store.Text(row, 1), Definition: store.Text(row, 2)}) }
+	out
+}

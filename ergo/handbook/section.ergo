@@ -1,0 +1,87 @@
+import manna/javascript
+import strings
+
+// Section is a section's file as far as the handbook uses it: the title of its
+// first heading of the second level, the text from that heading on, and the
+// symbols that it says it defines.
+type Section { Title string, Body string, Symbols []string }
+
+// ReadSection reads a section's file. What stands before its heading is left
+// out; without a heading there is no section.
+func ReadSection(text string) Option[Section] {
+	let lines = strings.Split(text, "\n")
+	for i in 0..len(lines) {
+		match heading(lines[i]) {
+		case Some as title:
+			let rest = lines[i:len(lines)]
+			return Some[Section]{Value: Section{Title: title.Value, Body: javascript.Trim(strings.Join(rest, "\n")), Symbols: symbols(rest)}}
+		case None:
+		}
+	}
+	None
+}
+
+// heading is the title of a line that is a heading of the second level, without
+// the number that it may start with.
+func heading(line string) Option[string] {
+	if !strings.HasPrefix(line, "##") { return None }
+	let after = strings.Slice(line, 2, len(line))
+	let title = pastSpace(after)
+	if len(title) == len(after) || javascript.Trim(title) == "" { return None }
+	Some[string]{Value: javascript.Trim(unnumbered(title))}
+}
+
+// pastSpace is a text from its first character that is no space on.
+func pastSpace(text string) string {
+	let rest = javascript.Trim(text)
+	if rest == "" { "" } else { strings.Slice(text, strings.Index(text, rest), len(text)) }
+}
+
+// unnumbered is a text without "12. " at its start.
+func unnumbered(text string) string {
+	let mut i = 0
+	for i < len(text) && text[i] >= '0' && text[i] <= '9' { i += 1 }
+	if i == 0 || i == len(text) || text[i] != '.' { return text }
+	let after = strings.Slice(text, i+1, len(text))
+	let rest = pastSpace(after)
+	if len(rest) == len(after) { text } else { rest }
+}
+
+let label = "**symbols defined here:**"
+
+// symbols is the bullets after the first line with the label, each with the lines
+// that carry it on, up to an empty line after a bullet or the next bold label.
+func symbols(lines []string) []string {
+	let mut out = []string{}
+	let mut i = 0
+	for i < len(lines) && !labelled(lines[i]) { i += 1 }
+	i += 1
+	for i < len(lines) {
+		let line = javascript.Trim(lines[i])
+		i += 1
+		if line == "" {
+			if len(out) > 0 { break }
+		} else if strings.HasPrefix(line, "**") {
+			break
+		} else if strings.HasPrefix(line, "- ") {
+			out = out.Append(javascript.Trim(strings.Slice(line, 2, len(line))))
+		} else if len(out) > 0 {
+			out[len(out)-1] = out[len(out)-1] + " " + line
+		}
+	}
+	out
+}
+
+// labelled reports whether a line holds the label, its letters in either case.
+func labelled(line string) bool {
+	let mut from = 0
+	for from+len(label) <= len(line) {
+		let mut n = 0
+		for n < len(label) && small(line[from+n]) == label[n] { n += 1 }
+		if n == len(label) { return true }
+		from += 1
+	}
+	false
+}
+
+func small(c byte) byte { if c >= 'A' && c <= 'Z' { c + 32 } else { c } }

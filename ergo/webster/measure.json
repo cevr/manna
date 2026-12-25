@@ -1,0 +1,6 @@
+{
+  "commands": [
+    ["webster", "search", "divine", "favor", "--limit", "100", "--json"],
+    ["webster", "loveth"]
+  ]
+}

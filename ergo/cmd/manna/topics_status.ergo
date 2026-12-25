@@ -1,0 +1,11 @@
+import manna/command
+import os
+
+// `manna topics status`.
+let topicsStatusCommand = command.Command{Words: []string{"topics", "status"}, Answer: command.Ported{Run: topicsStatus}}
+
+func topicsStatus(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let mut args = []string{"status"}
+	for arg in call.Args { args = args.Append(arg) }
+	try readTopics(args, call)
+}

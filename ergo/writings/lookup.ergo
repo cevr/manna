@@ -1,0 +1,172 @@
+import manna/egw
+import manna/javascript
+import strings
+
+// Answer is what `manna egw lookup` finds for a reference: the paragraphs that
+// are cited by it, a publication's page, pages or chapters, or that there is no
+// such publication, page or citation.
+type Answer = Cited{Ref string, Passages []Passage} | OnPage{Ref egw.Ref, In Publication, Page Page} | Pages{Ref egw.Ref, In Publication, Start int, End int, Pages []Page} | Contents{Ref egw.Ref, In Publication, Chapters []Paragraph} | NoPublication{Ref egw.Ref} | NoPage{Ref egw.Ref, In Publication, Page int} | NoCitation{Text string}
+
+// Page is a page of a publication, or the paragraphs of it that were asked
+// for. Heading is the text of the page's first heading.
+type Page { Number int, Heading Option[string], Paragraphs []Paragraph }
+
+// Ambiguous is a code that several publications have, by their ids: a page of
+// it is no one's.
+type Ambiguous { Code string, IDs []int }
+
+// NoSuchPage is a page number that no page can have.
+type NoSuchPage { Page int }
+
+// Look answers a reference as a reader types it, trimmed: by what is cited so,
+// and otherwise by the publication and pages it names. A publication alone or a
+// range of pages cites nothing.
+func Look(text string) Answer fails Unavailable | Ambiguous | NoSuchPage needs Library {
+	let ref = egw.ParseRef(text)
+	if citation(ref) {
+		let found = try Library.Citing(KeyOf(text))
+		for each in found {
+			try check(each.Publication)
+			try sound(each.Paragraph)
+		}
+		if len(found) > 0 { return Cited{Ref: text, Passages: found} }
+	}
+	try Open(ref)
+}
+
+func citation(ref egw.Ref) bool {
+	match ref {
+	case egw.Book, egw.PageRange:
+		false
+	case _:
+		true
+	}
+}
+
+// Open is the publication and pages that a reference names, whatever is cited
+// so.
+func Open(ref egw.Ref) Answer fails Unavailable | Ambiguous | NoSuchPage needs Library {
+	let code = match ref {
+	case egw.Search as search:
+		return NoCitation{Text: search.Query}
+	case _:
+		CodeOf(ref)
+	}
+	let found = try Library.Coded(code)
+	if len(found) == 0 { return NoPublication{Ref: ref} }
+	if len(found) > 1 {
+		let mut ids = []int{}
+		for each in found { ids = ids.Append(each.ID) }
+		return Ambiguous{Code: code, IDs: ids}
+	}
+	let publication = found[0]
+	try check(publication)
+	match ref {
+	case egw.Book:
+		let chapters = try Library.Headings(publication.ID)
+		for chapter in chapters {
+			try sound(chapter)
+			if TextOf(chapter) == "" { return Unavailable{Reason: "a heading of " + code + " has no text"} }
+		}
+		Contents{Ref: ref, In: publication, Chapters: chapters}
+	case egw.PageRange as r:
+		Pages{Ref: ref, In: publication, Start: r.Start, End: r.End, Pages: try pages(publication, r.Start, r.End)}
+	case egw.Page as r:
+		try onPage(ref, publication, r.Page, 0, greatest)
+	case egw.Paragraph as r:
+		try onPage(ref, publication, r.Page, r.Paragraph, r.Paragraph)
+	case egw.ParagraphRange as r:
+		try onPage(ref, publication, r.Page, r.Start, r.End)
+	case egw.Search as search:
+		NoCitation{Text: search.Query}
+	}
+}
+
+// CodeOf is the publication code of a reference, "" for a text that is none.
+func CodeOf(ref egw.Ref) string {
+	match ref {
+	case egw.Paragraph as r:
+		r.Book
+	case egw.ParagraphRange as r:
+		r.Book
+	case egw.Page as r:
+		r.Book
+	case egw.PageRange as r:
+		r.Book
+	case egw.Book as r:
+		r.Code
+	case egw.Search:
+		""
+	}
+}
+
+// greatest is JavaScript's greatest whole number, past which a page is none.
+let greatest = 9007199254740991
+
+// onPage is a page's paragraphs numbered from start to end. All of them, for a
+// page alone, includes those with no number.
+func onPage(ref egw.Ref, publication Publication, page int, start int, end int) Answer fails Unavailable | NoSuchPage needs Library {
+	let found = try pages(publication, page, page)
+	if len(found) == 0 { return NoPage{Ref: ref, In: publication, Page: page} }
+	let whole = found[0]
+	match ref {
+	case egw.Page:
+		return OnPage{Ref: ref, In: publication, Page: whole}
+	case _:
+	}
+	let mut chosen = []Paragraph{}
+	for each in whole.Paragraphs {
+		let number = citedBy(each.Refcode.GetOr("")).Number.GetOr(-1)
+		if number >= start && number <= end { chosen = chosen.Append(each) }
+	}
+	OnPage{Ref: ref, In: publication, Page: Page{Number: page, Heading: whole.Heading, Paragraphs: chosen}}
+}
+
+// pages is the pages from start to end that the publication has.
+func pages(publication Publication, start int, end int) []Page fails Unavailable | NoSuchPage needs Library {
+	if start > end { return []Page{} }
+	if start < 1 || start > greatest { return NoSuchPage{Page: start} }
+	let mut out = []Page{}
+	let mut here = []Paragraph{}
+	let mut number = 0
+	for each in try Library.Between(publication.ID, start, end) {
+		try sound(each)
+		let page = each.Page.GetOr(0)
+		if page != number && len(here) > 0 {
+			out = out.Append(Page{Number: number, Heading: headingOf(here), Paragraphs: here})
+			here = []Paragraph{}
+		}
+		number = page
+		here = here.Append(each)
+	}
+	if len(here) == 0 { out } else { out.Append(Page{Number: number, Heading: headingOf(here), Paragraphs: here}) }
+}
+
+// headingOf is the text of the first heading among paragraphs, when it has one.
+func headingOf(paragraphs []Paragraph) Option[string] {
+	for each in paragraphs {
+		let element = javascript.Lower(each.Element)
+		if strings.HasPrefix(element, "h") || element == "chapter" || element == "title" {
+			let text = TextOf(each)
+			return if text == "" { None } else { Some[string]{Value: text} }
+		}
+	}
+	None
+}
+
+// check refuses a publication that names itself by nothing.
+func check(p Publication) fails Unavailable {
+	if p.ID < 1 || p.Code == "" || p.Title == "" || p.Author == "" { return Unavailable{Reason: "publication \(p.ID) lacks a code, a title or an author"} }
+}
+
+// sound refuses a paragraph that nothing can cite: one without an id, with an
+// empty reference code, or on a page 0.
+func sound(p Paragraph) fails Unavailable {
+	if p.ID == "" { return Unavailable{Reason: "a paragraph has no id"} }
+	match p.Refcode {
+	case Some as refcode:
+		let page = citedBy(refcode.Value).Page.GetOr(1)
+		if refcode.Value == "" || page < 1 || page > greatest { return Unavailable{Reason: "paragraph " + p.ID + " has the reference code \"" + refcode.Value + "\""} }
+	case None:
+	}
+}

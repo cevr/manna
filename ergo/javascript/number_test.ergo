@@ -1,0 +1,14 @@
+import strconv
+
+// ANaturalReadsItself: a number's digits read as the number, in base ten and
+// with spaces around it.
+law ANaturalReadsItself(n uint32) {
+	Natural(strconv.Itoa(int(n))) == Some[int]{Value: int(n)} && Natural(" "+strconv.Itoa(int(n))+"\n") == Some[int]{Value: int(n)}
+}
+
+test NaturalIsJavaScriptsNumber {
+	let texts = []string{"", "0x10", "0b11", "0o17", "1e3", "5.", ".5e1", "+7", "-0", "007", "9007199254740991"}
+	let numbers = []int{0, 16, 3, 15, 1000, 5, 5, 7, 0, 7, 9007199254740991}
+	for i in 0..len(texts) { assert Natural(texts[i]) == Some[int]{Value: numbers[i]} }
+	for text in []string{"-1", "1.5", "seven", "0x", "0x-1", "1_0", "9007199254740992", "Infinity", "1e400", "1 2", "+0x1", "."} { assert Natural(text) == None }
+}

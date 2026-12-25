@@ -1,0 +1,40 @@
+let bounded = Form{Name: "fetch", About: "", Arguments: []Argument{}, Flags: []Flag{Flag{Name: "year", Kind: Within{Least: None, Most: Some[int]{Value: 2026}}, About: ""}, Flag{Name: "week", Kind: Short{Letter: "w", Kind: Within{Least: Some[int]{Value: 1}, Most: Some[int]{Value: 13}}}, About: ""}}, Commands: []Form{}}
+
+let foldered = Form{Name: "save", About: "", Arguments: []Argument{Argument{Name: "dir", Kind: Folder, Count: One}}, Flags: []Flag{}, Commands: []Form{}}
+
+func said(reading Reading) string {
+	match reading {
+	case Refused as refused:
+		refused.Message
+	case Use:
+		""
+	case _:
+		"no refusal"
+	}
+}
+
+// AWithinIsBetweenItsBounds: every whole number of a week is taken or refused
+// by its bounds alone, and is refused as the number that it is.
+law AWithinIsBetweenItsBounds(n int8) {
+	let week = int(n)
+	let refusal = said(Read(bounded, false, []string{"-w=\(week)"}))
+	let quoted = "\nERROR\n  Invalid value for flag --week: \"\(week)\". Expected: Schema validation failed: Expected a value "
+	refusal == (if week < 1 { quoted + "greater than or equal to 1\n" } else if week > 13 { quoted + "less than or equal to 13\n" } else { "" })
+}
+
+// TheFirstWrongFlagIsRefused, in the form's order and not the line's.
+test TheFirstWrongFlagIsRefused {
+	assert said(Read(bounded, false, []string{"-w", "x", "--year", "2027"})) == "\nERROR\n  Invalid value for flag --year: \"2027\". Expected: Schema validation failed: Expected a value less than or equal to 2026\n"
+	assert said(Read(bounded, false, []string{"-w", "1.5", "--year", "-5"})) == "\nERROR\n  Invalid value for flag --week: \"1.5\". Expected an integer\n"
+}
+
+test AFolderIsPlaced {
+	let place = func(path string) Place { if path == "file" { NoFile{Reason: "Path is not a directory: /file"} } else { At{Path: "/" + path} } }
+	match ReadPlaced(foldered, false, []string{"sub"}, place) {
+	case Use as use:
+		assert use.Values.Texts("dir") == []string{"/sub"}
+	case _:
+		assert false
+	}
+	assert said(ReadPlaced(foldered, false, []string{"file"}, place)) == "\nERROR\n  Invalid value for argument <dir>: \"file\". Expected: Path is not a directory: /file\n"
+}

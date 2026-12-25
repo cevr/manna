@@ -1,0 +1,23 @@
+import manna/bible
+import strconv
+
+// Verse is where a verse stands.
+type Verse { Book int, Chapter int, Verse int }
+
+// KeyOf is a verse as one number, larger for a later verse of the canon.
+func KeyOf(verse Verse) int { verse.Book*1000000 + verse.Chapter*1000 + verse.Verse }
+
+// VerseOf is the verse a key stands for.
+func VerseOf(key int) Verse { Verse{Book: key / 1000000, Chapter: key / 1000 % 1000, Verse: key % 1000} }
+
+// ReferenceOf is a key as manna prints a verse, such as "John 3:16".
+func ReferenceOf(key int) string {
+	let verse = VerseOf(key)
+	let name = match bible.BookOf(verse.Book) {
+	case Some as book:
+		book.Value.Name
+	case None:
+		"Book " + strconv.Itoa(verse.Book)
+	}
+	name + " " + strconv.Itoa(verse.Chapter) + ":" + strconv.Itoa(verse.Verse)
+}

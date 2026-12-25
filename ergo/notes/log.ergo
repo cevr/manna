@@ -1,0 +1,17 @@
+import io
+import manna/frontmatter
+import manna/javascript
+
+// Info writes a line of the CLI's log to standard output. A line that is
+// empty, that is moved in or that is JSON has no mark.
+func Info(message string) needs io.Stdout { io.Stdout.Println(if bare(message) { message } else { "[info] " + message }) }
+
+func Warn(message string) needs io.Stderr { io.Stderr.Eprintln("[warn] " + message) }
+
+func Fault(message string) needs io.Stderr { io.Stderr.Eprintln("[error] " + message) }
+
+func bare(message string) bool {
+	let trimmed = javascript.Trim(message)
+	if trimmed == "" || javascript.Space(javascript.Runes(message)[0]) { return true }
+	(trimmed[0] == '{' || trimmed[0] == '[') && frontmatter.IsJSON(trimmed)
+}

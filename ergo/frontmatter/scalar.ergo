@@ -1,0 +1,315 @@
+import manna/javascript
+import math
+import strconv
+import strings
+
+// implied is what a plain scalar is with no tag: a value of its own, a date,
+// the mark that merges a map, or its text.
+type implied = same{Value Value} | dated{Millis int64} | merging{} | words{}
+
+func implying(text string) implied {
+	if nullWord(text) { return same{Value: Null} }
+	if booleanWord(text) { return same{Value: Bool{On: trueWord(text)}} }
+	if integerForm(text) { return same{Value: Number{Of: integer(text)}} }
+	if floatForm(text) { return same{Value: Number{Of: float(text)}} }
+	match dateOf(text) {
+	case Some as date:
+		return dated{Millis: date.Value}
+	case None:
+	}
+	if text == "<<" { merging } else { words }
+}
+
+func nullWord(text string) bool { text == "~" || text == "null" || text == "Null" || text == "NULL" }
+
+func trueWord(text string) bool { text == "true" || text == "True" || text == "TRUE" }
+
+func booleanWord(text string) bool { trueWord(text) || text == "false" || text == "False" || text == "FALSE" }
+
+func numeral(c byte) bool { c >= '0' && c <= '9' }
+
+func unsigned(text string) string { if text != "" && (text[0] == '-' || text[0] == '+') { strings.Slice(text, 1, len(text)) } else { text } }
+
+// drawn reports whether every byte of text is a digit below base or a `_`,
+// with one digit at least and a digit last.
+func drawn(text string, base int) bool {
+	let mut any = false
+	for i in 0..len(text) {
+		if text[i] == '_' { continue }
+		let digit = hexadecimal(text[i])
+		if digit < 0 || digit >= base { return false }
+		any = true
+	}
+	any && text[len(text)-1] != '_'
+}
+
+func hexadecimal(c byte) int {
+	if numeral(c) { return int(c - '0') }
+	let lower = c | 32
+	if lower >= 'a' && lower <= 'f' { int(lower-'a') + 10 } else { -1 }
+}
+
+func integerForm(text string) bool {
+	let digits = unsigned(text)
+	if digits == "0" { return true }
+	if digits == "" || digits[0] == '_' { return false }
+	if digits[0] == '0' {
+		if digits[1] == 'b' { return drawn(strings.Slice(digits, 2, len(digits)), 2) }
+		if digits[1] == 'x' { return drawn(strings.Slice(digits, 2, len(digits)), 16) }
+		return drawn(strings.Slice(digits, 1, len(digits)), 8)
+	}
+	let colon = strings.Index(digits, ":")
+	if colon < 0 { return drawn(digits, 10) }
+	let first = strings.Slice(digits, 0, colon)
+	// js-yaml checks the last character that it read, which is the colon.
+	drawn(strings.ReplaceAll(first, "_", ""), 10) && sixtieths(strings.Slice(digits, colon+1, len(digits)))
+}
+
+// sixtieths reports whether text is numbers from 0 to 59, with a colon between
+// each two.
+func sixtieths(text string) bool {
+	for part in strings.Split(text, ":") {
+		if part == "" || len(part) > 2 || spanOf(part, 0, false) != len(part) { return false }
+		if len(part) == 2 && part[0] > '5' { return false }
+	}
+	true
+}
+
+func integer(text string) float64 {
+	let bare = strings.ReplaceAll(text, "_", "")
+	let digits = unsigned(bare)
+	if digits == "0" { return 0.0 }
+	let sign = if bare[0] == '-' { -1.0 } else { 1.0 }
+	if digits[0] == '0' {
+		if digits[1] == 'b' { return sign * inBase(strings.Slice(digits, 2, len(digits)), 2) }
+		if digits[1] == 'x' { return sign * inBase(strings.Slice(digits, 2, len(digits)), 16) }
+		return sign * inBase(digits, 8)
+	}
+	sign * inSixties(digits)
+}
+
+func inBase(digits string, base int) float64 {
+	let mut out = 0.0
+	for i in 0..len(digits) { out = out*float64(base) + float64(hexadecimal(digits[i])) }
+	out
+}
+
+func inSixties(digits string) float64 {
+	let parts = strings.Split(digits, ":")
+	let mut out = 0.0
+	let mut base = 1.0
+	let mut i = len(parts)
+	for i > 0 {
+		i -= 1
+		out += decimal(parts[i]) * base
+		base *= 60.0
+	}
+	out
+}
+
+// decimal is JavaScript's parseFloat of digits.
+func decimal(digits string) float64 {
+	strconv.ParseFloat(digits) catch {
+	case strconv.OutOfRange:
+		math.Inf(1)
+	case strconv.Malformed:
+		math.NaN()
+	}
+}
+
+// spanOf is the index after the digits of text from from, `_` among them when
+// loose.
+func spanOf(text string, from int, loose bool) int {
+	let mut i = from
+	for i < len(text) && (numeral(text[i]) || loose && text[i] == '_') { i += 1 }
+	i
+}
+
+func floatForm(text string) bool {
+	if text == "" || text[len(text)-1] == '_' { return false }
+	let digits = unsigned(text)
+	match digits {
+	case ".inf", ".Inf", ".INF":
+		return true
+	case ".nan", ".NaN", ".NAN":
+		return digits == text
+	case _:
+	}
+	if digits == "" { return false }
+	if digits[0] == '.' {
+		let end = spanOf(digits, 1, true)
+		return digits == text && end > 1 && exponent(digits, end)
+	}
+	if !numeral(digits[0]) { return false }
+	let colon = strings.Index(digits, ":")
+	if colon >= 0 {
+		let point = strings.LastIndex(digits, ".")
+		return point > colon && spanOf(digits, 0, true) == colon && sixtieths(strings.Slice(digits, colon+1, point)) && spanOf(digits, point+1, true) == len(digits)
+	}
+	let mut end = if digits[0] == '0' { 1 } else { spanOf(digits, 0, true) }
+	if end < len(digits) && digits[end] == '.' { end = spanOf(digits, end+1, true) }
+	exponent(digits, end)
+}
+
+// exponent reports whether text from from is nothing or a power of ten.
+func exponent(text string, from int) bool {
+	if from == len(text) { return true }
+	if text[from] != 'e' && text[from] != 'E' { return false }
+	let mut start = from + 1
+	if start < len(text) && (text[start] == '-' || text[start] == '+') { start += 1 }
+	start < len(text) && spanOf(text, start, false) == len(text)
+}
+
+func float(text string) float64 {
+	let bare = strings.ToLower(strings.ReplaceAll(text, "_", ""))
+	let sign = if bare[0] == '-' { -1.0 } else { 1.0 }
+	let digits = unsigned(bare)
+	if digits == ".inf" { return sign * math.Inf(1) }
+	if digits == ".nan" { return math.NaN() }
+	sign * inSixties(digits)
+}
+
+// dateOf is the milliseconds from 1970 that text names as a date or a time of
+// one, if it does.
+func dateOf(text string) Option[int64] {
+	let year = spanOf(text, 0, false)
+	if year != 4 || charAt(text, 4) != '-' { return None }
+	let month = spanOf(text, 5, false)
+	if month-5 < 1 || month-5 > 2 || charAt(text, month) != '-' { return None }
+	let day = spanOf(text, month+1, false)
+	let long = day - month - 1
+	if long < 1 || long > 2 { return None }
+	let days = daysFrom(count(text, 0, 4), count(text, 5, month), count(text, month+1, day))
+	if day == len(text) { return if month == 7 && long == 2 { Some[int64]{Value: days * 86400000} } else { None } }
+	let mut at = day
+	if text[day] == 'T' || text[day] == 't' {
+		at += 1
+	} else {
+		at = blanks(text, day)
+		if at == day { return None }
+	}
+	let hour = spanOf(text, at, false)
+	if hour-at < 1 || hour-at > 2 || charAt(text, hour) != ':' { return None }
+	let minute = spanOf(text, hour+1, false)
+	if minute-hour != 3 || charAt(text, minute) != ':' { return None }
+	let second = spanOf(text, minute+1, false)
+	if second-minute != 3 { return None }
+	let mut millis = days*86400000 + int64(count(text, at, hour)*3600000+count(text, hour+1, minute)*60000+count(text, minute+1, second)*1000)
+	let mut end = second
+	if charAt(text, second) == '.' {
+		end = spanOf(text, second+1, false)
+		let mut weight = 100
+		for i in second+1..end {
+			millis += int64(int(text[i]-'0') * weight)
+			weight = weight / 10
+		}
+	}
+	if end == len(text) { return Some[int64]{Value: millis} }
+	let zone = blanks(text, end)
+	if charAt(text, zone) == 'Z' { return if zone+1 == len(text) { Some[int64]{Value: millis} } else { None } }
+	if charAt(text, zone) != '-' && charAt(text, zone) != '+' { return None }
+	let east = spanOf(text, zone+1, false)
+	if east-zone < 2 || east-zone > 3 { return None }
+	let mut minutes = count(text, zone+1, east) * 60
+	if east < len(text) {
+		if text[east] != ':' || spanOf(text, east+1, false) != east+3 || len(text) != east+3 { return None }
+		minutes += count(text, east+1, east+3)
+	}
+	Some[int64]{Value: millis - int64((if text[zone] == '-' { -minutes } else { minutes })*60000)}
+}
+
+func charAt(text string, i int) byte { if i < len(text) { text[i] } else { 0 } }
+
+func blanks(text string, from int) int {
+	let mut i = from
+	for i < len(text) && (text[i] == ' ' || text[i] == '\t') { i += 1 }
+	i
+}
+
+func count(text string, from int, to int) int {
+	let mut n = 0
+	for i in from..to { n = n*10 + int(text[i]-'0') }
+	n
+}
+
+// daysFrom is the days from 1970 to a day of the Gregorian calendar, a month
+// or a day past its end counted on. JavaScript reads the years 0 to 99 as 1900
+// to 1999.
+func daysFrom(year int, month int, day int) int64 {
+	let months = (if year < 100 { year + 1900 } else { year })*12 + month - 1
+	// Years are counted from March, so that a leap day ends one.
+	let march = months - 2
+	let y = math.FloorDiv(march, 12)
+	let era = math.FloorDiv(y, 400)
+	let of = y - era*400
+	let since = (153*math.FloorMod(march, 12)+2)/5 + day - 1
+	int64(era*146097 + of*365 + of/4 - of/100 + since - 719468)
+}
+
+// stamp is a date as toISOString writes it.
+func stamp(millis int64) string {
+	let days = math.FloorDiv(int(millis), 86400000)
+	let left = int(millis) - days*86400000
+	let z = days + 719468
+	let era = math.FloorDiv(z, 146097)
+	let doe = z - era*146097
+	let yoe = (doe - doe/1460 + doe/36524 - doe/146096) / 365
+	let doy = doe - (365*yoe + yoe/4 - yoe/100)
+	let mp = (5*doy + 2) / 153
+	let month = if mp < 10 { mp + 3 } else { mp - 9 }
+	let year = yoe + era*400 + (if month <= 2 { 1 } else { 0 })
+	(if year > 9999 { "+" + padded(year, 6) } else { padded(year, 4) }) + "-" + padded(month, 2) + "-" + padded(doy-(153*mp+2)/5+1, 2) + "T" + padded(left/3600000, 2) + ":" + padded(left/60000%60, 2) + ":" + padded(left/1000%60, 2) + "." + padded(left%1000, 3) + "Z"
+}
+
+func padded(n int, width int) string { strings.PadLeft(strconv.Itoa(n), width, '0') }
+
+let base64Letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+// decoded is the bytes that text writes in base 64, if it does. js-yaml reads
+// three zero bytes where there are none, and writes the same.
+func decoded(text string) Option[[]byte] {
+	let mut bits = 0
+	let mut held = 0
+	let mut signs = 0
+	let mut letters = 0
+	let mut out = []byte{}
+	for i in 0..len(text) {
+		if text[i] == '\n' || text[i] == '\r' { continue }
+		signs += 1
+		if text[i] == '=' { continue }
+		let value = strings.IndexByte(base64Letters, text[i])
+		if value < 0 { return None }
+		letters += 1
+		bits = (bits<<6 | value) & 0xFFFFFF
+		held += 6
+		if held >= 8 {
+			held -= 8
+			out = out.Append(byte(bits >> held & 255))
+		}
+	}
+	if letters == 0 { out = []byte{0, 0, 0} }
+	if signs%4 == 0 { Some[[]byte]{Value: out} } else { None }
+}
+
+func encoded(bytes []byte) string {
+	if len(bytes) == 0 { return "AAAA" }
+	let mut out = []byte{}
+	let mut i = 0
+	for i < len(bytes) {
+		let left = len(bytes) - i
+		let three = int(bytes[i])<<16 | (if left > 1 { int(bytes[i+1]) << 8 } else { 0 }) | (if left > 2 { int(bytes[i+2]) } else { 0 })
+		out = out.Append(base64Letters[three>>18&63]).Append(base64Letters[three>>12&63]).Append(if left > 1 { base64Letters[three>>6&63] } else { '=' }).Append(if left > 2 { base64Letters[three&63] } else { '=' })
+		i += 3
+	}
+	out.Text()
+}
+
+// floating is a number as js-yaml writes it.
+func floating(f float64) string {
+	if math.IsNaN(f) { return ".nan" }
+	if math.IsInf(f, 1) { return ".inf" }
+	if math.IsInf(f, -1) { return "-.inf" }
+	if negativeZero(f) { return "-0.0" }
+	let text = javascript.Numeral(f)
+	if whole(f) || strings.Contains(text, ".") { text } else { strings.ReplaceAll(text, "e", ".e") }
+}

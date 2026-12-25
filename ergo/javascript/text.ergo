@@ -1,0 +1,62 @@
+import strings
+import utf8
+
+// Runes is text's characters.
+func Runes(text string) []rune {
+	let mut out = []rune{}
+	for r in text { out = out.Append(r) }
+	out
+}
+
+// Letters is text's characters, each as a text.
+func Letters(text string) []string {
+	let mut out = []string{}
+	let mut i = 0
+	for i < len(text) {
+		let d = utf8.DecodeRuneInString(strings.Slice(text, i, len(text)))
+		out = out.Append(strings.Slice(text, i, i+d.Size))
+		i += d.Size
+	}
+	out
+}
+
+// Units is text's UTF-16 units, what JavaScript counts a text in.
+func Units(text string) []int {
+	let mut out = []int{}
+	for r in text {
+		let n = int(r)
+		if n > 65535 {
+			out = out.Append((n-65536)/1024 + 55296)
+			out = out.Append((n-65536)%1024 + 56320)
+		} else {
+			out = out.Append(n)
+		}
+	}
+	out
+}
+
+// Cut is the first n units of text, `text.slice(0, n)`. Half a character at
+// the end is U+FFFD, as it prints.
+func Cut(text string, n int) string {
+	let mut out = ""
+	let mut at = 0
+	for letter in Letters(text) {
+		if at >= n { break }
+		at += len(Units(letter))
+		out = out + (if at > n { "\ufffd" } else { letter })
+	}
+	out
+}
+
+// Space is JavaScript's \s: its white space and line terminators.
+func Space(r rune) bool {
+	if r < 128 { return r == ' ' || (r >= '\t' && r <= '\r') }
+	r == '\u00a0' || r == '\u1680' || (r >= '\u2000' && r <= '\u200a') || r == '\u2028' || r == '\u2029' || r == '\u202f' || r == '\u205f' || r == '\u3000' || r == '\ufeff'
+}
+
+// Trim is `text.trim()`.
+func Trim(text string) string { strings.TrimFunc(text, Space) }
+
+// Fields is the runs of text between white space, `text.split(/\s+/)` without
+// its empty parts. Words are the runs of letters and digits.
+func Fields(text string) []string { strings.FieldsFunc(text, Space) }

@@ -1,0 +1,34 @@
+let filing = Form{Name: "notes", About: "", Arguments: []Argument{}, Commands: []Form{}, Flags: []Flag{
+	Flag{Name: "files", Kind: Short{Letter: "f", Kind: Files}, About: ""},
+	Flag{Name: "folder", Kind: Needed{Kind: Text}, About: ""},
+}}
+
+func filed(line []string) string {
+	match ReadPlaced(filing, false, line, func(path string) Place { if path == "sub" { NoFile{Reason: "Path is not a file: /sub"} } else { At{Path: "/" + path} } }) {
+	case Use as use:
+		let mut out = use.Values.Texts("folder")[0]
+		for path in use.Values.Texts("files") { out += " " + path }
+		out
+	case Refused as refused:
+		refused.Message
+	case _:
+		""
+	}
+}
+
+test ALetterNamesItsFlag { assert filed([]string{"-f", "a", "--files=b", "--f", "c", "--folder", "F"}) == "F /a /b /c" }
+
+test AFlagThatIsNeededIsMissed { assert filed([]string{"-f", "a"}) == "\nERROR\n  Missing required flag: --folder\n" }
+
+test AFolderIsNoFile { assert filed([]string{"-f", "sub", "--folder", "F"}) == "\nERROR\n  Invalid value for flag --files: \"sub\". Expected: Path is not a file: /sub\n" }
+
+// EveryPathIsPlaced: each path of a flag that repeats is kept, in order.
+law EveryPathIsPlaced(count uint8) {
+	let mut line = []string{"--folder", "F"}
+	let mut wanted = "F"
+	for i in 0..int(count)%20 {
+		line = line.Append("-f").Append("p\(i)")
+		wanted += " /p\(i)"
+	}
+	filed(line) == wanted
+}

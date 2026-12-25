@@ -1,0 +1,3 @@
+{
+  "commands": [["--help"], ["--completions", "zsh"]]
+}

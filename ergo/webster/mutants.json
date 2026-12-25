@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    {
+      "name": "a-stem-keeps-its-double-letter",
+      "file": "webster.ergo",
+      "from": "key[n-4] == key[n-5]",
+      "to": "key[n-4] != key[n-5]",
+      "killers": ["StemsUndoTheEnding"]
+    },
+    {
+      "name": "an-audited-word-is-a-form",
+      "file": "webster.ergo",
+      "from": "if line == key { return noForm }",
+      "to": "if line == key { return unknown }",
+      "killers": ["TheAuditedListNamesForms"]
+    },
+    {
+      "name": "only-a-space-is-white-space",
+      "file": "source.ergo",
+      "from": "let space = javascript.Space(r)",
+      "to": "let space = r == ' ' && javascript.Space(r)",
+      "killers": ["BlocksArePartedByAnEmptyLine"]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+import io
+import manna/bible
+import manna/bible/concordance
+import manna/bible/query
+import manna/command
+import os
+
+// `manna concordance`.
+let concordanceCommand = command.Command{Words: []string{"concordance"}, Answer: command.Ported{Run: strongs}}
+
+func strongs(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match try asked("concordance", concordance.UsageText, call) {
+	case Some as asked:
+		try readConcordance(asked.Value)
+	case None:
+	}
+}
+
+func readConcordance(ask query.Ask) fails os.Exit needs os.Ambient | go.Foreign {
+	let limit = ask.Limit.GetOr(50)
+	let answer = with context { concordance.Lexicon: try openBible() } {
+		concordance.Look(ask.Words, limit) catch {
+		case bible.Unavailable as e:
+			return unavailable(e)
+		}
+	}
+	io.NewHost().Print(if ask.JSON { concordance.AnswerJSON(answer, limit) } else { concordance.AnswerText(answer, limit) })
+}

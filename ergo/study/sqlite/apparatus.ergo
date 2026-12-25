@@ -1,0 +1,114 @@
+// Package sqlite is what stands beside the text in the Bible store,
+// `~/.bible/bible.db`: the study.Apparatus over SQLite.
+
+import json
+import manna/bible
+import manna/store
+import manna/study
+import sql
+
+// Apparatus is an open Bible store. Nothing writes to it.
+type Apparatus { file store.Store } implements study.Apparatus
+
+// Open opens the store at path, an absolute one.
+func Open(path string) Apparatus fails bible.Unavailable needs go.Foreign {
+	let file = store.Open(path) catch {
+	case store.Unavailable as e:
+		return bible.Unavailable{Reason: e.Reason}
+	}
+	Apparatus{file: file}
+}
+
+func query(a Apparatus, statement string, args []sql.Value) []sql.Row fails bible.Unavailable {
+	a.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return bible.Unavailable{Reason: e.Reason}
+	}
+}
+
+// of is the rows of a table on a verse.
+func of(a Apparatus, columns string, table string, order string, book int, chapter int, verse int) []sql.Row fails bible.Unavailable {
+	try a.query(
+		"SELECT "+columns+" FROM "+table+" WHERE book = ? AND chapter = ? AND verse = ? ORDER BY "+order,
+		[]sql.Value{sql.Int{N: int64(book)}, sql.Int{N: int64(chapter)}, sql.Int{N: int64(verse)}},
+	)
+}
+
+// Words reads a store without the italics too: an older one has no column for
+// them.
+func Words(a Apparatus, book int, chapter int, verse int) []study.Word fails bible.Unavailable {
+	let marked = try a.query("SELECT 1 FROM pragma_table_info('verse_words') WHERE name = 'italic'", []sql.Value{})
+	let mut out = []study.Word{}
+	for row in try a.of("word_text, strongs_numbers, "+(if len(marked) == 0 { "0" } else { "italic" }), "verse_words", "word_index", book, chapter, verse) {
+		out = out.Append(study.Word{Text: store.Text(row, 0), Strongs: try numbers(store.Optional(row, 1)), Italic: store.Integer(row, 2) == 1})
+	}
+	out
+}
+
+// numbers is the Strong's numbers of a word, a JSON array of them and of the
+// variants that no dictionary has an entry for, such as "H1234a".
+func numbers(listed Option[string]) []string fails bible.Unavailable {
+	let text = match listed {
+	case Some as t:
+		t.Value
+	case None:
+		return []string{}
+	}
+	let given = json.Decode(json.Codec[[]string]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return bible.Unavailable{Reason: "the Strong's numbers of a word do not read: " + text}
+	}
+	let mut out = []string{}
+	for each in given {
+		match study.NumberOf(each) {
+		case Some as number:
+			out = out.Append(number.Value)
+		case None:
+		}
+	}
+	out
+}
+
+func References(a Apparatus, book int, chapter int, verse int) []study.Reference fails bible.Unavailable {
+	let mut out = []study.Reference{}
+	for row in try a.of("ref_book, ref_chapter, ref_verse, ref_verse_end, source, preview_text", "cross_refs", "rowid", book, chapter, verse) {
+		out = out.Append(study.Reference{
+			Book:     store.Integer(row, 0),
+			Chapter:  store.Integer(row, 1),
+			Verse:    number(row, 2),
+			VerseEnd: number(row, 3),
+			Source:   if store.Text(row, 4) == "tske" { "tske" } else { "openbible" },
+			Preview:  store.Optional(row, 5),
+		})
+	}
+	out
+}
+
+func number(row sql.Row, at int) Option[int] {
+	match row.Values[at] {
+	case sql.Int as n:
+		Some[int]{Value: int(n.N)}
+	case _:
+		None
+	}
+}
+
+func Notes(a Apparatus, book int, chapter int, verse int) []study.Note fails bible.Unavailable {
+	let mut out = []study.Note{}
+	for row in try a.of("note_index, note_type, phrase, note_text", "margin_notes", "note_index", book, chapter, verse) {
+		out = out.Append(study.Note{Index: store.Integer(row, 0), Kind: kindOf(store.Text(row, 1)), Phrase: store.Text(row, 2), Text: store.Text(row, 3)})
+	}
+	out
+}
+
+func kindOf(text string) string {
+	for kind in []string{"hebrew", "greek", "alternate", "name"} {
+		if kind == text { return kind }
+	}
+	"other"
+}
+
+func Occurrences(a Apparatus, number string) int fails bible.Unavailable {
+	let rows = try a.query("SELECT COUNT(DISTINCT book || '.' || chapter || '.' || verse) FROM strongs_verses WHERE strongs_number = ?", []sql.Value{sql.Text{S: number}})
+	store.Integer(rows[0], 0)
+}

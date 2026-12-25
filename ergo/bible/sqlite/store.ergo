@@ -1,0 +1,98 @@
+// Package sqlite is the Bible store as a file, `~/.bible/bible.db`: the
+// bible.Corpus and the concordance.Lexicon over SQLite.
+
+import manna/bible
+import manna/bible/concordance
+import manna/javascript
+import manna/store
+import sql
+import strings
+
+// Store is an open Bible store. Nothing writes to it.
+type Store { file store.Store } implements bible.Corpus, concordance.Lexicon
+
+// Open opens the store at path, an absolute one.
+func Open(path string) Store fails bible.Unavailable needs go.Foreign {
+	let file = store.Open(path) catch {
+	case store.Unavailable as e:
+		return bible.Unavailable{Reason: e.Reason}
+	}
+	Store{file: file}
+}
+
+func query(s Store, statement string, args []sql.Value) []sql.Row fails bible.Unavailable {
+	s.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return bible.Unavailable{Reason: e.Reason}
+	}
+}
+
+func Chapter(s Store, book int, chapter int) []bible.Verse fails bible.Unavailable {
+	verses(try s.query(
+		"SELECT book, chapter, verse, text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? ORDER BY verse",
+		[]sql.Value{sql.Int{N: int64(book)}, sql.Int{N: int64(chapter)}},
+	))
+}
+
+// Search finds text as one phrase of SQLite's full-text index, best first by
+// its rank. Quotes and asterisks are no part of a phrase.
+func Search(s Store, text string, limit int) []bible.Verse fails bible.Unavailable {
+	let phrase = javascript.Trim(strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(text, "'", ""), "\"", ""), "*", ""))
+	if phrase == "" { return []bible.Verse{} }
+	verses(try s.query(
+		"SELECT v.book, v.chapter, v.verse, v.text FROM verses AS v JOIN verses_fts AS fts ON v.rowid = fts.rowid WHERE verses_fts MATCH ? AND v.version_code = 'KJV' ORDER BY rank LIMIT ?",
+		[]sql.Value{sql.Text{S: "\"" + phrase + "\""}, sql.Int{N: int64(limit)}},
+	))
+}
+
+func verses(rows []sql.Row) []bible.Verse {
+	let mut out = []bible.Verse{}
+	for row in rows {
+		out = out.Append(bible.Verse{Book: store.Integer(row, 0), Chapter: store.Integer(row, 1), Verse: store.Integer(row, 2), Text: store.Text(row, 3)})
+	}
+	out
+}
+
+let entryColumns = "SELECT number, language, lemma, transliteration, pronunciation, definition, kjv_definition FROM strongs "
+
+func Numbered(s Store, number string) Option[concordance.Entry] fails bible.Unavailable {
+	let found = entries(try s.query(entryColumns+"WHERE number = ?", []sql.Value{sql.Text{S: number}}))
+	if len(found) == 0 { return None }
+	Some[concordance.Entry]{Value: found[0]}
+}
+
+func Matching(s Store, text string, limit int) []concordance.Entry fails bible.Unavailable {
+	let like = sql.Text{S: "%" + text + "%"}
+	entries(try s.query(
+		entryColumns+"WHERE lemma LIKE ? COLLATE NOCASE OR transliteration LIKE ? COLLATE NOCASE OR definition LIKE ? COLLATE NOCASE ORDER BY number LIMIT ?",
+		[]sql.Value{like, like, like, sql.Int{N: int64(limit)}},
+	))
+}
+
+func entries(rows []sql.Row) []concordance.Entry {
+	let mut out = []concordance.Entry{}
+	for row in rows {
+		out = out.Append(concordance.Entry{
+			Number:          store.Text(row, 0),
+			Language:        if store.Text(row, 1) == "greek" { concordance.Greek } else { concordance.Hebrew },
+			Lemma:           store.Text(row, 2),
+			Transliteration: store.Optional(row, 3),
+			Pronunciation:   store.Optional(row, 4),
+			Definition:      store.Text(row, 5),
+			KjvDefinition:   store.Optional(row, 6),
+		})
+	}
+	out
+}
+
+func Hits(s Store, number string) []concordance.Hit fails bible.Unavailable {
+	let rows = try s.query(
+		"SELECT sv.book, b.name, sv.chapter, sv.verse, v.text, MIN(sv.word_text) FROM strongs_verses AS sv JOIN verses AS v ON v.book = sv.book AND v.chapter = sv.chapter AND v.verse = sv.verse AND v.version_code = 'KJV' JOIN books AS b ON b.number = sv.book WHERE sv.strongs_number = ? GROUP BY sv.book, sv.chapter, sv.verse, b.name, v.text ORDER BY sv.book, sv.chapter, sv.verse",
+		[]sql.Value{sql.Text{S: number}},
+	)
+	let mut out = []concordance.Hit{}
+	for row in rows {
+		out = out.Append(concordance.Hit{Book: store.Integer(row, 0), BookName: store.Text(row, 1), Chapter: store.Integer(row, 2), Verse: store.Integer(row, 3), Text: store.Text(row, 4), Word: store.Text(row, 5)})
+	}
+	out
+}

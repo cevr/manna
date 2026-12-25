@@ -1,0 +1,84 @@
+import exec
+import manna/frontmatter
+import slices
+import strings
+
+func reason(result exec.Result) string {
+	let _ = answered(result) catch {
+	case Refused as e:
+		return e.Reason
+	}
+	"no failure"
+}
+
+// AScriptThatEndsBadlyHasFailed: a note is never reported as made when
+// osascript says that it was not.
+test AScriptThatEndsBadlyHasFailed {
+	assert reason(exec.Result{Status: 1, Stdout: "", Stderr: "execution error: Not authorized (-1743)\n"}) == "osascript ended with status 1: execution error: Not authorized (-1743)"
+	assert reason(exec.Result{Status: 0, Stdout: "x-coredata://A/ICNote/p1\n", Stderr: "a warning"}) == "no failure"
+}
+
+test ATitleIsTheFirstHeadingOfTheFirstLevel {
+	assert Title("text\n## Two\n# One \n# Last") == Some[string]{Value: "One"}
+	assert Title("#Close") == None
+	assert Title("") == None
+}
+
+test ALineOfTheLogIsMarkedUnlessItIsPlacedOrJSON {
+	assert !bare("Reading file: a")
+	assert bare("  Moved: a")
+	assert bare("")
+	assert bare("{\"a\":1}")
+	assert !bare("{a}")
+}
+
+test AChapterIsTheNumberInItsName {
+	assert chapter("chapter-10-light.md") == 10
+	assert chapter("chapter-x-chapter-7.md") == 7
+	assert chapter("genesis.md") == 0
+}
+
+// ATextStaysWithinItsQuotes: whatever a title holds, the script has no quote in
+// it that is not escaped.
+law ATextStaysWithinItsQuotes(title string) {
+	let inner = quoted(title)
+	let mut at = 0
+	for at < len(inner) {
+		if inner[at] == '"' { return false }
+		at += if inner[at] == '\\' { 2 } else { 1 }
+	}
+	at == len(inner)
+}
+
+// EverySectionIsANote: the sections of a document hold its headings of the
+// second level, each title under a name of its own. Two sections of one title have
+// one name, as in the original.
+law EverySectionIsANote(titles []uint8) {
+	let mut text = "# Whole\n"
+	for i, each in titles { text += "\n## Part \(each) of \(i)\n\nText\n" }
+	let split = Split(text)
+	let slugs = slices.Transform(split.Parts, func(part Section) string { part.Slug })
+	let mut seen = []string{}
+	for slug in slugs { if !slices.Contains(seen, slug) { seen = seen.Append(slug) } }
+	len(seen) == len(slugs) && (len(titles) == 0 || len(split.Parts) == len(titles))
+}
+
+test AListIsCutToItsColumns {
+	let note = Note{ID: "i", Name: "A name that is far too long for the column it has", Created: "", Modified: "Friday, 1 January 2027 at 9:00:00 am"}
+	assert strings.Contains(RecentText([]Note{note}), "| A name that is far too long for the c...| Friday, 1 January 20\n")
+	assert RecentText([]Note{}) == "No notes found.\n"
+}
+
+// AnIdThatIsNoTextIsRefused: the original stops at a number too.
+test AnIdThatIsNoTextIsRefused {
+	let d = frontmatter.Read("---\napple_note_id: 12\n---\n") catch {
+	case frontmatter.Unreadable:
+		assert false
+		return
+	}
+	let named = noteOf(d) catch {
+	case Refused:
+		Some[string]{Value: "refused"}
+	}
+	assert named == Some[string]{Value: "refused"}
+}

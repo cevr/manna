@@ -1,0 +1,167 @@
+import strings
+
+// void tells whether an element has no content and no end tag.
+func void(name string) bool {
+	match name {
+	case "area", "base", "basefont", "br", "col", "command", "embed", "frame", "hr", "img", "input", "isindex", "keygen", "link", "meta", "param", "source", "track", "wbr":
+		true
+	case _:
+		false
+	}
+}
+
+// rawNames are the elements whose content is no markup.
+let rawNames = []string{"iframe", "noembed", "noframes", "plaintext", "script", "style", "textarea", "title", "xmp"}
+
+func rawName(name string) bool {
+	for raw in rawNames {
+		if raw == name { return true }
+	}
+	false
+}
+
+func startsRawName(start string) bool {
+	for raw in rawNames {
+		if strings.HasPrefix(raw, start) { return true }
+	}
+	false
+}
+
+// changesNaming tells whether an element's content is named another way: as
+// SVG, MathML, or HTML again inside one of them.
+func changesNaming(name string) bool {
+	match name {
+	case "svg", "math", "mi", "mo", "mn", "ms", "mtext", "annotation-xml", "foreignObject", "desc", "title":
+		true
+	case _:
+		false
+	}
+}
+
+func namingIn(name string) naming { if name == "svg" { asSVG } else if name == "math" { asMathML } else { asHTML } }
+
+// closedBy tells whether the start of an element closes the one open before
+// it, whose end tag may be left out.
+func closedBy(open string, start string) bool {
+	match start {
+	case "tr":
+		open == "tr" || open == "th" || open == "td"
+	case "th":
+		open == "th"
+	case "td":
+		open == "thead" || open == "th" || open == "td"
+	case "body":
+		open == "head" || open == "link" || open == "script"
+	case "a", "li", "option":
+		open == start
+	case "h1", "h2", "h3", "h4", "h5", "h6":
+		open == "p" || heading(open)
+	case "select", "input", "output", "button", "datalist", "textarea":
+		formControl(open)
+	case "optgroup":
+		open == "optgroup" || open == "option"
+	case "dd", "dt":
+		open == "dd" || open == "dt"
+	case "rt", "rp":
+		open == "rt" || open == "rp"
+	case "tbody", "tfoot":
+		open == "thead" || open == "tbody"
+	case "p", "address", "article", "aside", "blockquote", "details", "div", "dl", "fieldset", "figcaption", "figure", "footer", "form", "header", "hr", "main", "nav", "ol", "pre", "section", "table", "ul":
+		open == "p"
+	case _:
+		false
+	}
+}
+
+func heading(name string) bool { len(name) == 2 && name[0] == 'h' && name[1] >= '1' && name[1] <= '6' }
+
+func formControl(name string) bool {
+	match name {
+	case "input", "option", "optgroup", "select", "button", "datalist", "textarea":
+		true
+	case _:
+		false
+	}
+}
+
+// svgName is an SVG element's name with its capitals, or the name as it is.
+func svgName(name string) string {
+	match name {
+	case "altglyph":
+		"altGlyph"
+	case "altglyphdef":
+		"altGlyphDef"
+	case "altglyphitem":
+		"altGlyphItem"
+	case "animatecolor":
+		"animateColor"
+	case "animatemotion":
+		"animateMotion"
+	case "animatetransform":
+		"animateTransform"
+	case "clippath":
+		"clipPath"
+	case "feblend":
+		"feBlend"
+	case "fecolormatrix":
+		"feColorMatrix"
+	case "fecomponenttransfer":
+		"feComponentTransfer"
+	case "fecomposite":
+		"feComposite"
+	case "feconvolvematrix":
+		"feConvolveMatrix"
+	case "fediffuselighting":
+		"feDiffuseLighting"
+	case "fedisplacementmap":
+		"feDisplacementMap"
+	case "fedistantlight":
+		"feDistantLight"
+	case "fedropshadow":
+		"feDropShadow"
+	case "feflood":
+		"feFlood"
+	case "fefunca":
+		"feFuncA"
+	case "fefuncb":
+		"feFuncB"
+	case "fefuncg":
+		"feFuncG"
+	case "fefuncr":
+		"feFuncR"
+	case "fegaussianblur":
+		"feGaussianBlur"
+	case "feimage":
+		"feImage"
+	case "femerge":
+		"feMerge"
+	case "femergenode":
+		"feMergeNode"
+	case "femorphology":
+		"feMorphology"
+	case "feoffset":
+		"feOffset"
+	case "fepointlight":
+		"fePointLight"
+	case "fespecularlighting":
+		"feSpecularLighting"
+	case "fespotlight":
+		"feSpotLight"
+	case "fetile":
+		"feTile"
+	case "feturbulence":
+		"feTurbulence"
+	case "foreignobject":
+		"foreignObject"
+	case "glyphref":
+		"glyphRef"
+	case "lineargradient":
+		"linearGradient"
+	case "radialgradient":
+		"radialGradient"
+	case "textpath":
+		"textPath"
+	case _:
+		name
+	}
+}

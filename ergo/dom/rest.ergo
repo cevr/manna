@@ -1,0 +1,192 @@
+import manna/tagsoup
+
+func selectToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		b.insertText(withoutZeros(text.Text))
+	case tagsoup.Start as start:
+		b.selectStart(start)
+	case tagsoup.Finish as finish:
+		match finish.Name {
+		case "optgroup":
+			if b.currentName() == "option" && len(b.open) > 1 && b.nodes[b.open[len(b.open)-2]].Name == "optgroup" { b.pop() }
+			b.popIf("optgroup")
+		case "option":
+			b.popIf("option")
+		case "select":
+			if b.inScope("select", selectScope) { b.closeSelect() }
+		case "template":
+			b.templateFinish()
+		case _:
+		}
+	case _:
+		b.bodyToken(token)
+	}
+}
+
+func popIf(b mut builder, name string) { if b.currentName() == name { b.pop() } }
+
+func closeSelect(b mut builder) {
+	b.popUntil([]string{"select"})
+	b.resetMode()
+}
+
+func selectStart(b mut builder, start tagsoup.Start) {
+	match start.Name {
+	case "html":
+		b.bodyStart(start)
+	case "option":
+		b.popIf("option")
+		let _ = b.insertHTML("option", start.Attrs)
+	case "optgroup", "hr":
+		b.popIf("option")
+		b.popIf("optgroup")
+		let _ = b.insertHTML(start.Name, start.Attrs)
+		if start.Name == "hr" { b.pop() }
+	case "input", "keygen", "select", "textarea":
+		if b.inScope("select", selectScope) {
+			b.closeSelect()
+			if start.Name != "select" { b.take(start) }
+		}
+	case "script", "template":
+		b.headStart(start)
+	case _:
+	}
+}
+
+func selectInTableToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		if inATable(start.Name) {
+			b.closeSelect()
+			b.take(token)
+			return
+		}
+	case tagsoup.Finish as finish:
+		if inATable(finish.Name) {
+			if b.inScope(finish.Name, tableScope) {
+				b.closeSelect()
+				b.take(token)
+			}
+			return
+		}
+	case _:
+	}
+	b.selectToken(token)
+}
+
+func inATable(name string) bool { name == "table" || tablePart(name) && name != "colgroup" }
+
+func templateToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text:
+		b.bodyToken(token)
+	case tagsoup.Start as start:
+		if ofHead(start.Name) {
+			b.headStart(start)
+			return
+		}
+		let m = match start.Name {
+		case "caption", "colgroup", "tbody", "tfoot", "thead":
+			inTable
+		case "col":
+			inColumnGroup
+		case "tr":
+			inTableBody
+		case "td", "th":
+			inRow
+		case _:
+			inBody
+		}
+		b.templates[len(b.templates)-1] = m
+		b.mode = m
+		b.byMode(m, token)
+	case tagsoup.Finish as finish:
+		if finish.Name == "template" { b.templateFinish() }
+	case tagsoup.End:
+		if b.last("template") < 0 {
+			b.ended = true
+			return
+		}
+		for b.last("template") >= 0 { b.closeTemplate() }
+		b.resetMode()
+		b.take(token)
+	case _:
+	}
+}
+
+func afterBodyToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Finish as finish:
+		if finish.Name == "html" {
+			b.mode = afterAfterBody
+			return
+		}
+	case _:
+	}
+	b.afterAfterBodyToken(token)
+}
+
+func afterAfterBodyToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		if afterSpace(text.Text) != "" { b.mode = inBody }
+	case tagsoup.Start as start:
+		if start.Name != "html" { b.mode = inBody }
+	case tagsoup.Finish:
+		b.mode = inBody
+	case _:
+		b.ended = true
+		return
+	}
+	b.bodyToken(token)
+}
+
+func framesetToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		b.insertText(spacesOf(text.Text))
+	case tagsoup.Start as start:
+		match start.Name {
+		case "html":
+			b.bodyStart(start)
+		case "frameset":
+			let _ = b.insertHTML("frameset", start.Attrs)
+		case "frame":
+			b.insertVoid("frame", start.Attrs)
+		case "noframes":
+			b.headStart(start)
+		case _:
+		}
+	case tagsoup.Finish as finish:
+		if finish.Name == "frameset" && len(b.open) > 1 {
+			b.pop()
+			if b.currentName() != "frameset" { b.mode = afterFrameset }
+		}
+	case _:
+		b.ended = true
+	}
+}
+
+func afterFramesetToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Finish as finish:
+		if finish.Name == "html" { b.mode = afterAfterFrameset }
+	case tagsoup.Text as text:
+		b.insertText(spacesOf(text.Text))
+	case _:
+		b.afterAfterFramesetToken(token)
+	}
+}
+
+func afterAfterFramesetToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		b.bodyText(spacesOf(text.Text))
+	case tagsoup.Start as start:
+		if start.Name == "html" { b.bodyStart(start) } else if start.Name == "noframes" { b.headStart(start) }
+	case tagsoup.End:
+		b.ended = true
+	case _:
+	}
+}

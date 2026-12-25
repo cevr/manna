@@ -1,0 +1,105 @@
+import io
+import manna/javascript
+import manna/notes
+import sync
+import tasks
+
+// Site is the web as far as a fetch needs it.
+type Site {
+	// Get is the body of the answer, through redirects.
+	Get(address string) string fails Unreachable,
+}
+
+// Unreachable is an address that gave no answer to use, and why.
+type Unreachable { Address string, Reason string }
+
+// Kept is the files fetched before.
+type Kept {
+	// There tells whether something is at path.
+	There(path string) bool,
+	// Has is There, but a folder at path is no file.
+	Has(path string) bool fails notes.Lost,
+	// Keep makes the file whole, and the folders above it, or makes no file.
+	Keep(path string, bytes string) fails notes.Lost,
+}
+
+// NoWeeks is a page without the links of one week.
+type NoWeeks { Year int, Quarter int }
+
+// Quarter is what is asked for: one week, or all.
+type Quarter { Year int, Quarter int, Week Option[int] }
+
+type fetched { Year int, Quarter int, Week int, LessonPDF string "lessonPdf", EGWPDF string "egwPdf", LessonURL string "lessonUrl", EGWURL string "egwUrl" }
+type report { Weeks []fetched }
+
+// QuarterOf is the quarter that a month of the year is in.
+func QuarterOf(month int) int { (month-1)/3 + 1 }
+
+// Parallel is how many weeks are fetched at once.
+let Parallel = 3
+
+let book = "https://www.sabbath.school/LessonBook"
+
+// Fetch gets the files of a quarter that are not in folder yet. The weeks are
+// told of in the order that they are done in.
+func Fetch(asked Quarter, folder string, json bool) fails Unreachable | NoWeeks | notes.Lost needs Site | Kept | io.Stdout {
+	if !json { notes.Info("Fetching PDFs for " + named(asked)) }
+	let links = Weeks(javascript.Decoded(try Site.Get(book + "?year=\(asked.Year)&quarter=\(asked.Quarter)")))
+	if len(links) == 0 { return NoWeeks{Year: asked.Year, Quarter: asked.Quarter} }
+	let mut wanted = []Links{}
+	for each in links {
+		if each.Week <= weeks && each.Week == asked.Week.GetOr(each.Week) { wanted = wanted.Append(each) }
+	}
+	let done = sync.NewRef[[]fetched]([]fetched{})
+	let _ = try tasks.Transform(inTurn(wanted), Parallel, func(turn turn) int fails Unreachable | notes.Lost needs Site | Kept | io.Stdout {
+		turn.Before.Await()
+		let each = turn.Links
+		let stem = folder + "/pdfs/" + stem(asked, each.Week)
+		let one = fetched{Year: asked.Year, Quarter: asked.Quarter, Week: each.Week, LessonPDF: stem + "-lesson.pdf", EGWPDF: stem + "-egw.pdf", LessonURL: each.Lesson, EGWURL: each.EGW}
+		try keep(one.LessonURL, one.LessonPDF, turn.Under)
+		try keep(one.EGWURL, one.EGWPDF, turn.Under)
+		done.Update(func(all []fetched) []fetched { all.Append(one) })
+		if !json { notes.Info("  Week \(each.Week): " + one.LessonPDF + ", " + one.EGWPDF) }
+		let _ = turn.Under.Open()
+		each.Week
+	})
+	let all = done.Get()
+	if json { io.Stdout.Print(javascript.JSON(report{Weeks: all})) } else { notes.Info("Done — \(len(all)) week(s) fetched") }
+}
+
+// turn is a week that waits for the one before it to be under way: to ask the
+// site, or to be done. So weeks with nothing to ask for are told of in order.
+type turn { Links Links, Before sync.Latch, Under sync.Latch }
+
+func inTurn(wanted []Links) []turn {
+	let mut before = sync.NewLatch()
+	let _ = before.Open()
+	let mut out = []turn{}
+	for each in wanted {
+		let under = sync.NewLatch()
+		out = out.Append(turn{Links: each, Before: before, Under: under})
+		before = under
+	}
+	out
+}
+
+func keep(address string, path string, under sync.Latch) fails Unreachable | notes.Lost needs Site | Kept {
+	if try Kept.Has(path) { return }
+	let _ = under.Open()
+	try Kept.Keep(path, try Site.Get(try Address(address)))
+}
+
+// weeks is how many a quarter has.
+let weeks = 13
+
+func named(asked Quarter) string {
+	"Q\(asked.Quarter) \(asked.Year)" + match asked.Week {
+	case Some as week:
+		" Week \(week.Value)"
+	case None:
+		""
+	}
+}
+
+// stem is what the names of a week's files start with.
+func stem(asked Quarter, week int) string { "\(asked.Year)-Q\(asked.Quarter)-W\(week)" }

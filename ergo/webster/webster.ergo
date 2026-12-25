@@ -1,0 +1,123 @@
+// Package webster is Noah Webster's dictionary of 1828: a word's entries, the
+// King James form of a word included, and searches of the definitions.
+
+import manna/javascript
+import strings
+
+// Entry is one entry of the dictionary. A headword may have several.
+type Entry { ID int, Headword string, Definition string }
+
+// Unavailable is a store that cannot answer, with why.
+type Unavailable { Reason string }
+
+// WrongLimit is a search for less than one entry or more than a hundred.
+type WrongLimit {}
+
+// Dictionary is a store of the entries.
+type Dictionary {
+	// Under is the entries of a headword, given trimmed and in lower case, in
+	// the dictionary's order.
+	Under(key string) []Entry fails Unavailable,
+	// Defining is the entries whose definition holds every one of terms, best
+	// first: up to limit. A term is a run of letters and digits.
+	Defining(terms []string, limit int) []Entry fails Unavailable,
+
+	// AnEntryIsUnderItsHeadword: each entry a search gives is found under its
+	// headword.
+	law AnEntryIsUnderItsHeadword(limit uint8) {
+		let found = Defining([]string{"love"}, 1+int(limit)%100) catch {
+		case Unavailable:
+			return true
+		}
+		for entry in found {
+			let named = Under(Key(entry.Headword)) catch {
+			case Unavailable:
+				return true
+			}
+			let mut held = false
+			for each in named { held = held || each == entry }
+			if !held { return false }
+		}
+		len(found) <= 1+int(limit)%100
+	},
+}
+
+// Lookup is what a word's lookup gives. Key is the headword that answered.
+type Lookup { Query string, Entries []Entry, Match Match, Key string }
+
+// Match is how a word was found: as itself, as an audited King James form, by
+// the ending of a King James verb, or not at all.
+type Match = Exact{} | Alias{} | Inflection{} | Unfound{}
+
+// Look finds a word's entries.
+func Look(query string) Lookup fails Unavailable needs Dictionary {
+	let key = Key(query)
+	let known = aliasOf(key)
+	let first = match known {
+	case overrides:
+		[]Entry{}
+	case _:
+		try Dictionary.Under(key)
+	}
+	if len(first) > 0 { return Lookup{Query: query, Entries: first, Match: Exact, Key: key} }
+	match known {
+	case unknown:
+		for candidate in stems(key) {
+			let entries = try Dictionary.Under(candidate)
+			if len(entries) > 0 { return Lookup{Query: query, Entries: entries, Match: Inflection, Key: candidate} }
+		}
+	case formOf as form:
+		return try alias(query, key, form.Key)
+	case overrides as form:
+		return try alias(query, key, form.Key)
+	case noForm:
+	}
+	Lookup{Query: query, Entries: []Entry{}, Match: Unfound, Key: key}
+}
+
+func alias(query string, key string, lemma string) Lookup fails Unavailable needs Dictionary {
+	let entries = try Dictionary.Under(lemma)
+	if len(entries) == 0 { return Lookup{Query: query, Entries: entries, Match: Unfound, Key: key} }
+	Lookup{Query: query, Entries: entries, Match: Alias, Key: lemma}
+}
+
+// stems is the words that a verb in -eth or -est may be a form of: "loveth" is
+// love or lov, "runneth" runn or run.
+func stems(key string) []string {
+	if !strings.HasSuffix(key, "eth") && !strings.HasSuffix(key, "est") { return []string{} }
+	let n = len(key)
+	let mut out = []string{}
+	let bare = strings.Slice(key, 0, n-3)
+	if len(bare) >= 1 { out = out.Append(bare + "e") }
+	if len(javascript.Units(bare)) >= 2 { out = out.Append(bare) }
+	if n >= 6 && key[n-4] == key[n-5] && strings.Contains("bcdfghjklmnpqrstvwxyz", strings.Slice(key, n-4, n-3)) { out = out.Append(strings.Slice(key, 0, n-4)) }
+	out
+}
+
+// known is what the audited list says of a key: nothing, the word it is a
+// form of, a word that goes before its own entry, or that it is no form.
+type known = unknown{} | formOf{Key string} | overrides{Key string} | noForm{}
+
+// aliases has a line for each audited key: the key alone when it is no form,
+// else with its word, after a "!" when that word goes first.
+let aliases = embedded[string]("kjv-aliases.txt")
+
+func aliasOf(key string) known {
+	if key == "" || strings.Contains(key, " ") || strings.Contains(key, "\n") { return unknown }
+	for line in strings.Split(aliases, "\n") {
+		if line == key { return noForm }
+		if !strings.HasPrefix(line, key+" ") { continue }
+		let lemma = strings.Slice(line, len(key)+1, len(line))
+		if strings.HasPrefix(lemma, "! ") { return overrides{Key: strings.Slice(lemma, 2, len(lemma))} }
+		return formOf{Key: lemma}
+	}
+	unknown
+}
+
+// Search is the entries whose definition has every word of query.
+func Search(query string, limit int) []Entry fails Unavailable | WrongLimit needs Dictionary {
+	if limit < 1 || limit > 100 { return WrongLimit }
+	let terms = javascript.Words(javascript.Lower(query))
+	if len(terms) == 0 { return []Entry{} }
+	try Dictionary.Defining(terms, limit)
+}

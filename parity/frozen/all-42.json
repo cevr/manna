@@ -1,0 +1,295 @@
+{
+  "header": {
+    "reference": "d245413861faec145eb71ded90ac812e2aa41ae9",
+    "stores": {
+      "bible.db": "7732bc8404641d6d170f56be166c1a4c8f4412729389df7efbbf96c1685c8726",
+      "hymnal.db": "2df472855b2147f4c20514c9cf1b6300f212a60ff88db050f39a7cd8b9a5cdf1",
+      "study.db": "ef4e2e5cc4c1b5e69af80b7a7bef92fe501b3013497187ba797c2d98690797fb",
+      "topics.db": "7ee1934a6604106d7dcafb390894c85988ad8744a3cc296fbc70cd0c0b4400aa",
+      "webster.db": "eea8127ac9d702e749007d6a638cb2ba81078cfca6b3bda7d18971621ae677d9",
+      "webster.manifest.json": "8187b6c52b689f13e9db9c88e71eb2798b0b6a716a5285ab46523e1ea8329b69"
+    }
+  },
+  "cases": {
+    "scripture#0": {
+      "out": "John 3:16\n‹For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.›\n",
+      "err": "",
+      "code": 0
+    },
+    "scripture#1": {
+      "out": "G26 - ἀγάπη (agapē) [Greek]\nlove, i.e. affection or benevolence  specially (plural) alove-feast — (feast of) charity(-ably), dear, love.\n\nFound in 106 verses:\n\nMatthew 24:12 - \"love\"\nLuke 11:42 - \"love\"\nJohn 5:42 - \"love\"\nJohn 13:35 - \"love\"\nJohn 15:9 - \"love.\"\nJohn 15:10 - \"love.\"\nJohn 15:13 - \"love\"\nJohn 17:26 - \"love\"\nRomans 5:5 - \"love\"\nRomans 5:8 - \"love\"\nRomans 8:35 - \"love\"\nRomans 8:39 - \"love\"\nRomans 12:9 - \"love\"\nRomans 13:10 - \"Love\"\nRomans 14:15 - \"charitably.\"\nRomans 15:30 - \"love\"\n1 Corinthians 4:21 - \"love,\"\n1 Corinthians 8:1 - \"charity\"\n1 Corinthians 13:1 - \"charity,\"\n1 Corinthians 13:2 - \"charity,\"\n1 Corinthians 13:3 - \"charity,\"\n1 Corinthians 13:4 - \"Charity\"\n1 Corinthians 13:8 - \"Charity\"\n1 Corinthians 13:13 - \"charity,\"\n1 Corinthians 14:1 - \"charity,\"\n1 Corinthians 16:14 - \"charity.\"\n1 Corinthians 16:24 - \"love\"\n2 Corinthians 2:4 - \"love\"\n2 Corinthians 2:8 - \"love\"\n2 Corinthians 5:14 - \"love\"\n2 Corinthians 6:6 - \"love\"\n2 Corinthians 8:7 - \"love\"\n2 Corinthians 8:8 - \"love.\"\n2 Corinthians 8:24 - \"love,\"\n2 Corinthians 13:11 - \"love\"\n2 Corinthians 13:14 - \"love\"\nGalatians 5:6 - \"love.\"\nGalatians 5:13 - \"love\"\nGalatians 5:22 - \"love,\"\nEphesians 1:4 - \"love:\"\nEphesians 1:15 - \"love\"\nEphesians 2:4 - \"love\"\nEphesians 3:17 - \"love,\"\nEphesians 3:19 - \"love\"\nEphesians 4:2 - \"love;\"\nEphesians 4:15 - \"love,\"\nEphesians 4:16 - \"love.\"\nEphesians 5:2 - \"love,\"\nEphesians 6:23 - \"love\"\nPhilippians 1:9 - \"love\"\n... and 56 more\n",
+      "err": "",
+      "code": 0
+    },
+    "scripture#2": {
+      "out": "{\n  \"mode\": \"search\",\n  \"query\": \"love\",\n  \"entries\": [\n    {\n      \"number\": \"G1266\",\n      \"language\": \"greek\",\n      \"lemma\": \"διαμερίζω\",\n      \"transliteration\": \"diamerizō\",\n      \"pronunciation\": null,\n      \"definition\": \"to partition thoroughly (literally indistribution, figuratively in dissension) — cloven, divide, part.\",\n      \"kjvDefinition\": null\n    },\n    {\n      \"number\": \"G1973\",\n      \"language\": \"greek\",\n      \"lemma\": \"ἐπιπόθητος\",\n      \"transliteration\": \"epipothētos\",\n      \"pronunciation\": null,\n      \"definition\": \"yearned upon,i.e. greatly loved — longed for.\",\n      \"kjvDefinition\": null\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "scripture#3": {
+      "out": "",
+      "err": "manna ties: \"nowhere\" is not a verse or a verse range (e.g. \"Daniel 8:14\")\n",
+      "code": 1
+    },
+    "scripture#4": {
+      "out": "",
+      "err": "manna find: give what you remember: manna find \"<query>\"\n",
+      "code": 1
+    },
+    "scripture#5": {
+      "out": "",
+      "err": "manna find: --limit must be 1 or more\n",
+      "code": 1
+    },
+    "scripture#6": {
+      "out": "{\n  \"files\": [\n    {\n      \"file\": \"study.md\",\n      \"checked\": 0,\n      \"problems\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#0": {
+      "out": "Usage: manna egw <refcode>\n       manna egw books\n       manna egw catalog --search <term>\n       manna egw download <code>\n       manna egw study <subject>\n       manna egw search <query> [--remote]\n       manna egw sync [--json]\n       manna egw relink [code...]\n       manna egw add <folder> [--db <path>] [--dry-run] [--json]\n       manna egw remove <code> [--db <path>] [--json]\n       manna egw report [name] [--web]\n\nExamples:\n  manna egw \"PP 351.1\"          # Single paragraph\n  manna egw \"PP 351.1-5\"        # Paragraph range\n  manna egw \"PP 351\"            # Full page\n  manna egw \"PP 351-355\"        # Page range\n  manna egw \"PP\"                # Book info + TOC\n  manna egw search \"great controversy\"\n  manna egw search \"daniel\" --remote\n  manna egw catalog --search \"uriah smith\"\n  manna egw download DAR\n  manna egw study \"seven last plagues\"\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#1": {
+      "out": "No books found in local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#2": {
+      "out": "Book \"GC\" not found in local database.\nTry `manna egw download GC` to fetch it from the API.\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#3": {
+      "out": "John 3:16\n‹For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.›\n\n## words  22/25\n  For  G1063\n  God  G3588 G2316\n  so  G3779\n  loved  G25\n  world,  G3588 G2889\n  that  G5620\n  gave  G1325\n  his  G846\n  begotten  G3439\n  Son,  G3588 G5207\n  that  G2443\n  whosoever  G3956\n  believeth  G4100\n  in  G1519\n  him  G846\n  should  G622\n  not  G3361\n  perish,  G622\n  but  G235\n  have  G2192\n  everlasting  G166\n  life.  G2222\n## cross-references  109\n  Matthew 9:13  [openbible]\n  John 1:29  [openbible]\n  John 6:40  [openbible]\n  1 John 4:9-10  [openbible]\n  Romans 5:8  [openbible]\n  John 3:15  [openbible]\n  Luke 2:14  [openbible]\n  Genesis 22:12  [openbible]\n  John 1:18  [openbible]\n  Revelation 1:5  [openbible]\n  Titus 3:4  [openbible]\n  1 Timothy 1:15-16  [openbible]\n  1 John 4:19  [openbible]\n  2 Corinthians 5:19-21  [openbible]\n  Romans 5:10  [openbible]\n  John 10:28  [openbible]\n  John 3:36  [openbible]\n  John 11:25-26  [openbible]\n  2 Thessalonians 2:16  [openbible]\n  John 1:14  [openbible]\n  Mark 12:6  [openbible]\n  Ephesians 2:4  [openbible]\n  Romans 8:32  [openbible]\n  Luke 2:14  [tske]\n  Romans 5:8  [tske]\n  2 Corinthians 5:19-21  [tske]\n  Titus 3:4  [tske]\n  1 John 4:9  [tske]\n  1 John 4:10  [tske]\n  1 John 4:19  [tske]\n  John 1:14  [tske]\n  John 1:18  [tske]\n  Genesis 22:12  [tske]\n  Mark 12:6  [tske]\n  Romans 5:10  [tske]\n  Romans 8:32  [tske]\n  John 3:15  [tske]\n  Matthew 9:13  [tske]\n  1 Timothy 1:15  [tske]\n  1 Timothy 1:16  [tske]\n  Genesis 22:2  [tske]\n  Deuteronomy 30:15  [tske]\n  Psalms 2:7  [tske]\n  Psalms 36:7  [tske]\n  Psalms 40:10  [tske]\n  Proverbs 8:4  [tske]\n  Proverbs 8:24  [tske]\n  Proverbs 8:35  [tske]\n  Isaiah 9:6  [tske]\n  Isaiah 51:6  [tske]\n  Isaiah 55:4  [tske]\n  Ezekiel 2:1  [tske]\n  Ezekiel 47:9  [tske]\n  Zechariah 9:17  [tske]\n  Matthew 7:11  [tske]\n  Matthew 17:5  [tske]\n  Matthew 21:37  [tske]\n  Matthew 25:46  [tske]\n  Matthew 26:63  [tske]\n  Matthew 27:43  [tske]\n  Mark 1:1  [tske]\n  Mark 1:11  [tske]\n  Mark 9:7  [tske]\n  Mark 16:16  [tske]\n  Luke 1:78  [tske]\n  Luke 9:35  [tske]\n  Luke 20:13  [tske]\n  John 1:34  [tske]\n  John 3:36  [tske]\n  John 4:10  [tske]\n  John 5:24  [tske]\n  John 5:43  [tske]\n  John 6:29  [tske]\n  John 6:47  [tske]\n  John 6:51  [tske]\n  John 7:29  [tske]\n  John 8:51  [tske]\n  John 10:28  [tske]\n  John 14:4  [tske]\n  John 20:31  [tske]\n  Acts 16:31  [tske]\n  Romans 1:3  [tske]\n  Romans 4:11  [tske]\n  Romans 5:15  [tske]\n  Romans 8:39  [tske]\n  1 Corinthians 2:9  [tske]\n  2 Corinthians 1:19  [tske]\n  2 Corinthians 5:15  [tske]\n  2 Corinthians 5:18  [tske]\n  2 Corinthians 9:15  [tske]\n  Galatians 2:20  [tske]\n  Galatians 4:4  [tske]\n  Colossians 1:15  [tske]\n  Colossians 3:3  [tske]\n  2 Thessalonians 2:16  [tske]\n  Titus 1:2  [tske]\n  Hebrews 1:2  [tske]\n  Hebrews 1:6  [tske]\n  Hebrews 2:3  [tske]\n  Hebrews 2:9  [tske]\n  Hebrews 5:5  [tske]\n  Hebrews 10:39  [tske]\n  Hebrews 11:17  [tske]\n  1 John 3:1  [tske]\n  1 John 3:16  [tske]\n  1 John 4:14  [tske]\n  1 John 5:10  [tske]\n  1 John 5:11  [tske]\n  Revelation 2:18  [tske]\n## margin-notes  0\n## commentary  0\n## parallel-writings  0/0\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#4": {
+      "out": "G26  ἀγάπη  [greek]\n  agapē\n  love, i.e. affection or benevolence  specially (plural) alove-feast — (feast of) charity(-ably), dear, love.\n\n## occurrences  50/106\n  Matthew 24:12  love\n  Luke 11:42  love\n  John 5:42  love\n  John 13:35  love\n  John 15:9  love.\n  John 15:10  love.\n  John 15:13  love\n  John 17:26  love\n  Romans 5:5  love\n  Romans 5:8  love\n  Romans 8:35  love\n  Romans 8:39  love\n  Romans 12:9  love\n  Romans 13:10  Love\n  Romans 14:15  charitably.\n  Romans 15:30  love\n  1 Corinthians 4:21  love,\n  1 Corinthians 8:1  charity\n  1 Corinthians 13:1  charity,\n  1 Corinthians 13:2  charity,\n  1 Corinthians 13:3  charity,\n  1 Corinthians 13:4  Charity\n  1 Corinthians 13:8  Charity\n  1 Corinthians 13:13  charity,\n  1 Corinthians 14:1  charity,\n  1 Corinthians 16:14  charity.\n  1 Corinthians 16:24  love\n  2 Corinthians 2:4  love\n  2 Corinthians 2:8  love\n  2 Corinthians 5:14  love\n  2 Corinthians 6:6  love\n  2 Corinthians 8:7  love\n  2 Corinthians 8:8  love.\n  2 Corinthians 8:24  love,\n  2 Corinthians 13:11  love\n  2 Corinthians 13:14  love\n  Galatians 5:6  love.\n  Galatians 5:13  love\n  Galatians 5:22  love,\n  Ephesians 1:4  love:\n  Ephesians 1:15  love\n  Ephesians 2:4  love\n  Ephesians 3:17  love,\n  Ephesians 3:19  love\n  Ephesians 4:2  love;\n  Ephesians 4:15  love,\n  Ephesians 4:16  love.\n  Ephesians 5:2  love,\n  Ephesians 6:23  love\n  Philippians 1:9  love\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#5": {
+      "out": "sabbath  [catalog]\n\n## key-verses  0/0  (open)\n## egw-statements  0/0\n## commentary  0/0\n## pioneer-witnesses  0/0\n## cross-references  0/0\n## related-topics  0/0\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#6": {
+      "out": "sabbath\n\n## topics  0\n## strongs  0\n## verses  8\n  Mark 2:27  And he said unto them, ‹The sabbath was made for man, and not man for the sabbath:›\n  Exodus 31:16  Wherefore the children of Israel shall keep the sabbath, to observe the sabbath throughout their generations, [for] a perpetual covenant.\n  Exodus 20:8  Remember the sabbath day, to keep it holy.\n  Matthew 12:5  ‹Or have ye not read in the law, how that on the sabbath days the priests in the temple profane the sabbath, and are blameless?›\n  Leviticus 25:4  But in the seventh year shall be a sabbath of rest unto the land, a sabbath for the LORD: thou shalt neither sow thy field, nor prune thy vineyard.\n  Jeremiah 17:22  Neither carry forth a burden out of your houses on the sabbath day, neither do ye any work, but hallow ye the sabbath day, as I commanded your fathers.\n  Mark 2:28  ‹Therefore the Son of man is Lord also of the sabbath.›\n  Luke 23:54  And that day was the preparation, and the sabbath drew on.\n## writings  0\n## catalog  2\n  naves-topical-bible.sabbath  SABBATH\n  naves-topical-bible.sabbath-day-s-journey  SABBATH DAY' S JOURNEY\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#7": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#8": {
+      "out": "grace\nGRACE, noun [Latin gratia, which is formed on the Celtic; Eng. agree, congruous, and ready. The primary sense of gratus, is free, ready, quick, willing, prompt, from advancing.]\n\n1. Favor; good will; kindness; disposition to oblige another; as a grant made as an act of grace\n\nOr each, or all, may win a lady's grace\n\n2. Appropriately, the free unmerited love and favor of God, the spring and source of all the benefits men receive from him.\n\nAnd if by grace then it is no more of works. Romans 11:5.\n\n3. Favorable influence of God; divine influence or the influence of the spirit, in renewing the heart and restraining from sin.\n\nMy grace is sufficient for thee. 2 Corinthians 12:9.\n\n4. The application of Christ's righteousness to the sinner.\n\nWhere sin abounded, grace did much more abound. Romans 5:2.\n\n5. A state of reconciliation to God. Romans 5:2:2.\n\n6. Virtuous or religious affection or disposition, as a liberal disposition, faith, meekness, humility, patience, etc. proceeding from divine influence.\n\n7. Spiritual instruction, improvement and edification. Ephesians 4:29.\n\n8. Apostleship, or the qualifications of an apostle. Ephesians 3:8.\n\n9. Eternal life; final salvation. 1 Peter 1:13.\n\n10. Favor; mercy; pardon.\n\nBow and sue for grace\n\nWith suppliant knee.\n\n11. Favor conferred.\n\nI should therefore esteem it a great favor and grace\n\n12. Privilege.\n\nTo few great Jupiter imparts this grace\n\n13. That in manner, deportment or language which renders it appropriate and agreeable; suitableness; elegance with appropriate dignity. We say, a speaker delivers his address with grace; a man performs his part with grace\n\nGRACE was in all her steps.\n\nHer purple habit sits with such a grace\n\nOn her smooth shoulders.\n\n14. Natural or acquired excellence; any endowment that recommends the possessor to others; as the graces of wit and learning.\n\n15. Beauty; embellishment; in general, whatever adorns and recommends to favor; sometimes, a single beauty.\n\nI pass their form and every charming grace\n\n16. Beauty deified; among pagans, a goddess. The graces were three in number, Aglaia, Thalia, and Euphrosyne, the constant attendants of Venus.\n\nThe loves delighted, and the graces played.\n\n17. Virtue physical; as the grace of plants. [Not used.]\n\n18. The title of a duke or an archbishop, and formerly of the king of England, meaning your goodness or clemency. His grace the Duke of York. Your grace will please to accept my thanks.\n\n19. A short prayer before or after meat; a blessing asked, or thanks rendered.\n\n20. In music, graces signifies turns, trills and shakes introduced for embellishment.\n\nDay in grace in theology, time of probation, when an offer is made to sinners.\n\nDays in grace in commerce, the days immediately following the day when a bill or note becomes due, which days are allowed to the debtor or payor to make payment in. In Great Britain and the United States the days of grace are three, but in other countries more; the usages of merchants being different.\n\nGRACE, verb transitive To adorn; to decorate; to embellish and dignify.\n\nGreat Jove and Phoebus graced his noble line.\n\nAnd hail, ye fair, of every charm possess'd,\n\nWho grace this rising empire of the west.\n\n1. To dignify or raise by act of favor; to honor.\n\nHe might at his pleasure grace or disgrace whom\n\nhe would in court.\n\n2. To favor; to honor.\n\n3. To supply with heavenly grace\n\n",
+      "err": "",
+      "code": 0
+    },
+    "writings#9": {
+      "out": "SDA Hymnal Categories:\n\n1. Adoration and Praise\n2. Morning Worship\n3. Evening Worship\n4. Opening of Worship\n5. Close of Worship\n6. Trinity\n7. Love of God\n8. Majesty and Power of God\n9. Power of God in Nature\n10. Faithfulness of God\n11. Grace and Mercy of God\n12. First Advent\n13. Birth\n14. Life and Ministry\n15. Sufferings and Death\n16. Resurrection and Ascension\n17. Priesthood\n18. Love of Christ for Us\n19. Second Advent\n20. Kingdom and Reign\n21. Glory and Praise\n22. Holy Spirit\n23. Holy Scriptures\n24. Invitation\n25. Repentance\n26. Forgiveness\n27. Consecration\n28. Baptism\n29. Salvation and Redemption\n30. Community in Christ\n31. Mission of the Church\n32. Church Dedication\n33. Ordination\n34. Child Dedication\n35. Sabbath\n36. Communion\n37. Law and Grace\n38. Spiritual Gifts\n39. Judgment\n40. Resurrection of the Saints\n41. Eternal Life\n42. Early Advent\n43. Our Love for God\n44. Joy and Peace\n45. Hope and Comfort\n46. Meditation and Prayer\n47. Faith and Trust\n48. Guidance\n49. Thankfulness\n50. Humility\n51. Loving Service\n52. Love for One Another\n53. Obedience\n54. Watchfulness\n55. Christian Warfare\n56. Pilgrimage\n57. Stewardship\n58. Health and Wholeness\n59. Love of Country\n60. Love in the Home\n61. Marriage\n62. Sentences and Responses\n63. Scripture Readings\n64. Canticles and Prayers\n65. Calls to Worship\n66. Words of Assurance\n67. Offertory Sentences\n68. Benedictions\n",
+      "err": "",
+      "code": 0
+    },
+    "notes#0": {
+      "out": "[info] 🔄 Fetching list of notes...\n[info] 📊 Parsing note list...\n[info] ✅ Found 0 notes.\nNo notes found.\n",
+      "err": "",
+      "code": 0
+    },
+    "notes#1": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "notes#2": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "notes#3": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "notes#4": {
+      "out": "[info] Starting outline export for Q1 2001\n[info] No Sabbath School lessons to export\n",
+      "err": "",
+      "code": 0
+    },
+    "notes#5": {
+      "out": "---\ncreated_at: '2026-01-02T03:04:05Z'\ntopic: Love\n---\n\n# Love\n\n**Thesis.** t\n\n**Method.** m\n\n---\n\n## Table of Contents\n\n**Part I**\n\n1. Love\n\n---\n\n# Part I\n\n## 1. Love\n\n**Symbols defined here:**\n- the well\n\nGod is love.\n\n---\n\n## Appendix — Symbol Dictionary\n\nEvery symbol defined in this handbook, alphabetically (leading articles ignored), with its receipts and owning section.\n\n- the well. — defined in \"Love\".\n\n",
+      "err": "\n[dry-run] 1 sections, 1 symbols — not written.\n",
+      "code": 0
+    },
+    "notes#6": {
+      "out": "USAGE\n  manna handbook save [flags] <dir>\n\nARGUMENTS\n  dir directory    Directory containing handbook.json and the per-section .md files\n\nFLAGS\n  --out, -o string     Output path (overrides the manifest outPath)\n  --manifest string    Path to the manifest JSON (default: <dir>/handbook.json)\n  --dry-run            Print the assembled handbook to stdout; write nothing\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for argument <dir>: \"no-such-folder\". Expected: Path does not exist: $WORLD/work/no-such-folder\n",
+      "code": 1
+    },
+    "notes#7": {
+      "out": "",
+      "err": "Could not parse Keynote output.\n",
+      "code": 1
+    },
+    "notes#8": {
+      "out": "",
+      "err": "[error] No files specified. Use --files or -f to specify files to export.\n",
+      "code": 0
+    },
+    "notes#9": {
+      "out": "[info] [dry-run] Would export 1 file(s) to Apple Notes...\n  Would create note \"$WORLD/work/study.md\"\n[info] [dry-run] No changes made. 1 file(s) previewed.\n",
+      "err": "",
+      "code": 0
+    },
+    "notes:home/host-calls.log": {
+      "out": "osascript\n-e\n\n    set noteList to {}\n    tell application \"Notes\"\n      set allNotes to every note\n      set noteCount to count of allNotes -- Get total count\n      set counter to 0\n      repeat with i from 1 to noteCount\n        if counter is 20 then exit repeat -- Stop after 20\n        set aNote to item i of allNotes\n\n        set noteId to id of aNote\n        set noteName to name of aNote\n        set noteCreationDate to creation date of aNote as string\n        set noteModificationDate to modification date of aNote as string\n        set end of noteList to {noteId:noteId, noteName:noteName, creationDate:noteCreationDate, modificationDate:noteModificationDate}\n        set counter to counter + 1 -- Increment counter\n      end repeat\n    end tell\n\n    -- Format the output as a simple, parseable string (e.g., ID|Name|Created|Modified newline)\n    set output to \"\"\n    repeat with noteProps in noteList\n      set output to output & noteProps's noteId & \"|\" & noteProps's noteName & \"|\" & noteProps's creationDate & \"|\" & noteProps's modificationDate & \"\n\"\n    end repeat\n    return output\n  \n--\nosascript\n-l\nJavaScript\n-e\n(function(){\n  var kn = Application('Keynote');\n  var openedByUs = false;\n  var doc;\n  \n  var ds = kn.documents.whose({ name: { _contains: \"Deck\" } })();\n  if (ds.length === 0) { return JSON.stringify({ error: 'deck not found' }); }\n  doc = ds[0];\n  \n  var out = [];\n  var slides = doc.slides();\n  for (var i = 0; i < slides.length; i++) {\n    var s = slides[i];\n    var tis = s.textItems();\n    var capParts = []; var marker = null;\n    for (var j = 0; j < tis.length; j++) {\n      var t = tis[j].objectText();\n      if (t === null || t === undefined || t === '') continue;\n      if (t.indexOf('[MISSING IMAGE:') === 0) { marker = t; continue; }\n      capParts.push(t);\n    }\n    var imgs = s.images();\n    var image = null;\n    if (imgs.length > 0) { try { image = imgs[0].fileName(); } catch (e) { image = '(image)'; } }\n    else if (marker) { image = marker; }\n    var notes = '';\n    try { notes = s.presenterNotes(); } catch (e) { notes = ''; }\n    out.push({ index: i + 1, caption: capParts.join(' / '), image: image, notes: notes });\n  }\n  var deckName = doc.name();\n  if (openedByUs) { try { doc.close({ saving: 'no' }); } catch (e) {} }\n  return JSON.stringify({ ok: true, deck: deckName, slides: out });\n})();\n--\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#0": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ topics.db (ready)\n✓ hymnal.db (SDA Hymnal (695 hymns and 225 readings))\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/home/.bible\n",
+      "err": "",
+      "code": 0
+    },
+    "stores#1": {
+      "out": "USAGE\n  manna sync [flags]\n\nFLAGS\n  --force    \n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "root#0": {
+      "out": "Bible study tools\n\nUsage: manna <command> [options]\n\nCommands:\n  verse             Read or search Bible text\n  find              Find verses from an idea or half-remembered wording\n  ties              The verses the pioneers cite beside a verse, with their sources\n  concordance       Search Strong's concordance entries\n  egw               Read or search Ellen G. White writings\n  check             Verify a document's quotations against the corpus\n  studies           Generate and manage studies\n  sabbath-school    Generate Sabbath School outlines\n  messages          Generate sermon messages\n  readings          Manage reading material\n  slides            Build presentation decks\n  handbook          Generate handbook studies\n  hymns             Search hymns\n  webster           Look up Webster 1828 words or search definitions\n  notes             Export and organize Apple Notes\n  export            Export generated output\n  init              Initialize local data\n  sync              Synchronize local data\n  study             Study one verse or one Strong's number\n  topics            Report or install runtime topic content\n  wiki              Browse compiled topic pages\n\nRun 'manna <command> --help' for command-specific help.\n",
+      "err": "",
+      "code": 0
+    },
+    "root#1": {
+      "out": "USAGE\n  manna <subcommand> [flags]\n\nFLAGS\n  --verbose    Enable verbose logging\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  concordance       \n  verse             \n  find              Find verses from an idea or half-remembered wording\n  ties              The verses the pioneers cite beside a verse, with their sources\n  egw               \n  check             Verify a document's Scripture and witness quotations word for word against the corpus\n  slides            \n  handbook          \n  hymns             \n  webster           Look up Webster 1828 words or search their definitions\n  messages          \n  notes             \n  sabbath-school    \n  studies           \n  readings          \n  export            \n  init              \n  sync              \n  study             \n  topics            \n  wiki              \n",
+      "err": "",
+      "code": 0
+    },
+    "root#2": {
+      "out": "USAGE\n  manna <subcommand> [flags]\n\nFLAGS\n  --verbose    Enable verbose logging\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  concordance       \n  verse             \n  find              Find verses from an idea or half-remembered wording\n  ties              The verses the pioneers cite beside a verse, with their sources\n  egw               \n  check             Verify a document's Scripture and witness quotations word for word against the corpus\n  slides            \n  handbook          \n  hymns             \n  webster           Look up Webster 1828 words or search their definitions\n  messages          \n  notes             \n  sabbath-school    \n  studies           \n  readings          \n  export            \n  init              \n  sync              \n  study             \n  topics            \n  wiki              \n",
+      "err": "",
+      "code": 0
+    },
+    "root#3": {
+      "out": "USAGE\n  manna hymns get [flags] <number>\n\nARGUMENTS\n  number integer    \n\nFLAGS\n  --json    Output JSON instead of formatted text\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --verbose in command manna hymns\n",
+      "code": 1
+    },
+    "root#4": {
+      "out": "USAGE\n  manna hymns <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  get           \n  search        \n  categories    \n  category      \n",
+      "err": "",
+      "code": 0
+    },
+    "root#5": {
+      "out": "USAGE\n  manna verse [flags] [<query...>]\n\nARGUMENTS\n  query... string     (optional)\n\nFLAGS\n  --json             Output JSON instead of formatted text\n  --limit integer    Max results for search/list output\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "root#6": {
+      "out": "USAGE\n  manna <subcommand> [flags]\n\nFLAGS\n  --verbose    Enable verbose logging\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  concordance       \n  verse             \n  find              Find verses from an idea or half-remembered wording\n  ties              The verses the pioneers cite beside a verse, with their sources\n  egw               \n  check             Verify a document's Scripture and witness quotations word for word against the corpus\n  slides            \n  handbook          \n  hymns             \n  webster           Look up Webster 1828 words or search their definitions\n  messages          \n  notes             \n  sabbath-school    \n  studies           \n  readings          \n  export            \n  init              \n  sync              \n  study             \n  topics            \n  wiki              \n",
+      "err": "\nERROR\n  Unknown subcommand \"nope\" for \"manna\"\n\n  Did you mean this?\n    notes\n",
+      "code": 1
+    },
+    "root#7": {
+      "out": "USAGE\n  manna <subcommand> [flags]\n\nFLAGS\n  --verbose    Enable verbose logging\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  concordance       \n  verse             \n  find              Find verses from an idea or half-remembered wording\n  ties              The verses the pioneers cite beside a verse, with their sources\n  egw               \n  check             Verify a document's Scripture and witness quotations word for word against the corpus\n  slides            \n  handbook          \n  hymns             \n  webster           Look up Webster 1828 words or search their definitions\n  messages          \n  notes             \n  sabbath-school    \n  studies           \n  readings          \n  export            \n  init              \n  sync              \n  study             \n  topics            \n  wiki              \n",
+      "err": "\nERROR\n  Unrecognized flag: --nope in command manna\n",
+      "code": 1
+    },
+    "seed-42-0#0": {
+      "out": "No verses found matching \"joel 4  : 3  - 7\".\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#1": {
+      "out": "H3259 - יָעַד (yāʿaḏ) [Hebrew]\nto fix upon (by agreement or appointment); by implication, to meet (at a stated time), to summon (to trial), to direct (in a certain quarter or position), to engage (for marriage) — agree,(maxke an) appoint(-ment, a time), assemble (selves), betroth, gather (selves, together), meet (together), set (a time).\n\nFound in 29 verses:\n\nExodus 21:8 - \"betrothed\"\nExodus 21:9 - \"betrothed\"\nExodus 25:22 - \"meet\"\nExodus 29:42 - \"meet\"\nExodus 29:43 - \"meet\"\nExodus 30:6 - \"meet\"\nExodus 30:36 - \"meet\"\nNumbers 10:3 - \"assemble\"\nNumbers 10:4 - \"gather\"\nNumbers 14:35 - \"together\"\nNumbers 16:11 - \"together\"\nNumbers 17:4 - \"meet\"\nNumbers 27:3 - \"together\"\nJoshua 11:5 - \"together,\"\n2 Samuel 20:5 - \"appointed\"\n1 Kings 8:5 - \"assembled\"\n2 Chronicles 5:6 - \"assembled\"\nNehemiah 6:2 - \"meet\"\nNehemiah 6:10 - \"together\"\nJob 2:11 - \"appointment\"\nJob 9:19 - \"set\"\nPsalms 48:4 - \"assembled,\"\nJeremiah 24:1 - \"set\"\nJeremiah 47:7 - \"appointed\"\nJeremiah 49:19 - \"time?\"\nJeremiah 50:44 - \"time?\"\nEzekiel 21:16 - \"set.\"\nAmos 3:3 - \"agreed?\"\nMicah 6:9 - \"appointed\"\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#2": {
+      "out": "#108 — Amazing Grace\nCategory: Grace and Mercy of God\n\nVerse 1:\nAmazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see.\n\nVerse 2:\n'Twas grace that taught my heart to fear,\nAnd grace my fears relieved;\nHow precious did that grace appear\nThe hour I first believed.\n\nVerse 3:\nThe Lord has promised good to me,\nHis word my hope secures;\nHe will my shield and portion be,\nAs long as life endures.\n\nVerse 4:\nThrough many dangers, toils, and snares,\nI have already come;\n'Tis grace hath brought me safe thus far,\nAnd grace will lead me home.\n\nVerse 5:\nWhen we've been there ten thousand years,\nBright shining as the sun,\nWe've no less days to sing God's praise\nThan when we'd first begun.\n\nTopics: GOD THE FATHER, Grace and Mercy\nTunes: Amazing Grace; New Britain\nMetres: C. M.\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#3": {
+      "out": "No hymns found matching \"Lord's day\".\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#4": {
+      "out": "sabbath\nSABBATH, noun\n\n1. The day which God appointed to be observed by the Jews as a day of rest from all secular labor or employments, and to be kept holy and consecrated to his service and worship. This was originally the seventh day of the week, the day on which God rested from the work of creation; and this day is still observed by the Jews and some christians, as the sabbath But the christian church very early begun and still continue to observe the first day of the week, in commemoration of the resurrection of Christ on that day, by which the work of redemption was completed. Hence it is often called the Lords day. The heathen nations in the north of Europe dedicated this day to the sun, and hence their christian descendants continue to call the day Sunday. But in the United States, christians have to a great extent discarded the heathen name, and adopted the Jewish name sabbath\n\n2. Intermission of pain or sorrow; time of rest.\n\nPeaceful sleep out the sabbath of the tomb.\n\n3. The sabbatical year among the Israelites. Leviticus 25:2.\n\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#5": {
+      "out": "",
+      "err": "manna ties: \"spaced\" is not a verse or a verse range (e.g. \"Daniel 8:14\")\n",
+      "code": 1
+    },
+    "seed-42-1#0": {
+      "out": "No verses found matching \"2J\".\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#1": {
+      "out": "H4997 - נֹאד (nō'ḏ) [Hebrew]\na (skin or leather) bag (for fluids) — bottle.\n\nFound in 6 verses:\n\nJoshua 9:4 - \"bottles,\"\nJoshua 9:13 - \"bottles\"\nJudges 4:19 - \"bottle\"\n1 Samuel 16:20 - \"bottle\"\nPsalms 56:8 - \"bottle:\"\nPsalms 119:83 - \"bottle\"\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#2": {
+      "out": "#48 — Softly Now the Light of Day\nCategory: Evening Worship\n\nVerse 1:\nSoftly now the light of day\nFades upon our sight away;\nFree from care, from labor free,\nLord, we would commune with Thee.\n\nVerse 2:\nThou, whose all-pervading eye\nNought escapes, without, within,\nPardon each infirmity,\nOpen fault, and secret sin.\n\nVerse 3:\nSoon from us the light of day\nShall forever pass away;\nThen, from sin and sorrow free,\nTake us, Lord, to dwell with Thee.\n\nTopics: EVENING WORSHIP\nTunes: Seymour\nMetres: 7.7.7.7.\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#3": {
+      "out": "Usage: manna hymns search <query> [--json]\n\nExamples:\n  manna hymns search \"amazing grace\"\n  manna hymns search faith\n  manna hymns search \"turn your eyes\"\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#4": {
+      "out": "No Webster 1828 entry for \"zzqx\".\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#5": {
+      "out": "",
+      "err": "manna ties: \"no\" is not a verse or a verse range (e.g. \"Daniel 8:14\")\n",
+      "code": 1
+    },
+    "seed-42-2#0": {
+      "out": "Found 2 verses matching \"grace\":\n\nJohn 1:16\nAnd of his fulness have all we received, and grace for grace.\n\nRomans 11:6\nAnd if by grace, then [is it] no more of works: otherwise grace is no more grace. But if [it be] of works, then is it no more grace: otherwise work is no more work.\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#1": {
+      "out": "G5508 - Χίος (chios) [Greek]\nChios, an island in the Mediterranean — Chios.\n\nFound in 1 verse:\n\nActs 20:15 - \"Chios;\"\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#2": {
+      "out": "#463 — Peace, Perfect Peace\nCategory: Joy and Peace\n\nVerse 1:\nPeace, perfect peace, in this dark world of sin?\nThe blood of Jesus whispers peace within.\n\nVerse 2:\nPeace, perfect peace, by thronging duties pressed?\nTo do the will of Jesus: this is rest.\n\nVerse 3:\nPeace, perfect peace, with loved ones far away?\nIn Jesus' keeping we are safe, and they.\n\nVerse 4:\nPeace, perfect peace, our future all unknown?\nJesus we know, and He is on the throne.\n\nTopics: JOY AND PEACE\nTunes: Pax tecum\nMetres: 10.10.\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#3": {
+      "out": "Found 20 hymns matching \"grace\":\n\n#4 — Praise My Soul the King of Heaven (Adoration and Praise)\n  \"Praise, my soul, the King of heaven;\"\n\n#7 — The Lord in Zion Reigneth (Adoration and Praise)\n  \"The Lord in Zion reigneth,\"\n\n#13 — New Songs of Celebration Render (Adoration and Praise)\n  \"New songs of celebration render\"\n\n#15 — My Maker and My King (Adoration and Praise)\n  \"My Maker and my King,\"\n\n#18 — O Morning Star How Fair and Bright (Adoration and Praise)\n  \"O Morning Star, how fair and bright!\"\n\n#20 — O Praise Ye the Lord (Adoration and Praise)\n  \"O praise ye the Lord!\"\n\n#25 — Praise the Lord, His Glories Show (Adoration and Praise)\n  \"Praise the Lord, His glories show, Alleluia!\"\n\n#36 — O Thou in Whose Presence (Adoration and Praise)\n  \"O Thou in whose presence my soul takes delight,\"\n\n#37 — O Sing, My Soul, Your Maker's Praise (Adoration and Praise)\n  \"O sing my soul, your Maker's praise\"\n\n#45 — Open Now Thy Gates of Beauty (Morning Worship)\n  \"Open now Thy gates of beauty,\"\n\n#47 — God, Who Made the Earth and Heaven (Evening Worship)\n  \"God, who made the earth and heaven,\"\n\n#50 — Abide With Me (Evening Worship)\n  \"Abide with me; fast falls the eventide;\"\n\n#51 — Day Is Dying in the West (Evening Worship)\n  \"Day is dying in the west;\"\n\n#54 — O Gladsome Light (Evening Worship)\n  \"O gladsome light O grace\"\n\n#61 — God Is Here (Opening of Worship)\n  \"God is here! As we His people\"\n\n#62 — How Lovely Is Thy Dwelling Place (Opening of Worship)\n  \"How lovely is Thy dwelling place,\"\n\n#64 — Lord, Dismiss Us With Thy Blessing (Close of Worship)\n  \"Lord, dismiss us with Thy blessing;\"\n\n#67 — O Lord Now Let Your Servant (Close of Worship)\n  \"O Lord, now let Your servant\"\n\n#80 — O World of God (Love of God)\n  \"O world of God, so vast and strange,\"\n\n#81 — Though I Speak With Tongues (Love of God)\n  \"Though I speak with tongues of men and angels,\"\n\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#4": {
+      "out": "faith\nFAITH, noun [Latin fides, fido, to trust; Gr. to persuade, to draw towards any thing, to conciliate; to believe, to obey. In the Greek Lexicon of Hederic it is said, the primitive signification of the verb is to bind and draw or lead, as signifies a rope or cable. But this remark is a little incorrect. The sense of the verb, from which that of rope and binding is derived, is to strain, to draw, and thus to bind or make fast. A rope or cable is that which makes fast. Heb.]\n\n1. Belief; the assent of the mind to the truth of what is declared by another, resting on his authority and veracity, without other evidence; the judgment that what another states or testifies is the truth. I have strong faith or no faith in the testimony of a witness, or in what a historian narrates.\n\n2. The assent of the mind to the truth of a proposition advanced by another; belief, or probable evidence of any kind.\n\n3. In theology, the assent of the mind or understanding to the truth of what God has revealed. Simple belief of the scriptures, of the being and perfections of God, and of the existence, character and doctrines of Christ, founded on the testimony of the sacred writers, is called historical or speculative faith; a faith little distinguished from the belief of the existence and achievements of Alexander or of Cesar.\n\n4. Evangelical, justifying, or saving faith is the assent of the mind to the truth of divine revelation, on the authority of God's testimony, accompanied with a cordial assent of the will or approbation of the heart; an entire confidence or trust in God's character and declarations, and in the character and doctrines of Christ, with an unreserved surrender of the will to his guidance, and dependence on his merits for salvation. In other words, that firm belief of God's testimony, and of the truth of the gospel, which influences the will, and leads to an entire reliance on Christ for salvation.\n\nBeing justified by faith Romans 5:1.\n\nWithout faith it is impossible to please God. Hebrews 11:1.\n\nFor we walk by faith and not by sight. 2 Corinthians 5:7.\n\nWith the heart man believeth to righteousness. Romans 10:6.\n\nThe faith of the gospel is that emotion of the mind, which is called trust or confidence, exercised towards the moral character of God, and particularly of the Savior.\n\nFAITH is an affectionate practical confidence in the testimony of God.\n\nFAITH is a firm, cordial belief in the veracity of God, in all the declarations of his word; or a full and affectionate confidence in the certainty of those things which God has declared, and because he has declared them.\n\n5. The object of belief; a doctrine or system of doctrines believed; a system of revealed truths received by christians.\n\nThey heard only, that he who persecuted us in times past, now preacheth the faith which once he destroyed. Galatians 1:23.\n\n6. The promises of God, or his truth and faithfulness.\n\nshall their unbelief make the faith of God without effect? Rom 3.\n\n7. An open profession of gospel truth.\n\nYour faith is spoken of throughout the whole world. Rom 1.\n\n8. A persuasion or belief of the lawfulness of things indifferent.\n\nHast thou faith? Have it to thyself before God. Rom 14.\n\n9. Faithfulness; fidelity; a strict adherence to duty and fulfillment of promises.\n\nHer failing, while her faith to me remains, I would conceal.\n\nChildren in whom is no faith Deuteronomy 32:20.\n\n10. Word or honor pledged; promise given; fidelity. He violated his plighted faith\n\nFor you alone I broke my faith with injured Palamon.\n\n11. Sincerity; honesty; veracity; faithfulness. We ought in good faith to fulfill all our engagements.\n\n12. Credibility or truth. Unusual.]\n\nThe faith of the foregoing narrative.\n\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#5": {
+      "out": "",
+      "err": "manna ties: \"*\" is not a verse or a verse range (e.g. \"Daniel 8:14\")\n",
+      "code": 1
+    }
+  }
+}

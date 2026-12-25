@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "a-search-may-hold-an-underscore",
+      "file": "topics.ergo",
+      "from": "strings.ReplaceAll(strings.ReplaceAll(text, \"%\", \"\"), \"_\", \"\")",
+      "to": "strings.ReplaceAll(text, \"%\", \"\")",
+      "killers": ["ASearchsSignsAreNoLetters"]
+    }
+  ]
+}

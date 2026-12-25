@@ -1,0 +1,33 @@
+func nodes(html string) string { NodesJSON(ParseContent(html)) }
+
+// SpansAreReadByTheirClass: each class the API writes is its own node, and an
+// element it does not name keeps its tag and class.
+test SpansAreReadByTheirClass {
+	assert nodes("See <span class=\"egwlink egwlink_bible\" data-link='1.2' title=\"Gen. 1:1\">Gen</span>") == "[{\"_tag\":\"Text\",\"text\":\"See \"},{\"_tag\":\"ScriptureRef\",\"title\":\"Gen. 1:1\",\"dataLink\":\"1.2\",\"children\":[{\"_tag\":\"Text\",\"text\":\"Gen\"}]}]"
+	assert nodes("<span class='non-egw-comment'>x</span><SUP class=n>1") == "[{\"_tag\":\"Comment\",\"children\":[{\"_tag\":\"Text\",\"text\":\"x\"}]},{\"_tag\":\"Unknown\",\"tag\":\"sup\",\"className\":\"n\",\"children\":[{\"_tag\":\"Text\",\"text\":\"1\"}]}]"
+}
+
+// APageIsTheNumberItStartsWith: data-page as parseInt reads it.
+test APageIsTheNumberItStartsWith {
+	assert nodes("<span class='page-break' data-page=' 76b'></span>") == "[{\"_tag\":\"PageBreak\",\"page\":76}]"
+	assert nodes("<span class='page-break' data-page='iv'></span>") == "[{\"_tag\":\"PageBreak\",\"page\":0}]"
+	assert nodes("<span class='page-break' data-page='-3'></span>") == "[{\"_tag\":\"PageBreak\",\"page\":-3}]"
+}
+
+// TextIsOneNodeAcrossReferencesAndComments: what stands between two elements is
+// one Text.
+test TextIsOneNodeAcrossReferencesAndComments {
+	assert ParseContent("a &amp; b<!-- c --> d<br>e") == []Node{Text{Text: "a & b d"}, LineBreak, Text{Text: "e"}}
+	assert PlainText(ParseContent("a<br>b <span class='page-break' data-page='9'></span><em>c</em>")) == "a b 9c"
+}
+
+// ACutOffTagClosesTheInnermost: htmlparser2 ends a tag it never began.
+test ACutOffTagClosesTheInnermost {
+	assert ParseContent("<b>x<i ") == []Node{Unknown{Tag: "b", ClassName: "", Children: []Node{Text{Text: "x"}}}}
+}
+
+test FurnitureAndHeadingsAreTold {
+	assert IsFurniture("LtDate") && !IsFurniture("standard") && !IsFurniture("")
+	assert IsChapterHeading("H3") && IsChapterHeading("Title") && !IsChapterHeading("h7") && !IsChapterHeading("p")
+	assert HeadingLevel("h2") == 2 && HeadingLevel("h7") == 7 && HeadingLevel("h10") == 0
+}

@@ -1,0 +1,111 @@
+import manna/find
+import manna/pioneers
+import manna/ties
+import strings
+
+let line = pioneers.Read("1\tA1\tFirst\tUriah Smith\tkept\tr\timprint\t1890\t0\t0\n2\tB1\tSecond\tJ. N. Andrews\tkept\tr\timprint\t1860\t0\t0\n3\tC1\tThird\tUriah Smith\tkept\tr\timprint\t1870\t0\t0\n4\tD1\tLate\tA Compiler\tout\tr\timprint\t1990\t0\t0\n")
+
+func paragraph(id int, book int, text string, verses []int) ties.Paragraph { ties.Paragraph{ID: id, Book: book, Ref: "R " + find.ReferenceOf(id), Text: text, Verses: verses} }
+
+let asked = 27008014
+let near = 27008011
+let far = 66014006
+let other = 66014012
+let thin = 45003020
+
+let indexes = Indexes{
+	Verses: []Verse{
+		Verse{Key: asked, Text: "Then shall the sanctuary be cleansed", Vector: []int8{1, 0}},
+		Verse{Key: near, Text: "the place of his sanctuary was cast down", Vector: []int8{0, 1}},
+		Verse{Key: far, Text: "the everlasting gospel", Vector: []int8{3, 0}},
+		Verse{Key: other, Text: "the patience of the saints", Vector: []int8{2, 0}},
+		Verse{Key: thin, Text: "the deeds of the law", Vector: []int8{0, 0}},
+	},
+	Cited: []ties.Paragraph{
+		paragraph(1, 1, "The sanctuary, Dan. 8:14, and the message, Rev. 14:6, go together as one great work of mercy.", []int{asked, far}),
+		paragraph(2, 2, "The judgment of Dan. 8:14 is what the angel of Rev. 14:6 preaches to every nation. Rev. 14:12.", []int{asked, far, other}),
+		paragraph(3, 1, "Dan. 8:11-14 names the taking away and the cleansing of the sanctuary in the one vision.", []int{asked, near}),
+		paragraph(4, 2, "Dan. 8:11, 14 is read by us as one prophecy, and the one sanctuary is meant in both.", []int{asked, near}),
+		paragraph(5, 3, "Rev. 14:12; Dan. 8:14.", []int{asked, other}),
+		paragraph(6, 1, "Dan. 8:14 and Rom. 3:20 say the same thing about the law of God and its great claims.", []int{asked, thin}),
+		paragraph(7, 4, "Dan. 8:14 and Rom. 3:20 again, by one who is not on the line.", []int{asked, thin}),
+	},
+}
+
+func tied(limit int, author Option[string]) []ties.Tie {
+	with context { ties.Index: indexes } {
+		ties.Of(ties.Ask{Verses: []int{asked}, Limit: limit, Author: author}, line) catch {
+		case find.Unavailable, ties.NoVerse:
+			return []ties.Tie{}
+		}
+	}
+}
+
+// ThePassageAndThinTiesComeLast: ties of two authors first, those of the asked
+// verse's own passage after them, a tie of one author last.
+test ThePassageAndThinTiesComeLast {
+	let found = tied(10, None)
+	assert len(found) == 4
+	assert found[0].Key == far && found[1].Key == other && found[2].Key == near && found[3].Key == thin
+	assert found[2].Passage && !found[0].Passage
+	assert found[3].Paragraphs == 1
+	assert len(tied(2, None)) == 2
+}
+
+// ASourceThatSaysMoreGoesFirst: a list of citations is the last source, however
+// early its year.
+test ASourceThatSaysMoreGoesFirst {
+	let sources = tied(10, None)[1].Sources
+	assert sources[0].Filed[0].Code == "B1" && sources[1].Filed[0].Code == "C1"
+	assert tied(10, None)[0].Sources[0].Year == (Some[string]{Value: "1860"})
+}
+
+test OnlyTheAuthorAskedMakesATie {
+	let found = tied(10, Some[string]{Value: "ANDREWS"})
+	assert len(found) == 3
+	for each in found { assert each.Authors == []string{"J. N. Andrews"} }
+}
+
+test AVerseTheCanonLacksIsNamed {
+	let mut lacking = 0
+	with context { ties.Index: indexes } {
+		let _ = ties.Of(ties.Ask{Verses: []int{asked, 27008099}, Limit: 1, Author: None}, line) catch {
+		case ties.NoVerse as e:
+			lacking = e.Key
+			return
+		case find.Unavailable:
+			return
+		}
+	}
+	assert lacking == 27008099
+}
+
+func searched(query string, limit int, book Option[int]) []find.Result {
+	with context { find.Index: indexes } {
+		find.Search(find.Ask{Query: query, Vector: []int8{1, 0}, Limit: limit, Book: book}, line) catch {
+		case find.Unavailable:
+			return []find.Result{}
+		}
+	}
+}
+
+// EachResultSaysWhy: the words it holds, and up to three paragraphs beside it.
+test EachResultSaysWhy {
+	let found = searched("the sanctuary cleansed", 5, None)
+	assert found[0].Key == asked
+	assert found[0].Words == []string{"sanctuary", "cleansed"}
+	assert len(found[0].Pioneers) == 3
+	for each in found { if each.Key == other { assert len(each.Words) == 0 } }
+	assert strings.Contains(find.ResultsText("q", found), "  words: sanctuary, cleansed\n  pioneer: ")
+}
+
+test ASearchKeepsToItsBookAndLimit {
+	for each in searched("sanctuary", 9, Some[int]{Value: 66}) { assert find.VerseOf(each.Key).Book == 66 }
+	assert len(searched("sanctuary", 1, None)) == 1
+	assert len(searched("sanctuary", 0, None)) == 0
+}
+
+test NothingFoundIsSaid {
+	assert find.ResultsText("x", []find.Result{}) == "No verses found for \"x\".\n"
+	assert ties.TiesText([]int{asked}, []ties.Tie{}) == "No pioneer ties for Daniel 8:14: no kept paragraph cites it beside another verse.\n"
+}

@@ -1,0 +1,32 @@
+{
+  "mutants": [
+    {
+      "name": "ties-range-stops-one-early",
+      "file": "excerpt.ergo",
+      "from": "for verse in from..to+1 {",
+      "to": "for verse in from..to {",
+      "killers": ["ACitationNamesItsVersesAndItsBook"]
+    },
+    {
+      "name": "ties-farthest-pair-is-shown",
+      "file": "excerpt.ergo",
+      "from": "if apart != least { apart < least }",
+      "to": "if apart != least { apart > least }",
+      "killers": ["TheClosestTwoCitationsAreShown"]
+    },
+    {
+      "name": "ties-excerpt-hides-its-cut",
+      "file": "excerpt.ergo",
+      "from": "if c.before { \"…\" }",
+      "to": "if c.before { \"\" }",
+      "killers": ["ALongSentenceIsCutAtBlanks"]
+    },
+    {
+      "name": "ties-five-words-are-enough",
+      "file": "bare.ergo",
+      "from": "words < enough",
+      "to": "words < enough-1",
+      "killers": ["ACitationListIsBare"]
+    }
+  ]
+}

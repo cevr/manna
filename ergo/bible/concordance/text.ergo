@@ -1,0 +1,94 @@
+import json
+import manna/bible
+import strconv
+import strings
+
+// AnswerText is an answer as `manna concordance` prints it, with limit of a
+// number's verses.
+func AnswerText(a Answer, limit int) string {
+	match a {
+	case Missing as m:
+		"Strong's number " + m.Number + " not found.\n"
+	case Found as f:
+		entryText(f.Entry) + "\n\n" + hitsText(f.Hits, limit)
+	case Searched as s:
+		let n = len(s.Entries)
+		if n == 0 { return "No Strong's entries found matching \"" + s.Query + "\".\n" }
+		let ending = if n == 1 { "y" } else { "ies" }
+		let mut parts = []string{"Found " + strconv.Itoa(n) + " Strong's entr" + ending + " matching \"" + s.Query + "\":\n\n"}
+		for entry in s.Entries { parts = parts.Append(entryText(entry) + "\n\n") }
+		strings.Join(parts, "")
+	}
+}
+
+func entryText(entry Entry) string {
+	let name = match entry.Transliteration {
+	case Some as t:
+		t.Value
+	case None:
+		entry.Lemma
+	}
+	let language = match entry.Language {
+	case Hebrew:
+		"Hebrew"
+	case Greek:
+		"Greek"
+	}
+	entry.Number + " - " + entry.Lemma + " (" + name + ") [" + language + "]\n" + entry.Definition
+}
+
+func hitsText(hits []Hit, limit int) string {
+	let n = len(hits)
+	if n == 0 { return "No verses found with this word.\n" }
+	let mut lines = []string{"Found in " + strconv.Itoa(n) + " verse" + (if n == 1 { "" } else { "s" }) + ":\n\n"}
+	for hit in first(hits, limit) {
+		lines = lines.Append(bible.Name(hit.Book) + " " + strconv.Itoa(hit.Chapter) + ":" + strconv.Itoa(hit.Verse) + " - \"" + hit.Word + "\"\n")
+	}
+	if n > limit { lines = lines.Append("... and " + strconv.Itoa(n-limit) + " more\n") }
+	strings.Join(lines, "")
+}
+
+// UsageText is what `manna concordance` prints with no words.
+let UsageText = "Usage: manna concordance <Strong's number or English word> [--json]\n\nExamples:\n  manna concordance H157      # Hebrew word by Strong's number\n  manna concordance G26       # Greek word by Strong's number\n  manna concordance love      # Search definitions for \"love\"\n"
+
+// entryOut is an entry in the JSON answer.
+type entryOut { Number string, Language string, Lemma string, Transliteration json.Nullable[string], Pronunciation json.Nullable[string], Definition string, KjvDefinition json.Nullable[string] }
+
+type foundOut { Mode string, Number string, Entry entryOut, Verses []Hit }
+type missingOut { Mode string, Number string, Entry json.Nullable[entryOut] }
+type searchedOut { Mode string, Query string, Entries []entryOut }
+
+// AnswerJSON is an answer as `manna concordance --json` prints it.
+func AnswerJSON(a Answer, limit int) string {
+	match a {
+	case Missing as m:
+		bible.JSON(missingOut{Mode: "strongs", Number: m.Number, Entry: json.Null})
+	case Found as f:
+		bible.JSON(foundOut{Mode: "strongs", Number: f.Entry.Number, Entry: out(f.Entry), Verses: first(f.Hits, limit)})
+	case Searched as s:
+		let mut entries = []entryOut{}
+		for entry in s.Entries { entries = entries.Append(out(entry)) }
+		bible.JSON(searchedOut{Mode: "search", Query: s.Query, Entries: entries})
+	}
+}
+
+func out(entry Entry) entryOut {
+	entryOut{
+		Number:          entry.Number,
+		Language:        if entry.Language == Greek { "greek" } else { "hebrew" },
+		Lemma:           entry.Lemma,
+		Transliteration: nullable(entry.Transliteration),
+		Pronunciation:   nullable(entry.Pronunciation),
+		Definition:      entry.Definition,
+		KjvDefinition:   nullable(entry.KjvDefinition),
+	}
+}
+
+func nullable(value Option[string]) json.Nullable[string] {
+	match value {
+	case Some as s:
+		json.NonNull[string]{Value: s.Value}
+	case None:
+		json.Null
+	}
+}

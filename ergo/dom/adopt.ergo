@@ -1,0 +1,111 @@
+import slices
+
+// activeFormatting is the innermost formatting element called name, down to the
+// last marker.
+func activeFormatting(b builder, name string) Option[int] {
+	let mut i = len(b.formatting) - 1
+	for i >= 0 && b.formatting[i] != marker {
+		if b.nodes[b.formatting[i]].Name == name { return Some[int]{Value: b.formatting[i]} }
+		i -= 1
+	}
+	None
+}
+
+func forget(b mut builder, at int) { b.formatting = slices.Filter(b.formatting, func(each int) bool { each != at }) }
+
+// copyOf is an element like another, in no place yet.
+func copyOf(b mut builder, at int) int {
+	let copied = len(b.nodes)
+	b.nodes = b.nodes.Append(node{..b.nodes[at], Text: ""})
+	b.kids = b.kids.Append([]int{})
+	b.parents = b.parents.Append(-1)
+	copied
+}
+
+func replaced(all []int, old int, new int) []int { slices.Transform(all, func(each int) int { if each == old { new } else { each } }) }
+
+// adopt closes a formatting element. Blocks inside it that are still open are
+// taken out of it, and what they hold gets a copy of it: the Standard's
+// adoption agency.
+func adopt(b mut builder, name string) {
+	let current = b.nodes[b.current()]
+	if current.Name == name && current.Space == InHTML && !slices.Contains(b.formatting, b.current()) {
+		b.pop()
+		return
+	}
+	for _ in 0..8 {
+		match b.activeFormatting(name) {
+		case Some as found:
+			if !b.adoptOnce(found.Value) { return }
+		case None:
+			b.finishAny(name)
+			return
+		}
+	}
+}
+
+// adoptOnce does one round, and tells whether another may be needed.
+func adoptOnce(b mut builder, formatting int) bool {
+	let from = slices.Index(b.open, formatting)
+	if from < 0 {
+		b.forget(formatting)
+		return false
+	}
+	if !b.nodeInScope(formatting) { return false }
+	let mut highest = from + 1
+	for highest < len(b.open) && !special(b.nodes[b.open[highest]]) { highest += 1 }
+	if highest == len(b.open) {
+		b.popTo(from)
+		b.forget(formatting)
+		return false
+	}
+	let furthest = b.open[highest]
+	let ancestor = b.open[from-1]
+	let mut last = furthest
+	let mut bookmark = formatting
+	let mut i = highest - 1
+	let mut round = 0
+	for i > from {
+		let each = b.open[i]
+		let active = slices.Contains(b.formatting, each)
+		if active && round < 3 {
+			let copied = b.copyOf(each)
+			b.open[i] = copied
+			b.formatting = replaced(b.formatting, each, copied)
+			if last == furthest { bookmark = copied }
+			b.detach(last)
+			b.attach(last, copied, -1)
+			last = copied
+		} else {
+			if active { b.forget(each) }
+			b.remove(each)
+		}
+		round += 1
+		i -= 1
+	}
+	b.detach(last)
+	let to = b.adoptedSpot(ancestor)
+	b.attach(last, to.Parent, to.Before)
+	let copied = b.copyOf(formatting)
+	for kid in b.kids[furthest] { b.parents[kid] = copied }
+	b.kids[copied] = b.kids[furthest]
+	b.kids[furthest] = []int{}
+	b.attach(copied, furthest, -1)
+	let after = slices.Index(b.formatting, bookmark) + 1
+	b.formatting = inserted(b.formatting, after, copied)
+	b.forget(formatting)
+	b.remove(formatting)
+	let above = slices.Index(b.open, furthest) + 1
+	b.open = inserted(b.open, above, copied)
+	true
+}
+
+// adoptedSpot is where the elements taken out go: in the element around the
+// formatting element, or before the table that this is.
+func adoptedSpot(b mut builder, ancestor int) spot {
+	let was = b.fostering
+	b.fostering = true
+	let to = b.placeIn(ancestor)
+	b.fostering = was
+	to
+}

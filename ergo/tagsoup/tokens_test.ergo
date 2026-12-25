@@ -1,0 +1,38 @@
+import manna/javascript
+
+func told(html string, foreign bool) string {
+	let mut t = NewTokens(html)
+	let mut out = ""
+	for {
+		match t.Next(foreign) {
+		case Text as text:
+			out = out + "'" + text.Text + "'"
+		case Start as start:
+			out = out + "<" + start.Name
+			for each in start.Attrs { out = out + " " + each.Name + "=" + each.Value }
+			out = out + (if start.SelfClosing { "/>" } else { ">" })
+			if start.Name == "title" { t.Raw("title", true) }
+			if start.Name == "style" { t.Raw("style", false) }
+		case Finish as finish:
+			out = out + "</" + finish.Name + ">"
+		case End:
+			break
+		case _:
+			out = out + "!"
+		}
+	}
+	javascript.Trim(out)
+}
+
+// TokensAreTheStandards: https://html.spec.whatwg.org, section 13.2.5. The trees
+// of dom hold the rest of it (TreesAreParse5s).
+test TokensAreTheStandards {
+	assert told("<A HREF='x&amp;y' b c=1/>t&lt;", false) == "<a href=x&y b= c=1/>'t<'"
+	assert told("<br/><p a a=2>", false) == "<br/><p a=>"
+	assert told("<title>a&amp;<b></title >", false) == "<title>'a&<b>'</title>"
+	assert told("<style>a&amp;</b></style>", false) == "<style>'a&amp;</b>'</style>"
+	assert told("a<!-- x --!>b<![CDATA[c]]>", false) == "'a'!'b'!"
+	assert told("<![CDATA[c<b>]]>", true) == "'c<b>'"
+	assert told("1 < 2 <a x", false) == "'1 < 2 '"
+	assert told("a\r\nb\rc", false) == "'a\nb\nc'"
+}

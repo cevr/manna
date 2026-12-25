@@ -1,0 +1,22 @@
+{
+  "suite": "export",
+  "env": {
+    "NOTES_HURRIED": "1"
+  },
+  "commands": [
+    [
+      "export",
+      "--dry-run",
+      "--split",
+      "-f",
+      "packages/cli/outputs/teachings/christian-education/daniel-1-true-education.md"
+    ],
+    [
+      "notes",
+      "export",
+      "--file",
+      "packages/cli/outputs/studies/understanding-prophecy/understanding-prophecy.md"
+    ],
+    ["notes", "list", "--json"]
+  ]
+}

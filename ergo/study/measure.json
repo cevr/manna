@@ -1,0 +1,8 @@
+{
+  "suite": "study",
+  "commands": [
+    ["study", "verse", "dan 8:13"],
+    ["study", "strongs", "H8548"],
+    ["check", "packages/cli/outputs/teachings/righteousness-by-faith/romans-7-and-8.md"]
+  ]
+}

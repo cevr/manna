@@ -1,0 +1,79 @@
+// Package sqlite is the two indexes that `manna find --build` makes beside the
+// installed stores, find-verses.db and find-pioneer.db: a find.Index over
+// SQLite, opened only when they were built from the stores as they are.
+
+import fs
+import manna/find
+import manna/store
+import manna/vectors
+import slices
+import sql
+
+// Store is the two open indexes. Pioneer is the pioneers' paragraphs; ties
+// reads it too.
+type Store { Verses store.Store, Pioneer store.Store } implements find.Index
+
+func query(file store.Store, statement string, args []sql.Value) []sql.Row fails find.Unavailable {
+	file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return find.Unavailable{Reason: e.Reason}
+	}
+}
+
+// integers is the first column of the rows a statement gives.
+func integers(file store.Store, statement string, args []sql.Value) []int fails find.Unavailable { slices.Transform(try query(file, statement, args), func(row sql.Row) int { store.Integer(row, 0) }) }
+
+func Loose(s Store, words []string, limit int, book Option[int]) []int fails find.Unavailable {
+	if len(words) == 0 { return []int{} }
+	let match_ = sql.Text{S: find.AnyOf(words)}
+	let most = sql.Int{N: int64(limit)}
+	match book {
+	case Some as one:
+		try integers(s.Verses, "SELECT rowid FROM verses_fts WHERE verses_fts MATCH ? AND rowid BETWEEN ? AND ? ORDER BY bm25(verses_fts) LIMIT ?", []sql.Value{match_, sql.Int{N: int64(one.Value * 1000000)}, sql.Int{N: int64(one.Value*1000000 + 999999)}, most})
+	case None:
+		try integers(s.Verses, "SELECT rowid FROM verses_fts WHERE verses_fts MATCH ? ORDER BY bm25(verses_fts) LIMIT ?", []sql.Value{match_, most})
+	}
+}
+
+func Paragraphs(s Store, words []string, limit int) []int fails find.Unavailable {
+	if len(words) == 0 { return []int{} }
+	try integers(s.Pioneer, "SELECT rowid FROM paras_fts WHERE paras_fts MATCH ? ORDER BY bm25(paras_fts) LIMIT ?", []sql.Value{sql.Text{S: find.AnyOf(words)}, sql.Int{N: int64(limit)}})
+}
+
+// Nearest reads the vectors' one blob, a row for each verse in canon order.
+func Nearest(s Store, vector []int8, limit int, book Option[int]) []int fails find.Unavailable {
+	let keys = try integers(s.Verses, "SELECT key FROM verses ORDER BY key", []sql.Value{})
+	let blobs = try query(s.Verses, "SELECT data FROM vectors", []sql.Value{})
+	if len(blobs) == 0 { return []int{} }
+	let data = match blobs[0].Values[0] {
+	case sql.Bytes as bytes:
+		bytes.B
+	case _:
+		return []int{}
+	}
+	let mut from = 0
+	let mut to = len(keys)
+	match book {
+	case Some as one:
+		for from < len(keys) && find.VerseOf(keys[from]).Book < one.Value { from += 1 }
+		to = from
+		for to < len(keys) && find.VerseOf(keys[to]).Book == one.Value { to += 1 }
+	case None:
+	}
+	if to*vectors.Dimensions > len(data) { return find.Unavailable{Reason: "it holds fewer vectors than verses"} }
+	slices.Transform(vectors.NearestRows(fs.MapText(data.Text()).Text(), from, to, vector, limit), func(row int) int { keys[row] })
+}
+
+func Refs(s Store, paragraph int) []int fails find.Unavailable { try integers(s.Pioneer, "SELECT verse FROM refs WHERE para = ? ORDER BY verse", []sql.Value{sql.Int{N: int64(paragraph)}}) }
+
+func Holds(s Store, key int, word string) bool fails find.Unavailable { len(try query(s.Verses, "SELECT rowid FROM verses_fts WHERE verses_fts MATCH ? AND rowid = ?", []sql.Value{sql.Text{S: find.AnyOf([]string{word})}, sql.Int{N: int64(key)}})) > 0 }
+
+func Text(s Store, key int) string fails find.Unavailable {
+	let rows = try query(s.Verses, "SELECT text FROM verses WHERE key = ?", []sql.Value{sql.Int{N: int64(key)}})
+	if len(rows) == 0 { "" } else { store.Text(rows[0], 0) }
+}
+
+func Paragraph(s Store, id int) Option[find.Cited] fails find.Unavailable {
+	let rows = try query(s.Pioneer, "SELECT ref, book FROM paras WHERE id = ?", []sql.Value{sql.Int{N: int64(id)}})
+	if len(rows) == 0 { None } else { Some[find.Cited]{Value: find.Cited{Ref: store.Text(rows[0], 0), Book: store.Integer(rows[0], 1)}} }
+}

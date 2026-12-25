@@ -1,0 +1,97 @@
+import fs
+import io
+import manna/arguments
+import manna/command
+import manna/frontmatter
+import manna/notes
+import os
+import signal
+import tasks
+
+// `manna notes`.
+let notesCommand = command.Command{Words: []string{"notes"}, Answer: command.Ported{Run: runNotes}}
+
+let notesForm = arguments.Form{Name: "notes", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
+	acting("list", []arguments.Flag{asJSON}),
+	acting("export", []arguments.Flag{
+		arguments.Flag{Name: "file", Kind: arguments.Needed{Kind: arguments.Short{Letter: "f", Kind: arguments.File}}, About: "Path to file"},
+		arguments.Flag{Name: "note-id", Kind: arguments.Short{Letter: "n", Kind: arguments.Text}, About: "Apple Note ID"},
+		inFolder,
+	}),
+	acting("organize", []arguments.Flag{someFiles, arguments.Flag{Name: "folder", Kind: arguments.Needed{Kind: arguments.Text}, About: "Target folder in Apple Notes"}}),
+}}
+
+let asJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output as JSON"}
+
+let someFiles = arguments.Flag{Name: "files", Kind: arguments.Short{Letter: "f", Kind: arguments.Files}, About: "Files to process"}
+
+let inFolder = arguments.Flag{Name: "folder", Kind: arguments.Text, About: "Target folder in Apple Notes"}
+
+let dryRun = arguments.Flag{Name: "dry-run", Kind: arguments.Switch, About: "Preview without making changes"}
+
+// acting is the form of a command that only takes flags.
+func acting(name string, flags []arguments.Flag) arguments.Form { arguments.Form{Name: name, About: "", Arguments: []arguments.Argument{}, Flags: flags, Commands: []arguments.Form{}} }
+
+func runNotes(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let use = match try read(notesForm, call.Args, call) {
+	case Some as asked:
+		asked.Value
+	case None:
+		return
+	}
+	if len(use.Path) == 1 {
+		try printHelp(arguments.HelpText(notesForm, use.Path), call)
+		return
+	}
+	let values = use.Values
+	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable needs notes.AppleScript | notes.Files | io.Stdout | io.Stderr {
+		match use.Path[1] {
+		case "list":
+			let recent = try notes.Recent()
+			io.Stdout.Print(if values.On("json") { notes.RecentJSON(recent) } else { notes.RecentText(recent) })
+		case "export":
+			try notes.ExportFile(given(values, "file").GetOr(""), given(values, "note-id"), given(values, "folder"))
+		case _:
+			try notes.Organize(values.Texts("files"), given(values, "folder").GetOr(""))
+		}
+	})
+}
+
+// noting runs act on this Mac. Its failure ends the command. Asked to stop, a
+// run ends the document that it is at, so that no note is made whose id is not
+// in its file; asked again, or before the first document, it ends at once.
+func noting(act own func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped | os.Exit needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | io.Stderr | os.Ambient | go.Foreign) fails os.Exit needs os.Ambient | go.Foreign {
+	let stops = signal.Watch([]signal.Stop{signal.Interrupt, signal.Terminate, signal.Hangup})
+	let turn = notes.NewTurn()
+	with context { notes.AppleScript: notes.NewOsascript(), notes.Files: notes.NewDisk(fs.NewHost()), notes.Turns: turn, io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		tasks.Race([]func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped | os.Exit needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | io.Stderr | os.Ambient | go.Foreign{
+			func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped | os.Exit needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | io.Stderr | os.Ambient | go.Foreign {
+				try act()
+				try turn.End()
+			},
+			func() fails signal.Stopped needs io.Stderr {
+				let first = stops.Next()
+				if !turn.Ask(first) { return signal.Stopped{Kind: first} }
+				io.Stderr.Eprintln("manna: stopping after this document; interrupt again to stop now")
+				return signal.Stopped{Kind: stops.Next()}
+			},
+		}) catch {
+		case notes.Refused as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+		case notes.Lost as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+		case frontmatter.Unreadable as e:
+			return os.Exit{Code: 1, Message: "manna: the front matter cannot be read: " + e.Reason}
+		case signal.Stopped as e:
+			return os.Exit{Code: signal.StatusOf(e.Kind), Message: ""}
+		case os.Exit as e:
+			return e
+		}
+	}
+}
+
+// given is the text of a flag that is given once at most.
+func given(values arguments.Values, name string) Option[string] {
+	let texts = values.Texts(name)
+	if len(texts) == 0 { None } else { Some[string]{Value: texts[0]} }
+}

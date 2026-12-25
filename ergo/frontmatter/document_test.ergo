@@ -1,0 +1,62 @@
+import manna/javascript
+
+let id = "x-coredata://6A3F/ICNote/p1"
+
+func read(text string) Document {
+	Read(text) catch {
+	case Unreadable:
+		Document{Content: "refused", data: Null, nodes: []node{}}
+	}
+}
+
+func updated(text string, value string) string {
+	Updated(text, "apple_note_id", value) catch {
+	case Unreadable:
+		"refused"
+	}
+}
+
+func removed(text string) string {
+	Removed(text, "apple_note_id") catch {
+	case Unreadable:
+		"refused"
+	}
+}
+
+// WhatIsWrittenIsReadBack: any trimmed text, as an id is, put under a name, is there again
+// when the file is read.
+law WhatIsWrittenIsReadBack(value string) {
+	let text = javascript.Trim(javascript.Decoded(value))
+	read(updated("# Title\n", text)).Field("apple_note_id") == Word{Text: text}
+}
+
+test AFileWithoutDataGetsSome {
+	assert updated("# Title\n", id) == "---\napple_note_id: 'x-coredata://6A3F/ICNote/p1'\n---\n# Title\n"
+}
+
+test TheOtherDataStays {
+	assert updated("---\ntopic: \"The Word\"\ntags: [a, 'b c']\nn: 0x10\nd: 2026-12-01\n---\n\nText", id) == "---\ntopic: The Word\ntags:\n  - a\n  - b c\n'n': 16\nd: 2026-12-01T00:00:00.000Z\napple_note_id: 'x-coredata://6A3F/ICNote/p1'\n---\nText\n"
+}
+
+test AnIdIsTakenOut { assert removed(updated("---\ntopic: a\n---\nText\n", id)) == "---\ntopic: a\n---\nText\n" }
+
+test ANumberIsNoText {
+	assert read("---\na: 12\nb:\nc: '12'\n---\n").Field("a") == Other{Text: "12"}
+	assert read("---\na: 12\nb:\nc: '12'\n---\n").Field("b") == Absent
+	assert read("---\na: 12\nb:\nc: '12'\n---\n").Field("c") == Word{Text: "12"}
+}
+
+test BrokenDataIsRefused {
+	assert read("---\na: [1\n---\n").Content == "refused"
+	assert read("---js\nprocess.exit()\n---\n").Content == "refused"
+}
+
+// AnEmptyAnchorIsAList: js-yaml names an empty list for `&id` with nothing
+// after it.
+test AnEmptyAnchorIsAList { assert read("---\na: &id\nb: *id\n---\n").Field("b") == Other{Text: ""} }
+
+test AMapOfTextsKeepsNumbersFirst {
+	let d = read("---\nsplit:\n  b: x\n  9: y\n---\n")
+	assert d.Texts("split") == Some[[]Entry]{Value: []Entry{Entry{Name: "9", Text: "y"}, Entry{Name: "b", Text: "x"}}}
+	assert read("---\nsplit:\n  b: 1\n---\n").Texts("split") == None
+}

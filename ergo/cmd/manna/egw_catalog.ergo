@@ -1,0 +1,4 @@
+import manna/command
+
+// `manna egw catalog`.
+let egwCatalogCommand = command.Command{Words: []string{"egw", "catalog"}, Answer: command.Unported}

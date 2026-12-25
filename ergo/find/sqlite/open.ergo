@@ -1,0 +1,100 @@
+import filepath
+import fs
+import hex
+import manna/pioneers
+import manna/store
+import os
+import sha256
+import slices
+import sql
+import strings
+
+// Paths is the folder of the indexes and of the stores they are built from: Dir
+// is absolute, Shown is how the user named it.
+type Paths { Dir string, Shown string }
+
+// Unready is an index that no question can be asked of: Reason is what to say
+// of it.
+type Unready { Reason string }
+
+// format is the layout of the indexes; vectorsStamp names the model, the prompt
+// and the numbers of the vectors.
+let format = "1"
+let vectorsStamp = "onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8"
+
+let buildCommand = "manna find --build"
+
+// part is one thing an index is built from: its key in the index, its name for
+// the user and its stamp now.
+type part { key string, name string, now string }
+
+// Open opens the two indexes. It refuses one that is not there and one that is
+// built from something that has changed since: the verses' first.
+func Open(paths Paths, line pioneers.Line) Store fails Unready needs go.Foreign | os.Ambient {
+	let verses = try checked(paths, "find-verses.db", "bible.db", func(file store.Store) []part fails store.Unavailable {
+		[]part{part{key: "format", name: "the index format", now: format}, part{key: "bible", name: "bible.db", now: try stamp(file, "SELECT key || char(9) || coalesce(value, '') FROM meta ORDER BY key")}, part{key: "vectors", name: "the model or width", now: vectorsStamp}}
+	})
+	let pioneer = try checked(paths, "find-pioneer.db", "egw-paragraphs.db", func(file store.Store) []part fails store.Unavailable {
+		[]part{part{key: "format", name: "the index format", now: format}, part{key: "list", name: "books.json", now: line.List}, part{key: "reader", name: "the pioneer reader", now: line.Reader}, part{key: "writings", name: "egw-paragraphs.db", now: try writingsStamp(file)}}
+	})
+	Store{Verses: verses, Pioneer: pioneer}
+}
+
+func checked(paths Paths, name string, source string, wanted func(file store.Store) []part fails store.Unavailable) store.Store fails Unready needs go.Foreign | os.Ambient {
+	let file = paths.Dir + "/" + name
+	let shown = paths.Shown + "/" + name
+	let _ = fs.NewHost().Stat(file) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return Unready{Reason: "no find index at " + shown + "; build it with `" + buildCommand + "`"}
+	}
+	let parts = now(paths.Dir+"/"+source, wanted) catch {
+	case store.Unavailable:
+		return stale(shown, []string{"cannot read " + filepath.Join([]string{paths.Shown, source}) + "; install it with `manna init`"})
+	}
+	let index = store.Open(file) catch {
+	case store.Unavailable:
+		return stale(shown, slices.Transform(parts, func(p part) string { p.name }))
+	}
+	let rows = index.Query("SELECT key, value FROM built_from", []sql.Value{}) catch {
+	case store.Unavailable:
+		[]sql.Row{}
+	}
+	let mut changed = []string{}
+	for each in parts {
+		let mut same = false
+		for row in rows { same = same || (store.Text(row, 0) == each.key && store.Text(row, 1) == each.now) }
+		if !same { changed = changed.Append(each.name) }
+	}
+	if len(changed) > 0 { return stale(shown, changed) }
+	index
+}
+
+func now(source string, wanted func(file store.Store) []part fails store.Unavailable) []part fails store.Unavailable needs go.Foreign { try wanted(try store.Open(source)) }
+
+func stale(shown string, changed []string) Unready { Unready{Reason: "the find index " + shown + " is stale (" + strings.Join(changed, ", ") + " changed since it was built); rebuild it with `" + buildCommand + "`"} }
+
+// stamp is the digest of the lines a statement gives.
+func stamp(file store.Store, statement string) string fails store.Unavailable {
+	let mut lines = strings.NewBuilder()
+	for i, row in try file.Query(statement, []sql.Value{}) {
+		if i > 0 { lines.WriteString("\n") }
+		lines.WriteString(store.Text(row, 0))
+	}
+	hex.Encode(sha256.Sum(lines.String()))
+}
+
+func writingsStamp(file store.Store) string fails store.Unavailable {
+	strings.Join([]string{
+		try stamp(file, "SELECT coalesce(name, '') || char(9) || coalesce(version, '') FROM schema_versions ORDER BY 1"),
+		try stamp(file, "SELECT book_id || char(9) || coalesce(revision, '') || char(9) || coalesce(digest, '') || char(9) || coalesce(paragraph_count, '') || char(9) || last_attempt FROM sync_status ORDER BY book_id"),
+		try heldStamp(file, "local_books", "book_code || char(9) || digest"),
+		try heldStamp(file, "link_revision", "value"),
+	}, ":")
+}
+
+// heldStamp is the stamp of a table that an older store may lack: none for that
+// and for an empty one.
+func heldStamp(file store.Store, table string, line string) string fails store.Unavailable {
+	if len(try file.Query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", []sql.Value{sql.Text{S: table}})) == 0 || len(try file.Query("SELECT 1 FROM "+table+" LIMIT 1", []sql.Value{})) == 0 { return "none" }
+	try stamp(file, "SELECT "+line+" FROM "+table+" ORDER BY 1")
+}

@@ -1,0 +1,24 @@
+import exec
+import manna/content
+
+// PageOfReadsCurlsAnswer: what curl 8.7.1 wrote for each answer of a server on
+// the loopback, asked with a bound of 9 bytes.
+test PageOfReadsCurlsAnswer {
+	let whole = content.Whole{Text: "whole"}
+	assert page(0, "whole", "{\"status\":200,\"headers\":{\"date\":[\"x\"]}}") == Some[content.Page]{Value: content.Page{Status: 200, Location: None, Body: whole}}
+	assert page(0, "moved", "{\"status\":302,\"headers\":{\"location\":[\"/whole\"]}}") == Some[content.Page]{Value: content.Page{Status: 302, Location: Some[string]{Value: "/whole"}, Body: content.Whole{Text: ""}}}
+	assert page(0, "", "{\"status\":302,\"headers\":{\"location\":[\"\"]}}") == Some[content.Page]{Value: content.Page{Status: 302, Location: Some[string]{Value: ""}, Body: content.Whole{Text: ""}}}
+	assert page(18, "part", "{\"status\":200,\"headers\":{}}") == Some[content.Page]{Value: content.Page{Status: 200, Location: None, Body: content.Broken}}
+	assert page(63, "", "{\"status\":200,\"headers\":{}}") == Some[content.Page]{Value: content.Page{Status: 200, Location: None, Body: content.Over}}
+	assert page(0, "ten bytes.", "{\"status\":200,\"headers\":{}}") == Some[content.Page]{Value: content.Page{Status: 200, Location: None, Body: content.Over}}
+	assert page(0, "\ufeffa", "{\"status\":200,\"headers\":{}}") == Some[content.Page]{Value: content.Page{Status: 200, Location: None, Body: content.Whole{Text: "a"}}}
+	assert page(7, "", "{\"status\":000,\"headers\":{}}") == None
+}
+
+func page(status int, out string, err string) Option[content.Page] {
+	let read = PageOf(exec.Result{Status: status, Stdout: out, Stderr: err}, 9) catch {
+	case content.Unreachable:
+		return None
+	}
+	Some[content.Page]{Value: read}
+}

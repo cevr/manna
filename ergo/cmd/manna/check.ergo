@@ -1,0 +1,63 @@
+import fs
+import io
+import manna/arguments
+import manna/bible
+import manna/command
+import manna/notes
+import manna/quotations
+import manna/writings
+import os
+import slices
+
+// `manna check`.
+let checkCommand = command.Command{Words: []string{"check"}, Answer: command.Ported{Run: runCheck}}
+
+let checkForm = arguments.Form{
+	Name:      "check",
+	About:     "Verify a document's Scripture and witness quotations word for word against the corpus",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "file", Kind: arguments.Text, Count: arguments.Many}},
+	Flags:     []arguments.Flag{jsonOutput},
+	Commands:  []arguments.Form{},
+}
+
+let checkAbouts = []arguments.About{arguments.About{Argument: "file", Text: "Markdown documents to check"}}
+
+func runCheck(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let values = match try used(arguments.ReadWith(checkForm, checkAbouts, call.Verbose, call.Args), call) {
+	case Some as use:
+		use.Value.Values
+	case None:
+		return
+	}
+	let documents = with context { notes.Files: notes.NewDisk(fs.NewHost()) } {
+		notes.Documents(values.Texts("file")) catch {
+		case notes.Lost as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+		}
+	}
+	let reports = try checked(documents)
+	io.NewHost().Print(if values.On("json") { quotations.ReportsJSON(reports) } else { quotations.ReportsText(reports) })
+	for each in reports {
+		if len(each.Problems) > 0 { return os.Exit{Code: 1, Message: ""} }
+	}
+}
+
+// checked compares each document's quotations with their sources. Documents
+// that quote nothing open no store.
+func checked(documents []notes.Document) []quotations.Report fails os.Exit needs os.Ambient | go.Foreign {
+	let mut out = []quotations.Report{}
+	if len(slices.Filter(documents, func(each notes.Document) bool needs go.Foreign { len(quotations.Citations(each.Text)) > 0 })) == 0 {
+		for each in documents { out = out.Append(quotations.Report{File: each.Path, Checked: 0, Problems: []quotations.Problem{}}) }
+		return out
+	}
+	with context { bible.Corpus: try openBible(), writings.Library: try openWritings() } {
+		for each in documents {
+			let report = quotations.Check(each.Path, each.Text) catch {
+			case writings.Unavailable as e:
+				return noWritings(e)
+			}
+			out = out.Append(report)
+		}
+	}
+	out
+}

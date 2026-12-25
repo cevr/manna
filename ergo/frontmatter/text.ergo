@@ -1,0 +1,35 @@
+import manna/javascript
+import slices
+import strings
+
+// textOf is JavaScript's String of a value, but for a date, whose text there
+// names the time zone of the machine: here it is the date of toISOString.
+func textOf(value Value, nodes []node) string { within(value, nodes, []int{}) }
+
+// within is textOf inside the lists open. A list inside itself is no text.
+func within(value Value, nodes []node, open []int) string {
+	match value {
+	case Null:
+		"null"
+	case Bool as bit:
+		if bit.On { "true" } else { "false" }
+	case Number as number:
+		javascript.Numeral(number.Of)
+	case Text as text:
+		text.Of
+	case Node as at:
+		match nodes[at.At] {
+		case items as list:
+			if slices.Contains(open, at.At) { return "" }
+			let mut parts = []string{}
+			for each in list.Values { parts = parts.Append(if each == Null { "" } else { within(each, nodes, open.Append(at.At)) }) }
+			strings.Join(parts, ",")
+		case entries:
+			"[object Object]"
+		case moment as date:
+			stamp(date.Millis)
+		case binary as data:
+			javascript.Decoded(data.Bytes.Text())
+		}
+	}
+}

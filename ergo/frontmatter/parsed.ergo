@@ -1,0 +1,77 @@
+// Parsed is a value of a JSON text, read as `JSON.parse` reads it: of a name
+// that an object says twice the last value stands.
+type Parsed { value Value, nodes []node }
+
+// Parse is the JSON text's value.
+func Parse(text string) Parsed fails Unreadable {
+	let read = try readJSON(text, []node{})
+	Parsed{value: read.Root, nodes: read.Nodes}
+}
+
+// Named is what an object has under a name: none when it does not have the name,
+// or is no object.
+func Named(p Parsed, name string) Option[Parsed] {
+	match p.node() {
+	case Some as found:
+		match found.Value {
+		case entries as object:
+			let at = pairAt(object.Pairs, name)
+			if at < 0 { None } else { Some[Parsed]{Value: Parsed{..p, value: object.Pairs[at].Value}} }
+		case _:
+			None
+		}
+	case None:
+		None
+	}
+}
+
+// IsObject reports whether it is an object.
+func IsObject(p Parsed) bool {
+	match p.node() {
+	case Some as found:
+		match found.Value {
+		case entries:
+			true
+		case _:
+			false
+		}
+	case None:
+		false
+	}
+}
+
+// List is the values of a list.
+func List(p Parsed) Option[[]Parsed] {
+	match p.node() {
+	case Some as found:
+		match found.Value {
+		case items as list:
+			let mut out = []Parsed{}
+			for each in list.Values { out = out.Append(Parsed{..p, value: each}) }
+			Some[[]Parsed]{Value: out}
+		case _:
+			None
+		}
+	case None:
+		None
+	}
+}
+
+// Said is the text that it is, if it is one.
+func Said(p Parsed) Option[string] {
+	match p.value {
+	case Text as text:
+		Some[string]{Value: text.Of}
+	case _:
+		None
+	}
+}
+
+func node(p Parsed) Option[node] {
+	match p.value {
+	case Node as at:
+		Some[node]{Value: p.nodes[at.At]}
+	case _:
+		None
+	}
+}

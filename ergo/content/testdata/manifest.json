@@ -1,0 +1,1214 @@
+[
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest unreachable: TransportError\"\n}"
+  },
+  {
+    "address": "https://github.com",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "HTTPS://GitHub.com/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com:443/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "  https://github.com/a\n",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com:444/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "http://github.com/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://github.com.example.org/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://example.org/github.com",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://github.com@example.org/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "//github.com/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "file:///github.com/a",
+    "pages": [
+      {
+        "address": "https://github.com/",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "https://github.com/a",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 302,
+        "location": "",
+        "body": "x"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest redirected more times than this build follows\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "https://github.com/a",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a#b",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "/a",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a#b",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "../../../../../../a",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a#b",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "//github.com/a",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a#b",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "https://github.com/a#b",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/a",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      },
+      {
+        "address": "https://github.com/a#b",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "https://example.org/a",
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "http://github.com/a",
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest address is not an allowed release origin\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 302,
+        "location": "https://github.com:x/a",
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest responded HTTP 302\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 307,
+        "location": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest redirected more times than this build follows\"\n}"
+  },
+  {
+    "address": "https://github.com/0",
+    "pages": [
+      {
+        "address": "https://github.com/0",
+        "status": 301,
+        "location": "/1",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/1",
+        "status": 301,
+        "location": "/2",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/2",
+        "status": 301,
+        "location": "/3",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/3",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/0",
+    "pages": [
+      {
+        "address": "https://github.com/0",
+        "status": 301,
+        "location": "/1",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/1",
+        "status": 301,
+        "location": "/2",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/2",
+        "status": 301,
+        "location": "/3",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/3",
+        "status": 301,
+        "location": "/4",
+        "body": ""
+      },
+      {
+        "address": "https://github.com/4",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest redirected more times than this build follows\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest unreachable: EmptyBodyError\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 205,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest unreachable: EmptyBodyError\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 301,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest responded HTTP 301\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 400,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest responded HTTP 400\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 404,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest responded HTTP 404\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 500,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest responded HTTP 500\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 201,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 404,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest responded HTTP 404\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": ""
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "null"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "[]"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\"}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"\",\"artifacts\":{}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":[]}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":null}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"up-to-date\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{},\"more\":1}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"up-to-date\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":null}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r0\",\"revision\":\"r1\",\"artifacts\":{\"topics\":1},\"artifacts\":{}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"up-to-date\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}} x"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": " {\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}\n"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"other\":1}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"bible\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"bible\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":0,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"vectors\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"vectors\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":0,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"webster\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7},\"webster\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":0,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}",
+        "size": 262144
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}",
+        "size": 262145
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body exceeds the size this build will read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"rev",
+        "broken": true
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest unreachable: DecodeError\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest unreachable: TransportError\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":1,\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"http://github.com/x\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"x\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://example.org/x\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://example.org/x\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"SHA256:0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"shg256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":0,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":1,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 1,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":-1,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":1.5,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":\"1\",\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":9007199254740992,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":9007199254740991,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 9007199254740991,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":0,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 0,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":2,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"refused\",\n  \"reason\": \"schema-major\",\n  \"available\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 2,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":-1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":0}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 0\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":-1}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":0.5}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7,\"more\":1}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"a \\\"b\\\" é  \",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"a \\\"b\\\" é  \",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":1.2345e4,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":null}}}"
+      }
+    ],
+    "decision": "{\n  \"_tag\": \"offline\",\n  \"detail\": \"manifest body is not a content manifest this build can read\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "installed": 6,
+    "decision": "{\n  \"_tag\": \"offer\",\n  \"entry\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 1,\n    \"generation\": 7\n  }\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "installed": 7,
+    "decision": "{\n  \"_tag\": \"up-to-date\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":1,\"generation\":7}}}"
+      }
+    ],
+    "installed": 8,
+    "decision": "{\n  \"_tag\": \"up-to-date\"\n}"
+  },
+  {
+    "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+    "pages": [
+      {
+        "address": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json",
+        "status": 200,
+        "body": "{\"revision\":\"r1\",\"artifacts\":{\"topics\":{\"revision\":\"topics-v2\",\"url\":\"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\"sha256\":\"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\"size\":12345,\"schema_major\":2,\"generation\":7}}}"
+      }
+    ],
+    "installed": 9,
+    "decision": "{\n  \"_tag\": \"refused\",\n  \"reason\": \"schema-major\",\n  \"available\": {\n    \"revision\": \"topics-v2\",\n    \"url\": \"https://github.com/cevr/manna/releases/download/topics-v2/topics.db\",\n    \"sha256\": \"sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a\",\n    \"size\": 12345,\n    \"schema_major\": 2,\n    \"generation\": 7\n  }\n}"
+  }
+]

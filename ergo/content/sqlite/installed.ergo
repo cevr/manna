@@ -1,0 +1,106 @@
+// Package sqlite reads which release a file of content is, from the file.
+
+import filepath
+import fs
+import manna/content
+import manna/javascript
+import manna/store
+import os
+import sql
+import strings
+
+// Installed is the release of the topics file at path, an absolute one, when
+// the file is whole and of a schema this build reads. A file with a log of
+// writes beside it is read as a copy, for SQLite would write to the original.
+func Installed(path string) Option[content.Installed] needs os.Ambient | go.Foreign {
+	let files = fs.NewHost()
+	let log = files.Stat(path + "-wal") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return readFrom(path, false)
+	}
+	if log.Size == 0 { return readFrom(path, false) }
+	with context { fs.Writes: files } {
+		let folder = fs.MkdirTemp(temporary(), "manna-topics-") catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+			return None
+		}
+		let copy = filepath.Join([]string{folder, "topics.db"})
+		let out = if copied(files, path, copy) && copied(files, path+"-wal", copy+"-wal") { readFrom(copy, true) } else { None }
+		for name in []string{copy, copy + "-wal", copy + "-shm", folder} {
+			files.Remove(name) catch {
+			case fs.NotFound, fs.Denied, fs.Failed:
+			}
+		}
+		out
+	}
+}
+
+func temporary() string needs os.Ambient {
+	match os.NewHost().Getenv("TMPDIR") {
+	case Some as folder:
+		if folder.Value == "" { "/tmp" } else { folder.Value }
+	case None:
+		"/tmp"
+	}
+}
+
+func copied(files fs.Host, from string, to string) bool {
+	files.WriteFile(to, files.ReadFile(from) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	true
+}
+
+func readFrom(path string, logged bool) Option[content.Installed] needs go.Foreign {
+	let file = opened(path, logged) catch {
+	case store.Unavailable:
+		return None
+	}
+	releaseOf(file) catch {
+	case store.Unavailable:
+		None
+	}
+}
+
+func opened(path string, logged bool) store.Store fails store.Unavailable needs go.Foreign { if logged { try store.OpenLogged(path) } else { try store.Open(path) } }
+
+// releaseOf is the release a file says it is. A file no install made says
+// nothing, and one that is broken, empty or of a later schema is none.
+func releaseOf(file store.Store) Option[content.Installed] fails store.Unavailable {
+	if try column(file, "PRAGMA integrity_check") != []string{"ok"} { return None }
+	match schemaMajor(try meta(file, "schema_major")) {
+	case Some as major:
+		if major.Value > content.TopicsFloor.SchemaMajor { return None }
+	case None:
+		return None
+	}
+	for table in []string{"topics", "topic_aliases", "topic_edges", "topic_catalog_keys"} {
+		let some = len(try file.Query("SELECT 1 FROM "+table+" LIMIT 1", []sql.Value{})) > 0
+		if !some && (table == "topics" || table == "topic_aliases") { return None }
+	}
+	let revision = try meta(file, "corpus_revision")
+	if len(try meta(file, "corpus_source")) == 0 || len(revision) == 0 || len(try meta(file, "corpus_digest")) == 0 || revision[0] == "" { return None }
+	let generation = try meta(file, "corpus_generation")
+	Some[content.Installed]{Value: content.Installed{Revision: revision[0], Generation: if len(generation) == 0 { None } else { javascript.Natural(generation[0]) }}}
+}
+
+// schemaMajor is a schema number: digits only.
+func schemaMajor(texts []string) Option[int] {
+	if len(texts) == 0 || texts[0] == "" { return None }
+	for letter in javascript.Letters(texts[0]) {
+		if !strings.Contains("0123456789", letter) { return None }
+	}
+	javascript.Natural(texts[0])
+}
+
+func meta(file store.Store, key string) []string fails store.Unavailable { try column(file, "SELECT value FROM meta WHERE key = '"+key+"'") }
+
+func column(file store.Store, statement string) []string fails store.Unavailable {
+	let mut out = []string{}
+	for row in try file.Query(statement, []sql.Value{}) { out = out.Append(store.Text(row, 0)) }
+	out
+}

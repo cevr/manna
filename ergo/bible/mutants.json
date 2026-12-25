@@ -1,0 +1,81 @@
+{
+  "mutants": [
+    {
+      "name": "format-range-backwards",
+      "file": "format.ergo",
+      "from": "\":\" + strconv.Itoa(r.Start) + \"-\" + strconv.Itoa(r.End)",
+      "to": "\":\" + strconv.Itoa(r.End) + \"-\" + strconv.Itoa(r.Start)",
+      "killers": ["ParseInvertsFormat"]
+    },
+    {
+      "name": "trim-keeps-trailing-space",
+      "file": "parse.ergo",
+      "from": "for b > a && javascript.Space(t.runes[b-1]) { b -= 1 }",
+      "to": "for b > a && javascript.Space(t.runes[b-1]) && b < 0 { b -= 1 }",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "chapter-range-before-verse-range",
+      "file": "parse.ergo",
+      "from": "split(t, []rune{':', '-'})",
+      "to": "split(t, []rune{'-', ':'})",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "dotted-capital-i-lowers-plain",
+      "file": "parse.ergo",
+      "from": "\"\\u0130\", \"i\\u0307\"",
+      "to": "\"\\u0130\", \"i\"",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "carriage-return-is-no-line-end",
+      "file": "parse.ergo",
+      "from": "r == '\\n' || r == '\\r' ||",
+      "to": "r == '\\n' ||",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "no-space-after-leading-digit",
+      "file": "parse.ergo",
+      "from": "strings.Slice(s, 0, 1) + \" \" + strings.Slice(s, 1, len(s))",
+      "to": "strings.Slice(s, 0, 1) + strings.Slice(s, 1, len(s))",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "chapter-zero-exists",
+      "file": "parse.ergo",
+      "from": "chapter >= 1 && chapter <= chaptersOf(book)",
+      "to": "chapter >= 0 && chapter <= chaptersOf(book)",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "prefix-match-is-case-sensitive",
+      "file": "parse.ergo",
+      "from": "strings.HasPrefix(strings.ToLower(b.Name), normalized)",
+      "to": "strings.HasPrefix(b.Name, normalized)",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "leading-number-needs-three-digits",
+      "file": "parse.ergo",
+      "from": "if end-start < 2 { return None }",
+      "to": "if end-start < 3 { return None }",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "verse-range-allows-backwards",
+      "file": "parse.ergo",
+      "from": "s >= 1 && s <= e",
+      "to": "s >= 1",
+      "killers": ["ParseIsTheReference"]
+    },
+    {
+      "name": "search-text-trimmed",
+      "file": "parse.ergo",
+      "from": "\tif len(t.runes) == 0 { return Search{Text: query} }\n",
+      "to": "\tif len(t.runes) == 0 { return Search{Text: t.whole} }\n",
+      "killers": ["ParseIsTheReference"]
+    }
+  ]
+}

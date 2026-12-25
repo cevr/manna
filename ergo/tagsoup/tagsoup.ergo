@@ -1,0 +1,469 @@
+// Package tagsoup reads HTML as people write it: tags left open, stray end
+// tags, attributes without quotes. No text is refused; Next gives events to
+// the end. It is htmlparser2 12.0.0's reading of a whole document, event for
+// event (EventsAreHtmlparser2), which is the HTML Standard's tokens with a
+// short table of end tags left out in place of the Standard's tree builder.
+// One slip of htmlparser2 is not followed: it takes U+001C for "<" and U+000F
+// for "/" in the end tag of a <script> or another raw element.
+//
+// std/html writes HTML, and std/xml reads only what is well formed.
+
+import manna/javascript
+import strings
+import utf8
+
+// Attr is an attribute: its name in lower case, its value decoded.
+type Attr { Name string, Value string }
+
+// Event is one step through a document.
+//
+// Implied says no tag in the text stands for the event: the start before a
+// stray </p>, the end of an element another tag or the document's end closes.
+// Between two tags the text may come in several Text events, cut at character
+// references and at a "<" that starts no tag; none is empty.
+//
+// A document that ends inside a start tag gives an implied Close for that tag
+// with no Open before it. Only other Closes follow, so a reader that takes
+// each Close as the end of its innermost element is right.
+type Event = Open{Name string, Attrs []Attr, Implied bool} | Close{Name string, Implied bool} | Text{Text string} | Comment{Text string} | Doctype{Text string} | End{}
+
+// Words is an event as its kind, its name or text, and each attribute's name
+// and value.
+func Words(e Event) []string {
+	match e {
+	case Open as o:
+		let mut words = []string{if o.Implied { "implied open" } else { "open" }, o.Name}
+		for a in o.Attrs {
+			words = words.Append(a.Name)
+			words = words.Append(a.Value)
+		}
+		words
+	case Close as c:
+		[]string{if c.Implied { "implied close" } else { "close" }, c.Name}
+	case Text as t:
+		[]string{"text", t.Text}
+	case Comment as c:
+		[]string{"comment", c.Text}
+	case Doctype as d:
+		[]string{"doctype", d.Text}
+	case End:
+		[]string{"end"}
+	}
+}
+
+// Attribute is the value of the attribute called name.
+func Attribute(attrs []Attr, name string) Option[string] {
+	for a in attrs {
+		if a.Name == name { return Some[string]{Value: a.Value} }
+	}
+	None
+}
+
+// mode is what the text at the reader's place is: markup, the raw text of an
+// element that holds none, or plain text to the document's end.
+type mode = markup{} | raw{Name string} | plain{}
+
+// naming is how names are read inside an element that changes it.
+type naming = asHTML{} | asSVG{} | asMathML{}
+
+// Reader is a place in a document. from is where the text not yet given
+// starts, at is where the reader looks next.
+type Reader {
+	html    string,
+	from    int,
+	at      int,
+	mode    mode,
+	open    []string,
+	namings []naming,
+	events  []Event,
+	given   int,
+	ended   bool,
+}
+
+// NewReader reads html from its start.
+func NewReader(html string) Reader {
+	Reader{html: html, from: 0, at: 0, mode: markup, open: []string{}, namings: []naming{}, events: []Event{}, given: 0, ended: false}
+}
+
+// Next is the next event. After End it gives End again.
+func Next(r mut Reader) Event {
+	if r.given == len(r.events) {
+		r.events = r.events[0:0]
+		r.given = 0
+		for len(r.events) == 0 {
+			if r.ended { return End }
+			match r.mode {
+			case markup:
+				r.markupText()
+			case raw as m:
+				r.rawText(m.Name)
+			case plain:
+				r.say(r.from, len(r.html))
+				r.end()
+			}
+		}
+	}
+	let e = r.events[r.given]
+	r.given += 1
+	e
+}
+
+func put(r mut Reader, e Event) { r.events = r.events.Append(e) }
+
+// say gives the text between two offsets, if there is any.
+func say(r mut Reader, from int, to int) {
+	if from < to { r.put(Text{Text: strings.Slice(r.html, from, to)}) }
+}
+
+// end closes what is open, innermost first.
+func end(r mut Reader) {
+	for i in 0..len(r.open) { r.put(Close{Name: r.open[len(r.open)-1-i], Implied: true}) }
+	r.ended = true
+}
+
+// textFrom goes on in text at an offset.
+func textFrom(r mut Reader, at int) {
+	r.from = at
+	r.at = at
+}
+
+// markupText reads text up to the next tag, or to a reference it decodes.
+func markupText(r mut Reader) {
+	for i in r.at..len(r.html) {
+		let c = r.html[i]
+		if c == '<' {
+			r.say(r.from, i)
+			r.from = i
+			r.at = i + 1
+			r.tag(i)
+			return
+		}
+		if c == '&' && r.referenceAt(i) { return }
+	}
+	r.say(r.from, len(r.html))
+	r.end()
+}
+
+// referenceAt gives the character reference at i and the text before it.
+func referenceAt(r mut Reader, i int) bool {
+	let found = reference(r.html, i, len(r.html), false)
+	if found.Size == 0 { return false }
+	r.say(r.from, i)
+	r.put(Text{Text: utf8.RuneText(found.First)})
+	if found.Second != 0 { r.put(Text{Text: utf8.RuneText(found.Second)}) }
+	r.textFrom(i + found.Size)
+	true
+}
+
+// tag reads what the "<" at an offset starts; it is text if no letter, "/",
+// "!" or "?" follows.
+func tag(r mut Reader, at int) {
+	if at+1 == len(r.html) { return }
+	let c = r.html[at+1]
+	if letter(c) {
+		r.startTag(at + 1)
+	} else if c == '/' {
+		r.endTag(at + 2)
+	} else if c == '!' {
+		r.declaration(at + 2)
+	} else if c == '?' {
+		r.bogus(at+1, at+2)
+	}
+}
+
+// endTag reads what "</" before an offset starts.
+func endTag(r mut Reader, at int) {
+	if at == len(r.html) { return }
+	let c = r.html[at]
+	if letter(c) {
+		r.closing(at, nameEnd(r.html, at))
+	} else if c == '>' {
+		r.textFrom(at + 1)
+	} else {
+		r.bogus(at, at+1)
+	}
+}
+
+// closing reads the end tag whose name stands between two offsets: it closes
+// the innermost element of that name and all inside it. A </p> or </br> that
+// closes nothing is an empty element.
+func closing(r mut Reader, from int, to int) {
+	if to == len(r.html) {
+		r.end()
+		return
+	}
+	let name = r.tagName(from, to)
+	if !void(name) {
+		let depth = lastIndex(r.open, name)
+		if depth >= 0 {
+			for len(r.open) > depth+1 { r.pop(true) }
+			r.pop(false)
+		} else if name == "p" {
+			r.put(Open{Name: "p", Attrs: []Attr{}, Implied: true})
+			r.put(Close{Name: "p", Implied: false})
+		}
+	} else if name == "br" {
+		r.put(Open{Name: "br", Attrs: []Attr{}, Implied: true})
+		r.put(Close{Name: "br", Implied: false})
+	}
+	let close = find(r.html, '>', to)
+	if close == len(r.html) {
+		r.lastUnit()
+		r.end()
+	} else {
+		r.textFrom(close + 1)
+	}
+}
+
+// lastUnit gives the document's last UTF-16 unit as text, which is what
+// htmlparser2 leaves of a tag cut off after "</b " or "<b /". Half a pair is
+// U+FFFD.
+func lastUnit(r mut Reader) {
+	let mut i = len(r.html) - 1
+	for i > 0 && r.html[i] >= 0x80 && r.html[i] < 0xc0 { i -= 1 }
+	if r.html[i] >= 0xf0 {
+		r.put(Text{Text: "\ufffd"})
+	} else {
+		r.say(i, len(r.html))
+	}
+}
+
+func pop(r mut Reader, implied bool) {
+	let name = r.open[len(r.open)-1]
+	r.open = r.open[0 : len(r.open)-1]
+	if changesNaming(name) { r.namings = r.namings[0 : len(r.namings)-1] }
+	r.put(Close{Name: name, Implied: implied})
+}
+
+// inForeign tells whether the innermost element is SVG's or MathML's.
+func inForeign(r mut Reader) bool { r.namingNow() != asHTML }
+
+func namingNow(r mut Reader) naming { if len(r.namings) == 0 { asHTML } else { r.namings[len(r.namings)-1] } }
+
+// startTag reads the start tag whose name starts at an offset.
+func startTag(r mut Reader, at int) {
+	let to = nameEnd(r.html, at)
+	let foreign = r.inForeign()
+	let written = strings.Slice(r.html, at, to)
+	if to == len(r.html) {
+		// htmlparser2 has not yet told a "<scr" from text there.
+		if !foreign && startsRawName(javascript.Lower(written)) { r.say(at, to) }
+		r.end()
+		return
+	}
+	let name = r.tagName(at, to)
+	let nested = name == "form" && lastIndex(r.open, "form") >= 0
+	if !nested { r.enter(name) }
+	let mut attrs = []Attr{}
+	let mut i = to
+	let mut slash = false
+	for {
+		if i == len(r.html) {
+			if slash { r.lastUnit() }
+			r.end()
+			return
+		}
+		let c = r.html[i]
+		if c == '>' { break }
+		if c == '/' { slash = true }
+		if c == '/' || space(c) {
+			i += 1
+			continue
+		}
+		slash = false
+		let next = r.attribute(i)
+		if next.End == len(r.html) {
+			r.end()
+			return
+		}
+		if !nested {
+			match Attribute(attrs, next.Attr.Name) {
+			case None:
+				attrs = attrs.Append(next.Attr)
+			case Some:
+			}
+		}
+		i = next.End
+	}
+	r.textFrom(i + 1)
+	if !foreign && rawName(name) { r.mode = if name == "plaintext" { plain } else { raw{Name: name} } }
+	if nested { return }
+	r.put(Open{Name: name, Attrs: attrs, Implied: false})
+	if void(name) {
+		r.put(Close{Name: name, Implied: true})
+	} else if slash && r.inForeign() {
+		r.pop(true)
+	}
+}
+
+// enter opens an element: it closes those whose end tag may be left out
+// before it.
+func enter(r mut Reader, name string) {
+	for len(r.open) > 0 && closedBy(r.open[len(r.open)-1], name) { r.pop(true) }
+	if void(name) { return }
+	r.open = r.open.Append(name)
+	if changesNaming(name) { r.namings = r.namings.Append(namingIn(name)) }
+}
+
+// attributeAt is an attribute and the offset after it, the document's end for
+// one that is cut off.
+type attributeAt { Attr Attr, End int }
+
+// attribute reads the attribute that starts at an offset, with any character
+// first.
+func attribute(r mut Reader, at int) attributeAt {
+	let html = r.html
+	let mut i = at + 1
+	for i < len(html) && html[i] != '=' && !endsName(html[i]) { i += 1 }
+	let name = javascript.Lower(strings.Slice(html, at, i))
+	let bare = i
+	for i < len(html) && space(html[i]) { i += 1 }
+	if i == len(html) { return attributeAt{Attr: Attr{Name: name, Value: ""}, End: i} }
+	if html[i] != '=' { return attributeAt{Attr: Attr{Name: name, Value: ""}, End: bare} }
+	i += 1
+	for i < len(html) && space(html[i]) { i += 1 }
+	if i == len(html) { return attributeAt{Attr: Attr{Name: name, Value: ""}, End: i} }
+	let quote = html[i]
+	if quote == '"' || quote == '\'' {
+		let close = find(html, quote, i+1)
+		let after = if close == len(html) { close } else { close + 1 }
+		return attributeAt{Attr: Attr{Name: name, Value: decoded(html, i+1, close)}, End: after}
+	}
+	let from = i
+	for i < len(html) && html[i] != '>' && !space(html[i]) { i += 1 }
+	attributeAt{Attr: Attr{Name: name, Value: decoded(html, from, i)}, End: i}
+}
+
+// tagName is the tag name between two offsets: in lower case, with the capitals
+// SVG gives its own, and "img" for "image".
+func tagName(r mut Reader, from int, to int) string {
+	let name = javascript.Lower(strings.Slice(r.html, from, to))
+	if len(r.namings) > 0 {
+		let cased = svgName(name)
+		if r.namingNow() == asSVG || (cased != name && lastIndex(r.open, cased) >= 0) { return cased }
+	}
+	if name == "image" && !r.inForeign() { return "img" }
+	name
+}
+
+// rawText reads the text of an element that holds no markup, up to its end
+// tag. Only <title> and <textarea> decode references, and not right after a "<".
+func rawText(r mut Reader, name string) {
+	let end = "</" + name
+	let decodes = name == "title" || name == "textarea"
+	let mut matched = 0
+	for i in r.at..len(r.html) {
+		let c = r.html[i]
+		if matched == len(end) {
+			if endsName(c) {
+				r.say(r.from, i-len(end))
+				r.mode = markup
+				r.closing(i-len(name), i)
+				return
+			}
+			matched = 0
+		}
+		if lower(c) == end[matched] {
+			matched += 1
+		} else if matched == 0 {
+			if decodes && c == '&' && r.referenceAt(i) { return }
+		} else {
+			matched = if c == '<' { 1 } else { 0 }
+		}
+	}
+	r.say(r.from, len(r.html))
+	r.end()
+}
+
+// declaration reads what "<!" before an offset starts.
+func declaration(r mut Reader, at int) {
+	let html = r.html
+	let rest = strings.Slice(html, at, len(html))
+	if strings.HasPrefix(rest, "--") {
+		r.comment(at + 2)
+	} else if strings.HasPrefix(rest, "[CDATA[") {
+		r.cdata(at)
+	} else if len(rest) >= 7 && strings.ToLower(strings.Slice(rest, 0, 7)) == "doctype" {
+		let close = find(html, '>', at+7)
+		if close == len(html) {
+			r.end()
+			return
+		}
+		r.put(Doctype{Text: strings.Slice(html, at, close)})
+		r.textFrom(close + 1)
+	} else {
+		r.bogus(at, at)
+	}
+}
+
+// bogus gives the text from an offset to the next ">" at or after another as
+// a comment.
+func bogus(r mut Reader, from int, search int) {
+	let close = find(r.html, '>', search)
+	r.put(Comment{Text: strings.Slice(r.html, from, close)})
+	if close == len(r.html) { r.end() } else { r.textFrom(close + 1) }
+}
+
+// cdata reads the CDATA section whose "[" is at an offset: text inside SVG and
+// MathML, a comment elsewhere.
+func cdata(r mut Reader, at int) {
+	let from = at + 7
+	let size = strings.Index(strings.Slice(r.html, from, len(r.html)), "]]>")
+	if size < 0 {
+		r.put(Comment{Text: strings.Slice(r.html, at, len(r.html))})
+		r.end()
+		return
+	}
+	if r.inForeign() { r.say(from, from+size) } else { r.put(Comment{Text: strings.Slice(r.html, at, from+size+2)}) }
+	r.textFrom(from + size + 3)
+}
+
+// comment reads the comment whose text starts at an offset. "-->" and "--!>"
+// end it, and so do ">" and "->" at its start.
+func comment(r mut Reader, from int) {
+	let html = r.html
+	let mut dashes = 0
+	for i in from..len(html) {
+		let c = html[i]
+		if c == '>' && (dashes >= 2 || dashes == i-from) {
+			r.put(Comment{Text: strings.Slice(html, from, i-dashes)})
+			r.textFrom(i + 1)
+			return
+		}
+		// dashes is 3 for "--!"; a longer run of dashes counts as two.
+		if c == '-' {
+			dashes = if dashes == 3 { 1 } else if dashes >= 2 { 2 } else { dashes + 1 }
+		} else {
+			dashes = if c == '!' && dashes == 2 { 3 } else { 0 }
+		}
+	}
+	r.put(Comment{Text: strings.Slice(html, from, len(html)-dashes)})
+	r.end()
+}
+
+// find is the offset of the first c at or after an offset, or the text's end.
+func find(html string, c byte, from int) int {
+	let i = strings.IndexByte(strings.Slice(html, from, len(html)), c)
+	if i < 0 { len(html) } else { from + i }
+}
+
+// nameEnd is the offset after the tag name at an offset.
+func nameEnd(html string, at int) int {
+	let mut i = at
+	for i < len(html) && !endsName(html[i]) { i += 1 }
+	i
+}
+
+func lastIndex(open []string, name string) int {
+	let mut i = len(open) - 1
+	for i >= 0 && open[i] != name { i -= 1 }
+	i
+}
+
+func space(c byte) bool { c == ' ' || c == '\n' || c == '\t' || c == '\f' || c == '\r' }
+
+func endsName(c byte) bool { c == '/' || c == '>' || space(c) }
+
+func lower(c byte) byte { if c >= 'A' && c <= 'Z' { c + 32 } else { c } }
+
+func letter(c byte) bool { (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') }

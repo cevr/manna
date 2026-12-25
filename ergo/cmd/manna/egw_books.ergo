@@ -1,0 +1,31 @@
+import io
+import manna/arguments
+import manna/command
+import manna/writings
+import os
+
+// `manna egw books`.
+let egwBooksCommand = command.Command{Words: []string{"egw", "books"}, Answer: command.Ported{Run: func(call) { try egwAs("books", call) }}}
+
+let egwBooksForm = arguments.Form{
+	Name:      "books",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "author", Kind: arguments.Text, About: "Filter by author (case-insensitive substring match)"},
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output JSON instead of a table"},
+	},
+	Commands: []arguments.Form{},
+}
+
+func egwBooks(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let named = values.Texts("author")
+	let author Option[string] = if len(named) == 0 { None } else { Some[string]{Value: named[0]} }
+	let books = with context { writings.Library: try openWritings() } {
+		writings.Books(author.GetOr("")) catch {
+		case writings.Unavailable as e:
+			return noWritings(e)
+		}
+	}
+	io.NewHost().Print(if values.On("json") { writings.BooksJSON(books) } else { writings.BooksText(books, author) })
+}

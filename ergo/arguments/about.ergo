@@ -1,0 +1,47 @@
+import slices
+import strings
+
+// About is what an argument of a command is for.
+type About { Argument string, Text string }
+
+// ReadWith is Read for a command whose arguments' use the help states.
+func ReadWith(f Form, abouts []About, verbose bool, args []string) Reading { WithAbouts(f, abouts, Read(f, verbose, args)) }
+
+// WithAbouts is a reading of f whose help states the arguments' use.
+func WithAbouts(f Form, abouts []About, reading Reading) Reading {
+	match reading {
+	case Help as help:
+		Help{Text: stated(f, abouts, help.Text)}
+	case Refused as refused:
+		Refused{Help: stated(f, abouts, refused.Help), Message: refused.Message}
+	case _:
+		reading
+	}
+}
+
+// argumentsOf is the arguments of a command and of those it groups.
+func argumentsOf(f Form) []Argument {
+	let mut out = f.Arguments
+	for each in f.Commands { out = slices.Concat(out, argumentsOf(each)) }
+	out
+}
+
+// stated is the help text with each argument's use at the end of its line,
+// before " (optional)".
+func stated(f Form, abouts []About, help string) string {
+	let mut out = help
+	for argument in argumentsOf(f) {
+		for about in abouts {
+			if about.Argument != argument.Name { continue }
+			let named = "\n  " + argument.Name + (if variadic(argument) { "... " } else { " " }) + kindName(argument.Kind)
+			let at = strings.Index(out, named)
+			if at < 0 { continue }
+			let mut end = at + len(named)
+			for end < len(out) && out[end] == ' ' { end += 1 }
+			let optional = argument.Count == Maybe || argument.Count == Any
+			let column = if optional { end - 1 } else { end }
+			out = out[0:column] + about.Text + out[column:]
+		}
+	}
+	out
+}

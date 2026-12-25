@@ -1,0 +1,36 @@
+import filepath
+import fs
+import manna/arguments
+import os
+
+// placed is where a path that a flag names is, from the working directory.
+// What is there and is no file is refused; a file may be missing.
+func placed(path string) arguments.Place needs os.Ambient {
+	let folder = os.NewHost().Getwd() catch {
+	case os.NoWorkdir:
+		return arguments.NoFile{Reason: "a path from the working directory, which cannot be found"}
+	}
+	let whole = filepath.AbsFrom(folder, path)
+	let info = fs.NewHost().Stat(whole) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return arguments.At{Path: whole}
+	}
+	if info.Dir { arguments.NoFile{Reason: "Path is not a file: " + whole} } else { arguments.At{Path: whole} }
+}
+
+// cliRoot is the folder that holds the CLI's `outputs`: the one that
+// MANNA_CLI_ROOT names, or the one above this executable's own folder, with
+// symbolic links followed.
+func cliRoot() string fails os.Exit needs os.Ambient {
+	let named = variable("MANNA_CLI_ROOT")
+	if named != "" { return named }
+	let program = os.NewHost().Executable() catch {
+	case os.NoDir as e:
+		return os.Exit{Code: 1, Message: "manna: cannot find its own executable: " + e.Message}
+	}
+	let real = fs.NewHost().Resolve(program) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return os.Exit{Code: 1, Message: "manna: cannot read its own executable: " + program}
+	}
+	filepath.Dir(filepath.Dir(real))
+}

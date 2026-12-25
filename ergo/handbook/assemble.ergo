@@ -1,0 +1,102 @@
+import manna/javascript
+import slices
+import strings
+
+// Placed is a section and the part it is in.
+type Placed { Section Section, Part string }
+
+// entry is a line of the appendix, and what it is sorted by.
+type entry { Key string, Line string }
+
+// Assemble is the whole document. now stands for a manifest without a date, and
+// nfd is a text with each letter apart from its marks.
+func Assemble[R](m Manifest, sections []Placed, now string, nfd func(text string) string needs R) string needs R {
+	let mut parts = []string{}
+	for each in sections {
+		if !slices.Contains(parts, each.Part) { parts = parts.Append(each.Part) }
+	}
+	let mut contents = []string{"## Table of Contents", ""}
+	let mut body = []string{}
+	for part in parts {
+		contents = contents.Append("**" + partHeading(part) + "**")
+		contents = contents.Append("")
+		body = body.Append("# " + partHeading(part))
+		body = body.Append("")
+		for i, each in sections {
+			if each.Part != part { continue }
+			contents = contents.Append("\(i + 1). " + each.Section.Title)
+			body = body.Append(javascript.Trim("## \(i + 1). " + each.Section.Title + afterHeading(each.Section.Body)))
+			body = body.Append("")
+		}
+		contents = contents.Append("")
+	}
+	strings.Join([]string{
+		"---",
+		"created_at: '" + m.CreatedAt.GetOr(now) + "'",
+		"topic: " + m.Topic.GetOr(m.Title),
+		"---",
+		"",
+		"# " + m.Title,
+		"",
+		"**Thesis.** " + m.Thesis,
+		"",
+		"**Method.** " + m.Method,
+		"",
+		"---",
+		"",
+		javascript.Trim(strings.Join(contents, "\n")),
+		"",
+		"---",
+		"",
+		javascript.Trim(strings.Join(body, "\n")),
+		"",
+		"---",
+		"",
+		javascript.Trim(appendix(sections, nfd)),
+		"",
+	}, "\n")
+}
+
+func partHeading(part string) string { if strings.HasPrefix(part, "Part") { part } else { "Part " + part } }
+
+// afterHeading is a section's text from the end of its first line on.
+func afterHeading(body string) string {
+	let end = strings.IndexByte(body, '\n')
+	if end < 0 { "" } else { strings.Slice(body, end, len(body)) }
+}
+
+// appendix is every symbol with the section that defines it, by name.
+func appendix[R](sections []Placed, nfd func(text string) string needs R) string needs R {
+	let mut entries = []entry{}
+	for each in sections {
+		for symbol in each.Section.Symbols {
+			let stop = if strings.HasSuffix(javascript.Trim(symbol), ".") { "" } else { "." }
+			entries = entries.Append(entry{Key: nfd(sortKey(symbol)), Line: "- " + symbol + stop + " — defined in \"" + each.Section.Title + "\"."})
+		}
+	}
+	let sorted = slices.SortStableFunc(entries, func(a entry, b entry) int { javascript.Compare(a.Key, b.Key) })
+	"## Appendix — Symbol Dictionary\n\nEvery symbol defined in this handbook, alphabetically (leading articles ignored), with its receipts and owning section.\n\n" + strings.Join(slices.Transform(sorted, func(each entry) string { each.Line }), "\n")
+}
+
+// sortKey is the first name in bold, or the whole text without one, in lower
+// case and without the article before it.
+func sortKey(symbol string) string {
+	let name = javascript.Trim(javascript.Lower(bold(symbol)))
+	for article in []string{"the", "a", "an"} {
+		if !strings.HasPrefix(name, article) { continue }
+		let after = strings.TrimPrefix(name, article)
+		let rest = pastSpace(after)
+		if len(rest) < len(after) { return rest }
+	}
+	name
+}
+
+func bold(symbol string) string {
+	for i in 0..len(symbol) {
+		if !strings.HasPrefix(strings.Slice(symbol, i, len(symbol)), "**") { continue }
+		let mut end = i + 2
+		for end < len(symbol) && symbol[end] != '*' { end += 1 }
+		if end > i+2 && strings.HasPrefix(strings.Slice(symbol, end, len(symbol)), "**") { return strings.Slice(symbol, i+2, end) }
+	}
+	symbol
+}

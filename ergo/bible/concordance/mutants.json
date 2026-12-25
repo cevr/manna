@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "limit-below-zero-shows-none",
+      "file": "concordance.ergo",
+      "from": "if limit < 0 { n + limit }",
+      "to": "if limit < 0 { 0 }",
+      "killers": ["ALimitBelowZeroLeavesOutTheEnd"]
+    }
+  ]
+}

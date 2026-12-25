@@ -1,0 +1,13 @@
+; The network ends at this Mac: a program under this profile reaches a server on
+; the loopback and nothing else, by name or by address.
+;   sandbox-exec -f parity/loopback.sb bun parity/run.ts --case=sabbath-school …
+; Only binding and inbound are allowed by the local address: an outbound socket
+; has none yet, so `network* (local ip "localhost:*")` would let it all out.
+(version 1)
+(allow default)
+(deny network*)
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+; ps is setuid, which no sandbox starts; it reads the process table and asks no network.
+(allow process-exec (with no-sandbox) (literal "/bin/ps"))

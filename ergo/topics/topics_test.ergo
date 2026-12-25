@@ -1,0 +1,4 @@
+test ASearchsSignsAreNoLetters {
+	assert plain(" %a_b% ") == "ab"
+	assert plain("%_") == ""
+}

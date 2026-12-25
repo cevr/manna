@@ -1,0 +1,73 @@
+import fs
+import go gos os
+import os
+import strings
+
+// Files is the documents that notes are made of.
+type Files {
+	Read(path string) string fails Lost,
+	// Write makes the file at path hold text, one that is no longer there too.
+	Write(path string, text string) fails Lost,
+	// Names is what a folder holds, by name; none when it cannot be read.
+	Names(folder string) []string,
+}
+
+// Lost is a file that cannot be read or written, and why.
+type Lost { Path string, Reason string }
+
+// Disk is the files of this computer.
+type Disk { host fs.Host } implements Files
+
+func NewDisk(host fs.Host) Disk { Disk{host: host} }
+
+func Read(d Disk, path string) string fails Lost {
+	d.host.ReadFile(path) catch {
+	case fs.NotFound:
+		return Lost{Path: path, Reason: "it is not there"}
+	case fs.Denied:
+		return Lost{Path: path, Reason: "it may not be read"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+}
+
+// Write writes over the file itself, through a link to it, as the original
+// does: a file keeps its creation date, attributes, links and owner, and there
+// is no second file for a run that stops to leave. A file that was taken away
+// since it was read is made again, so that what the text says of a note is kept.
+// The text goes over the old one in one write, and only then is what a longer
+// old text leaves cut off, so that no moment finds the file empty. A write that
+// the system stops part of the way is cut off where it stopped.
+func Write(_ Disk, path string, text string) fails Lost needs os.Ambient | go.Foreign {
+	overwrite(path, text) catch {
+	case go.Error as e:
+		if gos.IsNotExist(e) { return Lost{Path: path, Reason: "its folder is not there"} }
+		if gos.IsPermission(e) { return Lost{Path: path, Reason: "it may not be written"} }
+		let words = strings.Split(e.Text, ": ")
+		return Lost{Path: path, Reason: words[len(words)-1]}
+	}
+}
+
+func overwrite(path string, text string) fails go.Error needs os.Ambient | go.Foreign {
+	let file = try gos.OpenFile(path, gos.O_WRONLY|gos.O_CREATE, 0o666)
+	let _ = file.WriteString(text) catch {
+	case go.Error as e:
+		let written = file.Seek(0, 1) catch { case go.Error: 0 }
+		file.Truncate(written) catch { case go.Error: }
+		file.Close() catch { case go.Error: }
+		return e
+	}
+	file.Truncate(int64(len(text))) catch {
+	case go.Error as e:
+		file.Close() catch { case go.Error: }
+		return e
+	}
+	try file.Close()
+}
+
+func Names(d Disk, folder string) []string {
+	d.host.ReadDir(folder) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		[]string{}
+	}
+}

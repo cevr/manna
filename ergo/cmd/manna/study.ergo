@@ -1,0 +1,127 @@
+import fs
+import io
+import manna/arguments
+import manna/bible
+import manna/bible/concordance
+import manna/bible/sqlite
+import manna/command
+import manna/study
+import apparatus manna/study/sqlite
+import manna/writings
+import library manna/writings/sqlite
+import os
+
+// `manna study`.
+let studyCommand = command.Command{Words: []string{"study"}, Answer: command.Ported{Run: runStudy}}
+
+let studyJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit stable JSON"}
+
+let studyForm = arguments.Form{
+	Name:      "study",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{},
+	Commands:  []arguments.Form{
+		arguments.Form{Name: "verse", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "reference", Kind: arguments.Text, Count: arguments.One}}, Flags: []arguments.Flag{studyJSON}, Commands: []arguments.Form{}},
+		arguments.Form{
+			Name:      "strongs",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "number", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{arguments.Flag{Name: "limit", Kind: arguments.Positive, About: "How many concordance occurrences to list"}, studyJSON},
+			Commands:  []arguments.Form{},
+		},
+	},
+}
+
+let studyAbouts = []arguments.About{
+	arguments.About{Argument: "reference", Text: "A Bible verse reference, e.g. \"Dan 8:13\""},
+	arguments.About{Argument: "number", Text: "A Strong's number, e.g. H8548"},
+}
+
+func runStudy(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let use = match try used(arguments.ReadWith(studyForm, studyAbouts, call.Verbose, call.Args), call) {
+	case Some as asked:
+		asked.Value
+	case None:
+		return
+	}
+	let json = use.Values.On("json")
+	let answer = if len(use.Path) == 1 { study.UsageText } else if use.Path[1] == "verse" { try studyOfVerse(use.Values.Texts("reference")[0], json) } else { try studyOfNumber(use.Values.Texts("number")[0], use.Values.Number("limit").GetOr(study.StrongsLimit), json) }
+	io.NewHost().Print(answer)
+}
+
+func studyOfVerse(text string, json bool) string fails os.Exit needs os.Ambient | go.Foreign {
+	let at = match bible.Parse(text) {
+	case bible.Single as single:
+		single
+	case _:
+		return os.Exit{Code: 1, Message: "manna: " + study.NotOneVerse(text)}
+	}
+	let path = installed("bible.db")
+	let found = with context { bible.Corpus: try studiedBible(path), study.Apparatus: try studiedApparatus(path), writings.Library: try studiedWritings() } {
+		study.OnVerse(at) catch {
+		case bible.Unavailable as e:
+			return unavailable(e)
+		case writings.Unavailable as e:
+			return noWritings(e)
+		case study.Malformed as e:
+			return malformed(e)
+		}
+	}
+	if json { study.VerseJSON(found) } else { study.VerseText(found) }
+}
+
+func studyOfNumber(text string, limit int, json bool) string fails os.Exit needs os.Ambient | go.Foreign {
+	let number = match study.NumberOf(text) {
+	case Some as spelled:
+		spelled.Value
+	case None:
+		return os.Exit{Code: 1, Message: "manna: " + study.NotANumber(text)}
+	}
+	let path = installed("bible.db")
+	let found = with context { concordance.Lexicon: try studiedBible(path), study.Apparatus: try studiedApparatus(path) } {
+		study.OnStrongs(number, limit) catch {
+		case bible.Unavailable as e:
+			return unavailable(e)
+		case study.Malformed as e:
+			return malformed(e)
+		}
+	}
+	if json { study.StrongsJSON(found) } else { study.StrongsText(found) }
+}
+
+// malformed names the row on a line of its own, as the original does, so that
+// it can be found in its store.
+func malformed(e study.Malformed) os.Exit needs os.Ambient {
+	io.NewErrors().Eprint(study.MalformedText(e))
+	os.Exit{Code: 1, Message: "manna: a store holds a row that is not as it should be"}
+}
+
+// A study reads the stores that `manna init` installs, whatever BIBLE_DB_PATH
+// and EGW_PARAGRAPH_DB name.
+func studiedBible(path string) sqlite.Store fails os.Exit needs go.Foreign {
+	sqlite.Open(path) catch {
+	case bible.Unavailable as e:
+		return unavailable(e)
+	}
+}
+
+func studiedApparatus(path string) apparatus.Apparatus fails os.Exit needs go.Foreign {
+	apparatus.Open(path) catch {
+	case bible.Unavailable as e:
+		return unavailable(e)
+	}
+}
+
+// studiedWritings does not make a store that is not there.
+func studiedWritings() library.Library fails os.Exit needs os.Ambient | go.Foreign {
+	let path = installed("egw-paragraphs.db")
+	fs.NewHost().Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return noWritings(writings.Unavailable{Reason: "it is not there: " + path})
+	}
+	library.Open(path) catch {
+	case writings.Unavailable as e:
+		return noWritings(e)
+	}
+}

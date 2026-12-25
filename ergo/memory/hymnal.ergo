@@ -1,0 +1,61 @@
+import manna/hymnal
+import strings
+
+// Hymnal is a hymnal.Hymnal over a list of hymns, with no indexes. Of two
+// hymns with one number the first counts, as a store's key keeps one.
+type Hymnal { Hymns []hymnal.Hymn } implements hymnal.Hymnal
+
+func Numbered(h Hymnal, id int) Option[hymnal.Hymn] fails hymnal.Unavailable {
+	for each in h.Hymns {
+		if each.ID == id { return Some[hymnal.Hymn]{Value: each} }
+	}
+	None
+}
+
+// byNumber is the hymns by number.
+func byNumber(h Hymnal) []hymnal.Hymn {
+	let mut out = []hymnal.Hymn{}
+	for each in h.Hymns {
+		let mut next = []hymnal.Hymn{}
+		let mut placed = false
+		for other in out {
+			if !placed && other.ID >= each.ID {
+				placed = true
+				if other.ID > each.ID { next = next.Append(each) }
+			}
+			next = next.Append(other)
+		}
+		out = if placed { next } else { next.Append(each) }
+	}
+	out
+}
+
+func Matching(h Hymnal, text string, limit int) []hymnal.Summary fails hymnal.Unavailable {
+	let mut out = []hymnal.Summary{}
+	for each in h.byNumber() {
+		let mut words = each.Name
+		for verse in each.Verses { words = words + "\n" + verse.Text }
+		if len(out) < limit && strings.Contains(strings.ToLower(words), strings.ToLower(text)) { out = out.Append(hymnal.Summed(each)) }
+	}
+	out
+}
+
+func Categories(h Hymnal) []hymnal.Category fails hymnal.Unavailable {
+	let mut out = []hymnal.Category{}
+	for each in h.Hymns {
+		let mut known = false
+		for category in out { known = known || category.ID == each.CategoryID }
+		if !known { out = out.Append(hymnal.Category{ID: each.CategoryID, Name: each.Category}) }
+	}
+	out
+}
+
+func In(h Hymnal, category int) []hymnal.Summary fails hymnal.Unavailable {
+	let mut out = []hymnal.Summary{}
+	for each in h.byNumber() {
+		if each.CategoryID == category { out = out.Append(hymnal.Summed(each)) }
+	}
+	out
+}
+
+func IndexesOf(_ Hymnal, _ int) hymnal.Indexes fails hymnal.Unavailable | hymnal.Unindexed { hymnal.Unindexed{Absent: hymnal.IndexTables} }

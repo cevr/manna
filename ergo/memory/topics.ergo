@@ -1,0 +1,29 @@
+import manna/topics
+import strings
+
+// Topics is a topics.Catalog over a list in the order of names. Of two topics
+// with one id the first counts, as a store's key keeps one.
+type Topics { All []topics.Topic } implements topics.Catalog
+
+func Matching(t Topics, text string, limit int) []topics.Summary fails topics.Unavailable { listed(t, text, limit, false) }
+func Starting(t Topics, text string, limit int) []topics.Summary fails topics.Unavailable { listed(t, text, limit, true) }
+
+func listed(t Topics, text string, limit int, start bool) []topics.Summary {
+	let mut out = []topics.Summary{}
+	for i in 0..len(t.All) {
+		let topic = t.All[i]
+		let mut known = false
+		for j in 0..i { known = known || t.All[j].ID == topic.ID }
+		if known { continue }
+		let name = strings.ToLower(topic.Name)
+		if len(out) < limit && (if start { strings.HasPrefix(name, strings.ToLower(text)) } else { strings.Contains(name, strings.ToLower(text)) }) { out = out.Append(topics.Summed(topic)) }
+	}
+	out
+}
+
+func Topic(t Topics, id string) Option[topics.Topic] fails topics.Unavailable {
+	for topic in t.All {
+		if topic.ID == id { return Some[topics.Topic]{Value: topic} }
+	}
+	None
+}

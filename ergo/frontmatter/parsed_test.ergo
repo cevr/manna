@@ -1,0 +1,26 @@
+test ParsedIsReadAsJSONParseReadsIt {
+	let whole = Parse("{\"a\": 1, \"a\": [\"x\", {\"b\": null}], \"__proto__\": \"y\"}") catch {
+	case Unreadable:
+		assert false
+		return
+	}
+	assert whole.IsObject()
+	assert whole.List() == None
+	assert whole.Named("none") == None
+	assert whole.Named("__proto__").Then(Said) == Some[string]{Value: "y"}
+	match whole.Named("a") {
+	case Some as last:
+		match last.Value.List() {
+		case Some as list:
+			assert len(list.Value) == 2
+			assert list.Value[0].Said() == Some[string]{Value: "x"}
+			assert list.Value[0].Named("b") == None
+			assert list.Value[1].IsObject()
+			assert !list.Value[0].IsObject()
+		case None:
+			assert false
+		}
+	case None:
+		assert false
+	}
+}

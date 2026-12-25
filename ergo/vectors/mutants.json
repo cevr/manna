@@ -1,0 +1,102 @@
+{
+  "mutants": [
+    {
+      "name": "vector-row-off-by-one",
+      "file": "scan.ergo",
+      "from": "dot(text, rowsAt+row*Dimensions, k)",
+      "to": "dot(text, rowsAt+(if row > rows.from { row - 1 } else { row })*Dimensions, k)",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-last-of-a-tie-first",
+      "file": "scan.ergo",
+      "from": "for at > 0 && out[at-1].similarity < c.similarity {",
+      "to": "for at > 0 && out[at-1].similarity <= c.similarity {",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-tie-with-the-last-kept-goes-in",
+      "file": "scan.ergo",
+      "from": "similarity > best[top-1].similarity",
+      "to": "similarity > best[top-1].similarity + 1",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-bytes-unsigned",
+      "file": "dot.ergo",
+      "from": "for i in 0..Dimensions { bias += 128 * int(query[i]) }",
+      "to": "for i in 0..Dimensions { bias += 0 * int(query[i]) }",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-high-bit-kept",
+      "file": "dot.ergo",
+      "from": " ^ highBits",
+      "to": " ^ (highBits & 0x7f7f7f7f7f7f7f7f)",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-lower-half-takes-nothing",
+      "file": "dot.ergo",
+      "from": "(whole >> 32) + (lower >> 31)",
+      "to": "(whole >> 32) + (lower >> 32)",
+      "killers": ["UpperIsTheUpperHalf"]
+    },
+    {
+      "name": "vector-last-eight-bytes-skipped",
+      "file": "dot.ergo",
+      "from": "for w in 0..Dimensions/8 {",
+      "to": "for w in 0..Dimensions/8-1 {",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-last-short-span-skipped",
+      "file": "scan.ergo",
+      "from": "for from < rows.to {",
+      "to": "for from+chunk <= rows.to {",
+      "killers": ["CutKeepsTheRows"]
+    },
+    {
+      "name": "vector-books-in-the-callers-order",
+      "file": "scan.ergo",
+      "from": "\t\tfor b in index.Books {\n\t\t\tif slices.Contains(named.Value, b.Code) {",
+      "to": "\t\tfor b in slices.SortStableFunc(index.Books, func(a Book, b Book) int { a.Offset - b.Offset }) {\n\t\t\tif slices.Contains(named.Value, b.Code) {",
+      "killers": ["NearestIsTheSortedRows"]
+    },
+    {
+      "name": "vector-longer-file-read",
+      "file": "artifact.ergo",
+      "from": "if len(text) != expected {",
+      "to": "if len(text) < expected {",
+      "killers": ["AShorterOrLongerFileIsRefused"]
+    },
+    {
+      "name": "vector-repeats-allowed",
+      "file": "artifact.ergo",
+      "from": "if again > 0 {",
+      "to": "if again > count {",
+      "killers": ["AManifestGivesEachRowOneParagraphAndOneBook"]
+    },
+    {
+      "name": "vector-any-model",
+      "file": "artifact.ergo",
+      "from": "if model != Model {",
+      "to": "if model == \"\" {",
+      "killers": ["AnotherModelIsRefused"]
+    },
+    {
+      "name": "quantize-half-away-from-zero",
+      "file": "quantize.ergo",
+      "from": "scaled-down >= 0.5",
+      "to": "(scaled-down > 0.5 || (scaled-down == 0.5 && scaled > 0))",
+      "killers": ["QuantizeRoundsAHalfUp"]
+    },
+    {
+      "name": "decoded-one-mark-for-each-byte",
+      "file": "../javascript/decoded.ergo",
+      "from": "\t(n, n == need)",
+      "to": "\t(if n == need { n } else { 1 }, n == need)",
+      "killers": ["ABrokenPieceIsOneMark"]
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+// Package bunmarkdown is Markdown as Bun 1.4.4's `Bun.markdown.html` writes it:
+// CommonMark with GitHub's tables, strikethrough and task lists, and with what
+// that parser does beside the specification. Its rules were read in Bun's
+// `src/md` (MIT) and in md4c (MIT), which Bun's is a port of; the code is
+// written anew.
+
+// kind is what a block is.
+type kind = quotation{} | bullets{} | numbers{} | item{} | rule{} | heading{} | code{} | markup{} | paragraph{} | table{}
+
+type line { Beg int, End int, Indent int }
+
+// block is a leaf with its lines, or the opening or the closing of a
+// container. Data is a heading's level, a numbered list's first number, a
+// task's mark, or where a fenced block's information starts.
+type block { Kind kind, Opens bool, Closes bool, Loose bool, Fenced bool, Under bool, Data int, Lines []line }
+
+// container is an open quotation or list item. Block is its list's opening.
+type container { Mark marker, Loose bool, Block int }
+
+// lineKind is how a line was read.
+type lineKind = empty{} | breaking{} | hashes{} | underline{} | indented{} | fenced{} | raw{} | words{} | row{} | headed{}
+
+// read is one line: its kind, its place, a level or a fence's length, a
+// fence's character, and whether it starts a block of its own.
+type read { Kind lineKind, Beg int, End int, Indent int, Data int, Fence byte, Starts bool }
+
+let nothing = read{Kind: empty, Beg: 0, End: 0, Indent: 0, Data: 0, Fence: 0, Starts: false}
+
+type parser {
+	text          string,
+	blocks        []block,
+	current       int,
+	open          []container,
+	markupKind    int,
+	fenceIndent   int,
+	loosens       bool,
+	twoBlankLines bool,
+	itemOpened    bool,
+	onlyTask      bool,
+	definitions   []definition,
+	defined       Map[string, int],
+}
+
+func parse(text string) parser {
+	let mut p = parser{text: text, blocks: []block{}, current: -1, open: []container{}, markupKind: 0, fenceIndent: 0, loosens: false, twoBlankLines: false, itemOpened: false, onlyTask: false, definitions: []definition{}, defined: Map[string, int]{}}
+	let mut last = nothing
+	let mut at = 0
+	for at < len(text) {
+		let next, end = p.analyze(at, last)
+		at = end
+		last = p.take(next, last)
+	}
+	p.endBlock()
+	for i in 0..len(p.blocks) {
+		if p.blocks[i].Kind == paragraph { p.define(i) }
+	}
+	p.leave(0)
+	p
+}
+
+// indentation is how deep a line's text stands after its blanks, a tab to the
+// next fourth column, and where the text starts.
+func indentation(text string, column int, from int) (int, int) {
+	let mut at = from
+	let mut indent = 0
+	for at < len(text) && blank(text[at]) {
+		indent = if text[at] == '\t' { (column+indent+4)/4*4 - column } else { indent + 1 }
+		at += 1
+	}
+	(indent, at)
+}
+
+func push(p mut parser, b block) {
+	p.blocks = p.blocks.Append(b)
+	p.itemOpened = b.Kind == item && b.Opens
+}
+
+func opening(of kind, data int) block { block{Kind: of, Opens: true, Closes: false, Loose: false, Fenced: false, Under: false, Data: data, Lines: []line{}} }
+
+func closing(of kind, data int) block { block{Kind: of, Opens: false, Closes: true, Loose: false, Fenced: false, Under: false, Data: data, Lines: []line{}} }
+
+func taskMark(text string, m marker) int { if m.Task < 0 { 0 } else { int(text[m.Task]) } }
+
+func listOf(m marker) kind { if bullet(m.Of) { bullets } else { numbers } }
+
+// enter opens the last count containers.
+func enter(p mut parser, count int) {
+	for i in len(p.open)-count..len(p.open) {
+		let mark = p.open[i].Mark
+		if mark.Of == '>' {
+			p.push(opening(quotation, 0))
+			continue
+		}
+		p.open[i].Block = len(p.blocks)
+		p.push(opening(listOf(mark), mark.Start))
+		p.push(opening(item, taskMark(p.text, mark)))
+	}
+}
+
+// leave closes the containers past the first keep.
+func leave(p mut parser, keep int) {
+	for len(p.open) > keep {
+		let last = p.open[len(p.open)-1]
+		p.open = p.open[0 : len(p.open)-1]
+		if last.Mark.Of == '>' {
+			p.push(closing(quotation, 0))
+			continue
+		}
+		if last.Loose { p.blocks[last.Block].Loose = true }
+		p.push(closing(item, 0))
+		p.push(closing(listOf(last.Mark), 0))
+	}
+}
+
+func holdsItem(p parser, count int) bool { count > 0 && p.open[count-1].Mark.Of != '>' }
+
+// analyze reads the line at a place: which containers it goes on in, which it
+// opens and closes, and what is left of it. It answers the line and where the
+// next one starts.
+func analyze(p mut parser, from int, last read) (read, int) {
+	let text = p.text
+	let size = len(text)
+	let loosened = p.loosens
+	let afterTask = p.onlyTask && p.itemOpened && p.current < 0 && !p.twoBlankLines
+	p.onlyTask = false
+	let mut parents = 0
+	let mut brothers = 0
+	let mut children = 0
+	let mut brother = noMarker
+	let first, start = indentation(text, 0, from)
+	let mut at = start
+	let mut column = first
+	let mut out = read{..nothing, Indent: first, Beg: at}
+	for parents < len(p.open) {
+		let mark = p.open[parents].Mark
+		if mark.Of == '>' {
+			if byteAt(text, at) != '>' || out.Indent >= 4 { break }
+			column += 1
+			let indent, next = indentation(text, column, at+1)
+			at = next
+			column += indent
+			out.Indent = if indent > 0 { indent - 1 } else { 0 }
+			out.Beg = at
+		} else {
+			if out.Indent < mark.Contents { break }
+			out.Indent -= mark.Contents
+		}
+		parents += 1
+	}
+	let rest = out.Indent
+	p.loosens = false
+	let bare = at >= size || lineEnd(text[at])
+	if bare {
+		for parents < len(p.open) && p.open[parents].Mark.Of != '>' {
+			parents += 1
+			out.Indent = 0
+		}
+	}
+	let mut pivot = last.Kind
+	for true {
+		let whole = parents == len(p.open)
+		if pivot == fenced {
+			out.Beg = at
+			if whole && out.Indent < 4 && fenceEnds(text, at, last.Fence, last.Data) {
+				out.Kind = empty
+				break
+			}
+			if whole {
+				out.Indent = if out.Indent > p.fenceIndent { out.Indent - p.fenceIndent } else { 0 }
+				out.Kind = fenced
+				break
+			}
+		}
+		if pivot == raw && p.markupKind > 0 {
+			if !whole {
+				p.markupKind = 0
+			} else {
+				let ends = htmlEnds(text, at, p.markupKind)
+				let toEmpty = p.markupKind >= 6
+				if ends { p.markupKind = 0 }
+				if ends && toEmpty {
+					out.Kind = empty
+					out.Indent = 0
+				} else {
+					out.Kind = raw
+				}
+				break
+			}
+		}
+		if at >= size || lineEnd(text[at]) {
+			let holds = brothers+children == 0 && p.holdsItem(parents)
+			if pivot == indented && whole {
+				out.Kind = indented
+				out.Indent = if out.Indent > 4 { out.Indent - 4 } else { 0 }
+			} else {
+				out.Kind = empty
+				p.loosens = holds
+				if p.markupKind >= 6 { p.markupKind = 0 }
+				if holds && p.open[parents-1].Mark.Task < 0 && p.current < 0 && p.itemOpened { p.twoBlankLines = true }
+			}
+			break
+		}
+		if p.twoBlankLines {
+			if brothers+children == 0 && whole && p.holdsItem(parents) && p.current < 0 && p.itemOpened {
+				parents -= 1
+				out.Indent = rest + p.open[parents].Mark.Contents
+			}
+			p.twoBlankLines = false
+		}
+		let c = text[at]
+		if pivot == indented && out.Indent >= 4 {
+			out.Kind = indented
+			out.Indent -= 4
+			break
+		}
+		if out.Indent < 4 && pivot == words && parents == len(p.open) {
+			let level = underlined(text, at)
+			if level > 0 && !p.onlyDefinitions() {
+				out.Kind = underline
+				out.Data = level
+				break
+			}
+		}
+		if out.Indent < 4 && ruled(text, at) {
+			out.Kind = breaking
+			break
+		}
+		if parents < len(p.open) && brothers+children == 0 {
+			let mark = markerAt(text, out.Indent, at)
+			if mark.Of != 0 && mark.Of == p.open[parents].Mark.Of {
+				pivot = empty
+				column += mark.Contents - mark.Indent
+				let indent, next = indentation(text, column, mark.End)
+				column += indent
+				at = next
+				out.Beg = at
+				out.Indent = indent
+				brother = p.contents(mark, &out)
+				p.open[parents].Mark.Indent = brother.Indent
+				p.open[parents].Mark.Contents = brother.Contents
+				p.markupKind = 0
+				brothers += 1
+				continue
+			}
+		}
+		if out.Indent >= 4 && pivot != words {
+			out.Kind = indented
+			out.Indent -= 4
+			break
+		}
+		let mark = markerAt(text, out.Indent, at)
+		if mark.Of != 0 && !(pivot == words && parents == len(p.open) && mark.Of != '>' && (ended(text, mark.End) || !bullet(mark.Of) && mark.Start != 1)) {
+			column += mark.Contents - mark.Indent
+			let indent, next = indentation(text, column, mark.End)
+			column += indent
+			at = next
+			out.Beg = at
+			out.Indent = indent
+			let child = p.contents(mark, &out)
+			if brothers+children == 0 { pivot = empty }
+			if children == 0 {
+				p.endBlock()
+				p.leave(parents + brothers)
+			}
+			children += 1
+			p.open = p.open.Append(container{Mark: child, Loose: false, Block: 0})
+			continue
+		}
+		if out.Indent < 4 && c == '#' {
+			let level, beg = hashed(text, at)
+			if level > 0 {
+				out.Kind = hashes
+				out.Data = level
+				out.Beg = beg
+				break
+			}
+		}
+		if out.Indent < 4 && (c == '`' || c == '~') {
+			let count = fence(text, at)
+			if count > 0 {
+				out.Kind = fenced
+				out.Data = count
+				out.Fence = c
+				out.Starts = true
+				break
+			}
+		}
+		if out.Indent < 4 && c == '<' {
+			p.markupKind = htmlStart(text, at)
+			if p.markupKind == 7 && pivot == words { p.markupKind = 0 }
+			if p.markupKind > 0 {
+				if htmlEnds(text, at, p.markupKind) { p.markupKind = 0 }
+				out.Kind = raw
+				out.Starts = true
+				break
+			}
+		}
+		if pivot == row && parents == len(p.open) {
+			out.Kind = row
+			break
+		}
+		if out.Indent < 4 && pivot == words && parents == len(p.open) && (c == '|' || c == '-' || c == ':') && p.heads(len(columns(text, at))) {
+			out.Kind = headed
+			out.Data = len(columns(text, at))
+			break
+		}
+		out.Kind = words
+		if brothers+children == 0 {
+			if pivot == words || afterTask { parents = len(p.open) }
+		} else if p.holdsItem(len(p.open)) {
+			let task = taskAt(text, at)
+			if task >= 0 {
+				if children > 0 { p.open[len(p.open)-1].Mark.Task = task } else { brother.Task = task }
+				at = pastBlanks(text, task+2)
+				out.Beg = at
+				if at >= size || lineEnd(text[at]) {
+					out.Kind = empty
+					p.onlyTask = true
+				}
+			}
+		}
+		break
+	}
+	for at < size && !lineEnd(text[at]) { at += 1 }
+	out.End = at
+	if out.Kind == hashes {
+		let mut end = withoutBlanks(text, out.Beg, at)
+		for end > out.Beg && text[end-1] == '#' { end -= 1 }
+		if end == out.Beg || blank(text[end-1]) { out.End = end }
+	}
+	if out.Kind != indented && out.Kind != fenced && out.Kind != raw && out.Kind != words { out.End = withoutBlanks(text, out.Beg, out.End) }
+	if byteAt(text, at) == '\r' { at += 1 }
+	if byteAt(text, at) == '\n' { at += 1 }
+	let within = parents + brothers
+	if loosened && out.Kind != empty && within > 0 && within <= len(p.open) && p.holdsItem(within) { p.open[within-1].Loose = true }
+	let fewer = children == 0 && within < len(p.open)
+	if fewer || brothers > 0 || children > 0 { p.endBlock() }
+	if fewer { p.leave(within) }
+	if brothers > 0 {
+		p.push(closing(item, 0))
+		p.push(opening(item, taskMark(text, brother)))
+		p.open[parents].Mark.Task = brother.Task
+	}
+	if children > 0 { p.enter(children) }
+	(out, at)
+}
+
+// contents is a marker with the indentation that its contents have, given the
+// line after it, whose own indentation loses the marker's part.
+func contents(p parser, m marker, line mut read) marker {
+	let indent = line.Indent
+	if line.Beg >= len(p.text) || lineEnd(p.text[line.Beg]) { return marker{..m, Contents: m.Contents + 1} }
+	if m.Of == '>' {
+		line.Indent = if indent > 0 { indent - 1 } else { 0 }
+		return m
+	}
+	if indent <= 4 {
+		line.Indent = 0
+		return marker{..m, Contents: m.Contents + indent}
+	}
+	line.Indent = indent - 1
+	marker{..m, Contents: m.Contents + 1}
+}
+
+// taskAt is where a task's mark stands after up to three blanks, or -1.
+func taskAt(text string, from int) int {
+	let mut at = from
+	for at < from+3 && blank(byteAt(text, at)) { at += 1 }
+	if at+2 >= len(text) || text[at] != '[' || text[at+2] != ']' || !oneByte("xX ", text[at+1]) || at+3 < len(text) && !blankOrLineEnd(text[at+3]) { -1 } else { at + 1 }
+}
+
+// heads reports whether the last line read can head a table of so many
+// columns.
+func heads(p parser, columns int) bool {
+	if columns == 0 || p.current < 0 { return false }
+	let lines = p.blocks[p.current].Lines
+	let head = lines[len(lines)-1]
+	cells(p.text[head.Beg:head.End]) == columns
+}
+
+// take adds a line to the blocks, and answers the line that the next one is
+// read against.
+func take(p mut parser, line read, last read) read {
+	match line.Kind {
+	case empty:
+		p.endBlock()
+		return nothing
+	case underline:
+		if p.current >= 0 {
+			p.blocks[p.current].Kind = heading
+			p.blocks[p.current].Data = line.Data
+			p.blocks[p.current].Under = true
+		}
+		p.endBlock()
+		return nothing
+	case headed:
+		let lines = p.blocks[p.current].Lines
+		if len(lines) > 1 {
+			let head = lines[len(lines)-1]
+			p.blocks[p.current].Lines = lines[0 : len(lines)-1]
+			p.endBlock()
+			p.begin(table, line)
+			p.add(head)
+		} else {
+			p.blocks[p.current].Kind = table
+			p.blocks[p.current].Data = line.Data
+		}
+		p.add(placeOf(line))
+		return read{..last, Kind: row}
+	case _:
+	}
+	if line.Kind == breaking || line.Kind == hashes {
+		p.endBlock()
+		p.begin(if line.Kind == breaking { rule } else { heading }, line)
+		p.add(placeOf(line))
+		p.endBlock()
+		return nothing
+	}
+	if line.Starts || line.Kind != last.Kind { p.endBlock() }
+	if line.Starts && line.Kind == fenced {
+		p.begin(code, line)
+		p.fenceIndent = line.Indent
+		p.blocks[p.current].Fenced = true
+		p.blocks[p.current].Data = pastBlanks(p.text, line.Beg+line.Data)
+		return line
+	}
+	let mut next = last
+	if p.current < 0 {
+		p.begin(match line.Kind {
+		case indented:
+			code
+		case fenced:
+			code
+		case raw:
+			markup
+		case row:
+			table
+		case _:
+			paragraph
+		}, line)
+		next = line
+	}
+	p.add(placeOf(line))
+	next
+}
+
+func placeOf(line read) line { line{Beg: line.Beg, End: line.End, Indent: line.Indent} }
+
+func begin(p mut parser, of kind, line read) {
+	p.push(block{Kind: of, Opens: false, Closes: false, Loose: false, Fenced: false, Under: false, Data: line.Data, Lines: []line{}})
+	p.current = len(p.blocks) - 1
+}
+
+func add(p mut parser, line line) {
+	if p.current >= 0 { p.blocks[p.current].Lines = p.blocks[p.current].Lines.Append(line) }
+}
+
+func endBlock(p mut parser) {
+	if p.current < 0 { return }
+	if p.blocks[p.current].Under { p.define(p.current) }
+	p.current = -1
+}

@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "fusion-counts-a-key-twice",
+      "file": "fusion.ergo",
+      "from": "if taken.Get(key) != None { continue }",
+      "to": "if taken.Get(key) != None { let _ = key }",
+      "killers": ["AKeyTwiceInOneListCountsOnce"]
+    }
+  ]
+}

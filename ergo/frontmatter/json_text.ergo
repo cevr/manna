@@ -1,0 +1,8 @@
+// IsJSON reports whether JavaScript's JSON.parse reads text.
+func IsJSON(text string) bool {
+	let _ = readJSON(text, []node{}) catch {
+	case Unreadable:
+		return false
+	}
+	true
+}

@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "one-line-is-the-last",
+      "file": "citation.ergo",
+      "from": "scripture(from(text, 1), i+1)",
+      "to": "scripture(from(text, 1), i)",
+      "killers": ["ACitationIsALineOfItsShape"]
+    }
+  ]
+}

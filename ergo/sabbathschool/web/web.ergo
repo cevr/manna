@@ -1,0 +1,90 @@
+// Package web is the site of the lessons, by the system's curl. The content
+// package's web asks through curl too, for JSON that a manifest names: it takes
+// no redirect, has a limit for a body and reads it as text. Here a redirect is
+// followed and a body is bytes of any length.
+
+import exec
+import json
+import manna/sabbathschool
+import strconv
+import strings
+
+// curl is macOS's own, so no other program of that name on the PATH is run.
+let curl = "/usr/bin/curl"
+
+// Idle is how many seconds an answer may stand still.
+let Idle = 300
+
+// redirects is how many of them are followed, as many as Bun's fetch follows.
+let redirects = 126
+
+// Host asks through programs, with the environment's proxy settings.
+type Host { Programs exec.Host, Environment Map[string, string] } implements sabbathschool.Site
+
+func Get(h Host, address string) string fails sabbathschool.Unreachable {
+	let ran = h.Programs.Run(Proxied(exec.New(curl, Line(address)), h.Environment).WithEnvFrom(h.Environment)) catch {
+	case exec.NotFound, exec.Denied, exec.Failed:
+		return sabbathschool.Unreachable{Address: address, Reason: curl + " does not run"}
+	}
+	try BodyOf(ran, address)
+}
+
+// told is what curl writes to standard error at its end: the last answer's status,
+// 000 without one, and its headers on the next lines.
+let told = "%{stderr}%{http_code}\n%{header_json}"
+
+type headers { Coding json.Optional[[]string] "content-encoding" }
+
+// Line is curl's arguments: one GET that reads no curlrc and follows redirects
+// to http and https alone. curl does not decode the body: --compressed ends well
+// on one whose coding breaks off.
+func Line(address string) []string {
+	[]string{
+		"--disable", "--silent", "--globoff", "--header", "Accept-Encoding: " + asked, "--user-agent", "manna",
+		"--location", "--max-redirs", strconv.Itoa(redirects), "--proto", "=http,https", "--proto-redir", "=http,https",
+		"--speed-time", strconv.Itoa(Idle), "--speed-limit", "1",
+		"--write-out", told, "--url", address,
+	}
+}
+
+// Proxied is curl's run with HTTP_PROXY under the one name that curl reads it by.
+func Proxied(run exec.Command, environment Map[string, string]) exec.Command {
+	if environment.Get("http_proxy") != None { return run }
+	match environment.Get("HTTP_PROXY") {
+	case Some as proxy:
+		run.WithEnv("http_proxy", proxy.Value)
+	case None:
+		run
+	}
+}
+
+// BodyOf is the body that curl's run got: with a status of success, as long as
+// the answer told, and decoded to the end of its coding.
+func BodyOf(ran exec.Result, address string) string fails sabbathschool.Unreachable {
+	let (status, rest) = match strings.Cut(ran.Stderr, "\n") {
+	case Some as parted:
+		(parted.Value.Before, parted.Value.After)
+	case None:
+		(ran.Stderr, "")
+	}
+	if ran.Status == 28 { return sabbathschool.Unreachable{Address: address, Reason: "it stood still for \(Idle) seconds"} }
+	if ran.Status == 47 { return sabbathschool.Unreachable{Address: address, Reason: "it goes on to another address without an end"} }
+	if ran.Status != 0 && status != "000" { return sabbathschool.Unreachable{Address: address, Reason: "its answer broke off"} }
+	if ran.Status != 0 { return sabbathschool.Unreachable{Address: address, Reason: "it does not answer"} }
+	if !strings.HasPrefix(status, "2") { return sabbathschool.Unreachable{Address: address, Reason: "it answers " + status} }
+	let broken = sabbathschool.Unreachable{Address: address, Reason: "its answer broke off"}
+	let said = json.Decode(json.Codec[headers]{MaxBytes: 0, MaxDepth: 0}, strings.ToValidUTF8(rest, "\ufffd")) catch {
+	case _:
+		return broken
+	}
+	let codings = match said.Coding {
+	case json.Present as all:
+		all.Value
+	case json.Absent:
+		[]string{}
+	}
+	Decoded(ran.Stdout, codings) catch {
+	case Broken as e:
+		return sabbathschool.Unreachable{Address: address, Reason: "its answer is not whole as " + e.Coding}
+	}
+}

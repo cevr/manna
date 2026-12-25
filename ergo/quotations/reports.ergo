@@ -1,0 +1,18 @@
+import manna/javascript
+import strings
+
+// ReportsText is the reports as `manna check` prints them: each document's
+// problems, then its counts.
+func ReportsText(reports []Report) string {
+	let mut lines = []string{}
+	for report in reports {
+		for problem in report.Problems { lines = lines.Append(ProblemText(problem) + "\n") }
+		lines = lines.Append(report.File + ": \(report.Checked) quotations checked, \(len(report.Problems)) problems\n")
+	}
+	strings.Join(lines, "")
+}
+
+type reportsOut { Files []Report }
+
+// ReportsJSON is the reports as `manna check --json` prints them.
+func ReportsJSON(reports []Report) string { javascript.JSON(reportsOut{Files: reports}) }

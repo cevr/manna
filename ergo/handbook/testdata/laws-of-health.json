@@ -1,0 +1,41 @@
+{
+  "title": "The Laws of Health",
+  "topic": "health",
+  "createdAt": "2026-12-24T00:00:00Z",
+  "thesis": "Eight remedies, one Giver.",
+  "method": "Scripture first, each remedy by itself.",
+  "sections": [
+    {
+      "file": "01-nutrition.md",
+      "part": "I — The Body"
+    },
+    {
+      "file": "02-exercise.md",
+      "part": "I — The Body"
+    },
+    {
+      "file": "03-water.md",
+      "part": "I — The Body"
+    },
+    {
+      "file": "04-sunlight.md",
+      "part": "I — The Body"
+    },
+    {
+      "file": "05-temperance.md",
+      "part": "II — The Life"
+    },
+    {
+      "file": "06-fresh-air.md",
+      "part": "II — The Life"
+    },
+    {
+      "file": "07-rest.md",
+      "part": "II — The Life"
+    },
+    {
+      "file": "08-trust-in-god.md",
+      "part": "II — The Life"
+    }
+  ]
+}

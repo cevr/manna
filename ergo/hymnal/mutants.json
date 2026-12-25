@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "a-first-line-may-be-a-refrain",
+      "file": "hymnal.ergo",
+      "from": "if Refrain(v) { continue }\n\t\topening",
+      "to": "opening",
+      "killers": ["AFirstLineSkipsTheRefrain"]
+    }
+  ]
+}

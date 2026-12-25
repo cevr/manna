@@ -1,0 +1,48 @@
+// Package typescript is the compiled TypeScript manna as a command.Original.
+
+import exec
+import filepath
+import fs
+import manna/command
+import os
+
+// fileName is the TypeScript binary's name in this binary's own folder.
+let fileName = "manna-ts"
+
+// Binary is the TypeScript manna beside this executable.
+type Binary { process os.Host, files fs.Host, programs exec.Host } implements command.Original
+
+// Beside is the TypeScript manna in this executable's folder.
+func Beside() Binary needs os.Ambient {
+	Binary{process: os.NewHost(), files: fs.NewHost(), programs: exec.NewHost()}
+}
+
+// Answer makes this process the TypeScript binary with the same arguments,
+// environment and working directory. The process keeps its id, its standard
+// streams, its terminal and its process group. It returns only when that
+// binary is missing or does not start.
+func Answer(b Binary, line []string) fails os.Exit {
+	let path = filepath.Join([]string{try b.folder(), fileName})
+	b.programs.Replace(exec.New(path, line).WithEnvFrom(b.process.Environ())) catch {
+	case exec.NotFound:
+		return os.Exit{Code: 1, Message: "manna: the TypeScript manna is missing: " + path}
+	case exec.Denied:
+		return os.Exit{Code: 1, Message: "manna: the TypeScript manna may not be run: " + path}
+	case exec.Failed as f:
+		return os.Exit{Code: 1, Message: "manna: the TypeScript manna did not start: " + f.Reason}
+	}
+}
+
+// folder is this executable's folder with symbolic links followed: a link to
+// it on the PATH finds the files installed beside it.
+func folder(b Binary) string fails os.Exit {
+	let named = b.process.Executable() catch {
+	case os.NoDir as e:
+		return os.Exit{Code: 1, Message: "manna: cannot find its own executable: " + e.Message}
+	}
+	let real = b.files.Resolve(named) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return os.Exit{Code: 1, Message: "manna: cannot read its own executable: " + named}
+	}
+	filepath.Dir(real)
+}

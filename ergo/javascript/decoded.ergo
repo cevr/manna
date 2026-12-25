@@ -1,0 +1,41 @@
+import strings
+import utf8
+
+// Decoded is bytes as JavaScript's TextDecoder reads them: a byte order mark at
+// the start is left out, and what is not UTF-8 is U+FFFD, one for each longest
+// piece that some character starts with.
+func Decoded(bytes string) string {
+	let text = strings.TrimPrefix(bytes, "\ufeff")
+	if utf8.ValidString(text) { return text }
+	let mut out = []byte{}
+	let mut i = 0
+	for i < len(text) {
+		let (size, complete) = sequence(text, i)
+		if complete { out = out.AppendString(strings.Slice(text, i, i+size)) } else { out = out.AppendString("\ufffd") }
+		i += size
+	}
+	out.Text()
+}
+
+// sequence is how many bytes at i are a character, or the start of one, and
+// whether it is a whole one. The second byte has a range of its own after some
+// first bytes (the Unicode Standard, table 3-7).
+func sequence(text string, i int) (int, bool) {
+	let first = text[i]
+	if first < 0x80 { return (1, true) }
+	let need = if first >= 0xc2 && first <= 0xdf { 2 } else if first >= 0xe0 && first <= 0xef { 3 } else if first >= 0xf0 && first <= 0xf4 { 4 } else { 0 }
+	if need == 0 { return (1, false) }
+	let mut low byte = 0x80
+	let mut high byte = 0xbf
+	if first == 0xe0 { low = 0xa0 }
+	if first == 0xed { high = 0x9f }
+	if first == 0xf0 { low = 0x90 }
+	if first == 0xf4 { high = 0x8f }
+	let mut n = 1
+	for n < need && i+n < len(text) && text[i+n] >= low && text[i+n] <= high {
+		low = 0x80
+		high = 0xbf
+		n += 1
+	}
+	(n, n == need)
+}

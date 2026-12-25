@@ -1,0 +1,60 @@
+import embed
+import strconv
+import strings
+
+let united = embedded[embed.FS]("testdata")
+
+// ACharacterIsItsUnits: a text cut into UTF-16 units and put together again is
+// itself.
+law ACharacterIsItsUnits(text string) {
+	let whole = Decoded(text)
+	FromUnits(Units(whole)) == whole
+}
+
+// UnitsReadBack: a text is its units, characters beyond U+FFFF too. A byte that
+// is no text reads as U+FFFD.
+law UnitsReadBack(text string) { Runes(FromUnits(Units(text))) == Runes(text) }
+
+test HalfACharacterIsTheReplacement {
+	assert Units("a😀b") == []int{97, 0xd83d, 0xde00, 98}
+	assert FromUnits([]int{97, 0xd83d, 98, 0xde00}) == "a\ufffdb\ufffd"
+	assert FromUnits([]int{0xd83d, 97, 0xde4f}) == "\ufffda\ufffd"
+	assert FromUnits(Units("a😀–b")) == "a😀–b"
+}
+
+// FromUnitsIsFromCharCode: FromUnits writes the bytes that
+// parity/javascript-units-record.ts recorded for each array of units.
+test FromUnitsIsFromCharCode {
+	assert unlike(try united.ReadFile("testdata/units-42.tsv"), FromUnits) == "4000 read"
+	assert unlike(try united.ReadFile("testdata/units-7.tsv"), FromUnits) == "4000 read"
+}
+
+// unlike is the first line whose bytes are not what of makes of its units, or
+// how many lines were read.
+func unlike(recorded string, of func(units []int) string) string {
+	let mut count = 0
+	for line in strings.Split(recorded, "\n") {
+		let cells = strings.Split(line, "\t")
+		if len(cells) != 2 { continue }
+		count += 1
+		let mut units = []int{}
+		for each in strings.Fields(cells[0]) {
+			units = units.Append(strconv.Atoi(each) catch {
+			case _:
+				return "no units: " + line
+			})
+		}
+		let mut bytes = []string{}
+		for each in of(units).Bytes() { bytes = bytes.Append(strconv.Itoa(int(each))) }
+		if strings.Join(bytes, " ") != cells[1] { return line + " gave " + strings.Join(bytes, " ") }
+	}
+	strconv.Itoa(count) + " read"
+}
+
+test ANumberIsWrittenAsJavaScriptDoes {
+	assert Numeral(1e21) == "1e+21"
+	assert Numeral(0.000001) == "0.000001"
+	assert Numeral(1e-7) == "1e-7"
+	assert Numeral(-0.0) == "0"
+	assert Numeral(123456789012345680000.0) == "123456789012345680000"
+}

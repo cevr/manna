@@ -1,0 +1,31 @@
+// within is what a Within expects of a text that is none of it: first a whole
+// number, then one that is not below the least, then one not above the most.
+func within(least Option[int], most Option[int], text string) Option[string] {
+	match integer(text) {
+	case whole as n:
+		match least {
+		case Some as bound:
+			if n.N < bound.Value { return Some[string]{Value: "Expected: Schema validation failed: Expected a value greater than or equal to \(bound.Value)"} }
+		case None:
+		}
+		match most {
+		case Some as bound:
+			if n.N > bound.Value { return Some[string]{Value: "Expected: Schema validation failed: Expected a value less than or equal to \(bound.Value)"} }
+		case None:
+		}
+		None
+	case _:
+		wrong(Whole, text)
+	}
+}
+
+// folder is the path that an argument's text is, a Folder's where place finds it.
+func folder[R](a Argument, text string, place func(path string) Place needs R) string fails Unfit needs R {
+	if a.Kind != Folder { return text }
+	match place(text) {
+	case At as found:
+		found.Path
+	case NoFile as none:
+		return Unfit{Fault: badArgument(a.Name, text, "Expected: "+none.Reason)}
+	}
+}

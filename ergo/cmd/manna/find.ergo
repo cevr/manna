@@ -1,0 +1,75 @@
+import io
+import manna/arguments
+import manna/bible
+import manna/command
+import manna/find
+import manna/find/encoder
+import manna/javascript
+import manna/pioneers
+import os
+import strings
+
+// `manna find`.
+let findCommand = command.Command{Words: []string{"find"}, Answer: command.Ported{Run: findVerses}}
+
+let findAbout = embedded[string]("find.txt")
+
+let findForm = arguments.Form{
+	Name:      "find",
+	About:     findAbout,
+	Arguments: []arguments.Argument{arguments.Argument{Name: "query", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "How many verses to show (default 10)"},
+		arguments.Flag{Name: "book", Kind: arguments.Text, About: "Only verses of this Bible book, e.g. \"Romans\" or \"rom\""},
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit stable JSON (its shape is in this help)"},
+		arguments.Flag{Name: "build", Kind: arguments.Switch, About: "Build the indexes find reads, in the data directory (BIBLE_DATA_DIR, else ~/.bible); does nothing when they are current"},
+	},
+	Commands: []arguments.Form{},
+}
+
+let findAbouts = []arguments.About{arguments.About{Argument: "query", Text: "What you remember: an idea, a headline, or half a wording"}}
+
+func findVerses(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let values = match try used(arguments.ReadWith(findForm, findAbouts, call.Verbose, call.Args), call) {
+	case Some as use:
+		use.Value.Values
+	case None:
+		return
+	}
+	if values.On("build") {
+		try command.Original.Answer(call.Line)
+		return
+	}
+	let query = javascript.Trim(strings.Join(values.Texts("query"), " "))
+	let limit = values.Number("limit").GetOr(10)
+	if query == "" { return refusal("find", "give what you remember: manna find \"<query>\"") }
+	if limit < 1 { return refusal("find", "--limit must be 1 or more") }
+	let named = values.Texts("book")
+	let mut book Option[int] = None
+	if len(named) > 0 {
+		match bible.Named(named[0]) {
+		case Some as found:
+			book = Some[int]{Value: found.Value.Number}
+		case None:
+			return refusal("find", "no Bible book named \""+named[0]+"\"")
+		}
+	}
+	let line = pioneers.Committed()
+	let index = try openIndexes("find", line)
+	let vector = encoder.QueryVector(encoder.Files{Models: models(), Libraries: encoder.Folders()}, query) catch {
+	case encoder.Unavailable as e:
+		return refusal("find", e.Reason)
+	}
+	let results = with context { find.Index: index } {
+		find.Search(find.Ask{Query: query, Vector: vector, Limit: limit, Book: book}, line) catch {
+		case find.Unavailable as e:
+			return refusal("find", e.Reason)
+		}
+	}
+	io.NewHost().Print(if values.On("json") { find.ResultsJSON(query, results) } else { find.ResultsText(query, results) })
+}
+
+func models() string needs os.Ambient {
+	let named = variable("BIBLE_MODEL_CACHE")
+	if named == "" { installed("models") } else { named }
+}

@@ -1,0 +1,332 @@
+import manna/tagsoup
+import slices
+import strings
+
+func bodyToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		b.bodyText(text.Text)
+	case tagsoup.Start as start:
+		b.bodyStart(start)
+	case tagsoup.Finish as finish:
+		b.bodyFinish(finish.Name)
+	case tagsoup.End:
+		if len(b.templates) > 0 { b.templateToken(token) } else { b.ended = true }
+	case _:
+	}
+}
+
+func bodyText(b mut builder, text string) {
+	let shown = withoutZeros(text)
+	if shown == "" { return }
+	b.reopen()
+	b.insertText(shown)
+	if afterSpace(shown) != "" { b.framesOk = false }
+}
+
+// reopen opens again the formatting elements that a block closed.
+func reopen(b mut builder) {
+	let mut i = len(b.formatting)
+	for i > 0 && b.formatting[i-1] != marker && !slices.Contains(b.open, b.formatting[i-1]) { i -= 1 }
+	for i < len(b.formatting) {
+		let old = b.nodes[b.formatting[i]]
+		b.formatting[i] = b.insertHTML(old.Name, old.Attrs)
+		i += 1
+	}
+}
+
+func clearFormatting(b mut builder) {
+	let mut i = len(b.formatting) - 1
+	for i >= 0 && b.formatting[i] != marker { i -= 1 }
+	b.formatting = b.formatting[0:(if i < 0 { 0 } else { i })]
+}
+
+// openFormatting opens a formatting element. Of the same one more than three
+// times over, the first is not opened again.
+func openFormatting(b mut builder, start tagsoup.Start) {
+	let at = b.insertHTML(start.Name, start.Attrs)
+	let mut same = 0
+	let mut first = 0
+	let mut i = len(b.formatting) - 1
+	for i >= 0 && b.formatting[i] != marker {
+		if b.same(b.formatting[i], at) {
+			same += 1
+			first = i
+		}
+		i -= 1
+	}
+	if same >= 3 { b.formatting = slices.Concat(b.formatting[0:first], b.formatting[first+1:len(b.formatting)]) }
+	b.formatting = b.formatting.Append(at)
+}
+
+func same(b builder, one int, other int) bool {
+	let a = b.nodes[one]
+	let c = b.nodes[other]
+	if a.Name != c.Name || len(a.Attrs) != len(c.Attrs) { return false }
+	slices.All(a.Attrs, func(each tagsoup.Attr) bool { tagsoup.Attribute(c.Attrs, each.Name) == Some[string]{Value: each.Value} })
+}
+
+// closeParagraph closes the paragraph that a block starts in.
+func closeParagraph(b mut builder) {
+	if !b.inScope("p", buttonScope) { return }
+	b.closeImpliedBut("p")
+	b.popUntil([]string{"p"})
+}
+
+func bodyStart(b mut builder, start tagsoup.Start) {
+	let name = start.Name
+	if ofHead(name) && name != "noframes" {
+		b.headStart(start)
+		return
+	}
+	if block(name) {
+		b.closeParagraph()
+		let _ = b.insertHTML(name, start.Attrs)
+		return
+	}
+	if formats(name) && name != "a" && name != "nobr" {
+		b.reopen()
+		b.openFormatting(start)
+		return
+	}
+	if heading(name) {
+		b.closeParagraph()
+		if heading(b.currentName()) { b.pop() }
+		let _ = b.insertHTML(name, start.Attrs)
+		return
+	}
+	match name {
+	case "a":
+		match b.activeFormatting("a") {
+		case Some as found:
+			b.adopt("a")
+			b.remove(found.Value)
+			b.forget(found.Value)
+		case None:
+		}
+		b.reopen()
+		b.openFormatting(start)
+	case "nobr":
+		b.reopen()
+		if b.inScope("nobr", anyScope) {
+			b.adopt("nobr")
+			b.reopen()
+		}
+		b.openFormatting(start)
+	case "li", "dd", "dt":
+		b.listItem(start)
+	case "area", "br", "embed", "img", "image", "keygen", "wbr":
+		b.reopen()
+		b.insertVoid(if name == "image" { "img" } else { name }, start.Attrs)
+		b.framesOk = false
+	case "input":
+		b.reopen()
+		b.insertVoid(name, start.Attrs)
+		if !hidden(start) { b.framesOk = false }
+	case "param", "source", "track":
+		b.insertVoid(name, start.Attrs)
+	case "hr":
+		b.closeParagraph()
+		b.insertVoid(name, start.Attrs)
+		b.framesOk = false
+	case "rb", "rtc", "rp", "rt":
+		if b.inScope("ruby", anyScope) { if name == "rb" || name == "rtc" { b.closeImplied() } else { b.closeImpliedBut("rtc") } }
+		let _ = b.insertHTML(name, start.Attrs)
+	case "pre", "listing":
+		b.closeParagraph()
+		let _ = b.insertHTML(name, start.Attrs)
+		b.skipNewline = true
+		b.framesOk = false
+	case "xmp":
+		b.closeParagraph()
+		b.reopen()
+		b.framesOk = false
+		b.raw(start, false)
+	case "iframe":
+		b.framesOk = false
+		b.raw(start, false)
+	case "noembed", "noframes", "noscript":
+		b.raw(start, false)
+	case "textarea":
+		b.skipNewline = true
+		b.framesOk = false
+		b.raw(start, true)
+	case "plaintext":
+		b.closeParagraph()
+		let _ = b.insertHTML(name, start.Attrs)
+		b.tokens.Raw(name, false)
+	case "svg":
+		b.reopen()
+		b.foreignInsert(start, InSVG)
+	case "math":
+		b.reopen()
+		b.foreignInsert(start, InMathML)
+	case "html":
+		if b.last("template") < 0 { b.addMissing(b.open[0], start.Attrs) }
+	case "body":
+		if b.hasBody() && b.last("template") < 0 {
+			b.framesOk = false
+			b.addMissing(b.open[1], start.Attrs)
+		}
+	case "frameset":
+		if b.framesOk && b.hasBody() {
+			b.detach(b.open[1])
+			b.popTo(1)
+			let _ = b.insertHTML(name, start.Attrs)
+			b.mode = inFrameset
+		}
+	case "form":
+		let inTemplate = b.last("template") >= 0
+		if b.form < 0 || inTemplate {
+			b.closeParagraph()
+			let at = b.insertHTML(name, start.Attrs)
+			if !inTemplate { b.form = at }
+		}
+	case "table":
+		if !b.quirks { b.closeParagraph() }
+		let _ = b.insertHTML(name, start.Attrs)
+		b.framesOk = false
+		b.mode = inTable
+	case "button":
+		if b.inScope("button", anyScope) {
+			b.closeImplied()
+			b.popUntil([]string{"button"})
+		}
+		b.reopen()
+		let _ = b.insertHTML(name, start.Attrs)
+		b.framesOk = false
+	case "applet", "marquee", "object":
+		b.reopen()
+		let _ = b.insertHTML(name, start.Attrs)
+		b.formatting = b.formatting.Append(marker)
+		b.framesOk = false
+	case "select":
+		b.reopen()
+		let _ = b.insertHTML(name, start.Attrs)
+		b.framesOk = false
+		b.mode = match b.mode {
+		case inTable, inCaption, inTableBody, inRow, inCell:
+			inSelectInTable
+		case _:
+			inSelect
+		}
+	case "optgroup", "option":
+		if b.currentName() == "option" { b.pop() }
+		b.reopen()
+		let _ = b.insertHTML(name, start.Attrs)
+	case "col", "frame", "head":
+	case _:
+		if tablePart(name) { return }
+		b.reopen()
+		let _ = b.insertHTML(name, start.Attrs)
+	}
+}
+
+func hidden(start tagsoup.Start) bool {
+	match tagsoup.Attribute(start.Attrs, "type") {
+	case Some as kind:
+		strings.ToLower(kind.Value) == "hidden"
+	case None:
+		false
+	}
+}
+
+func hasBody(b builder) bool { len(b.open) > 1 && b.nodes[b.open[1]].Name == "body" }
+
+// listItem closes the item before a new one in the same list.
+func listItem(b mut builder, start tagsoup.Start) {
+	b.framesOk = false
+	let names = if start.Name == "li" { []string{"li"} } else { []string{"dd", "dt"} }
+	let mut i = len(b.open) - 1
+	for i >= 0 && !slices.Contains(names, b.nameAt(i)) {
+		let n = b.nodes[b.open[i]]
+		if special(n) && !(n.Space == InHTML && (n.Name == "address" || n.Name == "div" || n.Name == "p")) { break }
+		i -= 1
+	}
+	if i >= 0 && slices.Contains(names, b.nameAt(i)) {
+		let open = b.nameAt(i)
+		b.closeImpliedBut(open)
+		b.popUntil([]string{open})
+	}
+	b.closeParagraph()
+	let _ = b.insertHTML(start.Name, start.Attrs)
+}
+
+func bodyFinish(b mut builder, name string) {
+	if formats(name) {
+		b.adopt(name)
+		return
+	}
+	if block(name) && name != "p" || name == "button" || name == "listing" || name == "pre" {
+		if b.inScope(name, anyScope) {
+			b.closeImplied()
+			b.popUntil([]string{name})
+		}
+		return
+	}
+	if heading(name) {
+		if b.anyInScope(headings, anyScope) {
+			b.closeImplied()
+			b.popUntil(headings)
+		}
+		return
+	}
+	match name {
+	case "p":
+		if !b.inScope("p", buttonScope) { let _ = b.insertHTML("p", []tagsoup.Attr{}) }
+		b.closeParagraph()
+	case "li":
+		if b.inScope("li", listScope) {
+			b.closeImpliedBut("li")
+			b.popUntil([]string{"li"})
+		}
+	case "dd", "dt":
+		if b.inScope(name, anyScope) {
+			b.closeImpliedBut(name)
+			b.popUntil([]string{name})
+		}
+	case "br":
+		b.reopen()
+		b.insertVoid("br", []tagsoup.Attr{})
+		b.framesOk = false
+	case "body":
+		if b.inScope("body", anyScope) { b.mode = afterBody }
+	case "html":
+		if b.inScope("body", anyScope) { b.mode = afterAfterBody }
+	case "form":
+		b.formFinish()
+	case "applet", "marquee", "object":
+		if b.inScope(name, anyScope) {
+			b.closeImplied()
+			b.popUntil([]string{name})
+			b.clearFormatting()
+		}
+	case "template":
+		b.templateFinish()
+	case _:
+		b.finishAny(name)
+	}
+}
+
+func formFinish(b mut builder) {
+	let inTemplate = b.last("template") >= 0
+	let form = b.form
+	if !inTemplate { b.form = -1 }
+	if form < 0 && !inTemplate || !b.inScope("form", anyScope) { return }
+	b.closeImplied()
+	if inTemplate { b.popUntil([]string{"form"}) } else { b.remove(form) }
+}
+
+// finishAny closes the innermost element called name, if no special element is
+// inside it. An SVG or MathML element of the name closes too: the Standard says
+// HTML's alone, and parse5 7.3.0 does this.
+func finishAny(b mut builder, name string) {
+	let mut i = len(b.open) - 1
+	for i > 0 && b.nodes[b.open[i]].Name != name {
+		if special(b.nodes[b.open[i]]) { return }
+		i -= 1
+	}
+	if i <= 0 { return }
+	b.closeImpliedBut(name)
+	if len(b.open) > i { b.popTo(i) }
+}

@@ -1,0 +1,18 @@
+{
+  "mutants": [
+    {
+      "name": "an-empty-anchor-is-unknown",
+      "file": "read_yaml.ergo",
+      "from": "\tif !starts && y.anchor == \"\" { return false }",
+      "to": "\tif !starts { return false }",
+      "killers": ["AnEmptyAnchorIsAList"]
+    },
+    {
+      "name": "texts-stay-in-their-order",
+      "file": "document.ergo",
+      "from": "for each in ordered(object.Pairs) {",
+      "to": "for each in object.Pairs {",
+      "killers": ["AMapOfTextsKeepsNumbersFirst"]
+    }
+  ]
+}

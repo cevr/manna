@@ -1,0 +1,13 @@
+test ContentWordsLeaveTheCommonOnesOut {
+	assert ContentWords("The sanctuary shall be CLEANSED, sanctuary") == []string{"sanctuary", "shall", "cleansed"}
+	assert ContentWords("God's 7 trumpets’s it’s x") == []string{"god", "trumpets"}
+	assert ContentWords("faith's_ don't") == []string{"faith", "don"}
+	assert ContentWords(" the and ") == []string{}
+	assert AnyOf([]string{"or", "not"}) == "\"or\" OR \"not\""
+}
+
+// AKeyIsAVerse: a verse and its key name each other.
+law AKeyIsAVerse(book uint8, chapter uint8, verse uint8) {
+	let one = Verse{Book: int(book), Chapter: int(chapter), Verse: int(verse)}
+	VerseOf(KeyOf(one)) == one
+}

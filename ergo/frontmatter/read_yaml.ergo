@@ -1,0 +1,723 @@
+import manna/javascript
+import strings
+
+// Unreadable is why a block of data cannot be read or written.
+type Unreadable { Reason string }
+
+// place is where a node may stand: inside a flow collection, outside one on a
+// line of its own kind, or in a block.
+type place = flowIn{} | flowOut{} | blockIn{} | blockOut{}
+
+type kind = noKind{} | scalarKind{} | listKind{} | mapKind{}
+
+// yaml is js-yaml's loader: a place in the text, and what the last node was.
+// Text ends with a line feed and a NUL.
+type yaml {
+	text    string,
+	at      int,
+	line    int,
+	start   int,
+	indent  int,
+	tag     string,
+	anchor  string,
+	kind    kind,
+	result  Value,
+	anchors Map[string, Value],
+	nodes   []node,
+	merged  int,
+}
+
+// mapping is a map as it is read: its node, and the keys that a merge gave and
+// a key of its own may replace.
+type mapping { At int, Given Map[string, bool] }
+
+let shortTag = "tag:yaml.org,2002:"
+
+// readYAML is the one document of text: `safeLoad` of js-yaml. An empty text is
+// null. Its nodes are after those given.
+func readYAML(text string, nodes []node) tree fails Unreadable {
+	let whole = if text != "" && !strings.HasSuffix(text, "\n") && !strings.HasSuffix(text, "\r") { text + "\n" } else { text }
+	let bare = strings.TrimPrefix(whole, "\uFEFF")
+	if strings.Contains(bare, "\x00") { return Unreadable{Reason: "null byte is not allowed in input"} }
+	let mut y = yaml{text: bare + "\x00", at: 0, line: 0, start: 0, indent: 0, tag: "", anchor: "", kind: noKind, result: Null, anchors: Map[string, Value]{}, nodes: nodes, merged: 0}
+	for y.here() == ' ' {
+		y.indent += 1
+		y.at += 1
+	}
+	let mut documents = 0
+	let mut root Value = Null
+	for y.at < len(bare)-1 {
+		y.anchors = Map[string, Value]{}
+		try y.document(len(bare))
+		documents += 1
+		root = y.result
+	}
+	if documents > 1 { return Unreadable{Reason: "expected a single document in the stream, but found more"} }
+	tree{Root: root, Nodes: y.nodes}
+}
+
+func document(y mut yaml, length int) fails Unreadable {
+	let _ = try y.skip(true)
+	if y.indent == 0 && y.here() == '%' { return y.fault("a directive is not read") }
+	if y.indent == 0 && y.here() == '-' && y.next(1) == '-' && y.next(2) == '-' {
+		y.at += 3
+		let _ = try y.skip(true)
+	}
+	let _ = try y.compose(y.indent-1, blockOut, false, true)
+	let _ = try y.skip(true)
+	if y.at == y.start && y.separator() {
+		if y.here() == '.' {
+			y.at += 3
+			let _ = try y.skip(true)
+		}
+		return
+	}
+	if y.at < length-1 { return y.fault("end of the stream or a document separator is expected") }
+}
+
+func fault(y yaml, reason string) Unreadable { Unreadable{Reason: reason + " at line " + javascript.Numeral(float64(y.line+1))} }
+
+func here(y yaml) byte { charAt(y.text, y.at) }
+
+func next(y yaml, n int) byte { charAt(y.text, y.at+n) }
+
+func blank(c byte) bool { c == ' ' || c == '\t' }
+
+func ending(c byte) bool { c == '\n' || c == '\r' }
+
+func spacing(c byte) bool { blank(c) || ending(c) }
+
+func flowMark(c byte) bool { c == ',' || c == '[' || c == ']' || c == '{' || c == '}' }
+
+func lineBreak(y mut yaml) fails Unreadable {
+	if !ending(y.here()) { return y.fault("a line break is expected") }
+	y.at += if y.here() == '\r' && y.next(1) == '\n' { 2 } else { 1 }
+	y.line += 1
+	y.start = y.at
+}
+
+// skip passes the space before the next token, and comments when it may: the
+// number of lines that it ended.
+func skip(y mut yaml, comments bool) int fails Unreadable {
+	let mut breaks = 0
+	for y.here() != 0 {
+		for blank(y.here()) { y.at += 1 }
+		if comments && y.here() == '#' { y.toLineEnd() }
+		if !ending(y.here()) { break }
+		try y.lineBreak()
+		breaks += 1
+		y.indent = 0
+		for y.here() == ' ' {
+			y.indent += 1
+			y.at += 1
+		}
+	}
+	breaks
+}
+
+func toLineEnd(y mut yaml) {
+	for y.here() != 0 && !ending(y.here()) { y.at += 1 }
+}
+
+// separator reports whether `---` or `...` stands here as a word.
+func separator(y yaml) bool {
+	let c = y.here()
+	(c == '-' || c == '.') && y.next(1) == c && y.next(2) == c && (y.next(3) == 0 || spacing(y.next(3)))
+}
+
+func folded(breaks int) string { if breaks == 1 { " " } else if breaks > 1 { strings.Repeat("\n", breaks-1) } else { "" } }
+
+// part is the text from from to to. A quoted part holds no control character
+// but a tab, and another one no character that does not print.
+func part(y yaml, from int, to int, quoted bool) string fails Unreadable {
+	if from >= to { return "" }
+	let text = strings.Slice(y.text, from, to)
+	for r in javascript.Runes(text) {
+		if r == '\t' || r >= ' ' && (quoted || r < 0x7F) { continue }
+		if quoted { return y.fault("expected valid JSON character") }
+		if r != '\n' && r != '\r' && r != 0x85 && r < 0xA0 || r == 0xFFFE || r == 0xFFFF { return y.fault("the stream contains non-printable characters") }
+	}
+	text
+}
+
+func hold(y mut yaml, made node) int {
+	y.nodes = y.nodes.Append(made)
+	len(y.nodes) - 1
+}
+
+func name(y mut yaml, value Value) {
+	// A key named __proto__ is no key of the object that js-yaml keeps.
+	if y.anchor != "" && y.anchor != "__proto__" { y.anchors[y.anchor] = value }
+}
+
+func plain(y mut yaml, indent int, inFlow bool) bool fails Unreadable {
+	let first = y.here()
+	if first == 0 || spacing(first) || flowMark(first) || strings.IndexByte("#&*!|>'\"%@`", first) >= 0 { return false }
+	if first == '?' || first == '-' {
+		if spacing(y.next(1)) || inFlow && flowMark(y.next(1)) { return false }
+	}
+	let mut out = ""
+	let mut from = y.at
+	let mut to = y.at
+	let mut pending = false
+	let mut line = y.line
+	for y.here() != 0 {
+		let c = y.here()
+		if c == ':' {
+			if spacing(y.next(1)) || inFlow && flowMark(y.next(1)) { break }
+		} else if c == '#' {
+			if spacing(charAt(y.text, y.at-1)) { break }
+		} else if y.at == y.start && y.separator() || inFlow && flowMark(c) {
+			break
+		} else if ending(c) {
+			line = y.line
+			let start = y.start
+			let before = y.indent
+			let _ = try y.skip(false)
+			if y.indent >= indent {
+				pending = true
+				continue
+			}
+			y.at = to
+			y.line = line
+			y.start = start
+			y.indent = before
+			break
+		}
+		if pending {
+			out += try y.part(from, to, false)
+			out += folded(y.line - line)
+			from = y.at
+			to = y.at
+			pending = false
+		}
+		if !blank(c) { to = y.at + 1 }
+		y.at += 1
+	}
+	out += try y.part(from, to, false)
+	if out == "" { return false }
+	y.kind = scalarKind
+	y.result = Text{Of: out}
+	true
+}
+
+func quoted(y mut yaml, mark byte) bool fails Unreadable {
+	if y.here() != mark { return false }
+	y.kind = scalarKind
+	y.at += 1
+	let mut out = strings.NewBuilder()
+	let mut from = y.at
+	let mut to = y.at
+	for y.here() != 0 {
+		let c = y.here()
+		if c == mark {
+			out.WriteString(try y.part(from, y.at, true))
+			y.at += 1
+			if mark == '"' || y.here() != mark {
+				y.result = Text{Of: out.String()}
+				return true
+			}
+			from = y.at
+			y.at += 1
+			to = y.at
+		} else if c == '\\' && mark == '"' {
+			out.WriteString(try y.part(from, y.at, true))
+			y.at += 1
+			if ending(y.here()) { let _ = try y.skip(false) } else { out.WriteString(try y.escape()) }
+			from = y.at
+			to = y.at
+		} else if ending(c) {
+			out.WriteString(try y.part(from, to, true))
+			out.WriteString(folded(try y.skip(false)))
+			from = y.at
+			to = y.at
+		} else if y.at == y.start && y.separator() {
+			return y.fault("unexpected end of the document within a quoted scalar")
+		} else {
+			y.at += 1
+			to = y.at
+		}
+	}
+	return y.fault("unexpected end of the stream within a quoted scalar")
+}
+
+// escape is the character that the escape after a backslash names. Two of them
+// may be the halves of one.
+func escape(y mut yaml) string fails Unreadable {
+	let named = strings.IndexByte("0abt\tnvfre \"/\\N_LP", y.here())
+	if named >= 0 {
+		y.at += 1
+		return []string{"\x00", "\x07", "\b", "\t", "\t", "\n", "\v", "\f", "\r", "\x1b", " ", "\"", "/", "\\", "\u0085", "\u00A0", "\u2028", "\u2029"}[named]
+	}
+	let mut units = try y.codeUnits()
+	if len(units) == 1 && units[0]&0xFC00 == 0xD800 && y.here() == '\\' && (y.next(1) == 'u' || y.next(1) == 'U') {
+		y.at += 1
+		for unit in try y.codeUnits() { units = units.Append(unit) }
+	}
+	javascript.FromUnits(units)
+}
+
+func codeUnits(y mut yaml) []int fails Unreadable {
+	let letter = y.here()
+	let digits = if letter == 'x' { 2 } else if letter == 'u' { 4 } else if letter == 'U' { 8 } else { 0 }
+	if digits == 0 { return y.fault("unknown escape sequence") }
+	let mut code = 0
+	for _ in 0..digits {
+		y.at += 1
+		let digit = hexadecimal(y.here())
+		if digit < 0 { return y.fault("expected hexadecimal character") }
+		code = code*16 + digit
+	}
+	y.at += 1
+	// JavaScript counts in 32 bits with a sign.
+	if code >= 0x80000000 { code -= 0x100000000 }
+	if code <= 0xFFFF { return []int{code & 0xFFFF} }
+	[]int{((code-0x10000)>>10 + 0xD800) & 0xFFFF, (code-0x10000)&0x3FF + 0xDC00}
+}
+
+type chomp = clip{} | strip{} | keep{}
+
+func blockScalar(y mut yaml, indent int) bool fails Unreadable {
+	let mark = y.here()
+	if mark != '|' && mark != '>' { return false }
+	y.kind = scalarKind
+	let mut out = strings.NewBuilder()
+	let mut end chomp = clip
+	let mut width = indent
+	let mut fixed = false
+	y.at += 1
+	for y.here() == '+' || y.here() == '-' || numeral(y.here()) {
+		let c = y.here()
+		if numeral(c) {
+			if c == '0' { return y.fault("bad explicit indentation width of a block scalar; it cannot be less than one") }
+			if fixed { return y.fault("repeat of an indentation width identifier") }
+			width = indent + int(c-'0') - 1
+			fixed = true
+		} else {
+			if end != clip { return y.fault("repeat of a chomping mode identifier") }
+			end = if c == '+' { keep } else { strip }
+		}
+		y.at += 1
+	}
+	if blank(y.here()) {
+		for blank(y.here()) { y.at += 1 }
+		if y.here() == '#' { y.toLineEnd() }
+	}
+	let mut read = false
+	let mut empty = 0
+	let mut deeper = false
+	for y.here() != 0 {
+		try y.lineBreak()
+		y.indent = 0
+		for (!fixed || y.indent < width) && y.here() == ' ' {
+			y.indent += 1
+			y.at += 1
+		}
+		if !fixed && y.indent > width { width = y.indent }
+		if ending(y.here()) {
+			empty += 1
+			continue
+		}
+		let all = if read { 1 + empty } else { empty }
+		if y.indent < width {
+			if end == keep { out.WriteString(strings.Repeat("\n", all)) }
+			if end == clip && read { out.WriteString("\n") }
+			break
+		}
+		if mark == '|' || blank(y.here()) {
+			out.WriteString(strings.Repeat("\n", all))
+			deeper = mark == '>'
+		} else if deeper {
+			out.WriteString(strings.Repeat("\n", empty+1))
+			deeper = false
+		} else if empty > 0 {
+			out.WriteString(strings.Repeat("\n", empty))
+		} else if read {
+			out.WriteString(" ")
+		}
+		read = true
+		fixed = true
+		empty = 0
+		let from = y.at
+		y.toLineEnd()
+		out.WriteString(try y.part(from, y.at, false))
+	}
+	y.result = Text{Of: out.String()}
+	true
+}
+
+func flowCollection(y mut yaml, indent int) bool fails Unreadable {
+	let open = y.here()
+	if open != '[' && open != '{' { return false }
+	let keyed = open == '{'
+	let close byte = if keyed { '}' } else { ']' }
+	let tag = y.tag
+	let anchor = y.anchor
+	let id = y.hold(if keyed { entries{Pairs: []pair{}} } else { items{Values: []Value{}} })
+	y.name(Node{At: id})
+	let mut into = mapping{At: id, Given: Map[string, bool]{}}
+	let mut values = []Value{}
+	let mut more = true
+	y.at += 1
+	for y.here() != 0 {
+		let _ = try y.skip(true)
+		if y.here() == close {
+			y.at += 1
+			y.tag = tag
+			y.anchor = anchor
+			y.kind = if keyed { mapKind } else { listKind }
+			y.result = Node{At: id}
+			return true
+		}
+		if !more { return y.fault("missed comma between flow collection entries") }
+		let asked = y.here() == '?' && spacing(y.next(1))
+		if asked {
+			y.at += 1
+			let _ = try y.skip(true)
+		}
+		let line = y.line
+		let _ = try y.compose(indent, flowIn, false, true)
+		let keyTag = y.tag
+		let key = y.result
+		let mut value Value = Null
+		let _ = try y.skip(true)
+		let paired = asked || y.line == line && y.here() == ':'
+		if (asked || y.line == line) && y.here() == ':' {
+			y.at += 1
+			let _ = try y.skip(true)
+			let _ = try y.compose(indent, flowIn, false, true)
+			value = y.result
+		}
+		if keyed {
+			try y.store(&into, keyTag, key, value)
+		} else {
+			if paired {
+				into.At = y.hold(entries{Pairs: []pair{}})
+				try y.store(&into, keyTag, key, value)
+				values = values.Append(Node{At: into.At})
+			} else {
+				values = values.Append(key)
+			}
+			y.nodes[id] = items{Values: values}
+		}
+		let _ = try y.skip(true)
+		more = y.here() == ','
+		if more { y.at += 1 }
+	}
+	return y.fault("unexpected end of the stream within a flow collection")
+}
+
+func blockSequence(y mut yaml, indent int) bool fails Unreadable {
+	let starts = y.here() == '-' && spacing(y.next(1))
+	if !starts && y.anchor == "" { return false }
+	let tag = y.tag
+	let anchor = y.anchor
+	let id = y.hold(items{Values: []Value{}})
+	// js-yaml names the empty list before it looks for the first item, so an
+	// alias of `&id` with nothing after it is `[]`.
+	y.name(Node{At: id})
+	if !starts { return false }
+	let mut values = []Value{}
+	for y.here() == '-' && spacing(y.next(1)) {
+		y.at += 1
+		if try y.skip(true) > 0 && y.indent <= indent {
+			values = values.Append(Null)
+			y.nodes[id] = items{Values: values}
+			continue
+		}
+		let line = y.line
+		let _ = try y.compose(indent, blockIn, false, true)
+		values = values.Append(y.result)
+		y.nodes[id] = items{Values: values}
+		let _ = try y.skip(true)
+		if (y.line == line || y.indent > indent) && y.here() != 0 { return y.fault("bad indentation of a sequence entry") }
+		if y.indent < indent { break }
+	}
+	y.tag = tag
+	y.anchor = anchor
+	y.kind = listKind
+	y.result = Node{At: id}
+	true
+}
+
+func blockMapping(y mut yaml, indent int, flowIndent int) bool fails Unreadable {
+	let tag = y.tag
+	let anchor = y.anchor
+	let id = y.hold(entries{Pairs: []pair{}})
+	y.name(Node{At: id})
+	let mut into = mapping{At: id, Given: Map[string, bool]{}}
+	let mut keyTag = ""
+	let mut key Value = Null
+	let mut value Value = Null
+	let mut asked = false
+	let mut detected = false
+	for y.here() != 0 {
+		let line = y.line
+		let c = y.here()
+		let mut compact = true
+		if (c == '?' || c == ':') && spacing(y.next(1)) {
+			if c == '?' {
+				if asked {
+					try y.store(&into, keyTag, key, Null)
+					keyTag = ""
+					key = Null
+					value = Null
+				}
+				detected = true
+				asked = true
+			} else if asked {
+				asked = false
+			} else {
+				return y.fault("incomplete explicit mapping pair; a key node is missed; or followed by a non-tabulated empty line")
+			}
+			y.at += 1
+		} else if try y.compose(flowIndent, flowOut, false, true) {
+			let colon = y.line == line && y.colon()
+			if !colon {
+				if detected { return y.fault("can not read an implicit mapping pair; a colon is missed") }
+				y.tag = tag
+				y.anchor = anchor
+				return true
+			}
+			y.at += 1
+			if !spacing(y.here()) { return y.fault("a whitespace character is expected after the key-value separator within a block mapping") }
+			if asked {
+				try y.store(&into, keyTag, key, Null)
+				value = Null
+			}
+			detected = true
+			asked = false
+			compact = false
+			keyTag = y.tag
+			key = y.result
+		} else {
+			break
+		}
+		if y.line == line || y.indent > indent {
+			if try y.compose(indent, blockOut, true, compact) {
+				if asked { key = y.result } else { value = y.result }
+			}
+			if !asked {
+				try y.store(&into, keyTag, key, value)
+				keyTag = ""
+				key = Null
+				value = Null
+			}
+			let _ = try y.skip(true)
+		}
+		if y.indent > indent && y.here() != 0 { return y.fault("bad indentation of a mapping entry") }
+		if y.indent < indent { break }
+	}
+	if asked { try y.store(&into, keyTag, key, Null) }
+	if detected {
+		y.tag = tag
+		y.anchor = anchor
+		y.kind = mapKind
+		y.result = Node{At: id}
+	}
+	detected
+}
+
+// colon passes blanks and reports whether a colon stands after them.
+func colon(y mut yaml) bool {
+	for blank(y.here()) { y.at += 1 }
+	y.here() == ':'
+}
+
+// store adds a pair to a map, or what a merge key's value holds.
+func store(y mut yaml, into mut mapping, keyTag string, key Value, value Value) fails Unreadable {
+	let named = try y.keyText(key)
+	if keyTag == shortTag+"merge" {
+		match value {
+		case Node as at:
+			match y.nodes[at.At] {
+			case items as list:
+				if len(list.Values) > 100 { return y.fault("abnormal merge sequence size") }
+				for each in list.Values { try y.merge(&into, each) }
+				return
+			case _:
+			}
+		case _:
+		}
+		try y.merge(&into, value)
+		return
+	}
+	let pairs = y.pairsOf(into.At)
+	if pairAt(pairs, named) >= 0 && into.Given.Get(named) == None { return y.fault("duplicated mapping key") }
+	y.nodes[into.At] = entries{Pairs: put(pairs, named, value)}
+	into.Given = into.Given.Delete(named)
+}
+
+func merge(y mut yaml, into mut mapping, source Value) fails Unreadable {
+	try y.charge()
+	for each in try y.ownPairs(source) {
+		try y.charge()
+		let pairs = y.pairsOf(into.At)
+		if pairAt(pairs, each.Key) >= 0 { continue }
+		y.nodes[into.At] = entries{Pairs: put(pairs, each.Key, each.Value)}
+		if each.Key != "__proto__" { into.Given[each.Key] = true }
+	}
+}
+
+func charge(y mut yaml) fails Unreadable {
+	y.merged += 1
+	if y.merged > 10000 { return y.fault("merge keys exceeded maxTotalMergeKeys (10000)") }
+}
+
+func pairsOf(y yaml, at int) []pair {
+	match y.nodes[at] {
+	case entries as object:
+		object.Pairs
+	case _:
+		[]pair{}
+	}
+}
+
+func ownPairs(y yaml, source Value) []pair fails Unreadable {
+	match source {
+	case Node:
+		spread(source, y.nodes)
+	case _:
+		return y.fault("cannot merge mappings; the provided source object is unacceptable")
+	}
+}
+
+// keyText is the name that JavaScript gives a key.
+func keyText(y yaml, key Value) string fails Unreadable {
+	let mut parts = []Value{key}
+	match key {
+	case Node as at:
+		match y.nodes[at.At] {
+		case items as list:
+			parts = list.Values
+		case _:
+		}
+	case _:
+	}
+	for each in parts {
+		match each {
+		case Node as at:
+			match y.nodes[at.At] {
+			case items:
+				return y.fault("nested arrays are not supported inside keys")
+			case moment:
+				return y.fault("a date as a key is not read")
+			case _:
+			}
+		case _:
+		}
+	}
+	textOf(key, y.nodes)
+}
+
+func alias(y mut yaml) bool fails Unreadable {
+	if y.here() != '*' { return false }
+	y.at += 1
+	let named = y.word()
+	if named == "" { return y.fault("name of an alias node must contain at least one character") }
+	match y.anchors.Get(named) {
+	case Some as value:
+		y.result = value.Value
+	case None:
+		return y.fault("unidentified alias \"" + named + "\"")
+	}
+	let _ = try y.skip(true)
+	true
+}
+
+// word is the name of an anchor.
+func word(y mut yaml) string {
+	let from = y.at
+	for y.here() != 0 && !spacing(y.here()) && !flowMark(y.here()) { y.at += 1 }
+	strings.Slice(y.text, from, y.at)
+}
+
+func anchorHere(y mut yaml) bool fails Unreadable {
+	if y.here() != '&' { return false }
+	if y.anchor != "" { return y.fault("duplication of an anchor property") }
+	y.at += 1
+	y.anchor = y.word()
+	if y.anchor == "" { return y.fault("name of an anchor node must contain at least one character") }
+	true
+}
+
+// tagHere reads a tag. Only the tags of js-yaml's safe schema are known, so
+// one that it would call ill formed is an unknown one here.
+func tagHere(y mut yaml) bool fails Unreadable {
+	if y.here() != '!' { return false }
+	if y.tag != "" { return y.fault("duplication of a tag property") }
+	y.at += 1
+	if y.here() == '<' {
+		let from = y.at + 1
+		for y.here() != 0 && y.here() != '>' { y.at += 1 }
+		if y.here() == 0 { return y.fault("unexpected end of the stream within a verbatim tag") }
+		y.tag = strings.Slice(y.text, from, y.at)
+		y.at += 1
+		if y.tag == "" { return y.fault("unknown tag !<>") }
+		return true
+	}
+	let from = y.at
+	for y.here() != 0 && !spacing(y.here()) { y.at += 1 }
+	let named = strings.Slice(y.text, from, y.at)
+	y.tag = if strings.HasPrefix(named, "!") { shortTag + strings.Slice(named, 1, len(named)) } else { "!" + named }
+	true
+}
+
+// compose reads one node, and reports whether there was one.
+func compose(y mut yaml, parent int, where place, seek bool, compact bool) bool fails Unreadable {
+	y.tag = ""
+	y.anchor = ""
+	y.kind = noKind
+	y.result = Null
+	let block = where == blockOut || where == blockIn
+	let mut collections = block
+	let mut newLine = false
+	let mut status = 1
+	if seek && try y.skip(true) > 0 {
+		newLine = true
+		status = sign(y.indent - parent)
+	}
+	if status == 1 {
+		for try y.property() {
+			if try y.skip(true) > 0 {
+				newLine = true
+				collections = block
+				status = sign(y.indent - parent)
+			} else {
+				collections = false
+			}
+		}
+	}
+	if collections { collections = newLine || compact }
+	let mut found = false
+	let column = len(javascript.Units(strings.Slice(y.text, y.start, y.at)))
+	if status == 1 {
+		let flowIndent = if block { parent + 1 } else { parent }
+		if collections && (try y.blockSequence(column) || try y.blockMapping(column, flowIndent)) || try y.flowCollection(flowIndent) {
+			found = true
+		} else {
+			if block && try y.blockScalar(flowIndent) || try y.quoted('\'') || try y.quoted('"') {
+				found = true
+			} else if try y.alias() {
+				found = true
+				if y.tag != "" || y.anchor != "" { return y.fault("alias node should not have any properties") }
+			} else if try y.plain(flowIndent, where == flowIn) {
+				found = true
+				if y.tag == "" { y.tag = "?" }
+			}
+			y.name(y.result)
+		}
+	} else if status == 0 && where == blockOut {
+		found = collections && try y.blockSequence(column)
+	}
+	if y.tag == "?" {
+		try y.imply()
+	} else if y.tag != "" && y.tag != "!" {
+		try y.construct()
+	}
+	y.tag != "" || y.anchor != "" || found
+}
+
+func property(y mut yaml) bool fails Unreadable { try y.tagHere() || try y.anchorHere() }
+
+func sign(n int) int { if n > 0 { 1 } else if n < 0 { -1 } else { 0 } }

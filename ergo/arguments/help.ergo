@@ -1,0 +1,70 @@
+import strings
+
+// HelpText is what `--help` prints for the command f whose words are path.
+func HelpText(f Form, path []string) string {
+	let mut parts = []string{}
+	if f.About != "" { parts = parts.Append("DESCRIPTION\n  " + f.About + "\n") }
+	parts = parts.Append("USAGE\n  " + usage(f, path) + "\n")
+	let mut rows = []row{}
+	for a in f.Arguments {
+		rows = rows.Append(row{Name: a.Name + (if variadic(a) { "... " } else { " " }) + kindName(a.Kind), About: if a.Count == Maybe || a.Count == Any { " (optional)" } else { "" }})
+	}
+	parts = section(parts, "ARGUMENTS", rows)
+	rows = []row{}
+	for each in f.Flags {
+		let is = traits(each.Kind)
+		rows = rows.Append(row{Name: "--" + each.Name + (if is.Letter == "" { "" } else { ", -" + is.Letter }) + (if is.Kind == Switch { "" } else { " " + kindName(is.Kind) }), About: each.About})
+	}
+	parts = section(parts, "FLAGS", rows)
+	parts = parts.Append("GLOBAL FLAGS\n" + global)
+	rows = []row{}
+	for each in f.Commands { rows = rows.Append(row{Name: each.Name, About: each.About}) }
+	strings.Join(section(parts, "SUBCOMMANDS", rows), "\n")
+}
+
+let global = embedded[string]("global.txt")
+
+func usage(f Form, path []string) string {
+	let mut text = "manna " + strings.Join(path, " ")
+	if len(f.Commands) > 0 { text = text + " <subcommand>" }
+	text = text + " [flags]"
+	for a in f.Arguments {
+		let name = if variadic(a) { "<" + a.Name + "...>" } else { "<" + a.Name + ">" }
+		text = text + (if a.Count == Maybe || a.Count == Any { " [" + name + "]" } else { " " + name })
+	}
+	text
+}
+
+func kindName(k Kind) string {
+	match k {
+	case Text, Texts:
+		"string"
+	case Whole, Positive, Within:
+		"integer"
+	case Switch:
+		"boolean"
+	case File, Files:
+		"file"
+	case Folder:
+		"directory"
+	case Short as short:
+		kindName(short.Kind)
+	case Needed as needed:
+		kindName(needed.Kind)
+	}
+}
+
+type row { Name string, About string }
+
+// section adds a titled table to parts, when it has rows: the names padded to
+// the longest and four spaces.
+func section(parts []string, title string, rows []row) []string {
+	if len(rows) == 0 { return parts }
+	let mut widest = 0
+	for each in rows {
+		if len(each.Name) > widest { widest = len(each.Name) }
+	}
+	let mut text = title + "\n"
+	for each in rows { text = text + "  " + each.Name + strings.Repeat(" ", widest-len(each.Name)+4) + each.About + "\n" }
+	parts.Append(text)
+}

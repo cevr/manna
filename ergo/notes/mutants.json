@@ -1,0 +1,46 @@
+{
+  "mutants": [
+    {
+      "name": "a-stop-does-not-wait",
+      "file": "turn.ergo",
+      "from": "\tt.begun.Set(true)",
+      "to": "\tt.begun.Set(false)",
+      "killers": ["AStopWaitsForTheDocument"]
+    },
+    {
+      "name": "a-failed-script-is-a-note",
+      "file": "script.ergo",
+      "from": "if result.Status != 0 {",
+      "to": "if result.Status < 0 {",
+      "killers": ["AScriptThatEndsBadlyHasFailed"]
+    },
+    {
+      "name": "any-id-is-a-text",
+      "file": "filed.ergo",
+      "from": "\t\treturn Refused{Reason: \"apple_note_id is no text: \" + other.Text}",
+      "to": "\t\tSome[string]{Value: other.Text}",
+      "killers": ["AnIdThatIsNoTextIsRefused"]
+    },
+    {
+      "name": "a-needed-flag-may-be-missed",
+      "file": "../arguments/read.ergo",
+      "from": "if is.Needed && len(texts) == 0 {",
+      "to": "if false {",
+      "killers": ["AFlagThatIsNeededIsMissed"]
+    },
+    {
+      "name": "any-folder-is-a-file",
+      "file": "../arguments/read.ergo",
+      "from": "return Unfit{Fault: badFlag(each.Name, text, \"Expected: \"+none.Reason)}",
+      "to": "out = out.Append(given{Name: each.Name, Text: text + none.Reason})",
+      "killers": ["AFolderIsNoFile"]
+    },
+    {
+      "name": "a-pair-is-two-halves",
+      "file": "../javascript/units.ergo",
+      "from": "unit < 0xdc00 && at < len(units)",
+      "to": "unit < 0xdbff && at < len(units)",
+      "killers": ["FromUnitsIsFromCharCode"]
+    }
+  ]
+}

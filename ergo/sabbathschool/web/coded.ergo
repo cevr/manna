@@ -1,0 +1,100 @@
+import crc32
+import manna/javascript
+import slices
+import strings
+import zlib
+
+// asked is the codings that a server may use. Bun's fetch asks for br and zstd
+// too, which std does not read (GAPS.md).
+let asked = "gzip, deflate"
+
+// Broken is a body that ends before its coding does, or is not of its coding.
+type Broken { Coding string }
+
+// Decoded is a body without the coding that its Content-Encoding headers name.
+// More codings than one, or one of no known name, leave it as it is, as in Bun's
+// fetch, and so does an empty body.
+func Decoded(body string, headers []string) string fails Broken {
+	let mut names = []string{}
+	for each in strings.Split(strings.Join(headers, ","), ",") {
+		let name = javascript.Lower(javascript.Trim(each))
+		if name != "" && name != "identity" { names = names.Append(name) }
+	}
+	if body == "" || len(names) != 1 { return body }
+	let bytes = strings.Bytes(body)
+	match names[0] {
+	case "gzip", "x-gzip":
+		(try gunzipped(bytes)).Text()
+	case "deflate":
+		(try inflated(bytes)).Text()
+	case "br", "zstd":
+		Broken{Coding: names[0]}
+	case _:
+		body
+	}
+}
+
+// most is a bound for std's readers. Bun's fetch has none.
+let most = 1 << 62
+
+// gunzipped is the members of a gzip file, one after another, each with the
+// checksum and the length that it tells. What stands after a member and does not
+// start as one is left out, which std's Gunzip refuses.
+func gunzipped(bytes []byte) []byte fails Broken {
+	let mut out = []byte{}
+	let mut at = 0
+	for at == 0 || at < len(bytes) && bytes[at] == byte(0x1F) {
+		let from = try memberBody(bytes, at)
+		let read = zlib.InflateRawPrefix(bytes[from:len(bytes)], most) catch {
+		case _:
+			return Broken{Coding: "gzip"}
+		}
+		let end = from + read.Consumed
+		if end+8 > len(bytes) || number(bytes, end) != crc32.ChecksumBytes(read.Data) || number(bytes, end+4) != uint32(len(read.Data)) { return Broken{Coding: "gzip"} }
+		out = if len(out) == 0 { read.Data } else { out.AppendBytes(read.Data) }
+		at = end + 8
+	}
+	out
+}
+
+func number(bytes []byte, at int) uint32 { uint32(bytes[at]) | uint32(bytes[at+1])<<uint32(8) | uint32(bytes[at+2])<<uint32(16) | uint32(bytes[at+3])<<uint32(24) }
+
+// memberBody is where the data of the gzip member at an offset starts: after its
+// header (RFC 1952, 2.3), whose own checksum nobody reads.
+func memberBody(bytes []byte, at int) int fails Broken {
+	let broken = Broken{Coding: "gzip"}
+	if at+10 > len(bytes) || !slices.Equal(bytes[at:at+3], []byte{byte(0x1F), byte(0x8B), byte(8)}) { return broken }
+	let flags = int(bytes[at+3])
+	if flags >= 0x20 { return broken }
+	let mut i = at + 10
+	if flags&4 != 0 {
+		if i+2 > len(bytes) { return broken }
+		i += 2 + int(bytes[i]) + int(bytes[i+1])*256
+	}
+	for text in []int{8, 16} {
+		if flags&text != 0 {
+			for i < len(bytes) && bytes[i] != byte(0) { i += 1 }
+			i += 1
+		}
+	}
+	if flags&2 != 0 { i += 2 }
+	if i > len(bytes) { broken } else { i }
+}
+
+// inflated reads "deflate" as zlib's format when it starts as one, and else as
+// the bare data that some servers send.
+func inflated(bytes []byte) []byte fails Broken {
+	let broken = Broken{Coding: "deflate"}
+	if len(bytes) > 1 && bytes[0]&byte(15) == byte(8) && (int(bytes[0])*256+int(bytes[1]))%31 == 0 {
+		let read = zlib.InflatePrefix(bytes, most) catch {
+		case _:
+			return broken
+		}
+		return read.Data
+	}
+	let read = zlib.InflateRawPrefix(bytes, most) catch {
+	case _:
+		return broken
+	}
+	read.Data
+}

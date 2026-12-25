@@ -1,0 +1,15 @@
+import manna/bible
+
+// AChapterTheStoreLacksIsNoEmptyAnswer: a chapter of the canon without verses
+// means a broken store.
+test AChapterTheStoreLacksIsNoEmptyAnswer {
+	let mut reason = ""
+	with context { bible.Corpus: Corpus{Verses: []bible.Verse{}} } {
+		bible.Look("john 3", 1) catch {
+		case bible.Unavailable as e:
+			reason = e.Reason
+			return
+		}
+	}
+	assert reason == "it holds no John 3"
+}

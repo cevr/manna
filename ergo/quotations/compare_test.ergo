@@ -1,0 +1,15 @@
+import strings
+
+// ANearQuoteIsNotVerified: words changed, left out, added or in another order
+// are not the source's.
+test ANearQuoteIsNotVerified {
+	let source = "for god so loved the world that he gave"
+	assert inOrder(source, []string{"god so loved the world"})
+	assert inOrder(source, []string{"for god", "", "the world"})
+	for near in [][]string{[]string{"god so liked the world"}, []string{"god loved the world"}, []string{"god so very loved"}, []string{"so god loved"}, []string{"the world", "for god"}, []string{""}, []string{}} {
+		assert !inOrder(source, near)
+	}
+}
+
+// WhatIsVerifiedIsInTheSource: a piece that is verified stands in the source.
+law WhatIsVerifiedIsInTheSource(source string, piece string) { inOrder(source, []string{piece}) == (piece != "" && strings.Contains(source, piece)) }

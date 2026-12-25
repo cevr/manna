@@ -1,0 +1,42 @@
+import exec
+import manna/sabbathschool
+import slices
+import strings
+
+// BodyOfIsAWholeAnswer: what curl 8.7.1 gives for each answer of a server on the
+// loopback.
+test BodyOfIsAWholeAnswer {
+	assert body(0, "whole", "200\n{}") == "whole"
+	assert body(0, "", "204\n{}") == ""
+	assert body(0, "proxy", "203\n{\"x\":[\"\xe9\"]}") == "proxy"
+	assert body(0, "whole", "200\n{\"content-encoding\":[\"gzip\"]}") == "! its answer is not whole as gzip"
+	assert body(0, "whole", "200\n{\"content-encoding\":[\"gzip\",\"gzip\"]}") == "whole"
+	assert body(0, "gone", "410\n{}") == "! it answers 410"
+	assert body(0, "nowhere", "302\n{}") == "! it answers 302"
+	assert body(18, "part", "200\n{}") == "! its answer broke off"
+	assert body(7, "", "000\n{}") == "! it does not answer"
+	assert body(28, "part", "200\n{}") == "! it stood still for 300 seconds"
+	assert body(47, "", "302\n{}") == "! it goes on to another address without an end"
+}
+
+func body(status int, out string, err string) string {
+	BodyOf(exec.Result{Status: status, Stdout: out, Stderr: err}, "https://a.b/") catch {
+	case sabbathschool.Unreachable as e:
+		"! " + e.Reason
+	}
+}
+
+// AnAddressIsOneArgument, the last one, whatever it holds: no option of curl.
+law AnAddressIsOneArgument(address string) {
+	let line = Line(address)
+	line[len(line)-1] == address && line[len(line)-2] == "--url" && slices.Contains(line, "--globoff") && line[0] == "--disable"
+}
+
+// CurlReadsTheProxyOfHTTP_PROXY, which it knows by its small name alone.
+test CurlReadsTheProxy {
+	let run = exec.New("x", []string{})
+	assert Proxied(run, Map[string, string]{"HTTP_PROXY": "p"}).Env.Get("http_proxy") == Some[string]{Value: "p"}
+	assert Proxied(run, Map[string, string]{"HTTP_PROXY": "p", "http_proxy": "q"}).Env.Get("http_proxy") == None
+	assert Proxied(run, Map[string, string]{}).Env.Len() == 0
+	assert strings.HasPrefix(curl, "/usr/bin/")
+}

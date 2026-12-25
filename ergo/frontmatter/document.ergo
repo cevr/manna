@@ -1,0 +1,173 @@
+import manna/javascript
+import strings
+
+// Document is a Markdown file: the data at its head, and the text after it
+// without the white space around it.
+type Document { Content string, data Value, nodes []node }
+
+// Field is what the data says under a name: nothing (or null), a text, or a
+// value of another kind, as JavaScript writes it in a text.
+type Field = Absent{} | Word{Text string} | Other{Text string}
+
+// Entry is one named text of a map.
+type Entry { Name string, Text string }
+
+// Read is a file's data and text.
+func Read(markdown string) Document fails Unreadable {
+	let file = try split(markdown, []node{})
+	Document{Content: javascript.Trim(file.Content), data: file.Data, nodes: file.Nodes}
+}
+
+func Field(d Document, name string) Field {
+	match d.field(name) {
+	case Null:
+		Absent
+	case Text as text:
+		Word{Text: text.Of}
+	case _:
+		Other{Text: textOf(d.field(name), d.nodes)}
+	}
+}
+
+func field(d Document, name string) Value {
+	match d.data {
+	case Node as at:
+		match d.nodes[at.At] {
+		case entries as object:
+			let i = pairAt(object.Pairs, name)
+			if i < 0 { Null } else { object.Pairs[i].Value }
+		case _:
+			Null
+		}
+	case _:
+		Null
+	}
+}
+
+// Texts is the map of texts under a name, if it is one.
+func Texts(d Document, name string) Option[[]Entry] {
+	match d.field(name) {
+	case Node as at:
+		match d.nodes[at.At] {
+		case entries as object:
+			let mut out = []Entry{}
+			for each in ordered(object.Pairs) {
+				match each.Value {
+				case Text as text:
+					out = out.Append(Entry{Name: each.Key, Text: text.Of})
+				case _:
+					return None
+				}
+			}
+			Some[[]Entry]{Value: out}
+		case _:
+			None
+		}
+	case _:
+		None
+	}
+}
+
+// Updated is a file with the text value under name in its data.
+func Updated(markdown string, name string, value string) string fails Unreadable {
+	let d = try Read(markdown)
+	try written(d.Content, put(spread(d.data, d.nodes), name, Text{Of: value}), d.nodes)
+}
+
+// UpdatedTexts is a file with a map of texts under name in its data.
+func UpdatedTexts(markdown string, name string, texts []Entry) string fails Unreadable {
+	let d = try Read(markdown)
+	let mut object = []pair{}
+	for each in texts { object = put(object, each.Name, Text{Of: each.Text}) }
+	let nodes = d.nodes.Append(entries{Pairs: object})
+	try written(d.Content, put(spread(d.data, d.nodes), name, Node{At: len(nodes) - 1}), nodes)
+}
+
+// Removed is a file without what is under name in its data.
+func Removed(markdown string, name string) string fails Unreadable {
+	let d = try Read(markdown)
+	let mut kept = []pair{}
+	for each in spread(d.data, d.nodes) { if each.Key != name { kept = kept.Append(each) } }
+	try written(d.Content, kept, d.nodes)
+}
+
+// written is content under data, as gray-matter's stringify writes them. A
+// content that starts with a block of its own gives its data first and its
+// language.
+func written(content string, data []pair, nodes []node) string fails Unreadable {
+	let file = try split(content, nodes)
+	if file.Language != "" { return unwritten(file.Language) }
+	let mut merged = []pair{}
+	for given in [][]pair{spread(file.Data, file.Nodes), data} {
+		// JavaScript's Object.assign keeps no key named __proto__.
+		for each in given { if each.Key != "__proto__" { merged = put(merged, each.Key, each.Value) } }
+	}
+	let block = if file.JSON { try writeJSON(merged, file.Nodes) } else { javascript.Trim(writeYAML(merged, file.Nodes)) }
+	(if block == "{}" { "" } else { "---\n" + block + "\n---\n" }) + lined(file.Content)
+}
+
+func unwritten(language string) Unreadable { Unreadable{Reason: "front matter in the language \"" + language + "\" is not read"} }
+
+func lined(text string) string { if strings.HasSuffix(text, "\n") { text } else { text + "\n" } }
+
+// parts is a split text. Language is what its block names, where neither YAML
+// nor JSON is that.
+type parts { Data Value, Nodes []node, Content string, JSON bool, Language string }
+
+// split parts a text into its data and the rest, as gray-matter does with its
+// defaults: a block opens with `---` at the text's very start and closes at
+// the next line that starts with `---`, or at the end.
+func split(markdown string, nodes []node) parts fails Unreadable {
+	let empty = nodes.Append(entries{Pairs: []pair{}})
+	let none = Node{At: len(nodes)}
+	let text = strings.TrimPrefix(markdown, "\uFEFF")
+	if !strings.HasPrefix(text, "---") || strings.HasPrefix(text, "----") { return parts{Data: none, Nodes: empty, Content: text, JSON: false, Language: ""} }
+	let opened = strings.Slice(text, 3, len(text))
+	let first = firstLine(opened)
+	let language = javascript.Trim(first)
+	let known = language == "" || language == "json" || strings.ToLower(language) == "yaml" || strings.ToLower(language) == "yml"
+	let unknown = if known { "" } else { language }
+	let body = if language == "" { opened } else { strings.Slice(opened, len(first), len(opened)) }
+	let close = strings.Index(body, "\n---")
+	let block = if close < 0 { body } else { strings.Slice(body, 0, close) }
+	let rest = if close < 0 { "" } else { strings.TrimPrefix(strings.TrimPrefix(strings.Slice(body, close+4, len(body)), "\r"), "\n") }
+	if javascript.Trim(uncommented(block)) == "" { return parts{Data: none, Nodes: empty, Content: rest, JSON: language == "json", Language: unknown} }
+	if language == "json" {
+		let read = try readJSON(block, nodes)
+		return parts{Data: read.Root, Nodes: read.Nodes, Content: rest, JSON: true, Language: ""}
+	}
+	if unknown != "" { return unwritten(unknown) }
+	let read = try readYAML(block, nodes)
+	parts{Data: read.Root, Nodes: read.Nodes, Content: rest, JSON: false, Language: ""}
+}
+
+// firstLine is what stands before the first line's end. gray-matter leaves out
+// the last character of a text with no line end.
+func firstLine(text string) string {
+	let end = strings.Index(text, "\n")
+	if end >= 0 { return strings.TrimSuffix(strings.Slice(text, 0, end), "\r") }
+	let letters = javascript.Letters(text)
+	if len(letters) == 0 { "" } else { strings.TrimSuffix(text, letters[len(letters)-1]) }
+}
+
+// uncommented is a block without its comments: from the start of a line, white
+// space (lines of it too), a `#` and at least one character more, to the
+// line's end.
+func uncommented(block string) string {
+	let runes = javascript.Runes(block)
+	let mut out = strings.NewBuilder()
+	let mut i = 0
+	for i < len(runes) {
+		if i == 0 || runes[i-1] == '\n' || runes[i-1] == '\r' || runes[i-1] == 0x2028 || runes[i-1] == 0x2029 {
+			let mut mark = i
+			for mark < len(runes) && javascript.Space(runes[mark]) { mark += 1 }
+			if mark+1 < len(runes) && runes[mark] == '#' && runes[mark+1] != '\n' {
+				i = lineEnd(runes, mark)
+				continue
+			}
+		}
+		if !javascript.Space(runes[i]) { out.WriteString("x") }
+		i += 1
+	}
+	out.String()
+}

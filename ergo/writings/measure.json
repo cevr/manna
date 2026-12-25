@@ -1,0 +1,8 @@
+{
+  "suite": "egw-read",
+  "commands": [
+    ["egw", "lookup", "PP 351.1"],
+    ["egw", "lookup", "PTUK February 4, 1897, page 70.2", "--json"],
+    ["egw", "commentary", "john 3:16"]
+  ]
+}

@@ -1,0 +1,29 @@
+import fs
+import os
+
+// Make makes the file at path hold text, whether it is there or not. One that is
+// there is written over in place (Write). One that is not is made whole or not at
+// all: its text goes to a file beside it, which then gets its name.
+func Make(d Disk, path string, text string) fails Lost needs os.Ambient | go.Foreign {
+	if d.There(path) {
+		try d.Write(path, text)
+		return
+	}
+	d.host.WriteFile(path, text) catch {
+	case fs.NotFound:
+		return Lost{Path: path, Reason: "its folder is not there"}
+	case fs.Denied:
+		return Lost{Path: path, Reason: "it may not be made"}
+	case fs.Failed as e:
+		return Lost{Path: path, Reason: e.Reason}
+	}
+}
+
+// There reports whether something is at path, through a link to it.
+func There(d Disk, path string) bool needs os.Ambient {
+	let _ = d.host.Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	true
+}

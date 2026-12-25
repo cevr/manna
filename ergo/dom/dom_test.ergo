@@ -1,0 +1,64 @@
+import embed
+import json
+import slices
+import strings
+
+// What cheerio 1's load makes of generated bad HTML
+// (parity/html-trees-record.ts), a document on each line: its HTML as a JSON
+// string, a tab, its tree as drawn draws it.
+let recorded = embedded[embed.FS]("testdata")
+
+let shortest = json.Codec[string]{MaxBytes: 0, MaxDepth: 0}
+
+// drawn is what is inside a node, as parity/html-trees-record.ts draws it.
+func drawn(t Tree, at int) string {
+	let mut out = ""
+	let mut text = ""
+	for kid in t.kids[at] {
+		let n = t.nodes[kid]
+		if n.Name == "" {
+			text += n.Text
+			continue
+		}
+		if text != "" { out += json.Encode(shortest, text) }
+		text = ""
+		let mut attrs = []string{}
+		for each in n.Attrs { attrs = attrs.Append(each.Name + "=" + json.Encode(shortest, each.Value)) }
+		out += n.Name + "{" + strings.Join(slices.Sort(attrs), " ") + "}(" + drawn(t, kid) + ")"
+	}
+	if text != "" { out += json.Encode(shortest, text) }
+	out
+}
+
+// TreesAreParse5s is the law of this package: for any HTML the tree is the one
+// that browsers and parse5 make.
+test TreesAreParse5s {
+	for file in []string{"testdata/trees-42.tsv", "testdata/trees-7.tsv"} {
+		let tsv = try recorded.ReadFile(file)
+		let mut cases = 0
+		let mut wrong = []string{}
+		for line in strings.Split(tsv, "\n") {
+			match strings.Cut(line, "\t") {
+			case Some as row:
+				let html = try json.Decode(shortest, row.Value.Before)
+				let got = drawn(Parse(html), 0)
+				if got != row.Value.After && len(wrong) < 8 { wrong = wrong.Append("\(row.Value.Before)\n  gave \(got)\n  not  \(row.Value.After)") }
+				cases += 1
+			case None:
+			}
+		}
+		assert strings.Join(wrong, "\n") == ""
+		assert cases == 1500
+	}
+}
+
+// AScriptsTextIsNoText, nor a style's: cheerio's `text` leaves both out.
+test AScriptsTextIsNoText {
+	let tree = Parse("<template><a href=x>a<b>b</b><script>c</script><style>d</style>&amp;e</a></template><A>f")
+	let links = tree.Elements("a")
+	assert len(links) == 2
+	assert tree.Text(links[0]) == "ab&e"
+	assert tree.Attribute(links[0], "href") == Some[string]{Value: "x"}
+	assert tree.Text(links[1]) == "f"
+	assert tree.Attribute(links[1], "href") == None
+}

@@ -1,0 +1,88 @@
+// Package concordance is Strong's concordance: an entry and the verses that
+// hold its word, or the entries that a text names.
+
+import manna/bible
+import strings
+
+// Entry is one word of Strong's dictionary. Number is "G26" or "H157".
+type Entry { Number string, Language Language, Lemma string, Transliteration Option[string], Pronunciation Option[string], Definition string, KjvDefinition Option[string] }
+
+// Language is the one a word is of.
+type Language = Hebrew{} | Greek{}
+
+// Hit is one verse that holds an entry's word, with the word as it stands there.
+type Hit { Book int, BookName string, Chapter int, Verse int, Text string, Word string }
+
+// Lexicon is a store of the dictionary and of where its words stand.
+type Lexicon {
+	// Numbered is the entry with a number, whose letter is a capital.
+	Numbered(number string) Option[Entry] fails bible.Unavailable,
+	// Matching is the entries whose lemma, transliteration or definition
+	// matches text as SQL's LIKE matches `%text%`, by number: up to limit,
+	// and all of them for a limit below zero.
+	Matching(text string, limit int) []Entry fails bible.Unavailable,
+	// Hits is every verse that holds the word of a number, in canon order.
+	Hits(number string) []Hit fails bible.Unavailable,
+
+	// MatchingKeepsTheLimit: a search gives at most limit entries.
+	law MatchingKeepsTheLimit(text string, limit uint8) {
+		let found = Matching(text, int(limit)) catch {
+		case bible.Unavailable:
+			return true
+		}
+		len(found) <= int(limit)
+	},
+
+	// AMatchIsItsNumbersEntry: each entry a search gives is the one its
+	// number names.
+	law AMatchIsItsNumbersEntry(text string) {
+		let found = Matching(text, 3) catch {
+		case bible.Unavailable:
+			return true
+		}
+		for entry in found {
+			let named = Numbered(entry.Number) catch {
+			case bible.Unavailable:
+				return true
+			}
+			if named != (Some[Entry]{Value: entry}) { return false }
+		}
+		true
+	},
+}
+
+// Answer is what `manna concordance` gives: a number's entry and all its
+// verses, a number no entry has, or the entries of a search.
+type Answer = Found{Entry Entry, Hits []Hit} | Missing{Number string} | Searched{Query string, Entries []Entry}
+
+// Look answers a text (the words joined and trimmed by the caller): a
+// Strong's number in either case, or a search for up to limit entries.
+func Look(text string, limit int) Answer fails bible.Unavailable needs Lexicon {
+	if !IsNumber(text) { return Searched{Query: text, Entries: try Lexicon.Matching(text, limit)} }
+	let number = strings.ToUpper(text)
+	match try Lexicon.Numbered(number) {
+	case Some as found:
+		Found{Entry: found.Value, Hits: try Lexicon.Hits(number)}
+	case None:
+		Missing{Number: number}
+	}
+}
+
+// IsNumber reports whether text is a Strong's number: G or H, in either case,
+// and digits.
+func IsNumber(text string) bool {
+	if len(text) < 2 || !strings.Contains("GHgh", strings.Slice(text, 0, 1)) { return false }
+	for i in 1..len(text) {
+		if text[i] < '0' || text[i] > '9' { return false }
+	}
+	true
+}
+
+// first is the hits that a limit shows, JavaScript's slice(0, limit): a limit
+// below zero leaves that many out at the end.
+func first(hits []Hit, limit int) []Hit {
+	let n = len(hits)
+	let end = if limit < 0 { n + limit } else { limit }
+	if end < 0 { return []Hit{} }
+	hits[0:if end > n { n } else { end }]
+}

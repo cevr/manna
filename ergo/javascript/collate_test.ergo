@@ -1,0 +1,22 @@
+import embed
+import strconv
+import strings
+
+let pairs = embedded[embed.FS]("testdata")
+
+// CompareIsLocaleCompare: Compare has the sign of each pair that
+// parity/javascript-compare-record.ts recorded.
+test CompareIsLocaleCompare {
+	let mut cases = 0
+	let mut wrong = []string{}
+	for line in strings.Split(try pairs.ReadFile("testdata/compare-42.tsv"), "\n") {
+		let cells = strings.Split(line, "\t")
+		if len(cells) != 3 { continue }
+		cases += 1
+		let by = Compare(cells[0], cells[1])
+		let sign = if by < 0 { "-1" } else if by > 0 { "1" } else { "0" }
+		if sign != cells[2] && len(wrong) < 5 { wrong = wrong.Append(strconv.Quote(cells[0]) + " " + strconv.Quote(cells[1]) + " gave " + sign) }
+	}
+	assert strings.Join(wrong, "\n") == ""
+	assert cases > 13000
+}

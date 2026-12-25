@@ -1,0 +1,35 @@
+USAGE
+  manna <subcommand> [flags]
+
+FLAGS
+  --verbose    Enable verbose logging
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --wizard                                                            Start wizard mode for a command
+  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+SUBCOMMANDS
+  concordance       
+  verse             
+  find              Find verses from an idea or half-remembered wording
+  ties              The verses the pioneers cite beside a verse, with their sources
+  egw               
+  check             Verify a document's Scripture and witness quotations word for word against the corpus
+  slides            
+  handbook          
+  hymns             
+  webster           Look up Webster 1828 words or search their definitions
+  messages          
+  notes             
+  sabbath-school    
+  studies           
+  readings          
+  export            
+  init              
+  sync              
+  study             
+  topics            
+  wiki              

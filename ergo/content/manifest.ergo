@@ -1,0 +1,214 @@
+import json
+import manna/javascript
+import strconv
+import strings
+import url
+
+// Web is one request over the network.
+type Web {
+	// Get asks for address and follows no redirect. It reads a body of up to
+	// most bytes, and only for a 2xx status.
+	Get(address string, most int) Page fails Unreachable,
+}
+
+// Page is an answer. Location is where it says a redirect goes.
+type Page { Status int, Location Option[string], Body Body }
+
+// Body is what came of a body: its text, more than was asked for, or a part.
+type Body = Whole{Text string} | Over{} | Broken{}
+
+// Unreachable is an answer that did not come.
+type Unreachable {}
+
+// ManifestURL is the manifest's address, and origin the only one that a read
+// of it asks.
+let ManifestURL = "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json"
+let origin = "github.com"
+
+let mostBytes = 262144
+let mostRedirects = 3
+
+// Read reads the manifest at address. Each redirect is followed here, to an
+// address of the same origin.
+func Read(address string) Arrival needs Web {
+	let mut at = address
+	for followed in 0..mostRedirects+1 {
+		match place(at) {
+		case None:
+			return Away{Detail: "manifest address is not an allowed release origin"}
+		case Some as here:
+			let page = Web.Get(url.Text(here.Value), mostBytes) catch {
+			case Unreachable:
+				return Away{Detail: "manifest unreachable: TransportError"}
+			}
+			match redirect(page, here.Value) {
+			case Some as next:
+				if followed == mostRedirects { return Away{Detail: "manifest redirected more times than this build follows"} }
+				at = next.Value
+			case None:
+				return arrival(page)
+			}
+		}
+	}
+	Away{Detail: "manifest redirected more times than this build follows"}
+}
+
+// place is address when it is one of the allowed origin.
+func place(address string) Option[url.URL] {
+	let u = url.Parse(trimmed(address)) catch {
+	case url.Malformed:
+		return None
+	}
+	let port = u.Port()
+	if strings.ToLower(u.Scheme) != "https" || strings.ToLower(u.Hostname()) != origin || port != "" && port != "443" { return None }
+	Some[url.URL]{Value: url.URL{..u, Scheme: "https", Host: origin}}
+}
+
+// trimmed is address without the spaces and controls around it, which no
+// address has.
+func trimmed(address string) string {
+	let mut from = 0
+	let mut to = len(address)
+	for from < to && address[from] <= ' ' { from += 1 }
+	for to > from && address[to-1] <= ' ' { to -= 1 }
+	strings.Slice(address, from, to)
+}
+
+// redirect is where a page sends its reader.
+func redirect(page Page, from url.URL) Option[string] {
+	if page.Status < 300 || page.Status >= 400 { return None }
+	match page.Location {
+	case None:
+		None
+	case Some as location:
+		let next = url.Parse(trimmed(location.Value)) catch {
+		case url.Malformed:
+			return None
+		}
+		Some[string]{Value: url.Text(from.Resolve(next))}
+	}
+}
+
+func arrival(page Page) Arrival {
+	if page.Status < 200 || page.Status >= 300 { return Away{Detail: "manifest responded HTTP " + strconv.Itoa(page.Status)} }
+	if page.Status == 204 || page.Status == 205 { return Away{Detail: "manifest unreachable: EmptyBodyError"} }
+	match page.Body {
+	case Over:
+		Away{Detail: "manifest body exceeds the size this build will read"}
+	case Broken:
+		Away{Detail: "manifest unreachable: DecodeError"}
+	case Whole as body:
+		match manifest(body.Text) {
+		case Some as m:
+			Arrived{Manifest: m.Value}
+		case None:
+			Away{Detail: "manifest body is not a content manifest this build can read"}
+		}
+	}
+}
+
+// manifest reads a manifest's text. Every artifact it names must be whole, one
+// this build has no use for too.
+func manifest(text string) Option[Manifest] {
+	let value = json.Decode(json.Codec[json.Value]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return None
+	}
+	if stringAt(value, "revision") == "" { return None }
+	let artifacts = match at(value, "artifacts") {
+	case Some as a:
+		a.Value
+	case None:
+		return None
+	}
+	if !isObject(artifacts) { return None }
+	let mut topics Option[Entry] = None
+	for name in []string{"bible", "topics", "vectors", "webster"} {
+		match at(artifacts, name) {
+		case None:
+		case Some as named:
+			match entry(named.Value) {
+			case None:
+				return None
+			case Some as e:
+				if name == "topics" { topics = e }
+			}
+		}
+	}
+	Some[Manifest]{Value: Manifest{Topics: topics}}
+}
+
+func entry(value json.Value) Option[Entry] {
+	let e = Entry{Revision: stringAt(value, "revision"), URL: stringAt(value, "url"), Digest: stringAt(value, "sha256"), Size: naturalAt(value, "size"), SchemaMajor: naturalAt(value, "schema_major"), Generation: naturalAt(value, "generation")}
+	if e.Revision == "" || !secure(e.URL) || !digest(e.Digest) || e.Size < 1 || e.SchemaMajor < 0 || e.Generation < 0 { None } else { Some[Entry]{Value: e} }
+}
+
+func secure(address string) bool {
+	let u = url.Parse(trimmed(address)) catch {
+	case url.Malformed:
+		return false
+	}
+	strings.ToLower(u.Scheme) == "https" && u.Hostname() != ""
+}
+
+// digest reports whether text is a SHA-256 digest as the manifest writes one.
+func digest(text string) bool {
+	if len(text) != 71 || !strings.HasPrefix(text, "sha256:") { return false }
+	for i in 7..71 {
+		if !(text[i] >= '0' && text[i] <= '9' || text[i] >= 'a' && text[i] <= 'f') { return false }
+	}
+	true
+}
+
+// at is the last member of an object called key.
+func at(value json.Value, key string) Option[json.Value] {
+	match value {
+	case json.Object as o:
+		let mut found Option[json.Value] = None
+		for m in o.Members {
+			if m.Key == key { found = Some[json.Value]{Value: m.Value} }
+		}
+		found
+	case _:
+		None
+	}
+}
+
+func isObject(value json.Value) bool {
+	match value {
+	case json.Object:
+		true
+	case _:
+		false
+	}
+}
+
+// stringAt is an object's text, and "" when that is none.
+func stringAt(value json.Value, key string) string {
+	match at(value, key) {
+	case Some as found:
+		match found.Value {
+		case json.Str as s:
+			s.Value
+		case _:
+			""
+		}
+	case None:
+		""
+	}
+}
+
+// naturalAt is an object's whole number from 0, and -1 when that is none.
+func naturalAt(value json.Value, key string) int {
+	match at(value, key) {
+	case Some as found:
+		match found.Value {
+		case json.Num as n:
+			javascript.Natural(n.Wire()).GetOr(-1)
+		case _:
+			-1
+		}
+	case None:
+		-1
+	}
+}

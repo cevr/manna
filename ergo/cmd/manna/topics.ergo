@@ -1,0 +1,55 @@
+import exec
+import io
+import manna/arguments
+import manna/command
+import manna/content
+import manna/content/sqlite
+import manna/content/web
+import os
+import time
+import timeout
+
+// `manna topics`.
+let topicsCommand = command.Command{Words: []string{"topics"}, Answer: command.Ported{Run: topics}}
+
+let rawJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output the raw JSON payload"}
+
+let topicsForm = arguments.Form{Name: "topics", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
+	arguments.Form{Name: "status", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{rawJSON}, Commands: []arguments.Form{}},
+	arguments.Form{Name: "update", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{rawJSON}, Commands: []arguments.Form{}},
+}}
+
+func topics(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try readTopics(call.Args, call) }
+
+// readTopics answers `manna topics` with args, the command's own name in them.
+func readTopics(args []string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	match try read(topicsForm, args, call) {
+	case Some as use:
+		let path = use.Value.Path
+		if len(path) == 1 {
+			io.NewHost().Print("Usage: manna topics status [--json]\n       manna topics update [--json]\n")
+		} else if path[1] == "status" {
+			printStatus(use.Value.Values.On("json"))
+		} else {
+			try command.Original.Answer(call.Line)
+		}
+	case None:
+	}
+}
+
+func printStatus(asJSON bool) needs os.Ambient | go.Foreign {
+	let status = content.StatusOf(sqlite.Installed(installed("topics.db")), manifest())
+	io.NewHost().Print(if asJSON { content.StatusJSON(status) } else { content.StatusText(status) })
+}
+
+// manifest reads the manifest that BIBLE_CONTENT_MANIFEST_URL names, or the
+// published one, for up to ten seconds.
+func manifest() content.Arrival needs os.Ambient | go.Foreign {
+	let named = variable("BIBLE_CONTENT_MANIFEST_URL")
+	with context { content.Web: web.Host{Programs: exec.NewHost(), Environment: os.NewHost().Environ()}, time.Scheduler: NewLiveScheduler() } {
+		timeout.After(10s) { content.Read(if named == "" { content.ManifestURL } else { named }) } catch {
+		case timeout.Expired:
+			content.Away{Detail: "manifest read timed out"}
+		}
+	}
+}

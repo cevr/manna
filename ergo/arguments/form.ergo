@@ -1,0 +1,55 @@
+// Package arguments reads the arguments of a command as the TypeScript CLI's
+// parser reads them, from the command's Form: the same spellings, the same
+// refusals and the same help text.
+
+// Form is a command as its help states it: its name, what it is for, what it
+// takes, and the commands it groups.
+type Form {
+	Name      string,
+	About     string,
+	Arguments []Argument,
+	Flags     []Flag,
+	Commands  []Form,
+}
+
+// Argument is a value given by its place.
+type Argument { Name string, Kind Kind, Count Count }
+
+// Flag is a value given by its name. A Switch may stand alone, and has a
+// `--no-` form.
+type Flag { Name string, Kind Kind, About string }
+
+// Kind is what a value is. Positive is a Whole above 0, and Within one between
+// two bounds (within.ergo). Texts is a flag's text that may be given more than
+// once. File is the path of a file, and Files a flag's that may be given more
+// than once. Folder is an argument that is the path of a folder. Short and Needed say more of a flag of another kind (trait.ergo).
+type Kind = Text{} | Texts{} | Whole{} | Positive{} | Within{Least Option[int], Most Option[int]} | Switch{} | File{} | Files{} | Folder{} | Short{Letter string, Kind Kind} | Needed{Kind Kind}
+
+// Count is how many values an argument takes: exactly one, at most one, any
+// number, or at least one.
+type Count = One{} | Maybe{} | Any{} | Many{}
+
+// variadic reports whether an argument takes several values.
+func variadic(a Argument) bool { a.Count == Any || a.Count == Many }
+
+// child is the command of f that is called name.
+func child(f Form, name string) Option[Form] {
+	for each in f.Commands {
+		if each.Name == name { return Some[Form]{Value: each} }
+	}
+	None
+}
+
+// flagOf is what a flag's name on a command line means: one of f's flags, as
+// itself or negated.
+type meant { Flag Flag, Negated bool }
+
+func flagOf(f Form, name string) Option[meant] {
+	for each in f.Flags {
+		let is = traits(each.Kind)
+		let plain = Flag{..each, Kind: is.Kind}
+		if each.Name == name || is.Letter != "" && is.Letter == name { return Some[meant]{Value: meant{Flag: plain, Negated: false}} }
+		if is.Kind == Switch && "no-"+each.Name == name { return Some[meant]{Value: meant{Flag: plain, Negated: true}} }
+	}
+	None
+}

@@ -1,0 +1,700 @@
+{
+  "header": {
+    "reference": "b43e3df5d2044506fbcb0be7c217aa38e306eeef",
+    "stores": {
+      "topics.db": "7ee1934a6604106d7dcafb390894c85988ad8744a3cc296fbc70cd0c0b4400aa"
+    }
+  },
+  "cases": {
+    "group#0": {
+      "out": "Usage: manna topics status [--json]\n       manna topics update [--json]\n",
+      "err": "",
+      "code": 0
+    },
+    "group#1": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unrecognized flag: --json in command manna topics\n",
+      "code": 1
+    },
+    "group#2": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unknown subcommand \"stats\" for \"manna topics\"\n\n  Did you mean this?\n    status\n",
+      "code": 1
+    },
+    "group#3": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unknown subcommand \"updat\" for \"manna topics\"\n\n  Did you mean this?\n    update\n  Unrecognized flag: --json in command manna topics\n",
+      "code": 1
+    },
+    "group#4": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unknown subcommand \"nothing\" for \"manna topics\"\n",
+      "code": 1
+    },
+    "group#5": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unexpected positional argument: \"status\"\n",
+      "code": 1
+    },
+    "group#6": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --json in command manna topics\n",
+      "code": 1
+    },
+    "group#7": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: --bad in command manna topics\n  Unrecognized flag: --worse in command manna topics status\n",
+      "code": 1
+    },
+    "group#8": {
+      "out": "USAGE\n  manna topics update [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --bad in command manna topics\n",
+      "code": 1
+    },
+    "group#9": {
+      "out": "USAGE\n  manna topics update [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "group#10": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "group#11": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "",
+      "code": 0
+    },
+    "group#12": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "",
+      "code": 0
+    },
+    "group#13": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "",
+      "code": 0
+    },
+    "group#14": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "",
+      "code": 0
+    },
+    "group#15": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unrecognized flag: --bad in command manna topics\n",
+      "code": 1
+    },
+    "group#16": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unrecognized flag: --jsn in command manna topics\n",
+      "code": 1
+    },
+    "group#17": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unrecognized flag: --jsn in command manna topics\n  Unrecognized flag: -x in command manna topics\n",
+      "code": 1
+    },
+    "group#18": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unrecognized flag: -x in command manna topics\n  Unrecognized flag: -y in command manna topics\n",
+      "code": 1
+    },
+    "group#19": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unrecognized flag: --limt in command manna topics\n  Unknown subcommand \"3\" for \"manna topics\"\n",
+      "code": 1
+    },
+    "group#20": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unrecognized flag: --b\\x07ad in command manna topics\n  Unrecognized flag: --json in command manna topics\n",
+      "code": 1
+    },
+    "group#21": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unknown subcommand \"-1e5\" for \"manna topics\"\n",
+      "code": 1
+    },
+    "group#22": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unexpected positional argument: \"--json\"\n",
+      "code": 1
+    },
+    "group#23": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unrecognized flag: --json in command manna topics\n  Unknown subcommand \"false\" for \"manna topics\"\n",
+      "code": 1
+    },
+    "group#24": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERROR\n  Unrecognized flag: --verbose in command manna topics\n",
+      "code": 1
+    },
+    "group#25": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "\nERRORS\n  Unrecognized flag: --verbose in command manna topics\n  Unrecognized flag: --bad in command manna topics\n",
+      "code": 1
+    },
+    "group#26": {
+      "out": "USAGE\n  manna topics <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  status    \n  update    \n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#0": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#1": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#2": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#3": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#4": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#5": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#6": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "flags of status#7": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"maybe\". Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags of status#8": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing value for flag --json. Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags of status#9": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags of status#10": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags of status#11": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"true\". Expected: omit the value and use --no-json by itself to set --json to false\n",
+      "code": 1
+    },
+    "flags of status#12": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"x\". Expected: omit the value and use --no-json=x by itself to set --json to false\n",
+      "code": 1
+    },
+    "refused of status#0": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unexpected positional argument: \"x\"\n",
+      "code": 1
+    },
+    "refused of status#1": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unexpected positional arguments: \"x\", \"y\"\n",
+      "code": 1
+    },
+    "refused of status#2": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "refused of status#3": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "refused of status#4": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "refused of status#5": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "refused of status#6": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --bad in command manna topics status\n",
+      "code": 1
+    },
+    "refused of status#7": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --jsn in command manna topics status\n\n  Did you mean this?\n    --json\n",
+      "code": 1
+    },
+    "refused of status#8": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: --jsn in command manna topics status\n\n  Did you mean this?\n    --json\n  Unrecognized flag: -x in command manna topics status\n",
+      "code": 1
+    },
+    "refused of status#9": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: -x in command manna topics status\n  Unrecognized flag: -y in command manna topics status\n",
+      "code": 1
+    },
+    "refused of status#10": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --limt in command manna topics status\n",
+      "code": 1
+    },
+    "refused of status#11": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --b\\x07ad in command manna topics status\n",
+      "code": 1
+    },
+    "refused of status#12": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unexpected positional argument: \"-1e5\"\n",
+      "code": 1
+    },
+    "refused of status#13": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unexpected positional argument: \"--json\"\n",
+      "code": 1
+    },
+    "refused of status#14": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "refused of status#15": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --verbose in command manna topics\n",
+      "code": 1
+    },
+    "refused of status#16": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERRORS\n  Unrecognized flag: --verbose in command manna topics\n  Unrecognized flag: --bad in command manna topics status\n",
+      "code": 1
+    },
+    "refused of status#17": {
+      "out": "USAGE\n  manna topics status [flags]\n\nFLAGS\n  --json    Output the raw JSON payload\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#0": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#1": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 7\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#2": {
+      "out": "corpus     topics\ninstalled  topics é \"quoted\"\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#3": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics é \\\"quoted\\\"\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#4": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#5": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#6": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#7": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 0\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#8": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#9": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 12\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#10": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#11": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 16\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#12": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#13": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 1000\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#14": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#15": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#16": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#17": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#18": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#19": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#20": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#21": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#22": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#23": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#24": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#25": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#26": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#27": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#28": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#29": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#30": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "installed#31": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 7\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "nothing installed#0": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "nothing installed#1": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "nothing installed#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "nothing installed#3": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "nothing installed#4": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "nothing installed#5": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#0": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#1": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#3": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#4": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#5": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#6": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#7": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#8": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#9": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#10": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#11": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#12": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#13": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#14": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#15": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#16": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#17": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#18": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#19": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#20": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#21": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#22": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "addresses#23": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#0": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#1": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#2": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#3": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#4": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#5": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#0": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#2": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics é \\\"quoted\\\"\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#3": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#4": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#5": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#0": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 1000\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#1": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#2": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest unreachable: TransportError\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#3": {
+      "out": "corpus     topics\ninstalled  topics-2026.12\npinned     (none)\nschema     1\noffline: manifest address is not an allowed release origin — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#4": {
+      "out": "{\n  \"corpus\": \"topics\",\n  \"installed\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-2026.12\"\n  },\n  \"installedGeneration\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": 7\n  },\n  \"floor\": {\n    \"pinned\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"pinnedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"schemaMajor\": 1\n  },\n  \"decision\": {\n    \"_tag\": \"offline\",\n    \"detail\": \"manifest address is not an allowed release origin\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#5": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest unreachable: TransportError — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    }
+  }
+}

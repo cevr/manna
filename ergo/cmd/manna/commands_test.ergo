@@ -1,0 +1,16 @@
+import strings
+
+// EveryListedCommandIsInTheTable: the overview and the usage list the 21
+// commands of the table.
+test EveryListedCommandIsInTheTable {
+	for text in []string{overview, usage} {
+		let mut listed = 0
+		for command in commands {
+			if command.Words.Len() == 1 {
+				assert strings.Contains(text, "\n  "+command.Words[0]+" ")
+				listed = listed + 1
+			}
+		}
+		assert listed == 21
+	}
+}

@@ -1,0 +1,214 @@
+// Package sqlite is the hymnal as a file, `~/.bible/hymnal.db`: a
+// hymnal.Hymnal over SQLite, in either of its two formats.
+
+import json
+import manna/hymnal
+import manna/javascript
+import manna/store
+import sql
+import strings
+
+// Store is an open hymnal of one format: Legacy keeps a hymn in one row,
+// Normalized has a table of stanzas and one of lines, with a full-text index.
+type Store { file store.Store, format Format } implements hymnal.Hymnal
+type Format = Legacy{} | Normalized{}
+
+// Open opens the hymnal at path, an absolute one.
+func Open(path string) Store fails hymnal.Unavailable needs go.Foreign {
+	let file = store.Open(path) catch {
+	case store.Unavailable as e:
+		return hymnal.Unavailable{Reason: e.Reason}
+	}
+	let rows = file.Query("PRAGMA user_version", []sql.Value{}) catch {
+	case store.Unavailable as e:
+		return hymnal.Unavailable{Reason: e.Reason}
+	}
+	let version = store.Integer(rows[0], 0)
+	if version == 0 { return Store{file: file, format: Legacy} }
+	if version == 2 { return Store{file: file, format: Normalized} }
+	hymnal.Unavailable{Reason: "Unsupported hymnal corpus version"}
+}
+
+func query(s Store, statement string, args []sql.Value) []sql.Row fails hymnal.Unavailable {
+	s.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return hymnal.Unavailable{Reason: e.Reason}
+	}
+}
+
+func number(n int) sql.Value { sql.Int{N: int64(n)} }
+
+let legacyHymns = "SELECT id, name, category, category_id, verses FROM hymns "
+
+func Numbered(s Store, id int) Option[hymnal.Hymn] fails hymnal.Unavailable {
+	if s.format == Legacy {
+		for row in try s.query(legacyHymns+"WHERE id = ?", []sql.Value{number(id)}) { return Some[hymnal.Hymn]{Value: try legacy(row)} }
+		return None
+	}
+	for row in try s.query("SELECT h.id, h.title, t.name, t.id FROM hymns h JOIN hymn_topics ht ON ht.hymn_id = h.id JOIN topics t ON t.id = ht.topic_id WHERE h.id = ? ORDER BY t.id LIMIT 1", []sql.Value{number(id)}) {
+		return Some[hymnal.Hymn]{Value: hymnal.Hymn{ID: store.Integer(row, 0), Name: store.Text(row, 1), Category: store.Text(row, 2), CategoryID: store.Integer(row, 3), Verses: try s.verses(id)}}
+	}
+	None
+}
+
+// legacy is the hymn of a legacy row, whose verses are JSON.
+func legacy(row sql.Row) hymnal.Hymn fails hymnal.Unavailable {
+	let verses = json.Decode(json.Codec[[]hymnal.Verse]{MaxBytes: 0, MaxDepth: 0}, store.Text(row, 4)) catch {
+	case _:
+		return hymnal.Unavailable{Reason: "a hymn's verses are not readable"}
+	}
+	hymnal.Hymn{ID: store.Integer(row, 0), Name: store.Text(row, 1), Category: store.Text(row, 2), CategoryID: store.Integer(row, 3), Verses: verses}
+}
+
+type stanza { id int, verse int, lines []string }
+
+// verses is a hymn's stanzas in order, the refrains of a hymn first.
+func verses(s Store, id int) []hymnal.Verse fails hymnal.Unavailable {
+	let mut stanzas = []stanza{}
+	for row in try s.query("SELECT s.id, s.verse_id, l.text FROM stanzas s JOIN lines l ON l.stanza_id = s.id JOIN hymns h ON h.id = s.hymn_id WHERE s.hymn_id = ? ORDER BY CASE WHEN h.kind = 'hymn' AND s.verse_id < 0 THEN -1 ELSE s.ordinal END, l.ordinal", []sql.Value{number(id)}) {
+		let mut at = 0
+		for at < len(stanzas) && stanzas[at].id != store.Integer(row, 0) { at += 1 }
+		if at == len(stanzas) { stanzas = stanzas.Append(stanza{id: store.Integer(row, 0), verse: store.Integer(row, 1), lines: []string{}}) }
+		stanzas[at].lines = stanzas[at].lines.Append(store.Text(row, 2))
+	}
+	let mut out = []hymnal.Verse{}
+	for each in stanzas { out = out.Append(hymnal.Verse{ID: each.verse, Text: strings.Join(each.lines, "\n")}) }
+	out
+}
+
+let liked = "SELECT rowid AS id FROM hymns_fts WHERE LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(full_text) LIKE ? ESCAPE '\\'"
+
+func Matching(s Store, text string, limit int) []hymnal.Summary fails hymnal.Unavailable {
+	let lower = javascript.Lower(text)
+	if s.format == Legacy {
+		let like = sql.Text{S: "%" + lower + "%"}
+		return summaries(try s.query(legacyHymns+"WHERE LOWER(name) LIKE ? OR LOWER(verses) LIKE ? ORDER BY id LIMIT ?", []sql.Value{like, like, number(limit)}))
+	}
+	let like = sql.Text{S: "%" + strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(lower, "\\", "\\\\"), "%", "\\%"), "_", "\\_") + "%"}
+	if !phrase(text) { return try s.summed(try s.query(liked+" ORDER BY id LIMIT ?", []sql.Value{like, like, number(limit)})) }
+	let words = sql.Text{S: "{title full_text}: \"" + text + "\""}
+	try s.summed(try s.query("SELECT rowid AS id FROM hymns_fts WHERE hymns_fts MATCH ? UNION "+liked+" ORDER BY id LIMIT ?", []sql.Value{words, like, like, number(limit)}))
+}
+
+// phrase reports whether the full-text index can answer text: letters,
+// marks, digits, spaces and apostrophes, with a word of two letters or more
+// besides its marks. A single letter would match its marked forms.
+func phrase(text string) bool {
+	for letter in javascript.Letters(text) {
+		if !javascript.Letter(letter) && !javascript.Mark(letter) && !javascript.Digit(letter) && !javascript.Space(javascript.Runes(letter)[0]) && letter != "'" && letter != "\u2019" { return false }
+	}
+	let mut bare = ""
+	for letter in javascript.Letters(text) {
+		if !javascript.Mark(letter) { bare = bare + letter }
+	}
+	for word in javascript.Words(bare) {
+		if len(javascript.Letters(word)) > 1 || composed(word) { return true }
+	}
+	false
+}
+
+// composed reports whether a letter is several, as the reference counts: a
+// Hangul syllable, or one of three Kirat Rai vowels. Every other letter that
+// Unicode decomposes (NFD) is one letter and its marks.
+func composed(letter string) bool {
+	let r = javascript.Runes(letter)[0]
+	(r >= '\uac00' && r <= '\ud7a3') || (r >= '\U00016d68' && r <= '\U00016d6a')
+}
+
+// summed is the hymns whose numbers rows give.
+func summed(s Store, rows []sql.Row) []hymnal.Summary fails hymnal.Unavailable {
+	let mut out = []hymnal.Summary{}
+	for row in rows {
+		match try Numbered(s, store.Integer(row, 0)) {
+		case Some as hymn:
+			out = out.Append(hymnal.Summed(hymn.Value))
+		case None:
+		}
+	}
+	out
+}
+
+func summaries(rows []sql.Row) []hymnal.Summary fails hymnal.Unavailable {
+	let mut out = []hymnal.Summary{}
+	for row in rows { out = out.Append(hymnal.Summed(try legacy(row))) }
+	out
+}
+
+func Categories(s Store) []hymnal.Category fails hymnal.Unavailable {
+	let mut out = []hymnal.Category{}
+	for row in try s.query("SELECT id, name FROM "+(if s.format == Legacy { "categories" } else { "topics" })+" ORDER BY id", []sql.Value{}) {
+		out = out.Append(hymnal.Category{ID: store.Integer(row, 0), Name: store.Text(row, 1)})
+	}
+	out
+}
+
+func In(s Store, category int) []hymnal.Summary fails hymnal.Unavailable {
+	if s.format == Legacy { return summaries(try s.query(legacyHymns+"WHERE category_id = ? ORDER BY id", []sql.Value{number(category)})) }
+	try s.summed(try s.query("SELECT hymn_id FROM hymn_topics WHERE topic_id = ? ORDER BY hymn_id", []sql.Value{number(category)}))
+}
+
+func IndexesOf(s Store, id int) hymnal.Indexes fails hymnal.Unavailable | hymnal.Unindexed {
+	let absent = try s.absent()
+	if len(absent) > 0 { return hymnal.Unindexed{Absent: absent} }
+	let mut topics = []hymnal.Topic{}
+	for row in try s.query("SELECT name, parent FROM index_topics t WHERE EXISTS (SELECT 1 FROM index_topic_refs r WHERE r.topic = t.topic AND r.kind = 'hymn' AND r.number = ?) ORDER BY topic", []sql.Value{number(id)}) {
+		topics = topics.Append(hymnal.Topic{Name: store.Text(row, 0), Parent: store.Optional(row, 1)})
+	}
+	let mut see = []int{}
+	for row in try s.query("SELECT see FROM index_passage_see WHERE hymn = ? ORDER BY ordinal", []sql.Value{number(id)}) { see = see.Append(store.Integer(row, 0)) }
+	let mut tunes = []hymnal.Tune{}
+	for row in try s.query("SELECT name, alias FROM index_tunes t WHERE EXISTS (SELECT 1 FROM index_tune_hymns r WHERE r.tune = t.tune AND r.number = ?) ORDER BY tune", []sql.Value{number(id)}) {
+		tunes = tunes.Append(hymnal.Tune{Name: store.Text(row, 0), Alias: store.Integer(row, 1) == 1})
+	}
+	hymnal.Indexes{
+		Topics:    topics,
+		Passages:  try s.passages(id),
+		See:       see,
+		Tunes:     tunes,
+		Metres:    try s.names("SELECT name FROM index_metres m WHERE EXISTS (SELECT 1 FROM index_metre_tune_hymns r WHERE r.metre = m.metre AND r.number = ?) ORDER BY metre", id),
+		Authors:   try s.names(people("author"), id),
+		Composers: try s.names(people("composer"), id),
+	}
+}
+
+func people(role string) string { "SELECT name FROM index_people p WHERE role = '" + role + "' AND EXISTS (SELECT 1 FROM index_person_hymns r WHERE r.role = p.role AND r.person = p.person AND r.number = ?) ORDER BY person" }
+
+// absent is the index tables the store lacks, in hymnal.IndexTables' order.
+func absent(s Store) []string fails hymnal.Unavailable {
+	let mut tables = "\n"
+	for row in try s.query("SELECT name FROM sqlite_master WHERE type = 'table'", []sql.Value{}) { tables = tables + store.Text(row, 0) + "\n" }
+	let mut out = []string{}
+	for name in hymnal.IndexTables {
+		if !strings.Contains(tables, "\n"+name+"\n") { out = out.Append(name) }
+	}
+	out
+}
+
+func names(s Store, statement string, id int) []string fails hymnal.Unavailable {
+	let mut out = []string{}
+	for row in try s.query(statement, []sql.Value{number(id)}) { out = out.Append(store.Text(row, 0)) }
+	out
+}
+
+func passages(s Store, id int) []hymnal.Placed fails hymnal.Unavailable {
+	let mut out = []hymnal.Placed{}
+	for row in try s.query("SELECT ordinal, stanza, kind, book, chapter, verse, to_chapter, to_verse FROM index_passages WHERE source = 'scriptural-by-hymn' AND number = ? ORDER BY ordinal", []sql.Value{number(id)}) {
+		let book = store.Integer(row, 3)
+		let chapter = store.Integer(row, 4)
+		let passage = if store.Text(row, 2) == "chapter" {
+			hymnal.Chapter{Book: book, Chapter: chapter, Verses: try s.pieces(store.Integer(row, 0))}
+		} else {
+			hymnal.Span{Book: book, From: hymnal.Place{Chapter: chapter, Verse: store.Integer(row, 5)}, To: hymnal.Place{Chapter: store.Integer(row, 6), Verse: store.Integer(row, 7)}}
+		}
+		out = out.Append(hymnal.Placed{Passage: passage, Stanza: store.Optional(row, 1)})
+	}
+	out
+}
+
+func pieces(s Store, ordinal int) []hymnal.Piece fails hymnal.Unavailable {
+	let mut out = []hymnal.Piece{}
+	for row in try s.query("SELECT from_verse, to_verse FROM index_passage_verses WHERE source = 'scriptural-by-hymn' AND ordinal = ? ORDER BY piece", []sql.Value{number(ordinal)}) {
+		out = out.Append(hymnal.Piece{From: store.Integer(row, 0), To: store.Integer(row, 1)})
+	}
+	out
+}

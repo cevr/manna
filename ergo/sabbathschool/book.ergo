@@ -1,0 +1,45 @@
+// Package sabbathschool has the lessons of a quarter: their files from the site's
+// Lesson Book, and the outlines written on them as Apple Notes.
+
+import manna/dom
+import manna/javascript
+import slices
+
+// Links is where a week's two files are, as the page writes it.
+type Links { Week int, Lesson string, EGW string }
+
+// Weeks is the weeks that a page of the Lesson Book has links for. The page does
+// not number them: a week is the next buttons with both names, in either order,
+// the last of a name standing where it comes twice.
+func Weeks(html string) []Links {
+	let mut out = []Links{}
+	let mut lesson Option[string] = None
+	let mut egw Option[string] = None
+	let page = dom.Parse(html)
+	for each in page.Elements("a") {
+		if !button(page.Attribute(each, "class").GetOr("")) { continue }
+		let href = page.Attribute(each, "href")
+		if href == None { continue }
+		match javascript.Trim(page.Text(each)) {
+		case "Teachers PDF":
+			lesson = href
+		case "EGW Notes PDF":
+			egw = href
+		case _:
+		}
+		match (lesson, egw) {
+		case (Some as first, Some as second):
+			out = out.Append(Links{Week: len(out) + 1, Lesson: first.Value, EGW: second.Value})
+			lesson = None
+			egw = None
+		case _:
+		}
+	}
+	out
+}
+
+// button tells whether a link of these classes looks like the page's buttons.
+func button(class string) bool {
+	let classes = javascript.Fields(class)
+	slices.Contains(classes, "btn-u") && slices.Contains(classes, "btn-u-sm")
+}

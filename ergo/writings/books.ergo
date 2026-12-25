@@ -1,0 +1,43 @@
+import manna/javascript
+import strconv
+import strings
+
+// Books is every publication whose author's name holds author, in any case.
+func Books(author string) []Publication fails Unavailable needs Library {
+	let mut out = []Publication{}
+	for each in try Library.Catalog() {
+		try check(each)
+		if strings.Contains(javascript.Lower(each.Author), javascript.Lower(author)) { out = out.Append(each) }
+	}
+	out
+}
+
+// BooksText is publications as `manna egw books` prints them. Author is the
+// filter they passed, when there was one.
+func BooksText(books []Publication, author Option[string]) string {
+	if len(books) == 0 {
+		return "No books found in local DB." + (match author {
+		case Some as named:
+			" (author filter: " + named.Value + ")"
+		case None:
+			""
+		}) + "\n"
+	}
+	let mut lines = []string{
+		strconv.Itoa(len(books)) + " installed book(s):\n\n",
+		"CODE       | AUTHOR                          | PARAS    | TITLE\n",
+		"-----------|---------------------------------|----------|------\n",
+	}
+	for each in books {
+		let name = if len(javascript.Units(each.Author)) > 31 { javascript.Cut(each.Author, 28) + "…" } else { each.Author }
+		lines = lines.Append(javascript.PadEnd(each.Code, 10) + " | " + javascript.PadEnd(name, 31) + " | " + javascript.PadEnd(strconv.Itoa(each.Paragraphs), 8) + " | " + each.Title + "\n")
+	}
+	strings.Join(lines, "")
+}
+
+// BooksJSON is publications as `manna egw books --json` prints them.
+func BooksJSON(books []Publication) string {
+	let mut out = []publicationOut{}
+	for each in books { out = out.Append(publicationJSON(each)) }
+	javascript.JSON(out)
+}

@@ -1,0 +1,34 @@
+import signal
+import sync
+
+// Turns lets a run that is asked to stop end between two documents, where
+// each note that it made has its id in a file.
+type Turns {
+	// Next begins the next document, or fails when the run was asked to stop.
+	Next() fails signal.Stopped,
+}
+
+// Turn is where the run of a command is.
+type Turn { begun sync.Ref[bool], asked sync.Ref[Option[signal.Stop]] } implements Turns
+
+func NewTurn() Turn { Turn{begun: sync.NewRef[bool](false), asked: sync.NewRef[Option[signal.Stop]](None)} }
+
+func Next(t Turn) fails signal.Stopped {
+	try t.End()
+	t.begun.Set(true)
+}
+
+// End fails when the run was asked to stop.
+func End(t Turn) fails signal.Stopped {
+	match t.asked.Get() {
+	case Some as stop:
+		return signal.Stopped{Kind: stop.Value}
+	case None:
+	}
+}
+
+// Ask asks the run to stop, and says whether it is to end its document first.
+func Ask(t Turn, stop signal.Stop) bool {
+	t.asked.Set(Some[signal.Stop]{Value: stop})
+	t.begun.Get()
+}

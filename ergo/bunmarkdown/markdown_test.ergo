@@ -1,0 +1,43 @@
+import strings
+
+// AQuotedLineIsTheLineInAQuotation: any words and marks of a line stand in a
+// block quotation as they stand alone.
+law AQuotedLineIsTheLineInAQuotation(picks []uint8) {
+	let pieces = []string{"a", "b c", " ", "*", "**", "_", "~~", "`", "[x](y)", "[", "]", "![i](j)", "&amp;", "<", "<b>", "\\", "é", "\""}
+	let mut line = "w"
+	for pick in picks { line += pieces[int(pick)%len(pieces)] }
+	HTML("> "+line) == "<blockquote>\n"+HTML(line)+"</blockquote>\n"
+}
+
+test EmphasisRunsAreMatched {
+	assert HTML("***a** b*") == "<p><em><strong>a</strong> b</em></p>\n"
+	assert HTML("a_b_c __d__ ~~e~~ ~f~") == "<p>a_b_c <strong>d</strong> <del>e</del> <del>f</del></p>\n"
+}
+
+test AReferenceIsFoundInAnyCase {
+	assert HTML("[ẞ]\n\n[SS]: /url 'Title'\n") == "<p><a href=\"/url\" title=\"Title\">ẞ</a></p>\n"
+	assert HTML("[a]\n\n[a]: one\n[a]: two\n") == "<p><a href=\"one\">a</a></p>\n"
+}
+
+// ALinkHoldsNoLink: the inner one is the link.
+test ALinkHoldsNoLink { assert HTML("[a [b](c) d](e)") == "<p>[a <a href=\"c\">b</a> d](e)</p>\n" }
+
+test ACellMissingFromARowIsEmpty {
+	assert HTML("| a | b |\n|:-:|---|\n| 1 \\| 2 |\n") == "<table>\n<thead>\n<tr><th align=\"center\">a</th><th>b</th></tr>\n</thead>\n<tbody>\n<tr><td align=\"center\">1 | 2</td><td></td></tr>\n</tbody>\n</table>\n"
+}
+
+test AListIsTightUntilABlankLine {
+	assert HTML("- a\n- [x] b\n") == "<ul>\n<li>a</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" class=\"task-list-item-checkbox\" disabled checked>b</li>\n</ul>\n"
+	assert HTML("3) a\n\n4) b\n") == "<ol start=\"3\">\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n</ol>\n"
+}
+
+test TwoSpacesOrABackslashBreakALine { assert HTML("a  \nb\\\nc\nd") == "<p>a<br />\nb<br />\nc\nd</p>\n" }
+
+test AnAddressIsEscaped { assert HTML("[a](<b c\"é>)") == "<p><a href=\"b%20c%22%C3%A9\">a</a></p>\n" }
+
+// AShortTextMakesNoLongPage: what definitions write is held to sixteen times
+// the text.
+test AShortTextMakesNoLongPage {
+	let text = "[a]: " + strings.Repeat("x", 1000) + "\n\n" + strings.Repeat("[a]", 2000)
+	assert len(HTML(text)) < len(text)*20
+}

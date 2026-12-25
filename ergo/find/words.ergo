@@ -1,0 +1,42 @@
+import manna/javascript
+import strings
+
+// common is the words that most verses hold: they tell none apart.
+let common = " a an and are as at be but by for from had has have he her his i if in into is it its me my no not of on or our she so than that the their them then there these they this those to up us was we were what when which who whom why will with you your do does did one two just only also very can could would should may might must said says say "
+
+// ContentWords is the words of a query that a search looks for: in small
+// letters, runs of a to z and 0 to 9, without the common ones and those of one
+// letter, each once. An
+// apostrophe ends a word, so the s of a possessive is a word of one letter.
+func ContentWords(query string) []string {
+	let runes = javascript.Runes(javascript.Lower(query))
+	let mut out = []string{}
+	let mut word = ""
+	let mut i = 0
+	for i <= len(runes) {
+		if i < len(runes) && plain(runes[i]) {
+			word = word + runes[i].RuneText()
+			i += 1
+			continue
+		}
+		if len(word) > 1 && !strings.Contains(common, " "+word+" ") && !holds(out, word) { out = out.Append(word) }
+		word = ""
+		i += 1
+	}
+	out
+}
+
+func holds(words []string, word string) bool {
+	for each in words { if each == word { return true } }
+	false
+}
+
+func plain(r rune) bool { (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') }
+
+// AnyOf is the words as a query of SQLite's FTS5 that any of them matches. Each
+// is quoted, so that none is an operator.
+func AnyOf(words []string) string {
+	let mut out = ""
+	for i, word in words { out = out + (if i == 0 { "\"" } else { " OR \"" }) + word + "\"" }
+	out
+}

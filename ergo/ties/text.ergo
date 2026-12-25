@@ -1,0 +1,79 @@
+import json
+import manna/find
+import manna/javascript
+import strconv
+import strings
+
+// NameOf is the verses asked as one reference, "Hebrews 8:1-2".
+func NameOf(verses []int) string {
+	if len(verses) == 0 { return "" }
+	let first = find.ReferenceOf(verses[0])
+	if len(verses) == 1 { first } else { first + "-" + strconv.Itoa(find.VerseOf(verses[len(verses)-1]).Verse) }
+}
+
+// TiesText is the ties of the verses as `manna ties` prints them.
+func TiesText(verses []int, ties []Tie) string {
+	let named = NameOf(verses)
+	if len(ties) == 0 { return "No pioneer ties for " + named + ": no kept paragraph cites it beside another verse.\n" }
+	let mut blocks = []string{"Pioneer ties for " + named + " (verses cited with it in one kept paragraph):"}
+	for i, tie in ties {
+		let mut lines = []string{
+			strconv.Itoa(i+1) + ". " + find.ReferenceOf(tie.Key) + "  (together" + (if tie.Passage { ", same passage" } else { "" }) + ": " + counted(tie.Paragraphs, "paragraph") + ", " + counted(len(tie.Authors), "author") + ")",
+			"   " + tie.Text,
+		}
+		for source in tie.Sources {
+			let mut filed = []string{}
+			for book in source.Filed { filed = filed.Append(book.Author + ", " + book.Title + " (" + book.Code + ")") }
+			let year = match source.Year {
+			case Some as shown:
+				", " + shown.Value
+			case None:
+				""
+			}
+			lines = lines.Append("   - " + source.Ref + ": " + strings.Join(filed, "; ") + year)
+			lines = lines.Append("     \"" + source.Excerpt + "\"")
+		}
+		blocks = blocks.Append(strings.Join(lines, "\n"))
+	}
+	strings.Join(blocks, "\n\n") + "\n"
+}
+
+func counted(count int, one string) string { strconv.Itoa(count) + " " + one + (if count == 1 { "" } else { "s" }) }
+
+type tiesOut { Reference string, Verses []verseOut, Ties []tieOut }
+type verseOut { Book int, Chapter int, Verse int }
+type tieOut { Reference string, Book int, Chapter int, Verse int, Text string, Kind string, Passage bool, Paragraphs int, Authors []string, Sources []sourceOut }
+type sourceOut { Ref string, Filed []filedOut, Year json.Nullable[string], Excerpt string }
+type filedOut { Code string, Title string, Author string }
+
+// TiesJSON is the ties of the verses as `manna ties --json` prints them.
+func TiesJSON(verses []int, ties []Tie) string {
+	let mut asked = []verseOut{}
+	for key in verses {
+		let at = find.VerseOf(key)
+		asked = asked.Append(verseOut{Book: at.Book, Chapter: at.Chapter, Verse: at.Verse})
+	}
+	let mut out = []tieOut{}
+	for tie in ties {
+		let at = find.VerseOf(tie.Key)
+		let mut sources = []sourceOut{}
+		for source in tie.Sources {
+			let mut filed = []filedOut{}
+			for book in source.Filed { filed = filed.Append(filedOut{Code: book.Code, Title: book.Title, Author: book.Author}) }
+			sources = sources.Append(sourceOut{Ref: source.Ref, Filed: filed, Year: find.YearOut(source.Year), Excerpt: source.Excerpt})
+		}
+		out = out.Append(tieOut{
+			Reference:  find.ReferenceOf(tie.Key),
+			Book:       at.Book,
+			Chapter:    at.Chapter,
+			Verse:      at.Verse,
+			Text:       tie.Text,
+			Kind:       "together",
+			Passage:    tie.Passage,
+			Paragraphs: tie.Paragraphs,
+			Authors:    tie.Authors,
+			Sources:    sources,
+		})
+	}
+	javascript.JSON(tiesOut{Reference: NameOf(verses), Verses: asked, Ties: out})
+}

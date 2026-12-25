@@ -1,0 +1,110 @@
+import manna/bible
+import manna/bible/concordance
+import manna/egw
+import manna/writings
+import strings
+
+// shelf is stores with one verse, John 3:16, and what a test puts beside it.
+type shelf { words []Word, references []Reference, notes []Note, passages []writings.Passage, hits []concordance.Hit } implements bible.Corpus, Apparatus, writings.Library, concordance.Lexicon
+
+let bare = shelf{words: []Word{}, references: []Reference{}, notes: []Note{}, passages: []writings.Passage{}, hits: []concordance.Hit{}}
+
+func Chapter(_ shelf, book int, chapter int) []bible.Verse fails bible.Unavailable         { if book == 43 && chapter == 3 { []bible.Verse{bible.Verse{Book: 43, Chapter: 3, Verse: 16, Text: "For God"}} } else { []bible.Verse{} } }
+func Search(_ shelf, _ string, _ int) []bible.Verse fails bible.Unavailable                { []bible.Verse{} }
+func Words(s shelf, _ int, _ int, _ int) []Word fails bible.Unavailable                    { s.words }
+func References(s shelf, _ int, _ int, _ int) []Reference fails bible.Unavailable          { s.references }
+func Notes(s shelf, _ int, _ int, _ int) []Note fails bible.Unavailable                    { s.notes }
+func Occurrences(_ shelf, _ string) int fails bible.Unavailable                            { 104 }
+func Numbered(_ shelf, _ string) Option[concordance.Entry] fails bible.Unavailable         { None }
+func Matching(_ shelf, _ string, _ int) []concordance.Entry fails bible.Unavailable        { []concordance.Entry{} }
+func Hits(s shelf, _ string) []concordance.Hit fails bible.Unavailable                     { s.hits }
+func Catalog(_ shelf) []writings.Publication fails writings.Unavailable                    { []writings.Publication{} }
+func Coded(_ shelf, _ string) []writings.Publication fails writings.Unavailable            { []writings.Publication{} }
+func Citing(_ shelf, _ string) []writings.Passage fails writings.Unavailable               { []writings.Passage{} }
+func Between(_ shelf, _ int, _ int, _ int) []writings.Paragraph fails writings.Unavailable { []writings.Paragraph{} }
+func Headings(_ shelf, _ int) []writings.Paragraph fails writings.Unavailable              { []writings.Paragraph{} }
+func On(s shelf, _ int, _ int, _ int) []writings.Passage fails writings.Unavailable        { s.passages }
+
+func passage(code string, title string, author string, refcode Option[string]) writings.Passage {
+	writings.Passage{Publication: writings.Publication{ID: 1, Code: code, Title: title, Author: author, Paragraphs: 1}, Paragraph: writings.Paragraph{ID: "1.1", Order: 1, Refcode: refcode, Page: None, Element: "p", Nodes: []egw.Node{}}}
+}
+
+func place(verse Option[int], end Option[int]) Reference { Reference{Book: 66, Chapter: 12, Verse: verse, VerseEnd: end, Source: "tske", Preview: None} }
+
+// said is the text of a study of John 3:verse, or why there is none.
+func said(s shelf, verse int) string {
+	with context { bible.Corpus: s, Apparatus: s, writings.Library: s } {
+		let found = OnVerse(bible.Single{Book: 43, Chapter: 3, Verse: verse}) catch {
+		case bible.Unavailable as e:
+			return e.Reason
+		case writings.Unavailable as e:
+			return e.Reason
+		case Malformed as e:
+			return MalformedText(e)
+		}
+		VerseText(found)
+	}
+}
+
+// AVerseShowsOnlyItsNumberedWords, and counts them all.
+test AVerseShowsOnlyItsNumberedWords {
+	let words = []Word{Word{Text: "For", Strongs: []string{}, Italic: false}, Word{Text: "God", Strongs: []string{"G2316", "G1"}, Italic: false}}
+	assert strings.HasPrefix(said(shelf{..bare, words: words}, 16), "John 3:16\nFor God\n\n## words  1/2\n  God  G2316 G1\n## cross-references  0\n")
+	assert strings.HasPrefix(said(bare, 17), "John 3:17\n(text unavailable)\n")
+}
+
+// APlaceIsAVerseVersesOrAChapter: its label leaves out what the store does not
+// hold.
+test APlaceIsAVerseVersesOrAChapter {
+	let six Option[int] = Some[int]{Value: 6}
+	assert LabelOf(place(None, None)) == "Revelation 12"
+	assert LabelOf(place(six, None)) == "Revelation 12:6"
+	assert LabelOf(place(six, Some[int]{Value: 9})) == "Revelation 12:6-9"
+	assert LabelOf(place(None, Some[int]{Value: 9})) == "Revelation 12"
+}
+
+// ACommentaryIsNoParallel: the commentary's volumes are parted from the other
+// works of Ellen White, and other authors' works are left out.
+test ACommentaryIsNoParallel {
+	let passages = []writings.Passage{passage("7ABC", "Supplement", "A. Nonymous", None), passage("BCL", "Letters", "Ellen Gould White", Some[string]{Value: "BCL 1.1"}), passage("MHC", "Henry", "Matthew Henry", None), passage("CC", "Conflict", "Ellen G. White Estate", Some[string]{Value: ""})}
+	assert strings.HasSuffix(said(shelf{..bare, passages: passages}, 16), "## commentary  1\n  7ABC  Supplement\n## parallel-writings  2/2\n  BCL 1.1  Letters\n  CC  Conflict\n")
+}
+
+// ParallelsAreCountedPastTheLimit: a study shows some of them and counts all.
+test ParallelsAreCountedPastTheLimit {
+	let mut passages = []writings.Passage{}
+	for _ in 0..30 { passages = passages.Append(passage("DA", "Ages", "Ellen Gould White", None)) }
+	let text = said(shelf{..bare, passages: passages}, 16)
+	assert strings.Contains(text, "## parallel-writings  25/30\n")
+	assert strings.Count(text, "  DA  Ages\n") == 25
+}
+
+// AMalformedRowIsNamed, and no list is made without it.
+test AMalformedRowIsNamed {
+	let nought Option[int] = Some[int]{Value: 0}
+	assert said(shelf{..bare, references: []Reference{place(nought, None)}}, 16) == "malformed bible row in verse.crossRefs: Revelation 12:0 — Expected a value greater than 0\n  at [\"verse\"][\"value\"]\n"
+	assert said(shelf{..bare, notes: []Note{Note{Index: -1, Kind: "greek", Phrase: "", Text: ""}}}, 16) == "malformed bible row in verse.marginNotes: note -1 — Expected a value greater than or equal to 0\n  at [\"index\"]\n"
+	assert said(shelf{..bare, passages: []writings.Passage{passage("DA", "", "Ellen Gould White", None)}}, 16) == "malformed writings row in verse.parallelWritings: DA (no refcode) — Expected a value with a length of at least 1\n  at [\"bookTitle\"]\n"
+}
+
+// ANumberHasNoZeroBeforeIt: it is read in either case, and nothing else is one.
+test ANumberHasNoZeroBeforeIt {
+	assert NumberOf("h8548") == (Some[string]{Value: "H8548"})
+	assert NumberOf("G10") == (Some[string]{Value: "G10"})
+	for text in []string{"", "H", "H0", "G0026", "H1234a", "X1", " H1", "26"} { assert NumberOf(text) == None }
+}
+
+// OccurrencesAreCountedPastTheLimit: a study shows up to its limit of verses.
+law OccurrencesAreCountedPastTheLimit(size uint8, over uint8) {
+	let mut hits = []concordance.Hit{}
+	for _ in 0..int(size) { hits = hits.Append(concordance.Hit{Book: 1, BookName: "Genesis", Chapter: 1, Verse: 1, Text: "", Word: ""}) }
+	let limit = int(over) + 1
+	let s = shelf{..bare, hits: hits}
+	with context { concordance.Lexicon: s, Apparatus: s } {
+		let found = OnStrongs("H1", limit) catch {
+		case bible.Unavailable, Malformed:
+			return false
+		}
+		found.Total == 104 && len(found.Hits) == (if int(size) < limit { int(size) } else { limit })
+	}
+}

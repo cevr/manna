@@ -1,0 +1,28 @@
+import manna/bible
+import manna/bible/concordance
+
+// Strongs is a study of a word of Strong's dictionary. Entry is None when the
+// dictionary has none for the number: the verses can answer all the same. Total
+// is how many verses hold it, and Hits the first Limit of them.
+type Strongs { Number string, Entry Option[concordance.Entry], Hits []concordance.Hit, Total int, Limit int }
+
+// StrongsLimit is how many verses a study shows when none is asked for.
+let StrongsLimit = 50
+
+// OnStrongs is the study of a number that NumberOf gave, with up to limit
+// verses, which is 1 or more.
+func OnStrongs(number string, limit int) Strongs fails bible.Unavailable | Malformed needs concordance.Lexicon | Apparatus {
+	let entry = try concordance.Lexicon.Numbered(number)
+	let hits = try concordance.Lexicon.Hits(number)
+	let total = try Apparatus.Occurrences(number)
+	let shown = hits[0:if len(hits) < limit { len(hits) } else { limit }]
+	for each in shown { try soundHit(each) }
+	Strongs{Number: number, Entry: entry, Hits: shown, Total: total, Limit: limit}
+}
+
+func soundHit(each concordance.Hit) fails Malformed {
+	let row = each.BookName + " \(each.Chapter):\(each.Verse)"
+	if each.Book < 1 || each.Book > 66 { return Malformed{Source: "bible", Operation: "strongs.occurrences", Row: row, Reason: "Expected a value between 1 and 66" + under("book")} }
+	try aboveZero(each.Chapter, "strongs.occurrences", row, under("chapter"))
+	try aboveZero(each.Verse, "strongs.occurrences", row, under("verse"))
+}

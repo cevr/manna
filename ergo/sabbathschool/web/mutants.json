@@ -1,0 +1,60 @@
+{
+  "mutants": [
+    {
+      "name": "a-cut-body-is-kept",
+      "file": "web.ergo",
+      "from": "if ran.Status != 0 && status != \"000\" { return",
+      "to": "if ran.Status == 1 { return",
+      "killers": ["BodyOfIsAWholeAnswer"]
+    },
+    {
+      "name": "a-redirect-is-an-answer",
+      "file": "web.ergo",
+      "from": "if !strings.HasPrefix(status, \"2\") {",
+      "to": "if !strings.HasPrefix(status, \"2\") && status != \"302\" {",
+      "killers": ["BodyOfIsAWholeAnswer"]
+    },
+    {
+      "name": "curl-reads-patterns-in-an-address",
+      "file": "web.ergo",
+      "from": "\"--globoff\", ",
+      "to": "",
+      "killers": ["AnAddressIsOneArgument"]
+    },
+    {
+      "name": "a-proxy-by-its-large-name-is-lost",
+      "file": "web.ergo",
+      "from": "run.WithEnv(\"http_proxy\", proxy.Value)",
+      "to": "run.WithEnv(\"HTTP_PROXY\", proxy.Value)",
+      "killers": ["CurlReadsTheProxy"]
+    },
+    {
+      "name": "a-cut-gzip-is-whole",
+      "file": "coded.ergo",
+      "from": "if end+8 > len(bytes) || number(bytes, end) != crc32.ChecksumBytes(read.Data) || number(bytes, end+4) != uint32(len(read.Data)) { return Broken{Coding: \"gzip\"} }",
+      "to": "if end+8 > len(bytes) { return read.Data }\n\t\tif end+8 > len(bytes) || number(bytes, end) != crc32.ChecksumBytes(read.Data) || number(bytes, end+4) != uint32(len(read.Data)) { return Broken{Coding: \"gzip\"} }",
+      "killers": ["ACutBodyIsNotWhole"]
+    },
+    {
+      "name": "what-follows-a-gzip-is-refused",
+      "file": "coded.ergo",
+      "from": "at < len(bytes) && bytes[at] == byte(0x1F)",
+      "to": "at < len(bytes)",
+      "killers": ["ABodyIsDecodedAsBunDoes"]
+    },
+    {
+      "name": "bare-deflate-is-not-read",
+      "file": "coded.ergo",
+      "from": "if len(bytes) > 1 && bytes[0]&byte(15) == byte(8) && (int(bytes[0])*256+int(bytes[1]))%31 == 0 {",
+      "to": "if len(bytes) > 0 {",
+      "killers": ["ABodyIsDecodedAsBunDoes"]
+    },
+    {
+      "name": "a-body-is-kept-as-it-came",
+      "file": "web.ergo",
+      "from": "Decoded(ran.Stdout, codings)",
+      "to": "Decoded(ran.Stdout, codings[0:0])",
+      "killers": ["BodyOfIsAWholeAnswer"]
+    }
+  ]
+}

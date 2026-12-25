@@ -1,0 +1,313 @@
+import manna/tagsoup
+
+func tableToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text:
+		if tableStructure(b.currentName()) {
+			b.pending = ""
+			b.after = b.mode
+			b.mode = inTableText
+			b.tableTextToken(token)
+		} else {
+			b.fostered(token)
+		}
+	case tagsoup.Start as start:
+		b.tableStart(start)
+	case tagsoup.Finish as finish:
+		match finish.Name {
+		case "table":
+			if b.inScope("table", tableScope) {
+				b.popUntil([]string{"table"})
+				b.resetMode()
+			}
+		case "template":
+			b.templateFinish()
+		case "body", "col", "html":
+		case _:
+			if !tablePart(finish.Name) { b.fostered(token) }
+		}
+	case _:
+		b.bodyToken(token)
+	}
+}
+
+// fostered puts what a table cannot hold before it.
+func fostered(b mut builder, token tagsoup.Token) {
+	let was = b.fostering
+	b.fostering = true
+	b.bodyToken(token)
+	b.fostering = was
+}
+
+func tableStart(b mut builder, start tagsoup.Start) {
+	match start.Name {
+	case "td", "th", "tr":
+		b.clearTo([]string{"table", "template", "html"})
+		let _ = b.insertHTML("tbody", []tagsoup.Attr{})
+		b.mode = inTableBody
+		b.tableBodyToken(start)
+	case "style", "script", "template":
+		b.headStart(start)
+	case "col":
+		b.clearTo([]string{"table", "template", "html"})
+		let _ = b.insertHTML("colgroup", []tagsoup.Attr{})
+		b.mode = inColumnGroup
+		b.insertVoid("col", start.Attrs)
+	case "form":
+		if b.form < 0 && b.last("template") < 0 {
+			b.form = b.insertHTML("form", start.Attrs)
+			b.pop()
+		}
+	case "table":
+		if b.inScope("table", tableScope) {
+			b.popUntil([]string{"table"})
+			b.resetMode()
+			b.take(start)
+		}
+	case "tbody", "tfoot", "thead", "colgroup", "caption":
+		b.clearTo([]string{"table", "template", "html"})
+		if start.Name == "caption" { b.formatting = b.formatting.Append(marker) }
+		let _ = b.insertHTML(start.Name, start.Attrs)
+		b.mode = match start.Name {
+		case "caption":
+			inCaption
+		case "colgroup":
+			inColumnGroup
+		case _:
+			inTableBody
+		}
+	case "input":
+		if hidden(start) { b.insertVoid("input", start.Attrs) } else { b.fostered(start) }
+	case _:
+		b.fostered(start)
+	}
+}
+
+// tableTextToken gathers the text in a table: nothing but spaces stays in it.
+func tableTextToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Text as text:
+		b.pending = b.pending + withoutZeros(text.Text)
+	case _:
+		if afterSpace(b.pending) == "" { b.insertText(b.pending) } else { b.fostered(tagsoup.Text{Text: b.pending}) }
+		b.pending = ""
+		b.again(b.after, token)
+	}
+}
+
+// tableChild tells whether a start tag is of a part of a table.
+func tableChild(name string) bool { tablePart(name) || name == "col" }
+
+func captionToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		if tableChild(start.Name) {
+			if b.closeCaption() { b.tableToken(token) }
+			return
+		}
+	case tagsoup.Finish as finish:
+		if finish.Name == "caption" || finish.Name == "table" {
+			if b.closeCaption() && finish.Name == "table" { b.tableToken(token) }
+			return
+		}
+		if tableChild(finish.Name) || finish.Name == "body" || finish.Name == "html" { return }
+	case _:
+	}
+	b.bodyToken(token)
+}
+
+func closeCaption(b mut builder) bool {
+	if !b.inScope("caption", tableScope) { return false }
+	b.closeImplied()
+	b.popUntil([]string{"caption"})
+	b.clearFormatting()
+	b.mode = inTable
+	true
+}
+
+func columnGroupToken(b mut builder, token tagsoup.Token) {
+	let mut left = token
+	match token {
+	case tagsoup.Text as text:
+		let rest = afterSpace(text.Text)
+		b.insertText(beforeRest(text.Text, rest))
+		if rest == "" { return }
+		left = tagsoup.Text{Text: rest}
+	case tagsoup.Start as start:
+		match start.Name {
+		case "html":
+			b.bodyStart(start)
+			return
+		case "col":
+			b.insertVoid("col", start.Attrs)
+			return
+		case "template":
+			b.headStart(start)
+			return
+		case _:
+		}
+	case tagsoup.Finish as finish:
+		match finish.Name {
+		case "col":
+			return
+		case "template":
+			b.templateFinish()
+			return
+		case "colgroup":
+			if b.currentName() == "colgroup" {
+				b.pop()
+				b.mode = inTable
+			}
+			return
+		case _:
+		}
+	case _:
+		b.bodyToken(token)
+		return
+	}
+	if b.currentName() == "colgroup" {
+		b.pop()
+		b.again(inTable, left)
+	} else {
+		match left {
+		case tagsoup.Text as text:
+			b.insertText(spacesOf(text.Text))
+		case _:
+		}
+	}
+}
+
+let bodies = []string{"tbody", "tfoot", "thead"}
+
+func tableBodyToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		match start.Name {
+		case "tr":
+			b.clearToBody()
+			let _ = b.insertHTML("tr", start.Attrs)
+			b.mode = inRow
+			return
+		case "td", "th":
+			b.clearToBody()
+			let _ = b.insertHTML("tr", []tagsoup.Attr{})
+			b.mode = inRow
+			b.rowToken(token)
+			return
+		case _:
+			if tableChild(start.Name) {
+				if b.anyInScope(bodies, tableScope) { b.closeBody(token) }
+				return
+			}
+		}
+	case tagsoup.Finish as finish:
+		match finish.Name {
+		case "tbody", "tfoot", "thead":
+			if b.inScope(finish.Name, tableScope) {
+				b.clearToBody()
+				b.pop()
+				b.mode = inTable
+			}
+			return
+		case "table":
+			if b.anyInScope(bodies, tableScope) { b.closeBody(token) }
+			return
+		case _:
+		}
+	case _:
+	}
+	b.tableToken(token)
+}
+
+func clearToBody(b mut builder) { b.clearTo([]string{"tbody", "tfoot", "thead", "template", "html"}) }
+
+func closeBody(b mut builder, token tagsoup.Token) {
+	b.clearToBody()
+	b.pop()
+	b.mode = inTable
+	b.tableToken(token)
+}
+
+func rowToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		if start.Name == "td" || start.Name == "th" {
+			b.clearTo([]string{"tr", "template", "html"})
+			let _ = b.insertHTML(start.Name, start.Attrs)
+			b.mode = inCell
+			b.formatting = b.formatting.Append(marker)
+			return
+		}
+		if tableChild(start.Name) {
+			if b.closeRow() { b.tableBodyToken(token) }
+			return
+		}
+	case tagsoup.Finish as finish:
+		match finish.Name {
+		case "tr":
+			let _ = b.closeRow()
+			return
+		case "table":
+			if b.closeRow() { b.tableBodyToken(token) }
+			return
+		case "tbody", "tfoot", "thead":
+			if b.inScope(finish.Name, tableScope) || b.inScope("tr", tableScope) {
+				b.leaveRow()
+				b.tableBodyToken(token)
+			}
+			return
+		case _:
+		}
+	case _:
+	}
+	b.tableToken(token)
+}
+
+func closeRow(b mut builder) bool {
+	if !b.inScope("tr", tableScope) { return false }
+	b.leaveRow()
+	true
+}
+
+func leaveRow(b mut builder) {
+	b.clearTo([]string{"tr", "template", "html"})
+	b.pop()
+	b.mode = inTableBody
+}
+
+func cellToken(b mut builder, token tagsoup.Token) {
+	match token {
+	case tagsoup.Start as start:
+		if tableChild(start.Name) {
+			if b.anyInScope([]string{"td", "th"}, tableScope) {
+				b.closeCell([]string{"td", "th"})
+				b.rowToken(token)
+			}
+			return
+		}
+	case tagsoup.Finish as finish:
+		match finish.Name {
+		case "td", "th":
+			if b.inScope(finish.Name, tableScope) { b.closeCell([]string{finish.Name}) }
+			return
+		case "table", "tbody", "tfoot", "thead", "tr":
+			if b.inScope(finish.Name, tableScope) {
+				b.closeCell([]string{"td", "th"})
+				b.rowToken(token)
+			}
+			return
+		case "body", "caption", "col", "colgroup", "html":
+			return
+		case _:
+		}
+	case _:
+	}
+	b.bodyToken(token)
+}
+
+func closeCell(b mut builder, names []string) {
+	b.closeImplied()
+	b.popUntil(names)
+	b.clearFormatting()
+	b.mode = inRow
+}

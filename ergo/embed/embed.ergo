@@ -1,0 +1,126 @@
+// Package embed turns a text into the int8 row manna's vector indexes hold,
+// as the TypeScript embedders do: the prompt of its side, the model's tokens,
+// the model's sentence vector, the stored geometry.
+
+// Model is EmbeddingGemma, or a stand-in for it.
+type Model {
+	// Sentences is the sentence_embedding of each token row, in order: the
+	// model's own trained pooling, not a mean of its hidden states.
+	Sentences(batch Batch) [][]float32 fails Unavailable,
+
+	// SentencesAnswersEveryRow: a batch of n rows has n vectors.
+	law SentencesAnswersEveryRow(rows []uint8) {
+		let mut ids = [][]int{}
+		for length in rows { ids = ids.Append([]int{2, 100 + int(length), 1}) }
+		if len(ids) == 0 { return true }
+		let found = Sentences(BatchOf(ids)) catch {
+		case Unavailable:
+			return true
+		}
+		len(found) == len(ids)
+	},
+}
+
+// Unavailable is the failure of a model that did not load or run; Reason is
+// the provider's text.
+type Unavailable { Reason string }
+
+// Batch is token rows made one length: shorter rows are padded on the right,
+// and Mask is 0 there. Ids and Mask hold row after row.
+type Batch { Rows int, Ids []int64, Mask []int64 }
+
+// padId is the id of <pad>.
+let padId = int64(0)
+
+// BatchOf is rows as one batch.
+func BatchOf(rows [][]int) Batch {
+	let mut length = 0
+	for row in rows { if len(row) > length { length = len(row) } }
+	let mut ids = []int64{}
+	let mut mask = []int64{}
+	for row in rows {
+		for at in 0..length {
+			ids = ids.Append(if at < len(row) { int64(row[at]) } else { padId })
+			mask = mask.Append(if at < len(row) { int64(1) } else { int64(0) })
+		}
+	}
+	Batch{Rows: len(rows), Ids: ids, Mask: mask}
+}
+
+// BatchPadsOnTheRight: each row reads back as the ids its mask keeps, and all
+// rows are as long as the longest.
+law BatchPadsOnTheRight(drawn [][]uint8) {
+	let mut rows = [][]int{}
+	for each in drawn {
+		let mut row = []int{}
+		for id in each { row = row.Append(int(id)) }
+		rows = rows.Append(row)
+	}
+	let batch = BatchOf(rows)
+	if len(rows) == 0 { return len(batch.Ids) == 0 }
+	let length = len(batch.Ids) / len(rows)
+	for r in 0..len(rows) {
+		for at in 0..length {
+			let id = batch.Ids[r*length+at]
+			let kept = batch.Mask[r*length+at] == int64(1)
+			if kept != (at < len(rows[r])) { return false }
+			if kept && id != int64(rows[r][at]) { return false }
+			if !kept && id != padId { return false }
+		}
+	}
+	true
+}
+
+// Side is which half of a search a text is on. The model was trained with a
+// prompt for each.
+type Side = Query{} | Document{}
+
+// Space is one of manna's two stored geometries.
+type Space =
+	|
+	// Search is egw search's: the model's whole window.
+	Search{}
+	|
+	// Find is find's and ties': 512 tokens, and the vector made a unit at its
+	// full width before it is cut.
+	Find{}
+
+// Prompted is text with the prompt of its side.
+func Prompted(side Side, text string) string {
+	match side {
+	case Query:
+		"task: search result | query: " + text
+	case Document:
+		"title: none | text: " + text
+	}
+}
+
+// Window is how many tokens of a text the space reads.
+func Window(space Space) int {
+	match space {
+	case Search:
+		2048
+	case Find:
+		512
+	}
+}
+
+// Tokens is what the model reads for a text.
+func Tokens(t Tokenizer, space Space, side Side, text string) []int { t.Encode(Prompted(side, text), Window(space)) }
+
+// Stored is a sentence vector as the space keeps it.
+func Stored(space Space, sentence []float32) []int8 fails Unusable {
+	match space {
+	case Search:
+		try Row(sentence)
+	case Find:
+		try Row(Unit(sentence))
+	}
+}
+
+// Embed is a text as the space keeps it.
+func Embed(t Tokenizer, space Space, side Side, text string) []int8 fails Unavailable | Unusable needs Model {
+	let sentences = try Model.Sentences(BatchOf([][]int{Tokens(t, space, side, text)}))
+	if len(sentences) != 1 { return Unavailable{Reason: "the model did not answer the one text"} }
+	try Stored(space, sentences[0])
+}

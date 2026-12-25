@@ -1,0 +1,87 @@
+// manna-embed embeds texts with EmbeddingGemma in this process:
+//
+//	manna-embed <onnxruntime library> <model folder>
+//
+// It reads one {"space":"search"|"find","role":"query"|"document","text":…} a
+// line on standard input and answers each with {"ids":[…],"row":"<base64>"}:
+// the tokens the model read and the int8 row an index holds.
+
+import base64
+import fs
+import io
+import json
+import manna/embed
+import manna/embed/gemma
+import os
+import strings
+
+type request { Space string "space", Role string "role", Text string "text" }
+
+type answer { Ids []int "ids", Row string "row" }
+
+// threads is find's: more gain a single text little and heat the machine.
+let threads = 4
+
+func main() fails os.Exit needs os.Ambient | go.Foreign {
+	let args = os.NewHost().Args()
+	if len(args) != 2 { return os.Exit{Code: 2, Message: "usage: manna-embed <onnxruntime library> <model folder>"} }
+	let input = io.NewStdin().ReadAll() catch {
+	case io.ReadFailed:
+		return stop("standard input does not read")
+	}
+	let text = fs.NewHost().ReadFile(args[1] + "/tokenizer.json") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return stop("the model is not in " + args[1])
+	}
+	let tokenizer = embed.ParseTokenizer(text) catch {
+	case embed.Malformed as e:
+		return stop("tokenizer.json: " + e.Reason)
+	}
+	let model = gemma.Load(args[0], args[1], threads) catch {
+	case embed.Unavailable as e:
+		return stop(e.Reason)
+	}
+	for line in strings.Lines(input) {
+		io.NewHost().Println(try answered(tokenizer, model, line))
+	}
+	model.Shutdown()
+}
+
+func answered(tokenizer embed.Tokenizer, model gemma.Model, line string) string fails os.Exit needs go.Foreign {
+	let asked = json.Decode[request](json.Codec[request]{MaxBytes: 0, MaxDepth: 0}, line) catch {
+	case _:
+		return stop("a line of standard input is no request")
+	}
+	let space embed.Space = match asked.Space {
+	case "search":
+		embed.Search
+	case "find":
+		embed.Find
+	case _:
+		return stop("no space " + asked.Space)
+	}
+	let side embed.Side = match asked.Role {
+	case "query":
+		embed.Query
+	case "document":
+		embed.Document
+	case _:
+		return stop("no role " + asked.Role)
+	}
+	let row = with context { embed.Model: model } {
+		embed.Embed(tokenizer, space, side, asked.Text) catch {
+		case embed.Unavailable as e:
+			return stop(e.Reason)
+		case embed.Unusable as e:
+			return stop(e.Reason)
+		}
+	}
+	let mut bytes = []byte{}
+	for value in row { bytes = bytes.Append(byte((int(value) + 256) % 256)) }
+	json.Encode(json.Codec[answer]{MaxBytes: 0, MaxDepth: 0}, answer{
+		Ids: tokenizer.Tokens(space, side, asked.Text),
+		Row: base64.Encode(base64.StdEncoding, strings.FromBytes(bytes)),
+	})
+}
+
+func stop(reason string) os.Exit { os.Exit{Code: 1, Message: "manna-embed: " + reason} }

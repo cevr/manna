@@ -1,0 +1,156 @@
+import manna/javascript
+import strings
+
+func blank(c byte) bool { c == ' ' || c == '\t' }
+
+func lineEnd(c byte) bool { c == '\n' || c == '\r' }
+
+func blankOrLineEnd(c byte) bool { blank(c) || lineEnd(c) }
+
+func whiteSpace(c byte) bool { blankOrLineEnd(c) || c == 12 || c == 11 }
+
+func digit(c byte) bool { c >= '0' && c <= '9' }
+
+func letter(c byte) bool { c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' }
+
+func letterOrDigit(c byte) bool { letter(c) || digit(c) }
+
+func punctuation(c byte) bool { c >= '!' && c <= '/' || c >= ':' && c <= '@' || c >= '[' && c <= '`' || c >= '{' && c <= '~' }
+
+// byteAt is the byte of text at a place, or zero past its end.
+func byteAt(text string, at int) byte { if at < len(text) { text[at] } else { byte(0) } }
+
+func escaped(text string, at int) bool { text[at] == '\\' && at+1 < len(text) && punctuation(text[at+1]) }
+
+func lower(c byte) byte { if c >= 'A' && c <= 'Z' { c + 32 } else { c } }
+
+func sameWord(text string, word string) bool {
+	if len(text) != len(word) { return false }
+	for i in 0..len(word) {
+		if lower(text[i]) != word[i] { return false }
+	}
+	true
+}
+
+func pastBlanks(text string, from int) int {
+	let mut at = from
+	for at < len(text) && blank(text[at]) { at += 1 }
+	at
+}
+
+func pastSpace(text string, from int) int {
+	let mut at = from
+	for at < len(text) && blankOrLineEnd(text[at]) { at += 1 }
+	at
+}
+
+func past(text string, from int, c byte) int {
+	let mut at = from
+	for at < len(text) && text[at] == c { at += 1 }
+	at
+}
+
+func withoutBlanks(text string, beg int, end int) int {
+	let mut at = end
+	for at > beg && blank(text[at-1]) { at -= 1 }
+	at
+}
+
+// neighbour is what a run of markers touches.
+type neighbour = space{} | mark{} | other{}
+
+func neighbourOf(r rune) neighbour {
+	if r < 128 {
+		return if whiteSpace(byte(r)) { space } else if punctuation(byte(r)) { mark } else { other }
+	}
+	if r == '\u00A0' || r == '\u1680' || r >= '\u2000' && r <= '\u200A' || r == '\u202F' || r == '\u205F' || r == '\u3000' { return space }
+	let mut low = 0
+	let mut high = len(markRanges) / 2
+	for low < high {
+		let middle = (low + high) / 2
+		if markRanges[2*middle+1] < int(r) { low = middle + 1 } else { high = middle }
+	}
+	if low < len(markRanges)/2 && markRanges[2*low] <= int(r) { mark } else { other }
+}
+
+// folded is text as labels are compared: without case, and with each run of
+// white space as one space.
+func folded(text string) string {
+	let mut out = strings.NewBuilder()
+	let mut waiting = false
+	let mut empty = true
+	for r in text {
+		if r < 128 && blankOrLineEnd(byte(r)) {
+			waiting = !empty
+			continue
+		}
+		if waiting { out.WriteString(" ") }
+		waiting = false
+		empty = false
+		out.WriteString(foldedRune(r))
+	}
+	out.String()
+}
+
+func foldedRune(r rune) string {
+	if r < 128 { return strings.ToLower(javascript.OfRune(r)) }
+	let mut low = 0
+	let mut high = len(foldRunes)
+	for low < high {
+		let middle = (low + high) / 2
+		if foldRunes[middle] < int(r) { low = middle + 1 } else { high = middle }
+	}
+	if low < len(foldRunes) && foldRunes[low] == int(r) { foldTexts[low] } else { javascript.OfRune(r) }
+}
+
+// entityEnd is where the entity that starts at a place ends, or -1.
+func entityEnd(text string, from int) int {
+	if from+2 >= len(text) { return -1 }
+	let mut at = from + 1
+	if text[at] == '#' {
+		at += 1
+		let hexadecimal = text[at] == 'x' || text[at] == 'X'
+		if hexadecimal { at += 1 }
+		let digits = at
+		let most = if hexadecimal { 6 } else { 7 }
+		for at < len(text) && at-digits < most && (digit(text[at]) || hexadecimal && lower(text[at]) >= 'a' && lower(text[at]) <= 'f') { at += 1 }
+		return if at > digits && byteAt(text, at) == ';' { at + 1 } else { -1 }
+	}
+	if !letter(text[at]) { return -1 }
+	for at < len(text) && letterOrDigit(text[at]) && at-from < 48 { at += 1 }
+	if byteAt(text, at) == ';' && entityIndex(text[from+1:at]) >= 0 { at + 1 } else { -1 }
+}
+
+func entityIndex(name string) int {
+	let mut low = 0
+	let mut high = len(entityNames)
+	for low < high {
+		let middle = (low + high) / 2
+		if entityNames[middle] < name { low = middle + 1 } else { high = middle }
+	}
+	if low < len(entityNames) && entityNames[low] == name { low } else { -1 }
+}
+
+// entityText is the text of an entity that entityEnd found.
+func entityText(entity string) string {
+	if entity[1] != '#' { return entityTexts[entityIndex(entity[1:len(entity)-1])] }
+	let hexadecimal = lower(entity[2]) == 'x'
+	let mut code = 0
+	for i in (if hexadecimal { 3 } else { 2 })..len(entity)-1 {
+		let c = lower(entity[i])
+		code = code*(if hexadecimal { 16 } else { 10 }) + (if digit(c) { int(c - '0') } else { int(c-'a') + 10 })
+	}
+	if code == 0 || code > 0x10FFFF || code >= 0xD800 && code <= 0xDFFF { "\uFFFD" } else { javascript.OfRune(rune(code)) }
+}
+
+func runeBefore(text string, at int) rune {
+	let mut start = at - 1
+	for start > 0 && text[start]&0xC0 == 0x80 { start -= 1 }
+	runeAt(text, start)
+}
+
+func runeAt(text string, at int) rune {
+	let end = if at+4 < len(text) { at + 4 } else { len(text) }
+	for r in text[at:end] { return r }
+	'\uFFFD'
+}

@@ -1,0 +1,107 @@
+// Package store reads a SQLite file: the Bible, the hymnal, Webster's
+// dictionary, the topics and the writings are one each. It alone names the
+// driver, modules/sqlite/sqlite (the Go route's), so the native binding,
+// modules/sqlite/native/sqlite, takes its place here (GAPS.md).
+
+import github.com/cevr/ergo/modules/sqlite/sqlite
+import sql
+import strings
+
+// Store is an open file.
+type Store { db sql.DB }
+
+// Unavailable is a store that cannot be opened or read.
+type Unavailable { Reason string }
+
+// Open opens the file at path, an absolute one, for reading only: SQLite
+// takes no lock on it and writes nothing beside it. The process holds it to
+// its end.
+func Open(path string) Store fails Unavailable needs go.Foreign { try open(path, "&immutable=1") }
+
+// OpenLogged opens a file that this process alone has, with the log of last
+// writes beside it (`-wal`), which Open passes over. SQLite makes a file there.
+func OpenLogged(path string) Store fails Unavailable needs go.Foreign { try open(path, "") }
+
+func open(path string, how string) Store fails Unavailable needs go.Foreign {
+	let options = sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: ""}
+	let db = sqlite.OpenWith("file:"+escaped(path)+"?mode=ro"+how, options) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	Store{db: db}
+}
+
+// Make makes the file at path, an absolute one, by a script, and closes it.
+func Make(path string, script string) fails Unavailable needs go.Foreign {
+	let db = sqlite.OpenWith("file:"+escaped(path), sqlite.DefaultOptions()) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	db.Exec(script, []sql.Value{}) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	db.CloseQuietly()
+}
+
+// escaped is path as the path of a URI.
+func escaped(path string) string {
+	strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(path, "%", "%25"), "?", "%3f"), "#", "%23")
+}
+
+// Query is the rows a statement gives.
+func Query(s Store, statement string, args []sql.Value) []sql.Row fails Unavailable {
+	s.db.Query(statement, args) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+}
+
+func unavailable(e sql.Failure) Unavailable {
+	let reason = match e {
+	case sql.Unique as f:
+		f.Constraint
+	case sql.NoRows as f:
+		f.Statement
+	case sql.Serialization as f:
+		f.Message
+	case sql.Deadlock as f:
+		f.Message
+	case sql.Timeout as f:
+		f.Message
+	case sql.Closed as f:
+		f.Message
+	case sql.Other as f:
+		f.Message
+	}
+	Unavailable{Reason: reason}
+}
+
+// Integer, Text and Optional are a row's column as the schema declares it. A
+// NULL is no text, or the empty one where a text must be.
+func Integer(row sql.Row, at int) int {
+	match row.Values[at] {
+	case sql.Int as n:
+		int(n.N)
+	case _:
+		0
+	}
+}
+
+func Text(row sql.Row, at int) string {
+	match Optional(row, at) {
+	case Some as t:
+		t.Value
+	case None:
+		""
+	}
+}
+
+func Optional(row sql.Row, at int) Option[string] {
+	match row.Values[at] {
+	case sql.Text as t:
+		Some[string]{Value: t.S}
+	case _:
+		None
+	}
+}

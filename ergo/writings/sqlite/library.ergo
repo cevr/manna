@@ -1,0 +1,196 @@
+// Package sqlite is the writings as a file, `~/.bible/egw-paragraphs.db`: the
+// writings.Library over SQLite.
+
+import filepath
+import fs
+import json
+import manna/egw
+import manna/store
+import manna/writings
+import os
+import sql
+
+// Library is an open store of the writings, which others may be writing to.
+type Library { file store.Store } implements writings.Library
+
+// layout is the schema this build reads, by the number the store holds.
+let layout = 3
+
+let schema = embedded[string]("schema.sql")
+
+// Open opens the store at path, an absolute one, and makes an empty one where
+// there is none: the commands that read the store beside the Bible need the
+// file. An install leaves its last writes in a log beside the file while
+// another program has it open.
+func Open(path string) Library fails writings.Unavailable needs os.Ambient | go.Foreign {
+	let size = try sizeOf(path)
+	if size.GetOr(0) == 0 { try make(path) }
+	let logged = match try sizeOf(path + "-wal") {
+	case Some:
+		true
+	case None:
+		false
+	}
+	let file = opened(path, logged) catch {
+	case store.Unavailable as e:
+		return writings.Unavailable{Reason: e.Reason}
+	}
+	let library = Library{file: file}
+	for row in try library.query("SELECT version FROM schema_versions WHERE name = 'egw_paragraphs'", []sql.Value{}) {
+		let version = store.Integer(row, 0)
+		if version != layout { return writings.Unavailable{Reason: "its layout is \(version), and this manna reads \(layout)"} }
+	}
+	library
+}
+
+// make makes the file in a folder of its own beside path and moves it there
+// whole, so that no other process opens half a store.
+func make(path string) fails writings.Unavailable needs os.Ambient | go.Foreign {
+	let files = fs.NewHost()
+	let parent = filepath.Dir(path)
+	files.MkdirAll(parent) catch {
+	case fs.Denied, fs.Failed:
+		return writings.Unavailable{Reason: "its folder cannot be made: " + parent}
+	}
+	with context { fs.Writes: files } {
+		let folder = fs.MkdirTemp(parent, "manna-writings-") catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+			return writings.Unavailable{Reason: "its folder takes no file: " + parent}
+		}
+		moved(files, folder, path) catch {
+		case writings.Unavailable as e:
+			removed(files, folder)
+			return e
+		}
+		removed(files, folder)
+	}
+}
+
+func moved(files fs.Host, folder string, path string) fails writings.Unavailable needs os.Ambient | go.Foreign {
+	let made = filepath.Join([]string{folder, "new.db"})
+	store.Make(made, schema) catch {
+	case store.Unavailable as e:
+		return writings.Unavailable{Reason: e.Reason}
+	}
+	let size = try sizeOf(path)
+	if size.GetOr(0) == 0 {
+		files.Rename(made, path) catch {
+		case fs.NotFound, fs.Denied, fs.Failed, fs.CrossDevice:
+			return writings.Unavailable{Reason: "it cannot be made: " + path}
+		}
+	}
+}
+
+func removed(files fs.Host, folder string) {
+	for name in []string{"new.db", "new.db-wal", "new.db-shm", ""} {
+		files.Remove(filepath.Join([]string{folder, name})) catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+		}
+	}
+}
+
+func opened(path string, logged bool) store.Store fails store.Unavailable needs go.Foreign { if logged { try store.OpenLogged(path) } else { try store.Open(path) } }
+
+// sizeOf is the bytes of a file, None when there is none.
+func sizeOf(path string) Option[int] fails writings.Unavailable needs os.Ambient {
+	let stat = fs.NewHost().Stat(path) catch {
+	case fs.NotFound:
+		return None
+	case fs.Denied, fs.Failed:
+		return writings.Unavailable{Reason: "it cannot be read: " + path}
+	}
+	Some[int]{Value: int(stat.Size)}
+}
+
+func query(l Library, statement string, args []sql.Value) []sql.Row fails writings.Unavailable {
+	l.file.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return writings.Unavailable{Reason: e.Reason}
+	}
+}
+
+let publicationColumns = "b.book_id, b.book_code, b.book_title, b.book_author, b.paragraph_count"
+
+func Catalog(l Library) []writings.Publication fails writings.Unavailable { publications(try l.query("SELECT "+publicationColumns+" FROM books AS b ORDER BY b.book_author, b.book_title", []sql.Value{})) }
+
+func Coded(l Library, code string) []writings.Publication fails writings.Unavailable {
+	publications(try l.query("SELECT "+publicationColumns+" FROM books AS b WHERE b.book_code = ? COLLATE NOCASE ORDER BY b.book_id", []sql.Value{sql.Text{S: code}}))
+}
+
+func publications(rows []sql.Row) []writings.Publication {
+	let mut out = []writings.Publication{}
+	for row in rows { out = out.Append(publication(row, 0)) }
+	out
+}
+
+// publication is a publication whose columns start at from.
+func publication(row sql.Row, from int) writings.Publication {
+	writings.Publication{ID: store.Integer(row, from), Code: store.Text(row, from+1), Title: store.Text(row, from+2), Author: store.Text(row, from+3), Paragraphs: store.Integer(row, from+4)}
+}
+
+let paragraphColumns = "p.para_id, p.puborder, COALESCE(p.refcode_short, p.refcode_long), p.page_number, p.element_type, p.nodes_json"
+
+// keyed is a reference code as the store's index idx_paragraphs_refcode_key
+// holds it. SQLite uses that index only for this very expression.
+let keyed = "lower(replace(p.refcode_short, '  ', ' '))"
+
+// Citing asks for the key itself and for every code that starts with it and
+// "." or ", ": those between it and it with Unicode's last character after.
+func Citing(l Library, key string) []writings.Passage fails writings.Unavailable {
+	if key == "" { return []writings.Passage{} }
+	passages(try l.query(
+		"SELECT "+paragraphColumns+", "+publicationColumns+" FROM paragraphs AS p LEFT JOIN books AS b ON b.book_id = p.book_id WHERE "+keyed+" = ? OR ("+keyed+" >= ? AND "+keyed+" < ?) OR ("+keyed+" >= ? AND "+keyed+" < ?) ORDER BY p.book_id, p.puborder",
+		[]sql.Value{sql.Text{S: key}, sql.Text{S: key + "."}, sql.Text{S: key + ".\U0010ffff"}, sql.Text{S: key + ", "}, sql.Text{S: key + ", \U0010ffff"}},
+	))
+}
+
+func Between(l Library, publication int, start int, end int) []writings.Paragraph fails writings.Unavailable {
+	paragraphs(try l.query(
+		"SELECT "+paragraphColumns+" FROM paragraphs AS p WHERE p.book_id = ? AND p.page_number >= ? AND p.page_number <= ? ORDER BY p.page_number, p.puborder",
+		[]sql.Value{sql.Int{N: int64(publication)}, sql.Int{N: int64(start)}, sql.Int{N: int64(end)}},
+	))
+}
+
+func Headings(l Library, publication int) []writings.Paragraph fails writings.Unavailable {
+	paragraphs(try l.query("SELECT "+paragraphColumns+" FROM paragraphs AS p WHERE p.book_id = ? AND p.is_chapter_heading = 1 ORDER BY p.puborder", []sql.Value{sql.Int{N: int64(publication)}}))
+}
+
+func On(l Library, book int, chapter int, verse int) []writings.Passage fails writings.Unavailable {
+	passages(try l.query(
+		"SELECT "+paragraphColumns+", "+publicationColumns+" FROM paragraphs AS p JOIN paragraph_bible_refs AS r ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code JOIN books AS b ON p.book_id = b.book_id WHERE r.bible_book = ? AND r.bible_chapter = ? AND r.bible_verse = ? ORDER BY b.book_code, p.puborder",
+		[]sql.Value{sql.Int{N: int64(book)}, sql.Int{N: int64(chapter)}, sql.Int{N: int64(verse)}},
+	))
+}
+
+func paragraphs(rows []sql.Row) []writings.Paragraph fails writings.Unavailable {
+	let mut out = []writings.Paragraph{}
+	for row in rows { out = out.Append(try paragraph(row)) }
+	out
+}
+
+func passages(rows []sql.Row) []writings.Passage fails writings.Unavailable {
+	let mut out = []writings.Passage{}
+	for row in rows { out = out.Append(writings.Passage{Publication: publication(row, 6), Paragraph: try paragraph(row)}) }
+	out
+}
+
+func paragraph(row sql.Row) writings.Paragraph fails writings.Unavailable {
+	let id = store.Text(row, 0)
+	let nodes = json.Decode(json.Codec[[]egw.Node]{MaxBytes: 0, MaxDepth: 0}, store.Text(row, 5)) catch {
+	case _:
+		return writings.Unavailable{Reason: "the text of paragraph " + id + " does not read"}
+	}
+	writings.Paragraph{
+		ID:      id,
+		Order:   store.Integer(row, 1),
+		Refcode: store.Optional(row, 2),
+		Page:    match row.Values[3] {
+		case sql.Int as page:
+			Some[int]{Value: int(page.N)}
+		case _:
+			None
+		},
+		Element: store.Text(row, 4),
+		Nodes:   nodes,
+	}
+}

@@ -1,0 +1,89 @@
+import manna/hymnal
+import manna/topics
+import manna/webster
+
+let dictionary = Dictionary{Entries: []webster.Entry{
+	webster.Entry{ID: 1, Headword: "Love", Definition: "to love is to delight in"},
+	webster.Entry{ID: 2, Headword: "Hath", Definition: "has"},
+	webster.Entry{ID: 3, Headword: "Have", Definition: "to hold"},
+	webster.Entry{ID: 4, Headword: "Run", Definition: "to move on foot"},
+	webster.Entry{ID: 5, Headword: "Close", Definition: "to shut"},
+	webster.Entry{ID: 6, Headword: "Closest", Definition: "nearest"},
+}}
+
+func found(word string) webster.Lookup needs webster.Dictionary {
+	webster.Look(word) catch {
+	case webster.Unavailable:
+		return webster.Lookup{Query: "", Entries: []webster.Entry{}, Match: webster.Unfound, Key: ""}
+	}
+}
+
+test AWordAnswersByItselfThenItsForm {
+	with context { webster.Dictionary: dictionary } {
+		assert found(" LOVE ").Match == webster.Exact
+		assert found("runneth").Match == webster.Inflection && found("runneth").Key == "run"
+		assert found("closest").Match == webster.Alias && found("closest").Key == "close"
+		assert found("nazareth").Match == webster.Unfound && found("nazareth").Key == "nazareth"
+	}
+}
+
+test ASearchHasALimit {
+	with context { webster.Dictionary: dictionary } {
+		for limit in []int{0, 101, -1} { assert !searches(limit) }
+		assert searches(1) && searches(100)
+	}
+}
+
+func searches(limit int) bool needs webster.Dictionary {
+	let _ = webster.Search("to", limit) catch {
+	case webster.WrongLimit, webster.Unavailable:
+		return false
+	}
+	true
+}
+
+func hymn(id int, verses []hymnal.Verse) hymnal.Hymn { hymnal.Hymn{ID: id, Name: "Holy", Category: "Worship", CategoryID: 1, Verses: verses} }
+
+// OnlyAHymnLacksIndexes: the indexes print no reading, so a store without them
+// lacks nothing for one.
+test OnlyAHymnLacksIndexes {
+	with context { hymnal.Hymnal: Hymnal{Hymns: []hymnal.Hymn{hymn(695, []hymnal.Verse{}), hymn(696, []hymnal.Verse{})}} } {
+		assert held(695) == hymnal.Lacking{Absent: hymnal.IndexTables}
+		assert held(696) == hymnal.NotIndexed
+	}
+}
+
+func held(id int) hymnal.Held needs hymnal.Hymnal {
+	let answer = hymnal.Look(id) catch {
+	case hymnal.Unavailable:
+		return hymnal.NotIndexed
+	}
+	match answer {
+	case hymnal.Found as found:
+		found.Indexes
+	case hymnal.Missing:
+		hymnal.NotIndexed
+	}
+}
+
+test AQueryGoesBeforeALetter {
+	let all = Topics{All: []topics.Topic{topic("Aaron"), topic("Baal"), topic("Babel")}}
+	with context { topics.Catalog: all } {
+		assert namesOf("%", "ba_") == []string{"Baal", "Babel"}
+		assert namesOf("aar", "b") == []string{"Aaron"}
+		assert namesOf("", "") == []string{"Aaron", "Baal", "Babel"}
+	}
+}
+
+func topic(name string) topics.Topic { topics.Topic{ID: name, Name: name, AlternativeNames: []string{}, Sections: []topics.Section{}} }
+
+func namesOf(query string, letter string) []string needs topics.Catalog {
+	let mut names = []string{}
+	for each in topics.List(query, letter) catch {
+	case topics.Unavailable:
+		return names
+	} {
+		names = names.Append(each.Name)
+	}
+	names
+}

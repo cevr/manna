@@ -1,0 +1,85 @@
+import manna/egw
+import manna/writings
+
+let patriarchs = publication(1, "PP")
+
+let shelf = Library{
+	Passages: []writings.Passage{
+		passage(patriarchs, "PP 1", 1, "h2", "Why"),
+		passage(patriarchs, "PP 1.1", 1, "p", "one"),
+		passage(patriarchs, "PP 1.2", 1, "p", "two"),
+		passage(patriarchs, "PP 3.1", 3, "p", "three"),
+		passage(patriarchs, "PP 10.1", 10, "p", "ten"),
+		passage(publication(2, "PTUK"), "PTUK May 1,  1890, page 1.1", 1, "p", "a"),
+		passage(publication(3, "ptuk"), "PTUK May 8,  1890, page 1.1", 1, "p", "b"),
+		passage(publication(4, "ZERO"), "ZERO 0.1", 1, "p", "no page"),
+	},
+	Comments: []Comment{Comment{Book: 43, Chapter: 3, Verse: 16, Passage: 2}},
+}
+
+func publication(id int, code string) writings.Publication { writings.Publication{ID: id, Code: code, Title: "T", Author: "A", Paragraphs: 1} }
+
+func passage(of writings.Publication, refcode string, page int, element string, text string) writings.Passage {
+	writings.Passage{Publication: of, Paragraph: writings.Paragraph{ID: refcode, Order: 1, Refcode: Some[string]{Value: refcode}, Page: Some[int]{Value: page}, Element: element, Nodes: []egw.Node{egw.Text{Text: text}}}}
+}
+
+// told is an answer's text, or the name of its failure.
+func told(text string) string needs writings.Library {
+	writings.AnswerText(writings.Look(text) catch {
+	case writings.Unavailable:
+		return "unavailable"
+	case writings.Ambiguous as e:
+		return writings.AmbiguousText(e)
+	case writings.NoSuchPage:
+		return "no such page"
+	})
+}
+
+test AReferenceFindsWhatIsCitedSo {
+	with context { writings.Library: shelf } {
+		// A page's own code finds the paragraphs after its dot, and no page 10.
+		assert told("pp  1") == "T (PP) — A\n\n  PP 1\n  Why\n\n  PP 1.1\n  one\n\n  PP 1.2\n  two\n\n"
+		assert told("PTUK May 1, 1890") == "T (PTUK) — A\n\n  PTUK May 1,  1890, page 1.1\n  a\n\n"
+	}
+}
+
+test AReferenceThatNothingIsCitedByOpensItsPages {
+	with context { writings.Library: shelf } {
+		assert told("PP 1.2-9") == "T (PP) — Page 1\n\n  Why\n\n  PP 1.2\n  two\n\n"
+		assert told("PP 1.8") == "T (PP) — Page 1\n\n  Why\n\nNo paragraphs found for PP 1.8.\n"
+		assert told("PP 2-9") == "T (PP) — Pages 2-9\n\n  PP 3.1\n  three\n\n"
+		assert told("PP 9-2") == "T (PP) — Pages 9-2\n\n"
+		assert told("PP") == "T (PP) — A\nParagraphs: 1\n\nTable of Contents:\n  PP 1  Why\n"
+		assert told("PP 2") == "Page 2 not found in T (PP).\n"
+		assert told("XX 2") == "Book \"XX\" not found in local database.\nTry `manna egw download XX` to fetch it from the API.\n"
+	}
+}
+
+test AReferenceIsRefused {
+	with context { writings.Library: shelf } {
+		assert told("PP 0") == "no such page"
+		assert told("ZERO 0.1") == "unavailable"
+		assert told("PTUK 1") == "2 publications have the code PTUK: name a paragraph of one as it is cited, such as `manna egw lookup \"PTUK February 4, 1897, page 70.2\"`"
+	}
+}
+
+test AVerseHasItsCommentary {
+	with context { writings.Library: shelf } {
+		assert comments("john 3:16") == "1 commentary entry for john 3:16:\n\n  PP 1.2 (T)\n  two\n\n"
+		assert comments("john 3:17") == "No EGW commentary found for john 3:17.\n"
+		assert comments("john 3") == writings.NotAVerseText("chapter")
+	}
+}
+
+func comments(text string) string needs writings.Library {
+	let answer = writings.CommentOn(text) catch {
+	case writings.Unavailable:
+		return "unavailable"
+	}
+	match answer {
+	case writings.OnVerse as on:
+		writings.CommentaryText(text, on.Passages)
+	case writings.NotAVerse as other:
+		writings.NotAVerseText(other.Named)
+	}
+}

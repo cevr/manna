@@ -1,0 +1,11 @@
+Usage: manna egw study <subject> [flags]
+
+Remote-searches a subject, downloads the books that cover it best into the
+local DB, then prints (and optionally exports) the local hits.
+
+Examples:
+  manna egw study "seven last plagues"
+  manna egw study "the day of the Lord" --pioneers --limit 8
+  manna egw study "wrath" --scan 500 --author "Smith" --author "Litch"
+  manna egw study "armageddon" --dry-run
+  manna egw study "loud cry" --export corpus/loud-cry.md

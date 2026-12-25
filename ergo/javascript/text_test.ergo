@@ -1,0 +1,81 @@
+import embed
+import json
+import strings
+
+// JavaScript's own answers for generated texts, by parity/javascript-record.ts:
+// "<text as JSON.stringify writes it>\t<answers>" on each line.
+let recorded = embedded[embed.FS]("testdata")
+
+type answers { Lower string, Trim string, Fields []string, Words []string, Units int, N int, Cut string }
+
+// TextIsJavaScripts: each rule of this package gives what JavaScript gives.
+test TextIsJavaScripts {
+	for file in []string{"testdata/text-42.tsv", "testdata/text-7.tsv"} {
+		let tsv = try recorded.ReadFile(file)
+		let mut cases = 0
+		let mut wrong = []string{}
+		for line in strings.Split(tsv, "\n") {
+			match strings.Cut(line, "\t") {
+			case Some as row:
+				let text = try json.Decode(json.Codec[string]{MaxBytes: 0, MaxDepth: 0}, row.Value.Before)
+				let want = try json.Decode(json.Codec[answers]{MaxBytes: 0, MaxDepth: 0}, row.Value.After)
+				let got = answers{Lower: Lower(text), Trim: Trim(text), Fields: Fields(text), Words: Words(text), Units: len(Units(text)), N: want.N, Cut: Cut(text, want.N)}
+				if got != want && len(wrong) < 5 { wrong = wrong.Append(row.Value.Before + "\n  gave " + Compact(got) + "\n  not  " + row.Value.After) }
+				if Compact(text) != row.Value.Before && len(wrong) < 5 { wrong = wrong.Append(row.Value.Before + "\n  is written " + Compact(text)) }
+				cases += 1
+			case None:
+			}
+		}
+		assert strings.Join(wrong, "\n") == ""
+		assert cases == 2000
+	}
+}
+
+// CutCountsUnits: what is cut has n units, or is the whole text.
+law CutCountsUnits(text string, n uint8) {
+	let whole = Units(text)
+	let cut = Units(Cut(text, int(n)))
+	len(cut) == (if len(whole) < int(n) { len(whole) } else { int(n) })
+}
+
+// LowerIsJavaScripts: toLowerCase where it is not Go's, as Bun 1.3 gives it.
+test LowerIsJavaScripts {
+	assert Lower("ABC") == "abc"
+	assert Lower("ABC\u0130 \u03a3\u0391\u03a3 \u03a3") == "abci\u0307 \u03c3\u03b1\u03c2 \u03c3"
+	assert Lower("\u0391\u03a3'\u0391 \u0391\u03a3'") == "\u03b1\u03c3'\u03b1 \u03b1\u03c2'"
+	assert Lower("\u00c9A") == "\u00e9a"
+	assert Lower("\u0130sa") == "i\u0307sa"
+	assert Lower("\u039f\u03a3") == "\u03bf\u03c2"
+	assert Lower("\u039f\u03a3\u0391") == "\u03bf\u03c3\u03b1"
+	assert Lower("\u03a3") == "\u03c3"
+	assert Lower("\u039f\u03a3.\u0391") == "\u03bf\u03c3.\u03b1"
+	assert Lower("\u212a") == "k"
+}
+
+test WordsAreLettersAndDigits {
+	assert Words("Christ's  1st \u00e6on\u2014x") == []string{"Christ", "s", "1st", "\u00e6on", "x"}
+	assert Words("*\"-") == []string{}
+}
+
+// TrimTakesOnlySpace: what Trim leaves starts and ends with no space, and
+// spaces around it do not change it.
+law TrimTakesOnlySpace(text string) {
+	let left = Trim(text)
+	Trim(" \n"+text+"\u00a0") == left && Trim(left) == left && strings.Contains(text, left)
+}
+
+// TrimIsIdempotent: a trimmed text has no white space left to trim.
+law TrimIsIdempotent(s string) { Trim(Trim(s)) == Trim(s) }
+
+test SpaceIsJavaScripts {
+	assert Trim("\u00a0\ufeff\u2003a b\u3000\u2028\t") == "a b"
+	assert Trim("\u200ba\u0085") == "\u200ba\u0085"
+}
+
+// TrimTakesJavaScriptSpace: a no-break space and a byte order mark are white
+// space; U+0085, which Go trims, is not.
+test TrimTakesJavaScriptSpace {
+	assert Trim("\u00a0\ufeff a b \n") == "a b"
+	assert Trim("\u0085a") == "\u0085a"
+	assert Trim(" \t") == ""
+}

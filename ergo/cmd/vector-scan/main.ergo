@@ -1,0 +1,103 @@
+// The driver of the vector scan's parity (parity/vectors.ts): answers each line
+// of standard input with one line, from the artifact its first argument names.
+// parity/vectors-original.ts is the same program over the TypeScript scan. A
+// line is a question and its JSON, parted by a tab; `refusal` names a file of
+// its own, `encode` writes an artifact, and `timed` is a scan that answers with
+// its microseconds.
+//
+//	vector-scan ARTIFACT [WORKERS]
+import fs
+import io
+import json
+import manna/javascript
+import manna/vectors
+import os
+import slices
+import strconv
+import strings
+import time
+
+type NoQuestion { Line string }
+
+type scanned { Query []int8 "query", Top int "topK", Books json.Nullable[[]string] "books" }
+
+type book { Code string "bookCode", Offset int "offset", Count int "count" }
+
+type written { Model string "fingerprint", Books []book "books", Paragraphs []string "paragraphIds", Rows []int8 "rows", Path string "path" }
+
+func asked[T wire](text string) T fails NoQuestion needs wired[T] {
+	json.Decode(json.Codec[T]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return NoQuestion{Line: text}
+	}
+}
+
+func scan(index vectors.Index, workers int, q scanned) string {
+	let books = match q.Books {
+	case json.Null:
+		None
+	case json.NonNull as named:
+		Some[[]string]{Value: named.Value}
+	}
+	let found = vectors.Nearest(index, q.Query, vectors.Wanted{Top: q.Top, Books: books, Workers: workers})
+	let mut out = []string{strconv.Itoa(found.Scanned)}
+	for n in found.Neighbors { out = out.Append(javascript.Compact(n.Paragraph) + " " + strconv.Itoa(n.Similarity)) }
+	strings.Join(out, "\t")
+}
+
+func refusal(host fs.Host, path string) string {
+	let index = vectors.Open(host, path) catch {
+	case vectors.Malformed as e:
+		return "malformed " + javascript.Compact(e.Detail)
+	case vectors.OtherModel as e:
+		return "fingerprint " + javascript.Compact(e.Found)
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return "unread"
+	}
+	"ok " + javascript.Compact(slices.Transform(index.Books, func(b vectors.Book) string { b.Code })) + " " + javascript.Compact(index.Paragraphs)
+}
+
+func encode(host fs.Host, w written) string fails fs.NotFound | fs.Denied | fs.Failed {
+	let mut rows = []byte{}
+	for v in w.Rows { rows = rows.Append(byte(int(v) & 0xff)) }
+	try fs.WriteFile(host, w.Path, vectors.Encode(w.Model, slices.Transform(w.Books, func(b book) vectors.Book { vectors.Book{Code: b.Code, Offset: b.Offset, Count: b.Count} }), w.Paragraphs, rows))
+	"written"
+}
+
+func run(host fs.Host) fails NoQuestion | fs.NotFound | fs.Denied | fs.Failed | vectors.Malformed | vectors.OtherModel needs io.Stdin | io.Stdout | os.Ambient | time.Clock {
+	let args = os.NewHost().Args()
+	let workers = if len(args) > 1 {
+		strconv.Atoi(args[1]) catch { case _: return NoQuestion{Line: args[1]} }
+	} else {
+		os.NumCPU()
+	}
+	let index = try vectors.Open(host, args[0])
+	for line in io.Stdin.Lines() {
+		let (question, rest) = strings.CutOrAll(line, "\t")
+		let answer = match question {
+		case "scan":
+			scan(index, workers, try asked[scanned](rest))
+		case "timed":
+			let q = try asked[scanned](rest)
+			let from = time.Clock.Now()
+			let _ = scan(index, workers, q)
+			strconv.Itoa(time.Count(time.Clock.Now().Sub(from), 1us))
+		case "refusal":
+			refusal(host, try asked[string](rest))
+		case "quantize":
+			javascript.Compact(vectors.Quantize(try asked[[]float64](rest)))
+		case "encode":
+			let w = try asked[written](rest)
+			try encode(host, w)
+		case _:
+			fail NoQuestion{Line: question}
+		}
+		io.Stdout.Println(answer)
+	}
+}
+
+func main() fails NoQuestion | fs.NotFound | fs.Denied | fs.Failed | vectors.Malformed | vectors.OtherModel needs Ambient {
+	with context { io.Stdin: io.NewStdin(), io.Stdout: io.NewHost(), time.Clock: time.NewHost() } {
+		try run(fs.NewHost())
+	}
+}

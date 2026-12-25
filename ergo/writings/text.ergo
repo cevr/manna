@@ -1,0 +1,123 @@
+import json
+import manna/egw
+import manna/javascript
+import strconv
+import strings
+
+// AnswerText is an answer as `manna egw lookup` prints it. NoCitation has
+// none: it is a refusal (NoCitationText).
+func AnswerText(a Answer) string {
+	match a {
+	case Cited as c:
+		let mut parts = []string{}
+		let mut last = 0
+		for each in c.Passages {
+			let book = each.Publication
+			if book.ID != last { parts = parts.Append(book.Title + " (" + book.Code + ") — " + book.Author + "\n\n") }
+			last = book.ID
+			parts = parts.Append(paragraphText(each.Paragraph))
+		}
+		strings.Join(parts, "")
+	case OnPage as o:
+		let mut parts = []string{titled(o.In, o.Ref) + "Page " + strconv.Itoa(o.Page.Number) + "\n\n"}
+		match o.Page.Heading {
+		case Some as heading:
+			parts = parts.Append("  " + heading.Value + "\n\n")
+		case None:
+		}
+		if len(o.Page.Paragraphs) == 0 { parts = parts.Append("No paragraphs found for " + egw.FormatRef(o.Ref) + ".\n") }
+		for each in o.Page.Paragraphs { parts = parts.Append(paragraphText(each)) }
+		strings.Join(parts, "")
+	case Pages as r:
+		let mut parts = []string{titled(r.In, r.Ref) + "Pages " + strconv.Itoa(r.Start) + "-" + strconv.Itoa(r.End) + "\n\n"}
+		for page in r.Pages {
+			for each in page.Paragraphs { parts = parts.Append(paragraphText(each)) }
+		}
+		strings.Join(parts, "")
+	case Contents as c:
+		let mut parts = []string{titled(c.In, c.Ref) + c.In.Author + "\nParagraphs: " + strconv.Itoa(c.In.Paragraphs) + "\n"}
+		if len(c.Chapters) > 0 { parts = parts.Append("\nTable of Contents:\n") }
+		for each in c.Chapters { parts = parts.Append("  " + each.Refcode.GetOr("") + "  " + TextOf(each) + "\n") }
+		strings.Join(parts, "")
+	case NoPublication as n:
+		let code = CodeOf(n.Ref)
+		"Book \"" + code + "\" not found in local database.\nTry `manna egw download " + code + "` to fetch it from the API.\n"
+	case NoPage as n:
+		"Page " + strconv.Itoa(n.Page) + " not found in " + n.In.Title + " (" + CodeOf(n.Ref) + ").\n"
+	case NoCitation:
+		""
+	}
+}
+
+func titled(p Publication, ref egw.Ref) string { p.Title + " (" + CodeOf(ref) + ") — " }
+
+func paragraphText(p Paragraph) string { "  " + p.Refcode.GetOr("") + "\n  " + TextOf(p) + "\n\n" }
+
+// NoCitationText is why a text that is no reference has no answer.
+func NoCitationText(text string) string { "No paragraph in the corpus is cited as \"" + text + "\".\nUse `manna egw search <query>` to find a passage by its words." }
+
+// AmbiguousText is why a code that several publications have has no answer.
+func AmbiguousText(a Ambiguous) string {
+	strconv.Itoa(len(a.IDs)) + " publications have the code " + a.Code + ": name a paragraph of one as it is cited, such as `manna egw lookup \"PTUK February 4, 1897, page 70.2\"`"
+}
+
+// LookupUsage is what `manna egw lookup` prints with no reference.
+let LookupUsage = "Usage: manna egw lookup <refcode> [--json]\n\nExamples:\n  manna egw lookup \"PP 351.1\"     # Single paragraph\n  manna egw lookup \"PP 351\"       # Full page\n  manna egw lookup \"PP 351-355\"   # Page range\n  manna egw lookup \"PP\"           # Book info + TOC\n  manna egw lookup \"PTUK February 4, 1897, page 70.2\"  # Periodical\n  manna egw lookup \"11LtMs, Lt 1a, 1896\"               # Whole letter\n"
+
+type publicationOut { ID int, Code string, Title string, Author string, ParagraphCount int }
+type passageOut { Refcode string, Text string, Book publicationOut }
+type paragraphOut { Refcode string, Text string }
+type chapterOut { Refcode string, Title string }
+type pageOut { Page int, ChapterHeading json.Nullable[string], Paragraphs []paragraphOut }
+
+type citedOut { Ref string, Found bool, Kind string, Paragraphs []passageOut }
+type onPageOut { Ref string, Found bool, Kind string, Book publicationOut, Page int, ChapterHeading json.Nullable[string], Paragraphs []paragraphOut }
+type pagesOut { Ref string, Found bool, Kind string, Book publicationOut, PageStart int, PageEnd int, Pages []pageOut }
+type contentsOut { Ref string, Found bool, Kind string, Book publicationOut, Chapters []chapterOut }
+type noPublicationOut { Ref string, Found bool, BookCode string }
+type noPageOut { Ref string, Found bool, Book publicationOut, Page int }
+
+// AnswerJSON is an answer as `manna egw lookup --json` prints it, and "" for
+// NoCitation.
+func AnswerJSON(a Answer) string {
+	match a {
+	case Cited as c:
+		let mut out = []passageOut{}
+		for each in c.Passages { out = out.Append(passageOut{Refcode: each.Paragraph.Refcode.GetOr(""), Text: TextOf(each.Paragraph), Book: publicationJSON(each.Publication)}) }
+		javascript.JSON(citedOut{Ref: c.Ref, Found: true, Kind: "refcode", Paragraphs: out})
+	case OnPage as o:
+		let page = pageJSON(o.Page)
+		javascript.JSON(onPageOut{Ref: egw.FormatRef(o.Ref), Found: true, Kind: "page", Book: publicationJSON(o.In), Page: page.Page, ChapterHeading: page.ChapterHeading, Paragraphs: page.Paragraphs})
+	case Pages as r:
+		let mut out = []pageOut{}
+		for page in r.Pages { out = out.Append(pageJSON(page)) }
+		javascript.JSON(pagesOut{Ref: egw.FormatRef(r.Ref), Found: true, Kind: "page-range", Book: publicationJSON(r.In), PageStart: r.Start, PageEnd: r.End, Pages: out})
+	case Contents as c:
+		let mut out = []chapterOut{}
+		for each in c.Chapters { out = out.Append(chapterOut{Refcode: each.Refcode.GetOr(""), Title: TextOf(each)}) }
+		javascript.JSON(contentsOut{Ref: egw.FormatRef(c.Ref), Found: true, Kind: "book", Book: publicationJSON(c.In), Chapters: out})
+	case NoPublication as n:
+		javascript.JSON(noPublicationOut{Ref: egw.FormatRef(n.Ref), Found: false, BookCode: CodeOf(n.Ref)})
+	case NoPage as n:
+		javascript.JSON(noPageOut{Ref: egw.FormatRef(n.Ref), Found: false, Book: publicationJSON(n.In), Page: n.Page})
+	case NoCitation:
+		""
+	}
+}
+
+func publicationJSON(p Publication) publicationOut { publicationOut{ID: p.ID, Code: p.Code, Title: p.Title, Author: p.Author, ParagraphCount: p.Paragraphs} }
+
+func pageJSON(p Page) pageOut {
+	let mut out = []paragraphOut{}
+	for each in p.Paragraphs { out = out.Append(paragraphOut{Refcode: each.Refcode.GetOr(""), Text: TextOf(each)}) }
+	pageOut{
+		Page:           p.Number,
+		ChapterHeading: match p.Heading {
+		case Some as heading:
+			json.NonNull[string]{Value: heading.Value}
+		case None:
+			json.Null
+		},
+		Paragraphs: out,
+	}
+}

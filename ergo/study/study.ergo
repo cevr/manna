@@ -1,0 +1,175 @@
+// Package study is what `manna study` says: of a verse, its words, the places
+// that speak with it, its margin notes and the writings that cite it, and of a
+// word of Strong's dictionary, the verses that hold it.
+
+import manna/bible
+import manna/writings
+import strings
+
+// Word is one word of a verse, with the numbers of the words it translates.
+// The King James sets a word it supplies in italics.
+type Word { Text string, Strongs []string, Italic bool }
+
+// Reference is a place that speaks with a verse: a verse, verses or a chapter.
+// Source is the list it is from.
+type Reference { Book int, Chapter int, Verse Option[int], VerseEnd Option[int], Source string, Preview Option[string] }
+
+// Note is a note in the King James's margin on a phrase of a verse.
+type Note { Index int, Kind string, Phrase string, Text string }
+
+// Apparatus is what stands beside the text of a Bible, a verse at a time.
+type Apparatus {
+	Words(book int, chapter int, verse int) []Word fails bible.Unavailable,
+	References(book int, chapter int, verse int) []Reference fails bible.Unavailable,
+	Notes(book int, chapter int, verse int) []Note fails bible.Unavailable,
+	// Occurrences is how many verses hold the word of a Strong's number.
+	Occurrences(number string) int fails bible.Unavailable,
+}
+
+// Malformed is a row of a store that is not what its columns promise. It is no
+// row to leave out: a list one shorter than its count reads as a scarce one.
+// Source is the store, Operation the part of a study it is for, and Row what
+// the store calls it.
+type Malformed { Source string, Operation string, Row string, Reason string }
+
+func MalformedText(e Malformed) string { "malformed " + e.Source + " row in " + e.Operation + ": " + e.Row + " — " + e.Reason + "\n" }
+
+// Verse is a study of one verse. Text is None when the Bible has no such verse;
+// the rest is what the stores hold on it all the same. Parallels is the first
+// of the ParallelCount writings that cite it and are no commentary.
+type Verse {
+	Book          int,
+	Chapter       int,
+	Number        int,
+	Text          Option[string],
+	Words         []Word,
+	References    []Reference,
+	Notes         []Note,
+	Commentary    []writings.Passage,
+	Parallels     []writings.Passage,
+	ParallelCount int,
+}
+
+// ParallelLimit is the most parallel writings a study shows: some verses have
+// hundreds.
+let ParallelLimit = 25
+
+// OnVerse is the study of a verse. Every store answers before a row is judged.
+func OnVerse(at bible.Single) Verse fails bible.Unavailable | writings.Unavailable | Malformed needs bible.Corpus | Apparatus | writings.Library {
+	let text = try textOf(at)
+	let words = try Apparatus.Words(at.Book, at.Chapter, at.Verse)
+	let references = try Apparatus.References(at.Book, at.Chapter, at.Verse)
+	let notes = try Apparatus.Notes(at.Book, at.Chapter, at.Verse)
+	let parted = parted(try writings.Library.On(at.Book, at.Chapter, at.Verse))
+	for each in references { try soundReference(each) }
+	for each in notes {
+		if each.Index < 0 { return Malformed{Source: "bible", Operation: "verse.marginNotes", Row: "note \(each.Index)", Reason: "Expected a value greater than or equal to 0" + under("index")} }
+	}
+	for each in parted.Commentary { try soundPassage("verse.commentary", each) }
+	let shown = firstOf(parted.Parallels, ParallelLimit)
+	for each in shown { try soundPassage("verse.parallelWritings", each) }
+	Verse{
+		Book:          at.Book,
+		Chapter:       at.Chapter,
+		Number:        at.Verse,
+		Text:          text,
+		Words:         words,
+		References:    references,
+		Notes:         notes,
+		Commentary:    parted.Commentary,
+		Parallels:     shown,
+		ParallelCount: len(parted.Parallels),
+	}
+}
+
+func textOf(at bible.Single) Option[string] fails bible.Unavailable needs bible.Corpus {
+	for each in try bible.Corpus.Chapter(at.Book, at.Chapter) {
+		if each.Verse == at.Verse { return Some[string]{Value: each.Text} }
+	}
+	None
+}
+
+// citing is the passages that cite a verse, parted.
+type citing { Commentary []writings.Passage, Parallels []writings.Passage }
+
+// parted takes from the passages that cite a verse the volumes of the Bible
+// commentary, and the other works that Ellen White or her estate published. The
+// store files every work's citations together: most are other authors'.
+func parted(passages []writings.Passage) citing {
+	let mut out = citing{Commentary: []writings.Passage{}, Parallels: []writings.Passage{}}
+	for each in passages {
+		if isCommentary(each.Publication.Code) {
+			out.Commentary = out.Commentary.Append(each)
+		} else if each.Publication.Author == "Ellen Gould White" || each.Publication.Author == "Ellen G. White Estate" {
+			out.Parallels = out.Parallels.Append(each)
+		}
+	}
+	out
+}
+
+// isCommentary reports whether a code is of a volume of the Bible commentary.
+// BCL, the Battle Creek Letters, is not one.
+func isCommentary(code string) bool {
+	for volume in []string{"1BC", "2BC", "3BC", "4BC", "5BC", "6BC", "7BC", "7ABC"} {
+		if code == volume { return true }
+	}
+	false
+}
+
+func firstOf(passages []writings.Passage, limit int) []writings.Passage { passages[0:if len(passages) < limit { len(passages) } else { limit }] }
+
+// soundReference refuses a place that is no place. One whose book or chapter
+// there cannot be has no name to report.
+func soundReference(each Reference) fails bible.Unavailable | Malformed {
+	if each.Book < 1 || each.Book > 66 || each.Chapter < 1 { return bible.Unavailable{Reason: "a cross-reference is to chapter \(each.Chapter) of book \(each.Book)"} }
+	try aboveZero(each.Verse.GetOr(1), "verse.crossRefs", LabelOf(each), under("verse")+"[\"value\"]")
+	try aboveZero(each.VerseEnd.GetOr(1), "verse.crossRefs", LabelOf(each), under("verseEnd")+"[\"value\"]")
+}
+
+func aboveZero(value int, operation string, row string, at string) fails Malformed {
+	if value < 1 { return Malformed{Source: "bible", Operation: operation, Row: row, Reason: "Expected a value greater than 0" + at} }
+}
+
+func soundPassage(operation string, each writings.Passage) fails Malformed {
+	let named = CitationOf(each)
+	let row = each.Publication.Code + " " + named.GetOr("(no refcode)")
+	let empty = if each.Publication.Code == "" { "bookCode" } else if each.Publication.Title == "" { "bookTitle" } else { return }
+	return Malformed{Source: "writings", Operation: operation, Row: row, Reason: "Expected a value with a length of at least 1" + under(empty)}
+}
+
+// under is where in a row a wrong value is.
+func under(field string) string { "\n  at [\"" + field + "\"]" }
+
+// CitationOf is what a passage is cited by. Some hundred have nothing.
+func CitationOf(each writings.Passage) Option[string] {
+	let named = each.Paragraph.Refcode.GetOr("")
+	if named == "" { None } else { Some[string]{Value: named} }
+}
+
+// LabelOf is a place as it reads: "Revelation 12", "Revelation 12:6" or
+// "Revelation 12:6-9".
+func LabelOf(each Reference) string {
+	let chapter = bible.Name(each.Book) + " \(each.Chapter)"
+	match each.Verse {
+	case Some as verse:
+		chapter + ":\(verse.Value)" + (match each.VerseEnd {
+		case Some as end:
+			"-\(end.Value)"
+		case None:
+			""
+		})
+	case None:
+		chapter
+	}
+}
+
+// NumberOf is a Strong's number as the dictionary spells it, from one in either
+// case: H or G and a number with no zero before it. No other text is one, so
+// that a number which looks right and is in no store is refused.
+func NumberOf(text string) Option[string] {
+	if len(text) < 2 || !strings.Contains("GHgh", strings.Slice(text, 0, 1)) || text[1] == '0' { return None }
+	for i in 1..len(text) {
+		if text[i] < '0' || text[i] > '9' { return None }
+	}
+	Some[string]{Value: strings.ToUpper(text)}
+}

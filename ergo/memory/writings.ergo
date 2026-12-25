@@ -1,0 +1,60 @@
+import manna/writings
+import strings
+
+// Library is a writings.Library over a list of passages, which keep their
+// order. Comments is which of them, by place, comment on a verse.
+type Library { Passages []writings.Passage, Comments []Comment } implements writings.Library
+
+type Comment { Book int, Chapter int, Verse int, Passage int }
+
+func Catalog(l Library) []writings.Publication fails writings.Unavailable {
+	let mut out = []writings.Publication{}
+	for each in l.Passages {
+		let mut known = false
+		for other in out { known = known || other.ID == each.Publication.ID }
+		if !known { out = out.Append(each.Publication) }
+	}
+	out
+}
+
+func Coded(l Library, code string) []writings.Publication fails writings.Unavailable {
+	let mut out = []writings.Publication{}
+	for each in try l.Catalog() {
+		if strings.EqualFold(each.Code, code) { out = out.Append(each) }
+	}
+	out
+}
+
+func Citing(l Library, key string) []writings.Passage fails writings.Unavailable {
+	let mut out = []writings.Passage{}
+	for each in l.Passages {
+		let own = writings.KeyOf(each.Paragraph.Refcode.GetOr(""))
+		if key != "" && (own == key || strings.HasPrefix(own, key+".") || strings.HasPrefix(own, key+", ")) { out = out.Append(each) }
+	}
+	out
+}
+
+func Between(l Library, publication int, start int, end int) []writings.Paragraph fails writings.Unavailable {
+	let mut out = []writings.Paragraph{}
+	for each in l.Passages {
+		let page = each.Paragraph.Page.GetOr(-1)
+		if each.Publication.ID == publication && page >= start && page <= end { out = out.Append(each.Paragraph) }
+	}
+	out
+}
+
+func Headings(l Library, publication int) []writings.Paragraph fails writings.Unavailable {
+	let mut out = []writings.Paragraph{}
+	for each in l.Passages {
+		if each.Publication.ID == publication && strings.HasPrefix(each.Paragraph.Element, "h") { out = out.Append(each.Paragraph) }
+	}
+	out
+}
+
+func On(l Library, book int, chapter int, verse int) []writings.Passage fails writings.Unavailable {
+	let mut out = []writings.Passage{}
+	for each in l.Comments {
+		if each.Book == book && each.Chapter == chapter && each.Verse == verse { out = out.Append(l.Passages[each.Passage]) }
+	}
+	out
+}

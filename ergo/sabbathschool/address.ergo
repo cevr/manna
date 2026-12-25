@@ -1,0 +1,78 @@
+import strconv
+import strings
+
+// Address is a web address as a browser reads what a page writes
+// (https://url.spec.whatwg.org): white space around it and line ends in it left
+// out, "\" as "/", what may not stand in an address escaped. curl gets it this
+// way, since curl reads an address by other rules. What is no address of http or
+// https by itself is refused, a path within a site too: the page is not its base.
+func Address(written string) string fails Unreachable {
+	let refused = Unreachable{Address: written, Reason: "it is no http or https address"}
+	let text = unlined(written)
+	let colon = strings.IndexByte(text, ':')
+	if colon < 0 { return refused }
+	let scheme = strings.ToLower(strings.Slice(text, 0, colon))
+	if scheme != "http" && scheme != "https" { return refused }
+	let mut from = colon + 1
+	for from < len(text) && (text[from] == '/' || text[from] == '\\') { from += 1 }
+	let mut to = from
+	for to < len(text) && !strings.ContainsRune("/\\?#", rune(text[to])) { to += 1 }
+	let host = strings.Slice(text, from, to)
+	if !names(host) { return refused }
+	let rest = strings.Slice(text, to, len(text))
+	let shown = match strings.Cut(rest, "#") {
+	case Some as parted:
+		parted.Value.Before
+	case None:
+		rest
+	}
+	let (path, query) = match strings.Cut(shown, "?") {
+	case Some as parted:
+		(parted.Value.Before, "?" + escaped(parted.Value.After, "\"'<>"))
+	case None:
+		(shown, "")
+	}
+	let within = escaped(strings.ReplaceAll(path, "\\", "/"), "\"<>^`{}")
+	scheme + "://" + host + (if within == "" { "/" } else { within }) + query
+}
+
+// unlined is a text without the control characters and spaces around it, and
+// without a tab or a line end in it.
+func unlined(text string) string {
+	let mut from = 0
+	let mut to = len(text)
+	for from < to && text[from] <= ' ' { from += 1 }
+	for to > from && text[to-1] <= ' ' { to -= 1 }
+	strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(strings.Slice(text, from, to), "\t", ""), "\n", ""), "\r", "")
+}
+
+// names tells whether an address may have this host, with its port. Letters past
+// ASCII are refused (GAPS.md).
+func names(host string) bool {
+	if host == "" { return false }
+	for i in 0..len(host) {
+		if host[i] <= ' ' || host[i] >= 127 || strings.ContainsRune("%<>^|\"`{}", rune(host[i])) { return false }
+	}
+	let colon = strings.LastIndex(host, ":")
+	if colon < 0 || strings.HasSuffix(host, "]") { return true }
+	let port = strings.Slice(host, colon+1, len(host))
+	if port == "" { return true }
+	let number = strconv.Atoi(port) catch {
+	case _:
+		return false
+	}
+	number >= 0 && number < 65536
+}
+
+// escaped writes a space, what is no printable ASCII and the characters named as
+// "%" and two digits.
+func escaped(text string, more string) string {
+	let mut out = strings.NewBuilder()
+	for i in 0..len(text) {
+		let c = text[i]
+		if c <= ' ' || c >= 127 || strings.ContainsRune(more, rune(c)) { out.WriteString("%" + digit(c/16) + digit(c%16)) } else { out.WriteString(strings.Slice(text, i, i+1)) }
+	}
+	out.String()
+}
+
+func digit(n byte) string { strings.Slice("0123456789ABCDEF", int(n), int(n)+1) }
