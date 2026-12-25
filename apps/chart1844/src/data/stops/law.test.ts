@@ -68,6 +68,9 @@ describe('the law of the stops', () => {
     holds(pointersResolve, withBlock(line('seven-times', 9)), /no Line 9 of seven-times/);
     expect(pointersResolve(withBlock(pull('dar-1-1-never-was-written'))).length).toBe(1);
     expect(pointersResolve(withBlock(paragraph('2520-nobody', 1))).length).toBe(1);
+    expect(pointersResolve(withBlock(paragraph('jubilee-miller', 3)))).toEqual([
+      'the-seven-times: 3 quotations of jubilee-miller, which has 2',
+    ]);
     expect(pointersResolve({ ...stop, see: ['2520-nobody'] }).length).toBe(1);
     expect(
       pointersResolve(withOurs(said('Miller counts.', part('2520-miller', 'line', 'reach 1844')))),
