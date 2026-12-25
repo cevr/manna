@@ -1,14 +1,4 @@
-import {
-  Array as Arr,
-  Clock,
-  Duration,
-  Effect,
-  FileSystem,
-  Option,
-  Path,
-  Random,
-  Stream,
-} from 'effect';
+import { Array as Arr, Clock, Duration, Effect, FileSystem, Path, Random, Stream } from 'effect';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
@@ -18,13 +8,22 @@ const ID = 'x-coredata://FAKE-0000/ICNote/p';
  *  number. NOTES_STRIKE (`INT:0.012`) sends the program that asked a signal so
  *  long after the first note was made; its sender is started before the note, so
  *  that the time is counted from the note itself. `home/busy` names the scripts
- *  that run, which outlive a program that was killed. */
+ *  that run, which outlive a program that was killed. NOTES_VANISH
+ *  (`made 2 /a/b.md`) takes a file or a folder away during the second script:
+ *  when it is `asked`, when its work is `made`, or when it has `answered`.
+ *  A limit on the size of files is for the program, not for this one: it does
+ *  not end by it. */
 const OSASCRIPT = `#!/usr/bin/perl
 use Time::HiRes 'sleep';
+$SIG{XFSZ} = 'IGNORE';
 my ($home, $script, $asker) = ($ENV{HOME}, $ARGV[1], getppid);
 sub put { open my $f, '>', $_[0] or die $_[0]; print $f $_[1]; close $f }
 sub got { open my $f, '<', $_[0] or return 0; my $t = <$f>; $t }
 put("$home/busy/$$", '');
+my ($when, $turn, $gone) = split / /, ($ENV{NOTES_VANISH} // ''), 3;
+if ($when) { put("$home/turn", got("$home/turn") + 1); $when = '' if got("$home/turn") != $turn }
+sub reached { return if $when ne $_[0]; unlink $gone or system '/bin/rm', '-r', $gone }
+reached('asked');
 put("$home/asked", '') unless -e "$home/asked";
 my $said = 'Success';
 if ($script =~ /make new note/) {
@@ -55,8 +54,10 @@ if ($script =~ /make new note/) {
 } elsif ($script =~ /matchingNotes/) {
   $said = '${ID}900';
 }
+reached('made');
 print "$said\\n";
 close STDOUT;
+reached('answered');
 unlink "$home/busy/$$";
 `;
 
@@ -68,6 +69,8 @@ export interface Form {
   readonly noted: boolean;
   /** The command makes a note. */
   readonly makes: boolean;
+  /** The one name that the command looks for, when it is not given a file. */
+  readonly document?: string;
 }
 
 const making = (name: string, noted = false): Form => ({
@@ -88,6 +91,17 @@ export const FORMS: ReadonlyArray<Form> = [
   making('readings export'),
   { ...making('studies delete', true), makes: false },
   { name: 'messages link', args: () => ['messages', 'link'], noted: false, makes: false },
+];
+
+/** The same ways as `sabbath-school` has them, for the laws of the write itself. */
+export const LESSON_FORMS: ReadonlyArray<Form> = [
+  {
+    ...making('sabbath-school export'),
+    args: () => ['sabbath-school', 'export', '-y', '2026', '-q', '4', '-w', '11'],
+    document: '2026-Q4-W11.md',
+  },
+  making('sabbath-school sync'),
+  { ...making('sabbath-school delete', true), makes: false },
 ];
 
 /** A document of about so many bytes, with two sections and no quotation. */
@@ -112,8 +126,20 @@ export interface Strike {
   readonly from: 'start' | 'note';
 }
 
+/** What happens to a run. */
+export interface Mishap {
+  readonly strike?: Strike;
+  /** Its output goes to a pipe whose reader is gone. */
+  readonly unread?: boolean;
+  /** What the fake Notes takes away, and when (NOTES_VANISH). */
+  readonly vanish?: string;
+  /** The most kilobytes that a file may have (`ulimit -f`). */
+  readonly limit?: number | 'unlimited';
+}
+
 /** One program in a scratch folder of its own, as it is installed: at
- *  `cli/bin/manna`, with its documents in `cli/outputs/messages`. */
+ *  `cli/bin/manna`, with its documents in `cli/outputs/messages`, which is
+ *  `cli/outputs/sabbath-school` too. */
 export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -136,7 +162,11 @@ export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
       }),
     );
   });
-  yield* shell('cp -c "$1" "$2"', binary, program);
+  yield* shell(
+    'cp -c "$1" "$2" && mkdir cli/outputs && ln -s messages cli/outputs/sabbath-school',
+    binary,
+    program,
+  );
   yield* fs.writeFileString(path.join(bin, 'osascript'), OSASCRIPT, { mode: 0o755 });
 
   /** Puts these documents and notes where all others were. */
@@ -158,9 +188,12 @@ export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
   });
 
   const disk = Effect.gen(function* () {
-    const names = (yield* fs.readDirectory(content)).toSorted();
-    const texts = yield* Effect.forEach(names, (name) =>
-      Effect.map(fs.readFileString(path.join(content, name)), (text) => [name, text] as const),
+    const names = yield* Effect.orElseSucceed(fs.readDirectory(content), (): string[] => []);
+    const texts = yield* Effect.forEach(names.toSorted(), (name) =>
+      fs.readFileString(path.join(content, name)).pipe(
+        Effect.orElseSucceed(() => 'a link to nothing'),
+        Effect.map((text) => [name, text] as const),
+      ),
     );
     const notes = (yield* fs.readDirectory(path.join(home, 'notes'))).toSorted();
     return { documents: Object.fromEntries(texts), notes } satisfies Disk;
@@ -175,29 +208,28 @@ export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
   });
 
   /** Runs a form on a document; gives the exit status, or -1 for a program that
-   *  a signal ended, and how long it ran. Output that is not read goes to a pipe
-   *  whose reader is gone. */
+   *  a signal ended, and how long it ran. */
   const run = Effect.fn('run')(function* (
     form: Form,
     name: string,
-    strike: Option.Option<Strike> = Option.none(),
-    read = true,
+    { strike, unread = false, vanish = '', limit = 'unlimited' }: Mishap = {},
   ) {
     const env = {
       PATH: `${bin}:/usr/bin:/bin`,
       HOME: home,
       NO_COLOR: '1',
       TERM: 'dumb',
-      ...Option.match(strike, {
-        onNone: () => ({}),
-        onSome: ({ from, signal, after }) => {
-          if (from === 'start') return {};
-          return { NOTES_STRIKE: `${signal.slice(3)}:${after}` };
-        },
-      }),
+      NOTES_VANISH: vanish,
+      NOTES_STRIKE: '',
     };
+    if (strike?.from === 'note') {
+      env.NOTES_STRIKE = `${strike.signal.slice(3)}:${strike.after}`;
+    }
     let command = [program, ...form.args(path.join(content, name))];
-    if (!read) command = ['/bin/bash', '-c', 'set -o pipefail; "$@" | :', 'bash', ...command];
+    if (limit !== 'unlimited') {
+      command = ['/bin/bash', '-c', 'ulimit -f "$0" && exec "$@"', String(limit), ...command];
+    }
+    if (unread) command = ['/bin/bash', '-c', 'set -o pipefail; "$@" | :', 'bash', ...command];
     const began = yield* Clock.currentTimeMillis;
     const child = yield* spawner.spawn(
       ChildProcess.make(command[0] ?? program, command.slice(1), {
@@ -209,8 +241,8 @@ export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
         forceKillAfter: '5 seconds',
       }),
     );
-    if (Option.isSome(strike) && strike.value.from === 'start') {
-      const { after, signal } = strike.value;
+    if (strike?.from === 'start') {
+      const { after, signal } = strike;
       yield* Effect.forkScoped(
         Effect.andThen(
           Effect.sleep(Duration.seconds(after)),

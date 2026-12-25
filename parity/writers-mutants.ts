@@ -17,12 +17,15 @@ import { Command } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-const OPENS = '\toverwrite(real, text) catch {';
-const REPLACED = `\td.host.WriteFile(path, text) catch {
+const O_NOFOLLOW = '0x100';
+const OPENS = `func Write(_ Disk, path string, text string) fails Lost needs os.Ambient | go.Foreign {
+	overwrite(path, text) catch {`;
+const REPLACED = `func Write(d Disk, path string, text string) fails Lost needs os.Ambient | go.Foreign {
+	d.host.WriteFile(path, text) catch {
 	case fs.NotFound, fs.Denied, fs.Failed:
 		return Lost{Path: path, Reason: "no place"}
 	}
-${OPENS}`;
+	overwrite(path, text) catch {`;
 const WRITES = '\tlet _ = file.WriteString(text) catch {';
 const SYNCED = '\ttry file.Sync()\n';
 const HALVED = `\tlet _ = try file.WriteString("+")
@@ -62,8 +65,8 @@ const MUTANTS = [
   {
     name: 'a-link-is-not-followed',
     file: 'notes/files.ergo',
-    from: 'overwrite(real, text)',
-    to: 'overwrite(if real == "" { real } else { path }, text)',
+    from: '|gos.O_CREATE',
+    to: `|gos.O_CREATE|${O_NOFOLLOW}`,
     law: 'metadata',
     form: 'readings export',
     says: /metadata: readings export, link: lost/u,
@@ -85,6 +88,33 @@ const MUTANTS = [
     law: 'metadata',
     form: 'studies delete',
     says: /studies delete/u,
+  },
+  {
+    name: 'a-file-that-vanished-is-refused',
+    file: 'notes/files.ergo',
+    from: '|gos.O_CREATE',
+    to: '',
+    law: 'vanished',
+    form: 'export --split',
+    says: /vanished: export --split, file, answered 2: 0 of 20/u,
+  },
+  {
+    name: 'a-cut-text-keeps-the-old-end',
+    file: 'notes/files.ergo',
+    from: 'file.Truncate(written) catch { case go.Error: }',
+    to: 'let _ = written',
+    law: 'cut',
+    form: 'studies delete',
+    says: /cut: studies delete, 100000 bytes, 20 KB/u,
+  },
+  {
+    name: 'a-cut-text-is-emptied',
+    file: 'notes/files.ergo',
+    from: 'file.Truncate(written)',
+    to: 'file.Truncate(written - written)',
+    law: 'cut',
+    form: 'sabbath-school sync',
+    says: /cut: sabbath-school sync, 100000 bytes, 20 KB/u,
   },
   {
     name: 'a-text-in-two-writes',

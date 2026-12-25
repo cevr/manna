@@ -35,8 +35,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `writers-disk.ts --binary=… [--law=…] [--form=…]`: what the commands that write
   documents leave on the disk, beside the TypeScript binary from the same start:
   names up to 255 bytes, output nobody reads, metadata and links, runs that are
-  interrupted or killed, whether a document is ever seen empty, and the time a note is without its id; `writers-mutants.ts`
-  its mutants.
+  interrupted or killed, a document taken away while its note is made, a write
+  that a file-size limit cuts, whether a document is ever seen empty, and the time
+  a note is without its id; `writers-mutants.ts` its mutants.
 - `*-record.ts`: a package's recorder writes the reference's answers into
   `ergo/<package>/testdata/`; its own comment names the test that reads them.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.

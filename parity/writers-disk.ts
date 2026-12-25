@@ -13,7 +13,9 @@ import {
   documentOf,
   type Form,
   FORMS,
+  LESSON_FORMS,
   median,
+  type Mishap,
   type Strike,
   type World,
   worldOf,
@@ -91,8 +93,8 @@ const unread = Effect.fn('unread')(function* ({ candidate, original, forms }: Bo
   for (const form of forms) {
     const twice = Effect.fn('twice')(function* (world: World) {
       yield* world.reset(startOf(form, NAME, 200));
-      const first = yield* world.run(form, NAME, Option.none(), false);
-      const second = yield* world.run(form, NAME, Option.none(), false);
+      const first = yield* world.run(form, NAME, { unread: true });
+      const second = yield* world.run(form, NAME, { unread: true });
       return { codes: [first.code, second.code], disk: yield* world.disk };
     });
     const ours = yield* twice(candidate);
@@ -206,7 +208,7 @@ const stopped = Effect.fn('stopped')(function* (
   strike: Strike,
 ) {
   yield* world.reset(start);
-  yield* world.run(form, NAME, Option.some(strike));
+  yield* world.run(form, NAME, { strike });
   yield* world.settle;
   const after = yield* world.disk;
   if (Option.isNone(oracle)) return { after, again: Option.none<string>() };
@@ -415,21 +417,139 @@ const emptied = Effect.fn('emptied')(function* ({ candidate, original, forms }: 
   return broken;
 });
 
-const LAWS = { names, unread, metadata, emptied, window, interrupted };
+/** What a run left, and how it ended. */
+const outcome = Effect.fn('outcome')(function* (
+  world: World,
+  form: Form,
+  name: string,
+  mishap: Mishap,
+) {
+  const { code } = yield* world.run(form, name, mishap);
+  return {
+    code,
+    modes: yield* world.shell('ls -l "$1" | cut -c1-10', world.content),
+    ...(yield* world.disk),
+  };
+});
+type Outcome = Effect.Success<ReturnType<typeof outcome>>;
+
+const outcomeTold = ({ code, documents, notes }: Outcome) => {
+  const texts = Object.values(documents).map((text) => `${text.length} bytes`);
+  return `exit ${code}, ${notes.length} notes, ${texts.join(' and ') || 'no document'}`;
+};
+
+/** A document that is taken away while Notes works on it: at every step of the
+ *  first script and, with `--split`, of the last. Then what a link names is
+ *  taken, and then the folder. */
+const vanished = Effect.fn('vanished')(function* ({ candidate, original, forms }: Both) {
+  const broken: string[] = [];
+  let held = 0;
+  let total = 0;
+  for (const form of forms) {
+    const name = form.document ?? NAME;
+    const turns = [1];
+    if (form.name === 'export --split') turns.push(2);
+    const whens = turns.flatMap((turn) =>
+      ['asked', 'made', 'answered'].map((at) => `${at} ${turn}`),
+    );
+    const cases = [
+      ...whens.map((when) => ({ what: 'file', when, runs: 20 })),
+      { what: 'link', when: 'made 1', runs: 3 },
+      { what: 'folder', when: 'made 1', runs: 3 },
+    ];
+    for (const { what, when, runs } of cases) {
+      const once = Effect.fn('once')(function* (world: World) {
+        yield* world.reset(startOf(form, name, 200));
+        const gone = yield* world.shell(
+          `cd "$1" && case $3 in
+file) printf %s "$1/$2" ;;
+folder) printf %s "$1" ;;
+link) mkdir -p ../kept && mv -f "$2" ../kept/real.md && ln -s ../kept/real.md "$2" && printf %s "$1/../kept/real.md" ;;
+esac`,
+          world.content,
+          name,
+          what,
+        );
+        return yield* outcome(world, form, name, { vanish: `${when} ${gone}` });
+      });
+      let equal = 0;
+      let told = '';
+      for (let i = 0; i < runs; i += 1) {
+        const [ours, theirs] = [yield* once(candidate), yield* once(original)];
+        if (Equal.equals(ours, theirs)) equal += 1;
+        else told = `${outcomeTold(ours)}; original ${outcomeTold(theirs)}`;
+      }
+      held += equal;
+      total += runs;
+      if (equal < runs) {
+        broken.push(`vanished: ${form.name}, ${what}, ${when}: ${equal} of ${runs} equal: ${told}`);
+      }
+    }
+  }
+  yield* Console.log(`vanished: ${held} of ${total} equal`);
+  return broken;
+});
+
+/** Sizes of a document, in bytes, and of the most that a file may have, in
+ *  kilobytes. Notes takes no text of megabytes. */
+const LIMITS = [
+  { bytes: 2000, limit: 1 },
+  { bytes: 100_000, limit: 0 },
+  { bytes: 100_000, limit: 20 },
+  { bytes: 5_000_000, limit: 20 },
+  { bytes: 5_000_000, limit: 3000 },
+];
+
+/** A write that the system stops part of the way leaves what the original's
+ *  leaves. */
+const cut = Effect.fn('cut')(function* ({ candidate, original, forms }: Both) {
+  const broken: string[] = [];
+  let held = 0;
+  let total = 0;
+  for (const form of forms) {
+    const name = form.document ?? NAME;
+    for (const { bytes, limit } of LIMITS.filter((each) => !form.makes || each.bytes < 1_000_000)) {
+      const once = Effect.fn('once')(function* (world: World) {
+        yield* world.reset(startOf(form, name, bytes));
+        return yield* outcome(world, form, name, { limit });
+      });
+      for (let i = 0; i < 6; i += 1) {
+        const [ours, theirs] = [yield* once(candidate), yield* once(original)];
+        total += 1;
+        if (Equal.equals(ours, theirs)) held += 1;
+        else if (i === 0) {
+          broken.push(
+            `cut: ${form.name}, ${bytes} bytes, ${limit} KB: ${outcomeTold(ours)}; original ${outcomeTold(theirs)}`,
+          );
+        }
+      }
+    }
+  }
+  yield* Console.log(`cut: ${held} of ${total} equal`);
+  return broken;
+});
+
+const LAWS = { names, unread, metadata, vanished, cut, emptied, window, interrupted };
+
+/** The laws of the write itself, which hold the lessons of `sabbath-school` too. */
+const OF_THE_WRITE = new Set(['vanished', 'cut']);
 
 const lawFlag = Flag.Literals('law', [
   'all',
   'names',
   'unread',
   'metadata',
+  'vanished',
+  'cut',
   'emptied',
   'window',
   'interrupted',
 ]).pipe(Flag.withDefault('all'));
 
-const formFlag = Flag.Literals('form', ['all', ...FORMS.map(({ name }) => name)]).pipe(
-  Flag.withDefault('all'),
-);
+const formFlag = Flag.Literals('form', [
+  'all',
+  ...[...FORMS, ...LESSON_FORMS].map(({ name }) => name),
+]).pipe(Flag.withDefault('all'));
 
 const originalFlag = Flag.String('original').pipe(Flag.withDefault('packages/cli/bin/manna'));
 
@@ -447,9 +567,16 @@ Command.make(
         original: yield* worldOf(path.resolve(base, original)),
         forms: FORMS.filter(({ name }) => form === 'all' || form === name),
       };
+      const every = [...FORMS, ...LESSON_FORMS].filter(
+        ({ name }) => form === 'all' || form === name,
+      );
       const broken: string[] = [];
       for (const [name, holds] of Object.entries(LAWS)) {
-        if (law === 'all' || law === name) broken.push(...(yield* holds(both)));
+        if (law === 'all' || law === name) {
+          let forms = both.forms;
+          if (OF_THE_WRITE.has(name)) forms = every;
+          broken.push(...(yield* holds({ ...both, forms })));
+        }
       }
       if (broken.length > 0) return yield* WritersDiffer.make({ broken });
       yield* Console.log(`WRITERS EXIT: 0 (${law}, seed ${seed})`);

@@ -18,6 +18,13 @@
 - Ergo: the time is shorter: about 2.3 ms against 4.9 ms for a document of 450 KB, most of it `osascript` ending. `osascript` outlives a program that is killed, in both, so a kill while it runs can leave a note too. Of a whole run `osascript` is the larger part in Ergo, which starts sooner, so a SIGKILL at a random point of the run loses the id more often: 164 of 360 against 25; within 30 ms after the note it is 1 of 140 against 8. The new text goes over the old one in one write, and what a longer old text leaves is cut off after it, so no kill leaves the file empty, as in the original; between the two calls a shorter text has the old one's end after it.
 - Guard: laws `emptied`, `window` and `interrupted` of `parity/writers-disk.ts`, which count both programs and compare what the next run leaves.
 
+## A full disk that cannot cut a document
+
+- Both: on a full APFS disk the new text goes over the old one, but a shorter text's old end cannot be cut off, so the document has it after the new text.
+- TypeScript: says nothing, status 0.
+- Ergo: `manna: …: no space left on device`, status 1. The bytes are the same.
+- Guard: none runs by itself: it was compared on a full 12 MB disk image, for 2 KB, 100 KB and 1.5 MB, three runs each. A write that a limit stops leaves the same in both: law `cut` of `parity/writers-disk.ts`.
+
 ## A failure's words
 
 - TypeScript: a log line with the time and a stack trace on stdout.
