@@ -596,29 +596,9 @@ const firstDb = (ns: Node[]) =>
     )
     .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0]?.rect;
 
-/** The seconds the bar says are left to sing (`0:30 of 2:00` leaves 90); none once the hymn has ended. */
-const leftToSing = (ns: Node[]) => {
-  const told = ns.find((n) => n.label === 'Open player' && n.type === 'Button')?.value ?? '';
-  const [at = 0, whole = 0] = Array.from(
-    told.matchAll(/(\d+):(\d\d)/g),
-    ([, minutes, seconds]) => Number(minutes) * 60 + Number(seconds),
-  );
-  return whole - at;
-};
-
-/** Hymn 100 sung on, past its count-in, its follow held so the page stands still. With less than a try's 40 s left of it, it is let end and played again, so no try straddles its end; its follow is held again only once it has resumed. */
+/** Hymn 100 opened afresh and sung from its start past its count-in, its follow held so the page stands still. */
 const sungStill = async (k: Kit) => {
-  const ns = await k.all();
-  if (has('Play hymn 100', 'Button')(ns)) await k.drive(['press', 'label="Play hymn 100"']);
-  else if (leftToSing(ns) < 40) {
-    await k.until(has('Play hymn 100 again', 'Button'), 40000);
-    await k.drive(['press', 'label="Play hymn 100 again"']);
-  }
-  await k.until(
-    (ns) => !has('Count-in')(ns) && ns.some((x) => x.label?.endsWith(', selected')),
-    12000,
-  );
-  if (has('Resume follow', 'Button')(await k.all())) return;
+  await k.playing(100);
   await k.drive(['gesture', 'pan', '200', '500', '0', '60', '400']);
   await k.until(has('Resume follow', 'Button'), 3000);
   await Bun.sleep(600);
@@ -648,7 +628,7 @@ const dbHeld = async (k: Kit, ms: number) => {
   };
 };
 
-/** Hymn 100 playing with chords on (the key button's tap, the dials shut again), its follow held so the page stands still: its first Db chord held 1.8 s, then 5 s, five times each, opens the chord's sheet on every lift and takes no seek, the hymn playing on. It is left playing with its chords on, for `stillUnderHold`. */
+/** Hymn 100 with chords on (the key button's tap, the dials shut again), played afresh for each try so none straddles the hymn's end, its follow held so the page stands still: its first Db chord held 1.8 s, then 5 s, five times each, opens the chord's sheet on every lift and takes no seek, the hymn playing on. It is left playing with its chords on, for `stillUnderHold`. */
 const chordHeld = async (k: Kit) => {
   await k.hymn(100);
   await chordsKey(k);
