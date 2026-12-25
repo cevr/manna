@@ -7,8 +7,9 @@ import github.com/cevr/ergo/modules/sqlite/sqlite
 import sql
 import strings
 
-// Store is an open file.
-type Store { db sql.DB }
+// Store is an open file. Reads of one that another process may be writing are
+// all of what was there at the first of them.
+type Store { db sql.DB, moment Option[sql.Conn] }
 
 // Unavailable is a store that cannot be opened or read.
 type Unavailable { Reason string }
@@ -17,21 +18,29 @@ type Unavailable { Reason string }
 // whole, as the TypeScript CLI opens it (`immutable=1`): SQLite takes no lock
 // on it, writes nothing beside it and does not look for a log of last writes.
 // The process holds it to its end.
-func Open(path string) Store fails Unavailable needs go.Foreign { try open(path, "&immutable=1", 0) }
+func Open(path string) Store fails Unavailable needs go.Foreign { Store{db: try open(path, "&immutable=1", 0), moment: None} }
 
 // OpenShared opens a file that another process may be writing, for reading
 // only. SQLite locks it as it reads, takes in the log of last writes beside it
 // (`-wal`), and waits so many milliseconds at a lock before it says that the
-// file is locked: the time that the TypeScript CLI gives the same file.
-func OpenShared(path string, waitMs int) Store fails Unavailable needs go.Foreign { try open(path, "", waitMs) }
+// file is locked: the time that the TypeScript CLI gives the same file. What
+// is written after the first read is not seen, so an answer of several reads
+// is whole.
+func OpenShared(path string, waitMs int) Store fails Unavailable needs go.Foreign {
+	let db = try open(path, "", waitMs)
+	let moment = sqlite.ReadOnly(db).Begin() catch {
+	case sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	Store{db: db, moment: Some[sql.Conn]{Value: moment}}
+}
 
-func open(path string, how string, waitMs int) Store fails Unavailable needs go.Foreign {
+func open(path string, how string, waitMs int) sqlite.DB fails Unavailable needs go.Foreign {
 	let options = sqlite.Options{BusyTimeoutMs: waitMs, WAL: false, ForeignKeys: false, Synchronous: ""}
-	let db = sqlite.OpenWith("file:"+escaped(path)+"?mode=ro"+how, options) catch {
+	sqlite.OpenWith("file:"+escaped(path)+"?mode=ro"+how, options) catch {
 	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
 		return unavailable(e)
 	}
-	Store{db: db}
 }
 
 // Make makes the file at path, an absolute one, by a script, and closes it.
@@ -54,10 +63,19 @@ func escaped(path string) string {
 
 // Query is the rows a statement gives.
 func Query(s Store, statement string, args []sql.Value) []sql.Row fails Unavailable {
-	s.db.Query(statement, args) catch {
-	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
-		return unavailable(e)
+	let rows = match s.moment {
+	case Some as moment:
+		moment.Value.Query(statement, args) catch {
+		case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+			return unavailable(e)
+		}
+	case None:
+		s.db.Query(statement, args) catch {
+		case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+			return unavailable(e)
+		}
 	}
+	rows
 }
 
 func unavailable(e sql.Failure) Unavailable {

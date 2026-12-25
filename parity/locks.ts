@@ -78,6 +78,10 @@ const suite: Suite = {
   sessions: () => [],
 };
 
+/** The original reads a book and then its paragraph, each as the store is by then: a
+ *  book taken away between the two is this failure (ergo/writings/DIFFERENCES.md). */
+const TORN = /WritingsPublicationNotFoundError/;
+
 interface Answer {
   readonly out: string;
   readonly err: string;
@@ -188,10 +192,11 @@ const together = Effect.fn('together')(function* (
       ({ read, side }) =>
         Effect.gen(function* () {
           const args = READS[read] ?? READS[0];
-
           const answer = yield* answerOf({ ergo, typescript }[side], args, world);
           const due = [...without.slice(read, read + 1), ...holding.slice(read, read + 1)];
           if (answer.code === 0 && due.some(sameAs(answer))) return [];
+          if (side === 'typescript' && who === 'writer' && TORN.test(answer.err + answer.out))
+            return [];
           return [told(args, side, answer)];
         }),
       { concurrency: 8 },

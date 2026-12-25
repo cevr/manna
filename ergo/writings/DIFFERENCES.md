@@ -30,4 +30,6 @@ A code that several publications have (`egw lookup PTUK`), a page 0 or past Java
 
 - TypeScript: every open writes the layout's version, so a program that keeps the write lock past 5 s fails every line that reads the writings.
 - Ergo: a line that reads writes nothing, so it answers at once from what was last committed. A lock that keeps readers out too ends both with status 1 and `database is locked` after 5 s.
-- Guard: the `past` law of `parity/locks.ts`.
+- TypeScript: each read of a line sees the store as it is by then, so `egw lookup` of a book that is taken away meanwhile can end with a logged `WritingsPublicationNotFoundError` where it otherwise says that nothing was found.
+- Ergo: all reads of a line see the store as it was at the first.
+- Guard: the `past` and `together` laws of `parity/locks.ts`.
