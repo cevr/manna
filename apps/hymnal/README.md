@@ -19,6 +19,8 @@ stays included so its CommonJS default export is available.
 
 ## The One 3 app on the phone
 
+`one3-ledger.md` says, part by part, what of the hymnal the One 3 app holds and by which check; `one3-remaining.md` groups what is left.
+
 `bun run build:app-one3:device` (`scripts/device.ts`) builds the One 3 app
 (`app-one3`) for iOS with its JS bundled, no dev server, and installs it on
 the paired iPhone beside the v2 hymnal: its own bundle id
