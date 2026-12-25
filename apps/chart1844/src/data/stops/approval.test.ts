@@ -1,6 +1,6 @@
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, test } from 'bun:test';
-import { Effect, FileSystem, Option } from 'effect';
+import { Effect, FileSystem, Option, Predicate } from 'effect';
 import { it } from 'effect-bun-test';
 
 import {
@@ -13,6 +13,7 @@ import {
   documentProblems,
   isOurs,
   sealOf,
+  outlineTextOf,
   stateOf,
   storeOf,
   storeProblems,
@@ -26,11 +27,23 @@ import { stopWordsOf } from './cut.ts';
 import { first } from './first.ts';
 import { stops } from './index.ts';
 import { oursOf } from './law.ts';
-import { label, said, type Ours, type Section, type Stop } from './stop.ts';
+import { outlineOf } from './outline.ts';
+import {
+  label,
+  line,
+  paragraph,
+  pull,
+  said,
+  type Block,
+  type Ours,
+  type Section,
+  type Stop,
+} from './stop.ts';
 
 /** The texts that wait for the owner's word today: a new text joins them, and only his word takes one off. */
 const WAITING = [
   'the-seven-times/line',
+  'the-seven-times/shape',
   'the-great-jubilee/fact-1/name',
   'the-great-jubilee/story/great-jubilee/title',
   'the-great-jubilee/story/great-jubilee/line-0',
@@ -41,6 +54,7 @@ const WAITING = [
   'the-great-jubilee/record/jubilee-1844/paragraph',
   'the-great-jubilee/afterwards/heading',
   'the-great-jubilee/record/jubilee-1844/standing',
+  'the-great-jubilee/shape',
 ];
 
 /**
@@ -57,12 +71,13 @@ const stopFour = approvedFiles.flatMap(({ file, entries }) =>
   entries.filter(() => file === 'first.json'),
 );
 
-/** The store with the line he has not read approved in it, for the law alone. */
-const withLine: Store = {
+/** The store with what waits of stop 4, its line and its shape, approved in it, for the law alone. */
+const withStopFour: Store = {
   ...approved,
   entries: [
     ...approved.entries,
     { text: 'the-seven-times/line', digest: '033d7b3e331a4e8f', word: word.question },
+    { text: 'the-seven-times/shape', digest: '615151368d0c16b3', word: word.question },
   ],
 };
 
@@ -259,16 +274,18 @@ describe('what the owner has approved', () => {
   });
 
   test('one character changed in any approved text makes that text, and no other, unapproved', () => {
-    const waiting = unapproved(texts, withLine);
+    const waiting = unapproved(texts, withStopFour);
     const held = texts.filter(({ name }) => !waiting.includes(name));
-    expect(held.length).toBe(withLine.entries.length);
+    expect(held.length).toBe(withStopFour.entries.length);
     for (const { name, text } of held)
       for (const changed of changesOf(text)) {
         const each = texts.map((other) => {
           if (other.name !== name) return other;
           return { ...other, text: changed };
         });
-        expect(unapproved(each, withLine).filter((at) => !waiting.includes(at))).toEqual([name]);
+        expect(unapproved(each, withStopFour).filter((at) => !waiting.includes(at))).toEqual([
+          name,
+        ]);
       }
   });
 
@@ -309,7 +326,7 @@ describe('what the owner has approved', () => {
       ['edson/heading', { sections: stop.sections.map(headed('Edson begins', 'Edson begin')) }],
     ];
     for (const [name, change] of planted)
-      expect(unapproved(textsOf({ ...stop, ...change }), withLine)).toEqual([
+      expect(unapproved(textsOf({ ...stop, ...change }), withStopFour)).toEqual([
         `the-seven-times/${name}`,
       ]);
   });
@@ -317,6 +334,101 @@ describe('what the owner has approved', () => {
   test('a text whose words changed says which word of his it had', () => {
     const changed = { name: entry.text, text: 'At a glance.' };
     expect(stateOf(changed)).toEqual(expect.objectContaining({ _tag: 'Changed', word }));
+  });
+});
+
+/** The keys of a stop that its shape leaves out: words, what they rest on, and what no reader is shown. */
+const NOT_OUTLINED = ['_tag', 'text', 'grounds', 'alt', 'shows', 'covered'];
+
+/** Every list one entry shorter, or with two neighbours changed about, but for sentences, whose order their own entries hold. */
+const movesOf = (list: ReadonlyArray<unknown>): ReadonlyArray<ReadonlyArray<unknown>> => [
+  ...list.map((_, at) => list.filter((_each, other) => other !== at)),
+  ...list.slice(1).flatMap((next, at) => {
+    if (Predicate.isTagged(next, 'Sentence')) return [];
+    return [[...list.slice(0, at), next, list[at], ...list.slice(at + 2)]];
+  }),
+];
+
+/** A value of a stop with each pointer, number and flag in it changed alone, and each list moved about. */
+const variantsOf = <A>(value: A): ReadonlyArray<unknown> => {
+  if (Predicate.isString(value)) return [`${value}-x`];
+  if (Predicate.isNumber(value)) return [value + 1];
+  if (Predicate.isBoolean(value)) return [!value];
+  if (Option.isOption(value))
+    return Option.match(value, {
+      onNone: () => [],
+      onSome: (held) => [Option.none(), ...variantsOf(held).map(Option.some)],
+    });
+  if (Array.isArray(value))
+    return [
+      ...movesOf(value),
+      ...value.flatMap((each, at) => variantsOf(each).map((changed) => value.with(at, changed))),
+    ];
+  if (!Predicate.isObject(value)) return [];
+  return Object.entries(value)
+    .filter(([key]) => !NOT_OUTLINED.includes(key))
+    .flatMap(([key, held]) => variantsOf(held).map((changed) => ({ ...value, [key]: changed })));
+};
+
+describe('the shape of a stop', () => {
+  const shown = (changed: Stop) => unapproved([outlineTextOf(changed)], withStopFour);
+  const blocked = (id: string, change: (blocks: ReadonlyArray<Block>) => ReadonlyArray<Block>) => ({
+    ...stop,
+    sections: stop.sections.map((section) => {
+      if (section.id !== id) return section;
+      return { ...section, blocks: change(section.blocks) };
+    }),
+  });
+
+  test('once approved waits again when what the stop points at changes, and is named', () => {
+    const edson = 'arsh-may-1-1856-page-18-5-although-there-may-still';
+    const planted = {
+      'a fourth quotation': blocked('edson', () => [paragraph('2520-edson', 4)]),
+      'another record': blocked('edson', () => [paragraph('2520-snow', 3)]),
+      'two blocks changed about': blocked('miller', (blocks) => blocks.toReversed()),
+      'a block taken away': blocked('miller', (blocks) => blocks.slice(1)),
+      'a block added': blocked('edson', (blocks) => [...blocks, line('seven-times', 4)]),
+      'another quotation set large': blocked('snow', ([told]) => [
+        ...Option.toArray(Option.fromUndefinedOr(told)),
+        pull(edson),
+      ]),
+    } satisfies Readonly<Record<string, Stop>>;
+    expect(shown(stop)).toEqual([]);
+    for (const [plant, changed] of Object.entries(planted))
+      expect([plant, shown(changed)]).toEqual([plant, ['the-seven-times/shape']]);
+    expect(stateOf(outlineTextOf(blocked('edson', () => [])), withStopFour)).toEqual(
+      expect.objectContaining({ _tag: 'Changed', word }),
+    );
+  });
+
+  test('holds every pointer and number a stop has, one by one', () => {
+    for (const { id, ...rest } of stops) {
+      const outline = outlineOf({ id, ...rest });
+      const same = variantsOf(rest).filter(
+        (changed) => outlineOf({ id, ...rest, ...Object(changed) }) === outline,
+      );
+      expect(same).toEqual([]);
+    }
+  });
+
+  test('is not changed by words of ours, or by what no reader is shown', () => {
+    const { standfirst, headline } = opening;
+    const other: Stop = {
+      ...stop,
+      title: label('Seven'),
+      covered: [],
+      opening: Option.some({
+        headline: label(`${headline.text}.`),
+        standfirst: standfirst.map(({ text }) => said(`${text} `)),
+        line: said('One warning.'),
+      }),
+      facts: stop.facts.map((fact) => {
+        if (!isOurs(fact.name)) return fact;
+        return { ...fact, name: label('A name') };
+      }),
+      sections: stop.sections.map((section) => ({ ...section, heading: label('A heading') })),
+    };
+    expect(outlineOf(other)).toBe(outlineOf(stop));
   });
 });
 
@@ -478,6 +590,10 @@ describe("the owner's document", () => {
     expect(documentProblems(document.replace('> Seven times over', '> Seven times'))).toEqual([
       'the-seven-times/headline: not in the document as it stands',
       'the-seven-times/headline: the digest is of other words',
+    ]);
+    expect(documentProblems(document.replace('the first 3 of', 'the first 4 of'))).toEqual([
+      'the-seven-times/shape: not in the document as it stands',
+      'the-seven-times/shape: the digest is of other words',
     ]);
     expect(document).toContain(`${texts.length} texts, ${WAITING.length} of them not approved`);
   });

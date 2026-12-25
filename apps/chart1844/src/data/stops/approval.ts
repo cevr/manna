@@ -12,6 +12,7 @@ import { chapterOf, lineOf, partOf, quotationId, quotationOf, recordOf, verseOf 
 import { STOP_IDS } from './ids.ts';
 import { stops } from './index.ts';
 import { readingOf, typeset } from './read.ts';
+import { outlineOf } from './outline.ts';
 import { verse, type Block, type Ground, type Ours, type Section, type Stop } from './stop.ts';
 
 const matching = (pattern: RegExp) => Schema.String.check(Schema.isPattern(pattern));
@@ -232,6 +233,14 @@ export const textsOf = (stop: Stop): ReadonlyArray<Text> => {
   }));
 };
 
+/** What a stop shows and in what order, held as its words are: a pointer or a number changed waits as a word does. */
+export const outlineTextOf = (stop: Stop): Text => ({
+  name: `${stop.id}/shape`,
+  text: outlineOf(stop),
+  grounds: [],
+  field: Option.none(),
+});
+
 /** The words of the view that stand on every stop. */
 const framed: ReadonlyArray<Text> = Object.entries(frame).map(([name, text]) => ({
   name: `every-stop/${name}`,
@@ -240,8 +249,11 @@ const framed: ReadonlyArray<Text> = Object.entries(frame).map(([name, text]) => 
   field: Option.none(),
 }));
 
-/** Every text of ours in the tour: those on every stop, then those each stop draws. */
-export const texts: ReadonlyArray<Text> = [...framed, ...stops.flatMap(textsOf)];
+/** All the owner is asked to approve: the texts on every stop, then those each stop draws and its shape. */
+export const texts: ReadonlyArray<Text> = [
+  ...framed,
+  ...stops.flatMap((stop) => [...textsOf(stop), outlineTextOf(stop)]),
+];
 
 /** The digest of a text's words, every letter, space and mark of them. */
 export const digestOf = (text: string): string =>
@@ -353,7 +365,7 @@ const stateSaid = (state: State): string => {
   return `approved: ${word}`;
 };
 
-const printed = (text: Text, store: Store): string => {
+const restsOf = (text: Text): ReadonlyArray<string> => {
   const bare = Option.match(text.field, {
     onNone: () => ['no record: it speaks of the page and asserts nothing of the sources'],
     onSome: () => ['no quotation of its own: it names what the record tells'],
@@ -363,23 +375,32 @@ const printed = (text: Text, store: Store): string => {
     onNonEmpty: (each) => each.map(groundSaid),
   });
   return [
-    `### ${text.name}`,
-    `> ${text.text}`,
-    '',
     ...Option.toArray(text.field).map((field) => `- Stands in ${field}`),
     ...grounds.map((ground) => `- Rests on ${ground}`),
+  ];
+};
+
+const printed = (text: Text, about: ReadonlyArray<string>, store: Store): string =>
+  [
+    `### ${text.name}`,
+    ...text.text.split('\n').map((row) => `> ${row}`),
+    '',
+    ...about,
     `- State: ${stateSaid(stateOf(text, store))}`,
     `- Digest: \`${digestOf(text.text)}\``,
     '',
   ].join('\n');
-};
+
+const OUTLINE_SAID = [
+  '- What the stop shows, in the order it is read; the words of ours in it stand above, each by itself',
+];
 
 /** The document the owner reads: what is not approved, then every text of ours with its grounds, state and digest. */
 export const documentOf = (store: Store = approved): string => {
   const waiting = unapproved(texts, store);
   const part = (heading: string, each: ReadonlyArray<Text>) => [
     `## ${heading}\n`,
-    ...each.map((text) => printed(text, store)),
+    ...each.map((text) => printed(text, restsOf(text), store)),
   ];
   return [
     '# The words of the tour that are ours\n',
@@ -387,17 +408,22 @@ export const documentOf = (store: Store = approved): string => {
     ...waiting.map((name) => `- ${name}`),
     '',
     ...part('On every stop', framed),
-    ...stops.flatMap((stop) =>
-      part(`Stop ${String(STOP_IDS.indexOf(stop.id) + 1)}: ${stop.title.text}`, textsOf(stop)),
-    ),
+    ...stops.flatMap((stop) => [
+      ...part(`Stop ${String(STOP_IDS.indexOf(stop.id) + 1)}: ${stop.title.text}`, textsOf(stop)),
+      printed(outlineTextOf(stop), OUTLINE_SAID, store),
+    ]),
   ].join('\n');
 };
 
 /** What is wrong with a document: a text of ours it leaves out or gives in other words, or a digest that is not of the words above it. */
 export const documentProblems = (document: string): ReadonlyArray<string> => {
   const held = [
-    ...document.matchAll(/^### (.+)\n> (.*)\n\n(?:- (?!Digest).*\n)+- Digest: `(\w+)`$/gm),
-  ].map(([, name = '', text = '', digest = '']) => ({ name, text, digest }));
+    ...document.matchAll(/^### (.+)\n((?:> .*\n)+)\n(?:- (?!Digest).*\n)+- Digest: `(\w+)`$/gm),
+  ].map(([, name = '', quoted = '', digest = '']) => ({
+    name,
+    text: quoted.trimEnd().replace(/^> /gm, ''),
+    digest,
+  }));
   return [
     ...texts
       .filter(({ name, text }) => !held.some((each) => each.name === name && each.text === text))
