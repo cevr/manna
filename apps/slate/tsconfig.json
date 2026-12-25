@@ -1,5 +1,0 @@
-{
-  "extends": "./.one/types/tsconfig/app.json",
-  "include": ["./**/*"],
-  "exclude": ["./scripts/**", "./node_modules/**", "./.one/**"]
-}
