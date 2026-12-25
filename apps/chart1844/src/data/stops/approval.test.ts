@@ -45,7 +45,6 @@ import {
 /** The texts that wait for the owner's word today: a new text joins them, and only his word takes one off. */
 const WAITING = [
   'the-seven-times/line',
-  'the-seven-times/shape',
   'the-great-jubilee/fact-1/name',
   'the-great-jubilee/story/great-jubilee/title',
   'the-great-jubilee/story/great-jubilee/line-0',
@@ -63,7 +62,7 @@ const WAITING = [
  * The seal of each word of the owner, over the word and every entry resting on it. A word once
  * answered is closed: its seal is never replaced, and a changed text waits for a new word.
  */
-const SEALS = { q275: 'fad8dd4bb9ac02b6' };
+const SEALS = { q275: 'fad8dd4bb9ac02b6', q279: '5ebfb2ec897a834d' };
 
 const stop = Option.getOrThrow(Option.fromUndefinedOr(first[0]));
 const opening = Option.getOrThrow(stop.opening);

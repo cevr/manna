@@ -6,5 +6,13 @@
     "answered": "Approved",
     "page": "/stops/the-seven-times",
     "commit": "c4da72dba1498c12dd1441c684356c6de5751a65"
+  },
+  {
+    "question": "q279",
+    "date": "2026-12-24",
+    "asked": "Stop 4, 'The seven times': do you approve what the stop shows and in what order? (The list of its shape, the same as the page read for q275.)",
+    "answered": "Yes, approved",
+    "page": "/stops/the-seven-times",
+    "commit": "ae733885383f4e36c998b86ecb43ad736d3069c4"
   }
 ]
