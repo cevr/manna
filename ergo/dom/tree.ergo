@@ -17,8 +17,9 @@ type node { Name string, Space Space, Attrs []tagsoup.Attr, Text string }
 // order of the document.
 type Tree { nodes []node, kids [][]int }
 
-// Element is an element of a tree.
-type Element { tree Tree, at int }
+// Element is where an element is in its tree, which answers for it: an element
+// that held the tree would be a copy of it.
+type Element { at int }
 
 // Elements is every element called name, in the document's order.
 func Elements(t Tree, name string) []Element {
@@ -27,7 +28,7 @@ func Elements(t Tree, name string) []Element {
 	for len(waiting) > 0 {
 		let at = waiting[len(waiting)-1]
 		waiting = waiting[0 : len(waiting)-1]
-		if t.nodes[at].Name == name { out = out.Append(Element{tree: t, at: at}) }
+		if t.nodes[at].Name == name { out = out.Append(Element{at: at}) }
 		let kids = t.kids[at]
 		for i in 0..len(kids) { waiting = waiting.Append(kids[len(kids)-1-i]) }
 	}
@@ -35,12 +36,12 @@ func Elements(t Tree, name string) []Element {
 }
 
 // Attribute is the value of an element's attribute.
-func Attribute(e Element, name string) Option[string] { tagsoup.Attribute(e.tree.nodes[e.at].Attrs, name) }
+func Attribute(t Tree, e Element, name string) Option[string] { tagsoup.Attribute(t.nodes[e.at].Attrs, name) }
 
 // Text is all the text inside an element but that of a script or a style.
-func Text(e Element) string {
+func Text(t Tree, e Element) string {
 	let mut out = strings.NewBuilder()
-	e.tree.write(&out, e.at)
+	t.write(&out, e.at)
 	out.String()
 }
 

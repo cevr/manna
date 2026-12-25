@@ -54,10 +54,11 @@ test TreesAreParse5s {
 
 // AScriptsTextIsNoText, nor a style's: cheerio's `text` leaves both out.
 test AScriptsTextIsNoText {
-	let links = Parse("<template><a href=x>a<b>b</b><script>c</script><style>d</style>&amp;e</a></template><A>f").Elements("a")
+	let tree = Parse("<template><a href=x>a<b>b</b><script>c</script><style>d</style>&amp;e</a></template><A>f")
+	let links = tree.Elements("a")
 	assert len(links) == 2
-	assert links[0].Text() == "ab&e"
-	assert links[0].Attribute("href") == Some[string]{Value: "x"}
-	assert links[1].Text() == "f"
-	assert links[1].Attribute("href") == None
+	assert tree.Text(links[0]) == "ab&e"
+	assert tree.Attribute(links[0], "href") == Some[string]{Value: "x"}
+	assert tree.Text(links[1]) == "f"
+	assert tree.Attribute(links[1], "href") == None
 }

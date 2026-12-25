@@ -15,11 +15,12 @@ func Weeks(html string) []Links {
 	let mut out = []Links{}
 	let mut lesson Option[string] = None
 	let mut egw Option[string] = None
-	for each in dom.Elements(dom.Parse(html), "a") {
-		if !button(each) { continue }
-		let href = each.Attribute("href")
+	let page = dom.Parse(html)
+	for each in page.Elements("a") {
+		if !button(page.Attribute(each, "class").GetOr("")) { continue }
+		let href = page.Attribute(each, "href")
 		if href == None { continue }
-		match javascript.Trim(each.Text()) {
+		match javascript.Trim(page.Text(each)) {
 		case "Teachers PDF":
 			lesson = href
 		case "EGW Notes PDF":
@@ -37,8 +38,8 @@ func Weeks(html string) []Links {
 	out
 }
 
-// button tells whether a link looks like the page's buttons.
-func button(link dom.Element) bool {
-	let classes = javascript.Fields(link.Attribute("class").GetOr(""))
+// button tells whether a link of these classes looks like the page's buttons.
+func button(class string) bool {
+	let classes = javascript.Fields(class)
 	slices.Contains(classes, "btn-u") && slices.Contains(classes, "btn-u-sm")
 }
