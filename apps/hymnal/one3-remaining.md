@@ -13,14 +13,15 @@ The one fault left among the words: on a playing hymn a chord held past the word
 - Simulator: yes
 - Done: the pager step holds a chord 1.8 s and 5 s over a playing hymn and reads the sheet opened on the lift, with no seek taken, five times of five; the step is red at the base; `bun tools/web-parity.ts v2 pilot --steps 'stored chords on'` is all green, with F18's simulator step still green.
 
-## 2. `one3-gemma-terms`
+## 2. `one3-one-upgrade`
 
-One 3's layout ends the app when the Gemma terms, one long text, are shown and hidden.
+One 3.2.1's layout reads a node it has freed, so any element leaving the page can end the app; 3.3.0 mends it. The app moves to the latest One, 3.23.0. The Terms' step is written and waits for it.
 
 - Rows: L9
-- Writes: `app-one3/settings/About.tsx`, `app-one3/settings/settings.css`; `tools/ios-steps/one3-hy-row-press.ts`
+- Writes: `app-one3/player/givesWay.ts`, `app-one3/find/FindBar.tsx`, `app-one3/reader/SeekArea.tsx`, `app-one3/tsconfig.json`; `README.md` (each line that names 3.2.1); the installed One of each host, which other workspaces share
 - Simulator: yes
-- Done: the row-press step shows and hides the terms ten times at the smallest and the largest text size, reads the terms' last words each time, and the app has one pid throughout.
+- Known from a scratch install of 3.23.0 with Xcode 27.2 (`tmp/orchestrate/hymnapp/one3-gemma-terms/logs/`): the simulator build, its Swift included, both typechecks and the 148 `app-one3` tests are green after two edits and one regeneration. `useRouteValues` and `useKeyboardValues` are imported from `one`, no longer from `one/values`; `bun app-one3/config/tsconfig.ts` writes the new paths. `one check` tells one error, `aria-keyshortcuts` on a shared `<div>` in `SeekArea.tsx`. Not tried: the web build, a phone build, the other steps, Android's audio.
+- Done: the hymnal builds for the web, the simulator and a phone on 3.23.0; every committed simulator step and `bun tools/web-parity.ts v2 pilot` are run again on it, with no row turned from verified; the row-press step shows and hides the Terms ten times at the smallest and the largest text size, reads their last words each time, in one process.
 
 ## 3. `one3-tuner-rest`
 

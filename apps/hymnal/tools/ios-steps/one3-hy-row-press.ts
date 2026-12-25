@@ -15,14 +15,17 @@
  * (else it names both heights: the content fits, nothing to scroll). Each press finds its control where the
  * last left it, what an opening press opened put back, else on the app
  * opened afresh. Each check prints `ok` or `FAIL` through `report`, named
- * `press: …`; `IOS_PRESS_ONLY` (comma-separated kind names) runs only those
+ * `press: …`. The Gemma terms are then shown and hidden ten times at the
+ * smallest and the largest text size, their last words read each time, the
+ * app one process throughout (`termsChecks`). `IOS_PRESS_ONLY` (comma-separated kind names) runs only those
  * kinds.
  */
 
 import { pressBeside } from '../ios-beside';
+import { describeAll } from '../ios-describe';
 import { atRest } from '../ios-rest';
 import { inHymnal } from '../ios-front';
-import { openLink, appearance, terminated } from '../ios-sim';
+import { openLink, appearance, contentSize, terminated } from '../ios-sim';
 import { storeSet } from '../ios-store';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
@@ -44,6 +47,14 @@ const CHECKED = 'radio button, checked';
 const STILL_AND_DRIFTS = [0, 2, 4, 8] as const;
 const DRAG = 30;
 const TRIES = 3;
+const TERMS = 'the Gemma terms in Settings';
+const TERMS_TIMES = 10;
+const TERMS_SIZES = [
+  ['smallest', 'extra-small'],
+  ['largest', 'accessibility-extra-extra-extra-large'],
+] as const;
+/** The words the Terms end on. */
+const TERMS_END = 'are archived here (https://ai.google.dev/gemma/terms-archive).';
 
 /** A kind of control: how the app is brought to it, the control, how far in from its left its title's text stands, which way a drag scrolls its view, whether its press opened what it opens, and how that is put back. */
 interface Kind {
@@ -293,7 +304,7 @@ const kinds = (k: Kit): Array<Kind> => [
     undo: () => k.stillOn('System'),
   },
   {
-    name: 'the Gemma terms in Settings',
+    name: TERMS,
     reads: 'Button "Gemma Terms of Use"',
     reach: async () => {
       await k.home();
@@ -553,6 +564,63 @@ async function pressedLook(d: IosDrive, k: Kit) {
   );
 }
 
+/** The hymnal's process, by the pid idb gives with the app in front; none once five seconds of reads name another app or none, as after a crash. */
+const pidInFront = async (udid: string): Promise<number | undefined> => {
+  for (let t = 0; t < 5000; t += 400) {
+    const { exitCode, stdout } = await describeAll(udid);
+    const seen: ReadonlyArray<{ type?: string; AXLabel?: string | null; pid?: number }> =
+      exitCode === 0 ? JSON.parse(stdout) : [];
+    const pid = seen.find((e) => e.type === 'Application' && e.AXLabel === 'Hymnal')?.pid;
+    if (pid !== undefined) return pid;
+    await Bun.sleep(400);
+  }
+  return undefined;
+};
+
+/** Whether the Gemma Terms are shown, read by their last words. */
+const termsShown = (ns: Array<Node>) =>
+  ns.some((n) => (n.label ?? '').trimEnd().endsWith(TERMS_END));
+
+/** The Gemma Terms shown and hidden ten times, ended early once the app in front is another process or none, or a press is refused. */
+const termsPressed = async (d: IosDrive, k: Kit) => {
+  const first = await pidInFront(d.udid);
+  const seen = { shown: 0, hidden: 0, first, pid: first, refused: '' };
+  const press = async () => {
+    await k.stillBeside('Gemma Terms of Use').catch((cause: unknown) => {
+      seen.refused = String(cause).slice(0, 200);
+    });
+    seen.pid = await pidInFront(d.udid);
+    return seen.refused === '' && seen.pid !== undefined && seen.pid === first;
+  };
+  for (let t = 0; t < TERMS_TIMES; t++) {
+    if (!(await press())) break;
+    if (termsShown(await k.until(termsShown, 5000))) seen.shown++;
+    if (!(await press())) break;
+    if (!termsShown(await k.until((ns) => !termsShown(ns), 5000))) seen.hidden++;
+  }
+  seen.pid = await pidInFront(d.udid);
+  return seen;
+};
+
+/** The Gemma Terms at the smallest and the largest text size: each of ten showings ends on the Terms' last words, each hiding takes them away, and one process is the app from the first to the last. */
+async function termsChecks(d: IosDrive, k: Kit, kind: Kind) {
+  for (const [named, size] of TERMS_SIZES) {
+    await contentSize(d.udid, size);
+    if ((await kind.reach()) === undefined) await kind.reach();
+    const { first, ...seen } = await termsPressed(d, k);
+    d.report(
+      `press: ${kind.name}, shown to their last words and hidden ${TERMS_TIMES} times at the ${named} text size, in one process`,
+      first !== undefined &&
+        seen.pid === first &&
+        seen.refused === '' &&
+        seen.shown === TERMS_TIMES &&
+        seen.hidden === TERMS_TIMES,
+      `shown ${seen.shown}/${TERMS_TIMES}, hidden ${seen.hidden}/${TERMS_TIMES}, pid ${first ?? 'none'} then ${seen.pid ?? 'none'}${seen.refused === '' ? '' : `; ${seen.refused}`}`,
+    );
+  }
+  await contentSize(d.udid, 'large');
+}
+
 export async function rowPressChecks(d: IosDrive) {
   const k = kit(d);
   const only = Bun.env['IOS_PRESS_ONLY']?.split(',');
@@ -568,6 +636,7 @@ export async function rowPressChecks(d: IosDrive) {
       reading(control),
     );
     if (readOnly) continue;
+    if (kind.name === TERMS) await termsChecks(d, k, kind);
     const press = presser(d, k, kind);
     await pressChecks(d, kind, press);
     await dragChecks(d, kind, press);
