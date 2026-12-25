@@ -2,7 +2,7 @@
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Array as Arr, Console, Effect, Equal, Option, Path, Random, Schema } from 'effect';
+import { Array as Arr, Console, Effect, Equal, Fiber, Option, Path, Random, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 
 import { binaryFlag, seedFlag } from './flags.ts';
@@ -286,14 +286,15 @@ const campaign = Effect.fn('campaign')(function* (
 
 const faults = (where: string, signal: Strike['signal'], ours: Left): ReadonlyArray<string> => [
   ...[`${where}: ${ours.stray} left a stray file`].filter(() => ours.stray > 0),
+  ...[`${where}: ${ours.empty} empty`].filter(() => ours.empty > 0),
   ...[`${where}: ${ours.torn} torn`].filter(() => ours.torn > 0),
   ...[`${where}: ${ours.unsaved} ids not saved`].filter(
     () => signal === 'SIGINT' && ours.unsaved > 0,
   ),
 ];
 
-/** How many more the candidate may have of what a kill within microseconds, or
- *  a random point near the note, leaves of either program. */
+/** How many more notes without an id the candidate may have than the original,
+ *  of the kills at random points near the note. */
 const LUCK = 3;
 
 /** Laws 3 and 4: what a run that is stopped leaves, and what the next one makes
@@ -328,9 +329,6 @@ const interrupted = Effect.fn('interrupted')(function* ({ candidate, original, f
   );
   if (oursNear.unsaved > theirsNear.unsaved + LUCK) {
     broken.push(`interrupted: ${oursNear.unsaved} ids not saved near the note`);
-  }
-  if (ours.empty > theirs.empty + LUCK) {
-    broken.push(`interrupted: ${ours.empty} documents empty`);
   }
   return broken;
 });
@@ -377,13 +375,54 @@ const window = Effect.fn('window')(function* ({ candidate, original, forms }: Bo
   return broken;
 });
 
-const LAWS = { names, unread, metadata, window, interrupted };
+/** Looks at a document's size, over and over, until it is told to stop, and
+ *  says how many times it looked and how many times there was nothing. */
+const WATCHER = `rm -f "$2"
+exec perl -e 'my ($document, $done, $looks, $empty) = (@ARGV, 0, 0);
+open my $on, ">", "$done.on"; close $on;
+my $end = time + 30;
+until (-e $done || time > $end) { for (1 .. 200) { $looks += 1; my $size = -s $document; $empty += 1 if -e _ && !$size } }
+print "$looks $empty"' "$1" "$2"`;
+
+/** While a document is written over, nobody finds it empty: a run that is
+ *  killed at any moment leaves words in it. */
+const emptied = Effect.fn('emptied')(function* ({ candidate, original, forms }: Both) {
+  const broken: string[] = [];
+  for (const form of forms) {
+    const start = startOf(form, NAME, 450_000);
+    const watched = Effect.fn('watched')(function* (world: World) {
+      const done = `${world.dir}/watched`;
+      let sum = { looks: 0, empty: 0 };
+      for (let i = 0; i < 10; i += 1) {
+        yield* world.reset(start);
+        yield* world.shell('rm -f "$1.on"', done);
+        const watcher = yield* Effect.forkChild(
+          world.shell(WATCHER, `${world.content}/${NAME}`, done),
+        );
+        yield* world.shell('until test -e "$1.on"; do sleep 0.01; done', done);
+        yield* world.run(form, NAME);
+        yield* world.shell(': > "$1"', done);
+        const [looks = 0, empty = 0] = (yield* Fiber.join(watcher)).split(' ').map(Number);
+        sum = { looks: sum.looks + looks, empty: sum.empty + empty };
+      }
+      return sum;
+    });
+    const [theirs, ours] = [yield* watched(original), yield* watched(candidate)];
+    const line = `emptied: ${form.name}: ${ours.empty} of ${ours.looks} looks, original ${theirs.empty} of ${theirs.looks}`;
+    yield* Console.log(line);
+    if (ours.empty > 0 || ours.looks < 1000) broken.push(line);
+  }
+  return broken;
+});
+
+const LAWS = { names, unread, metadata, emptied, window, interrupted };
 
 const lawFlag = Flag.Literals('law', [
   'all',
   'names',
   'unread',
   'metadata',
+  'emptied',
   'window',
   'interrupted',
 ]).pipe(Flag.withDefault('all'));

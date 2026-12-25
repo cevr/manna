@@ -17,21 +17,17 @@ import { Command } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-const OPENS = '\tlet file = d.host.OpenExisting(real) catch {';
+const OPENS = '\toverwrite(real, text) catch {';
 const REPLACED = `\td.host.WriteFile(path, text) catch {
 	case fs.NotFound, fs.Denied, fs.Failed:
 		return Lost{Path: path, Reason: "no place"}
 	}
 ${OPENS}`;
-const WRITES = '\tfile.Write(text) catch {';
-const SYNCED = `\tfile.Sync() catch {
-	case fs.Denied, fs.Failed:
-	}
-`;
-const HALVED = `\tfile.Write("-") catch {
-	case fs.Denied, fs.Failed:
-	}
-${SYNCED}${WRITES}`;
+const WRITES = '\tlet _ = file.WriteString(text) catch {';
+const SYNCED = '\ttry file.Sync()\n';
+const HALVED = `\tlet _ = try file.WriteString("+")
+${SYNCED}\tlet _ = try file.Seek(0, 0)
+${WRITES}`;
 
 /** Changes to the way a document is written, each with a law of `writers-disk.ts`
  *  that must see it, on one form, and the words that it says. */
@@ -66,11 +62,29 @@ const MUTANTS = [
   {
     name: 'a-link-is-not-followed',
     file: 'notes/files.ergo',
-    from: 'OpenExisting(real)',
-    to: 'OpenExisting(path)',
+    from: 'overwrite(real, text)',
+    to: 'overwrite(if real == "" { real } else { path }, text)',
     law: 'metadata',
     form: 'readings export',
     says: /metadata: readings export, link: lost/u,
+  },
+  {
+    name: 'a-file-is-emptied-first',
+    file: 'notes/files.ergo',
+    from: 'gos.O_WRONLY|',
+    to: 'gos.O_WRONLY|gos.O_TRUNC|',
+    law: 'emptied',
+    form: 'messages export',
+    says: /emptied: messages export: [1-9]/u,
+  },
+  {
+    name: 'an-old-end-stays',
+    file: 'notes/files.ergo',
+    from: 'file.Truncate(int64(len(text)))',
+    to: 'file.Truncate(int64(len(text) + 1))',
+    law: 'metadata',
+    form: 'studies delete',
+    says: /studies delete/u,
   },
   {
     name: 'a-text-in-two-writes',
