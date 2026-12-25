@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/* oxlint-disable no-restricted-imports, effect/noGlobals, effect/noTernary, effect/noNullish, effect/noTryCatch, effect/noUnknownParameters, effect/noRuntimeTypeof, effect/noUnsafeDictionaryType -- a driver of the CLI's own functions, held against the port: nothing stands between a line and the function. */
+/* oxlint-disable effect/noGlobals, effect/noTernary, effect/noNullish, effect/noTryCatch, effect/noUnknownParameters, effect/noRuntimeTypeof, effect/noUnsafeDictionaryType -- a driver of the CLI's own functions, held against the port: nothing stands between a line and the function. */
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';

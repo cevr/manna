@@ -104,7 +104,6 @@ export const suiteNamed = Effect.fn('suiteNamed')(function* (name: string) {
   const known = (yield* fs.readDirectory(folder)).map((file) => path.basename(file, '.ts'));
   if (!known.includes(name)) return yield* NoSuite.make({ name, known });
   const loaded: { readonly suite: Suite } = yield* Effect.promise(
-    // oxlint-disable-next-line effect/noDynamicImports -- a suite is found by its file's name, so adding one edits no shared list
     () => import(path.join(folder, `${name}.ts`)),
   );
   return loaded.suite;
