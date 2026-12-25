@@ -190,9 +190,10 @@ sound) and found one the render can conform: HDR fails `FootageHdr`, naming
 the iPhone's setting, and a take with no sound `FootageSilent`; a take whose
 sound is lossy imports with `footage.lossy`. Importing the same bytes again
 answers the name they have; a name holding other bytes fails
-`FootageNameTaken` (a second recording is a second name). Both cameras a talk
-is shot on import as they record: an iPhone's HEVC MOV and a Sony ZV-E10's
-XAVC S (H.264 MP4, landscape, framed to 9:16 by the talk's `frame` knob).
+`FootageNameTaken` (a second recording is a second name). The owner records a talk
+in Photo Booth and hands over the `.mov`. An iPhone's HEVC MOV and a Sony
+ZV-E10's XAVC S (H.264 MP4) import as they record too; a landscape picture is
+framed to 9:16 by the talk's `frame` knob.
 `make [name…]` derives, under `<FILMS_OUT>/footage/<name>/<sha12>/`, the
 mezzanine (H.264 at the original's size, CRF 16, a key frame every second)
 and the proxy (1280 on its long side, never larger than the original, CRF 26,
