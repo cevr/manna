@@ -6,6 +6,32 @@ test ASectionStartsAtItsHeading {
 	assert ReadSection("# Only a title\n### And a third\n##none") == None
 }
 
+// ATitleIsWhatStandsAfterItsNumber, which is digits of ASCII, a point and a space,
+// and may be nothing.
+test ATitleIsWhatStandsAfterItsNumber {
+	let titles = []string{
+		"## 2. |", "## 2.\t|", "## 2.\u00a0 \u2028|", "## 2. \r|", "##\ufeff2. |",
+		"## 2.|2.", "## 2|2", "## 2 .|2 .", "## . |.", "## ...|...", "## 2. ...|...", "## 2. 2024|2024", "## 2. 3. |3.",
+		"## 2. 3. Four|3. Four", "## 2.1. Four|2.1. Four", "## 2.1 Four|2.1 Four", "## 2) Four|2) Four", "## ٢. Four|٢. Four", "## ２. |２.",
+	}
+	for each in titles {
+		let (line, want) = match strings.Cut(each, "|") {
+		case Some as pair:
+			(pair.Value.Before, pair.Value.After)
+		case None:
+			(each, "")
+		}
+		let title = match ReadSection(line + "\nText") {
+		case Some as read:
+			read.Value.Title
+		case None:
+			"none"
+		}
+		assert (line, title) == (line, want)
+	}
+	assert ReadSection("## \u00a0\t") == None
+}
+
 test ASymbolIsSortedWithoutItsArticle {
 	assert sortKey("**The Well** — x") == "well"
 	assert sortKey("**An  Ox**") == "ox"

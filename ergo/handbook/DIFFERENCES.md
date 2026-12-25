@@ -15,5 +15,5 @@
 ## The order of symbols in another script
 
 - TypeScript: `localeCompare`, ICU's order of every script.
-- Ergo: ICU's order for Latin letters, marks, digits and signs, and for `æ œ ß ø đ ð ł ħ`; other letters (`ŋ`, `ŧ`, `ı`, Greek, Hebrew) by code point.
+- Ergo: ICU's order for Latin letters, marks, digits and signs, and for `æ œ ß ø đ ð ł ħ`; other letters (`ŋ`, `ŧ`, `ı`, Greek, Hebrew), digits of other scripts (`٢`, `²`) and signs that take no room or are odd spaces (U+200B, U+FEFF, U+00A0) by code point.
 - Guard: `ALetterSpelledAsTwoSortsAsThem`, `CompareIsLocaleCompare`.

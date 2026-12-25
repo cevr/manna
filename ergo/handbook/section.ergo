@@ -32,7 +32,10 @@ func heading(line string) Option[string] {
 }
 
 // pastSpace is a text from its first character that is no space on.
-func pastSpace(text string) string { strings.Slice(text, strings.Index(text, javascript.Trim(text)), len(text)) }
+func pastSpace(text string) string {
+	let rest = javascript.Trim(text)
+	if rest == "" { "" } else { strings.Slice(text, strings.Index(text, rest), len(text)) }
+}
 
 // unnumbered is a text without "12. " at its start.
 func unnumbered(text string) string {

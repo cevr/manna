@@ -48,6 +48,18 @@ const SECTIONS = {
     '## End\n\n**Symbols defined here:**\n\n- a.\n- **A b** x\n- \n- **Zeta** — z.  \n- **10** — ten\n- **9** — nine\n- **ab-c** — dash\n- **a  b** — two\n- **an  Apple** — a\n- **AN ant** — a',
 };
 
+/** Headings by what stands after "##": a number with no title, or one that is
+ *  punctuation, a number itself or in digits of another script. */
+const TITLES = [
+  ...[' 2. ', ' 2.\t', ' 2. \u00a0\u2028', ' 2. \r', '\t2.   ', ' 2.', ' 2', ' .', ' . ', ' ...'],
+  ...[' 2. ...', ' 2. —', ' 2. 2024', ' 2. 3. ', ' 2. 3. Four', ' 2. 3. 4. ', ' 2.1. Four'],
+  ...[' 2.1 Four', ' 2.Four', ' 2) Four', ' 2 . Four', ' 007. ', ' \u0662. Four', ' \uff12. '],
+  ...[' \u0968. ', ' -2. ', ' 2. #', ' 2. ##', '\u00a02. ', '\ufeff2. ', ' 99999999999999999999. '],
+  ...[' 2.\u200b', ' 2. \u200b', ' 2.\u0085x', ' \u00b2. ', ' **2. **'],
+] as const;
+
+const titled = (title: string) => `##${title}\nText\n\n**Symbols defined here:**\n- **Sign** — s\n`;
+
 const FULL = {
   title: 'The Well — A "Study"',
   topic: 'Wells: and more',
@@ -130,6 +142,8 @@ const LINES = [
   '# One',
   '## Two words',
   '## 3. Third',
+  '## 3. ',
+  '## 3. 4. ',
   '##  10.  Spaced ',
   '### Deep',
   '**Symbols defined here:**',
@@ -152,6 +166,20 @@ const LINES = [
   '\r',
 ] as const;
 
+/** A handbook for each title, and one of them all. */
+const titles: Environment = Object.fromEntries([
+  ...TITLES.map((title, i) => [`${i}.md`, titled(title)] as const),
+  ...TITLES.map((_, i) => [`${i}.json`, encodeJson(one(`${i}.md`))] as const),
+  [
+    'all.json',
+    encodeJson({
+      ...SHORT,
+      createdAt: 'c',
+      sections: TITLES.map((_, i) => ({ file: `${i}.md`, part: ['I', 'II'][i % 2] ?? '' })),
+    }),
+  ] as const,
+]);
+
 const DRAWN = 24;
 
 /** A seed's handbooks, each a folder of its own. */
@@ -159,7 +187,7 @@ const drawn = (seed: number): Environment => {
   const g = generator(seed * 6007);
   const section = () =>
     Arr.makeBy(3 + (g.next() % 14), (i) => {
-      if (i === 1) return g.pick('## Head', '## 1. Head', '##\tTabbed', '## The — Head');
+      if (i === 1) return g.pick('## Head', '## 1. Head', '## 1. ', '##\tTabbed', '## The — Head');
       return g.pick(...LINES);
     }).join(g.pick('\n', '\n', '\r\n'));
   return Object.fromEntries(
@@ -280,6 +308,13 @@ const sessions = (seed: number): ReadonlyArray<Session> => [
     ],
     ...kept,
   },
+  {
+    name: 'titles',
+    steps: [...TITLES.map((_, i) => `${i}`), 'all'].map((name) =>
+      saved('titles', '--manifest', `titles/${name}.json`, '-o', `titled-${name}.md`),
+    ),
+    ...kept,
+  },
   { name: 'faulty', steps: FAULTY.map((_, i) => saved('book', '--manifest', faulty(i))), ...kept },
   { name: 'process', steps: [saved('book', '--manifest', 'pipe.json', '-o', 'piped.md')], ...kept },
   {
@@ -331,6 +366,7 @@ const world = (dir: string) =>
     texts: {
       ...files('book/', SECTIONS),
       ...files('book/', MANIFESTS),
+      ...files('titles/', titles),
       ...files('faulty/', Object.fromEntries(FAULTY.map((text, i) => [`${i}.json`, text]))),
       ...files('', drawn(7)),
       ...files('', drawn(42)),

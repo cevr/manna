@@ -15,6 +15,13 @@
       "killers": ["ASectionStartsAtItsHeading"]
     },
     {
+      "name": "a-number-with-no-title-is-one",
+      "file": "section.ergo",
+      "from": "if rest == \"\" { \"\" } else",
+      "to": "if rest == \"\" { text } else",
+      "killers": ["ATitleIsWhatStandsAfterItsNumber"]
+    },
+    {
       "name": "a-symbols-second-line-is-lost",
       "file": "section.ergo",
       "from": "out[len(out)-1] = out[len(out)-1] + \" \" + line",
