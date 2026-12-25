@@ -73,8 +73,8 @@
     {
       "name": "a-spelled-letter-ties-with-its-two",
       "file": "../javascript/collate.ergo",
-      "from": "if i == 0 { out.Marks = out.Marks.Append(1000 + int(r)) }",
-      "to": "if i == 9 { out.Marks = out.Marks.Append(1000 + int(r)) }",
+      "from": "if i == 0 { out.Marks = out.Marks.Append(1000 + int(Runes(small)[0])) }",
+      "to": "if i == 9 { out.Marks = out.Marks.Append(1000 + int(Runes(small)[0])) }",
       "killers": ["ALetterSpelledAsTwoSortsAsThem"]
     },
     {

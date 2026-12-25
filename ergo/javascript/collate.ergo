@@ -82,7 +82,7 @@ func decomposed(text string) weights {
 			for i, each in Runes(plain.Value) {
 				out.Bases = out.Bases.Append(1000 + int(each))
 				out.Marks = out.Marks.Append(0)
-				if i == 0 { out.Marks = out.Marks.Append(1000 + int(r)) }
+				if i == 0 { out.Marks = out.Marks.Append(1000 + int(Runes(small)[0])) }
 				out.Cases = out.Cases.Append(capital)
 			}
 			continue
