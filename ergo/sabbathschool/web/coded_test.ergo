@@ -1,0 +1,58 @@
+import crc32
+import strings
+import zlib
+
+func read(body []byte, coding string) string {
+	Decoded(body.Text(), []string{coding}) catch {
+	case Broken:
+		"! broken"
+	}
+}
+
+// flipped is bytes with one of them changed, counted from the end.
+func flipped(bytes []byte, back int) []byte {
+	let mut out = bytes.Clone()
+	out[len(out)-back] = out[len(out)-back] ^ byte(1)
+	out
+}
+
+// ACutBodyIsNotWhole, wherever the cut is, and neither is one with a wrong
+// checksum or length: nothing of it is given.
+law ACutBodyIsNotWhole(text string, at int) {
+	let bytes = strings.Bytes(text)
+	for coding in []string{"gzip", "deflate"} {
+		let coded = if coding == "gzip" { zlib.Gzip(bytes) } else { zlib.Deflate(bytes) }
+		let cut = 1 + (at%(len(coded)-1)+len(coded)-1)%(len(coded)-1)
+		if read(coded, coding) != text || read(coded[0:cut], coding) != "! broken" || read(flipped(coded, 1), coding) != "! broken" { return false }
+	}
+	let coded = zlib.Gzip(bytes)
+	read(coded[0:len(coded)-8], "gzip") == "! broken" && read(flipped(coded, 5), "gzip") == "! broken"
+}
+
+// ABodyIsDecodedAsBunDoes: each answer here is what Bun 1.4's fetch made of the
+// same body, sent with its length, in chunks and up to the connection's end.
+test ABodyIsDecodedAsBunDoes {
+	let text = strings.Bytes("one")
+	let gzip = zlib.Gzip(text)
+	let after = func(flags int, more []byte) []byte { gzip[0:3].Append(byte(flags)).AppendBytes(gzip[4:10]).AppendBytes(more).AppendBytes(gzip[10:len(gzip)]) }
+	assert read(gzip.AppendBytes(zlib.Gzip(strings.Bytes(" two"))), "gzip") == "one two"
+	assert read(gzip.AppendBytes([]byte{byte(0), byte(0x1F)}), "gzip") == "one"
+	assert read(gzip.AppendBytes([]byte{byte(0x1F)}), "gzip") == "! broken"
+	assert read(gzip.AppendBytes([]byte{byte(0x1F), byte(0), byte(0)}), "gzip") == "! broken"
+	assert read(after(8, strings.Bytes("name\x00")), "gzip") == "one"
+	assert read(after(4, []byte{byte(1), byte(0), byte(9)}), "gzip") == "one"
+	assert read(after(2, []byte{byte(0), byte(0)}), "gzip") == "one"
+	assert read(after(0x20, []byte{}), "gzip") == "! broken"
+	assert read(gzip[0:3].Append(byte(8)).AppendBytes(gzip[4:10]).AppendBytes(strings.Bytes("name")), "gzip") == "! broken"
+	assert read(text, "gzip") == "! broken"
+	assert read(zlib.Deflate(text), "gzip") == "! broken"
+	assert read(gzip, "deflate") == "! broken"
+	assert read(gzip[10:len(gzip)-8], "deflate") == "one"
+	assert read(gzip[10:len(gzip)-9], "deflate") == "! broken"
+	assert read(zlib.Deflate(text).AppendBytes(text), "deflate") == "one"
+	assert read([]byte{}, "gzip") == ""
+	for name in []string{"GZIP", "x-gzip", " gzip\t,", "identity, gzip", "Gzip, identity"} { assert (name, read(gzip, name)) == (name, "one") }
+	for name in []string{"", "identity", "none", "x-deflate", "gzip, gzip", "gzip, odd", "gzip;q=1"} { assert (name, read(gzip, name)) == (name, gzip.Text()) }
+	for name in []string{"br", "zstd"} { assert (name, read(gzip, name)) == (name, "! broken") }
+	assert crc32.ChecksumBytes(text) == number(gzip, len(gzip)-8)
+}

@@ -1,6 +1,7 @@
 import { Array as Arr } from 'effect';
 
 import { recorded } from './notes-world.ts';
+import { codedAnswers } from './sabbath-school-coded.ts';
 import type { Answer, Pages } from './sabbath-school-replay.ts';
 import { generator } from './suite.ts';
 
@@ -133,6 +134,25 @@ const PARTS = [
 ] as const;
 
 const PAGES_DRAWN = 12;
+
+/** A file and a page in every coding, whole and broken: one is asked for in the
+ *  page of a year after 200, the other is itself the page of one after 400. */
+const CODED_FILE = codedAnswers(
+  new Uint8Array([...Buffer.from('%PDF-1.4 '), ...Arr.makeBy(6000, (i) => (i * i * 31 + i) % 251)]),
+);
+const CODED_PAGE = codedAnswers(new TextEncoder().encode(weeks('page', 1)));
+
+export const codedYears = [CODED_FILE, CODED_PAGE].flatMap((answers, i) =>
+  Object.keys(answers).map((_, n) => 200 * (i + 1) + n),
+);
+
+const coded: Pages = Object.fromEntries([
+  ...Object.entries(CODED_FILE).flatMap(([name, answer], i) => [
+    [book(200 + i, 1), { body: linked(`${PDF}/coded/${name}`, `${PDF}/ok`) }] as const,
+    [`${PDF}/coded/${name}`, answer] as const,
+  ]),
+  ...Object.values(CODED_PAGE).map((answer, i) => [book(400 + i, 1), answer] as const),
+]);
 
 const drawnYear = (seed: number) => 1100 + recorded(seed);
 
@@ -286,6 +306,14 @@ export const PAGES: Pages = {
   ...answers(2017, [{ body: weeks('q0', 3).replace('q0/2-lesson', 'late-gone') }]),
   [`${PDF}/late-gone`]: { status: '500 Internal Server Error', body: '', wait: 2500 },
   ...Object.fromEntries(BROKEN.map((body, i) => [book(1000 + i, 1), { body }] as const)),
+  ...coded,
+  /** The coding is the last answer's, not that of the one that led to it. */
+  [book(199, 1)]: {
+    status: '302 Found',
+    headers: [`Location: ${SITE}/coded`, 'Content-Encoding: gzip'],
+    body: '',
+  },
+  [`${SITE}/coded`]: { body: weeks('moved', 1) },
   ...drawn(7),
   ...drawn(42),
 };

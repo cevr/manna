@@ -6,15 +6,17 @@ import strings
 // BodyOfIsAWholeAnswer: what curl 8.7.1 gives for each answer of a server on the
 // loopback.
 test BodyOfIsAWholeAnswer {
-	assert body(0, "whole", "200") == "whole"
-	assert body(0, "", "204") == ""
-	assert body(0, "proxy", "203") == "proxy"
-	assert body(0, "gone", "410") == "! it answers 410"
-	assert body(0, "nowhere", "302") == "! it answers 302"
-	assert body(18, "part", "200") == "! its answer broke off"
-	assert body(7, "", "000") == "! it does not answer"
-	assert body(28, "part", "200") == "! it stood still for 300 seconds"
-	assert body(47, "", "302") == "! it goes on to another address without an end"
+	assert body(0, "whole", "200\n{}") == "whole"
+	assert body(0, "", "204\n{}") == ""
+	assert body(0, "proxy", "203\n{\"x\":[\"\xe9\"]}") == "proxy"
+	assert body(0, "whole", "200\n{\"content-encoding\":[\"gzip\"]}") == "! its answer is not whole as gzip"
+	assert body(0, "whole", "200\n{\"content-encoding\":[\"gzip\",\"gzip\"]}") == "whole"
+	assert body(0, "gone", "410\n{}") == "! it answers 410"
+	assert body(0, "nowhere", "302\n{}") == "! it answers 302"
+	assert body(18, "part", "200\n{}") == "! its answer broke off"
+	assert body(7, "", "000\n{}") == "! it does not answer"
+	assert body(28, "part", "200\n{}") == "! it stood still for 300 seconds"
+	assert body(47, "", "302\n{}") == "! it goes on to another address without an end"
 }
 
 func body(status int, out string, err string) string {

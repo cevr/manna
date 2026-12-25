@@ -32,13 +32,19 @@
 
 ## What the site is told of the asker
 
-- TypeScript: `User-Agent: Bun/…`.
-- Ergo: `User-Agent: manna`, as the topics' manifest is asked for.
+- TypeScript: `User-Agent: Bun/…` and `Accept-Encoding: gzip, deflate, br, zstd`.
+- Ergo: `User-Agent: manna`, as the topics' manifest is asked for, and `Accept-Encoding: gzip, deflate`.
 - Guard: none; the replayed site does not look at it.
+
+## An answer in a coding that was not asked for
+
+- TypeScript: reads `br` and `zstd`, for which it asks.
+- Ergo: does not ask for them, and fails on a server that sends one all the same: status 1 and no file.
+- Guard: `ABodyIsDecodedAsBunDoes`.
 
 ## A failure's words
 
-- TypeScript: a log line with the time and a stack trace on stdout.
+- TypeScript: a log line with the time and a stack trace on stdout, and Bun's `Decompression error: …` on stderr for a body whose coding is broken.
 - Ergo: `manna: …` on stderr, with the address and the reason.
 - Guard: `fails` steps compare the exit status and all that was printed before.
 

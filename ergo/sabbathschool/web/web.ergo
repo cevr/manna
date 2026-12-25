@@ -4,6 +4,7 @@
 // followed and a body is bytes of any length.
 
 import exec
+import json
 import manna/sabbathschool
 import strconv
 import strings
@@ -28,14 +29,21 @@ func Get(h Host, address string) string fails sabbathschool.Unreachable {
 	try BodyOf(ran, address)
 }
 
+// told is what curl writes to standard error at its end: the last answer's status,
+// 000 without one, and its headers on the next lines.
+let told = "%{stderr}%{http_code}\n%{header_json}"
+
+type headers { Coding json.Optional[[]string] "content-encoding" }
+
 // Line is curl's arguments: one GET that reads no curlrc and follows redirects
-// to http and https alone. It tells the last answer's status on standard error.
+// to http and https alone. curl does not decode the body: --compressed ends well
+// on one whose coding breaks off.
 func Line(address string) []string {
 	[]string{
-		"--disable", "--silent", "--globoff", "--compressed", "--user-agent", "manna",
+		"--disable", "--silent", "--globoff", "--header", "Accept-Encoding: " + asked, "--user-agent", "manna",
 		"--location", "--max-redirs", strconv.Itoa(redirects), "--proto", "=http,https", "--proto-redir", "=http,https",
 		"--speed-time", strconv.Itoa(Idle), "--speed-limit", "1",
-		"--write-out", "%{stderr}%{http_code}", "--url", address,
+		"--write-out", told, "--url", address,
 	}
 }
 
@@ -50,13 +58,33 @@ func Proxied(run exec.Command, environment Map[string, string]) exec.Command {
 	}
 }
 
-// BodyOf is the body that curl's run got, whole and with a status of success.
+// BodyOf is the body that curl's run got: with a status of success, as long as
+// the answer told, and decoded to the end of its coding.
 func BodyOf(ran exec.Result, address string) string fails sabbathschool.Unreachable {
-	let status = strings.TrimSpace(ran.Stderr)
+	let (status, rest) = match strings.Cut(ran.Stderr, "\n") {
+	case Some as parted:
+		(parted.Value.Before, parted.Value.After)
+	case None:
+		(ran.Stderr, "")
+	}
 	if ran.Status == 28 { return sabbathschool.Unreachable{Address: address, Reason: "it stood still for \(Idle) seconds"} }
 	if ran.Status == 47 { return sabbathschool.Unreachable{Address: address, Reason: "it goes on to another address without an end"} }
 	if ran.Status != 0 && status != "000" { return sabbathschool.Unreachable{Address: address, Reason: "its answer broke off"} }
 	if ran.Status != 0 { return sabbathschool.Unreachable{Address: address, Reason: "it does not answer"} }
 	if !strings.HasPrefix(status, "2") { return sabbathschool.Unreachable{Address: address, Reason: "it answers " + status} }
-	ran.Stdout
+	let broken = sabbathschool.Unreachable{Address: address, Reason: "its answer broke off"}
+	let said = json.Decode(json.Codec[headers]{MaxBytes: 0, MaxDepth: 0}, strings.ToValidUTF8(rest, "\ufffd")) catch {
+	case _:
+		return broken
+	}
+	let codings = match said.Coding {
+	case json.Present as all:
+		all.Value
+	case json.Absent:
+		[]string{}
+	}
+	Decoded(ran.Stdout, codings) catch {
+	case Broken as e:
+		return sabbathschool.Unreachable{Address: address, Reason: "its answer is not whole as " + e.Coding}
+	}
 }

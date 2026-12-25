@@ -18,6 +18,8 @@ export interface Answer {
   readonly file?: string;
   /** The body is written in chunks, as it stands. */
   readonly chunked?: boolean;
+  /** Neither a length nor chunks: the body ends as the connection does. */
+  readonly open?: boolean;
   readonly wait?: number;
   readonly cut?: number;
   readonly stall?: number;
@@ -52,7 +54,7 @@ const headOf = (answer: Answer, length: number): string =>
     `HTTP/1.1 ${answer.status ?? '200 OK'}`,
     ...Arr.filter(
       ['Transfer-Encoding: chunked', `Content-Length: ${length}`],
-      (line) => line.startsWith('T') === (answer.chunked === true),
+      (line) => answer.open !== true && line.startsWith('T') === (answer.chunked === true),
     ),
     'Connection: close',
     ...(answer.headers ?? []),

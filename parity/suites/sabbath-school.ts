@@ -3,7 +3,7 @@ import { Effect } from 'effect';
 import { failing, failingOn } from '../notes-shelf.ts';
 import { ASKED, notesWorld, saying } from '../notes-world.ts';
 import { INTEGERS, jsonForms, refusedForms } from '../parser-forms.ts';
-import { brokenYears, drawnYears, PAGES } from '../sabbath-school-pages.ts';
+import { brokenYears, codedYears, drawnYears, PAGES } from '../sabbath-school-pages.ts';
 import { PROCESSES, replaying, REQUESTS } from '../sabbath-school-replay.ts';
 import { step, type Session, type Step, type Suite } from '../suite.ts';
 
@@ -141,6 +141,11 @@ const sessions = (seed: number): ReadonlyArray<Session> => [
     ...kept,
   },
   { name: 'bad pages', steps: brokenYears.map((year) => failing(json(year, 1))), ...kept },
+  {
+    name: 'codings',
+    steps: [199, ...codedYears].map((year) => failing(json(year, 1))),
+    ...kept,
+  },
   { name: 'drawn', steps: drawnYears(seed).map((year) => failing(json(year, 1))), ...kept },
   {
     name: 'export',

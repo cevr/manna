@@ -28,12 +28,15 @@ const listed = Effect.fn('listed')(function* (folder: string) {
 
 /** A failure's result without its wording: the TypeScript CLI logs it on stdout
  *  with the time and its own stack, and the port says `manna: …` on stderr. One that
- *  neither says so is left as it is, and differs. */
+ *  neither says so is left as it is, and differs. Bun's own line on a body that it
+ *  cannot decode is wording too. */
+const DECODING = /^Decompression error: \w+\n/m;
 const failed = (result: typeof Result.Type): typeof Result.Type => {
   const logged = result.out.search(/^\[\d\d:\d\d:\d\d\.\d{3}\] ERROR \(#\d+\): /m);
   const said = result.err.search(/^manna: .+\n$/m);
   if (logged >= 0) {
-    return { ...result, out: result.out.slice(0, logged), err: `${result.err}(failed)\n` };
+    const err = result.err.replace(DECODING, '');
+    return { ...result, out: result.out.slice(0, logged), err: `${err}(failed)\n` };
   }
   if (said < 0) return result;
   return { ...result, err: `${result.err.slice(0, said)}(failed)\n` };
