@@ -1,16 +1,17 @@
 import { Array as Arr, Effect, Equal, FileSystem, Order, Path } from 'effect';
 
 import { execute, Result } from './process.ts';
-import type { Session, Step, Suite } from './suite.ts';
+import type { Session, Step, Suite, World } from './suite.ts';
 import { worldFor } from './world.ts';
 
 /** Everything under a folder by name: its mode, and a file's bytes, as text when
  *  they are that and in hexadecimal when not. A file that its owner may not read
  *  keeps its mode alone. */
-const listed = Effect.fn('listed')(function* (folder: string) {
+const listed = Effect.fn('listed')(function* (folder: string, counted: (name: string) => boolean) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const names = Arr.sort(yield* fs.readDirectory(folder, { recursive: true }), Order.String);
+  const all = yield* fs.readDirectory(folder, { recursive: true });
+  const names = Arr.sort(all.filter(counted), Order.String);
   const entries = yield* Effect.forEach(names, (name) =>
     Effect.gen(function* () {
       const { type, mode } = yield* fs.stat(path.join(folder, name));
@@ -47,18 +48,20 @@ const answered = (step: Step, result: typeof Result.Type) => {
   return result;
 };
 
-/** Runs a session's steps on `program` in a fresh world: each step's key and
- *  result, then each watched file's, whose text is its `out`. */
-export const runSession = Effect.fn('runSession')(function* (
+/** Runs a session's steps in a fresh world, each as `run` does: each step's key
+ *  and result, then each watched file's, whose text is its `out`. `counted` says
+ *  which names of a folder that the session lists are the command's own doing. */
+export const runSessionBy = Effect.fn('runSessionBy')(function* <E, R>(
   suite: Suite,
   session: Session,
-  program: readonly [string, ...ReadonlyArray<string>],
+  run: (step: Step, world: World) => Effect.Effect<typeof Result.Type, E, R>,
+  counted: (name: string) => boolean = () => true,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const world = yield* worldFor(suite);
   const steps = yield* Effect.forEach(session.steps, (step, index) =>
-    Effect.map(execute(program, step, world), (result) => ({
+    Effect.map(run(step, world), (result) => ({
       key: `${session.name}#${index}`,
       args: step.args,
       usage: step.usage === true,
@@ -77,7 +80,7 @@ export const runSession = Effect.fn('runSession')(function* (
     ),
   );
   const trees = yield* Effect.forEach(session.trees ?? [], (folder) =>
-    Effect.map(listed(path.join(world.dir, folder)), (out) => ({
+    Effect.map(listed(path.join(world.dir, folder), counted), (out) => ({
       key: `${session.name}:${folder}/`,
       args: ['the folder', folder],
       usage: false,
@@ -86,3 +89,10 @@ export const runSession = Effect.fn('runSession')(function* (
   );
   return [...steps, ...watched, ...trees];
 }, Effect.scoped);
+
+/** Runs a session's steps on `program`, as `runSessionBy` does. */
+export const runSession = (
+  suite: Suite,
+  session: Session,
+  program: readonly [string, ...ReadonlyArray<string>],
+) => runSessionBy(suite, session, (step, world) => execute(program, step, world));
