@@ -1,0 +1,7 @@
+{
+  "suite": "sabbath-school",
+  "commands": [
+    ["sabbath-school", "fetch", "-y", "2026", "-q", "4", "--json"],
+    ["sabbath-school", "fetch", "-y", "2025", "-q", "1", "-w", "1"]
+  ]
+}

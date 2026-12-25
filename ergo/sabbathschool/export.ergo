@@ -1,0 +1,26 @@
+import io
+import manna/frontmatter
+import manna/notes
+import signal
+
+// Export makes a note of each outline of the quarter in folder whose data names
+// none.
+func Export(asked Quarter, folder string) fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs Kept | notes.AppleScript | notes.Files | notes.Turns | io.Stdout {
+	notes.Info("Starting outline export for " + named(asked))
+	let mut there = []int{}
+	for before in 0..weeks {
+		let week = before + 1
+		if week != asked.Week.GetOr(week) { continue }
+		if Kept.There(outline(asked, week, folder)) { there = there.Append(week) }
+	}
+	if len(there) == 0 {
+		notes.Info("No Sabbath School lessons to export")
+		return
+	}
+	for week in there {
+		try notes.Turns.Next()
+		try notes.ExportOutline(outline(asked, week, folder), "week \(week)", "sabbath school")
+	}
+}
+
+func outline(asked Quarter, week int, folder string) string { folder + "/" + stem(asked, week) + ".md" }

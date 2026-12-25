@@ -1,0 +1,88 @@
+{
+  "mutants": [
+    {
+      "name": "weeks-that-are-there-race",
+      "file": "fetch.ergo",
+      "from": "\t\tturn.Before.Await()\n",
+      "to": "",
+      "killers": ["WeeksThatAreThereKeepTheirOrder"]
+    },
+    {
+      "name": "a-fourteenth-week-is-fetched",
+      "file": "fetch.ergo",
+      "from": "each.Week <= weeks && ",
+      "to": "",
+      "killers": ["WeeksThatAreThereKeepTheirOrder"]
+    },
+    {
+      "name": "a-file-that-is-there-is-asked-for",
+      "file": "fetch.ergo",
+      "from": "\tif try Kept.Has(path) { return }\n",
+      "to": "",
+      "killers": ["WeeksThatAreThereKeepTheirOrder"]
+    },
+    {
+      "name": "a-quarter-starts-a-month-late",
+      "file": "fetch.ergo",
+      "from": "(month-1)/3 + 1",
+      "to": "month/3 + 1",
+      "killers": ["QuarterOfIsTheMonthsQuarter"]
+    },
+    {
+      "name": "a-week-is-two-buttons-of-any-name",
+      "file": "book.ergo",
+      "from": "\t\tcase \"EGW Notes PDF\":",
+      "to": "\t\tcase \"EGW Notes PDF\", \"Teachers' PDF\":",
+      "killers": ["AWeekIsTheNextButtonsWithBothNames"]
+    },
+    {
+      "name": "any-link-is-a-button",
+      "file": "book.ergo",
+      "from": "&& slices.Contains(classes, \"btn-u-sm\")",
+      "to": "",
+      "killers": ["AWeekIsTheNextButtonsWithBothNames"]
+    },
+    {
+      "name": "any-scheme-is-an-address",
+      "file": "address.ergo",
+      "from": "if scheme != \"http\" && scheme != \"https\" { return refused }",
+      "to": "",
+      "killers": ["NoAddressIsRefused"]
+    },
+    {
+      "name": "a-query-is-escaped-as-a-path",
+      "file": "address.ergo",
+      "from": "escaped(parted.Value.After, \"\\\"'<>\")",
+      "to": "escaped(parted.Value.After, \"\\\"<>^`{}\")",
+      "killers": ["AnAddressIsReadAsABrowserReadsIt"]
+    },
+    {
+      "name": "a-port-has-no-most",
+      "file": "address.ergo",
+      "from": "number >= 0 && number < 65536",
+      "to": "number >= 0",
+      "killers": ["NoAddressIsRefused"]
+    },
+    {
+      "name": "a-letter-spelled-as-two-sorts-by-its-code",
+      "file": "../javascript/spelled.ergo",
+      "from": "\"æ\": \"ae\", ",
+      "to": "",
+      "killers": ["ALetterSpelledAsTwoSortsAsThem"]
+    },
+    {
+      "name": "a-spelled-letter-ties-with-its-two",
+      "file": "../javascript/collate.ergo",
+      "from": "if i == 0 { out.Marks = out.Marks.Append(1000 + int(r)) }",
+      "to": "if i == 9 { out.Marks = out.Marks.Append(1000 + int(r)) }",
+      "killers": ["ALetterSpelledAsTwoSortsAsThem"]
+    },
+    {
+      "name": "a-within-lets-one-more-in",
+      "file": "../arguments/within.ergo",
+      "from": "if n.N > bound.Value {",
+      "to": "if n.N > bound.Value + 1 {",
+      "killers": ["TheFirstWrongFlagIsRefused", "AWithinIsBetweenItsBounds"]
+    }
+  ]
+}

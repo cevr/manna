@@ -1,0 +1,32 @@
+{
+  "mutants": [
+    {
+      "name": "a-cut-body-is-kept",
+      "file": "web.ergo",
+      "from": "if ran.Status != 0 && status != \"000\" { return",
+      "to": "if ran.Status == 1 { return",
+      "killers": ["BodyOfIsAWholeAnswer"]
+    },
+    {
+      "name": "a-redirect-is-an-answer",
+      "file": "web.ergo",
+      "from": "if !strings.HasPrefix(status, \"2\") {",
+      "to": "if !strings.HasPrefix(status, \"2\") && status != \"302\" {",
+      "killers": ["BodyOfIsAWholeAnswer"]
+    },
+    {
+      "name": "curl-reads-patterns-in-an-address",
+      "file": "web.ergo",
+      "from": "\"--globoff\", ",
+      "to": "",
+      "killers": ["AnAddressIsOneArgument"]
+    },
+    {
+      "name": "a-proxy-by-its-large-name-is-lost",
+      "file": "web.ergo",
+      "from": "run.WithEnv(\"http_proxy\", proxy.Value)",
+      "to": "run.WithEnv(\"HTTP_PROXY\", proxy.Value)",
+      "killers": ["CurlReadsTheProxy"]
+    }
+  ]
+}

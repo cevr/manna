@@ -1,0 +1,106 @@
+import io
+import manna/notes
+import strings
+import sync
+
+// AnAddressIsReadAsABrowserReadsIt: what `new URL(…).href` of Bun 1.4 gave,
+// but for the part after "#", which no request holds.
+test AnAddressIsReadAsABrowserReadsIt {
+	assert read(" HTTPS://a.b/x y/é\"?q=1&r=<2>\n") == "https://a.b/x%20y/%C3%A9%22?q=1&r=%3C2%3E"
+	assert read("https://a.b/^|'~[]<>`{}%zz%") == "https://a.b/%5E|'~[]%3C%3E%60%7B%7D%zz%"
+	assert read("https://a.b?^|'~[]<>`{}\\") == "https://a.b/?^|%27~[]%3C%3E`{}\\"
+	assert read("https:\\\\a.b\\back") == "https://a.b/back"
+	assert read("https:a.b/x#part") == "https://a.b/x"
+	assert read("https:///a.b") == "https://a.b/"
+	assert read("ht\ttp://a.b:80/\r\nx") == "http://a.b:80/x"
+}
+
+test NoAddressIsRefused {
+	for each in []string{"", "/files/one.pdf", "//a.b/x", "a.b/x", "ftp://a.b/x", "file:///nonexistent/x", "data:,x", "https://", "https://?x", "https://a b/", "https://a|b/", "https://a.b:99999/", "https://a.b:x/"} {
+		assert read(each) == "refused"
+	}
+}
+
+func read(written string) string {
+	Address(written) catch {
+	case Unreachable:
+		"refused"
+	}
+}
+
+func shown(href string, text string) string { "<a class=\"btn-u btn-u-sm\" href=\"" + href + "\"><i class=\"fa\"></i> " + text + "</a>" }
+
+test AWeekIsTheNextButtonsWithBothNames {
+	let page = shown("old", "Teachers PDF") + "<p>" + shown("e1", "EGW Notes PDF") + "" +
+		shown("l2", "Teachers PDF") + shown("l2b", "Teachers PDF") + "<a class=\"btn-u\" href=x>Teachers PDF</a>" + shown("other", "Teachers' PDF") + shown("e2&amp;f", "EGW Notes PDF") + shown("last", "EGW Notes PDF")
+	assert Weeks(page) == []Links{Links{Week: 1, Lesson: "old", EGW: "e1"}, Links{Week: 2, Lesson: "l2b", EGW: "e2&f"}}
+	assert Weeks("") == []Links{}
+}
+
+// site is a web of one page and files that hold their own address.
+type site { page string, broken string, asked sync.Ref[[]string] } implements Site
+
+func Get(s site, address string) string fails Unreachable {
+	s.asked.Update(func(all []string) []string { all.Append(address) })
+	if address == s.broken { return Unreachable{Address: address, Reason: "it answers 500"} }
+	if strings.Contains(address, "LessonBook") { s.page } else { address }
+}
+
+// shelf is the files kept, by path.
+type shelf { files sync.Ref[Map[string, string]] } implements Kept
+
+func There(s shelf, path string) bool                { s.files.Get().Get(path) != None }
+func Has(s shelf, path string) bool fails notes.Lost { s.There(path) }
+func Keep(s shelf, path string, bytes string) fails notes.Lost {
+	s.files.Update(func(all Map[string, string]) Map[string, string] {
+		let mut out = Map[string, string]{}
+		for k, v in all { out[k] = v }
+		out[path] = bytes
+		out
+	})
+}
+
+func bookOf(weeksIn int) string {
+	let mut page = ""
+	for i in 0..weeksIn { page = page + shown("https://a.b/\(i + 1)-l", "Teachers PDF") + shown("https://a.b/\(i + 1)-e", "EGW Notes PDF") }
+	page
+}
+
+func ran(s site, kept shelf, asked Quarter) string needs Site | Kept | io.Stdout {
+	Fetch(asked, "/out", false) catch {
+	case Unreachable as e:
+		return e.Address
+	case NoWeeks:
+		return "no weeks"
+	case notes.Lost:
+		return "lost"
+	}
+	"done"
+}
+
+// WeeksThatAreThereKeepTheirOrder: however many a page has, those whose files
+// are there are told of in order, and only the page is asked for.
+law WeeksThatAreThereKeepTheirOrder(n uint8) {
+	let count = int(n)%14 + 1
+	let mut files = Map[string, string]{}
+	for i in 0..count {
+		files["/out/pdfs/2020-Q2-W\(i + 1)-lesson.pdf"] = ""
+		files["/out/pdfs/2020-Q2-W\(i + 1)-egw.pdf"] = ""
+	}
+	let kept = shelf{files: sync.NewRef[Map[string, string]](files)}
+	let s = site{page: bookOf(count), broken: "", asked: sync.NewRef[[]string]([]string{})}
+	let out = io.NewRecorder()
+	let mut expected = "[info] Fetching PDFs for Q2 2020\n"
+	let most = if count > 13 { 13 } else { count }
+	for i in 0..most { expected = expected + "  Week \(i + 1): /out/pdfs/2020-Q2-W\(i + 1)-lesson.pdf, /out/pdfs/2020-Q2-W\(i + 1)-egw.pdf\n" }
+	with context { Site: s, Kept: kept, io.Stdout: out } {
+		let end = ran(s, kept, Quarter{Year: 2020, Quarter: 2, Week: None})
+		end == "done" && s.asked.Get() == []string{"https://www.sabbath.school/LessonBook?year=2020&quarter=2"} && out.Text() == expected+"[info] Done — \(most) week(s) fetched\n"
+	}
+}
+
+test QuarterOfIsTheMonthsQuarter {
+	let mut all = []int{}
+	for i in 0..12 { all = all.Append(QuarterOf(i + 1)) }
+	assert all == []int{1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4}
+}
