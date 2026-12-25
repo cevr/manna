@@ -15,7 +15,7 @@
 ## A run that is killed after the note is made
 
 - Both: the file is written over in place, at once after Notes gave the id. No program can close the time between: the note is in Notes, and a process killed then (SIGKILL, a power cut) leaves no id in the file. The next run of the same command makes a second note, and saves that one's id; the first stays in Notes with no file, to be deleted by hand. With `--split` this holds for the notes of all sections, whose ids are written together.
-- Ergo: the time is shorter: about 2.3 ms against 4.9 ms for a document of 450 KB, most of it `osascript` ending. `osascript` outlives a program that is killed, in both, so a kill while it runs can leave a note too. The new text goes over the old one in one write, and what a longer old text leaves is cut off after it, so no kill leaves the file empty, as in the original; between the two calls a shorter text has the old one's end after it.
+- Ergo: the time is shorter: about 2.3 ms against 4.9 ms for a document of 450 KB, most of it `osascript` ending. `osascript` outlives a program that is killed, in both, so a kill while it runs can leave a note too. Of a whole run `osascript` is the larger part in Ergo, which starts sooner, so a SIGKILL at a random point of the run loses the id more often: 164 of 360 against 25; within 30 ms after the note it is 1 of 140 against 8. The new text goes over the old one in one write, and what a longer old text leaves is cut off after it, so no kill leaves the file empty, as in the original; between the two calls a shorter text has the old one's end after it.
 - Guard: laws `emptied`, `window` and `interrupted` of `parity/writers-disk.ts`, which count both programs and compare what the next run leaves.
 
 ## A failure's words
