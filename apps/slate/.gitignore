@@ -1,6 +1,0 @@
-/.one/
-/dist/
-/generated/
-/routes/routes.d.ts
-/native/*/.one-native-source.json
-/native/*/.one-native-source.swift.txt

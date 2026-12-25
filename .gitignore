@@ -214,5 +214,5 @@ packages/cli/.bible/
 .argent/*
 !.argent/flags.json
 
-# Slate's takes (apps/slate): recordings stay local
+# The owner's recordings, handed over as files: they stay local
 /inbox/
