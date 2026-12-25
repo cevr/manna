@@ -2,12 +2,12 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 16.81 to 15.21: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=cmd/manna`.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 8.70 to 9.36: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=cmd/manna`.
 
 | Work                | TypeScript: ms | Ergo: ms       | TypeScript: MB  | Ergo: MB        |
 | ------------------- | -------------- | -------------- | --------------- | --------------- |
-| `--help`            | 99.8 and 96.6  | 3.2 and 3.0    | 121.7 and 101.7 | 7.1 and 6.9     |
-| `--completions zsh` | 98.7 and 92.8  | 100.5 and 97.1 | 120.1 and 108.3 | 120.4 and 103.0 |
+| `--help`            | 92.9 and 90.6  | 3.3 and 3.0    | 121.7 and 107.4 | 8.1 and 8.0     |
+| `--completions zsh` | 96.4 and 93.6  | 102.5 and 96.7 | 120.1 and 107.0 | 120.7 and 109.1 |
 
 ## Notes
 

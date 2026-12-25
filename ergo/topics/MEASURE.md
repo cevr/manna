@@ -2,11 +2,11 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 13.42 to 13.42: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=topics`.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 11.22 to 11.22: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=topics`.
 
-| Work                   | TypeScript: ms  | Ergo: ms      | TypeScript: MB  | Ergo: MB      |
-| ---------------------- | --------------- | ------------- | --------------- | ------------- |
-| `topics status --json` | 105.3 and 102.0 | 12.8 and 12.0 | 124.6 and 109.5 | 10.1 and 10.0 |
+| Work                   | TypeScript: ms | Ergo: ms      | TypeScript: MB  | Ergo: MB      |
+| ---------------------- | -------------- | ------------- | --------------- | ------------- |
+| `topics status --json` | 100.6 and 95.4 | 11.8 and 10.9 | 124.6 and 121.8 | 11.6 and 11.5 |
 
 ## Notes
 

@@ -2,13 +2,13 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 7.65 to 7.39: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=study`.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 11.01 to 11.22: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=study`.
 
 | Work                                                                            | TypeScript: ms  | Ergo: ms      | TypeScript: MB  | Ergo: MB      |
 | ------------------------------------------------------------------------------- | --------------- | ------------- | --------------- | ------------- |
-| `study verse dan 8:13`                                                          | 129.7 and 115.2 | 13.1 and 12.5 | 154.2 and 143.8 | 32.8 and 32.6 |
-| `study strongs H8548`                                                           | 100.1 and 97.8  | 5.1 and 4.7   | 124.8 and 115.6 | 13.5 and 13.5 |
-| `check packages/cli/outputs/teachings/righteousness-by-faith/romans-7-and-8.md` | 122.0 and 118.1 | 14.6 and 13.7 | 141.9 and 129.0 | 25.6 and 25.1 |
+| `study verse dan 8:13`                                                          | 124.4 and 117.7 | 14.0 and 13.4 | 151.6 and 140.8 | 32.8 and 32.6 |
+| `study strongs H8548`                                                           | 100.3 and 97.6  | 5.1 and 4.4   | 125.2 and 115.5 | 13.6 and 13.5 |
+| `check packages/cli/outputs/teachings/righteousness-by-faith/romans-7-and-8.md` | 119.1 and 115.1 | 14.2 and 13.4 | 142.1 and 128.1 | 25.7 and 25.4 |
 
 ## Notes
 

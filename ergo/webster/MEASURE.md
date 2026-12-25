@@ -2,12 +2,12 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 13.46 to 13.42: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=webster`.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 11.22 to 10.56: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=webster`.
 
 | Work                                             | TypeScript: ms | Ergo: ms    | TypeScript: MB  | Ergo: MB      |
 | ------------------------------------------------ | -------------- | ----------- | --------------- | ------------- |
-| `webster search divine favor --limit 100 --json` | 101.7 and 98.2 | 6.1 and 4.7 | 123.0 and 107.8 | 12.3 and 12.2 |
-| `webster loveth`                                 | 104.2 and 97.0 | 3.6 and 3.0 | 122.2 and 108.2 | 9.3 and 9.2   |
+| `webster search divine favor --limit 100 --json` | 93.8 and 92.6  | 4.1 and 3.8 | 121.8 and 107.0 | 13.9 and 13.8 |
+| `webster loveth`                                 | 93.9 and 90.8  | 3.7 and 3.2 | 121.7 and 108.4 | 10.7 and 10.5 |
 
 ## Agreement
 

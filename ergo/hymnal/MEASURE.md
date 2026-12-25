@@ -2,12 +2,12 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 14.71 to 13.46: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=hymnal`.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 9.36 to 10.61: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=hymnal`.
 
-| Work                                | TypeScript: ms | Ergo: ms    | TypeScript: MB  | Ergo: MB      |
-| ----------------------------------- | -------------- | ----------- | --------------- | ------------- |
-| `hymns get 118`                     | 101.4 and 98.1 | 5.9 and 5.3 | 124.1 and 110.5 | 11.1 and 10.8 |
-| `hymns search amazing grace --json` | 102.9 and 98.6 | 6.7 and 6.2 | 121.9 and 108.0 | 13.4 and 13.2 |
+| Work                                | TypeScript: ms  | Ergo: ms    | TypeScript: MB  | Ergo: MB      |
+| ----------------------------------- | --------------- | ----------- | --------------- | ------------- |
+| `hymns get 118`                     | 120.0 and 97.9  | 7.9 and 6.1 | 124.6 and 112.4 | 12.3 and 12.1 |
+| `hymns search amazing grace --json` | 118.1 and 101.6 | 7.2 and 6.2 | 124.8 and 110.8 | 14.6 and 14.5 |
 
 ## Agreement
 

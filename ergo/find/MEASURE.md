@@ -2,19 +2,19 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 14.60 to 58.56: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=find`, with `data/onnxruntime` beside both binaries.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 10.64 to 11.30: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=find`, with `data/onnxruntime` beside both binaries.
 
 | Work                                     | TypeScript: ms    | Ergo: ms        | TypeScript: MB    | Ergo: MB        |
 | ---------------------------------------- | ----------------- | --------------- | ----------------- | --------------- |
-| `find faith without works is dead`       | 1049.3 and 958.8  | 557.4 and 480.8 | 1992.1 and 1670.6 | 626.1 and 610.5 |
-| `find cleansing of the sanctuary`        | 2433.6 and 1616.0 | 587.6 and 526.1 | 1672.5 and 1656.8 | 628.9 and 621.3 |
-| `find the patience of the saints --json` | 2541.4 and 1151.9 | 550.0 and 493.0 | 1665.2 and 1656.5 | 627.3 and 624.2 |
-| `ties Daniel 8:14`                       | 143.9 and 139.8   | 29.4 and 27.2   | 149.5 and 134.0   | 66.0 and 65.6   |
-| `ties Heb 8:1-2 --json`                  | 149.0 and 143.0   | 28.7 and 27.8   | 150.4 and 128.2   | 59.8 and 58.7   |
+| `find faith without works is dead`       | 1090.4 and 1041.1 | 462.0 and 434.4 | 1981.9 and 1668.7 | 628.4 and 623.9 |
+| `find cleansing of the sanctuary`        | 1019.5 and 895.5  | 433.6 and 419.0 | 1983.6 and 1663.6 | 629.1 and 625.8 |
+| `find the patience of the saints --json` | 1092.7 and 1027.8 | 432.3 and 416.9 | 1722.6 and 1669.8 | 628.5 and 626.4 |
+| `ties Daniel 8:14`                       | 126.6 and 122.0   | 27.3 and 25.3   | 150.4 and 140.0   | 67.2 and 66.9   |
+| `ties Heb 8:1-2 --json`                  | 136.2 and 129.9   | 32.2 and 30.1   | 151.2 and 139.4   | 67.4 and 66.8   |
 
 ## Notes
 
-The load was high: after ten minutes of waiting it was still above 8. The times are rough, and the TypeScript medians move the most; the minimums and the memory are steadier. At the minimum `find` answers in 1/2 to 1/3 of the time and `ties` in 1/5; `find` peaks at under 2/5 of the memory and `ties` at under 1/2. What `find` still holds is mostly the model: the encoder alone peaks at 617 MB (`../embed/MEASURE.md`).
+The load was high: after ten minutes of waiting it was still above 8. The times are rough, and the TypeScript medians move the most; the minimums and the memory are steadier. At the minimum `find` answers in under 1/2 of the time and `ties` in 1/4 to 1/5; `find` peaks at under 2/5 of the memory and `ties` at under 1/2. What `find` still holds is mostly the model: the encoder alone peaks at 617 MB (`../embed/MEASURE.md`).
 
 ## First runs
 

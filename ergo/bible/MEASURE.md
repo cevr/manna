@@ -2,17 +2,17 @@
 
 ## Summary
 
-Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 15.21 to 14.71: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=bible`.
+Apple M4 Pro, Ergo at 5b4af7e2ab, 1-minute load 9.28 to 8.70: 20 runs after 3 that are not counted, by `bun scripts/ergo-measure.ts --package=bible`.
 
-| Work                                  | TypeScript: ms  | Ergo: ms    | TypeScript: MB  | Ergo: MB      |
-| ------------------------------------- | --------------- | ----------- | --------------- | ------------- |
-| `verse john 3:16`                     | 103.7 and 99.3  | 4.3 and 3.8 | 124.3 and 107.6 | 9.5 and 9.3   |
-| `verse kingdom of heaven --limit 100` | 107.8 and 102.6 | 5.2 and 4.7 | 124.1 and 110.8 | 11.2 and 11.1 |
-| `concordance H157 --json`             | 103.1 and 99.5  | 5.6 and 5.2 | 124.8 and 108.8 | 14.6 and 14.5 |
+| Work                                  | TypeScript: ms | Ergo: ms    | TypeScript: MB  | Ergo: MB      |
+| ------------------------------------- | -------------- | ----------- | --------------- | ------------- |
+| `verse john 3:16`                     | 95.7 and 94.2  | 3.8 and 3.5 | 123.5 and 106.4 | 10.9 and 10.8 |
+| `verse kingdom of heaven --limit 100` | 98.0 and 94.8  | 4.3 and 4.0 | 123.3 and 110.4 | 12.7 and 12.7 |
+| `concordance H157 --json`             | 96.6 and 94.2  | 5.3 and 4.8 | 123.1 and 109.6 | 16.0 and 15.8 |
 
 ## Notes
 
-At the median Ergo answers in 1/18 to 1/24 of the time and 1/9 to 1/13 of the memory. TypeScript's time hardly moves between commands: starting is most of it.
+At the median Ergo answers in 1/18 to 1/25 of the time and 1/8 to 1/11 of the memory. TypeScript's time hardly moves between commands: starting is most of it.
 
 ## Agreement
 
