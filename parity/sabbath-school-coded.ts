@@ -1,4 +1,3 @@
-/* oxlint-disable effect/noNodeImports -- the bytes of three codings, whole and broken: Bun and Effect write no zlib format. */
 import * as zlib from 'node:zlib';
 
 import type { Answer } from './sabbath-school-replay.ts';

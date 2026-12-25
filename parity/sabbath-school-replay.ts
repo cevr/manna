@@ -1,4 +1,3 @@
-/* oxlint-disable effect/noGlobals, effect/noNodeImports -- sockets below any HTTP server: none of those lets one cut a body or answer a bare CONNECT. */
 import * as net from 'node:net';
 import * as tls from 'node:tls';
 
