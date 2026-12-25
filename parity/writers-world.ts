@@ -139,7 +139,8 @@ export interface Mishap {
 
 /** One program in a scratch folder of its own, as it is installed: at
  *  `cli/bin/manna`, with its documents in `cli/outputs/messages`, which is
- *  `cli/outputs/sabbath-school` too. */
+ *  `cli/outputs/sabbath-school` too. The `manna-ts` beside it says where the
+ *  documents are, and answers nothing. */
 export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -167,6 +168,9 @@ export const worldOf = Effect.fn('worldOf')(function* (binary: string) {
     binary,
     program,
   );
+  const beside = path.join(dir, 'cli/bin/manna-ts');
+  yield* fs.writeFileString(beside, '#!/bin/sh\necho "manna-ts was started" >&2\nexit 97\n');
+  yield* fs.chmod(beside, 0o755);
   yield* fs.writeFileString(path.join(bin, 'osascript'), OSASCRIPT, { mode: 0o755 });
 
   /** Puts these documents and notes where all others were. */
