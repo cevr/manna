@@ -596,37 +596,51 @@ const firstDb = (ns: Node[]) =>
     )
     .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0]?.rect;
 
-/** Hymn 100 playing with chords on (the key button's tap, the dials shut again), its follow held so the page stands still: its first Db chord held 1.8 s opens the chord's sheet on the lift and takes no seek, the hymn playing on. It is left playing with its chords on, for `stillUnderHold`. */
-const chordHeld = async (k: Kit) => {
-  await k.hymn(100);
-  await chordsKey(k);
-  await k.drive(['press', 'label="Play hymn 100"']);
-  await k.until(
-    (ns) => !has('Count-in')(ns) && ns.some((x) => x.label?.endsWith(', selected')),
-    12000,
-  );
+/** Hymn 100 opened afresh and sung from its start past its count-in, its follow held so the page stands still. */
+const sungStill = async (k: Kit) => {
+  await k.playing(100);
   await k.drive(['gesture', 'pan', '200', '500', '0', '60', '400']);
   await k.until(has('Resume follow', 'Button'), 3000);
   await Bun.sleep(600);
+};
+
+/** The page's first Db chord held `ms`: where it stood, the seek's status read while it was held, and whether the lift opened its sheet over the hymn playing on; the sheet shut again. */
+const dbHeld = async (k: Kit, ms: number) => {
+  await sungStill(k);
   const db = firstDb(await k.all());
   const at =
     db === undefined
       ? ['0', '0']
       : [db.x + db.width / 2, db.y + db.height / 2].map((v) => String(Math.round(v)));
-  const said = await k.whileHeld(['longpress', ...at, '1800'], 1000, async () => {
+  const said = await k.whileHeld(['longpress', ...at, String(ms)], 1000, async () => {
     let s = await k.status();
     for (const start = Date.now(); s === 'none' && Date.now() - start < 600;) s = await k.status();
     return s;
   });
   const ns = await k.until(has('Done', 'Button'), 4000);
   const sheet = has('Done', 'Button')(ns);
-  k.report(
-    'pager: a chord held 1.8 s on a playing hymn opens its sheet on the lift and takes no seek, the hymn playing on',
-    db !== undefined && said === 'none' && sheet && has('Pause hymn 100', 'Button')(ns),
-    `Db ${db === undefined ? 'none' : `at ${at.join(',')}`}; status while held ${said}; sheet ${sheet ? 'open' : 'none'}; ${has('Pause hymn 100', 'Button')(ns) ? 'playing' : 'not playing'}`,
-  );
+  const sung = has('Pause hymn 100', 'Button')(ns);
   if (sheet) await k.drive(['press', 'label="Done"']);
   await Bun.sleep(800);
+  return {
+    held: db !== undefined && said === 'none' && sheet && sung,
+    told: `Db ${db === undefined ? 'none' : `at ${at.join(',')}`}, status while held ${said}, sheet ${sheet ? 'open' : 'none'}, ${sung ? 'playing' : 'not playing'}`,
+  };
+};
+
+/** Hymn 100 with chords on (the key button's tap, the dials shut again), played afresh for each try so none straddles the hymn's end, its follow held so the page stands still: its first Db chord held 1.8 s, then 5 s, five times each, opens the chord's sheet on every lift and takes no seek, the hymn playing on. It is left playing with its chords on, for `stillUnderHold`. */
+const chordHeld = async (k: Kit) => {
+  await k.hymn(100);
+  await chordsKey(k);
+  for (const ms of [1800, 5000]) {
+    const tries: Awaited<ReturnType<typeof dbHeld>>[] = [];
+    while (tries.length < 5) tries.push(await dbHeld(k, ms));
+    k.report(
+      `pager: a chord held ${ms / 1000} s on a playing hymn opens its sheet on the lift and takes no seek, the hymn playing on, five times of five`,
+      tries.every((one) => one.held),
+      tries.map((one, i) => `${i + 1}: ${one.told}`).join('; '),
+    );
+  }
 };
 
 export async function pagerChecks(d: IosDrive) {
