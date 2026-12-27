@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { jsExtensionBrowserSources, jsExtensionSources } from './js-extension';
+import { jsExtensionBrowserSources } from './js-extension';
 import { oneOptions } from './options';
 
 /** The options for the process One starts for `one <line>`: Bun's name, the binary's path, then the line. */
@@ -27,22 +27,6 @@ const tree = (files: Readonly<Record<string, string>>) => {
   }
   return base;
 };
-
-test("an import of ./model.js reaches the importer's own model, in a listed package and outside one", () => {
-  const base = tree({
-    'hymnal/hymn.ts': '',
-    'hymnal/model.ts': '',
-    'effect/schema.js': '',
-    'effect/model.js': '',
-  });
-  const { resolve } = jsExtensionSources([join(base, 'hymnal')]);
-  expect(resolve('./model.js', join(base, 'hymnal/hymn.ts'))).toEqual({
-    kind: 'file',
-    path: join(base, 'hymnal/model.ts'),
-  });
-  expect(resolve('./model.js', join(base, 'effect/schema.js'))).toBeUndefined();
-  expect(resolve('./gone.js', join(base, 'hymnal/hymn.ts'))).toBeUndefined();
-});
 
 test('no platform aliases a relative import, which would reach every package in its bundle', () => {
   const relative = Object.entries(config.alias ?? {}).flatMap(([platform, alias]) =>
@@ -68,45 +52,47 @@ test.each([
   'test',
   'unheard-of',
   '',
-])('`one %s` gives the .js resolver to the native compiler alone', (line) => {
+])('`one %s` gives no bundler the .js resolver', (line) => {
   const { nativeCompiler, bun } = optionsOf(line);
-  expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
-  expect(names(bun?.plugins)).toEqual([]);
+  expect([...names(nativeCompiler?.plugins), ...names(bun?.plugins)]).toEqual([]);
 });
 
 test.each(['dev', 'dev --port 0', 'dev --root build'])(
-  "`one %s` gives the .js resolver to the browser's bundle too, and not to the server's",
+  "`one %s` gives the .js resolver to the browser's bundle, and not to the server's",
   (line) => {
-    const { nativeCompiler, bun } = optionsOf(line);
-    expect(names(nativeCompiler?.plugins)).toEqual(['js-extension-sources']);
+    const { bun } = optionsOf(line);
     expect(bun?.plugins?.map(({ name, target }) => `${name} ${target}`)).toEqual([
       'js-extension-sources browser',
     ]);
   },
 );
 
-it.live("in a browser bundle too, an import of ./model.js reaches the importer's own model", () =>
-  Effect.gen(function* () {
-    const base = tree({
-      'entry.ts': "import './hymnal/hymn.ts'; import './effect/schema.js';",
-      'hymnal/hymn.ts': "import './model.js';",
-      'hymnal/model.ts': "console.log('ours');",
-      'hymnal/model.js': "console.log('wrong');",
-      'effect/schema.js': "import './model.js';",
-      'effect/model.js': "console.log('theirs');",
-      'effect/model.ts': "console.log('wrong');",
-    });
-    const { outputs } = yield* Effect.promise(() =>
-      Bun.build({
-        entrypoints: [join(base, 'entry.ts')],
-        target: 'browser',
-        plugins: [jsExtensionBrowserSources([join(base, 'hymnal')])],
-      }),
-    );
-    const code = yield* Effect.promise(() => new Response(outputs[0]).text());
-    expect([...code.matchAll(/console\.log\("(\w+)"\)/g)].map(([, said]) => said)).toEqual([
-      'ours',
-      'theirs',
-    ]);
-  }),
+it.live(
+  "in a browser bundle, an import of ./model.js reaches the importer's own model, in a listed package and outside one, and a missing one is left alone",
+  () =>
+    Effect.gen(function* () {
+      const base = tree({
+        'entry.ts': "import './hymnal/hymn.ts'; import './effect/schema.js';",
+        'hymnal/hymn.ts': "import './model.js'; import './plain.js';",
+        'hymnal/model.ts': "console.log('ours');",
+        'hymnal/model.js': "console.log('wrong');",
+        'hymnal/plain.js': "console.log('plain');",
+        'effect/schema.js': "import './model.js';",
+        'effect/model.js': "console.log('theirs');",
+        'effect/model.ts': "console.log('wrong');",
+      });
+      const { outputs } = yield* Effect.promise(() =>
+        Bun.build({
+          entrypoints: [join(base, 'entry.ts')],
+          target: 'browser',
+          plugins: [jsExtensionBrowserSources([join(base, 'hymnal')])],
+        }),
+      );
+      const code = yield* Effect.promise(() => new Response(outputs[0]).text());
+      expect([...code.matchAll(/console\.log\("(\w+)"\)/g)].map(([, said]) => said)).toEqual([
+        'ours',
+        'plain',
+        'theirs',
+      ]);
+    }),
 );

@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 import type { OneProjectOptions } from 'one';
 
-import { jsExtensionBrowserSources, jsExtensionSources } from './js-extension';
+import { jsExtensionBrowserSources } from './js-extension';
 
 /** The workspace sources the app reads whose imports carry a `.js` extension (`js-extension.ts`). */
 const jsExtensionDirs = [
@@ -64,7 +64,6 @@ export const oneOptions = ({ name, bundleId, argv }: AppBuild): OneProjectOption
     web: { ...replaced, ...projectReact },
     native: replaced,
   },
-  nativeCompiler: { plugins: [jsExtensionSources(jsExtensionDirs)] },
   ...(isDevServer(argv) && { bun: { plugins: [jsExtensionBrowserSources(jsExtensionDirs)] } }),
   app: { name, scheme: 'hymnal' },
   native: {
