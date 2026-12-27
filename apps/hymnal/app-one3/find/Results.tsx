@@ -6,15 +6,14 @@
  * query finds, each found by a line other than its title showing that line
  * under it (`found`), and after a pause in the typing (`afterPause`) the
  * hymns about the query stand under its strongest matches (`resultRowsOf`:
- * `Hymns about this`, then `More matches`). Each set of rows a list at rest
- * shows, a query and the hymns about it, is its own list (`useListKey`):
- * One 3's measured list draws rows put in between rows it has drawn only a
- * batch at a time, and leaves the rest of them blank until it is scrolled,
- * so the hymns about the query come in as a new list, drawn whole. While the
- * reader's finger moves the list (a drag, or the glide after it) they come
- * into the same list, which the moving scroll draws, so the list goes on
- * following the finger; once it rests, the rows are drawn whole as a new list. On the home list a row pushes
- * its hymn; the results stay mounted under it, hidden (`visibility`), so no
+ * `Hymns about this`, then `More matches`). A query's rows are one list,
+ * new for each query, and the hymns about it come into it in place, so a
+ * finger on the list, down on a row or dragging, keeps its press or its drag
+ * as they come. Its rows are measured as they are drawn, from an estimate
+ * (`estimatedRowHeight`): One 3's `measurement="exact"` draws rows put in
+ * between drawn rows a batch at a time, and leaves the rest blank until the
+ * list is scrolled. On the home list a row pushes its hymn; the results stay
+ * mounted under it, hidden (`visibility`), so no
  * touch reaches them and assistive technology does not see them, and
  * Back returns to them at the same scroll place. On a hymn page a row puts
  * its hymn in the page's place, and the page's own hymn moves nothing
@@ -49,6 +48,7 @@ import { listEndSpace } from '~/reader/end';
 import { modeAt, searchOffset, searchOpen, searchQuery } from '~/reader/place';
 import { resultRowsOf, type Row } from '~/reader/rows';
 
+import { rowHeight } from '../lists/look';
 import { ListRow, type RowOpening } from '../lists/Rows';
 import { useTextScale } from '../lists/scale';
 import { pick } from '../player/pick';
@@ -100,8 +100,6 @@ export function Results({ here }: { readonly here: boolean }) {
       ).rows,
     [found, about, favourites],
   );
-  const [moving, setMoving] = useState(false);
-  const listKey = useListKey(shown, about.map((hymn) => hymn.number).join(' '), moving);
   const cancel = useCancelSearch();
   const cancelNow = useRef(cancel);
   cancelNow.current = cancel;
@@ -142,10 +140,9 @@ export function Results({ here }: { readonly here: boolean }) {
     >
       {shown !== '' && (
         <ResultList
-          key={listKey}
+          key={shown}
           rows={rows}
           here={here}
-          onMoving={setMoving}
           opening={opening}
           empty={`No hymn matches “${shown}”.`}
         />
@@ -153,21 +150,6 @@ export function Results({ here }: { readonly here: boolean }) {
     </div>
   );
 }
-
-/**
- * The key of the results' list for `shown` with the hymns about it
- * (`about`, their numbers): a new key, so a new list, for each query, and
- * for each new set of hymns about it while the list rests; while it moves
- * (`moving`) the hymns come into the list in place, and the key stays until
- * it rests, when the list is drawn whole again.
- */
-const useListKey = (shown: string, about: string, moving: boolean): string => {
-  const kept = useRef({ shown, about, key: `${shown} ${about}` });
-  const now = kept.current;
-  if (now.shown !== shown || (now.about !== about && !moving))
-    kept.current = { shown, about, key: `${shown} ${about}` };
-  return kept.current.key;
-};
 
 /**
  * `value` while `live`, and the last value seen live while not: what a
@@ -190,14 +172,11 @@ const useHeldWhile = <A,>(value: A, live: boolean): A => {
 function ResultList({
   rows,
   here,
-  onMoving,
   opening,
   empty,
 }: {
   readonly rows: ReadonlyArray<Row<HymnText>>;
   readonly here: boolean;
-  /** Told when the reader's finger starts moving the list (a drag, or the glide after it) and when it stops. */
-  readonly onMoving: (moving: boolean) => void;
   readonly opening: RowOpening;
   readonly empty: string;
 }) {
@@ -217,17 +196,9 @@ function ResultList({
       ref={list}
       items={rows}
       itemKey={(row) => row.key}
-      measurement="exact"
+      estimatedRowHeight={rowHeight('hymn', scale)}
       keyboardDismissMode="on-drag"
       onScrollOffsetChange={keep}
-      onScroll={(event) => {
-        if (event.phase === 'drag-start' || event.phase === 'momentum-start') onMoving(true);
-        if (
-          event.phase === 'momentum-end' ||
-          (event.phase === 'drag-end' && Math.abs(event.velocity.y) < 0.01)
-        )
-          onMoving(false);
-      }}
       footer={<div style={{ height: end }} />}
       style={{ flex: 1, minHeight: 0 }}
       empty={

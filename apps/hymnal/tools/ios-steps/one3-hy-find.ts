@@ -16,7 +16,10 @@
  * the bar over the player's bar, a result or `Open` putting the hymn in
  * the page's place, Back going home, the `#` giving way to the key dials;
  * the bar's glide between home and a hymn page and the capsule's growth,
- * filmed, and with Reduce Motion a fade at once. Each check prints one
+ * filmed, and with Reduce Motion a fade at once; the `#` alone while All at
+ * once is open; the box taking the words as typed; the bar on every frame of
+ * the keyboard's way up and down; and a finger set down on the results
+ * keeping its drag and its press as the hymns about the query come in. Each check prints one
  * line, `ok` or `FAIL`, named `find: …`. `IOS_FIND_ONLY` (comma-separated
  * step names) runs only those steps.
  */
@@ -25,6 +28,7 @@ import {
   openLink,
   contentSize,
   appearance,
+  container,
   reduceMotion,
   keyboardPreference,
   keyboardPreferenceSet,
@@ -720,6 +724,165 @@ async function keptPlace(d: IosDrive, k: Kit) {
   await k.pressId('find-cancel');
 }
 
+/** The find bar as `All at once` opens over the home list and closes: the `#` alone while it is open, standing where it stood, and Search beside it again once it closes. */
+async function tilesBar(d: IosDrive, k: Kit) {
+  const barOf = (ns: Node[]) => {
+    const x = Math.round(k.byId(ns, 'find-number')?.rect?.x ?? -1);
+    const parts = ['find-capsule', 'find-search', 'find-number'].filter((id) => k.byId(ns, id));
+    return `${parts.join(' ')} # at ${x}`;
+  };
+  const tilesUp = (ns: Node[]) => ns.some((n) => n.label === 'Sections, all at once');
+  const before = barOf(await k.home());
+  await d.drive(['gesture', 'pinch', '0.5', '200', '450']);
+  const open = await k.until(tilesUp, 3000);
+  await Bun.sleep(600);
+  const during = barOf(await k.all());
+  await k.press(k.named(await k.all(), 'Done', 'Button')?.rect);
+  const shut = await k.until((ns) => !tilesUp(ns), 3000);
+  await Bun.sleep(600);
+  const after = barOf(await k.all());
+  d.report(
+    'find: while All at once is open the bar holds the # alone, where it stood, and Search comes back beside it as it closes',
+    tilesUp(open) &&
+      !tilesUp(shut) &&
+      before === 'find-capsule find-search find-number # at 342' &&
+      during === 'find-number # at 342' &&
+      after === before,
+    `before ${before}; open ${during}; closed ${after}`,
+  );
+}
+
+/** The box takes the words as they are typed: the keys stand in small letters for the first one, and a misspelt word tapped on the keys, which iOS corrects at the space after it, stays as it was tapped. */
+async function typedAsIs(d: IosDrive, k: Kit) {
+  await k.home();
+  await k.pressId('find-search');
+  await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+  await Bun.sleep(600);
+  const keys = (await k.all())
+    .filter((n) => n.type === 'Key' && /^[a-z]$/i.test(n.label ?? ''))
+    .map((n) => n.label);
+  const typed: string[] = [];
+  const read = async () => {
+    await Bun.sleep(600);
+    typed.push(k.byId(await k.all(), 'find-box')?.value ?? 'none');
+  };
+  await d.drive(['type', 'faith ']);
+  await read();
+  for (const key of ['t', 'e', 'h', 'space']) {
+    const at = (n: Node) => n.label?.toLowerCase() === key && /Key|Button/.test(n.type ?? '');
+    await k.press((await k.all()).find(at)?.rect);
+  }
+  await read();
+  d.report(
+    'find: the box takes faith as typed, its keys in small letters, and corrects no misspelt word',
+    keys.length === 26 &&
+      keys.every((l) => l === l?.toLowerCase()) &&
+      typed.join('|') === 'faith |faith teh ',
+    `keys ${keys.join('')} typed "${typed.join('", "')}"`,
+  );
+  await k.pressId('find-cancel');
+}
+
+/** The most points a frame may show between the bar's foot and the keyboard's top at the screen's left edge while they move: `HASH_GAP`, and the keyboard's rounded corner, which that edge meets lower the faster it is drawn in. */
+const RIDDEN = 52;
+
+/** The light keyboard's ground, on the simulator's screen. */
+const KEYS = [223, 223, 226] as const;
+
+/** The bar and the keyboard in one frame: the keyboard's top at the screen's left edge, known by its own ground under it so nothing the list draws is taken for it, and the foot of the bar's glass at `x`, in points; -1 where no whole bar shows. */
+const riding = (f: Bitmap, x: number) => {
+  const glass = glassOver('light');
+  const ground = hex(theme.light.ground);
+  const isTop = (y: number) =>
+    !near(f.at(2, y), ground, 3) && y + 10 < 874 && near(f.at(2, y + 10), KEYS, 5);
+  let keys = 440;
+  while (keys < 874 && !isTop(keys)) keys++;
+  let foot = -1;
+  let run = 0;
+  for (let y = 440; y < 874; y++) {
+    if (near(f.at(x, y), glass, 10)) {
+      run++;
+      continue;
+    }
+    if (run >= WHOLE) foot = y;
+    run = 0;
+  }
+  return { keys, foot };
+};
+
+/** The bar and the keyboard filmed as Search opens the box and as Cancel folds it: on every frame the keyboard is on its way, up or down, the bar stands just over it, so it moves with it and in its time. */
+async function ridesKeyboard(d: IosDrive, k: Kit) {
+  await k.home();
+  for (const [way, id, x] of [
+    ['up', 'find-search', 270],
+    ['down', 'find-cancel', 342],
+  ] as const) {
+    const frames = (await film(d.udid, `find-keyboard-${way}`, () => k.pressId(id), 1200)).map(
+      (f) => riding(f, x),
+    );
+    const up = Math.min(...frames.map((f) => f.keys));
+    const moving = frames.filter((f) => f.keys > up + 2 && f.keys < 850);
+    const apart = moving.map((f) => (f.foot < 0 ? Number.NaN : f.keys - f.foot));
+    d.report(
+      `find: the bar rides the keyboard ${way}, just over it on every frame of its way`,
+      up < 600 && moving.length >= 5 && apart.every((gap) => gap >= HASH_GAP && gap <= RIDDEN),
+      `${frames.length} frames, keyboard's top at rest ${up}, ${moving.length} on its way: points from the bar's foot to it ${apart.join(' ')}`,
+    );
+    await Bun.sleep(600);
+  }
+}
+
+/** How long after a query the hymns about it come in `heldResults`, in ms, by the find's test seam (`find/pause.ios.ts`): times that fall as the drag's finger is set down, before it has moved the list. */
+const SET_DOWN = [600, 650, 700] as const;
+
+/**
+ * A finger set down on the results keeps them: the hymns about the query
+ * coming in as it lands, before the list moves, leave the drag it begins
+ * its own, and coming in while it is held on a row, the press its own.
+ */
+async function heldResults(d: IosDrive, k: Kit) {
+  const seam = `${await container(d.udid)}/Documents/hymnal-about-pause`;
+  const typed = async (pause: number) => {
+    await Bun.write(seam, String(pause));
+    await k.home();
+    await k.pressId('find-search');
+    await k.until((ns) => k.byId(ns, 'find-box')?.focused === true, 3000);
+    await d.drive(['type', 'love']);
+  };
+  const topRow = (ns: Node[]) => {
+    const row = k.rows(ns).toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0];
+    return `${row?.label?.split(',')[0] ?? 'none'}@${Math.round(row?.rect?.y ?? 0)}`;
+  };
+  const rests: string[] = [];
+  for (const pause of [0, ...SET_DOWN]) {
+    await typed(pause);
+    if (pause === 0) await Bun.sleep(1500);
+    await d.drive(['gesture', 'pan', '200', '480', '0', '-300', '5000']);
+    await Bun.sleep(1500);
+    rests.push(topRow(await k.all()));
+  }
+  const [still = 'none'] = rests;
+  d.report(
+    'find: a drag set down as the hymns about the query come in moves the results as one with them already in',
+    !still.startsWith('none') && rests.every((at) => at === still),
+    `already in: rests at ${still}; in at ${SET_DOWN.map((ms, i) => `${ms} ms: ${rests[i + 1]}`).join(', ')}`,
+  );
+  await typed(1300);
+  const about = (ns: Node[]) => ns.some((n) => n.label === 'Hymns about this');
+  await d.drive(['longpress', '200', '84', '2000']);
+  const after = await k.until(k.onPage, 3000);
+  await Bun.file(seam).delete();
+  const page = k.playing(after);
+  await d.drive(['back']);
+  const back = await k.until(about, 4000);
+  const first = k.rows(back)[0]?.label?.split(',')[0] ?? 'none';
+  d.report(
+    'find: a row held as the hymns about the query come in opens its hymn as the finger leaves it',
+    k.onPage(after) && page === first && about(back),
+    `page ${page}, the first result ${first}, the hymns about it in ${about(back)}`,
+  );
+}
+
 const findSteps: ReadonlyArray<readonly [string, (d: IosDrive, k: Kit) => Promise<void>]> = [
   ['folded', folded],
   ['searching', searching],
@@ -728,6 +891,10 @@ const findSteps: ReadonlyArray<readonly [string, (d: IosDrive, k: Kit) => Promis
   ['drums', drums],
   ['onHymn', onHymn],
   ['motion', motion],
+  ['tilesBar', tilesBar],
+  ['typedAsIs', typedAsIs],
+  ['ridesKeyboard', ridesKeyboard],
+  ['heldResults', heldResults],
 ];
 /**
  * The simulated device's keyboard preferences that keep its software

@@ -50,9 +50,16 @@ test('the capsule grows from its two buttons to the row less Cancel and its gap,
 });
 
 test('the bar rides 8 points over the keyboard, and never below its place', () => {
-  expect(liftOf(0, 40)).toBe(0);
-  expect(liftOf(336, 40)).toBe(304);
-  expect(liftOf(20, 40)).toBe(0);
+  const numbers = {
+    add: (a: number, b: number) => a + b,
+    subtract: (a: number, b: number) => a - b,
+    max: (a: number, b: number) => Math.max(a, b),
+    multiply: (a: number, b: number) => a * b,
+    greaterThan: (a: number, b: number) => Number(a > b),
+  };
+  expect(liftOf(numbers, 0, 40)).toBeCloseTo(0);
+  expect(liftOf(numbers, 336, 40)).toBe(-304);
+  expect(liftOf(numbers, 20, 40)).toBeCloseTo(0);
 });
 
 test("the bar fades with the wheel's backdrop: an ease-out in, a line out, a line both ways under Reduce Motion", () => {
