@@ -25,7 +25,7 @@
 
 import { useAtom, useAtomSet, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
-import { useRouter, useSafeAreaInsets } from 'one';
+import { useRouter, useSafeAreaInsets, useReducedMotion } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { useValue, Values } from 'one/values';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -48,7 +48,6 @@ import { Command, type HymnPlayer, type Player, type Track } from '~/player/play
 import { settings } from '../state/store';
 import { Spinner } from './Spinner';
 import { checkable } from './checkable';
-import { useReducedMotion } from './motion';
 import { BarMark } from './Mark';
 import { shownPage } from './page';
 import { RecordingNotice } from './RecordingNotice';

@@ -11,6 +11,7 @@
  * plain panel (`DialPanel`).
  */
 
+import { useReducedMotion } from 'one';
 import {
   createContext,
   type ReactNode,
@@ -24,7 +25,6 @@ import { useDeriveFields, useValue, Values } from 'one/values';
 
 import { DETENT } from '~/player/dial';
 
-import { useReducedMotion } from '../player/motion';
 import { pick } from '../player/pick';
 import { CLOSE, OPEN, panelPose, REDUCED_FADE, rowFrames } from './motion';
 

@@ -20,6 +20,7 @@
 import { RegistryContext, useAtomValue } from '@effect/atom-react';
 import { Option, Predicate } from 'effect';
 import * as Atom from 'effect/reactivity/Atom';
+import { useReducedMotion } from 'one';
 import {
   createContext,
   use,
@@ -48,7 +49,6 @@ import {
 } from '~/reader/seek-rules';
 
 import type { PreviewHost } from '../follow/follow';
-import { useReducedMotion } from '../player/motion';
 import { settings } from '../state/store';
 import { actionLabels, holdKey, isSeekAction, type SeekAction, seekActionsOf } from './seekRules';
 

@@ -43,6 +43,7 @@
  */
 
 import { Array as Arr, Option } from 'effect';
+import { useReducedMotion } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { useDeriveFields, useValue, type Value, Values } from 'one/values';
 import { memo, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -63,7 +64,6 @@ import {
 } from '~/player/dial';
 
 import { Adjustable } from '../player/Adjustable';
-import { useReducedMotion } from '../player/motion';
 import { pick } from '../player/pick';
 import { MOST_SCALE } from '../player/scale';
 import { onWeb } from '../ui/platform';

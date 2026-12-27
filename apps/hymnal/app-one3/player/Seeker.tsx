@@ -17,6 +17,7 @@
  */
 
 import { Option } from 'effect';
+import { useReducedMotion } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { useValue, Values } from 'one/values';
 import { useCallback, useRef } from 'react';
@@ -27,7 +28,6 @@ import { nudged, placeAt } from '~/player/scrub-rules';
 import { clock } from '~/player/time';
 
 import { onWeb } from '../ui/platform';
-import { useReducedMotion } from './motion';
 import { Adjustable } from './Adjustable';
 import { pick } from './pick';
 

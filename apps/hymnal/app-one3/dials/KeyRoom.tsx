@@ -30,7 +30,7 @@
  */
 
 import { Option } from 'effect';
-import { useRouter } from 'one';
+import { useRouter, useReducedMotion } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { useDerive, useValue, type Value, Values } from 'one/values';
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -56,7 +56,6 @@ import { FADE } from '~/player/wheelmotion';
 import { available } from '~/tuner/native';
 
 import { KeyButton, LET_GO, type Press } from '../player/KeyButton';
-import { useReducedMotion } from '../player/motion';
 import { pick } from '../player/pick';
 import { Dials } from './Dials';
 import { KeyWheel } from './KeyWheel';

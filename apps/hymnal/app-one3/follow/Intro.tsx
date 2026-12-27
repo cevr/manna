@@ -23,6 +23,7 @@
 
 import { RegistryContext } from '@effect/atom-react';
 import { Array as Arr, Option } from 'effect';
+import { useReducedMotion } from 'one';
 import { useValue, Values } from 'one/values';
 import { type ReactNode, use, useEffect } from 'react';
 
@@ -30,7 +31,6 @@ import { useCue } from '~/feel/cue';
 import { type Intro as Shown, readingOf } from '~/follow/intro';
 import type { Beat } from '~/player/countin';
 
-import { useReducedMotion } from '../player/motion';
 import { settings } from '../state/store';
 import { useCountIn, useCountLine, useIntro } from './follow';
 import { Progress } from './Progress';

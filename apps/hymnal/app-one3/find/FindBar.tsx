@@ -39,7 +39,7 @@
 
 import { useAtom, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
-import { One, useKeyboardValues, useWindowSize } from 'one';
+import { One, useKeyboardValues, useWindowSize, useReducedMotion } from 'one';
 import { useDerive, useValue, Values } from 'one/values';
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -59,7 +59,6 @@ import { BAR_SPRING, type FindAt, glideOf, HASH, HASH_GAP, wheelOpen } from '~/p
 import { BACKDROP, FADE } from '~/player/wheelmotion';
 import { modeAt, searchAt, searchOpen, searchQuery, type Searching } from '~/reader/place';
 
-import { useReducedMotion } from '../player/motion';
 import { pick } from '../player/pick';
 import { MOST_SCALE } from '../player/scale';
 import { searchLabel } from '../ui/SearchField';
