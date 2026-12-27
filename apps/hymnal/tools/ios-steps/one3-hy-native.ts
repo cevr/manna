@@ -8,7 +8,7 @@
  * reading names the A string 12 cents flat with the hint `Tighten` and the A
  * string's circle lit; the screen's controls named as v2 names them (`Done`,
  * the `Auto` switch, each string's name); a tap on a string picks it
- * (named `<name>, selected`, as One 3.23.0 hands iOS no selected trait;
+ * (named `<name>, selected`, as One 3.26.4 hands iOS no selected trait;
  * with v2's hint, Auto off) and a second tap goes back to Auto;
  * Done closes it. The tuner opens from Settings' `Tuner` row, from the
  * chord sheet's `Tuner` button and from the KEY wheel's Tuner, and Done

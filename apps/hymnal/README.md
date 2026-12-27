@@ -43,7 +43,7 @@ version's own install (`~/.local/share/one3/<version>`), which
 any version.
 
 Its Swift (`native/tuner`, `native/feel`) is built with Xcode
-27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.23.0, the One the
+27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.26.4, the One the
 app runs, builds it with that Xcode too, and a newer Xcode is not tried. `build:app-one3:ios` and
 `build:app-one3:device` run under `scripts/one3-xcode.sh`, which sets
 `DEVELOPER_DIR` to `/Applications/Xcode-27.2.0.app` when that Xcode is
@@ -51,7 +51,7 @@ installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
 once 27.2 is the selected Xcode it changes nothing.
 
 On the web One 3's dev server (`cd app-one3 && sh ../scripts/one3-bin.sh dev`) renders
-with the workspace's React: One 3.23.0 gives its own code the React 19.3.0
+with the workspace's React: One 3.26.4 gives its own code the React 19.3.0
 inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's
 imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
