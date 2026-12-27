@@ -11,8 +11,10 @@
  * recognition, `tools/ios-words.ts`), a group's heading, the pinch and
  * `Done` in and out of `All at once` and a tile's pick, the number rail's
  * drag and bubble, the list's place kept across a push and a search, the
- * hymn's title in the header as the push starts, and the list's end clear
- * of the home indicator. The reader's lists are set in the app's own store
+ * hymn's title in the header as the push starts, the list's end clear
+ * of the home indicator, all five tabs back at a touch after a tile's pick,
+ * Recent's place kept, and, filmed, a scroll of the whole list on time, a
+ * hymn's page in soon after its row is let go, and the zoom in v2's times. The reader's lists are set in the app's own store
  * (`one-kv-hymnal.sqlite`, the simulator's copy) while the app is closed.
  * Each check prints `ok` or `FAIL` through `report`.
  */
@@ -21,13 +23,16 @@ import { contentSize, appearance, reduceMotion, terminated } from '../ios-sim';
 import { app } from '../ios-touch';
 import { storeSet, stored as storeValue } from '../ios-store';
 import { shotTo, asBitmap, partOf } from '../ios-pictures';
-import { bitmap } from '../ios-bitmap';
+import { type Bitmap, bitmap } from '../ios-bitmap';
+import { describePoint } from '../ios-describe';
 import { filmed } from '../ios-film';
 import { removed } from '../ios-files';
 import { shareOf } from '../../app-one3/dials/film';
+import { tileTimes } from '../../src/home/tile-times';
 import { theme } from '../../src/theme';
 import { wordReader } from '../ios-words';
-import { drifted, onTitle } from './press';
+import { everyTake } from '../ios-takes';
+import { DRIFT_MS, drifted, onTitle } from './press';
 
 type Node = {
   index?: number;
@@ -1376,6 +1381,368 @@ async function deepAndKept(kit: Kit) {
   await keptPlace(kit, await deepList(kit));
 }
 
+/** The home's tabs, each a button on the tab row. */
+const TABS = ['Sections', 'Lists', 'Topics', 'Metres', 'Scripture'] as const;
+
+/** A tile picked holds the tab row away until the reader's finger meets the list. A little scroll up is that touch: the pinned row comes back with all five tabs, and each, pressed there, chooses its own list. */
+async function tabsAfterPick(kit: Kit) {
+  const { drive, report, raw, tap, store, open, tabs, listTop } = kit;
+  await store({ 'lists.favourites': '[5]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  const top = listTop(await raw());
+  await drive(['gesture', 'pinch', '0.5', '200', String(Math.round(top + 250))]);
+  await Bun.sleep(900);
+  const trinity = (await raw()).find((n) => /^Trinity, \d+ hymns$/.test(n.label ?? ''));
+  await tap(trinity?.label ?? 'Trinity');
+  await Bun.sleep(1200);
+  const picked = tabs(await raw());
+  await kit.pan(200, 400, 60, 400);
+  await Bun.sleep(900);
+  const pinned = (await raw()).filter(
+    (n) =>
+      n.type === 'Button' &&
+      TABS.some((t) => t === n.label) &&
+      (n.rect?.y ?? -1) >= top - 1 &&
+      (n.rect?.y ?? 999) < top + 40,
+  );
+  const chose: Array<string> = [];
+  for (const name of ['Topics', 'Metres', 'Scripture', 'Sections', 'Lists'] as const) {
+    const at = pinned.find((n) => n.label === name)?.rect;
+    if (at === undefined) continue;
+    await tap(name);
+    if (tabs(await chosen(kit, name)).some((t) => t.startsWith(`${name}*`))) chose.push(name);
+  }
+  report(
+    "lists: after a tile's pick a little scroll up brings all five tabs back over the list, and each chooses its list",
+    trinity !== undefined &&
+      picked.length === 0 &&
+      TABS.every((t) => pinned.some((n) => n.label === t)) &&
+      chose.length === TABS.length,
+    `tabs after the pick=${picked.join(' ') || 'none'} after the scroll up=${pinned.map((n) => `${n.label}@${Math.round(n.rect?.y ?? 0)}`).join(' ') || 'none'} chose=${chose.join(' ') || 'none'}`,
+  );
+}
+
+/** The element at a rect's middle as idb reads it: its label and its hint (`help`), which agent-device does not read. */
+const describedAt = async (udid: string, at: NonNullable<Node['rect']>) => {
+  const read = () => describePoint(udid, at.x + at.width / 2, at.y + at.height / 2);
+  let out = await read();
+  for (let tries = 0; tries < 3 && out.exitCode !== 0; tries++) {
+    await Bun.sleep(1000);
+    out = await read();
+  }
+  if (out.exitCode !== 0) return { label: 'unread', hint: out.stderr.toString().slice(0, 200) };
+  const one: { help?: string | null; AXLabel?: string | null } = JSON.parse(out.stdout.toString());
+  return { label: one.AXLabel ?? 'none', hint: one.help ?? 'none' };
+};
+
+/** A group's heading tells VoiceOver what its press does. */
+async function groupHintRead(kit: Kit) {
+  const { udid, report, raw, store, open } = kit;
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  const heading = (await raw()).find(
+    (n) => n.label === 'Adoration and Praise' && n.rect !== undefined,
+  )?.rect;
+  const told =
+    heading === undefined ? { label: 'none', hint: 'none' } : await describedAt(udid, heading);
+  report(
+    "lists: a group's heading is hinted Shows every group at once",
+    told.label === 'Adoration and Praise' && told.hint === 'Shows every group at once',
+    `${told.label}: hint=${told.hint}`,
+  );
+}
+
+/** Recent scrolled down, a hymn opened from it and Back: the same hymn stands at the same height, though the opened one is now Recent's first; and again when Recent is left for home and opened anew. */
+async function recentPlace(kit: Kit) {
+  const { report, raw, tap, store, open, back, rows } = kit;
+  const kept = Array.from({ length: 50 }, (_, i) => 101 + i);
+  await store({
+    'lists.favourites': '[]',
+    'lists.recent': JSON.stringify(kept),
+    'home.tab': '"Sections"',
+  });
+  await open();
+  await tap('Recent, see all');
+  await Bun.sleep(1200);
+  await kit.pan(200, 700, -430, 1500);
+  await Bun.sleep(1500);
+  /** The first row whole under the bar, and its height on the screen. */
+  const first = async () => {
+    const row = rows(await raw()).find((n) => (n.rect?.y ?? 0) >= 116);
+    return { number: Number(row?.label?.split(',')[0]), y: Math.round(row?.rect?.y ?? -1) };
+  };
+  const left = await first();
+  const pressed = left.number + 5;
+  const row = rows(await raw()).find((n) => n.label?.startsWith(`${pressed}, `));
+  await tap(row?.label ?? 'none');
+  await Bun.sleep(1200);
+  const opened = (await raw()).some((n) => n.label === `Play hymn ${pressed}`);
+  await back();
+  await Bun.sleep(600);
+  const again = await first();
+  await back();
+  await tap('Recent, see all');
+  await Bun.sleep(1500);
+  const anew = await first();
+  const said = (at: typeof left) => `${at.number} at ${at.y}`;
+  report(
+    'lists: Recent stands where the reader left it after Back from a hymn, and again when it is left and opened anew',
+    opened &&
+      left.number > 103 &&
+      [again, anew].every((at) => at.number === left.number && Math.abs(at.y - left.y) <= 1),
+    `left ${said(left)}; hymn ${pressed} opened=${opened}; after Back ${said(again)}; opened anew ${said(anew)}`,
+  );
+  await back();
+}
+
+/** The frames a second the timed films are read at. */
+const FPS = 60;
+const msOf = (frames: number) => Math.round((frames * 1000) / FPS);
+/** The screen filmed while `act` runs and `ms` after it, each frame read by `read`, 402 points wide or cut by `filter`. */
+const timed = <A>(
+  kit: Kit,
+  name: string,
+  act: () => Promise<unknown>,
+  ms: number,
+  read: (frame: Bitmap) => A,
+  filter = 'scale=402:-1',
+) =>
+  filmed(
+    { udid: kit.udid, name: `lists-${name}`, filter: `fps=${FPS},${filter}` },
+    act,
+    ms,
+    async (path) => read(await bitmap(path)),
+  );
+
+/** How dark each point's row of a frame is: its words, which a scroll moves whole. */
+const profileOf = (frame: Bitmap) =>
+  Array.from({ length: frame.height }, (_, y) => {
+    let dark = 0;
+    for (let x = 0; x < frame.width; x += 2) dark += 255 - frame.at(x, y)[1];
+    return dark;
+  });
+type Profile = ReadonlyArray<number>;
+/** How many points up the words of `before` stand in `after`: the shift under which the two agree best. */
+const movedBy = (before: Profile, after: Profile) => {
+  let best = 0;
+  let least = Number.POSITIVE_INFINITY;
+  for (let shift = 0; shift < before.length * 0.75; shift++) {
+    const over = before.length - shift;
+    let apart = 0;
+    for (let i = 0; i < over; i++) apart += Math.abs((before[i + shift] ?? 0) - (after[i] ?? 0));
+    if (apart / over >= least - 1e-6) continue;
+    least = apart / over;
+    best = shift;
+  }
+  return best;
+};
+/** The most points in a row with no words on them: a row's line and the next stand closer than `BARE` everywhere in a list drawn whole. */
+const bareOf = (profile: Profile) => {
+  const paper = Math.min(...profile);
+  let run = 0;
+  let most = 0;
+  for (const dark of profile) {
+    run = dark - paper > 60 ? 0 : run + 1;
+    most = Math.max(most, run);
+  }
+  return most;
+};
+const BARE = 80;
+
+/** The late frames of a scroll: those the list stood still in while it ran on, by the leap after them (what the frames missed, together). A finger laid on a coasting list stands it still too, and the list sets off again no faster than the finger, so no leap follows. */
+const lateIn = (moves: ReadonlyArray<number>) => {
+  let still = 0;
+  let speed = 0;
+  const stalls: Array<number> = [];
+  for (const by of moves) {
+    if (by === 0) {
+      still++;
+      continue;
+    }
+    if (still > 0 && speed >= 20 && by >= 0.75 * (still + 1) * speed) stalls.push(still);
+    if (still === 0) speed = by;
+    else speed = by / (still + 1);
+    still = 0;
+  }
+  return { late: stalls.reduce((a, b) => a + b, 0), longest: Math.max(0, ...stalls) };
+};
+
+/** The list flung from its first row to its last, filmed: how many frames came late, the longest it stood still while it ran, and whether any frame showed a stretch with no rows drawn. */
+async function smoothScroll(kit: Kit) {
+  const { drive, report, raw, store, open } = kit;
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  const profiles = await timed(
+    kit,
+    'scroll',
+    async () => {
+      for (let flung = 0; flung < 14; flung++) {
+        await drive(['gesture', 'fling', 'up', '200', '700', '600']);
+        await Bun.sleep(300);
+      }
+    },
+    1500,
+    profileOf,
+    'scale=201:874,crop=133:640:32:120',
+  );
+  const ended = (await raw()).some((n) => n.identifier === 'list-end' && (n.rect?.y ?? 9999) < 874);
+  const moves = profiles.slice(1).map((p, i) => movedBy(profiles[i] ?? [], p));
+  const ran = moves.filter((by) => by > 0).length;
+  const { late, longest } = lateIn(moves);
+  const bare = profiles.filter((p) => bareOf(p) > BARE).length;
+  report(
+    'lists: flung from its first row to its last the list runs on time, every row drawn',
+    ended && ran > 200 && late / (ran + late) <= 0.2 && longest <= 4 && bare === 0,
+    `at its end=${ended} ${ran} frames moved, ${late} late (${Math.round((100 * late) / (ran + late))}%), stood still at most ${msOf(longest)} ms, ${bare} with a stretch undrawn`,
+  );
+}
+
+/** The longest a page may take to move in after the finger lifts, in milliseconds: the simulator's 250 to 283, and four frames. */
+const PUSH_MS = 350;
+
+/** A row pressed as a finger presses it (down, and up `DRIFT_MS` after), filmed: from the row's shade under the finger to the first frame its hymn's page moves in over the rows' lines at the list's right. */
+async function quickPush(kit: Kit) {
+  const { drive, report, raw, store, open, rows } = kit;
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Topics"' });
+  const judged = await everyTake(async (name) => {
+    await open();
+    const all = rows(await raw());
+    const row = all.find((n) => (n.rect?.y ?? 0) > 300)?.rect;
+    if (row === undefined) return { frames: 0, ok: false, seen: 'no row' };
+    const [x, y] = onTitle(row);
+    const frames = await timed(
+      kit,
+      `push-${name}`,
+      () => drifted(drive, x, y),
+      1500,
+      (f) => ({
+        shade: f.at(200, row.y + 4)[2],
+        edge: Array.from({ length: 200 }, (_, i) => f.at(398, row.y + 100 + i)[2]),
+      }),
+    );
+    const rest = frames[0];
+    const down = frames.findIndex((f) => Math.abs(f.shade - (rest?.shade ?? 0)) > 6);
+    const pushed = frames.findIndex(
+      (f) => f.edge.filter((v, i) => Math.abs(v - (rest?.edge[i] ?? 0)) > 6).length > 3,
+    );
+    const took = msOf(pushed - down);
+    return {
+      frames: frames.length,
+      ok: down > 0 && pushed > down && took <= DRIFT_MS + PUSH_MS,
+      seen: `the finger down at frame ${down}, the page in from ${pushed}: ${took} ms, ${took - DRIFT_MS} after it lifts`,
+    };
+  });
+  report(
+    `lists: a hymn's page moves in within ${PUSH_MS} ms of the finger leaving its row, every open of three`,
+    judged.ok,
+    judged.seen,
+  );
+}
+
+/** How a frame of All at once's zoom stands between the list (`shut`) and the tiles at rest (`shown`): the tiles' scale about the middle of their layer (from `top` points down to the screen's foot) and how solid they are, the pair that draws the frame best. */
+const zoomedAt = (frame: Bitmap, shut: Bitmap, shown: Bitmap, top: number) => {
+  const cx = frame.width / 2;
+  const cy = (top + frame.height) / 2;
+  let best = { scale: 1, share: 0, apart: Number.POSITIVE_INFINITY };
+  for (let scale = 1; scale < 1.085; scale += 0.01) {
+    let up = 0;
+    let down = 0;
+    const drawn: Array<readonly [number, number]> = [];
+    for (let y = 130; y < 780; y += 3)
+      for (let x = 8; x < 370; x += 3) {
+        const under = shut.at(x, y)[1];
+        const by = shown.at(cx + (x - cx) / scale, cy + (y - cy) / scale)[1] - under;
+        const seen = frame.at(x, y)[1] - under;
+        up += seen * by;
+        down += by * by;
+        drawn.push([seen, by]);
+      }
+    const share = down === 0 ? 0 : up / down;
+    let apart = 0;
+    for (const [seen, by] of drawn) apart += (seen - share * by) ** 2;
+    if (apart < best.apart) best = { scale, share, apart };
+  }
+  return best;
+};
+/** The frame a film rests longest on, other than its first. */
+const longestRest = (frames: ReadonlyArray<Bitmap>) => {
+  const looks = frames.map((f) => {
+    const seen: Array<number> = [];
+    for (let y = 130; y < 780; y += 26) for (let x = 8; x < 370; x += 11) seen.push(f.at(x, y)[1]);
+    return seen;
+  });
+  const same = (a: Profile = [], b: Profile = []) =>
+    a.every((v, i) => Math.abs(v - (b[i] ?? 0)) < 6);
+  let best = { at: 0, length: 0 };
+  let from = 0;
+  for (let i = 1; i <= looks.length; i++) {
+    if (i < looks.length && same(looks[i], looks[from])) continue;
+    if (!same(looks[from], looks[0]) && i - from > best.length)
+      best = { at: from, length: i - from };
+    from = i;
+  }
+  return best;
+};
+
+type Zoomed = ReturnType<typeof zoomedAt>;
+/** Whether tiles seen part solid, from faint to solid, are v2's zoom: on screen for `ms` less the ends too faint or solid to tell and give or take a frame, ever more solid, and shrinking onto their place from over their size. */
+const inTime = (seen: ReadonlyArray<Zoomed>, ms: number) => {
+  const took = msOf(seen.length);
+  const first = seen[0]?.scale ?? 1;
+  const last = seen.at(-1)?.scale ?? 1;
+  return (
+    took >= ms * 0.6 &&
+    took <= ms + msOf(1) &&
+    seen.every((z, i) => i === 0 || z.share >= (seen[i - 1]?.share ?? 0) - 0.02) &&
+    first >= 1.03 &&
+    last <= 1.02
+  );
+};
+
+/** All at once zoomed out to and back in with Reduce Motion off, three films: the tiles grow in from over their size and leave toward it, each in v2's time (`src/home/tile-times.ts`). */
+async function zoomTimes(kit: Kit) {
+  const { drive, report, raw, store, open, tap, listTop } = kit;
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  const judged = await everyTake(async (name) => {
+    await open();
+    const top = listTop(await raw());
+    const frames = await timed(
+      kit,
+      `zoom-${name}`,
+      async () => {
+        await drive(['gesture', 'pinch', '0.5', '200', '450']);
+        await Bun.sleep(1200);
+        await tap('Done');
+      },
+      900,
+      (f) => f,
+    );
+    const rest = longestRest(frames);
+    const shut = frames[0];
+    const shown = frames[rest.at];
+    if (shut === undefined || shown === undefined || rest.length === 0)
+      return { frames: frames.length, ok: false, seen: 'All at once never rested' };
+    const way = (some: ReadonlyArray<Bitmap>) =>
+      some
+        .map((f) => zoomedAt(f, shut, shown, top))
+        .filter((z) => z.share > 0.03 && z.share < 0.97);
+    const came = way(frames.slice(Math.max(0, rest.at - 45), rest.at));
+    const left = way(frames.slice(rest.at + rest.length, rest.at + rest.length + 45));
+    const said = (z: typeof came) =>
+      `${msOf(z.length)} ms (${z.map((at) => `${at.share.toFixed(2)}x${at.scale.toFixed(2)}`).join(' ')})`;
+    return {
+      frames: frames.length,
+      ok: inTime(came, tileTimes.in) && inTime(left.toReversed(), tileTimes.out),
+      seen: `in ${said(came)}, out ${said(left)}`,
+    };
+  });
+  report(
+    `lists: All at once grows in from over its size in ${tileTimes.in} ms and leaves toward it in ${tileTimes.out} ms, every zoom of three`,
+    judged.ok,
+    judged.seen,
+  );
+}
+
 /** The lists' steps in the order they run, each by name; `IOS_LISTS_ONLY` (names, comma-separated) runs only those named. */
 const listsSteps: ReadonlyArray<readonly [string, (kit: Kit) => Promise<void>]> = [
   ['titleScrolls', titleScrolls],
@@ -1396,6 +1763,12 @@ const listsSteps: ReadonlyArray<readonly [string, (kit: Kit) => Promise<void>]> 
   ['lateTopic', lateTopic],
   ['reducedMotion', reducedMotion],
   ['textSize', textSize],
+  ['tabsAfterPick', tabsAfterPick],
+  ['groupHintRead', groupHintRead],
+  ['recentPlace', recentPlace],
+  ['smoothScroll', smoothScroll],
+  ['quickPush', quickPush],
+  ['zoomTimes', zoomTimes],
 ];
 
 export async function iosListsSteps(sim: ListsSim) {
