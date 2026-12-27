@@ -7,7 +7,9 @@
  * its label (D39), and the search runs as the reader types, the results
  * following each key (D37); a wheel's scroll of the results leaves the
  * field focused, and a finger's drag on them takes the focus away, as the
- * phone's keyboard goes down (C9). The phone's find bar, drums and results
+ * phone's keyboard goes down (C9); Back from a hymn opened by a result,
+ * by pointer or by Enter, finds the query kept and the focus where v2
+ * leaves it, so the reader types on (D9). The phone's find bar, drums and results
  * are the iPhone's checks (`tools/ios-steps/one3-hy-find.ts`).
  */
 
@@ -76,6 +78,38 @@ export async function findSteps({ browser, base, step, settle }: Drive) {
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await page.waitForTimeout(400);
       return `after the wheel focused=${afterWheel}, after the drag focused=${await focused()}`;
+    },
+  );
+  await step(
+    'find any: Back from a hymn opened by a result finds the query, and where the focus stands, by pointer and by Enter',
+    async () => {
+      const at = () =>
+        page.evaluate(() => {
+          const el = document.activeElement;
+          if (!el || el === document.body) return 'the page';
+          return `${el.tagName} ${el.getAttribute('aria-label') || el.getAttribute('href') || ''}`;
+        });
+      const seen: Array<string> = [];
+      for (const how of ['pointer', 'Enter']) {
+        await page.goto(base + '/', { waitUntil: 'networkidle' });
+        await settle(page);
+        await box.first().fill('great is');
+        await page.waitForTimeout(600);
+        const row = page.locator('a[href="/hymns/100"]').first();
+        if (how === 'Enter') await row.press('Enter');
+        else await row.click();
+        await page.waitForURL('**/hymns/100');
+        await page.waitForTimeout(800);
+        await page.goBack();
+        await page.waitForURL((url) => url.pathname === '/');
+        const early = await at();
+        await page.waitForTimeout(1000);
+        seen.push(`${how}: ${early} then ${await at()} | ${await box.first().inputValue()}`);
+        await page.keyboard.type(' thy');
+        await page.waitForTimeout(400);
+        seen.push(`typed on: ${await box.first().inputValue()} → ${await results(page)}`);
+      }
+      return seen.join(' ; ');
     },
   );
   await context.close();
