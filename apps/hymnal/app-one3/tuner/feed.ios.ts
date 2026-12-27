@@ -1,4 +1,8 @@
+import { Clock, Effect } from 'effect';
 import { One } from 'one';
+
+const documents = () => One.FileSystem.getDirectories().documents;
+const seam = () => new One.FileSystem.File(documents(), 'hymnal-tuner-feed');
 
 /**
  * Whether a `?feed=` link may feed the tuner a tone in place of the ear: only
@@ -6,5 +10,15 @@ import { One } from 'one';
  * simulator drive writes (into the simulator's copy of the app), as v2 fed
  * only a development build.
  */
-export const feedOn = (): boolean =>
-  new One.FileSystem.File(One.FileSystem.getDirectories().documents, 'hymnal-tuner-feed').exists;
+export const feedOn = (): boolean => seam().exists;
+
+/** What the seam's file says to feed in place of the link's tone (`script.ts`). */
+export const scriptText = (): string => seam().textSync();
+
+/** Writes `line` with the time in ms into the documents' `hymnal-tuner-log`, where the simulator drive reads what a fed tuner did: only a fed source calls it. */
+export const note = (line: string): void => {
+  const at = Effect.runSync(Clock.currentTimeMillis);
+  new One.FileSystem.File(documents(), 'hymnal-tuner-log').writeSync(`${at} ${line}\n`, {
+    append: true,
+  });
+};

@@ -10,7 +10,8 @@
  * It listens through the ear (`~/tuner/native`, the Swift module
  * `native/tuner/Listen.swift`) or a fed tone (`?feed=A2:-12`), which only
  * a build whose documents hold the pilot's `hymnal-tuner-feed` seam
- * honours (`feed.ts`). Each frame goes through the focus (`hear`); when it
+ * honours (`feed.ts`), or the frames that seam's file writes out
+ * (`script.ts`); a fed tuner notes what it did where the drive reads it. Each frame goes through the focus (`hear`); when it
  * listens, asks, pauses the player and stops is the shared session's rule
  * (`~/tuner/session`): this screen hands it the app's state, the screen's
  * focus and the player's sounding, and carries out the work it names. The
@@ -44,7 +45,6 @@ import {
   Event,
   FEED_RATE,
   FRAME,
-  type Feed,
   feedFrame,
   feedOf,
   hintOf,
@@ -70,9 +70,13 @@ import { type Reading, reading, readingOn, type StringId } from '~/tuner/tuning'
 
 import { pick as either } from '../player/pick';
 import { announce } from '../reader/announce';
+import { BackHeader } from '../ui/BackHeader';
 import { useDone } from '../ui/done';
-import { feedOn } from './feed';
+import { onWeb } from '../ui/platform';
+import { feedOn, note, scriptText } from './feed';
+import { GROW, HEARD, POP, REST, SPRING_BACK } from './motion';
 import { pickedName } from './pickedName';
+import { Cue, cueAt, scriptOf } from './script';
 import './tuner.css';
 
 /** One log line, written whole (`[tuner] …`) so each reads as the drives grep it. */
@@ -92,6 +96,8 @@ interface Source {
   readonly stop: Effect.Effect<void>;
   readonly onFrame: (listener: (frame: Float32Array) => void) => () => void;
   readonly onEnd: (listener: (reason: ListenEnd) => void) => () => void;
+  /** Told what the tuner did: a fed source writes it down for the drive, the ear nothing. */
+  readonly note: (line: string) => void;
 }
 
 /** The phone around the screen: the permission, Settings and whether the app is active. */
@@ -112,6 +118,7 @@ const liveDevice: Device = {
 };
 
 const noEnd = () => () => {};
+const unnoted = () => {};
 
 const earSource = (ear: Option.Option<Listen>): Source =>
   Option.match(ear, {
@@ -121,6 +128,7 @@ const earSource = (ear: Option.Option<Listen>): Source =>
       stop: Effect.void,
       onFrame: noEnd,
       onEnd: noEnd,
+      note: unnoted,
     }),
     onSome: (live) => ({
       name: 'mic',
@@ -128,17 +136,25 @@ const earSource = (ear: Option.Option<Listen>): Source =>
       stop: live.stop,
       onFrame: live.onFrame,
       onEnd: live.onEnd,
+      note: unnoted,
     }),
   });
 
-/** A fed tone at `FEED_RATE`, a frame each frame's length: it never starts the ear, and plays nothing. */
-const feedSource = (feed: Feed): Source => {
+/** What `cue` gives for each frame at `FEED_RATE`, a frame each frame's length: it never starts the ear, and plays nothing. */
+const feedSource = (cue: (index: number) => Cue): Source => {
   const listeners = new Set<(frame: Float32Array) => void>();
+  const ends = new Set<(reason: ListenEnd) => void>();
   let running: Option.Option<Fiber.Fiber<never>> = Option.none();
   let index = 0;
   const emit = Effect.sync(() => {
-    const frame = feedFrame(feed, index, new Float32Array(FRAME));
+    const frame = new Float32Array(FRAME);
+    const now = cue(index);
     index += 1;
+    if (Cue.$is('Interruption')(now)) {
+      for (const listener of ends) listener('interruption');
+      return;
+    }
+    if (Cue.$is('Tone')(now)) feedFrame(now.feed, index - 1, frame);
     for (const listener of listeners) listener(frame);
   });
   const every = Duration.millis((FRAME / FEED_RATE) * 1000);
@@ -158,7 +174,11 @@ const feedSource = (feed: Feed): Source => {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    onEnd: noEnd,
+    onEnd: (listener) => {
+      ends.add(listener);
+      return () => ends.delete(listener);
+    },
+    note,
   };
 };
 
@@ -173,22 +193,36 @@ const soundingOf: (state: Player) => boolean = Player.$match({
   Failed: () => false,
 });
 
-/** The tuner route's screen: the ear, or the feed its params name where the seam lets it. */
+/** The source a fed link opens: the frames the seam's file writes out, or the link's own tone when it writes none. */
+const fedBy = (feed: string): Option.Option<Source> => {
+  const script = scriptOf(scriptText());
+  if (script.length > 0) return Option.some(feedSource((index) => cueAt(script, index)));
+  return Option.map(feedOf(feed), (tone) => feedSource(() => Cue.Tone({ feed: tone })));
+};
+
+/** The tuner route's screen: the ear, or the feed its params name where the seam lets it; on the web under v2's `‹ Hymns` link. */
 export function TunerScreen() {
   const params = useParams<{ readonly feed?: string }>();
   const source = useMemo(
     () =>
       Option.fromNullishOr(params.feed).pipe(
         Option.filter(feedOn),
-        Option.flatMap(feedOf),
-        Option.match({ onNone: () => earSource(listen), onSome: feedSource }),
+        Option.flatMap(fedBy),
+        Option.getOrElse(() => earSource(listen)),
       ),
     [params.feed],
   );
-  return Option.match(usePlayer(), {
-    onNone: () => <Tuner device={liveDevice} source={source} sounding={false} pause={noPause} />,
-    onSome: (player) => <WithPlayer player={player} device={liveDevice} source={source} />,
-  });
+  return (
+    <>
+      {onWeb && <BackHeader href="/" title="Hymns" />}
+      {Option.match(usePlayer(), {
+        onNone: () => (
+          <Tuner device={liveDevice} source={source} sounding={false} pause={noPause} />
+        ),
+        onSome: (player) => <WithPlayer player={player} device={liveDevice} source={source} />,
+      })}
+    </>
+  );
 }
 
 const noPause = () => {};
@@ -254,6 +288,7 @@ function Tuner({
   const [hint, setHint] = useState(hintOf(Option.none(), Option.none()));
   const [target, setTarget] = useState<Option.Option<StringId>>(Option.none());
   const needle = useValue(0);
+  const toward = useRef(0);
   const inTune = useValue(0);
 
   const session = useRef<Option.Option<Session>>(Option.none());
@@ -271,6 +306,12 @@ function Tuner({
   }>({ label: 'Listening', at: 0, pending: Option.none() });
   const latest = useRef({ device, source, pause });
   latest.current = { device, source, pause };
+
+  /** `line` in the app's log, and noted by a fed source. */
+  const tellLog = useCallback((line: string) => {
+    log(`[tuner] ${line}`);
+    latest.current.source.note(line);
+  }, []);
 
   const hush = useCallback(() => {
     const said = spoken.current;
@@ -292,6 +333,7 @@ function Tuner({
         if (!Option.exists(session.current, voiced)) return;
         announce(words);
         log('[tuner] announced');
+        latest.current.source.note(`said ${words}`);
       });
       said.pending = Option.some(Effect.runFork(speak));
     },
@@ -304,11 +346,21 @@ function Tuner({
     [hush, say],
   );
 
-  /** Back to rest in `now`: nothing heard, the needle at centre over 120 ms, the ticks kept. */
+  /** Turns the needle to `cents`; a needle already on its way there, or there, goes on as it was, as Reanimated keeps a timing to the same place running from its own start. */
+  const turn = useCallback(
+    (cents: number, motion: typeof HEARD | typeof REST) => {
+      if (toward.current === cents) return;
+      toward.current = cents;
+      void needle.setSource(Values.timing(cents, motion));
+    },
+    [needle],
+  );
+
+  /** Back to rest in `now`: nothing heard, the needle at centre, the ticks kept. */
   const rest = useCallback(
     (now: Phase['_tag']) => {
       focused.current = unfocused;
-      void needle.setSource(Values.timing(0, { duration: 120 }));
+      turn(0, REST);
       inTune.set(0);
       setShown((before) =>
         Option.match(before.heard, {
@@ -319,7 +371,7 @@ function Tuner({
       setHint(hintOf(aim.current, Option.none()));
       voice(now, Option.none());
     },
-    [needle, inTune, voice],
+    [turn, inTune, voice],
   );
 
   const aimAt = useCallback((next: Option.Option<StringId>) => {
@@ -350,7 +402,7 @@ function Tuner({
   const permission = (ask: Effect.Effect<Permission, Cause.UnknownError>) =>
     ask.pipe(
       Effect.orElseSucceed((): Permission => 'denied'),
-      Effect.tap((state) => Effect.sync(() => log(`[tuner] permission state=${state}`))),
+      Effect.tap((state) => Effect.sync(() => tellLog(`permission state=${state}`))),
     );
 
   const carry = (work: Work) => {
@@ -370,7 +422,7 @@ function Tuner({
         ),
       PausePlayer: () => {
         pausePlayer();
-        log('[tuner] paused player');
+        tellLog('paused player');
       },
       Start: ({ attempt }) =>
         fork(
@@ -380,7 +432,7 @@ function Tuner({
               onSuccess: (hz) => {
                 rate.current = hz;
                 focused.current = unfocused;
-                log(`[tuner] listen source=${from.name} rate=${hz}`);
+                tellLog(`listen source=${from.name} rate=${hz}`);
                 tell(Event.Started({ attempt }));
               },
             }),
@@ -388,21 +440,22 @@ function Tuner({
         ),
       Stop: ({ reason }) => {
         fork(from.stop);
-        log(`[tuner] stop reason=${reason}`);
+        tellLog(`stop reason=${reason}`);
       },
     });
   };
 
   const read = useCallback(
     (frame: Float32Array) => {
-      const toward = aim.current;
+      latest.current.source.note('read');
+      const target = aim.current;
       const { focus, hz: shownHz } = hear(focused.current, frame, rate.current);
       focused.current = focus;
       const heard = Option.map(shownHz, (hz) =>
-        Option.match(toward, { onNone: () => reading(hz), onSome: (id) => readingOn(hz, id) }),
+        Option.match(target, { onNone: () => reading(hz), onSome: (id) => readingOn(hz, id) }),
       );
       if (Option.isSome(heard)) last.current = Option.some(heard.value.string);
-      void needle.setSource(Values.timing(needleOf(heard), { duration: 90 }));
+      turn(needleOf(heard), HEARD);
       inTune.set(Number(Option.exists(heard, (each) => each.inTune)));
       latched.current = latch(latched.current, heard);
       const lit = latched.current.tuned;
@@ -410,10 +463,10 @@ function Tuner({
         if (lit === was.tuned && sameHeard(was.heard, heard)) return was;
         return { heard, tuned: lit };
       });
-      setHint(hintOf(toward, heard));
+      setHint(hintOf(target, heard));
       voice('Listening', heard);
     },
-    [needle, inTune, voice],
+    [turn, inTune, voice],
   );
 
   const take = useCallback(
@@ -678,7 +731,7 @@ function Headstock({
   );
 }
 
-/** One string's circle: its letter, filled while lit, a tick once tuned; it pops when picked (1.12 over 90 ms, then a spring back). */
+/** One string's circle: its letter, filled while lit, a tick once tuned; it pops when picked (`motion.ts`). */
 function StringCircle({
   id,
   lit,
@@ -695,9 +748,9 @@ function StringCircle({
   const scale = useValue(1);
   useEffect(() => {
     if (!picked) return;
-    void scale
-      .setSource(Values.timing(1.12, { duration: 90 }))
-      .then(() => scale.setSource(Values.spring(1, { damping: 12, stiffness: 220, mass: 1 })));
+    void scale.setSource(Values.timing(POP, GROW)).then((grown) => {
+      if (grown) void scale.setSource(Values.spring(1, SPRING_BACK));
+    });
   }, [picked, scale]);
   return (
     <button
