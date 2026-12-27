@@ -1,6 +1,6 @@
 /* oxlint-disable effect/noNodeBuiltinImport, effect/noAsyncFunction, effect/noNewPromise, effect/noNewError -- a source scan and the drive's own seam: it reads the pilot's and its steps' files from disk, and stands in for a drive that answers in promises. */
 
-import { readdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect } from 'effect';
@@ -8,6 +8,8 @@ import { Effect } from 'effect';
 import { pressBeside } from '../tools/ios-beside.ts';
 import { frontOf } from '../tools/ios-describe.ts';
 import { bundleIn } from '../tools/ios-front.ts';
+import { framesOf } from '../tools/ios-pictures.ts';
+import { shots } from '../tools/ios-shapes.ts';
 import { clearOf, onScreen, screen, touchPoints } from '../tools/ios-touch.ts';
 import { type Starter, processFindings } from './ios-guard.ts';
 
@@ -56,7 +58,7 @@ const starters = new Map<string, Starter>(
         'xcrun simctl io * screenshot *',
         'sips -s format bmp * --out *',
         'sips -c * * --cropOffset * * * --out *',
-        'ffmpeg -loglevel error -y -i * -vf * *',
+        'ffmpeg -loglevel error -y -fflags +igndts -i * -vf * *',
       ],
     },
     'ios-store.ts': {
@@ -165,6 +167,37 @@ const ways: ReadonlyArray<readonly [string, string, Record<string, string>?]> = 
   ],
   ["the driver's own daemon asked", "await fetch('http://127.0.0.1:4310/press');"],
 ];
+
+/**
+ * `tools/fixtures/keyboard-down.mp4` is a film of the find bar's keyboard
+ * going down, its frames made small: each at the time `simctl` gave it, two of
+ * them at one time, and each decoded 0.51 s before it is shown, as `simctl`
+ * writes them.
+ */
+describe('a film the simulator recorded', () => {
+  it.effect('is read with every frame at its own time, though two were given one time', () =>
+    Effect.acquireUseRelease(
+      Effect.sync(() => {
+        mkdirSync(shots, { recursive: true });
+        return mkdtempSync(`${shots}/film-`);
+      }),
+      (dir) =>
+        Effect.promise(async () => {
+          const film = `${dir}/film.mp4`;
+          copyFileSync(`${tools}fixtures/keyboard-down.mp4`, film);
+          expect(await framesOf(film, 'fps=60', `${dir}/%04d.bmp`)).toBe(true);
+          const frames = readdirSync(dir)
+            .filter((f) => f.endsWith('.bmp'))
+            .toSorted()
+            .map((f) => readFileSync(`${dir}/${f}`));
+          const sliding = frames.slice(-25);
+          const moved = sliding.filter((f, i) => i > 0 && !f.equals(sliding[i - 1] ?? f));
+          expect([frames.length, moved.length]).toEqual([148, 24]);
+        }),
+      (dir) => Effect.sync(() => rmSync(dir, { recursive: true })),
+    ),
+  );
+});
 
 describe('the One 3 iOS steps start no process of their own', () => {
   it.effect('the pilot, its steps and all they import start only the listed commands', () =>

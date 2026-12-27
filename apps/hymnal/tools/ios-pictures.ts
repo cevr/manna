@@ -30,7 +30,7 @@ export const partOf = async (
 
 /** The filters a film is read through: frames a second, a part cut out, and a size. */
 const filters = /^(fps|crop|scale)=[\w.*/:-]+(,(fps|crop|scale)=[\w.*/:-]+)*$/;
-/** The frames of `video` through ffmpeg's `filter`, written to `frames` (a numbered name); answers whether it had any. */
+/** The frames of `video` through ffmpeg's `filter`, written to `frames` (a numbered name); answers whether it had any. Each is placed by the time it is shown alone (`igndts`): where the recorder gives two frames one time, `ffmpeg` would place the rest by the time each is decoded, half a second early. */
 export const framesOf = async (video: string, filter: string, frames: string) => {
   const through = matching("a film's filter", filters, filter);
   const out = await tried([
@@ -38,6 +38,8 @@ export const framesOf = async (video: string, filter: string, frames: string) =>
     '-loglevel',
     'error',
     '-y',
+    '-fflags',
+    '+igndts',
     '-i',
     fileIn(video),
     '-vf',
