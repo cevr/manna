@@ -1,0 +1,71 @@
+{
+  "updated": "2026-12-27",
+  "goal": {
+    "on": "2026-12-27",
+    "words": [
+      "how can i go get someone from zero understanding of prophecy to kind of a full understanding, and how can i get someone basically to understand the history around these things too",
+      "something that's easy to understand that is that builds upon itself and that doesn't assume any knowledge whatsoever"
+    ]
+  },
+  "research": {
+    "state": "done",
+    "note": "What the books, the corpus, the histories and the pictures hold, each file with its findings first."
+  },
+  "architecture": {
+    "state": "in review",
+    "note": "Written, and being reviewed."
+  },
+  "guides": {
+    "sdp": {
+      "state": "under way",
+      "note": "Haskell's own questions, recovered from the 1908 printing."
+    },
+    "ssp": {
+      "state": "under way",
+      "note": "Haskell's own questions, printed in the back of the book."
+    },
+    "cis": {
+      "state": "under way",
+      "note": "New questions, written and read, with a teacher's key."
+    },
+    "pp": {
+      "state": "not started",
+      "note": ""
+    },
+    "pk": {
+      "state": "not started",
+      "note": ""
+    },
+    "da": {
+      "state": "not started",
+      "note": ""
+    },
+    "aa": {
+      "state": "not started",
+      "note": ""
+    },
+    "gc": {
+      "state": "not started",
+      "note": ""
+    },
+    "dar": {
+      "state": "not started",
+      "note": ""
+    }
+  },
+  "lessons": {
+    "state": "not started",
+    "done": 0,
+    "note": "The first lesson waits on decisions 1 to 4."
+  },
+  "visuals": {
+    "state": "not started",
+    "drawn": 0,
+    "painted": 0,
+    "note": "Paintings cost money and wait for your word."
+  },
+  "decisions": {
+    "state": "waiting for the owner",
+    "note": "The most blocking come first."
+  }
+}

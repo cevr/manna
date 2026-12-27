@@ -1,0 +1,36 @@
+{
+  "name": "@manna/course",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The prophecy course's page: its ladder, lessons, study guides, decisions, research and visuals, compiled from the course's own files",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
+    "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/course.test.ts ./src/compile/decisions.test.ts ./src/compile/progress.test.ts ./scripts",
+    "test:guides": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/questions.test.ts",
+    "test:site": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/site.test.ts",
+    "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:guides && bun run test:site && bun run test:page && bun run build && bun test .slow.test.",
+    "ssp-questions": "bun scripts/ssp-questions.ts"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "catalog:",
+    "@manna/atom-solid": "workspace:*",
+    "@manna/ui": "workspace:*",
+    "@manna/url-state": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "effect": "catalog:",
+    "effect-machine": "catalog:",
+    "solid-js": "catalog:"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "effect-bun-test": "catalog:",
+    "marked": "18.2.1",
+    "vite": "^8.3.8",
+    "vite-plugin-solid": "catalog:"
+  }
+}
