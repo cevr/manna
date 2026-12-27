@@ -134,3 +134,22 @@ export const feelLog = async (udid: string) =>
     '--predicate',
     'eventMessage CONTAINS "[feel]"',
   ]);
+/** The tuner's requests for the microphone in the app's log since `from`, in ms. */
+export const microphoneAsks = async (udid: string, from: number) => {
+  const shown = await run([
+    'xcrun',
+    'simctl',
+    'spawn',
+    simulator(udid),
+    'log',
+    'show',
+    '--start',
+    `@${Math.floor(from / 1000)}`,
+    '--style',
+    'compact',
+    '--predicate',
+    'eventMessage CONTAINS "[tuner] asks for the microphone"',
+  ]);
+  return shown.stdout.split('\n').filter((l) => l.includes('[tuner] asks for the microphone'))
+    .length;
+};

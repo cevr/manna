@@ -111,7 +111,10 @@ interface Device {
 
 const liveDevice: Device = {
   readPermission: Effect.tryPromise(() => One.Audio.getRecordingPermissionStatus()),
-  askPermission: Effect.tryPromise(() => One.Audio.requestRecordingPermission()),
+  askPermission: Effect.tryPromise(() => {
+    log('[tuner] asks for the microphone');
+    return One.Audio.requestRecordingPermission();
+  }),
   openSettings: () => fork(Effect.promise(() => One.openSettings())),
   active: () => One.AppState.current() === 'active',
   onActive: (listener) => One.AppState.subscribe((state) => listener(state === 'active')),

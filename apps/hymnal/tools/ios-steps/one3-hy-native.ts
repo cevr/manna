@@ -33,6 +33,7 @@ import {
   container,
   microphoneGranted,
   feelLog,
+  microphoneAsks,
 } from '../ios-sim';
 import { describePoint } from '../ios-describe';
 import { type Bitmap, bitmap } from '../ios-bitmap';
@@ -330,8 +331,9 @@ async function feelVoice(d: IosDrive) {
   );
 }
 
-/** The microphone refused on the system's prompt: the denied screen, and its button opening Settings and nothing else; the hymnal shown again asks no second time. */
+/** The microphone refused on the system's prompt: the denied screen, and its button opening Settings and nothing else; the hymnal shown again asks no second time, by the app's log: refused once, iOS answers a request with no prompt. */
 async function denied(d: IosDrive, k: Kit) {
+  const from = Date.now();
   await d.open();
   await openLink(d.udid, tunerLink);
   let refused = false;
@@ -358,11 +360,13 @@ async function denied(d: IosDrive, k: Kit) {
   frontBegins(d.udid);
   await d.drive(['open', app]);
   const still = await k.until('Microphone is off for Hymnal', 6000);
-  const asked = (await k.all()).some((n) => /^Don.t Allow$/.test(n.label ?? ''));
+  const prompted = (await k.all()).some((n) => /^Don.t Allow$/.test(n.label ?? ''));
+  await Bun.sleep(1000);
+  const asked = await microphoneAsks(d.udid, from);
   d.report(
     'tuner: back from Settings with the microphone still off, it says so and does not ask again',
-    still !== undefined && !asked,
-    `words=${still?.label ?? 'none'} asked again=${asked}`,
+    still !== undefined && !prompted && asked === 1,
+    `words=${still?.label ?? 'none'} prompted again=${prompted} asked=${asked}`,
   );
 }
 
@@ -588,14 +592,17 @@ async function needleFilm(d: IosDrive, k: Kit) {
   );
 }
 
-/** The system's notice pulled a little way and let go: the app is not active for a moment, the gauge still in view, and the needle goes from 40 cents flat to centre in v2's 120 ms. */
+/** The system's notice pulled a little way and let go: the app is not active for a moment, the gauge still in view, and the needle goes from 40 cents flat to centre in v2's 120 ms. Pulled once before it is filmed: the first notice after a boot darkens the whole screen as the needle lands. */
 async function restFilm(d: IosDrive, k: Kit) {
   await k.fed([`A2:-40 ${ON}`]);
+  const pull = () => d.drive(['swipe', '100', '2', '100', '60']);
+  await k.until('Tighten', 8000);
+  await pull();
+  await k.notedUntil((ns) => ns.some((note) => note.what === 'stop reason=away'), 4000);
   const { ok, seen } = await everyTake(async (n) => {
     const hint = await k.until('Tighten', 8000);
     if (!hint?.rect) return { frames: 1, ok: false, seen: 'no hint under the gauge' };
     const from = (await k.noted()).length;
-    const pull = () => d.drive(['swipe', '100', '2', '100', '60']);
     const frames = await filmOf(d.udid, `tuner-rest-${n}`, gaugeOver(hint.rect), pull, 2500);
     const away = (await k.noted()).slice(from).some((note) => note.what === 'stop reason=away');
     const turns = turnsOf(frames.map(needleAt));
