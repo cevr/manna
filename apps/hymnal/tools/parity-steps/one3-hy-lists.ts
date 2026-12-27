@@ -81,13 +81,14 @@ const scrollTo = (page: Page, y: number) =>
     if (el) el.scrollTop = to;
   }, y);
 
-/** The rows whose link is in view, by number. */
+/** The rows a reader can touch whole, by number: a row drawn under the page's head is not in view. */
 const inView = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll('a[href^="/hymns/"]')]
       .filter((a) => {
         const r = a.getBoundingClientRect();
-        return r.top >= 0 && r.bottom <= innerHeight && r.height > 0;
+        const shows = (y: number) => a.contains(document.elementFromPoint(r.left + r.width / 2, y));
+        return r.height > 0 && shows(r.top + 1) && shows(r.bottom - 1);
       })
       .slice(0, 3)
       .map((a) => a.getAttribute('href'))

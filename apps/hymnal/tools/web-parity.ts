@@ -190,8 +190,17 @@ async function drive(target: Target, port: number, browser: Browser) {
   };
   const text = (page: Page) =>
     page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim().slice(0, 1500));
+  /** Leaves home its rows in the window: how many a list draws past it is the list's own count, which no reader sees. The `#` over them goes too: `find: open the drums` compares it. */
+  const showRowsInView = (page: Page) =>
+    page.evaluate(() => {
+      for (const row of document.querySelectorAll<HTMLElement>('a[href^="/hymns/"]'))
+        if (row.getBoundingClientRect().top >= innerHeight) row.style.display = 'none';
+      const byNumber = document.querySelector<HTMLElement>('[aria-label="Find a hymn by number"]');
+      if (byNumber) byNumber.style.display = 'none';
+    });
   const loaded = async (path: string) => {
     const { context, page, status } = await fresh(path);
+    if (path === '/') await showRowsInView(page);
     const value = `${status} ${await text(page)}`;
     await context.close();
     return value;
