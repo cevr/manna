@@ -1,6 +1,6 @@
 # 09. What the repo already holds, and the owner's style
 
-Research for the prophecy course, 27 Dec 2026. Paths are relative to `/Users/cvr/Developer/personal/manna/` unless they start with `~`. `OUT/` means `packages/cli/outputs/`.
+Research for the prophecy course, 27 Dec 2026. Paths are relative to `the repo root ` unless they start with `~`. `OUT/` means `packages/cli/outputs/`.
 
 **How it was read.** Every file under `OUT/teachings/` was gone through line by line, with these limits: `king-of-the-north` and `children-of-light` with their quotations whole; the others with long quotations cut to their first words (references, glosses, questions, tables and headings whole); in `the-religions-of-the-world` §7 to §30 the lines that summarise each religion's own teaching were skipped, and a short stretch of `out-of-the-cities` (§1 to §4) was seen only in part. The three video transcripts in `gather/` were not read. The older series were read by their specs, decision logs, outlines and samples, not every session. `manna check` was run on 22 documents; its counts are measured, not guessed.
 
