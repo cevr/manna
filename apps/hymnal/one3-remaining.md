@@ -83,7 +83,7 @@ Waits on the owner's call: does the One 3 hymnal ship on Android? (P4's Android 
 - Rows: A22, H18
 - Writes: `app-one3/player/*.android.tsx`, `app-one3/config/*`
 - Simulator: no: an Android device or emulator
-- Done: ruled out, the rows are dropped with the ruling's words; ruled in, One 3's Android host has audio or a player of ours, and Back and the position bar are read on an emulator.
+- Done: ruled out, the rows are dropped with the ruling's words; ruled in, a hymn plays through the `One.Audio` One 3.23.0's Android host ships, and Back and the position bar are read on an emulator.
 
 ## 10. `one3-hy-cutover`
 
@@ -102,7 +102,6 @@ Last: the One 3 app takes v2's name, id and icons. It starts when every other ro
 | Collapsed told                        | G26                          | `aria-expanded` false reads nothing on iOS                     | one3-dials-rest                            |
 | VoiceOver's touch over the open dials | I6 (seen in I1, I11 and I16) | a touch on the panel reads the page under it                   | one3-dials-rest                            |
 | VoiceOver's escape                    | O8                           | no handler for the two-finger scrub                            | one3-on-the-phone, then the tuner in Swift |
-| Android audio                         | H18                          | the default Android host has no `One.Audio`                    | one3-android                               |
 | Auto-lock on the simulator            | E12                          | the simulator never locks: a lack of the check, not of the app | one3-on-the-phone                          |
 
 Every other lack in the ledger's table is worked round, and its rows say how.

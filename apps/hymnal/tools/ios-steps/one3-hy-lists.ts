@@ -229,7 +229,7 @@ const hex = (c: string): readonly [number, number, number] => [
 const near = (a: ReadonlyArray<number>, b: ReadonlyArray<number>) =>
   a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 6);
 
-/** The title scrolls with the list, the tabs under it. */
+/** The title scrolls with the list, the tabs under it, read while the tab row still stands below the status bar. */
 async function titleScrolls(kit: Kit) {
   const { report, raw, find, store, open, pan } = kit;
   const none = { x: 0, y: 0, width: 0, height: 0 };
@@ -247,7 +247,7 @@ async function titleScrolls(kit: Kit) {
   let all = await raw();
   const title = find(all, 'Hymns')?.rect ?? none;
   const sections = find(all, 'Sections')?.rect ?? none;
-  await pan(200, 650, -150, 600);
+  await pan(200, 650, -100, 600);
   await Bun.sleep(1200);
   all = await raw();
   const titleAfter = find(all, 'Hymns')?.rect ?? none;
