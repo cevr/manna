@@ -12,7 +12,7 @@ type Store { file store.Store } implements webster.Dictionary
 // Open opens the dictionary at path, an absolute one, when it is of the
 // schema and the edition this package reads.
 func Open(path string) Store fails webster.Unavailable needs go.Foreign {
-	let file = store.Open(path) catch {
+	let file = store.OpenShared(path, 0) catch {
 	case store.Unavailable as e:
 		return webster.Unavailable{Reason: e.Reason}
 	}

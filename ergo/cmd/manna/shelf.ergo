@@ -31,7 +31,12 @@ func shelved(form arguments.Form, shelf notes.Shelf, call command.Call) fails os
 	}
 	let values = use.Values
 	let files = values.Texts("files")
-	let root = (try cliRoot()) + "/outputs"
+	let root = match use.Path[1] {
+	case "list", "link":
+		(try cliRoot()) + "/outputs"
+	case _:
+		""
+	}
 	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | go.Foreign {
 		match use.Path[1] {
 		case "sync":

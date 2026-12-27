@@ -13,7 +13,9 @@
  * releases, a cancel cancels, each once. The pan fails at a finger's landing
  * while no hold is offered, so the touch is the page's; the pan itself
  * stays the same through a hold, so a hold taking never sets it again
- * under the finger. While it holds, the page's scroll and the
+ * under the finger. It fails as well once a chord hears the finger land
+ * (after the pan does), since a pan that takes ends the chord's own press,
+ * and the lift would open no sheet. While it holds, the page's scroll and the
  * pager are turned off (`Followed`, `Pages`). The words take no text
  * selection (`userSelect: 'none'`), as v2's native text takes none: One 3
  * keeps prose selectable, and its own long press would take the finger
@@ -57,11 +59,18 @@ export function SeekArea({
 }) {
   const { actions, run } = useSeekActions(seek);
   const { ground } = useRoles();
-  const chord = useMemo(() => chordTouchOf(() => performance.now()), []);
   const origin = useRef(Option.none<{ readonly x: number; readonly y: number }>());
   const now = useRef(seek);
   now.current = seek;
   const latest = useRef(Option.none<GestureControl>());
+  const chord = useMemo(
+    () =>
+      chordTouchOf(
+        () => performance.now(),
+        () => void Option.map(latest.current, (control) => control.fail()),
+      ),
+    [],
+  );
   const holding = useRef<ReadonlyArray<GestureScroll>>([]);
   const plan = useMemo(() => {
     const end = (canceled: boolean) =>

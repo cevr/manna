@@ -38,6 +38,20 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   interrupted or killed, a document taken away while its note is made, a write
   that a file-size limit cuts, whether a document is ever seen empty, and the time
   a note is without its id; `writers-mutants.ts` its mutants.
+- `installed.ts [--law=answers|programs|switch|kill] [--case=…] [--seed=N]`: the
+  command as `scripts/ergo-install.sh` installs it, run through a link in a scratch
+  home, beside the compiled TypeScript binary run through the same link: every case's
+  answers and documents, the programs a line starts, the lines that switch the
+  command and put it back, and an install killed at 20 points. It needs both
+  binaries built from this checkout, and `ERGO_ROOT`.
+- `locks.ts [--law=together|past] [--seed=N] [--rounds=500]`: 2, 4 and 8 commands at
+  once, Ergo's, both programs' and beside a writer, on a store with a log beside it
+  and without, each answering as it does alone; and what a line does at a lock that
+  outlasts its wait. `egw add` needs the TypeScript binary as `manna-ts` beside
+  `--binary`.
+- `surroundings.ts [--law=dotenv|folder] [--seed=N]`: 30 generated folders of `.env`
+  files read as the compiled TypeScript binary reads them; and the lines that need
+  the documents' folder when no TypeScript binary says where it is.
 - `*-record.ts`: a package's recorder writes the reference's answers into
   `ergo/<package>/testdata/`; its own comment names the test that reads them.
 - `parse-receipt.ts`: the TypeScript side of Parse's receipt.

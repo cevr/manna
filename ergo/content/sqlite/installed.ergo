@@ -66,7 +66,7 @@ func readFrom(path string, logged bool) Option[content.Installed] needs go.Forei
 	}
 }
 
-func opened(path string, logged bool) store.Store fails store.Unavailable needs go.Foreign { if logged { try store.OpenLogged(path) } else { try store.Open(path) } }
+func opened(path string, logged bool) store.Store fails store.Unavailable needs go.Foreign { if logged { try store.OpenShared(path, 0) } else { try store.Open(path) } }
 
 // releaseOf is the release a file says it is. A file no install made says
 // nothing, and one that is broken, empty or of a later schema is none.

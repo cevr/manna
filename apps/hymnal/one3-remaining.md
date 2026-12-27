@@ -1,19 +1,10 @@
 # One 3 hymnal: what is left
 
-The 87 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of the first eight may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
+The 84 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of the first seven may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
 
 A unit is done when its Done line holds, each of its rows is `verified` with its check named, its check was seen red, and `app-one3/ledger.test.ts` is green. Its entry here then goes.
 
-## 1. `one3-chord-words`
-
-The one fault left among the words: on a playing hymn a chord held past the word-seek's hold opens no sheet as it lifts. And since abb6d2b36 a word with no chord carries a zero-width space on the web, so a line copied or searched is not v2's.
-
-- Rows: K8, F1, F6
-- Writes: `app-one3/reader/seek.tsx`, `SeekArea.ios.tsx`, `seekRules.ts`, `ChordName.tsx`, `chordTouch.ts`; `tools/ios-steps/one3-hy-pager.ts`
-- Simulator: yes
-- Done: the pager step holds a chord 1.8 s and 5 s over a playing hymn and reads the sheet opened on the lift, with no seek taken, five times of five; the step is red at the base; `bun tools/web-parity.ts v2 pilot --steps 'stored chords on'` is all green, with F18's simulator step still green.
-
-## 2. `one3-tuner-rest`
+## 1. `one3-tuner-rest`
 
 The tuner is held only on a fed string: its permission, its refusals and its times are read by nobody.
 
@@ -22,7 +13,7 @@ The tuner is held only on a fed string: its permission, its refusals and its tim
 - Simulator: yes, and the phone for O5
 - Done: steps read the denied screen (`Microphone is off for Hymnal`, `Open Settings` opening Settings), the ended screen (`Tap to listen again`), a sounding hymn paused as the tuner opens, no frames read while the app is away, the latch after 8 frames, the reading said at most once a second, and a film of the needle and the peg against v2's times; web-parity compares the web tuner's `‹ Hymns` link; O5's own microphone is heard on the phone and an interruption ends it.
 
-## 3. `one3-cue-log`
+## 2. `one3-cue-log`
 
 Each cue's rule is tested and none is seen told: a list could stop calling its rule and every check would stay green.
 
@@ -31,7 +22,7 @@ Each cue's rule is tested and none is seen told: a list could stop calling its r
 - Simulator: yes
 - Done: the feel writes each cue it tells where a simulator step can read it, through a seam only a test build has (as `app-one3/offline/origin.ios.ts`), and steps read the cues of a tab, a pinned topic, a scroll, a drum, the dial's wall and reset, a seek's grab, tick and release, and Downloads; none on a plain row tap; none after the switch goes off while the app runs, nor a drum's detent with Sound off, VoiceOver's step up and down on a drum included; the web plays no sound. Each is red with its call removed. P4's Android half stays with `one3-android`.
 
-## 4. `one3-page-rest`
+## 3. `one3-page-rest`
 
 The reader's page at other text sizes, fonts and ways in.
 
@@ -40,7 +31,7 @@ The reader's page at other text sizes, fonts and ways in.
 - Simulator: yes
 - Done: steps read `No hymn 9999.` by link, no web back link on the phone, the last line over the home indicator, the title on the push's first frame from the list, a search, a link and About, the header's colours light and dark, Georgia and its size after the dial turns, the line height and hanging indent at the largest text size, the page as tall as the pager and scrolled to its end, the list after scheme and text size change while it is open, and a hymn's chord names in Simple and Advanced; web-parity compares a boxed reading's labels; a unit test counts the head line's draws.
 
-## 5. `one3-dials-rest`
+## 4. `one3-dials-rest`
 
 The key and tempo dials: the fling, the tap tempo, moves kept apart, and what VoiceOver is told.
 
@@ -49,7 +40,7 @@ The key and tempo dials: the fling, the tap tempo, moves kept apart, and what Vo
 - Simulator: yes
 - Done: steps fling the dial and read each detent and the landing, follow a value from outside under a resting finger, press the panel's padding (open) and the page (closed), tap a tempo of four beats, keep two hymns' moves apart over a reopen, close the drums on a new screen, and read the mark's strokes, the name column, the drums' digits at 1.3 and `Turns chords on`; the key button gives VoiceOver its actions (I12, G8) through `iOS.ViewSlot name="accessibilityActions"`, which One 3.23.0 honours beside the Stack too; G8's, G26's and I6's named lacks are answered in Swift behind the seams the player uses, or ruled on by the owner.
 
-## 6. `one3-lists-find-rest`
+## 5. `one3-lists-find-rest`
 
 The list's speed has no bound, and the find field rides the keyboard unwatched.
 
@@ -58,7 +49,7 @@ The list's speed has no bound, and the find field rides the keyboard unwatched.
 - Simulator: yes, and the phone for C6 and E21
 - Done: a scroll of the full list and a tap to push each have a bound that fails, on a Release build; steps read the group hint, the find bar as All at once opens and closes, Recent's place after Back, `faith` typed with no capital and no correction, and films of the bar riding the keyboard and of the zoom against v2's times; web-parity compares the focus after Back.
 
-## 7. `one3-player-rest`
+## 6. `one3-player-rest`
 
 The sheet's last four parts, and one motion: on the web a held seek ended jumps back to the sung line where v2 scrolls; its step was green at the pager's landing.
 
@@ -67,7 +58,7 @@ The sheet's last four parts, and one motion: on the web a held seek ended jumps 
 - Simulator: yes
 - Done: steps read both chips' hints, the sheet button's text no larger than 1.3 at the largest size, and the follow skipping the stanzas left out with Sound on and off; web-parity compares the spinner, and `bun tools/web-parity.ts v2 pilot --steps '^follow '` is all green three times of three.
 
-## 8. `one3-store-rest`
+## 7. `one3-store-rest`
 
 The settings store with nothing to write to, and the words with no network.
 
@@ -76,7 +67,7 @@ The settings store with nothing to write to, and the words with no network.
 - Simulator: yes
 - Done: a test counts one open of the store and holds the server's memory store; the app opens on its defaults with storage denied and logs it; with the network gone a hymn's words and chords are read on its page.
 
-## 9. `one3-on-the-phone`
+## 8. `one3-on-the-phone`
 
 What no simulator tells: a cue felt and heard, VoiceOver's focus, the silent switch, auto-lock.
 
@@ -85,7 +76,7 @@ What no simulator tells: a cue felt and heard, VoiceOver's focus, the silent swi
 - Simulator: no: the phone, with the owner
 - Done: the owner's one sitting on the phone (`bun run build:app-one3:device`) with a written list, a line each: tab, section, zoom, rail and dial cues felt and heard; a hymn heard with the silent switch on, a click over it, the session given back after the tuner; the phone awake past auto-lock with the switch on and asleep with it off; with VoiceOver on, focus into the search field and back, All at once from the title, a stepped place said, and escape out of the tuner. A line that fails is a fault with its row open.
 
-## 10. `one3-android`
+## 9. `one3-android`
 
 Waits on the owner's call: does the One 3 hymnal ship on Android? (P4's Android haptics go with it.)
 
@@ -94,7 +85,7 @@ Waits on the owner's call: does the One 3 hymnal ship on Android? (P4's Android 
 - Simulator: no: an Android device or emulator
 - Done: ruled out, the rows are dropped with the ruling's words; ruled in, One 3's Android host has audio or a player of ours, and Back and the position bar are read on an emulator.
 
-## 11. `one3-hy-cutover`
+## 10. `one3-hy-cutover`
 
 Last: the One 3 app takes v2's name, id and icons. It starts when every other row is verified or dropped.
 

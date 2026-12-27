@@ -16,22 +16,19 @@ type Library { file store.Store } implements writings.Library
 // layout is the schema this build reads, by the number the store holds.
 let layout = 3
 
+// wait is how long, in milliseconds, a read waits for a lock of another
+// program: what @effect/sql-sqlite-bun sets for the original.
+let wait = 5000
+
 let schema = embedded[string]("schema.sql")
 
 // Open opens the store at path, an absolute one, and makes an empty one where
 // there is none: the commands that read the store beside the Bible need the
-// file. An install leaves its last writes in a log beside the file while
-// another program has it open.
+// file. It may be written to as it is read.
 func Open(path string) Library fails writings.Unavailable needs os.Ambient | go.Foreign {
 	let size = try sizeOf(path)
 	if size.GetOr(0) == 0 { try make(path) }
-	let logged = match try sizeOf(path + "-wal") {
-	case Some:
-		true
-	case None:
-		false
-	}
-	let file = opened(path, logged) catch {
+	let file = store.OpenShared(path, wait) catch {
 	case store.Unavailable as e:
 		return writings.Unavailable{Reason: e.Reason}
 	}
@@ -88,8 +85,6 @@ func removed(files fs.Host, folder string) {
 		}
 	}
 }
-
-func opened(path string, logged bool) store.Store fails store.Unavailable needs go.Foreign { if logged { try store.OpenLogged(path) } else { try store.Open(path) } }
 
 // sizeOf is the bytes of a file, None when there is none.
 func sizeOf(path string) Option[int] fails writings.Unavailable needs os.Ambient {

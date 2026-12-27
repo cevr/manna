@@ -45,5 +45,5 @@
 
 ## Where the documents are
 
-- Both: the `outputs` folder above the folder of the program, with links followed.
+- Both: the `outputs` folder above the folder of the TypeScript binary, with links followed: the Ergo one reads it from the `manna-ts` beside it.
 - Ergo: `MANNA_CLI_ROOT` names another, which the suites use; they give the same folder to the TypeScript CLI with a preload.

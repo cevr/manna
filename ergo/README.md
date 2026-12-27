@@ -2,8 +2,8 @@
 
 The port of the manna CLI to [Ergo](https://github.com/cevr/ergo), command by
 command. `bin/manna-ergo` answers every command line: a ported command itself,
-any other by becoming the TypeScript binary beside it (`bin/manna-ts`). The
-TypeScript CLI stays the installed one until the switch unit.
+any other by becoming the TypeScript binary beside it (`bin/manna-ts`). An
+installed manna is this binary since `scripts/ergo-install.sh` (Install, below).
 
 ## Port a command
 
@@ -64,5 +64,32 @@ ERGO_ROOT=<an Ergo checkout> scripts/ergo-build.sh        # bin/manna-ergo, bin/
 bun parity/run.ts --case=all --binary=bin/manna-ergo
 bun parity/handoff.ts
 ```
+
+## Install
+
+```sh
+ERGO_ROOT=<an Ergo checkout> scripts/ergo-install.sh
+```
+
+builds the program and installs it into `~/.local/share/manna` (`--prefix`),
+which needs no checkout of the port: `bin/manna`, `bin/manna-ts` (a link to the
+compiled TypeScript CLI that the `manna` command runs today, or `--ts`), and
+`data/onnxruntime`, the library that `find` runs its model with. The folder is
+swapped in whole, and the install it replaces is kept as `manna.previous`.
+
+The script does not touch the command. It prints two lines and keeps both in
+`SWITCH.md` there: the one that makes the `manna` link lead to the install, and
+**the way back**, which puts the link where it was.
+
+What stays in TypeScript: the commands whose file in `cmd/manna/` says
+`command.Unported`, `--version`, `--completions`, `--log-level`, `--help` on a
+terminal, and any line that names no command. So the TypeScript checkout stays,
+built, where `bin/manna-ts` leads: a build there is what those lines run next.
+It keeps the documents too: `outputs` is the folder above that binary's own, for
+a ported command as for the others, wherever the link is and wherever it is run.
+
+`bun parity/installed.ts` holds this, in a scratch home: every parity case through
+the link, the programs a command starts, the switch and the way back, and an
+install killed at 20 points.
 
 `scripts/ergo-build.sh native` would build the native image; Ergo refuses it since a command opens a store (`store/GAPS.md`).
