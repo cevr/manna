@@ -6,12 +6,12 @@ A unit is done when its Done line holds, each of its rows is `verified` with its
 
 ## 1. `one3-tuner-rest`
 
-The tuner is held only on a fed string: its permission, its refusals and its times are read by nobody.
+The tuner is held on the simulator with its feed; what is left is the microphone itself, which no simulator has.
 
-- Rows: A2c, O4, O5, O6, O7, O10, O12
-- Writes: `app-one3/tuner/*`; `tools/ios-steps/one3-hy-native.ts`, new `tools/parity-steps/one3-tuner.ts`
-- Simulator: yes, and the phone for O5
-- Done: steps read the denied screen (`Microphone is off for Hymnal`, `Open Settings` opening Settings), the ended screen (`Tap to listen again`), a sounding hymn paused as the tuner opens, no frames read while the app is away, the latch after 8 frames, the reading said at most once a second, and a film of the needle and the peg against v2's times; web-parity compares the web tuner's `‹ Hymns` link; O5's own microphone is heard on the phone and an interruption ends it.
+- Rows: O5
+- Writes: none, unless the phone shows a fault: `app-one3/tuner/*`, `native/tuner/Listen.swift`
+- Simulator: no; the owner's phone
+- Done: a plucked string is read from the phone's own microphone, and a call or a timer that interrupts it ends it on `Tap to listen again`.
 
 ## 2. `one3-cue-log`
 
