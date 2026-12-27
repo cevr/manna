@@ -1,6 +1,6 @@
 # One 3 hymnal: what is left
 
-The 84 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of the first seven may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
+The 77 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of the first seven may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
 
 A unit is done when its Done line holds, each of its rows is `verified` with its check named, its check was seen red, and `app-one3/ledger.test.ts` is green. Its entry here then goes.
 
@@ -42,12 +42,12 @@ The key and tempo dials: the fling, the tap tempo, moves kept apart, and what Vo
 
 ## 5. `one3-lists-find-rest`
 
-The list's speed has no bound, and the find field rides the keyboard unwatched.
+The list's scroll and a hymn's opening each have a bound that fails on the simulator, on the app `one build` makes; the owner's phone is left.
 
-- Rows: C6, C34, D8, D9, D26, D29c, D35, E21, Q4
-- Writes: `app-one3/lists/*`, `app-one3/find/*`, `app-one3/home/*`, `app-one3/ui/SearchField.tsx`; `tools/ios-steps/one3-hy-lists.ts`, `one3-hy-find.ts`, `tools/parity-steps/one3-hy-lists.ts`, `one3-hy-find.ts`
-- Simulator: yes, and the phone for C6 and E21
-- Done: a scroll of the full list and a tap to push each have a bound that fails, on a Release build; steps read the group hint, the find bar as All at once opens and closes, Recent's place after Back, `faith` typed with no capital and no correction, and films of the bar riding the keyboard and of the zoom against v2's times; web-parity compares the focus after Back.
+- Rows: C6, E21
+- Writes: none in the product; the two rows
+- Simulator: no, the phone
+- Done: `smoothScroll`'s and `quickPush`'s bounds are measured on the owner's phone, on a Release build.
 
 ## 6. `one3-player-rest`
 
