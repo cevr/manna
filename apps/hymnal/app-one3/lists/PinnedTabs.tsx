@@ -45,7 +45,7 @@ export interface TabReveal {
   readonly scroll: Value<number>;
   /** Moves the list to `at` for the app: turns nothing, and holds the row. */
   readonly jump: (at: number) => void;
-  /** The reader's finger met the list: the next run counts from where it stands. */
+  /** The reader's finger met the list, by its press or by the scroll it makes (on iOS One gives the page around a list no press): the next run counts from where it stands. */
   readonly touch: () => void;
 }
 
@@ -95,6 +95,36 @@ export function useTabReveal(scroll: Value<number>, rest: number, height: number
   };
 }
 
+/** Whether the pinned row is shown and takes touches. */
+function usePinned(reveal: TabReveal): boolean {
+  const [shown, setShown] = useState(false);
+  useEffect(() => reveal.reach.subscribe(() => setShown(reveal.reach.get() === 1)), [reveal.reach]);
+  return shown;
+}
+
+/**
+ * The tab row in the list's head, which the list keeps mounted however far it
+ * is scrolled: hidden from assistive technology while its pinned copy is
+ * shown, so the tabs are read once, and once it is scrolled whole above the
+ * list's top, where a press could not reach it.
+ */
+export function OwnTabs({
+  reveal,
+  children,
+}: {
+  readonly reveal: TabReveal;
+  readonly children: ReactNode;
+}) {
+  const { scroll, rest, height } = reveal;
+  const pinned = usePinned(reveal);
+  const [above, setAbove] = useState(false);
+  useEffect(
+    () => scroll.subscribe(() => setAbove(scroll.get() >= rest + height)),
+    [scroll, rest, height],
+  );
+  return <div aria-hidden={pinned || above}>{children}</div>;
+}
+
 /** The pinned layer (`shown-tabs`): `children` draws the tab row, its tabs sliding by `slide`. */
 export function PinnedTabs({
   reveal,
@@ -103,8 +133,7 @@ export function PinnedTabs({
   readonly reveal: TabReveal;
   readonly children: (slide: Value<number>) => ReactNode;
 }) {
-  const [shown, setShown] = useState(false);
-  useEffect(() => reveal.reach.subscribe(() => setShown(reveal.reach.get() === 1)), [reveal.reach]);
+  const shown = usePinned(reveal);
   const place = useDeriveFields(() => {
     const layer = reveal.cover.get() - reveal.height;
     return {

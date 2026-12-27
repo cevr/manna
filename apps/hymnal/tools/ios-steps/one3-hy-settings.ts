@@ -23,7 +23,7 @@
 import { pressBeside } from '../ios-beside';
 import { inHymnal } from '../ios-front';
 import { openLink, contentSize, appearance, installed, uninstalled } from '../ios-sim';
-import { app } from '../ios-touch';
+import { app, screen } from '../ios-touch';
 import { stored as storeValue } from '../ios-store';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
@@ -114,8 +114,13 @@ const kit = (d: IosDrive) => {
     await drive(['alert', 'accept']);
     await Bun.sleep(1200);
   };
+  /** Scrolls down until `label` shows, then on while its middle lies under the foot of the screen, where a finger cannot press it. */
   const reach = async (label: string) => {
     await drive(['scroll', 'down', '--until', `label="${label}"`]);
+    await Bun.sleep(600);
+    const rect = find(await all(), label)?.rect;
+    if (rect && Number(centre(rect)[1]) > screen.height - 34)
+      await drive(['swipe', '200', '600', '200', '430']);
     await Bun.sleep(600);
   };
   /** The value the app stored under `key`, read from its key-value store (`none` before the first write). */

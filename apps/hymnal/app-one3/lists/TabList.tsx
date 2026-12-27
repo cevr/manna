@@ -58,7 +58,7 @@ import { settings } from '../state/store';
 import { AllAtOnce } from './AllAtOnce';
 import { rowHeight, tabRowHeight, topicOpening } from './look';
 import { pinchOf, tilesZoom } from './moves';
-import { PinnedTabs, type TabReveal } from './PinnedTabs';
+import { OwnTabs, PinnedTabs, type TabReveal } from './PinnedTabs';
 import { PinnedTopic } from './PinnedTopic';
 import { Rail } from './Rail';
 import { ListRow } from './Rows';
@@ -204,7 +204,7 @@ export function TabList({
           head={
             <>
               {title}
-              {tabRowOf()}
+              <OwnTabs reveal={reveal}>{tabRowOf()}</OwnTabs>
             </>
           }
           headHeight={head}
@@ -355,7 +355,10 @@ function GroupedList({
         keyboardDismissMode="on-drag"
         scrollOffset={scroll}
         onScroll={(event) => {
-          if (event.userInitiated) cancelAnimationFrame(ending.current);
+          if (event.userInitiated) {
+            cancelAnimationFrame(ending.current);
+            reveal.touch();
+          }
           if (event.userInitiated || Math.abs(event.offset.y - opening) < 1)
             pending.current = false;
         }}
