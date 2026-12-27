@@ -128,6 +128,8 @@ const kitOf = (d: IosDrive) => {
     return until((ns) => named(ns, `Play hymn ${n}`, 'Button') !== undefined, 8000);
   };
   const onPage = (ns: Node[]) => ns.some((n) => n.type === 'NavigationBar');
+  /** A hymn's page drawn to its Play: its header stands while the page slides in, before the hymn's own parts are read. */
+  const opened = (ns: Node[]) => onPage(ns) && playing(ns) !== 'none';
   const playing = (ns: Node[]) =>
     ns.find((n) => /^Play hymn \d+$/.test(n.label ?? ''))?.label?.replace('Play hymn ', '') ??
     'none';
@@ -160,6 +162,7 @@ const kitOf = (d: IosDrive) => {
     home,
     hymn,
     onPage,
+    opened,
     playing,
     hint,
     rows,
@@ -221,7 +224,7 @@ async function foldedBar(d: IosDrive, k: Kit) {
         (n.rect?.y ?? 0) <= bar.y + 22 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) >= bar.y + 22,
     );
   await d.drive(['press', String(Math.round(bar.x + 60)), String(Math.round(bar.y + 22))]);
-  const after = await k.until(k.onPage, 4000);
+  const after = await k.until(k.opened, 4000);
   report(
     'find: a tap beside the folded capsule reaches the row beneath',
     beneath !== undefined && k.onPage(after) && k.playing(after) === beneath.label?.split(',')[0],
@@ -359,7 +362,7 @@ async function pushed(d: IosDrive, k: Kit) {
   const listed = k.rows(ns);
   const first = listed[0];
   await k.pressRow(first?.rect);
-  ns = await k.until(k.onPage, 5000);
+  ns = await k.until(k.opened, 5000);
   const page = k.playing(ns);
   const labels = new Set(listed.map((n) => n.label));
   const under = ns.filter((n) => labels.has(n.label)).length;
@@ -375,7 +378,11 @@ async function pushed(d: IosDrive, k: Kit) {
   ns = await k.all();
   report(
     'find: a hymn pushed from the results leaves them under it, unread and out of reach: a tap where a result stood stays on the page',
-    second !== undefined && k.onPage(ns) && under === 0 && k.playing(ns) === page,
+    second !== undefined &&
+      page !== 'none' &&
+      k.onPage(ns) &&
+      under === 0 &&
+      k.playing(ns) === page,
     `results ${listed.length}, page ${page}, results read under it ${under}, page after a tap on ${second?.label ?? 'none'}'s place ${k.playing(ns)}`,
   );
   await drive(['back']);
@@ -523,7 +530,7 @@ async function drumsOpenHymn(d: IosDrive, k: Kit) {
   const button = k.byId(ns, 'find-open');
   const width = button?.rect?.width ?? 0;
   await k.press(button?.rect);
-  ns = await k.until(k.onPage, 5000);
+  ns = await k.until(k.opened, 5000);
   d.report(
     'find: a swipe down closes the drums; Open, full width, opens the dialled hymn',
     swiped && button?.label === 'Open' && width > 340 && k.playing(ns) === dialled,
@@ -709,7 +716,7 @@ async function keptPlace(d: IosDrive, k: Kit) {
   const left = topRow(k, ns);
   const keyboard = ns.some((n) => n.type === 'Keyboard');
   await k.pressRow(k.rows(ns).find((n) => n.label?.startsWith('163,'))?.rect);
-  await k.until(k.onPage, 5000);
+  await k.until(k.opened, 5000);
   await Bun.sleep(1500);
   await d.drive(['back']);
   await k.until((all) => !k.onPage(all) && k.rows(all).length > 0, 5000);
@@ -789,7 +796,7 @@ const RIDDEN = 52;
 /** The light keyboard's ground, on the simulator's screen. */
 const KEYS = [223, 223, 226] as const;
 
-/** The bar and the keyboard in one frame: the keyboard's top at the screen's left edge, known by its own ground under it so nothing the list draws is taken for it, and the foot of the bar's glass at `x`, in points; -1 where no whole bar shows. */
+/** The bar and the keyboard in one frame: the keyboard's top at the screen's left edge, known by its own ground under it so nothing the list draws is taken for it, and the points from the foot of the bar's glass at `x` up to it. Where less than the whole bar shows, the keyboard is drawn over the rest of it, so its foot stands that rest past the keyboard's top, read as less than 0: `-HASH` where none of the bar shows, its foot then at least that far past. */
 const riding = (f: Bitmap, x: number) => {
   const glass = glassOver('light');
   const ground = hex(theme.light.ground);
@@ -797,17 +804,18 @@ const riding = (f: Bitmap, x: number) => {
     !near(f.at(2, y), ground, 3) && y + 10 < 874 && near(f.at(2, y + 10), KEYS, 5);
   let keys = 440;
   while (keys < 874 && !isTop(keys)) keys++;
-  let foot = -1;
+  let foot = 0;
+  let shown = 0;
   let run = 0;
   for (let y = 440; y < 874; y++) {
     if (near(f.at(x, y), glass, 10)) {
       run++;
       continue;
     }
-    if (run >= WHOLE) foot = y;
+    if (run > shown) [shown, foot] = [run, y];
     run = 0;
   }
-  return { keys, foot };
+  return { keys, apart: shown >= WHOLE ? keys - foot : shown - HASH };
 };
 
 /** The bar and the keyboard filmed as Search opens the box and as Cancel folds it: on every frame the keyboard is on its way, up or down, the bar stands just over it, so it moves with it and in its time. */
@@ -822,11 +830,11 @@ async function ridesKeyboard(d: IosDrive, k: Kit) {
     );
     const up = Math.min(...frames.map((f) => f.keys));
     const moving = frames.filter((f) => f.keys > up + 2 && f.keys < 850);
-    const apart = moving.map((f) => (f.foot < 0 ? Number.NaN : f.keys - f.foot));
+    const apart = moving.map((f) => f.apart);
     d.report(
       `find: the bar rides the keyboard ${way}, just over it on every frame of its way`,
       up < 600 && moving.length >= 5 && apart.every((gap) => gap >= HASH_GAP && gap <= RIDDEN),
-      `${frames.length} frames, keyboard's top at rest ${up}, ${moving.length} on its way: points from the bar's foot to it ${apart.join(' ')}`,
+      `${frames.length} frames, keyboard's top at rest ${up}, ${moving.length} on its way: points from the bar's foot to it (less than 0: behind it, ${-HASH} at least that far) ${apart.join(' ')}`,
     );
     await Bun.sleep(600);
   }
@@ -870,7 +878,7 @@ async function heldResults(d: IosDrive, k: Kit) {
   await typed(1300);
   const about = (ns: Node[]) => ns.some((n) => n.label === 'Hymns about this');
   await d.drive(['longpress', '200', '84', '2000']);
-  const after = await k.until(k.onPage, 3000);
+  const after = await k.until(k.opened, 3000);
   await Bun.file(seam).delete();
   const page = k.playing(after);
   await d.drive(['back']);
