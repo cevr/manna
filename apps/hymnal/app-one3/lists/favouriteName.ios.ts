@@ -1,6 +1,6 @@
 /**
  * The page's Favourite button's name on iOS: `Favourite`, and
- * `Favourite, selected` while the hymn is a favourite. One 3.2.1 hands iOS
+ * `Favourite, selected` while the hymn is a favourite. One 3.23.0 hands iOS
  * no selected trait from `aria-selected` on a button, so VoiceOver hears
  * v2's state (`Selected, Favourite, button`) through the name instead:
  * `Favourite, selected, button`.

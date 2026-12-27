@@ -42,7 +42,7 @@ version's own install (`~/.local/share/one3/<version>`), which
 `one3-bin.sh`: the `one` on the machine's path is every project's and may be
 any version.
 
-Its Swift (`native/tuner`, `native/feel`, `app-one3/offline/backup`) is built with Xcode
+Its Swift (`native/tuner`, `native/feel`) is built with Xcode
 27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.23.0, the One the
 app runs, builds it with that Xcode too, and a newer Xcode is not tried. `build:app-one3:ios` and
 `build:app-one3:device` run under `scripts/one3-xcode.sh`, which sets
@@ -51,7 +51,7 @@ installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
 once 27.2 is the selected Xcode it changes nothing.
 
 On the web One 3's dev server (`cd app-one3 && sh ../scripts/one3-bin.sh dev`) renders
-with the workspace's React: One 3.2.1 gives its own code the React 19.3.0
+with the workspace's React: One 3.23.0 gives its own code the React 19.3.0
 inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's
 imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
@@ -62,8 +62,8 @@ each page's `Done` too (the tuner, About this hymn, the chord sheet;
 `app-one3/ui/done.ts`, the web's `done.web.ts`): back to the page of the app the
 browser holds under it, loaded again or not, or home when there is none. The
 dev server's browser bundler, unlike `one build`'s, does not read `./chord.js`
-as `chord.ts`, so for `one dev` alone `config/options.ts` gives it the native
-build's resolver (`config/js-extension.ts`).
+as `chord.ts`, so for `one dev` alone `config/options.ts` gives it a
+resolver (`config/js-extension.ts`).
 
 `bun run typecheck:one3` (needs One 3) typechecks `app-one3`, its tests and its web-only files; `test:slow:one3-dev`
 runs it first, and `typecheck` leaves `app-one3` out.
@@ -81,8 +81,8 @@ On One 3 the saved recordings are v2's cache (`src/offline/cache.ts`: the
 queue, ranged saves, retry ownership) over v2's storage on One's file
 system (`src/offline/files.ts`), shared by the player and Settings'
 Downloads through `app-one3/offline/live.ts`; only the page shown queues a
-save (`offline/SaveShown.tsx`). One 3.2.1's JavaScript cannot load
-Foundation, so the folders' backup exclusion is `offline/backup/Backup.swift`.
+save (`offline/SaveShown.tsx`), and the folders are excluded from backup by
+v2's own Foundation call (`src/offline/backup.ios.ts`).
 The recordings come from `hymns.cvr.im` unless the app's documents hold
 `hymnal-recordings-origin` (`offline/origin.ios.ts`), a server address only
 the simulator drive writes (`tools/ios-steps/one3-hy-offline.ts`,

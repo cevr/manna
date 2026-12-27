@@ -3,7 +3,7 @@ export const currentOf = (on: boolean) => ({ 'aria-selected': on });
 
 /**
  * A line's name on iOS: its words, and `<words>, selected` while it is
- * sung. One 3.2.1 hands iOS no selected trait from `aria-selected` on a
+ * sung. One 3.23.0 hands iOS no selected trait from `aria-selected` on a
  * host view, so VoiceOver hears v2's state (`Selected, <words>`) through
  * the name instead, as the Favourite button's (`lists/favouriteName.ios.ts`).
  */
