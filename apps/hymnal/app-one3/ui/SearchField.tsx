@@ -7,9 +7,7 @@
  * own autocorrect, spellcheck and sentence capitals. On a phone it is v2's
  * find field: no capitals or autocorrect, a Search return key (a text input,
  * since iOS's web-search keyboard titles its return key Go), its text grown
- * with the system's text size to v2's cap of 1.3 times; its frame and
- * inset belong to a box around the input, since One 3's native input insets
- * its placeholder by its padding but not the text typed.
+ * with the system's text size to v2's cap of 1.3 times.
  */
 
 import type { CSSProperties } from 'react';
@@ -75,41 +73,27 @@ export function SearchField({
       />
     );
   return (
-    <div
-      className="search-frame"
+    <input
+      className="search-field"
+      aria-label={searchLabel}
+      placeholder={searchLabel}
+      value={value}
+      autoCapitalize="none"
+      autoCorrect="off"
+      enterKeyHint="search"
+      onInput={(event) => onChange(event.currentTarget.value)}
       style={{
         ...place,
         ...edge,
-        display: 'flex',
-        flexDirection: 'row',
+        ...text,
+        fontSize,
+        textSizeAdjust: 'none',
+        paddingTop: 8,
+        paddingBottom: 8,
         paddingLeft: 12,
         paddingRight: 12,
+        outline: 'none',
       }}
-    >
-      <input
-        className="search-field"
-        aria-label={searchLabel}
-        placeholder={searchLabel}
-        value={value}
-        autoCapitalize="none"
-        autoCorrect="off"
-        enterKeyHint="search"
-        onInput={(event) => onChange(event.currentTarget.value)}
-        style={{
-          ...text,
-          fontSize,
-          textSizeAdjust: 'none',
-          flex: 1,
-          minWidth: 0,
-          margin: 0,
-          paddingLeft: 0,
-          paddingRight: 0,
-          paddingTop: 8,
-          paddingBottom: 8,
-          borderWidth: 0,
-          outline: 'none',
-        }}
-      />
-    </div>
+    />
   );
 }
