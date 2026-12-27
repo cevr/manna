@@ -269,7 +269,7 @@ async function dials(k: Kit) {
   );
   k.report(
     'cues: a dial dragged past its end tells the wall cue alone, felt',
-    walled.length > 0 && walled.every((l) => l === 'wall haptic=impact-rigid sound=none'),
+    told(walled) === Array(2).fill('wall haptic=impact-rigid sound=none').join(' | '),
     told(walled),
   );
   await k.drive(['gesture', 'pan', String(x), String(y), String(-2 * DETENT), '0', '800']);
