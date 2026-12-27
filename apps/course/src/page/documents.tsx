@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
+/* oxlint-disable effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it. */
 import { Show } from '@solidjs/web';
 import { createEffect, createMemo, For } from 'solid-js';
 
