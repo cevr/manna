@@ -1,15 +1,11 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
-import { useRegistry } from '@manna/atom-solid';
-import { Toggle } from '@manna/ui/toggle';
-import { ToggleGroup } from '@manna/ui/toggle-group';
 import { Show } from '@solidjs/web';
 import { For } from 'solid-js';
 
 import { fileName } from '../content/names.ts';
 import type { BookId, Guide, Home, Item, SheetFile } from '../content/schema.ts';
-import { go } from './go.ts';
 import { Turn } from './lessons.tsx';
-import { File, Line, Link, Prose } from './parts.tsx';
+import { File, Line, Link, Prose, TeacherSwitch } from './parts.tsx';
 import { to } from './url.ts';
 
 const counted = (count: number, one: string, many: string) =>
@@ -180,49 +176,34 @@ const Items = (props: { readonly items: ReadonlyArray<Item>; readonly teacher: b
   </ol>
 );
 
-const Sheet = (props: { readonly sheet: SheetFile; readonly teacher: boolean }) => {
-  const registry = useRegistry();
-  return (
-    <>
-      <h1>
-        {props.sheet.label}. {props.sheet.title}
-      </h1>
-      <ToggleGroup
-        class="switch"
-        aria-label="Which sheet"
-        value={[props.teacher ? 'teacher' : 'pupil']}
-        onValueChange={([value]) => {
-          if (value !== undefined)
-            go(registry, to.sheet(props.sheet.book, props.sheet.n, value === 'teacher'));
-        }}
-      >
-        <Toggle value="pupil" class="chip">
-          Pupil's sheet
-        </Toggle>
-        <Toggle value="teacher" class="chip">
-          Teacher's key
-        </Toggle>
-      </ToggleGroup>
-      <Show when={props.teacher && props.sheet.book !== 'cis'}>
-        <p class="aside">
-          Haskell printed no answers.
-          {props.sheet.book === 'sdp'
-            ? ' Each reference is the paragraph of the book the question asks about.'
-            : ' Each reference is where the question itself is printed.'}
-        </p>
-      </Show>
-      <Items items={props.sheet.questions} teacher={props.teacher} />
-      <Show when={props.sheet.exercises.length > 0}>
-        <h2>Exercises on type and antitype</h2>
-        <Items items={props.sheet.exercises} teacher={props.teacher} />
-      </Show>
-      <Show when={props.teacher && props.sheet.teacher !== ''}>
-        <h2>Notes for the teacher</h2>
-        <Prose html={props.sheet.teacher} />
-      </Show>
-    </>
-  );
-};
+const Sheet = (props: { readonly sheet: SheetFile; readonly teacher: boolean }) => (
+  <>
+    <h1>
+      {props.sheet.label}. {props.sheet.title}
+    </h1>
+    <TeacherSwitch
+      teacher={props.teacher}
+      href={(teacher) => to.sheet(props.sheet.book, props.sheet.n, teacher)}
+    />
+    <Show when={props.teacher && props.sheet.book !== 'cis'}>
+      <p class="aside">
+        Haskell printed no answers.
+        {props.sheet.book === 'sdp'
+          ? ' Each reference is the paragraph of the book the question asks about.'
+          : ' Each reference is where the question itself is printed.'}
+      </p>
+    </Show>
+    <Items items={props.sheet.questions} teacher={props.teacher} />
+    <Show when={props.sheet.exercises.length > 0}>
+      <h2>Exercises on type and antitype</h2>
+      <Items items={props.sheet.exercises} teacher={props.teacher} />
+    </Show>
+    <Show when={props.teacher && props.sheet.teacher !== ''}>
+      <h2>Notes for the teacher</h2>
+      <Prose html={props.sheet.teacher} />
+    </Show>
+  </>
+);
 
 /** One chapter's questions: the pupil's sheet, or with the switch on, the teacher's key. */
 export const SheetPage = (props: {

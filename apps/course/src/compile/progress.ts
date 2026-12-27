@@ -27,7 +27,7 @@ const Progress = Schema.Struct({
     gc: Stands,
     dar: Stands,
   }),
-  lessons: Schema.Struct({ ...Stands.fields, done: Count }),
+  lessons: Stands,
   visuals: Schema.Struct({ ...Stands.fields, drawn: Count, painted: Count }),
   decisions: Stands,
 });
@@ -39,6 +39,9 @@ interface Counted {
   readonly items: { readonly sdp: number; readonly ssp: number };
   readonly cross: { readonly questions: number; readonly exercises: number };
   readonly decisions: { readonly asked: number; readonly answered: number };
+  /** The lessons written, and the verse slides painted for them. */
+  readonly written: number;
+  readonly slides: number;
 }
 
 /** A count that says more than there is, or that its state denies, refused. */
@@ -70,13 +73,14 @@ export const readProgress = Effect.fn('course.progress')(function* (
   counted: Counted,
 ) {
   const progress = yield* decodeJson(FILE, text, Progress);
-  const { course, cross, decisions, items } = counted;
+  const { course, cross, decisions, items, slides, written } = counted;
   const kinds = (...named: ReadonlyArray<string>) =>
     course.visuals.filter((visual) => named.includes(visual.kind)).length;
   const lessons = course.lessons.length;
   const draw = kinds('draw');
   const paint = kinds('paint');
-  yield* agrees('lessons', progress.lessons.state, progress.lessons.done, lessons);
+  yield* agrees('lessons', progress.lessons.state, written, lessons);
+  yield* agrees('decisions', progress.decisions.state, decisions.answered, decisions.asked);
   yield* agrees(
     'visuals',
     progress.visuals.state,
@@ -134,13 +138,13 @@ export const readProgress = Effect.fn('course.progress')(function* (
       title: 'Lessons',
       to: 'lessons',
       ...progress.lessons,
-      figures: `${String(progress.lessons.done)} of ${String(lessons)} written`,
+      figures: `${String(written)} of ${String(lessons)} written`,
     },
     {
       title: 'Visuals',
       to: 'visuals',
       ...progress.visuals,
-      figures: `${String(kinds('have', 'found', 'map'))} found, ${String(draw - progress.visuals.drawn)} to draw, ${String(paint - progress.visuals.painted)} to paint`,
+      figures: `${String(kinds('have', 'found', 'map'))} found, ${String(draw - progress.visuals.drawn)} to draw, ${String(paint - progress.visuals.painted)} to paint, verse slides painted: ${String(slides)}`,
     },
     {
       title: 'Your decisions',

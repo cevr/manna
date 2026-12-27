@@ -7,10 +7,12 @@ import { readProgress } from './progress.ts';
 
 const counted = {
   course: Effect.runSync(readCourse(textOf('course.md'))),
-  research: 14,
+  research: 15,
   items: { sdp: 642, ssp: 797 },
   cross: { questions: 824, exercises: 215 },
-  decisions: { asked: 21, answered: 0 },
+  decisions: { asked: 21, answered: 21 },
+  written: 1,
+  slides: 1,
 };
 const text = textOf('progress.json');
 const read = (words: string) =>
@@ -28,46 +30,50 @@ describe('the work so far', () => {
     const { figures, refused } = read(text);
     expect(refused).toBe('');
     expect(figures.length).toBe(9);
-    expect(figures).toContain('14 files');
+    expect(figures).toContain('15 files');
     expect(figures).toContain('824 questions, 215 exercises');
-    expect(figures).toContain('21 asked, 0 answered');
+    expect(figures).toContain('21 asked, 21 answered');
   });
 
   test('counts lessons written and visuals made as the file is edited', () => {
     const edited = {
       ...recordOf(text),
-      lessons: { state: 'under way', done: 1, note: '' },
       visuals: { state: 'under way', drawn: 8, painted: 1, note: '' },
     };
     const { figures } = read(jsonOf(edited));
     expect(figures).toContain('1 of 191 written');
-    expect(figures).toContain('98 found, 29 to draw, 27 to paint');
+    expect(figures).toContain('98 found, 29 to draw, 27 to paint, verse slides painted: 1');
   });
 
   test.each([
     {
-      name: 'more lessons than there are',
-      lessons: { state: 'under way', done: 192, note: '' },
-      says: 'lessons: 192 done of 191 there are',
-    },
-    {
       name: 'a lesson written and none begun',
-      lessons: { state: 'not started', done: 1, note: '' },
+      change: { lessons: { state: 'not started', note: '' } },
       says: 'lessons: "not started" with 1 done',
     },
     {
       name: 'all done with lessons left',
-      lessons: { state: 'done', done: 190, note: '' },
-      says: 'lessons: "done" with 190 of 191 done',
+      change: { lessons: { state: 'done', note: '' } },
+      says: 'lessons: "done" with 1 of 191 done',
     },
-  ])('refuses $name', ({ lessons, says }) => {
-    expect(read(jsonOf({ ...recordOf(text), lessons })).refused).toBe(
+    {
+      name: 'more drawn than there are to make',
+      change: { visuals: { state: 'under way', drawn: 66, painted: 0, note: '' } },
+      says: 'visuals: 66 done of 65 there are',
+    },
+    {
+      name: 'decisions waiting when all are answered',
+      change: { decisions: { state: 'waiting for the owner', note: '' } },
+      says: 'decisions: "waiting for the owner" with 21 of 21 done',
+    },
+  ])('refuses $name', ({ change, says }) => {
+    expect(read(jsonOf({ ...recordOf(text), ...change })).refused).toBe(
       `content/progress.json:1: ${says}`,
     );
   });
 
   test('refuses a state there is none of', () => {
-    expect(read(text.replace('"in review"', '"nearly"')).refused).toStartWith(
+    expect(read(text.replace('"done"', '"nearly"')).refused).toStartWith(
       'content/progress.json:1: ',
     );
   });

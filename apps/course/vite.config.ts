@@ -14,12 +14,12 @@ const SITE = 'virtual:course-site';
 const DIAGRAM = 'sdp-questions/p307.png';
 
 const compiled = () => {
-  const { home, files } = Effect.runSync(compileSite(readContent()));
+  const { home, files, pictures } = Effect.runSync(compileSite(readContent()));
   const mark = createHash('sha256')
     .update(JSON.stringify([...files]))
     .digest('hex')
     .slice(0, 8);
-  return { home, files, mark };
+  return { home, files, pictures, mark };
 };
 
 /**
@@ -35,10 +35,16 @@ const course = (building: boolean): Plugin => ({
   },
   load(id) {
     if (id !== `\0${SITE}`) return null;
-    const { home, files, mark } = compiled();
+    const { home, files, pictures, mark } = compiled();
     if (building) {
       for (const [name, source] of files)
         this.emitFile({ type: 'asset', fileName: `course/${name}-${mark}.json`, source });
+      for (const [name, file] of pictures)
+        this.emitFile({
+          type: 'asset',
+          fileName: `course/${name}`,
+          source: readFileSync(join(CONTENT, file)),
+        });
       this.emitFile({
         type: 'asset',
         fileName: `course/diagram-${mark}.png`,
@@ -56,6 +62,11 @@ const course = (building: boolean): Plugin => ({
       server.ws.send({ type: 'full-reload' });
     });
     server.middlewares.use('/course/', (request, response, next) => {
+      const picture = compiled().pictures.get((request.url ?? '').slice(1));
+      if (picture !== undefined) {
+        if (picture.endsWith('.svg')) response.setHeader('content-type', 'image/svg+xml');
+        return response.end(readFileSync(join(CONTENT, picture)));
+      }
       const name = /^\/([a-z0-9-]+)-[0-9a-f]{8}\.(json|png)$/.exec(request.url ?? '');
       if (name === null) return next();
       if (name[2] === 'png') return response.end(readFileSync(join(CONTENT, DIAGRAM)));

@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
     "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/course.test.ts ./src/compile/decisions.test.ts ./src/compile/progress.test.ts ./scripts",
     "test:guides": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/questions.test.ts",
-    "test:site": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/site.test.ts",
+    "test:site": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/site.test.ts ./src/compile/written.test.ts",
     "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page",
     "test:slow": "bun run typecheck && bun run test:law && bun run test:guides && bun run test:site && bun run test:page && bun run build && bun test .slow.test.",
     "ssp-questions": "bun scripts/ssp-questions.ts"

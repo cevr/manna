@@ -1,131 +1,129 @@
-# The owner's decisions
+# The owner's decisions: the record
 
-Each is one question, most blocking first. Questions 1 to 4 hold up the first lesson or the guides. The rest hold up only the lessons they name. If no answer comes, the work goes on with the recommendation; only questions 1 and 4 wait: 1 shapes every page, and 4 spends money.
-
-Short names are explained at the top of `course.md`. "Research 09" means the file in `research/` that begins with 09.
+The owner answered all 21 on 27 December 2026, on the lab page a62bccbd019. His choice governs, and his words refine it. The answers are copied from `decisions/answers.json`; the full context of each question is in `decisions/01.md` to `21.md`. The changes are in `course.md`, and `answers-applied.md` lists them lesson by lesson.
 
 ## 1. Which page format?
 
-- **Options:** (a) a numbered map with Ellen White on the page, as in your December messages; (b) Bible-only cards with a separate sources file, as in your 11 December form.
-- **I recommend:** (a) for the study guides and outline studies, because you asked for "bible handbook style glosses and verses at hand"; the prose chapter stands beside them. Every quotation also goes in `sources.md`.
-- **Evidence:** Research 09, section 5. The card form was put back by a bulk commit (dotfiles cc243643, 14 December), which looks accidental.
+- **His choice:** (a) A numbered map with Ellen White on the page, as in your December messages
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Study guides and outline studies are numbered maps with Ellen White on the page (sections 3 and 8).
 
 ## 2. May the learner be someone who is not an Adventist?
 
-- **Options:** (a) yes, prove each point from the Bible first and name Ellen White as a writer when she is quoted; (b) no, quote her as settled authority throughout.
-- **I recommend:** (a). It serves both readers. It decides how question 1 is worded on the page.
-- **Evidence:** Research 09, questions for the owner; `owner-voice.md` section 7 (for outsiders you want proof from a text).
+- **His choice:** (a) Yes, prove each point from the Bible first and name Ellen White as a writer when she is quoted
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Section 2 now holds the rule: proof from the Bible first, Ellen White named as a writer, "Spirit of Prophecy" explained. Lesson 1 introduces her in one line; lesson 187 says its order rests on her book.
 
 ## 3. How thick should the new study guides be?
 
-- **Options:** (a) lighter: one question for every 75 words in core chapters, 120 in supporting, 200 in background, 100 in Smith, about 13,078 questions; (b) Haskell's own rate, one for every 33 words, about 33,882 for the five Ellen White books alone.
-- **I recommend:** (a), core chapters first. The five books are source material here, and (b) would bury a learner.
-- **Evidence:** Research 01, section 9, rule 2; research 11, 12, 13 for the weights; `course.md` section 3.
+- **His choice:** (a) Lighter: one question for every 75 words in core chapters, 120 in supporting, 200 in background, 100 in Smith, about 13,078 questions
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Section 3 states the rate as chosen, with like-for-like figures: about 10,421 and 2,657, 13,078 in all, against about 33,882 and 8,050, some 41,900, at Haskell's rate. *The Cross and Its Shadow* corrected to 1,039 items and 2,833 questions; the guides' total is about 20,741.
 
 ## 4. May money be spent on paintings?
 
-- **Options:** (a) none: use found plates and drawn diagrams; (b) only the 28 listed in `course.md` section 10; (c) every verse slide painted, up to 764 pictures less those reused.
-- **I recommend:** (b), after you have judged the first lesson. No price was checked. The lessons can be written without waiting.
-- **Evidence:** Research 08; research 09 on decks (paid generation needs your word).
+- **His choice:** (c) Every verse slide painted, up to 764 pictures less those reused
+- **His words:** "though the image tool should be using the antigravity acp to generate these images, which are included in the subscription"
+- **What changed:** Changes the plan, which had 28 entries only. Every verse slide in all 191 decks is painted: up to 764 pictures, less those reused. Section 10 says how the image tool is called through Antigravity, with its size and limits; sections 8, 11 and 12 follow. The route makes square pictures of 1024x1024, so a full-screen slide is a crop enlarged nearly twice; the first lesson tests it. Nothing is generated yet.
 
 ## 5. Turkey and the king of the north: how is it taught?
 
-- **Options:** (a) Turkey is the king of the north, taught straight; the move to Jerusalem is labelled a forecast not yet met; (b) Turkey as one reading beside Rome.
-- **I recommend:** (a), which is the view you hold, with no date set. The teacher's note gives James White's dissent and the end of the Ottoman Empire in 1922. Lessons 146, 166, 167.
-- **Evidence:** DAR 277.1, 281.4, 292.1-292.2 ("it may be but a few months"); SDP 247.3; PFF4 1066.8, 1067.3; Ellen White names no power, 9T 14.2.
+- **His choice:** (a) Turkey is the king of the north, taught straight; the move to Jerusalem is labelled a forecast not yet met
+- **His words:** "turkey is, while the last power being rome is also true, since the king of the north comes to its end - turkey seems to have a part to play in the 6th plague as well"
+- **What changed:** Lessons 146, 166, 167, 168, 170, 181, 187 and study 7. Turkey is the king of the north, taught straight. Rome as the last power is taught as also true, since the king of the north comes to his end. Turkey has its part in the sixth plague (BHB 128.9 joins the two). The move to Jerusalem and the sixth plague are labelled forecasts, with no date.
 
 ## 6. Smith says Christ "had a beginning". What do we do with it?
 
-- **Options:** (a) leave it off the learner's page and put it in the teacher's note, labelled, with Ellen White's words beside it; (b) quote it in the lesson; (c) leave it out and say nothing.
-- **I recommend:** (a). Hiding it would break the rule on differences. Lessons 112 and 114.
-- **Evidence:** DAR 401.1. The 1909 printing changed it to "begotten of the Father" (DAR1909 430.1). Smith denies that Christ was created (DAR 371.2). Beside it: "life, original, unborrowed, underived" (DA 530.3).
+- **His choice:** (b) Quote it in the lesson
+- **His words:** "it is true, adventists pioneers believed that Christ had a beginning - and this does not detract from Him. this is separate from saying Christ is created. Being a Son of God neceessitates this relationship that first came the Father then the Son"
+- **What changed:** Changes the plan. Smith's words (DAR 401.1 in lesson 114, DAR 371.2 in lesson 112) are quoted on the learner's page and explained as he says: a beginning, begotten and not created, taking nothing from Him; first the Father, then the Son. Lesson 48 keeps "Arian" apart from this. Study 8 follows.
 
 ## 7. Haskell's "first begotten of the Father": quoted or not?
 
-- **Options:** (a) teacher's note only; (b) quoted on the learner's page and explained; (c) left out.
-- **I recommend:** (a), treated the same way as question 6. Lesson 113. The learner's page keeps to Revelation 4 and 5.
-- **Evidence:** SSP 93.2; research 04, which asks you to decide.
+- **His choice:** (b) Quoted on the learner's page and explained
+- **His words:** "same as last question"
+- **What changed:** Changes the plan. SSP 93.2 is quoted on the learner's page of lesson 113 and explained in the same sense. Study 8 follows.
 
 ## 8. Which *Great Controversy* is quoted?
 
-- **Options:** (a) 1911; (b) 1888, the edition in print in 1889; (c) 1911 on the page, with the 1888 wording in the teacher's note where it differs.
-- **I recommend:** (c). The dates and doctrine are the same in both; the page numbers people own are 1911.
-- **Evidence:** Research 13, "Where 1888 differs". The one that matters most: "it cannot refer to the Roman Church alone" (GC 382.3) against "it cannot refer to the Romish Church" (GC88 382.3).
+- **His choice:** (c) 1911 on the page, with the 1888 wording in the teacher's note where it differs
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. 1911 on the page. The 1888 wording, or a pointer to it, is in the teacher's line of 19 lessons whose pages meet a difference: 46, 47, 49, 50, 51, 54, 69, 71, 93, 108, 117, 123, 126, 127, 130, 140, 148, 163, 181.
 
 ## 9. Miller's seven times, the 2520 years: in or out?
 
-- **Options:** (a) taught straight, with Smith's dissent stated, as you decided for v4; (b) a labelled extra lesson; (c) left out.
-- **I recommend:** (b), a small change from v4: lesson 70 teaches Miller's case fairly, says Smith refused it, and no later lesson rests on it. If you want (a), only that lesson's label changes.
-- **Evidence:** For: MWV2 250-264 and the 1843 chart. Against: "there is no such prophetic period in the Bible" (DAR 736.3; also DAR1909 784.3). Your v4 decision: `DECISIONS.md`, 29 May 2026.
+- **His choice:** (b) A labelled extra lesson
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Lesson 70 is a labelled extra lesson; no later lesson rests on it; lesson 69 points to it.
 
 ## 10. The Ottoman dates: how firmly are they said?
 
-- **Options:** (a) taught as fact; (b) taught as the pioneers' reckoning, with one plain line that historians differ, and details for the teacher; (c) the two sides set out in full for the learner.
-- **I recommend:** (b). Lessons 122, 123, 165.
-- **Evidence:** GC 334.4-335.1 ("exactly fulfilled the prediction"). Research 07: historians give 1301 or 1302 for the first battle; no event is found for 27 July 1449. SSP 176.2 wrongly puts the capture of Constantinople at 1449.
+- **His choice:** (a) Taught as fact
+- **His words:** "find DAR's sources"
+- **What changed:** Changes the plan, which had them as the pioneers' reckoning. Lessons 122, 123, 124, 165 and 190 teach 1299, 1449 and 1840 as fact. The sources were found the same day (research 15) and are named: Gibbon ch. 64; Mignot, Gibbon ch. 67 and Phrantzes; the British Levant *Correspondence*, nos. 95 and 116. The lessons also list what not to repeat, as Smith's "put into his hands" on 11 August (it was the 16th). 27 July 1449 is a sum; no source gives that day.
 
 ## 11. Is there a teacher's key?
 
-- **Options:** (a) yes, a separate file with answers and refcodes; (b) no, as Haskell printed none; (c) answers in the learner's book.
-- **I recommend:** (a). You asked for a course a teacher would have. The learner's sheet stays without answers, as Haskell meant.
-- **Evidence:** SSP 372.2; research 01, rule 23. The key for *The Cross and Its Shadow* is already written, 2,795 questions.
+- **His choice:** (a) Yes, a separate file with answers and refcodes
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. A separate key with answers and refcodes (sections 3 and 9).
 
 ## 12. 457 or 456 1/2 B.C.?
 
-- **Options:** (a) "autumn of 457"; (b) "456 1/2", as Haskell counts it; (c) both on the page.
-- **I recommend:** (a), with 456 1/2 explained in the teacher's note. They are the same season counted two ways.
-- **Evidence:** GC 326.3-327.1; DAR 197.2-206.2; SDP 131.1 (457). CIS 194.3 and SSP 13.1 (456 1/2).
+- **His choice:** (a) "autumn of 457"
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Lessons 61, 64, 65, 68, 73 teach the autumn of 457 and show 456 1/2 to be the same season.
 
 ## 13. The other disputed years: Smith's or Haskell's?
 
-- **Options:** (a) the table in `course.md` section 6, mostly Smith's: 606, 538, 519, 476; (b) Haskell's wherever they differ: 607, 520, 483; (c) the reference histories' years.
-- **I recommend:** (a). One set of years, the same on every chart. The church periods are Haskell's (SSP 73), because Smith does not date them all.
-- **Evidence:** SDP 14.1, 93.2, 125.3; BHB 115.10; research 07 and 14.
+- **His choice:** (a) The table in `course.md` section 6, mostly Smith's: 606, 538, 519, 476
+- **His words:** "try to harmonize and understand - maybe a gloss with all differing years"
+- **What changed:** Confirms the years and adds the gloss he asked for. Section 6 lists every differing year with who holds it and how they fit; each affected lesson carries its own gloss. Corrected: 476 is the 1909 printing's year; Smith in 1897 has 483, like Haskell (DAR 63.1). Harmonized: 607 and 606; 539 and 538; 536; 457 and 456 1/2; 201 and 200; 302 and 308; autumn 27. Not harmonized, and said so: 605, 519 and 520, 351 and 356, 476 and 479.
 
 ## 14. Daniel 11:23-30: Smith or Haskell?
 
-- **Options:** (a) both, side by side, as an honest difference; (b) Smith only; (c) Haskell only.
-- **I recommend:** (a), with neither settled. Both meet again at verse 31. Lesson 161.
-- **Evidence:** DAR 245.1, 249.1 (the league of 161 B.C., Actium); SDP 218-235 (Constantine, Belisarius).
+- **His choice:** (a) Both, side by side, as an honest difference
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Lesson 161 and study 6 set both side by side; neither is settled.
 
 ## 15. The seven heads of Revelation 17: which reading?
 
-- **Options:** (a) both, in a short lesson; (b) Haskell's, the papacy the seventh; (c) Smith's, the papacy the eighth; (d) teacher's page only.
-- **I recommend:** (a). Lesson 149. If you prefer (d) the course is one lesson shorter.
-- **Evidence:** SSP 296.1-298.2; DAR 659.3.
+- **His choice:** (a) Both, in a short lesson
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Lesson 149 gives both on the learner's page; the note that it might be the teacher's only is gone.
 
 ## 16. The deadly wound: healed or healing?
 
-- **Options:** (a) still being healed; (b) healed in 1800, as Smith says; (c) both on the page.
-- **I recommend:** (a), with Smith in the teacher's note. Lesson 133.
-- **Evidence:** GC 578.3; DAR 525.3.
+- **His choice:** (a) Still being healed
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Lesson 133; Smith's 1800 is in the teacher's line.
 
 ## 17. 666 and *Vicarius Filii Dei*: is it taught?
 
-- **Options:** (a) taught as the pioneers' reading, saying that the title's use on the pope's crown is unproved; (b) taught as fact; (c) left out.
-- **I recommend:** (a). Lesson 133, with the sum shown.
-- **Evidence:** DAR 580.1; SSP 243.2. Research 14 lists the claim about its use as unchecked.
+- **His choice:** (b) Taught as fact
+- **His words:** "i believe it was found in the vatican library, ill have to find the source"
+- **What changed:** Changes the plan. Lesson 133 teaches 666 as fact with the sum shown; lesson 138 and studies 13 and 15 follow. The Vatican Library source is very likely found: Ott. lat. 93, leaf 35 recto, has the words, said of Peter, in the Donation of Constantine, a forgery; Gratian's law book took it in (research 15). That the words stand on a tiara is only claimed, so the lesson does not repeat it as proved.
 
 ## 18. The 144,000: how much is said?
 
-- **Options:** (a) what the text says, the living saints, and what is not told; (b) also Haskell's thought that they fill the place of the fallen angels; (c) also those specially raised.
-- **I recommend:** (a), with (b) and (c) in the teacher's note as Haskell's alone. Lesson 176.
-- **Evidence:** EW 14.1 ("The living saints, 144,000 in number"); SSP 140.1, 141.1, 252.1.
+- **His choice:** (a) What the text says, the living saints, and what is not told
+- **His words:** "yeah teachers notes is good"
+- **What changed:** Confirms the plan, with the teacher's note corrected (lesson 176, study 35): counting the raised among them is Smith's reading too (DAR 634.1), and Ellen White says of all the redeemed that they fill the places left in heaven (7BC 949.2).
 
 ## 19. A length of time for the plagues?
 
-- **Options:** (a) "a short time"; (b) one year, as Haskell says.
-- **I recommend:** (a), with the year in the teacher's note. Lesson 144.
-- **Evidence:** SSP 277.3; less firmly DAR 674.2.
+- **His choice:** (b) One year, as Haskell says
+- **His words:** none beyond the choice
+- **What changed:** Changes the plan, which had "a short time". Lessons 144, 145, 147, 150, 154, 183, 187 and drawings V138, V160 give one year. No date is given for its start. Smith and the *Review* say a year too (DAR 674.2; ARSH August 7, 1860, page 90.2); Haskell's best line is SSP 274.2.
 
 ## 20. Old wording about Muslims, Jews and Catholics: quoted as printed?
 
-- **Options:** (a) quote only what is fair to read aloud today, and send the rest to the teacher's note; (b) quote as printed; (c) reword it.
-- **I recommend:** (a). Never (c): a quotation is not altered. We judge systems, not people.
-- **Evidence:** SSP 162.1-166.2, 243.1, 308.1; research 04.
+- **His choice:** (b) Quote as printed
+- **His words:** none beyond the choice
+- **What changed:** Changes the plan. Old wording is quoted as printed, with hard words explained (section 2; lessons 49, 122, 123, 133, 138, 148, 149, 150, 165). Corrected: SSP 243.1 and 308.1 are about labour unions and trusts, not Catholics.
 
 ## 21. May the course be shared or sold, and who asks for permissions?
 
-- **Options:** (a) for your own classes only; (b) shared free; (c) sold.
-- **I recommend:** (b), using public-domain pictures and our own drawings. If you want the 1850 or 1863 chart itself, one letter must go to the Center for Adventist Research; the plan avoids needing it.
-- **Evidence:** Research 08 on rights (the charts are watermarked; the White Estate's terms on *The Way of Life* allow no changes).
+- **His choice:** (b) Shared free
+- **His words:** none beyond the choice
+- **What changed:** Confirms the plan. Section 10: shared free, every picture free to share and credited; the 1850 and 1863 charts are redrawn from our data, so no letter is needed. *The Way of Life* (lesson 5) is used only if its terms allow sharing.

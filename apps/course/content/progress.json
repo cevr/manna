@@ -12,8 +12,8 @@
     "note": "What the books, the corpus, the histories and the pictures hold, each file with its findings first."
   },
   "architecture": {
-    "state": "in review",
-    "note": "Written, and being reviewed."
+    "state": "done",
+    "note": "Your answers of 27 December are applied to it."
   },
   "guides": {
     "sdp": {
@@ -54,18 +54,17 @@
     }
   },
   "lessons": {
-    "state": "not started",
-    "done": 0,
-    "note": "The first lesson waits on decisions 1 to 4."
+    "state": "waiting for the owner",
+    "note": "Lesson 33 is written and waits for your read; the others follow its pattern."
   },
   "visuals": {
-    "state": "not started",
+    "state": "under way",
     "drawn": 0,
     "painted": 0,
-    "note": "Paintings cost money and wait for your word."
+    "note": "By your answer every verse slide is to be painted, through Antigravity: up to 764 pictures, less those reused."
   },
   "decisions": {
-    "state": "waiting for the owner",
-    "note": "The most blocking come first."
+    "state": "done",
+    "note": "You answered them all on 27 December."
   }
 }

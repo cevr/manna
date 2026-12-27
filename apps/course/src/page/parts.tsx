@@ -1,5 +1,7 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
 import { useAtomSet, useAtomValue, useRegistry } from '@manna/atom-solid';
+import { Toggle } from '@manna/ui/toggle';
+import { ToggleGroup } from '@manna/ui/toggle-group';
 import { type JSX, Show } from '@solidjs/web';
 import { For } from 'solid-js';
 
@@ -110,6 +112,31 @@ export const Filters = (props: {
     </For>
   </nav>
 );
+
+/** The choice between what the pupil is given and the teacher's key, each at its own address. */
+export const TeacherSwitch = (props: {
+  readonly teacher: boolean;
+  readonly href: (teacher: boolean) => string;
+}) => {
+  const registry = useRegistry();
+  return (
+    <ToggleGroup
+      class="switch"
+      aria-label="Which sheet"
+      value={[props.teacher ? 'teacher' : 'pupil']}
+      onValueChange={([value]) => {
+        if (value !== undefined) go(registry, props.href(value === 'teacher'));
+      }}
+    >
+      <Toggle value="pupil" class="chip">
+        Pupil's sheet
+      </Toggle>
+      <Toggle value="teacher" class="chip">
+        Teacher's key
+      </Toggle>
+    </ToggleGroup>
+  );
+};
 
 /** The words for each kind of visual. */
 export const KIND_WORDS: Readonly<Record<VisualKind, string>> = {

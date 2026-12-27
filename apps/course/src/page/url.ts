@@ -15,7 +15,14 @@ const Section = Field.struct({ section: Field.key(Codec.Int, { default: 0, histo
 const Sheet = Field.struct({ teacher: Field.key(Codec.Flag, { default: false }) });
 
 export const ANSWERED = ['all', 'open', 'answered'] as const;
+/** What of a written lesson is on the page: a form it is taught from, its sources, or the slides that go beside it. */
+export const FORMS = ['chapter', 'guide', 'outline', 'sources', 'slides'] as const;
 export const KINDS = ['all', ...VisualKind.literals] as const;
+
+const Written = Field.struct({
+  form: Field.key(Codec.literals(FORMS), { default: 'chapter', history: 'push' }),
+  teacher: Field.key(Codec.Flag, { default: false }),
+});
 
 /** Every address there is. `stage` is a rung of the ladder, -1 for the whole of it. */
 export const places = {
@@ -25,7 +32,7 @@ export const places = {
     path: '/lessons',
     query: Field.struct({ stage: Field.key(Codec.Int, { default: -1 }) }),
   }),
-  lesson: Place.make({ path: '/lessons/:lesson', params: { lesson: Whole } }),
+  lesson: Place.make({ path: '/lessons/:lesson', params: { lesson: Whole }, query: Written }),
   guides: Place.make({ path: '/guides' }),
   book: Place.make({ path: '/guides/:book', params: { book: BookId } }),
   sheet: Place.make({
@@ -42,6 +49,7 @@ export const places = {
     path: '/decisions',
     query: Field.struct({ show: Field.key(Codec.literals(ANSWERED), { default: 'all' }) }),
   }),
+  decision: Place.make({ path: '/decisions/:decision', params: { decision: Whole } }),
   research: Place.make({ path: '/research' }),
   researchFile: Place.make({
     path: '/research/:file',
@@ -62,7 +70,8 @@ export const to = {
   home: () => Place.href(places.home, { path: {}, query: {}, hash: {} }),
   plan: (section = 0) => Place.href(places.plan, { path: {}, query: { section }, hash: {} }),
   lessons: (stage = -1) => Place.href(places.lessons, { path: {}, query: { stage }, hash: {} }),
-  lesson: (lesson: number) => Place.href(places.lesson, { path: { lesson }, query: {}, hash: {} }),
+  lesson: (lesson: number, form: (typeof FORMS)[number] = 'chapter', teacher = false) =>
+    Place.href(places.lesson, { path: { lesson }, query: { form, teacher }, hash: {} }),
   guides: () => Place.href(places.guides, { path: {}, query: {}, hash: {} }),
   book: (book: BookId) => Place.href(places.book, { path: { book }, query: {}, hash: {} }),
   sheet: (book: BookId, chapter: number, teacher = false) =>
@@ -71,6 +80,8 @@ export const to = {
     Place.href(places.document, { path: { book, document }, query: { section }, hash: {} }),
   decisions: (show: (typeof ANSWERED)[number] = 'all') =>
     Place.href(places.decisions, { path: {}, query: { show }, hash: {} }),
+  decision: (decision: number) =>
+    Place.href(places.decision, { path: { decision }, query: {}, hash: {} }),
   research: () => Place.href(places.research, { path: {}, query: {}, hash: {} }),
   researchFile: (file: string, section = 0) =>
     Place.href(places.researchFile, { path: { file }, query: { section }, hash: {} }),
@@ -83,7 +94,13 @@ export type Route =
   | { readonly _tag: 'Home' }
   | { readonly _tag: 'Plan'; readonly section: number }
   | { readonly _tag: 'Lessons'; readonly stage: number }
-  | { readonly _tag: 'Lesson'; readonly lesson: number; readonly part: number }
+  | {
+      readonly _tag: 'Lesson';
+      readonly lesson: number;
+      readonly part: number;
+      readonly form: (typeof FORMS)[number];
+      readonly teacher: boolean;
+    }
   | { readonly _tag: 'Guides' }
   | { readonly _tag: 'Book'; readonly book: BookId }
   | {
@@ -99,6 +116,7 @@ export type Route =
       readonly section: number;
     }
   | { readonly _tag: 'Decisions'; readonly show: (typeof ANSWERED)[number] }
+  | { readonly _tag: 'Question'; readonly decision: number }
   | { readonly _tag: 'Research' }
   | { readonly _tag: 'ResearchFile'; readonly file: string; readonly section: number }
   | {
@@ -109,7 +127,10 @@ export type Route =
   | { readonly _tag: 'Nowhere' };
 
 /** Where `href` leads: a lesson, chapter or file the course does not hold leads nowhere. */
-export const routeOf = (home: Pick<Home, 'parts' | 'sheets' | 'research'>, href: string): Route => {
+export const routeOf = (
+  home: Pick<Home, 'parts' | 'sheets' | 'research' | 'decisions'>,
+  href: string,
+): Route => {
   const partOf = (lesson: number) =>
     Option.fromUndefinedOr(home.parts.find((part) => part.first <= lesson && lesson <= part.last));
   const sheets = (book: BookId) => home.sheets.find((each) => each.book === book);
@@ -122,8 +143,13 @@ export const routeOf = (home: Pick<Home, 'parts' | 'sheets' | 'research'>, href:
         ...query,
       })),
     () =>
-      Option.flatMap(Place.decode(places.lesson, href), ({ path }) =>
-        Option.map(partOf(path.lesson), (part) => ({ _tag: 'Lesson', ...path, part: part.n })),
+      Option.flatMap(Place.decode(places.lesson, href), ({ path, query }) =>
+        Option.map(partOf(path.lesson), (part) => ({
+          _tag: 'Lesson',
+          ...path,
+          ...query,
+          part: part.n,
+        })),
       ),
     () => Option.map(Place.decode(places.guides, href), () => ({ _tag: 'Guides' })),
     () => Option.map(Place.decode(places.book, href), ({ path }) => ({ _tag: 'Book', ...path })),
@@ -148,6 +174,14 @@ export const routeOf = (home: Pick<Home, 'parts' | 'sheets' | 'research'>, href:
         _tag: 'Decisions',
         ...query,
       })),
+    () =>
+      Option.map(
+        Option.filter(
+          Place.decode(places.decision, href),
+          ({ path }) => path.decision <= home.decisions,
+        ),
+        ({ path }) => ({ _tag: 'Question', ...path }),
+      ),
     () => Option.map(Place.decode(places.research, href), () => ({ _tag: 'Research' })),
     () =>
       Option.map(

@@ -9,6 +9,7 @@ const home = {
   ],
   sheets: [{ book: 'cis' as const, chapters: 50, documents: ['notes'] }],
   research: ['01'],
+  decisions: 21,
 };
 const read = (href: string) => routeOf(home, href);
 
@@ -17,7 +18,12 @@ describe('an address', () => {
     [to.home(), { _tag: 'Home' }],
     [to.plan(3), { _tag: 'Plan', section: 3 }],
     [to.lessons(25), { _tag: 'Lessons', stage: 25 }],
-    [to.lesson(14), { _tag: 'Lesson', lesson: 14, part: 2 }],
+    [to.lesson(14), { _tag: 'Lesson', lesson: 14, part: 2, form: 'chapter', teacher: false }],
+    [
+      to.lesson(14, 'guide', true),
+      { _tag: 'Lesson', lesson: 14, part: 2, form: 'guide', teacher: true },
+    ],
+    [to.decision(4), { _tag: 'Question', decision: 4 }],
     [to.guides(), { _tag: 'Guides' }],
     [to.book('pp'), { _tag: 'Book', book: 'pp' }],
     [to.sheet('cis', 1, true), { _tag: 'Sheet', book: 'cis', chapter: 1, teacher: true }],
@@ -34,8 +40,9 @@ describe('an address', () => {
   });
 
   test('leaves what is at its default out', () => {
-    expect([to.sheet('cis', 1), to.lessons(), to.decisions(), to.visuals()]).toEqual([
+    expect([to.sheet('cis', 1), to.lesson(4), to.lessons(), to.decisions(), to.visuals()]).toEqual([
       '/guides/cis/1',
+      '/lessons/4',
       '/lessons',
       '/decisions',
       '/visuals',
@@ -46,6 +53,7 @@ describe('an address', () => {
     '/lessons/31',
     '/lessons/0',
     '/lessons/four',
+    '/decisions/22',
     '/guides/cis/51',
     '/guides/pp/1',
     '/guides/cis/about/none',

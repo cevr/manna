@@ -4,17 +4,23 @@ import { Effect, Option } from 'effect';
 import { readDecisions } from './decisions.ts';
 import { jsonOf, textOf } from './fixtures.ts';
 
-const text = textOf('owner-decisions.md');
-const read = (answers: string, words = text) =>
+const text = textOf('decisions-questions.md');
+const record = textOf('owner-decisions.md');
+const read = (answers: string, words = text, changes = record) =>
   Effect.runSync(
-    readDecisions(words, answers).pipe(
+    readDecisions(words, answers, changes).pipe(
       Effect.match({
         onFailure: (problem) => ({ refused: problem.message, decisions: [] }),
-        onSuccess: ({ decisions }) => ({ refused: '', decisions }),
+        onSuccess: (decisions) => ({ refused: '', decisions }),
       }),
     ),
   );
-const answer = { decision: 4, choice: 'b', words: 'after the first lesson', on: '2026-12-28' };
+const answer = {
+  decision: 18,
+  choice: 'a',
+  words: 'yeah teachers notes is good',
+  on: '2026-12-27',
+};
 
 describe('the decisions', () => {
   test('are 21, each with its options and one of them recommended, with the committed answers', () => {
@@ -26,13 +32,28 @@ describe('the decisions', () => {
     ).toEqual([]);
   });
 
-  test('carry the owner’s answer where he has given one', () => {
+  test('all carry the owner’s answer, 8 of them his words, and what it changed', () => {
+    const { decisions } = read(textOf('decisions-answers.json'));
+    const answers = decisions.flatMap((each) => Option.toArray(each.answer));
+    expect(answers.map((each) => each.choice).join('')).toBe('aaacabbcbaaaaaaababbb');
+    expect(answers.filter((each) => each.words !== '').length).toBe(8);
+    expect(answers.filter((each) => each.changed === '')).toEqual([]);
+  });
+
+  test('stand unanswered where he has given none', () => {
     const { decisions } = read(jsonOf([answer]));
     expect(decisions.filter((each) => Option.isSome(each.answer)).map((each) => each.n)).toEqual([
-      4,
+      18,
     ]);
-    expect(Option.map(decisions[3]?.answer ?? Option.none(), (each) => each.words)).toEqual(
-      Option.some('after the first lesson'),
+  });
+
+  test.each([
+    { name: 'choice', from: '(a) What the text says', by: '(b) What the text says' },
+    { name: 'words', from: 'yeah teachers notes is good', by: 'teachers notes are good' },
+  ])('refuse a record that gives another $name than his answer', ({ from, by }) => {
+    expect(record).toContain(from);
+    expect(read(jsonOf([answer]), text, record.replace(from, by)).refused).toStartWith(
+      'content/owner-decisions.md:',
     );
   });
 
@@ -40,7 +61,7 @@ describe('the decisions', () => {
     {
       name: 'an option there is none of',
       answers: [{ ...answer, choice: 'z' }],
-      says: 'decision 4 has no option "z"',
+      says: 'decision 18 has no option "z"',
     },
     {
       name: 'a decision there is none of',
@@ -50,7 +71,7 @@ describe('the decisions', () => {
     {
       name: 'one decision answered twice',
       answers: [answer, answer],
-      says: 'decision 4 is answered twice',
+      says: 'decision 18 is answered twice',
     },
   ])('refuse $name', ({ answers, says }) => {
     expect(read(jsonOf(answers)).refused).toBe(`content/decisions-answers.json:1: ${says}`);
@@ -60,7 +81,7 @@ describe('the decisions', () => {
     const at = text.slice(0, text.indexOf('## 2. ')).split('\n').length;
     const without = text.replace(/(## 2\. [\s\S]*?)- \*\*I recommend:\*\*/, '$1- **Perhaps:**');
     expect(read('[]', without).refused).toBe(
-      `content/owner-decisions.md:${String(at)}: decision 2 has no "I recommend" line`,
+      `content/decisions-questions.md:${String(at)}: decision 2 has no "I recommend" line`,
     );
   });
 });

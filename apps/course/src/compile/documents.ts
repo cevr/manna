@@ -39,12 +39,31 @@ const documentOf = Effect.fn('course.document')(function* (
   } satisfies DocumentFile;
 });
 
+const twoDigits = (n: number) => String(n).padStart(2, '0');
+
+/** Where the full question behind decision `n` is kept. */
+export const questionFile = (n: number) => `decisions/${twoDigits(n)}.md`;
+
 /** A document the course keeps, cut at its headings, none of them a finding. */
 export const readDocument = (file: string, text: string) => documentOf(file, text, () => false);
 
+/** The question behind decision `n` of `total` as it was put to the owner, with all he needed to answer it. */
+export const readQuestion = Effect.fn('course.question')(function* (
+  n: number,
+  total: number,
+  text: string,
+) {
+  const file = questionFile(n);
+  const document = yield* readDocument(file, text);
+  const head = `${twoDigits(n)} of ${String(total)}: `;
+  if (!document.title.startsWith(head))
+    return yield* refuse({ file, line: 1 }, `the title should open with "${head.trim()}"`);
+  return { ...document, title: document.title.slice(head.length) } satisfies DocumentFile;
+});
+
 /** The headings a research file states what it found under, the summary first and then what it asks of the course. */
 const FINDINGS = [
-  /findings|the finding that|answer in short|in one page/i,
+  /findings|the finding that|in short$|in one page/i,
   /^(?:\d+\. )?For the course/,
 ] as const;
 

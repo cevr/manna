@@ -94,7 +94,7 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
     });
   });
 
-  test('holds 21 decisions, 14 research files, 163 visuals and nine guides, each page fitting the screen', async () => {
+  test('holds 21 decisions, 15 research files, 163 visuals and nine guides, each page fitting the screen', async () => {
     const count = (path: string, what: string) =>
       visit(width, path, (page) => page.locator(what).count());
     expect(
@@ -107,11 +107,77 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
         count('/plan', '.document article'),
         count('/lessons/192', 'main h1'),
       ]),
-    ).toEqual([21, 14, 163, 9, 1, 1, 1]);
+    ).toEqual([21, 15, 163, 9, 1, 1, 1]);
+  });
+
+  test('shows his answer under each decision, in his words, and the question in full', async () => {
+    await visit(width, '/decisions', async (page) => {
+      await page.locator('.decisions > li').first().waitFor();
+      expect(await page.locator('.decisions > li > .given').count()).toBe(21);
+      const own = page.locator('#decision-10 .given');
+      expect(await own.textContent()).toContain('Your answer: (a)');
+      expect(await own.locator('blockquote').textContent()).toBe("“find DAR's sources”");
+      await page.getByRole('link', { name: 'Read question 10 in full' }).click();
+      await page.getByRole('heading', { level: 2, name: 'The choices' }).waitFor();
+      expect(new URL(page.url()).pathname).toBe('/decisions/10');
+      expect(await page.locator('.given blockquote').textContent()).toBe("“find DAR's sources”");
+    });
+    await visit(width, '/decisions?show=open', async (page) => {
+      await page.getByText('None yet.').waitFor();
+    });
+    const all = Array.from({ length: 21 }, (_, at) => `/decisions/${String(at + 1)}`);
+    expect(
+      await Promise.all(
+        all.map((path) => visit(width, path, (page) => page.locator('.given').count())),
+      ),
+    ).toEqual(all.map(() => 1));
+  });
+
+  test('marks lesson 33 written, and reads its chapter, guide, key and outline there, the slides apart', async () => {
+    await visit(width, '/lessons', async (page) => {
+      const written = page.locator('.lessons > li', { has: page.locator('.written') });
+      expect(await written.locator('a').allTextContents()).toEqual([
+        '33 Gold, silver, brass, iron written',
+      ]);
+    });
+    await visit(width, '/lessons/34', async (page) => {
+      await page.getByRole('heading', { level: 1, name: /^34\. / }).waitFor();
+      expect(await page.locator('.written-lesson').count()).toBe(0);
+    });
+    await visit(width, '/lessons/33', async (page) => {
+      const lesson = page.locator('.written-lesson');
+      const drawn = () =>
+        lesson
+          .locator('img')
+          .evaluateAll((all) =>
+            Promise.all(
+              all.map(
+                (img) =>
+                  img instanceof HTMLImageElement && img.decode().then(() => img.naturalWidth > 0),
+              ),
+            ),
+          );
+      await lesson.getByText('The king of Babylon had lost a dream.').waitFor();
+      expect(await drawn()).toEqual([true]);
+      await page.getByRole('link', { name: 'Study guide', exact: true }).click();
+      await lesson.getByText('Three plain questions.').waitFor();
+      expect(await lesson.getByText('By the head of gold.').count()).toBe(0);
+      expect(await drawn()).toEqual([true]);
+      await page.getByRole('button', { name: "Teacher's key" }).click();
+      await lesson.getByText('By the head of gold.').waitFor();
+      expect(new URL(page.url()).search).toBe('?form=guide&teacher=1');
+      await page.getByRole('link', { name: 'Outline study' }).click();
+      await page.getByRole('heading', { name: 'The Four Kingdoms in Order' }).waitFor();
+      const extra = lesson.locator('.extra');
+      expect(await extra.textContent()).toContain('Supplementary');
+      await extra.getByRole('link', { name: 'Slides' }).click();
+      await page.getByRole('heading', { name: 'Slides 33. Gold, Silver, Brass, Iron' }).waitFor();
+      expect(await drawn()).toEqual([true, true, true]);
+    });
   });
 
   test('reads every research file without scrolling sideways', async () => {
-    const files = Array.from({ length: 14 }, (_, at) => String(at + 1).padStart(2, '0'));
+    const files = Array.from({ length: 15 }, (_, at) => String(at + 1).padStart(2, '0'));
     expect(
       await Promise.all(
         files.map((file) =>

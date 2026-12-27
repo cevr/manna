@@ -65,6 +65,10 @@ export const Home = Schema.Struct({
     Schema.Struct({ book: BookId, chapters: Schema.Int, documents: Schema.Array(Schema.String) }),
   ),
   research: Schema.Array(Schema.String),
+  /** How many decisions there are. */
+  decisions: Schema.Int,
+  /** The lessons that are written, by number. */
+  written: Schema.Array(Schema.Int),
 });
 export type Home = typeof Home.Type;
 
@@ -121,6 +125,20 @@ const PartFile = Schema.TaggedStruct('Part', {
   title: Schema.String,
   lessons: Schema.Array(Lesson),
 });
+
+const Form = Schema.Struct({ title: Schema.String, html: Html });
+
+/** A written lesson: the forms it is taught from, the key and sources, and its slides apart. */
+const WrittenFile = Schema.TaggedStruct('Written', {
+  n: Schema.Int,
+  chapter: Form,
+  guide: Form,
+  key: Form,
+  outline: Form,
+  sources: Form,
+  slides: Form,
+});
+export type WrittenFile = typeof WrittenFile.Type;
 
 const Weight = Schema.Struct({
   name: Schema.Literals(['Core', 'Supporting', 'Background']),
@@ -194,14 +212,18 @@ const Decision = Schema.Struct({
   recommendation: Html,
   evidence: Html,
   answer: Schema.OptionFromOptionalKey(
-    Schema.Struct({ choice: Schema.String, words: Schema.String, on: Schema.String }),
+    Schema.Struct({
+      choice: Schema.String,
+      words: Schema.String,
+      on: Schema.String,
+      changed: Html,
+    }),
   ),
 });
 export type Decision = typeof Decision.Type;
 
 /** What only the owner can decide. */
 const DecisionsFile = Schema.TaggedStruct('Decisions', {
-  intro: Html,
   decisions: Schema.Array(Decision),
 });
 
@@ -214,6 +236,12 @@ const DocumentFile = Schema.TaggedStruct('Document', {
   ),
 });
 export type DocumentFile = typeof DocumentFile.Type;
+
+/** One decision with the question as it was put to him, in full. */
+const QuestionFile = Schema.TaggedStruct('Question', {
+  decision: Decision,
+  document: DocumentFile,
+});
 
 /** The research files by title. */
 const ResearchFile = Schema.TaggedStruct('Research', {
@@ -229,9 +257,11 @@ const VisualsFile = Schema.TaggedStruct('Visuals', { visuals: Schema.Array(Visua
 export const SiteFile = Schema.Union([
   LessonsFile,
   PartFile,
+  WrittenFile,
   GuidesFile,
   SheetFile,
   DecisionsFile,
+  QuestionFile,
   DocumentFile,
   ResearchFile,
   VisualsFile,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { Effect, Schema } from 'effect';
+import { Effect, Option, Schema } from 'effect';
 
 import { SiteFile } from '../content/schema.ts';
 import { content, jsonOf, refusalOf } from './fixtures.ts';
@@ -9,9 +9,9 @@ const site = Effect.runSync(compileSite(content));
 const decode = Schema.decodeSync(Schema.fromJsonString(SiteFile));
 
 describe('the compiled site', () => {
-  test('serves the fourteen research files, each opening on its findings', () => {
+  test('serves the fifteen research files, each opening on its findings', () => {
     expect(site.home.research).toEqual(
-      Array.from({ length: 14 }, (_, at) => String(at + 1).padStart(2, '0')),
+      Array.from({ length: 15 }, (_, at) => String(at + 1).padStart(2, '0')),
     );
     for (const id of site.home.research) {
       const file = decode(site.files.get(`research-${id}`) ?? '');
@@ -37,6 +37,20 @@ describe('the compiled site', () => {
       ].map((match) => `${name}: ${match[0]}`),
     );
     expect(leaks).toEqual([]);
+  });
+
+  test('serves each of the 21 questions in full, his answer with it', () => {
+    expect(site.home.decisions).toBe(21);
+    for (let n = 1; n <= site.home.decisions; n += 1) {
+      const file = decode(site.files.get(`decision-${String(n)}`) ?? '');
+      expect(
+        file._tag === 'Question' && [
+          file.decision.n,
+          Option.isSome(file.decision.answer),
+          file.document.sections.some((section) => section.title === 'The choices'),
+        ],
+      ).toEqual([n, true, true]);
+    }
   });
 
   test('is refused whole when a file is missing or a research file states no findings', () => {

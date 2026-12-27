@@ -5,7 +5,7 @@ import { Match, Switch } from '@solidjs/web';
 import { createEffect, createMemo, For } from 'solid-js';
 
 import type { Home } from '../content/schema.ts';
-import { DecisionsPage } from './decisions.tsx';
+import { DecisionsPage, QuestionPage } from './decisions.tsx';
 import { BookDocumentPage, PlanPage, ResearchFilePage, ResearchPage } from './documents.tsx';
 import { BookPage, GuidesPage, SheetPage } from './guides.tsx';
 import { HomePage } from './home.tsx';
@@ -24,7 +24,7 @@ const NAV: ReadonlyArray<Section> = [
   { text: 'Home', href: to.home(), holds: ['Home', 'Plan'] },
   { text: 'Lessons', href: to.lessons(), holds: ['Lessons', 'Lesson'] },
   { text: 'Study guides', href: to.guides(), holds: ['Guides', 'Book', 'Sheet', 'Document'] },
-  { text: 'Decisions', href: to.decisions(), holds: ['Decisions'] },
+  { text: 'Decisions', href: to.decisions(), holds: ['Decisions', 'Question'] },
   { text: 'Research', href: to.research(), holds: ['Research', 'ResearchFile'] },
   { text: 'Visuals', href: to.visuals(), holds: ['Visuals'] },
 ];
@@ -36,6 +36,7 @@ const isAt = <K extends Route['_tag']>(
 
 const titleOf = (route: Route) => {
   if (route._tag === 'Lesson') return `Lesson ${String(route.lesson)}`;
+  if (route._tag === 'Question') return `Decision ${String(route.decision)}`;
   if (route._tag === 'Sheet') return `${route.book.toUpperCase()} chapter ${String(route.chapter)}`;
   if (route._tag === 'Plan') return 'The plan';
   return NAV.find((each) => each.holds.includes(route._tag))?.text ?? 'Not found';
@@ -99,7 +100,16 @@ export const App = (props: { readonly home: Home }) => {
             {(now) => <LessonsPage home={props.home} stage={now().stage} />}
           </Match>
           <Match when={at('Lesson')}>
-            {(now) => <LessonPage lesson={now().lesson} part={now().part} last={last()} />}
+            {(now) => (
+              <LessonPage
+                home={props.home}
+                lesson={now().lesson}
+                part={now().part}
+                last={last()}
+                form={now().form}
+                teacher={now().teacher}
+              />
+            )}
           </Match>
           <Match when={at('Guides')}>
             <GuidesPage />
@@ -125,6 +135,9 @@ export const App = (props: { readonly home: Home }) => {
             )}
           </Match>
           <Match when={at('Decisions')}>{(now) => <DecisionsPage show={now().show} />}</Match>
+          <Match when={at('Question')}>
+            {(now) => <QuestionPage decision={now().decision} last={props.home.decisions} />}
+          </Match>
           <Match when={at('Research')}>
             <ResearchPage />
           </Match>

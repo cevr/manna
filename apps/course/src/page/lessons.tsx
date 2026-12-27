@@ -4,9 +4,20 @@ import { Option } from 'effect';
 import { createMemo, For } from 'solid-js';
 
 import { fileName } from '../content/names.ts';
-import type { Home, Lesson } from '../content/schema.ts';
-import { File, Filters, KIND_WORDS, LessonLinks, Line, Link } from './parts.tsx';
-import { to } from './url.ts';
+import type { Home, Lesson, WrittenFile } from '../content/schema.ts';
+import {
+  File,
+  Filters,
+  KIND_WORDS,
+  LessonLinks,
+  Line,
+  Link,
+  Prose,
+  TeacherSwitch,
+} from './parts.tsx';
+import { type FORMS, to } from './url.ts';
+
+type FormName = (typeof FORMS)[number];
 
 /** Every lesson under its part, or those of one stage of the ladder. */
 export const LessonsPage = (props: { readonly home: Home; readonly stage: number }) => {
@@ -46,6 +57,17 @@ export const LessonsPage = (props: { readonly home: Home; readonly stage: number
           </div>
         )}
       </Show>
+      <p>
+        {props.home.written.length} of {props.home.parts.at(-1)?.last} lessons{' '}
+        {props.home.written.length === 1 ? 'is' : 'are'} written:{' '}
+        <For each={props.home.written}>
+          {(n) => (
+            <>
+              <Link href={to.lesson(n)}>lesson {n}</Link>{' '}
+            </>
+          )}
+        </For>
+      </p>
       <File name={fileName.lessons} kind="Lessons">
         {(file) => (
           <For each={file.parts}>
@@ -64,6 +86,10 @@ export const LessonsPage = (props: { readonly home: Home; readonly stage: number
                         <li>
                           <Link href={to.lesson(lesson.n)}>
                             <span class="n">{lesson.n}</span> {lesson.title}
+                            <Show when={props.home.written.includes(lesson.n)}>
+                              {' '}
+                              <span class="tag written">written</span>
+                            </Show>
                           </Link>
                           <span class="note">
                             <Line html={lesson.can} />
@@ -89,7 +115,71 @@ const Row = (props: { readonly term: string; readonly children: JSX.Element }) =
   </div>
 );
 
-const LessonBody = (props: { readonly lesson: Lesson; readonly part: string }) => (
+const TAUGHT: ReadonlyArray<{ readonly form: FormName; readonly text: string }> = [
+  { form: 'chapter', text: 'Chapter' },
+  { form: 'guide', text: 'Study guide' },
+  { form: 'outline', text: 'Outline study' },
+  { form: 'sources', text: 'Sources' },
+];
+
+/** A written lesson a form at a time, its slides apart from the forms it is taught from. */
+const Written = (props: {
+  readonly lesson: number;
+  readonly form: FormName;
+  readonly teacher: boolean;
+}) => {
+  const shown = (file: WrittenFile) => {
+    if (props.form === 'guide' && props.teacher) return file.key;
+    return file[props.form];
+  };
+  return (
+    <section class="written-lesson" aria-label="The lesson">
+      <Filters
+        label="The lesson's forms"
+        choices={TAUGHT.map(({ form, text }) => ({
+          text,
+          href: to.lesson(props.lesson, form),
+          on: props.form === form,
+        }))}
+      />
+      <div class="extra">
+        <p class="note">Supplementary, for other occasions. The lesson is whole without it.</p>
+        <Filters
+          label="Supplementary"
+          choices={[
+            {
+              text: 'Slides',
+              href: to.lesson(props.lesson, 'slides'),
+              on: props.form === 'slides',
+            },
+          ]}
+        />
+      </div>
+      <Show when={props.form === 'guide'}>
+        <TeacherSwitch
+          teacher={props.teacher}
+          href={(teacher) => to.lesson(props.lesson, 'guide', teacher)}
+        />
+      </Show>
+      <File name={fileName.written(props.lesson)} kind="Written">
+        {(file) => (
+          <div data-form={props.form}>
+            <Show when={props.form !== 'chapter'}>
+              <h2 class="form-title">{shown(file).title}</h2>
+            </Show>
+            <Prose html={shown(file).html} />
+          </div>
+        )}
+      </File>
+    </section>
+  );
+};
+
+const LessonBody = (props: {
+  readonly lesson: Lesson;
+  readonly part: string;
+  readonly children: JSX.Element;
+}) => (
   <article>
     <p class="aside">{props.part}</p>
     <h1>
@@ -98,6 +188,7 @@ const LessonBody = (props: { readonly lesson: Lesson; readonly part: string }) =
     <p class="can">
       After it the learner can <Line html={props.lesson.can} />
     </p>
+    {props.children}
     <dl class="block">
       <Row term="Needs first">
         <Show when={props.lesson.needs.length > 0} fallback="Nothing">
@@ -187,11 +278,14 @@ const LessonBody = (props: { readonly lesson: Lesson; readonly part: string }) =
   </article>
 );
 
-/** One lesson's whole block. */
+/** One lesson: what is written of it, and its whole block of the plan. */
 export const LessonPage = (props: {
+  readonly home: Home;
   readonly lesson: number;
   readonly part: number;
   readonly last: number;
+  readonly form: FormName;
+  readonly teacher: boolean;
 }) => (
   <>
     <Turn
@@ -204,7 +298,12 @@ export const LessonPage = (props: {
       {(file) => (
         <Show when={file.lessons.find((each) => each.n === props.lesson)} keyed>
           {(lesson) => (
-            <LessonBody lesson={lesson} part={`Part ${String(file.n)}. ${file.title}`} />
+            <LessonBody lesson={lesson} part={`Part ${String(file.n)}. ${file.title}`}>
+              <Show when={props.home.written.includes(lesson.n)}>
+                <Written lesson={lesson.n} form={props.form} teacher={props.teacher} />
+                <h2>The plan for this lesson</h2>
+              </Show>
+            </LessonBody>
           )}
         </Show>
       )}

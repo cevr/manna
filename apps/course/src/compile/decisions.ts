@@ -6,7 +6,8 @@ import { Day, dayInWords } from './day.ts';
 import { inline } from './markdown.ts';
 import { decodeJson, linesOf, refuse, type Section, sectionsOf } from './source.ts';
 
-const FILE = 'owner-decisions.md';
+const FILE = 'decisions-questions.md';
+const RECORD = 'owner-decisions.md';
 const ANSWERS = 'decisions-answers.json';
 
 /** The owner's answers as they are written by hand: which decision, which option, his words and the day. */
@@ -20,23 +21,49 @@ const Answers = Schema.Array(
 );
 type Answer = (typeof Answers.Type)[number];
 
+/** What stands after `- **head:** ` in a decision's section. */
+const fieldOf = Effect.fn('course.decisionField')(function* (section: Section, head: string) {
+  const mark = `- **${head}:** `;
+  const found = section.lines.find((line) => line.text.startsWith(mark));
+  if (found === undefined)
+    return yield* refuse(
+      section.heading,
+      `decision ${section.title.replace(/\..*$/, '')} has no "${head}" line`,
+    );
+  return found.text.slice(mark.length).trim();
+});
+
+const NO_WORDS = 'none beyond the choice';
+
+/** What the owner's answer changed, from the record, which is refused where it gives another answer than his. */
+const changedBy = Effect.fn('course.changedBy')(function* (
+  answer: Answer,
+  record: ReadonlyArray<Section>,
+) {
+  const n = String(answer.decision);
+  const section = record.find((each) => each.title.startsWith(`${n}. `));
+  if (section === undefined)
+    return yield* refuse({ file: RECORD, line: 1 }, `decision ${n} is answered and not recorded`);
+  const choice = yield* fieldOf(section, 'His choice');
+  if (!choice.startsWith(`(${answer.choice}) `))
+    return yield* refuse(section.heading, `decision ${n}: his choice was (${answer.choice})`);
+  const words = yield* fieldOf(section, 'His words');
+  if (words !== [`"${answer.words}"`, NO_WORDS][Number(answer.words === '')])
+    return yield* refuse(section.heading, `decision ${n}: his words were "${answer.words}"`);
+  return inline(yield* fieldOf(section, 'What changed'));
+});
+
 const decisionOf = Effect.fn('course.decision')(function* (
   section: Section,
   order: number,
   answers: ReadonlyArray<Answer>,
+  record: ReadonlyArray<Section>,
 ) {
   const n = order + 1;
   const heading = /^(\d+)\. (.+)$/.exec(section.title);
   if (Number(heading?.[1]) !== n)
     return yield* refuse(section.heading, `expected decision ${String(n)}`);
-  const field = (head: string) =>
-    Effect.gen(function* () {
-      const mark = `- **${head}:** `;
-      const found = section.lines.find((line) => line.text.startsWith(mark));
-      if (found === undefined)
-        return yield* refuse(section.heading, `decision ${String(n)} has no "${head}" line`);
-      return found.text.slice(mark.length).trim();
-    });
+  const field = (head: string) => fieldOf(section, head);
   const recommendation = yield* field('I recommend');
   const recommended = /^\(([a-z])\)/.exec(recommendation)?.[1] ?? '';
   const options = (yield* field('Options')).split(/(?:^|; )(?=\([a-z]\) )/).flatMap((text) => {
@@ -52,23 +79,31 @@ const decisionOf = Effect.fn('course.decision')(function* (
       section.heading,
       `decision ${String(n)} recommends no option it lists: "${recommended}"`,
     );
-  const answer = answers.find((each) => each.decision === n);
-  if (answer !== undefined && !options.some((option) => option.letter === answer.choice))
+  const answer = Option.fromUndefinedOr(answers.find((each) => each.decision === n));
+  if (Option.isSome(answer) && !options.some((option) => option.letter === answer.value.choice))
     return yield* refuse(
       { file: ANSWERS, line: 1 },
-      `decision ${String(n)} has no option "${answer.choice}"`,
+      `decision ${String(n)} has no option "${answer.value.choice}"`,
     );
+  const given = yield* Option.match(answer, {
+    onNone: () => Effect.succeedNone,
+    onSome: (each) =>
+      Effect.map(changedBy(each, record), (changed) =>
+        Option.some({
+          choice: each.choice,
+          words: each.words,
+          on: dayInWords(each.on),
+          changed,
+        }),
+      ),
+  });
   return {
     n,
     title: inline(heading?.[2] ?? ''),
     options,
     recommendation: inline(recommendation),
     evidence: inline(yield* field('Evidence')),
-    answer: Option.map(Option.fromUndefinedOr(answer), (given) => ({
-      choice: given.choice,
-      words: given.words,
-      on: dayInWords(given.on),
-    })),
+    answer: given,
   } satisfies Decision;
 });
 
@@ -76,11 +111,13 @@ const decisionOf = Effect.fn('course.decision')(function* (
 export const readDecisions = Effect.fn('course.decisions')(function* (
   text: string,
   answered: string,
+  recorded: string,
 ) {
   const answers = yield* decodeJson(ANSWERS, answered, Answers);
-  const { before, sections } = sectionsOf(linesOf(FILE, text), [2]);
+  const { sections } = sectionsOf(linesOf(FILE, text), [2]);
+  const record = sectionsOf(linesOf(RECORD, recorded), [2]).sections;
   const decisions = yield* Effect.forEach(sections, (section, order) =>
-    decisionOf(section, order, answers),
+    decisionOf(section, order, answers, record),
   );
   const told = new Set<number>();
   for (const { decision } of answers) {
@@ -93,12 +130,5 @@ export const readDecisions = Effect.fn('course.decisions')(function* (
       );
     told.add(decision);
   }
-  const intro = inline(
-    before
-      .filter((line) => line.text.trim() !== '' && !line.text.startsWith('# '))
-      .map((line) => line.text)
-      .slice(0, 1)
-      .join(' '),
-  );
-  return { intro, decisions };
+  return decisions;
 });

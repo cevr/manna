@@ -29,6 +29,7 @@ const entrances = [
   entrance(places.sheet),
   entrance(places.document),
   entrance(places.decisions),
+  entrance(places.decision),
   entrance(places.research),
   entrance(places.researchFile),
   entrance(places.visuals),

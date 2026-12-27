@@ -4,12 +4,13 @@ import { fileName } from '../content/names.ts';
 import { type BookId, type Guide, type Home, SiteFile, type SheetFile } from '../content/schema.ts';
 import { readCourse } from './course.ts';
 import { readDecisions } from './decisions.ts';
-import { readDocument, readPlan, readResearch } from './documents.ts';
+import { questionFile, readDocument, readPlan, readQuestion, readResearch } from './documents.ts';
 import { readProgress } from './progress.ts';
 import { readCross, readDaniel, readPatmos } from './questions.ts';
 import { refuse } from './source.ts';
+import { readWritten } from './written.ts';
 
-/** The text of every content file, by its path under `content/`. */
+/** The text of every content file by its path under `content/`, and for a written lesson's picture the mark of its bytes. */
 export type Content = ReadonlyMap<string, string>;
 
 const textOf = (content: Content, file: string) => {
@@ -62,9 +63,19 @@ const encode = Schema.encodeSync(Schema.fromJsonString(SiteFile));
 export const compileSite = Effect.fn('course.compile')(function* (content: Content) {
   const read = (file: string) => textOf(content, file);
   const course = yield* readCourse(yield* read('course.md'));
-  const { intro, decisions } = yield* readDecisions(
-    yield* read('owner-decisions.md'),
+  const written = yield* readWritten(content, course);
+  const decisions = yield* readDecisions(
+    yield* read('decisions-questions.md'),
     yield* read('decisions-answers.json'),
+    yield* read('owner-decisions.md'),
+  );
+  const questions = yield* Effect.forEach(decisions, (decision) =>
+    Effect.map(
+      Effect.flatMap(read(questionFile(decision.n)), (text) =>
+        readQuestion(decision.n, decisions.length, text),
+      ),
+      (document) => ({ _tag: 'Question', decision, document }) as const,
+    ),
   );
   const daniel = yield* readDaniel(
     yield* read('sdp-questions/questions.jsonl'),
@@ -109,6 +120,8 @@ export const compileSite = Effect.fn('course.compile')(function* (content: Conte
       asked: decisions.length,
       answered: decisions.filter((each) => each.answer._tag === 'Some').length,
     },
+    written: written.lessons.length,
+    slides: written.slides,
   });
 
   const guides = course.guides.map((book): Guide => {
@@ -158,6 +171,8 @@ export const compileSite = Effect.fn('course.compile')(function* (content: Conte
         documents: own.map((each) => each.id),
       })),
     research: research.map((each) => each.id),
+    decisions: decisions.length,
+    written: written.lessons.map((each) => each.n),
   };
   const inPart = (part: (typeof course.parts)[number]) =>
     course.lessons.filter((lesson) => lesson.n >= part.first && lesson.n <= part.last);
@@ -185,7 +200,9 @@ export const compileSite = Effect.fn('course.compile')(function* (content: Conte
       ({ book, id, title, document }) =>
         [fileName.bookDocument(book, id), { ...document, title }] as const,
     ),
-    [fileName.decisions, { _tag: 'Decisions', intro, decisions }],
+    [fileName.decisions, { _tag: 'Decisions', decisions }],
+    ...questions.map((each) => [fileName.decision(each.decision.n), each] as const),
+    ...written.lessons.map((each) => [fileName.written(each.n), each] as const),
     [
       fileName.research,
       {
@@ -202,7 +219,12 @@ export const compileSite = Effect.fn('course.compile')(function* (content: Conte
     [fileName.visuals, { _tag: 'Visuals', visuals: course.visuals }],
     [fileName.plan, yield* readPlan(yield* read('course.md'))],
   ];
-  return { home, files: new Map(files.map(([name, file]) => [name, encode(file)])) };
+  return {
+    home,
+    files: new Map(files.map(([name, file]) => [name, encode(file)])),
+    /** The content file each served picture is, by the name it is served under. */
+    pictures: written.pictures,
+  };
 });
 
 export type Site = Effect.Success<ReturnType<typeof compileSite>>;

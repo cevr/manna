@@ -1,8 +1,8 @@
 # From nothing to the whole of prophecy: the course
 
-Planner's file, 27 December 2026. It says what the course teaches, in what order, from which sources, in which forms, and how to build it. It rests on the fourteen files in `research/`. The choices that are the owner's are in `owner-decisions.md`.
+Planner's file, 27 December 2026. It says what the course teaches, in what order, from which sources, in which forms, and how to build it. It rests on the fifteen files in `research/`. The owner answered the 21 choices on 27 December 2026; they are applied here, and `owner-decisions.md` is the record of them.
 
-**In numbers:** nine study guides, one for each source book (446 chapters), then a course of 191 lessons in 11 parts compiled from them; 47 new handbook studies; 163 visuals, of which 28 would be painted new.
+**In numbers:** nine study guides, one for each source book (446 chapters), then a course of 191 lessons in 11 parts compiled from them; 47 new handbook studies; 163 visuals, 28 of them entries for new paintings, and a painting for every verse slide: up to 764 pictures, less those reused.
 
 Contents: 1 Principles. 2 The reading standard. 3 The nine study guides. 4 From 0 to 100. 5 The order, and where it departs from the pioneers. 6 One reckoning for each date. 7 The lessons. 8 The forms. 9 The questions. 10 The visuals. 11 The build. 12 Size and cost. 13 Not yet confirmed.
 
@@ -17,7 +17,7 @@ Contents: 1 Principles. 2 The reading standard. 3 The nine study guides. 4 From 
 5. **Scripture first.** The Bible explains its own pictures wherever it does; history is laid beside it second; the writers come third.
 6. **Three kinds of claim are kept apart:** what the Bible itself says, what the pioneers matched with history, and what is still forecast.
 7. **Differences are labelled, never hidden and never settled in silence.** This holds among the pioneers, and between them and the reference histories.
-8. **One reckoning is taught for each disputed date.** The others stand in the teacher's note with their refcodes (section 6).
+8. **One reckoning is taught for each disputed date.** Where the differing years can be harmonized, the lesson says how. Each affected lesson carries a gloss listing every differing year with who holds it, and section 6 gathers them all.
 9. **Every quotation is copied from the corpus and checked by a program.** The older lesson series in the repo misquote often, so nothing moves across from them unchecked (research 09).
 10. **History is taught where its prophecy is taught,** and gathered on one long wall line at each review.
 
@@ -33,8 +33,11 @@ The reader is anyone. Clear writing serves the child and the scholar alike, so t
 - **Small steps.** Depth comes from the number of steps, not from hard steps. A sum is worked one line at a time.
 - **Review by questions.** Each lesson opens with three questions from earlier lessons. Each part closes with a review lesson.
 - **An adult's respect.** No childish tone, no cartoon pictures, no "boys and girls". The style is plain, not simple-minded.
-- **The learner's page carries one reading.** Dating questions and differences go in the teacher's notes, with a short label on the learner's page where honesty needs one: "Smith and Haskell read this differently."
-- **Kindness.** Systems are judged, not the people in them. This matters most for lessons on Rome, Islam and Israel.
+- **The learner's page carries one reading.** Dating questions and differences go in the teacher's notes, with a short label on the learner's page where honesty needs one: "Smith and Haskell read this differently." By the owner's choice two lessons set both readings on the learner's page: 149 and 161. Lessons 112 to 114 quote the pioneers on the Son of God there too, and explain them.
+- **Kindness.** Our own sentences judge systems, not the people in them. This matters most for lessons on Rome, Islam and Israel.
+- **Old wording is quoted as printed.** A hard old line about Muslims, Jews or Catholics is not trimmed or reworded. Its old words ("Romish", "Saracen") are explained where they stand.
+- **The learner may be anyone, Adventist or not.** Each point is proved from the Bible before Ellen White is quoted, and she is named as a writer. One plain line introduces her where she is first quoted, in lesson 1. "Spirit of Prophecy" is explained before it is used. Where a point rests mainly on her, as the order of the last events does (lesson 187), the page says so.
+- **The *Great Controversy* is quoted from 1911.** Where 1888 differs, its wording goes in the teacher's note. Lesson 140 matters most.
 
 **How a lesson is kept to one sitting of 20 to 30 minutes.** One "after it the learner can" line. At most one main passage, three new words, two new dates and one sum. The chapter runs 900 to 1,200 words, and the sheet has 12 to 15 questions. If a lesson needs more, it is cut in two; it is not squeezed. A long passage is read at home before the lesson.
 
@@ -54,7 +57,7 @@ One guide for each source book. It follows the book chapter by chapter. For ever
 6. **The chapter's diagram or picture,** by its number in section 10. Where a chapter has none, it prints the picture of the lesson it serves.
 7. **Where it goes:** the lesson numbers that use this chapter.
 
-The teacher's key is a separate file. For each question it gives the refcode and the answer in the book's words, and it notes errors in the text. The learner's sheet has no answers.
+The page is a numbered map with Ellen White on it, as in the owner's December messages. The teacher's key is a separate file. For each question it gives the refcode and the answer in the book's words, and it notes errors in the text. The learner's sheet has no answers.
 
 A sample of "verses at hand", for Daniel 2 (the gloss wording is this file's own):
 
@@ -69,16 +72,16 @@ A sample of "verses at hand", for Daniel 2 (the gloss wording is this file's own
 |---|---|---|---|
 | Daniel the Prophet (SDP) | 18 | 643 numbered items, about 2,090 questions | Haskell's own, from the 1908 printing, pages 312-350; being recovered and proofread |
 | Seer of Patmos (SSP) | 24 | 797 numbered items, about 2,740 questions | Haskell's own, in the corpus (SSP 372.2-412.13) |
-| Cross and Its Shadow (CIS) | 50 | 1,035 items, 2,795 questions, with a key | New; already written in `build/cis-questions/` |
+| Cross and Its Shadow (CIS) | 50 | 1,039 items, 2,833 questions, with a key | New; already written in `build/cis-questions/` |
 | Patriarchs and Prophets | 73 | about 2,630 | New |
 | Prophets and Kings | 60 | about 1,809 | New |
 | Desire of Ages | 87 | about 2,278 | New |
 | Acts of the Apostles | 58 | about 1,216 | New |
 | Great Controversy | 42 | about 2,488 | New |
 | Smith's Daniel and the Revelation | 34 | about 2,657 | New |
-| **Total** | **446** | **about 20,703** | about 13,078 still to write |
+| **Total** | **446** | **about 20,741** | about 13,078 still to write |
 
-**How thick should the new ones be?** Haskell asks one question for every 33 words. At that rate the five Ellen White books alone would need about 33,882. The numbers above are a proposal: one question for every 75 words in core chapters, 120 in supporting, 200 in background, and 100 in Smith. The owner may choose the full rate (`owner-decisions.md`).
+**How thick should the new ones be?** Haskell asks one question for every 33 words. At that rate the five Ellen White books alone would need about 33,882. The owner chose the lighter rate: one question for every 75 words in core chapters, 120 in supporting, 200 in background, and 100 in Smith. Like for like, that is about 10,421 for the five Ellen White books and 2,657 for Smith, 13,078 in all; at Haskell's rate it would be about 33,882 and 8,050, some 41,900.
 
 ### The five Ellen White books: core first
 
@@ -170,7 +173,7 @@ How does someone go from no understanding of prophecy to the whole of it? In six
 
 ## 6. One reckoning for each date
 
-The left column is taught. The right column is for the teacher.
+The left column is taught. The right column is for the teacher. The gloss after the table lists every differing year with who holds it, and how the years fit where they can be made to.
 
 | Taught | Others, for the teacher's note |
 |---|---|
@@ -178,24 +181,63 @@ The left column is taught. The right column is for the teacher.
 | 538 B.C., Babylon falls | BHB 115.10: 539 the rumour, 538 the overthrow; reference histories, October 539 |
 | 536 B.C., Cyrus's decree; 519, Darius's | 520 for Darius (SDP 125.3) |
 | Autumn 457 B.C., Artaxerxes' decree goes into force | "456 1/2" (CIS 194.3; SSP 13.1) is the same autumn counted another way |
-| Autumn A.D. 27, baptism; spring 31, cross; 34, Stephen | "Spring of A.D. 27" (CIS 194.5) is a slip; reference histories favour 30 or 33 for the cross |
+| Autumn A.D. 27, baptism; spring 31, cross; 34, Stephen | "spring of A.D. 27" (CIS 194.5) is a slip, for Haskell has the fall in SDP 128.2; reference histories favour 30 or 33 for the cross |
 | About 302 B.C., Alexander's empire in four | 308 (DAR1909 131.3); 302 is SDP 188.1 |
-| A.D. 351-476, Rome divided into ten | Closing year 483 (SDP 93.2); 356 opening (BHB 115.17) |
+| A.D. 351-476, Rome divided into ten | 476 is the 1909 printing's year (DAR1909 67.3). Smith in 1897 closes at 483 (DAR 63.1), like Haskell (SDP 93.2); 356 opening (BHB 115.17) |
 | 493, 534, 538, three kingdoms fall | The Goths fought on until 553 (DAR1909 153.3); Theodoric, not Justinian, overthrew Odoacer |
 | 508, the "daily" taken away | The pioneers' date; no single event stands behind it |
 | 533 the letter, 538 to 1798 the 1260 years | 538 joins the letter of 533 with the broken siege of Rome |
 | Churches: to 100, 323, 538, 1798, 1833, 1844, the end (SSP 73) | Ephesus begins at 27 (SSP) or 31 (Bible Readings); 1833 is Haskell's |
-| 27 July 1299, 27 July 1449, 11 August 1840 | Historians now give 1301 or 1302; no event is found for 27 July 1449; the meaning of 1840 is disputed |
+| 27 July 1299, 27 July 1449, 11 August 1840 | Taught as fact. The first is in Gibbon ch. 64; the second is a sum, with Constantine's asking leave behind the year; the third is in the British state papers (research 15). Reference histories give 1301 or 1302 for the first; see the gloss |
 | 1843, the end of the 1335 years | DAR 314.3, spring to spring |
 | 22 October 1844 | The Jewish calendar then in use gave September; the Adventists followed the Karaite count |
 | The deadly wound: still being healed (GC 578.3) | Smith: healed in 1800 (DAR 525.3) |
 | The dragon of Revelation 12: first Satan, second pagan Rome (GC 438.2) | SSP 214.1 and DAR 509.7 each stress one side |
 
-No year is given for the plagues, the close of probation or the coming (GC 456.1-457.1).
+**The plagues last one year** (SSP 274.2; DAR 674.2; ARSH August 7, 1860, page 90.2). No year is given for when the plagues begin, for the close of probation or for the coming (GC 456.1-457.1).
+
+### The gloss: every differing year
+
+"Taught" marks the course's year. "Histories" means the reference histories of research 07. A joining marked "ours" is this file's own, not a source's.
+
+| Event | Years, and who holds them | How they fit | Lessons |
+|---|---|---|---|
+| Daniel taken to Babylon | **606 taught** (Smith, DAR 25.1; BRHC89 428.1); 607 (Haskell, SDP 14.1, 19.3); 605 for the king's rise (histories) | The march began late in Jehoiakim's third year and the city was taken in the next (DAR 25.1); 607 and 606 can be its two ends (ours). 605 is not harmonized | 29, 43, 56, 170, 190 |
+| Babylon falls | **538 taught** (Smith, DAR 53.1; Haskell, SDP 63.3); 539 (BHB 115.10); October 539 (histories) | Haskell: 539 the rumour, a year lost at the river, 538 the overthrow (SDP 66.1, 67.1; BHB 115.10) | 38, 39, 43, 56, 62, 170 |
+| Cyrus's decree | **536 taught** (Smith, DAR 197.2); 539 or 538 (histories) | Smith counts from the death of Darius the Mede, two years after 538 (DAR 106.2) | 39, 60 |
+| Darius's decree | **519 taught** (Smith, DAR 197.2); 520 (Haskell, SDP 125.3) | One decree, a year apart; not harmonized | 60 |
+| Artaxerxes' decree | **Autumn of 457 taught** (GC 326.3-327.1; DAR 197.2-206.2; SDP 131.1); 456 1/2 (Haskell, CIS 194.3; SSP 13.1); 458 or 457 (histories) | It took effect about the middle of the year 457, which Haskell writes 456 1/2 | 61, 64, 68, 73, 170 |
+| The empire in four | **302 taught** (Haskell, SDP 188.1); 308 (DAR1909 131.3) | 308 falls inside the twenty years of war that 302 closed (ours) | 41, 43, 156 |
+| Rome guards the child king of Egypt | **200 taught** (Smith, DAR 231.2); 201 (Haskell, SDP 202.3) | 201 is his coming to the throne, 200 Rome's step in | 159 |
+| The baptism | **Autumn of 27 taught** (GC 327.1; Haskell, SDP 128.2); spring of 27 (Haskell, CIS 194.5) | There is no year 0, so 483 years from autumn 457 end in autumn 27 | 65, 73 |
+| The cross | **31 taught** (GC 327.3); 30 or 33 (histories) | 31 lies inside the histories' range | 66, 73 |
+| John on Patmos | **94 sent away, 95 or 96 written** (DAR 336.1) | Two events | 104 |
+| Ephesus begins | "The first century" taught; 27 (Haskell, SSP 72); 31 for the first seal beside it (BRHC89 428.1) | 27 is the start of Christ's ministry, 31 the cross | 106, 124 |
+| Ten days of Smyrna | **303-313 taught**; from 303 (Haskell, SSP 51.2); 302-312 (Smith, DAR 352.3) | Ten years either way | 46, 107 |
+| Smyrna ends, Pergamos begins | **323 taught** (Smith, DAR 354.2, 354.5; Haskell, SSP 73); 312 (Haskell, SSP 57.1, for church and State) | 312 opens the change, 323 is the emperor's professed conversion | 107, 108, 115, 124 |
+| Rome in ten parts, opens | **351 taught** (Smith, DAR 63.1; Haskell, SDP 93.2; BRHC89 428.1); 356 (BHB 115.17) | Not harmonized | 45 |
+| Rome in ten parts, closes | **476 taught** (the 1909 printing, DAR1909 67.3); 483 (Smith in 1897, DAR 63.1; Haskell, SDP 93.2, BHB 115.17; BRHC89 428.1) | 476 is the last western emperor's fall, 483 a later close of the same breaking up | 45, 56, 170 |
+| Genseric | **428-468 taught** (Smith, DAR 458.1); 428, 431, 455 (Haskell, SSP 151.1) | Haskell's years are steps inside Smith's span | 120 |
+| The West falls | **476 taught** (DAR 463.2; Haskell, SSP 155.1); 476 or 479 (Litch, DAR 463.3) | Not harmonized | 121, 124 |
+| Odoacer ends | **493 taught** (Haskell, SDP 94.2; Smith, DAR 464.2; histories); 490 (Haskell, SSP 159.1) | 490 stands alone | 48, 121 |
+| Rome's old government ends | **552 taught** (DAR 465.1); 566 (DAR 463.2); 620, the close of four trumpets (BRHC89 428.1) | No source was found for 620 | 121, 190 |
+| The daily taken away | **508 taught** (Smith, lesson 162's pages; Haskell, SDP 233.2, 264.2); 507 for Clovis's war, 513 for Vitalian (histories) | Smith gathers several events about 508 | 162, 169 |
+| The 1260 years begin | **538 taught** (GC 266.3); 533 for Justinian's letter | The letter first, then the siege broken | 50, 162 |
+| The Ostrogoths | **538 taught** (Haskell, SDP 94.2); 553 (DAR1909 153.3) | Their hold on Rome broke in 538; the war ended in 553 | 48 |
+| Othman's first attack | **27 July 1299 taught as fact** (Smith, DAR 479.2; Haskell, SSP 171.2; Gibbon ch. 64); 1301 (Von Hammer; Gibbons); 1301 or 1302 (histories) | The day is Pachymeres' own; he gives no year, and his editor supplied 1299 as probable (research 15) | 122, 124, 165 |
+| The Greek emperor dies; the sultan's leave | **1449 taught as fact** (Smith, DAR 480.4; Haskell, SSP 172.1); death on 31 October 1448 (Phrantzes; some historians, DAR 480.4; histories) | Constantine asked leave in December 1448, was crowned on 6 January 1449 and entered the city on 12 March (Phrantzes). 27 July 1449 itself is a sum | 123, 124, 165 |
+| Constantinople falls | **29 May 1453 taught** (Gibbon ch. 68; histories); 16 May (Smith, DAR 481.3); 1449 (Haskell, SSP 176.2) | The year is agreed; 16 May and 1449 are slips | 123, 165 |
+| The ultimatum reaches Egypt | **11 August 1840 taught as fact** (Smith, DAR 486.2; Haskell, SSP 78.2; GC 334.4-335.1); 16 August for its delivery (British state papers); 19 August (one record, research 07) | The envoy landed on the 11th and was held in quarantine to the 16th; the four powers signed their pledge at Constantinople on the 11th | 123, 124, 165 |
+| Berthier enters Rome | **10 February 1798 taught** (Smith, DAR 275.1); 11 February (histories) | One day apart | 54 |
+| Sardis ends, Philadelphia begins | **1833 taught** (Haskell, SSP 73); Smith gives no year; Haskell carries Sardis on to 1844 (SSP 78.2-80.1) | The two overlap | 110, 111 |
+| The first angel's message begins | 1831 (SSP 77.1); 1833 (Haskell, SSP 252.2); 1840 (Smith, DAR 490.1) | A small start, then a swelling cry; all end in 1844 | 139 |
+| The 1335 years end | **1843 taught** (Smith, DAR 314.3) | Spring to spring; not October 1844 | 169 |
+| The day in 1844 | **22 October taught**, the Karaite count; September, the Jewish calendar then in use | Two calendars | 71 |
+| The deadly wound | **Still being healed, taught** (GC 578.3); healed in 1800 (Smith, DAR 525.3) | Not harmonized | 133 |
 
 ## 7. The lessons
 
-Source pages are the chapters the lesson is written from. "Questions from" names the guide chapter whose questions the lesson draws on. "New study 26" is number 26 in section 8. V-numbers are in section 10. Where a "Take care" line names a slip or a forecast, the lesson may not pass it on as fact. **OWNER'S CHOICE** marks a point waiting on `owner-decisions.md`.
+Source pages are the chapters the lesson is written from. "Questions from" names the guide chapter whose questions the lesson draws on. "New study 26" is number 26 in section 8. V-numbers are in section 10. Where a "Take care" line names a slip or a forecast, the lesson may not pass it on as fact. The owner's 21 choices are already in the lessons. "Do not repeat" marks a claim in an old book that its own sources do not bear out. A "gloss of years" is for the teacher. Each lesson's deck paints its four verses (section 10); the "Visuals" line names the other pictures.
 
 ### Part 1. Starting from nothing (lessons 1-13)
 
@@ -212,7 +254,7 @@ Begin with a Bible in the learner's hand and no other book.
 - **Visuals:** V1 The Bible as two shelves of books, 39 and 27 (to draw)
 - **Questions from:** -
 - **Handbook study:** BHB 5-9
-- **Take care:** Say "Old Testament" and "New Testament" only after showing them.
+- **Take care:** Say "Old Testament" and "New Testament" only after showing them. Ellen White is first quoted here (GC), so one plain line says who she is: a writer of the early Adventists. Prove each point from the Bible before quoting her; lesson 132 tells of her calling.
 
 #### 2. A war begins in heaven
 
@@ -569,7 +611,7 @@ Stories in time order. Each one leaves behind one picture that a later prophecy 
 - **Visuals:** V28 Kings and captivities of Israel and Judah (to draw); V30 Babylon and its neighbours, about 600 B.C. (found map)
 - **Questions from:** PK 34-38; SDP I
 - **Handbook study:** none; the lesson's own ten texts serve
-- **Take care:** 606 (Smith) or 607 (SDP 14.1); reference history puts Nebuchadnezzar's rise in 605.
+- **Take care:** Gloss of years. Daniel taken: 606 (Smith, DAR 25.1), taught; 607 (Haskell, SDP 14.1, 19.3); 605, Nebuchadnezzar's rise (reference histories). How they fit: Nebuchadnezzar set out near the close of Jehoiakim's third year and took Jerusalem about the ninth month of the next, so Daniel says the third year and Jeremiah the fourth (DAR 25.1). A march begun in one year and ended in the next can carry both 607 and 606; that joining is ours. 605 rests on another dating of the king's reign and is not harmonized.
 
 #### 30. Review 2: from Eden to Babylon
 
@@ -686,7 +728,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Visuals:** V39 The hand on the wall (found)
 - **Questions from:** SDP VI; PK 43
 - **Handbook study:** new study 25
-- **Take care:** 538 (Smith, Haskell); BHB 115.10 has "539 the rumor, 538 the overthrow"; reference history has October 539.
+- **Take care:** Gloss of years. Babylon falls: 538 (Smith, DAR 53.1; Haskell, SDP 63.3), taught; 539 (BHB 115.10, "the rumor"); October 539 (reference histories). How they fit: Haskell has the Persians set out in 539, lose a year at a river, and take the city the next spring (SDP 66.1, 67.1), so 539 is the rumour and 538 the overthrow. The histories put both in 539.
 
 #### 39. The Medes and the Persians
 
@@ -699,7 +741,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Visuals:** V40 Persia and Greece (found map)
 - **Questions from:** SDP XIII; PK 45
 - **Handbook study:** new study 41
-- **Take care:** How long before Cyrus did Isaiah name him? SDP 27.1 and PK 551.1 differ; print both with refs.
+- **Take care:** How long before Cyrus did Isaiah name him? "nearly two hundred years before he had issued his wonderful decree" (SDP 27.1); "More than a century before the birth of Cyrus" (PK 551.1). They fit: one counts to the decree, the other to his birth. Gloss of years. Darius the Mede takes the throne in 538; two years later, 536, he dies and Cyrus follows (DAR 106.2). Reference histories put the fall of Babylon in 539.
 
 #### 40. Daniel and the lions
 
@@ -725,7 +767,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Visuals:** V42 Alexander at Babylon (found); V43 Alexander's empire and its four parts (found map)
 - **Questions from:** SDP XIV
 - **Handbook study:** new study 42
-- **Take care:** The division: 302 (SDP 188.1) or 308 (DAR1909 131.3).
+- **Take care:** Gloss of years. The empire in four: 302 (Haskell, SDP 188.1), taught; 308 (DAR1909 131.3). How they fit: Haskell has about twenty years of war before the settlement of 302 (SDP 188.1); 308 falls inside those wars. That joining is ours.
 
 #### 42. Rome, strong as iron
 
@@ -750,6 +792,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Visuals:** V34 The image redrawn, metal by metal (to draw); V5 The long wall line, Babylon to the new earth; grows at every review (to draw)
 - **Questions from:** SDP II
 - **Handbook study:** BHB 116.2-117.5
+- **Take care:** Gloss of years for the wall: 606 or 607 or 605 (lesson 29); 538 or 539 (lesson 38); 302 or 308 (lesson 41). The wall shows the taught year only.
 
 ### Part 4. Daniel 7: the beasts, the horn and the judgment (lessons 44-56)
 
@@ -779,7 +822,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V47 The ten kingdoms on the map (to draw)
 - **Questions from:** SDP VIII; DAR 7
 - **Handbook study:** new study 44
-- **Take care:** Closing year 476 (Smith) or 483 (SDP 93.2); BHB 115.17 opens at 356. The ten are named in SSP 192.1 and BHB, not in SDP.
+- **Take care:** Gloss of years. Rome in ten parts opens at 351 (Smith, DAR 63.1; Haskell, SDP 93.2), taught, or 356 (BHB 115.17). It closes at 476 (the 1909 printing, DAR1909 67.3), taught, or 483 (Smith in 1897, DAR 63.1; Haskell, SDP 93.2 and BHB 115.17; BRHC89 428.1). How they fit: 476 is the year the last western emperor fell; 483 is a later close of the same breaking up. So 476 is not Smith's own 1897 year, and the teacher says so. The ten are named in SSP 192.1 and BHB, not in SDP.
 
 #### 46. The church under the emperors
 
@@ -792,7 +835,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V48 Prominent martyrs (found)
 - **Questions from:** GC 2-3
 - **Handbook study:** BHB 116.2-117.5
-- **Take care:** SDP 227.2 prints "330 B. C. [A. D.]", a slip.
+- **Take care:** SDP 227.2 prints "330 B. C. [A. D.]", a slip. Gloss of years. The ten years of Diocletian: 303 to 313, taught; Haskell opens them in 303 (SSP 51.2); Smith has 302 to 312 (DAR 352.3). Either way they are ten. GC 1888, for the teacher: "He styles himself “Lord God the Pope,”" (GC88 50.3), where 1911 has "He has been styled “Lord God the Pope”" (GC 50.3).
 
 #### 47. Paul's warning
 
@@ -805,7 +848,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V49 Paul writing by lamplight (to paint)
 - **Questions from:** AA 25; GC 3
 - **Handbook study:** none; the lesson's own ten texts serve
-- **Take care:** AA 266.3 sets long centuries before the coming.
+- **Take care:** AA 266.3 sets long centuries before the coming. GC 1888 differs at 50.3 on the pope's title: the wording is in lesson 46.
 
 #### 48. The little horn rises
 
@@ -818,7 +861,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V50 Marks of the little horn (to draw); V51 Raising the siege of Rome (found)
 - **Questions from:** SDP VIII; DAR 7
 - **Handbook study:** new study 45
-- **Take care:** Theodoric, not Justinian, overthrew Odoacer (DAR 132.1); SDP 94.2 reads loosely. The Goths fought on to 553 (DAR1909 153.3). "Arian" must be explained: it means a Christian who denied that Christ is fully God.
+- **Take care:** Theodoric, not Justinian, overthrew Odoacer (DAR 132.1); SDP 94.2 reads loosely. Gloss of years. Odoacer ends: 493 (Haskell, SDP 94.2; DAR 464.2), taught; 490 (SSP 159.1). The Ostrogoths: 538, the siege of Rome broken, taught; 553, the end of the Gothic war (DAR1909 153.3). They fit: 538 is the year their hold on Rome broke, 553 the year the war ended. "Arian" must be explained: it means a Christian who denied that Christ is fully God. Keep it apart from lessons 112 to 114: the pioneers taught Christ begotten, not created.
 
 #### 49. Great words and hurt saints
 
@@ -831,7 +874,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V50 Marks of the little horn (to draw); V48 Prominent martyrs (found)
 - **Questions from:** SDP VIII; GC 3-4
 - **Handbook study:** new study 45
-- **Take care:** Teach a system, not the people in it. "Fifty million martyrs" is Smith's unchecked figure; do not give it to learners.
+- **Take care:** Teach a system, not the people in it. "Fifty million martyrs" is Smith's unchecked figure; do not give it to learners. GC 1888, for the teacher: 50.3 as in lesson 46; and the Waldenses "were the first of all the peoples of Europe" (GC88 65.1) to have the Scriptures in their own tongue, where 1911 has "were among the first of the peoples of Europe" (GC 65.2). Old words such as "Romish" are quoted as printed and explained.
 
 #### 50. Times, laws, and 1260 years
 
@@ -844,7 +887,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V52 1260, 1290 and 1335 (to draw)
 - **Questions from:** SDP VIII; DAR 7
 - **Handbook study:** new study 45
-- **Take care:** 538 is a joining of the letter of 533 with the broken siege of Rome; say so. GC names no event for 538.
+- **Take care:** 538 is a joining of the letter of 533 with the broken siege of Rome; say so. GC names no event for 538. Gloss of years. 533, the letter, and 538, the start of the 1260 years, are two steps, not two answers. GC 1888, for the teacher: "began with the establishment of the papacy in A. D. 538" (GC88 266.2), where 1911 has "began in A.D. 538" (GC 266.3).
 
 #### 51. The church in the hills
 
@@ -857,7 +900,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V53 Christians in the hills (found)
 - **Questions from:** GC 4
 - **Handbook study:** new study 46
-- **Take care:** Some, not all, Waldenses kept the seventh day (GC notes 684.3-684.4).
+- **Take care:** Some, not all, Waldenses kept the seventh day (GC notes 684.3-684.4). GC 1888 differs on the Waldensian Bible (GC88 65.1; GC 65.2): the wording is in lesson 49.
 
 #### 52. Wycliffe, Huss and Jerome
 
@@ -894,7 +937,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V55 The pope taken, 1798 (to paint); V52 1260, 1290 and 1335 (to draw)
 - **Questions from:** SDP VIII; GC 15
 - **Handbook study:** new study 45
-- **Take care:** "Revolution of 1798" (SDP 242.3) is a slip for the act of 1798; his own date for the Revolution's worst is 1793 (SDP 241.1).
+- **Take care:** "Revolution of 1798" (SDP 242.3) is a slip for the act of 1798; his own date for the Revolution's worst is 1793 (SDP 241.1). Gloss of days. Berthier enters Rome: 10 February 1798 (Smith, DAR 275.1), taught; 11 February (reference histories). GC 1888 differs at 266: the wording is in lesson 50.
 
 #### 55. The judgment sits
 
@@ -920,6 +963,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Visuals:** V46 Daniel 2, 7, 8 and 11 side by side (to draw); V5 The long wall line, Babylon to the new earth; grows at every review (to draw)
 - **Questions from:** SDP VIII
 - **Handbook study:** BHB 118.5-119.12
+- **Take care:** Gloss of years for the chart: 606 or 607 or 605 (lesson 29); 538 or 539 (lesson 38); 476 or 483 (lesson 45). The chart shows the taught year only.
 
 ### Part 5. Daniel 8 and 9: the longest prophecy (lessons 57-73)
 
@@ -975,7 +1019,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V60 Three decrees on one line (to draw); V61 Persian kings and the books beside them (found)
 - **Questions from:** SDP X, XIII; PK 45-46
 - **Handbook study:** new study 41
-- **Take care:** 519 (Smith) or 520 (SDP 125.3). Esther's king: SDP 170.3 weighs Xerxes and Longimanus.
+- **Take care:** Gloss of years. Cyrus's decree: 536 (Smith, DAR 197.2), taught; 539 or 538 (reference histories). They fit thus: Smith counts Cyrus's first year from the death of Darius the Mede, two years after 538 (DAR 106.2); the histories count it from the city's fall. Darius's decree: 519 (Smith, DAR 197.2), taught; 520 (Haskell, SDP 125.3). It is one decree; the year between them is not harmonized. Esther's king: SDP 170.3 weighs Xerxes and Longimanus.
 
 #### 61. The third decree: Artaxerxes and Ezra
 
@@ -988,7 +1032,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V62 Artaxerxes gives the decree; the walls rise (found); V60 Three decrees on one line (to draw)
 - **Questions from:** PK 50, 52; DAR 9
 - **Handbook study:** BHB 45.4-47.4
-- **Take care:** "456 1/2 B.C." (CIS 194.3; SSP 13.1) is the same autumn counted another way: taught as 457.
+- **Take care:** Gloss of years. The decree: autumn of 457 (GC 326.3-327.1; DAR 197.2-206.2; SDP 131.1), taught; "456 1/2 B.C." (Haskell, CIS 194.3; SSP 13.1); 458 or 457 (reference histories). They fit: the decree went forth in 457 and went into effect about the middle of that year, which Haskell counts as 456 1/2 (CIS 194.3).
 
 #### 62. Daniel prays, and Gabriel comes back
 
@@ -1001,6 +1045,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V8 Gabriel brings the message (found)
 - **Questions from:** SDP X; DAR 9
 - **Handbook study:** new study 27
+- **Take care:** Gloss of years. Darius's first year: 538 (Smith, DAR 183.2), taught; reference histories have Babylon fall in 539 (lesson 38).
 
 #### 63. Looking for the Messiah
 
@@ -1025,7 +1070,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V64 The seventieth week enlarged (to draw)
 - **Questions from:** SDP X; DAR 9; CIS 27
 - **Handbook study:** new study 27
-- **Take care:** Take the six things of verse 24 one at a time.
+- **Take care:** Take the six things of verse 24 one at a time. Gloss of years. The start is the autumn of 457; Haskell's 456 1/2 (CIS 194.3) is the same autumn (lesson 61).
 
 #### 65. "The time is fulfilled"
 
@@ -1038,7 +1083,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V65 Jesus at the Jordan (to paint); V64 The seventieth week enlarged (to draw)
 - **Questions from:** DA 11, 23; SDP X; CIS 27
 - **Handbook study:** BHB 45.4-47.4
-- **Take care:** CIS 194.5 has "spring of A.D. 27", a slip; every other source has autumn. No year 0.
+- **Take care:** Gloss of years. The baptism: autumn of 27 (GC 327.1; Haskell himself, SDP 128.2), taught; "In the spring of A.D. 27, or 26 1/2 A.D." (CIS 194.5). They fit: 483 years from the autumn of 457 end in the autumn of 27, for there is no year 0. CIS 194.5 took 456 1/2 from 483 and left that out, so its spring is a slip.
 
 #### 66. The middle of the week
 
@@ -1051,7 +1096,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V66 The cross (have); V64 The seventieth week enlarged (to draw)
 - **Questions from:** DA 78-79; SDP X; CIS 27
 - **Handbook study:** BHB 45.4-47.4
-- **Take care:** Reference history favours 30 or 33; 31 lies inside its range.
+- **Take care:** Gloss of years. The cross: spring of 31, taught; 30 or 33 is favoured by reference histories, and 31 lies inside their range.
 
 #### 67. The end of the seventy weeks
 
@@ -1077,7 +1122,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V68 The 2300 years (to draw); V69 The 2300 years, blank (to draw)
 - **Questions from:** SDP X; DAR 8-9; CIS 27
 - **Handbook study:** BHB 45.4-47.4
-- **Take care:** Do the sum in four short steps: 2300 less 490 is 1810; A.D. 34 and 1810 make 1844.
+- **Take care:** Do the sum in four short steps: 2300 less 490 is 1810; A.D. 34 and 1810 make 1844. Gloss of years. The start: 457, or 456 1/2 (CIS 194.3), the same autumn (lesson 61). Both ways of counting reach the autumn of 1844.
 
 #### 69. A farmer studies the Bible
 
@@ -1090,7 +1135,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V70 Miller with Bible and candle (to paint); V71 The 1843 chart (found)
 - **Questions from:** GC 18; SSP IV
 - **Handbook study:** new study 34
-- **Take care:** Miller thought the sanctuary was the earth; the count was right, the event was wrong.
+- **Take care:** Miller thought the sanctuary was the earth; the count was right, the event was wrong. The 1843 chart also shows the 2520 years; the labelled extra lesson 70 answers that. GC 1888 differs at 334.4: see lesson 123.
 
 #### 70. Miller's seven times (labelled)
 
@@ -1103,7 +1148,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V71 The 1843 chart (found)
 - **Questions from:** -
 - **Handbook study:** none; the lesson's own ten texts serve
-- **Take care:** OWNER'S CHOICE. An extra lesson; no later lesson rests on it. The owner's v4 taught it straight with Smith's dissent stated.
+- **Take care:** **Extra lesson, labelled so on the page.** Miller counted "seven times" as 2520 years from 677 B.C. to 1843 (MWV2 261.1, 262.2). His case is given fairly; then Smith's refusal: "there is no such prophetic period in the Bible" (DAR 736.3). No later lesson rests on it; 1844 stands on Daniel 8 and 9 alone.
 
 #### 71. The great hope of 1844
 
@@ -1116,7 +1161,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V72 The midnight cry (to paint)
 - **Questions from:** GC 20-22
 - **Handbook study:** new study 34
-- **Take care:** The Jewish calendar set that day in September; the Adventists followed the Karaite count. Say so.
+- **Take care:** The Jewish calendar set that day in September; the Adventists followed the Karaite count. Say so. Gloss of days. 22 October 1844 by the Karaite count, taught; September by the Jewish calendar then in use. GC 1888 differs at 382.3: see lesson 140.
 
 #### 72. The great disappointment
 
@@ -1141,7 +1186,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Visuals:** V68 The 2300 years (to draw); V5 The long wall line, Babylon to the new earth; grows at every review (to draw)
 - **Questions from:** SDP X; CIS 27
 - **Handbook study:** BHB 45.4-47.4
-- **Take care:** Close on the open question. Part 6 answers it.
+- **Take care:** Close on the open question. Part 6 answers it. Gloss of years for the sum: 457 or 456 1/2 (lesson 61); autumn or spring of 27 (lesson 65); 31, 30 or 33 (lesson 66).
 
 ### Part 6. The sanctuary: every shadow of the cross (lessons 74-103)
 
@@ -1394,7 +1439,7 @@ Part 5 asked what the sanctuary is. This part answers, room by room, gift by gif
 - **Visuals:** V93 The feast of Trumpets (found); V77 Type and Antitype tables, right side covered (to draw)
 - **Questions from:** CIS 28
 - **Handbook study:** new study 22
-- **Take care:** Haskell argues this from order (CIS 204.3), not from a dated day; no other source in the research teaches it.
+- **Take care:** Haskell argues this from order (CIS 204.3), not from a dated day; no other source in the research teaches it. If GC 334.4 is quoted, the 1888 wording is in lesson 123.
 
 #### 94. The day of atonement
 
@@ -1538,7 +1583,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V101 John on Patmos (found)
 - **Questions from:** SSP I; AA 53-54, 56-57
 - **Handbook study:** none; the lesson's own ten texts serve
-- **Take care:** The date is "as is generally supposed" (DAR1909 364.1).
+- **Take care:** Gloss of years. John was sent away about 94, "as is generally supposed", and wrote in 95 or 96 (DAR 336.1). These are two events, not two answers.
 
 #### 105. Jesus among the lampstands
 
@@ -1563,7 +1608,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V103 The seven churches (found); V104 Map of the seven churches (found map)
 - **Questions from:** SSP III; DAR Rev 2
 - **Handbook study:** new study 30
-- **Take care:** The start is given as A.D. 27 (SSP 72 diagram) or 31 (Bible Readings diagram); taught as "the first century".
+- **Take care:** Gloss of years. Ephesus begins at 27 (Haskell, the SSP 72 diagram); the Bible Readings chart opens the first seal, which runs beside Ephesus, at 31 (BRHC89 428.1). Taught as "the first century". It ends at 100 in both. They fit: 27 is the start of Christ's ministry, with which Haskell opens the churches (SSP 73.1); 31 is the year of the cross.
 
 #### 107. Smyrna: ten days of trouble
 
@@ -1576,7 +1621,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V103 The seven churches (found)
 - **Questions from:** SSP III; GC 2
 - **Handbook study:** new study 30
-- **Take care:** SSP 73 ends the period at 323; SSP 57.1 joins church and state from 312.
+- **Take care:** Gloss of years. Smyrna ends at 323 (Smith, DAR 354.2; Haskell, SSP 73), taught; Haskell also joins church and state from 312 (SSP 57.1). The ten days: 303 to 313, taught; Haskell opens them in 303 (SSP 51.2); Smith has 302 to 312 (DAR 352.3). Either way they are ten years.
 
 #### 108. Pergamos: friends with the world
 
@@ -1589,6 +1634,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V103 The seven churches (found)
 - **Questions from:** SSP III; DAR Rev 2
 - **Handbook study:** new study 30
+- **Take care:** Gloss of years. Pergamos begins at 323 (Smith, DAR 354.5; Haskell, SSP 73), taught; Haskell also has the church join the State from 312 (SSP 57.1). GC 1888 differs at 50.3: see lesson 46.
 
 #### 109. Thyatira: the long night
 
@@ -1613,7 +1659,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V103 The seven churches (found)
 - **Questions from:** SSP IV; DAR Rev 3
 - **Handbook study:** new study 30
-- **Take care:** 1833 is Haskell's year; Smith gives none (research 14). Haskell carries the message on to 1844 (SSP 78.2-80.1, 86.1).
+- **Take care:** Gloss of years. Sardis begins about 1798 (Smith, DAR 363.2; Haskell, SSP 73). It ends at 1833 (Haskell), taught; Smith gives no closing year. Haskell also carries the message on to 1844 (SSP 78.2-80.1, 86.1).
 
 #### 111. Philadelphia: the open door
 
@@ -1626,6 +1672,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V103 The seven churches (found); V22 Floor plan of the sanctuary (to draw)
 - **Questions from:** SSP IV; DAR Rev 3; GC 24
 - **Handbook study:** new study 30
+- **Take care:** Gloss of years. 1833 as the start is Haskell's (SSP 73). Smith names only the end, the autumn of 1844 (DAR 366.3).
 
 #### 112. Laodicea: the last church
 
@@ -1638,7 +1685,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V105 He stands at the door (have); V103 The seven churches (found)
 - **Questions from:** SSP IV; DAR Rev 3
 - **Handbook study:** new study 30
-- **Take care:** DAR 371.2 on Revelation 3:14 is an OWNER'S CHOICE (Christ's beginning); it is left out of the learner's page.
+- **Take care:** **On the learner's page.** Revelation 3:14 calls Christ "the beginning of the creation of God". Smith says He is not a created being, for "he himself came into existence in a different manner, as he is called “the only begotten” of the Father" (DAR 371.2). Explain "begotten" in plain words: the pioneers believed that Christ had a beginning, begotten and not created. This does not detract from Him. To be a Son means that the Father was first, then the Son. Lessons 113 and 114 build on this.
 
 #### 113. The throne in heaven
 
@@ -1651,7 +1698,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V106 The throne and the rainbow (to paint)
 - **Questions from:** SSP V; DAR Rev 4
 - **Handbook study:** new study 8
-- **Take care:** Living creatures: God's ways of working (SSP 98.1) or redeemed men (DAR 396). SSP 93.2 "first begotten": OWNER'S CHOICE.
+- **Take care:** **On the learner's page.** Haskell: "Christ was the first begotten of the Father" (SSP 93.2). Explain it as in lesson 112: the pioneers believed that Christ had a beginning, begotten and not created; this does not detract from Him; first the Father, then the Son. Beside it: "when he bringeth in the firstbegotten into the world" (Hebrews 1:6). Living creatures: God's ways of working (SSP 98.1) or redeemed men (DAR 396).
 
 #### 114. The Lamb and the sealed book
 
@@ -1664,7 +1711,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V107 The Lamb takes the book (to paint)
 - **Questions from:** SSP VI; DAR Rev 5
 - **Handbook study:** new study 8
-- **Take care:** DAR 401.1 is an OWNER'S CHOICE; not quoted.
+- **Take care:** **On the learner's page.** Smith: "the existence of Christ had a beginning (John 1:1), which was not so in the case of the Father"; and that beginning, "as the begotten of the Father, antedates the entire work of creation" (DAR 401.1). Explain it as in lessons 112 and 113: begotten, not created; it does not detract from Him, and all heaven worships Him here; sonship means the Father first, then the Son. "so hath he given to the Son to have life in himself" (John 5:26). For the teacher: Ellen White has "a Son begotten in the express image of the Father’s person" (ST May 30, 1895, par. 3) and "In Christ is life, original, unborrowed, underived" (DA 530.3). The 1909 printing drops the first sentence and keeps the second (DAR1909 430.1).
 
 #### 115. Four horses
 
@@ -1677,7 +1724,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V108 The four horses, one at a time (to paint); V109 The seven seals (to draw)
 - **Questions from:** SSP VII; DAR Rev 6
 - **Handbook study:** new study 9
-- **Take care:** Seals tell the church's story, trumpets the nations' (DAR 402.2).
+- **Take care:** Seals tell the church's story, trumpets the nations' (DAR 402.2). Gloss of years. The white horse gives way at 100 and the red at 323 (BRHC89 428.1; DAR 404.2), taught; Haskell also names 312 for the church and the State (SSP 57.1).
 
 #### 116. "How long, O Lord?"
 
@@ -1703,7 +1750,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V110 Lisbon, 1755 (found); V111 The Dark Day (found); V112 The falling stars (found); V113 1755, 1780, 1833 beside the text (to draw)
 - **Questions from:** SSP VII; DAR Rev 6; GC 17
 - **Handbook study:** new study 10
-- **Take care:** GC gives no exact day for Lisbon; DAR 414.3 has 1 November.
+- **Take care:** GC gives no exact day for Lisbon; DAR 414.3 has 1 November. If GC 334.4 is quoted, the 1888 wording is in lesson 123.
 
 #### 118. Four winds held, and silence in heaven
 
@@ -1741,7 +1788,7 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V116 Rome about 395 and the tribes moving (found map); V117 Vandal, Hun, Arab and Turkish horsemen (found)
 - **Questions from:** SSP IX; DAR Rev 8
 - **Handbook study:** new study 31
-- **Take care:** Closing years differ between SSP and DAR; the learner gets the leader and the century.
+- **Take care:** Gloss of years. Alaric: 395 in both (SSP 150.1; DAR 455.5). Genseric: 428 to 468 (Smith, DAR 458.1), taught; Haskell marks 428, 431 and 455 (SSP 151.1). They fit: Haskell's years are steps inside Smith's span. The learner gets the leader and the century.
 
 #### 121. Trumpets three and four: Attila, and the lights go out
 
@@ -1754,45 +1801,46 @@ Every vision here opens in a room the learner has already walked through.
 - **Visuals:** V116 Rome about 395 and the tribes moving (found map); V117 Vandal, Hun, Arab and Turkish horsemen (found)
 - **Questions from:** SSP IX; DAR Rev 8
 - **Handbook study:** new study 31
-- **Take care:** SSP 159.1 ends Odoacer at 490; use 493 (SDP 94.2).
+- **Take care:** Gloss of years. The West falls in 476 (DAR 463.2; SSP 155.1), taught; "A. D. 476 or A. D. 479" is Litch's heading (DAR 463.3). Odoacer ends in 493 (SDP 94.2; DAR 464.2), taught; 490 is SSP 159.1. The old government of Rome ends in 552, taught, or 566 (DAR 463.2). The Bible Readings chart closes the first four trumpets at 620 (BRHC89 428.1); no source was found for that year.
 
 #### 122. The fifth trumpet: riders from the desert
 
 - **After it the learner can:** match four marks of the locusts with history.
 - **Needs first:** 121
 - **Scripture:** Revelation 9:1-11
-- **Sources:** SSP 161-179; DAR 469-480; BHB 121.3
+- **Sources:** SSP 161-179; DAR 469-480; BHB 121.3; Gibbon ch. 64 (27 July 1299); details and links in research 15
 - **History:** Mohammed; the Arab armies; Othman, 27 July 1299
 - **Types:** none
 - **Visuals:** V118 The Arab empire in 750 (found map); V115 The seven trumpets (to draw)
 - **Questions from:** SSP X; DAR Rev 9
 - **Handbook study:** new study 32
-- **Take care:** Speak of armies, never against Muslims today; some of SSP 162-166 is not fit to quote. 27 July 1299: historians now give 1301 or 1302.
+- **Take care:** Taught as fact: Othman, 27 July 1299 (DAR 479.2; SSP 171.2; Gibbon ch. 64). Gloss of years: 1299 (Smith, Haskell, Gibbon), taught; 1301 (Von Hammer; Gibbons); 1301 or 1302 (reference histories). They fit in the day: Gibbon's own source, Pachymeres, gives 27 July but no year, and his editor supplied 1299 as probable (research 15). Old lines on the Arab armies are quoted as printed (SSP 164.1, 165.1, 166.1; DAR 474.2, 475.1), with hard words explained. The lesson itself speaks of armies, never against Muslims today.
 
 #### 123. The sixth trumpet: 391 years and 15 days
 
 - **After it the learner can:** do the sum from 1449 to 1840.
 - **Needs first:** 12, 122
 - **Scripture:** Revelation 9:12-21
-- **Sources:** SSP 161-179; DAR 480-487; GC 334.4-335.1
+- **Sources:** SSP 161-179; DAR 480-487; GC 334.4-335.1; Mignot, tr. Hawkins, vol. 1, pp. 113-114, Gibbon ch. 67 and Phrantzes book III ch. 1 (Constantine asks leave); British *Correspondence Relative to the Affairs of the Levant*, Part II, nos. 95 and 116 (11 August 1840); details and links in research 15
 - **History:** 27 July 1449; Constantinople, 1453; 11 August 1840
 - **Types:** none
 - **Visuals:** V119 391 years and 15 days (to draw); V120 The Ottoman Empire growing and shrinking (found map)
 - **Questions from:** SSP X; DAR Rev 9; GC 18
 - **Handbook study:** new study 32
-- **Take care:** OWNER'S CHOICE on wording. No event is found for 27 July 1449; the meaning of 1840 is disputed. SSP 176.2 wrongly puts the city's capture at 1449.
+- **Take care:** Taught as fact: from 1449 to 11 August 1840; "The event exactly fulfilled the prediction." (GC 335.1). On that day the Sultan's envoy reached Alexandria, and at Constantinople the four powers gave the Porte their signed pledge. **Do not repeat:** (1) that the ultimatum was "put into his hands" on the 11th (DAR 486.2): the envoy was in quarantine and gave it on the 16th; (2) Goodell as a witness to 11 August: his words are of 31 May 1840; (3) 16 May 1453 for the city's fall (DAR 481.3): it is 29 May; (4) that a source gives 27 July 1449: that day is a sum, 27 July 1299 and 150 years; (5) SSP 176.2's capture of the city in 1449, a slip. Gloss of years. The old emperor dies: 1449 (Smith, DAR 480.4); 31 October 1448 (Phrantzes; "Some historians", DAR 480.4). Constantine asks leave in December 1448, is crowned on 6 January 1449 and enters the city on 12 March, so 1449 stands for his reign. The terms given: 11 August (Smith), 16 August (the state papers), 19 August (one record, research 07). GC 1888, for the teacher: "specifying not only the year but the very day" (GC88 334.4), where 1911 has first "sometime in the month of August" (GC 334.4), then the day. Old wording is quoted as printed.
 
 #### 124. Review 7: three lines on one page
 
 - **After it the learner can:** lay churches, seals and trumpets over the same years.
 - **Needs first:** 112, 123
 - **Scripture:** Revelation 1 to 9
-- **Sources:** SYNPT 190-219; BRHC89 407-429; SSP 73
+- **Sources:** SYNPT 190-219; BRHC89 407-429; SSP 73; the Ottoman dates as in lessons 122 and 123 (research 15)
 - **History:** First century to 1844
 - **Types:** All of Part 7
 - **Visuals:** V121 Churches, seals and trumpets over one scale (to draw); V5 The long wall line, Babylon to the new earth; grows at every review (to draw)
 - **Questions from:** SSP III-X
 - **Handbook study:** BHB 119.13-122.4
+- **Take care:** The dates 1299, 1449 and 1840 are taught as fact; what not to repeat about them is in lesson 123. Gloss of years for the chart: Ephesus from 27 or 31 (lesson 106); 323 or 312 (lesson 107); 476 or 479 (lesson 121); 1299, or 1301 or 1302 (lesson 122); 1449 or 1448 (lesson 123).
 
 ### Part 8. Revelation 10 to 14: the last message (lessons 125-143)
 
@@ -1822,6 +1870,7 @@ From the open book of 1798 to the last message.
 - **Visuals:** V123 The two witnesses (have)
 - **Questions from:** SSP XII; DAR Rev 11; GC 15
 - **Handbook study:** new study 11
+- **Take care:** GC 1888 differs at 266: see lesson 50.
 
 #### 127. France throws the Bible away
 
@@ -1834,7 +1883,7 @@ From the open book of 1798 to the last message.
 - **Visuals:** V124 France, 1793 (found)
 - **Questions from:** GC 15; DAR Rev 11
 - **Handbook study:** new study 11
-- **Take care:** GC and Smith count the three and a half years a little differently; "seven thousand titles" is Smith's claim, unchecked.
+- **Take care:** GC and Smith count the three and a half years a little differently; "seven thousand titles" is Smith's claim, unchecked. GC 1888, for the teacher: "the decree which prohibited the Bible" (GC88 286.1), where 1911 has "the decrees which abolished the Christian religion and set aside the Bible" (GC 287.1); and "The great bell of the palace" (GC88 272.1), where 1911 has "A bell, tolling at dead of night" (GC 272.1).
 
 #### 128. The seventh trumpet and the open temple
 
@@ -1872,7 +1921,7 @@ From the open book of 1798 to the last message.
 - **Visuals:** V53 Christians in the hills (found); V52 1260, 1290 and 1335 (to draw)
 - **Questions from:** SSP XIII; DAR Rev 12
 - **Handbook study:** new study 12
-- **Take care:** The war of verse 7 is read of heaven at the beginning and of the cross; say both.
+- **Take care:** The war of verse 7 is read of heaven at the beginning and of the cross; say both. GC 1888 differs at 65 and 266: see lessons 49 and 50.
 
 #### 131. The last of her children
 
@@ -1904,13 +1953,13 @@ From the open book of 1798 to the last message.
 - **After it the learner can:** show in five points that this is Daniel's little horn.
 - **Needs first:** 56, 130
 - **Scripture:** Revelation 13:1-10
-- **Sources:** SSP 224-232; DAR 520-526; GC 439.1-439.2
+- **Sources:** SSP 224-232; DAR 520-526; GC 439.1-439.2; for the title: Vatican Library, Ott. lat. 93, leaf 35 recto; Gratian's *Decretum*, Distinction 96, canon 14 (research 15)
 - **History:** 538 to 1798
 - **Types:** none
 - **Visuals:** V127 The beast from the sea (found); V128 Beasts and women: who is who (to draw)
 - **Questions from:** SSP XIV; DAR Rev 13
 - **Handbook study:** new study 13
-- **Take care:** The wound healed: Smith in 1800 (DAR 525.3); Haskell and GC 578.3 look forward. Taught as still being healed. 666 from "Vicarius Filii Dei" (DAR 580.1; SSP 243.2) is their claim, unchecked.
+- **Take care:** The wound is still being healed (GC 578.3); for the teacher, Smith has it healed in 1800 (DAR 525.3). **666 is taught as fact:** the pope's title *Vicarius Filii Dei* makes 666, and the sum is shown: V 5, I 1, C 100, I 1, U 5; I 1, L 50, I 1, I 1; D 500, I 1 (DAR 580.1; SSP 243.2). The words can be seen in the Vatican Library: Ott. lat. 93, leaf 35 recto, a copy of the Donation of Constantine, which Gratian's law book took in. For the teacher: there they are said of Peter, whose place the popes claim, and the Donation is a forgery. **Do not repeat** as proved that the words stand on the pope's tiara or mitre (DAR 580.3; SSP 243.2): that is only claimed, and no crown, photograph or list with them was found; say "witnesses said", or leave it out. Link to the library's picture; ask before printing it. Old lines on Rome are quoted as printed (DAR 413.2), with "Romish" explained. SSP 243.1 is about labour unions, not Catholics.
 
 #### 134. A land for the free
 
@@ -1967,13 +2016,13 @@ From the open book of 1798 to the last message.
 - **After it the learner can:** say what the seal is, what the mark is, and why no one has the mark yet.
 - **Needs first:** 135, 137
 - **Scripture:** Revelation 13:13-18; 14:9-12; Exodus 31:13-17; Ezekiel 20:12
-- **Sources:** GC 442-450, 604-605; SSP 240-245; DAR 527-581; BHB 57.1-58.11
+- **Sources:** GC 442-450, 604-605; SSP 240-245; DAR 527-581; BHB 57.1-58.11; for the title, as in lesson 133 (research 15)
 - **History:** Church and state joined
 - **Types:** The image at Dura: the image of the beast
 - **Visuals:** V133 Seal and mark side by side (to draw)
 - **Questions from:** GC 25, 38; SSP XIV
 - **Handbook study:** new study 15
-- **Take care:** GC 449.1 and 605.1 must stand on the same page: no one has the mark until the test is made plain.
+- **Take care:** GC 449.1 and 605.1 must stand on the same page: no one has the mark until the test is made plain. The number is taught as fact in lesson 133; do not repeat the tiara claim as proved. SSP 243.1, in these pages, is about labour unions, not Catholics.
 
 #### 139. The first angel
 
@@ -1986,7 +2035,7 @@ From the open book of 1798 to the last message.
 - **Visuals:** V134 The three angels (found); V135 When each message sounded (to draw)
 - **Questions from:** GC 20; SSP XV; DAR Rev 14
 - **Handbook study:** BHB 54.3-55.5
-- **Take care:** The start: 1831, 1833 (SSP 252.2) or 1840 (DAR 490.1); all agree on 1844.
+- **Take care:** Gloss of years. The message starts in 1831 (SSP 77.1, Miller's first discourse), in 1833 (SSP 252.2) or "more especially from 1840 to 1844" (DAR 490.1). They fit: a small start, then a swelling cry; all end in 1844.
 
 #### 140. The second angel
 
@@ -1999,7 +2048,7 @@ From the open book of 1798 to the last message.
 - **Visuals:** V134 The three angels (found); V135 When each message sounded (to draw)
 - **Questions from:** GC 21; SSP XV
 - **Handbook study:** BHB 55.6-56.15
-- **Take care:** Who falls: "it cannot refer to the Roman Church alone" (GC 382.3); the 1888 edition has "it cannot refer to the Romish Church" (GC88 382.3). Many true people are still there (GC 390).
+- **Take care:** Who falls: "it cannot refer to the Roman Church alone" (GC 382.3), on the page. For the teacher, 1888 has "it cannot refer to the Romish Church" (GC88 382.3). Many true people are still there (GC 390).
 
 #### 141. The third angel
 
@@ -2052,7 +2101,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V137 Seven angels with the plagues (found); V138 The seven plagues (to draw)
 - **Questions from:** SSP XVI; DAR Rev 15; GC 39
 - **Handbook study:** BHB 24-30
-- **Take care:** A year for the plagues: SSP 277.3; less firmly DAR 674.2. Say "a short time".
+- **Take care:** **The plagues last one year.** "Therefore shall her plagues come in one day" (Revelation 18:8); a day stands for a year (lesson 12); see Isaiah 34:8. Haskell: "one year of literal time" (SSP 274.2). Smith: "a year will be occupied in that terrible visitation" (DAR 674.2). The *Review* of 1860: "About twelve months" (ARSH August 7, 1860, page 90.2). No one is told when that year begins, so no date is set. Haskell's question "How long a period of time will the plagues continue?" (SSP 399.8) is keyed "one year".
 
 #### 145. The first five plagues
 
@@ -2065,6 +2114,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V138 The seven plagues (to draw)
 - **Questions from:** SSP XVII; DAR Rev 16
 - **Handbook study:** BHB 24-30
+- **Take care:** The five fall within the one year of lesson 144.
 
 #### 146. The river dries, and Armageddon
 
@@ -2077,7 +2127,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V138 The seven plagues (to draw); V139 The Eastern question (found)
 - **Questions from:** SSP XVII; DAR Rev 16
 - **Handbook study:** BHB 128.2-129.7
-- **Take care:** OWNER'S CHOICE (Turkey). The Euphrates is Turkey for Smith and Haskell; taught as their reading. Haskell puts the battle under the sixth plague (BHB 128.6), Smith under the seventh (DAR 653.2).
+- **Take care:** **Turkey has a part in the sixth plague.** The Euphrates is Turkey (DAR 648.2; SSP 284.1; BHB 128.7), taught straight. Its drying up "is equivalent to Turkey’s coming to his end with none to help him" (BHB 128.9): the same end as Daniel 11:45 (lesson 167). The plague is still future, so this is labelled a forecast, with no date. Haskell puts the battle under the sixth plague (BHB 128.6), Smith under the seventh (DAR 653.2).
 
 #### 147. "It is done"
 
@@ -2090,6 +2140,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V140 The last earthquake (found)
 - **Questions from:** SSP XVII; DAR Rev 16; GC 40
 - **Handbook study:** BHB 24-30
+- **Take care:** With this plague the one year of lesson 144 closes.
 
 #### 148. The woman on the scarlet beast
 
@@ -2102,6 +2153,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V141 Two women: chapter 12 and chapter 17 (found); V128 Beasts and women: who is who (to draw)
 - **Questions from:** SSP XVIII; DAR Rev 17
 - **Handbook study:** new study 16
+- **Take care:** Old lines on Rome are quoted as printed, with old words explained. GC 1888 differs at 382.3: see lesson 140.
 
 #### 149. The seven heads
 
@@ -2114,7 +2166,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V128 Beasts and women: who is who (to draw)
 - **Questions from:** SSP XVIII; DAR Rev 17
 - **Handbook study:** new study 16
-- **Take care:** Haskell: papacy the seventh (SSP 296.1-298.2); Smith: the exarch seventh, papacy eighth (DAR 659.3). Neither is settled here. Short lesson; may be the teacher's only.
+- **Take care:** Haskell: papacy the seventh (SSP 296.1-298.2); Smith: the exarch seventh, papacy eighth (DAR 659.3). Both stand on the learner's page in a short lesson; neither is settled here. Old wording is quoted as printed.
 
 #### 150. "Come out of her, my people"
 
@@ -2127,7 +2179,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V142 "Come out of her" (have)
 - **Questions from:** SSP XIX; DAR Rev 18; GC 38
 - **Handbook study:** BHB 111.3-112.7
-- **Take care:** SSP 308.1 on labor unions belongs to its day.
+- **Take care:** SSP 308.1 is about labour unions and trusts, not Catholics, and belongs to its day. Old wording is quoted as printed. "her plagues come in one day" (Revelation 18:8) is the one year of lesson 144.
 
 #### 151. The wedding supper and the white horse
 
@@ -2177,6 +2229,7 @@ What is still future, in the order the chapters give it.
 - **Visuals:** V144 The thousand years (to draw); V5 The long wall line, Babylon to the new earth; grows at every review (to draw)
 - **Questions from:** SSP XVI-XXI; GC 39-42
 - **Handbook study:** new study 37
+- **Take care:** On the line the plagues fill one year, with no date for its start (lesson 144).
 
 ### Part 10. Daniel 10 to 12: the last vision (lessons 155-170)
 
@@ -2205,7 +2258,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V148 Daniel 11, verse by verse (to draw); V43 Alexander's empire and its four parts (found map)
 - **Questions from:** SDP XIII-XIV; DAR 11
 - **Handbook study:** new study 4
-- **Take care:** Teach the chapter by its surest verses: 4, 14, 16, 20-22, 31, 36, 40, 45.
+- **Take care:** Teach the chapter by its surest verses: 4, 14, 16, 20-22, 31, 36, 40, 45. Gloss of years. The empire in four: 302 (SDP 188.1), taught; 308 (DAR1909 131.3); see lesson 41.
 
 #### 157. Kings of the north and south
 
@@ -2244,7 +2297,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V148 Daniel 11, verse by verse (to draw); V44 Rome's provinces (found map)
 - **Questions from:** SDP XV; DAR 11
 - **Handbook study:** new study 5
-- **Take care:** SDP 202.3 has 201.
+- **Take care:** Gloss of years. The child Ptolemy Epiphanes comes to the throne in 201 (Haskell, SDP 202.3); Rome steps in to guard him in 200 (Smith, DAR 231.2), taught. They fit: two steps of one story, a year apart.
 
 #### 160. Taxes, Tiberius and the Prince
 
@@ -2270,7 +2323,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V148 Daniel 11, verse by verse (to draw); V150 Actium (found)
 - **Questions from:** SDP XVI; DAR 11
 - **Handbook study:** new study 6
-- **Take care:** A true difference: DAR 245.1, 249.1 against SDP 222-235. Both come out at verse 31. SDP 215.1 prints Bethel for Bethlehem.
+- **Take care:** A true difference: DAR 245.1, 249.1 against SDP 222-235. Both come out at verse 31. SDP 215.1 prints Bethel for Bethlehem. Both readings stand side by side on the learner's page as an honest difference, and neither is settled here.
 
 #### 162. The daily taken away
 
@@ -2283,7 +2336,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V52 1260, 1290 and 1335 (to draw); V148 Daniel 11, verse by verse (to draw)
 - **Questions from:** SDP XVI; DAR 11
 - **Handbook study:** new study 6
-- **Take care:** 508 has no single event behind it: Smith gathers Clovis, Britain, Vitalian; historians do not date paganism's end there. Say "the pioneers' date".
+- **Take care:** Gloss of years. 508: the pioneers' year, taught. Smith gathers Clovis, Britain and Vitalian around it; reference histories put Clovis's war with the Goths in 507 and Vitalian's revolt in 513, and do not date paganism's end at 508. Say "the pioneers' date". 533 is the letter, 538 the start of the 1260 years (lesson 50).
 
 #### 163. A little help
 
@@ -2296,6 +2349,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V54 The Reformers; the papal bull burned (found); V148 Daniel 11, verse by verse (to draw)
 - **Questions from:** SDP XVII; DAR 11
 - **Handbook study:** new study 6
+- **Take care:** GC 1888 differs on the Waldensian Bible (GC88 65.1; GC 65.2): the wording is in lesson 49.
 
 #### 164. The king who honours no god
 
@@ -2315,13 +2369,13 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **After it the learner can:** tell in five steps how the Turks rose and shrank.
 - **Needs first:** 123
 - **Scripture:** Revelation 9:14-15; Daniel 11:40
-- **Sources:** SDP 246-247.3; DAR 279-281.2; GNT 85-105
+- **Sources:** SDP 246-247.3; DAR 279-281.2; GNT 85-105; Gibbon chs. 64 and 67; the Levant *Correspondence*, Part II, nos. 95 and 116 (research 15)
 - **History:** 1299 to 1840; Crimean War, 1853-1856; war of 1877
 - **Types:** none
 - **Visuals:** V120 The Ottoman Empire growing and shrinking (found map); V139 The Eastern question (found)
 - **Questions from:** SDP XVII
 - **Handbook study:** new study 47
-- **Take care:** The empire ended in 1922 (history file 07), after Smith and Haskell wrote. Say so.
+- **Take care:** 1299, 1449 and 1840 are taught as fact. **Do not repeat:** the ultimatum "put into his hands" on 11 August (DAR 486.2; it was the 16th); Goodell as a witness to that day; 16 May 1453 for the city's fall (it is 29 May); any source for 27 July 1449 (it is a sum). See lesson 123. Gloss of years: 1299, or 1301 (Von Hammer; Gibbons), or 1301 or 1302 (reference histories); the old emperor's death 1449 (Smith), or 1448 (Phrantzes). The empire itself ended in 1922 (research 07), after Smith and Haskell wrote; Turkey stands. Say so. Old wording is quoted as printed.
 
 #### 166. The time of the end
 
@@ -2334,7 +2388,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V139 The Eastern question (found); V148 Daniel 11, verse by verse (to draw)
 - **Questions from:** SDP XVII; DAR 11
 - **Handbook study:** new study 7
-- **Take care:** OWNER'S CHOICE. Smith: Turkey is the north; Haskell speaks wider, of the Moslem power from 1453.
+- **Take care:** **Turkey is the king of the north, taught straight.** Smith: the northern land is "wholly included within the dominions of the sultan of Turkey" (DAR 273.3). Haskell speaks wider, of the Moslem power from 1453. **Rome as the last power is also true:** the king of the north comes to his end (Daniel 11:45), so he is not the last power standing; Rome is (Revelation 13; lessons 133 and 181). For the teacher: James White argued that "the last power mentioned in that chapter is Rome" (PFF4 1067.3).
 
 #### 167. He shall come to his end
 
@@ -2347,7 +2401,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V139 The Eastern question (found); V148 Daniel 11, verse by verse (to draw)
 - **Questions from:** SDP XVII; DAR 11
 - **Handbook study:** new study 7
-- **Take care:** OWNER'S CHOICE. The move to Jerusalem is a forecast. "It may be but a few months" (DAR 292.2) did not come so. Do not set a time.
+- **Take care:** **Turkey is the king of the north, taught straight;** he comes to his end and none helps him, and Rome is the last power (lesson 166). His end is met again in the sixth plague (lesson 146; BHB 128.9). **Forecast, not yet met:** the move to Jerusalem (DAR 281.4; SDP 247.3). "it may be but a few months" (DAR 292.2) did not come so. Do not set a time. For the teacher: Smith wrote when Palestine was "a Turkish province" (DAR 282.1), and it is not one now; James White urged care (PFF4 1066.8); Ellen White names no power (9T 14.2).
 
 #### 168. Michael stands up
 
@@ -2360,7 +2414,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V151 Michael stands up (to paint); V152 Knowledge increased (found)
 - **Questions from:** SDP XVIII; DAR 12
 - **Handbook study:** BHB 127.1-128.1
-- **Take care:** Special resurrection, Daniel 12:2: DAR 298.1-301.1; GC 637.1.
+- **Take care:** Special resurrection, Daniel 12:2: DAR 298.1-301.1; GC 637.1. Michael stands up when the king of the north, Turkey, has come to his end (lesson 167). That is still ahead: a forecast, with no date.
 
 #### 169. 1260, 1290 and 1335
 
@@ -2373,7 +2427,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V52 1260, 1290 and 1335 (to draw)
 - **Questions from:** SDP XVIII; DAR 12
 - **Handbook study:** new study 29
-- **Take care:** 1335 ends in 1843 (spring to spring, DAR 314.3), not in October 1844. SSP says nothing of 1290 or 1335.
+- **Take care:** Gloss of years. The 1335 end in 1843 (spring to spring, DAR 314.3), not in October 1844. 508 is the pioneers' date (lesson 162). SSP says nothing of 1290 or 1335.
 
 #### 170. Review 10: Daniel, whole
 
@@ -2386,6 +2440,7 @@ Kept until now because it needs all four kingdoms, the 1260 years, the Ottomans 
 - **Visuals:** V46 Daniel 2, 7, 8 and 11 side by side (to draw); V148 Daniel 11, verse by verse (to draw); V5 The long wall line, Babylon to the new earth; grows at every review (to draw)
 - **Questions from:** SDP I-XVIII
 - **Handbook study:** BHB 127.1-128.1
+- **Take care:** Gloss of years for the wall: 606 or 607 or 605 (lesson 29); 538 or 539 (lesson 38); 457 or 456 1/2 (lesson 61); 476 or 483 (lesson 45). Turkey is the king of the north, and Rome is the last power (lesson 166).
 
 ### Part 11. Signs, sealing and home (lessons 171-191)
 
@@ -2466,7 +2521,7 @@ The loose ends tied, the last events set in order, and home.
 - **Visuals:** V155 The seal in the forehead (to paint)
 - **Questions from:** CIS 49; SSP VIII; DAR Rev 7
 - **Handbook study:** BHB 86-90
-- **Take care:** EW 14.1 has "the living saints, 144,000 in number", and SSP 141.1 agrees; SSP 252.1 also counts those raised specially. SSP 140.1 (they fill the place of the fallen angels) is Haskell alone.
+- **Take care:** On the learner's page: what the text says, the living saints, and what is not told. Ellen White has "The living saints, 144,000 in number" (EW 14.1); SSP 141.1 and CIS 359.3 agree. **Teacher's note.** Those raised specially are counted with them by Smith (DAR 634.1) and by Haskell in his earlier book (SSP 252.1). Haskell gives the 144,000 the place of the fallen angels (SSP 140.1); Ellen White says it of all the redeemed (7BC 949.2). She counsels against controversy over who they are (1SM 174.3).
 
 #### 177. Sealed for safety
 
@@ -2528,7 +2583,7 @@ The loose ends tied, the last events set in order, and home.
 - **Visuals:** V128 Beasts and women: who is who (to draw)
 - **Questions from:** GC 35-36
 - **Handbook study:** new study 15
-- **Take care:** GC 564.5 has a wrong pope and date; use its note (693.2-694.1). 1888 and 1911 differ at 579.1.
+- **Take care:** Rome is the last power (lesson 166). GC 564.5 has a wrong pope and date; use its note (693.2-694.1). GC 1888, for the teacher: "For about forty years" (GC88 579.1), where 1911 has "Since the middle of the nineteenth century" (GC 579.1).
 
 #### 182. Dura, Haman and the last law
 
@@ -2554,7 +2609,7 @@ The loose ends tied, the last events set in order, and home.
 - **Visuals:** V14 The shut door of the ark (have)
 - **Questions from:** GC 39
 - **Handbook study:** BHB 24-30
-- **Take care:** Speak of trust, not of terror.
+- **Take care:** Speak of trust, not of terror. After the door closes the plagues last one year (lesson 144). Give no date for the closing.
 
 #### 184. Jacob's trouble
 
@@ -2603,7 +2658,7 @@ The loose ends tied, the last events set in order, and home.
 - **Visuals:** V160 The last days in 38 cards (to draw); V144 The thousand years (to draw)
 - **Questions from:** GC 36-42
 - **Handbook study:** new study 37
-- **Take care:** Steps 1 to 13 overlap; from 14 the order is GC's own. Two sittings if needed.
+- **Take care:** Steps 1 to 13 overlap; from 14 the order is GC's own, and the page says it rests on Ellen White's book. The plagues last one year (lesson 144); the card says so, and says that no one is told when it begins. Turkey's end stands at the sixth plague, labelled a forecast (lesson 146). Two sittings if needed.
 
 #### 188. The city that comes down
 
@@ -2641,7 +2696,7 @@ The loose ends tied, the last events set in order, and home.
 - **Visuals:** V5 The long wall line, Babylon to the new earth; grows at every review (to draw); V46 Daniel 2, 7, 8 and 11 side by side (to draw); V121 Churches, seals and trumpets over one scale (to draw)
 - **Questions from:** All sets
 - **Handbook study:** All of the history outlines
-- **Take care:** BRHC89 429's "620" for the fourth trumpet is unconfirmed.
+- **Take care:** BRHC89 429's chart has "395 to 620" for the first four trumpets (BRHC89 428.1); no source was found for 620. Gloss of years for the whole wall: the table in section 6 lists every differing year with who holds it; the wall shows the taught year only. 1299, 1449 and 1840 are taught as fact (lessons 122 and 123).
 
 #### 191. Now you teach it
 
@@ -2663,11 +2718,13 @@ Every lesson is made in four forms from one source page, so they never disagree.
 | Form | Spec | What the repo has | What must be built |
 |---|---|---|---|
 | **Textbook chapter** (`chapter.md`) | 900-1,200 words of prose. Opens with a story; key verses printed in full; one main picture; words explained as met; ends with the one thing to say back, then "Look back" with three review questions. Can be read alone | Lesson files in Markdown; `manna export`; the printed handout in `packages/cli/outputs/decks/what-is-truth/handout/` | A tool that sets many chapters into one printed book with pictures and page numbers. None exists, and no typesetter is installed (research 09) |
-| **Presentation** (`prophecy-<NN>-<slug>/`) | 10-12 slides: title; four verses, each a full-screen painting and then a split slide with the King James text; one or two diagrams on black. No outline and no Ellen White on a slide; those are spoken from the teacher's page | The deck grammar (`decks.md`), `sync_deck.ts`, seven finished decks | The new paintings and diagrams only |
-| **Study guide** (`guide.md`, `key.md`) | Learner's sheet, two pages: verses at hand with glosses, words explained, 12-15 questions, a blank or covered diagram. Teacher's key apart, each answer with its refcode | The `nasa-handbook` one-page sheet pattern; the finished CIS key as a model | A sheet template |
-| **Outline study** (`handbook/`) | Haskell's Bible Handbook form: a plain heading, one opening sentence quoted from Ellen White, then 12-25 lines, each a reference, one short statement, and a Spirit of Prophecy reference where there is one; the last text turned to the hearer | `manna handbook save`; Haskell's own studies in BHB | The 47 below |
+| **Presentation** (`prophecy-<NN>-<slug>/`) | 10-12 slides: title; four verses, each a full-screen painting and then a split slide with the King James text; one or two diagrams on black. Every verse is painted. No outline and no Ellen White on a slide; those are spoken from the teacher's page | The deck grammar (`decks.md`), `sync_deck.ts`, seven finished decks | The verse paintings (section 10) and the diagrams |
+| **Study guide** (`guide.md`, `key.md`) | A numbered map with Ellen White on the page, named as a writer. Learner's sheet, two pages: verses at hand with glosses, words explained, 12-15 questions, a blank or covered diagram. Teacher's key apart, each answer with its refcode | The `nasa-handbook` one-page sheet pattern; the finished CIS key as a model | A sheet template |
+| **Outline study** (`handbook/`) | Haskell's Bible Handbook form: a plain heading, one opening sentence quoted from Ellen White, named as a writer, then 12-25 lines, each a reference, one short statement, and a Spirit of Prophecy reference where there is one; the last text turned to the hearer | `manna handbook save`; Haskell's own studies in BHB | The 47 below |
 
-Each lesson also has a **teacher's page** (`teacher.md`): the aim, the 20-30 minute plan, what to say at each slide, the differences and dates, likely questions with a text for each. And a **sources page** (`sources.md`): every quotation in the list form that `manna check` can read.
+**The slides are separate, supplementary material** (the owner, 27 Dec): a lesson is complete and teachable without its deck. The chapter, guide, key, outline study and teacher's page never refer to a slide or depend on one; each deck stands by itself, with its own title and verses, so it can be shown on other occasions. Decks are made after a part's lessons, not with them.
+
+Each lesson also has a **teacher's page** (`teacher.md`): the aim, the 20-30 minute plan, what to say at each step of the lesson, the differences and dates, likely questions with a text for each. And a **sources page** (`sources.md`): every quotation in the list form that `manna check` can read.
 
 **The checker's blind spot.** `manna check` reads only verses in list form and lines tagged `[SOP ...]` or `[PIONEER ...]`. It does not see quotations in prose or block quotes, so "0 problems" can mean "0 checked" (research 09). Every quotation in a chapter must therefore also stand in `sources.md`, and a small script must prove that the two match word for word. That script is build unit 1.
 
@@ -2727,6 +2784,8 @@ Numbers and subjects follow research 05, section 9.
 
 Haskell's existing studies serve the other lessons; each lesson names its range. One existing heading needs care: BHB 118.5-119.12, on Daniel 7, is mistitled (research 05).
 
+**What the owner's choices ask of these studies.** Study 6 sets Smith and Haskell on Daniel 11:23-30 side by side. Study 7 teaches Turkey as the king of the north, with Rome as the last power, and labels the move to Jerusalem a forecast. Study 8 quotes SSP 93.2 and DAR 401.1 on the Son, explained as in lessons 113 and 114. Study 13 gives 666 as the sum of *Vicarius Filii Dei*, with its sources from research 15; study 15 follows it. Study 16 gives both readings of the seven heads. Studies 32 and 47 teach 1299, 1449 and 1840 as fact, with the sources of research 15. Study 35 keeps to the text and the living saints. Studies 25, 27, 30, 41, 42, 44 and 45 take their years from section 6.
+
 ### Folder layout
 
 ```text
@@ -2748,7 +2807,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 
 ## 9. The questions
 
-**Where they come from.** Daniel: Haskell's 643 items from the 1908 printing. Patmos: his 797 items in the corpus. Sanctuary: the 1,035 new items for CIS, written by research 01's rules and already keyed. The other six books: new, by the same rules.
+**Where they come from.** Daniel: Haskell's 643 items from the 1908 printing. Patmos: his 797 items in the corpus. Sanctuary: the 1,039 new items for CIS, written by research 01's rules and already keyed. The other six books: new, by the same rules.
 
 **The rules in brief.** Work from one paragraph at a time. Turn its sentence round into a question of 4 to 11 words. About three questions to an item, and about one in four a command ("Describe", "Name the four"). Ask "why" only when the text gives the reason. For a type ask the thing, its meaning, its fulfilment. For a prophecy ask the words, the fulfilment, the date. Add nothing from outside the chapter.
 
@@ -2756,7 +2815,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 
 **Damaged places.** Six Patmos questions are damaged in the corpus and must be read from the printed book: chapters IX:22, X:25, X:27, XI:7, XI:15 and XXII:15 (research 01).
 
-**No answers in print.** Haskell printed none: his note leaves the learner to the book (SSP 372.2). The key is ours and stays with the teacher.
+**No answers in print.** Haskell printed none: his note leaves the learner to the book (SSP 372.2). The key is ours, a separate file with answers and refcodes, and stays with the teacher. Haskell's questions stay as printed, old words and all.
 
 ## 10. The visuals
 
@@ -2764,14 +2823,21 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 
 **Making three kinds sit together.** Paintings carry the story. Pioneer plates and charts appear as what they are, old prints, with a caption giving book and year. Diagrams are drawn on black, thin white lines, with the deck's earth tones for colour; the printed copy is black on white. A beast or kingdom keeps one colour in every diagram.
 
-**Counts.** 163 visuals: 19 paintings we have, 70 found plates, charts and old pictures, 9 found maps, 37 diagrams to draw, 28 paintings to make. **The 28 paintings cost money and wait for the owner's word.** So does any further painting for a verse slide: the decks already hold paintings for 247 verses, and those are used first. Until then a lesson uses its plate or diagram.
+**Counts.** The table lists 163 visuals: 19 paintings we have, 70 found plates, charts and old pictures, 9 found maps, 37 diagrams to draw, 28 entries for paintings to make (about 32 pictures: the four horses are four, Jacob is two). **Every verse slide is painted as well,** by the owner's choice: 191 lessons with four verses each make up to 764 pictures, less those reused. The decks already hold paintings for 247 verse references, and those are used first; how many of the 764 they cover is not counted, since the four verses are picked as each lesson is written. A listed painting serves its lesson's verse slide too, so the 32 are not added to the 764 where the scene is the verse. Found plates, maps and diagrams stay in the textbook, the guides and the diagram slides.
+
+**How the paintings are made.** By the image tool through Antigravity, which the owner's Google AI plan includes; nothing is billed. Nothing has been generated yet.
+
+- **The call.** The `image` tool with `antigravity: true`, a prompt, and a `path` ending in `.jpg`. From a shell: `okra image "<prompt>" --antigravity --ref <painting> -o <file>.jpg`. Each call is one `agy` turn; `agy` must be installed and signed in with Google. The route is never a fallback and is always named. (The tool's guide is `mods/image/SKILL.md` in the `mods` repo; the old one in `dotfiles/skills/image` was removed.)
+- **Size.** One JPEG of 1024x1024 a call. A `size` is only a hint. A full-screen slide is 1920x1080, so a square painting is cropped to 1024x576 and enlarged nearly twice; the split slide's 750x903 panel fits inside the square. So the prompt keeps the subject in the middle band, with nothing needed at the top or bottom. The first lesson's slides show whether this is sharp enough before the rest are made.
+- **Limits.** Up to three reference pictures a call, to keep a face or a style. No several-at-once, no edits, no masks, no transparent background. The plan's daily quota was not checked. A refused picture is asked for again in other words; it never moves to a paid route.
+- **Time and eye.** Decision 4's page reckoned one to two minutes a picture, three to six hours for the whole with four at once; not measured on this route. Each picture is looked at for faces, hands and false details before it is used, starting with the first lesson.
 
 **Draw these eight first:** the 2300 years (V68); the floor plan (V22); the feast year (V89); Daniel 2, 7, 8 and 11 side by side (V46); the Daniel 11 strip (V148); seals and trumpets (V109, V115); when each angel's message sounded (V135); the wall line (V5).
 
 **Forms:** T textbook, S slide, G study guide, W wall.
-**Kinds:** have = a painting already in a repo deck; found = a pioneer chart, plate or old picture; map = a found map; draw = a diagram; paint = a new painting, paid.
+**Kinds:** have = a painting already in a repo deck; found = a pioneer chart, plate or old picture; map = a found map; draw = a diagram; paint = a new painting, made through Antigravity on the owner's plan.
 **Sources:** DR = Smith's *Daniel and the Revelation*, illustrated 1897 or 1907 printing; BR = *Bible Readings* (Gutenberg 34520); OD = *Our Day* (Gutenberg 18503); SDP 1908 and SSP 1905 = archive.org scans `storyofdanielpro00hask` and `storyofseerofpat00hask`; CIS = the 1914 scan; Shepherd = *Historical Atlas*, University of Texas map library; "narrative" = the `why-suffering-scripture-narrative` deck.
-**Rights.** Shepherd is offered as public domain. For the two Haskell scans the Library of Congress is "unaware of any copyright restrictions". The CIS scan states no rights and carries the Adventist Research center's foot mark, which is cropped. The 1843 chart, the Holman and Doré pictures, Lisbon, the Leonids, the churches map and the Arch of Titus are on Wikimedia Commons as public domain. The 1850 and 1863 charts are watermarked: ask the Center for Adventist Research, or draw them from the repo's `chart1844` data. *The Way of Life* comes with White Estate terms that allow no changes. Details and links: research 08.
+**Rights.** The course is shared free: "You may copy and share this. Pictures are credited at the back." Every picture has a credit line and must be free to share. The terms for sharing pictures made by the image tool are not yet checked. Shepherd is offered as public domain. For the two Haskell scans the Library of Congress is "unaware of any copyright restrictions". The CIS scan states no rights and carries the Adventist Research center's foot mark, which is cropped. The 1843 chart, the Holman and Doré pictures, Lisbon, the Leonids, the churches map and the Arch of Titus are on Wikimedia Commons as public domain. The 1850 and 1863 charts are watermarked: so they are redrawn from the repo's `chart1844` data, and no letter is needed. *The Way of Life* comes with White Estate terms that allow no changes and speak of sermons and classrooms; it goes in the shared course only if those terms allow it, and lesson 5 has the wall line (V5) if not. Details and links: research 08.
 
 | Id | Lessons | What | Kind | Source, or what to draw or paint | Forms |
 |---|---|---|---|---|---|
@@ -2780,7 +2846,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 | V3 | 3 | The garden and the gate | have | reading-102 s13b (Genesis 1:26-27); the narrative deck's Genesis 3 paintings | T S |
 | V4 | 4 | The Cross and its Shadow | found | CIS 1914 frontispiece | T S |
 | V5 | 5, 13, 30, 43, 56, 73, 124, 143, 154, 170, 190 | The long wall line, Babylon to the new earth; grows at every review | draw | One line, bands for empires, ticks for prophecies; from chart1844 data | T S G W |
-| V6 | 5 | The Way of Life, from Eden to the city | found | James White, 1876, Andrews digital commons; White Estate terms allow no changes | T S |
+| V6 | 5 | The Way of Life, from Eden to the city | found | James White, 1876, Andrews digital commons; White Estate terms allow no changes; used only if they allow free sharing | T S |
 | V7 | 6, 189 | The new earth | have | narrative s117 (Revelation 21:1), reading-105 s56 (21:4) | T S |
 | V8 | 7, 62, 132 | Gabriel brings the message | found | DR 1897 p. 187; CIS cut 193 | T S |
 | V9 | 8 | Jerusalem besieged; the temple lamp carried off | found | BR 310 or OD 068; Arch of Titus, Commons, public domain | T S |
@@ -2821,7 +2887,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 | V44 | 42, 159 | Rome's provinces | map | Shepherd pp. 38-39 | T S |
 | V45 | 44 | The four beasts | found | OD 119-123, one each; SDP p. 102; Doré, Commons, public domain | T S |
 | V46 | 44, 56, 58, 170, 190 | Daniel 2, 7, 8 and 11 side by side | draw | Four columns, one row a kingdom; blank copy | T S G W |
-| V47 | 45 | The ten kingdoms on the map | draw | Traced over Shepherd pp. 50-52, the ten names, three struck through | T S G |
+| V47 | 45 | The ten kingdoms on the map | draw | Traced over Shepherd pp. 50-52, the ten names, three struck through; 351-476 | T S G |
 | V48 | 46, 49, 116 | Prominent martyrs | found | DR 1897 p. 138; BR 268 | T S |
 | V49 | 47 | Paul writing by lamplight | paint | Paul with a scribe; one lamp | T S |
 | V50 | 48, 49 | Marks of the little horn | draw | Table: words of the text, what happened, year | G |
@@ -2889,11 +2955,11 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 | V112 | 117 | The falling stars | found | BR 323; Commons, public domain | T S |
 | V113 | 117, 172 | 1755, 1780, 1833 beside the text | draw | Three ticks under Matthew 24:29, tied to 1798 | G |
 | V114 | 118 | Four angels hold the winds | paint | A still sea, four corners, held storm | T S |
-| V115 | 119, 122 | The seven trumpets | draw | BR 291 redrawn with 1299, 1449, 1840; check its seventh column | T S G |
+| V115 | 119, 122 | The seven trumpets | draw | BR 291 redrawn with 1299, 1449, 1840; taught as fact; check its seventh column | T S G |
 | V116 | 120, 121 | Rome about 395 and the tribes moving | map | Shepherd pp. 42-45 | T S |
 | V117 | 120, 121 | Vandal, Hun, Arab and Turkish horsemen | found | DR 1897 pp. 459, 462, 476, 482 | T S |
 | V118 | 122 | The Arab empire in 750 | map | Shepherd p. 53 | T S |
-| V119 | 123 | 391 years and 15 days | draw | Hour, day, month, year as four steps of a sum | S G |
+| V119 | 123 | 391 years and 15 days | draw | Hour, day, month, year as four steps of a sum, 27 July 1449 to 11 August 1840; taught as fact; 27 July 1449 marked as the sum of 1299 and 150 | S G |
 | V120 | 123, 165 | The Ottoman Empire growing and shrinking | map | Shepherd pp. 89, 93, 124, 164 | T S |
 | V121 | 124, 190 | Churches, seals and trumpets over one scale | draw | Three bands, first century to 1844 | T S G W |
 | V122 | 125 | The angel with the little book | found | SSP 184; DR 1897 p. 488 | T S |
@@ -2912,7 +2978,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 | V135 | 139, 140, 141, 143 | When each message sounded | draw | 1831, 1840, 1844 on one line, from the 1850 chart's order | T S G |
 | V136 | 142 | The harvest of the earth | paint | Ripe field, one figure on a cloud with a sickle | T S |
 | V137 | 144 | Seven angels with the plagues | found | DR 1897 p. 644 | T S |
-| V138 | 144, 145, 146 | The seven plagues | draw | Plague, text, where it falls | G |
+| V138 | 144, 145, 146 | The seven plagues | draw | Plague, text, where it falls; one bar over all seven, "one year", with no date; Turkey at the sixth | G |
 | V139 | 146, 165, 166, 167 | The Eastern question | found | DR 1897 p. 289; Shepherd p. 164 | T S |
 | V140 | 147 | The last earthquake | found | DR 1897 p. 652; BR 360 | T S |
 | V141 | 148 | Two women: chapter 12 and chapter 17 | found | SSP 212 beside SSP 291 | T S G |
@@ -2922,7 +2988,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 | V145 | 152 | Satan on the empty earth | have | reading-102 s30 (Revelation 20:1-3); SSP 328 | T S |
 | V146 | 153 | The last assault on the city | have | reading-105 s50, s51; OD 287 | T S |
 | V147 | 155 | The man above the river | paint | Great river, Daniel fallen, a figure of light | T S |
-| V148 | 156, 157, 158, 159, 160, 161, 162, 163, 164, 166, 167, 170 | Daniel 11, verse by verse | draw | Strip: verse, king, power, date; three colours for history, two readings, not yet; none was found | T S G W |
+| V148 | 156, 157, 158, 159, 160, 161, 162, 163, 164, 166, 167, 170 | Daniel 11, verse by verse | draw | Strip: verse, king, power, date; three colours for history, two readings (verses 23-30), not yet (the move in verse 45); Turkey named as the king of the north at verses 40-45; none was found | T S G W |
 | V149 | 157, 158 | North and south of the Holy Land | draw | Syria above, Egypt below, arrows by verse; over Shepherd pp. 18-19 | T S G |
 | V150 | 161 | Actium | found | DR 1897 p. 247 | T S |
 | V151 | 168 | Michael stands up | paint | Christ lays aside the priest's robe | T S |
@@ -2934,7 +3000,7 @@ packages/cli/outputs/decks/prophecy-<NNN>-<slug>/   the decks
 | V157 | 179 | Builders on the wall | paint | Nehemiah's men, trowel and sword | T S |
 | V158 | 180 | "Lazarus, come forth" | have | reading-105 s32; reading-111 s21 | T S |
 | V159 | 182 | Haman's decree | found | SDP 1908 p. 198 | T S |
-| V160 | 185, 187 | The last days in 38 cards | draw | Cards from the 38-step chain, GC refcode on each back | S G W |
+| V160 | 185, 187 | The last days in 38 cards | draw | Cards from the 38-step chain, GC refcode on each back; the plagues card says "one year" | S G W |
 | V161 | 186 | The coming of Jesus | have | reading-105 s34, s37, s39; narrative s76 (Acts 1:9-11) | T S |
 | V162 | 188 | The holy city | found | SSP frontispiece; DR 1897 p. 706; BR 779; OD 358 | T S |
 | V163 | 191 | The path from 0 to 100 | draw | The six steps of this course on one page | T S G W |
@@ -2947,8 +3013,8 @@ Riskiest first. Each unit has one Done line and one check.
 |---|---|---|---|---|
 | 1 | Two scripts: one proves every quotation in a chapter, guide or deck stands word for word in `sources.md` and in the corpus; one proves the lesson order, the visual ids and the counts | A planted wrong word and a planted wrong order are both caught | Run each on a good and a bad sample | 2, 3 |
 | 2 | Finish the Daniel questions from the 1908 scan; read the six damaged Patmos items from the print | 643 items in 18 chapters, each proofread against its page image | Count by chapter; list of doubtful words is empty | 1, 3 |
-| 3 | The owner answers the first four questions in `owner-decisions.md` | Answers written in that file | Read it | 1, 2 |
-| 4 | **One lesson in every form:** lesson 33, "Gold, silver, brass, iron": chapter, deck, guide and key, outline study, teacher's page, one printed page | The owner has judged it | `manna check` and the unit 1 script both pass, with a count of quotations checked above zero | after 1, 3 |
+| 3 | The owner's answers. **Done 27 December 2026:** all 21 are answered and applied | Recorded in `owner-decisions.md`; lessons changed are in `answers-applied.md` | Read them | 1, 2 |
+| 4 | **One lesson in every form:** lesson 33, "Gold, silver, brass, iron": chapter, deck with its four verses painted, guide and key, outline study, teacher's page, one printed page | The owner has judged it, the paintings' sharpness on a full screen included | `manna check` and the unit 1 script both pass, with a count of quotations checked above zero | after 1, 3 |
 | 5 | The print tool: many chapters, pictures, page numbers, one PDF | Lessons 32-34 come out as one booklet | Open it; page count and pictures match the list | after 4 |
 | 6 | The eight first diagrams, print and slide copies | Every date in them stands in section 6 | A script compares labels with the date table | 5, 7 |
 | 7 | Guides for SDP, SSP and CIS: questions exist, so add verses, glosses, words, pictures and keys | 92 chapters complete | Every question has a key line with a refcode that exists; quotations pass | 6, 8, 9 |
@@ -2956,7 +3022,7 @@ Riskiest first. Each unit has one Done line and one check.
 | 9 | The 101 core chapters of PP, PK, DA, AA and GC: five workers, one a book | 101 chapters, about 5,395 questions | As unit 7 | 7, 8 |
 | 10 | The 47 new outline studies | 47 files in Haskell's form, 12-25 lines each | `manna check` passes; count is 47 | 7, 8, 9 |
 | 11 | Lessons, one part at a time, Parts 1 to 11 | Every lesson has its six files | Quotations pass; order script passes; no word used before `words.md` explains it | parts can be written side by side once Part 1's word list is fixed; decks beside |
-| 12 | Decks for each part, with found and reused art; new paintings only if the owner says yes | 191 decks open | Every slide's verse passes; every image has a rights line | 11 |
+| 12 | Decks for each part, every verse slide painted: reused paintings first, the rest made through Antigravity (section 10) | 191 decks open; no verse slide lacks a painting | Every slide's verse passes; every image has a rights line; each new painting was looked at | 11 |
 | 13 | Supporting, then background chapters of the five books | the other 219 chapters | As unit 7 | 11, 12 |
 | 14 | A trial: one person who knows nothing goes through Part 1, and one part at each later stage | Every place he stuck is mended | His answers to the review questions | after each part |
 
@@ -2966,26 +3032,32 @@ Riskiest first. Each unit has one Done line and one check.
 |---|---|
 | Lessons | 191, in 11 parts |
 | Study guides | 9 books, 446 chapters |
-| Questions in the guides | about 20,703, of which about 13,078 are still to write |
+| Questions in the guides | about 20,741, of which about 13,078 are still to write |
 | Questions on lesson sheets | about 2,674 (12-15 each, mostly drawn from the guides) |
 | Outline studies | 47 new, plus Haskell's own |
-| Visuals | 163: 98 in hand or found, 37 to draw, 28 to paint |
+| Visuals | 163: 98 in hand or found, 37 to draw, 28 to paint (about 32 pictures) |
+| Verse paintings | up to 764 (191 lessons, 4 each), less those reused; paintings for 247 verse references are in hand |
 | Decks | 191, of 10-12 slides |
 
 **What one lesson costs to make.** About 3,000 words over its files, or 6,000 to 7,000 tokens: under a minute of an agent's writing. All 191 come to about 1.2 to 1.3 million tokens, some two and a half hours of writing if done one after another, and less with several agents. The new guide chapters come to a like amount. This leaves out reading the sources, checking quotations, drawing, printing and the owner's review, which have not been measured.
 
-**Paid cost.** Only the paintings. The 28 listed here are the whole of the list; painting every verse slide new would be up to 764 pictures, less those reused. No price is given because none was checked.
+**Paid cost.** None planned. The paintings go through Antigravity on the owner's Google AI plan, which includes them; what they use is the plan's quota, which was not checked. The dear part is the looking: up to 764 pictures, each judged by eye.
 
 ## 13. Not yet confirmed
 
 No lesson may use one of these as fact until it is settled.
 
-- Which event stands behind 508; what happened on 27 July 1449; what 11 August 1840 meant in law. These are taught as the pioneers' dates.
-- Smith's unchecked claims: the French vote of 1797, "seven thousand titles", "fifty million martyrs", the popes' use of *Vicarius Filii Dei*.
-- "620" for the fourth trumpet in BRHC89 429.
-- The number of years between Isaiah's words on Cyrus and Cyrus himself: SDP 27.1 and PK 551.1 differ.
+- Which single event stands behind 508. It is taught as the pioneers' date.
+- Smith's unchecked claims: the French vote of 1797, "seven thousand titles", "fifty million martyrs".
+- "620" for the fourth trumpet in BRHC89 428.1.
 - The chart at CIS 115 and the heading for the Book of Remembrance in CIS chapter 31 are broken or missing in the corpus; copy them from the scan.
 - The seventh column of the trumpets chart, BR 291.
 - Maps chosen for Assyria and Babylon were not checked against the lesson's dates.
 - The SDP and SSP question totals (about 2,090 and 2,740) are estimates; the item counts are exact counts by the research.
 - The reading of the feast year as one whole prophecy, and the feast of Trumpets as the Advent message, rest on Haskell alone (CIS 72.1, 204.3).
+- The image route's daily quota, how sharp its square pictures are on a full screen, and the terms for sharing them.
+
+**Taught as fact, and what stands behind it** (research 15).
+
+- **27 July 1299, 1449 and 11 August 1840** (lessons 122, 123, 124, 165, 190; V115, V119; studies 32, 47). Confirmed: Gibbon ch. 64 for the first; Mignot, Gibbon ch. 67 and Phrantzes for Constantine's asking leave; the British Levant *Correspondence*, Part II, nos. 95 and 116, for the third. Not confirmed, and not to be repeated: that the ultimatum was "put into his hands" on the 11th (DAR 486.2); Goodell as a witness to that day; 16 May 1453; any source for 27 July 1449, which is a sum.
+- ***Vicarius Filii Dei*, 666** (lessons 133, 138; studies 13, 15). Confirmed: the words, said of Peter, in the Vatican Library's Ott. lat. 93, leaf 35 recto, and in Gratian, Distinction 96, canon 14. Only claimed: that they stand on a papal tiara. Not found: that they are the popes' usual official title.

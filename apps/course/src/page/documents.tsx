@@ -78,7 +78,7 @@ const Document = (props: {
   );
 };
 
-/** The fourteen research files, each with the first thing it found. */
+/** The research files, each with the first thing it found. */
 export const ResearchPage = () => (
   <>
     <h1>Research</h1>
