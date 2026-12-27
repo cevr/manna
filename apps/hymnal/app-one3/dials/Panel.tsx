@@ -46,28 +46,6 @@ export const panelLook = {
   boxShadow: '0 6px 10px rgb(from var(--shadow) r g b / 14%)',
 } as const;
 
-/**
- * The popover's edge as a fill one point wide round the panel rather than
- * a border: on One 3 iOS a border stays drawn whole while an ancestor's
- * motion fades the box, and the panel fades out over its close.
- */
-const ringLook = {
-  padding: 1,
-  borderRadius: panelLook.borderRadius,
-  backgroundColor: panelLook.borderColor,
-  boxShadow: panelLook.boxShadow,
-} as const;
-
-/** The panel inside its ring: `panelLook` with no border or shadow of its own. */
-const ringedLook = {
-  display: panelLook.display,
-  flexDirection: panelLook.flexDirection,
-  padding: panelLook.padding,
-  gap: panelLook.gap,
-  borderRadius: panelLook.borderRadius - 1,
-  backgroundColor: panelLook.backgroundColor,
-} as const;
-
 /** The panel as a surface: its rows stand on it with no fill of their own. */
 export function DialPanel({
   testID,
@@ -147,10 +125,8 @@ export function DialPopover({
         pointerEvents: pick(open, 'auto', 'none'),
       }}
     >
-      <div style={ringLook}>
-        <div style={ringedLook}>
-          <Staggered value={!reduced}>{pick(open, children, last.current)}</Staggered>
-        </div>
+      <div style={panelLook}>
+        <Staggered value={!reduced}>{pick(open, children, last.current)}</Staggered>
       </div>
     </div>
   );
