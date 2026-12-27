@@ -18,7 +18,7 @@
  * and leaves that simulator shut down at its default text size and light
  * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
- * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`) runs only those
+ * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`, `cues`) runs only those
  * checks.
  */
 
@@ -57,6 +57,7 @@ import { rowPressChecks } from './ios-steps/one3-hy-row-press';
 import { settingsChecks } from './ios-steps/one3-hy-settings';
 import { switchChecks } from './ios-steps/one3-hy-switch';
 import { tunerChecks } from './ios-steps/one3-hy-native';
+import { cuesChecks } from './ios-steps/one3-cues';
 
 const simulator = Bun.env['IOS_PILOT_SIMULATOR'] ?? 'verify-hymnal-one3';
 const steps = Bun.env['IOS_PILOT_STEPS']?.split(',');
@@ -388,6 +389,7 @@ try {
     ['offline', () => offlineChecks(d)],
     ['chord-rows', () => chordRowsChecks(d)],
     ['switch', () => switchChecks(d)],
+    ['cues', () => cuesChecks(d)],
   ];
   for (const [name, step] of after)
     if (runs(name)) {
