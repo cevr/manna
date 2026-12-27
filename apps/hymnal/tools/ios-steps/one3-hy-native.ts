@@ -82,10 +82,11 @@ const centre = (r: Rect) => [Math.round(r.x + r.width / 2), Math.round(r.y + r.h
 
 const kit = (d: IosDrive) => {
   const { udid, drive } = d;
+  /** Every node on the screen. Under a system prompt the driver reads through XCTest, which prints a node's keys in no fixed order. */
   const all = async (): Promise<Node[]> =>
     (await drive(['snapshot', '--raw', '--force-full']))
       .split('\n')
-      .filter((l) => l.startsWith('{"index"'))
+      .filter((l) => l.startsWith('{"'))
       .map((l) => JSON.parse(l));
   const find = (ns: Node[], label: string, type?: string) =>
     ns.find((n) => n.label === label && (type === undefined || n.type === type));
@@ -587,6 +588,31 @@ async function needleFilm(d: IosDrive, k: Kit) {
   );
 }
 
+/** The system's notice pulled a little way and let go: the app is not active for a moment, the gauge still in view, and the needle goes from 40 cents flat to centre in v2's 120 ms. */
+async function restFilm(d: IosDrive, k: Kit) {
+  await k.fed([`A2:-40 ${ON}`]);
+  const { ok, seen } = await everyTake(async (n) => {
+    const hint = await k.until('Tighten', 8000);
+    if (!hint?.rect) return { frames: 1, ok: false, seen: 'no hint under the gauge' };
+    const from = (await k.noted()).length;
+    const pull = () => d.drive(['swipe', '100', '2', '100', '60']);
+    const frames = await filmOf(d.udid, `tuner-rest-${n}`, gaugeOver(hint.rect), pull, 2500);
+    const away = (await k.noted()).slice(from).some((note) => note.what === 'stop reason=away');
+    const turns = turnsOf(frames.map(needleAt));
+    const rests = turns.filter((t) => t.from <= -38 && Math.abs(t.to) <= 1).map((t) => t.ms);
+    return {
+      frames: frames.length,
+      ok: away && rests.length >= 1 && rests.every((ms) => ms >= 5.5 * MS && ms <= 9.5 * MS),
+      seen: `${frames.length} frames, stopped as away=${away}, to rest in ${rests.map((ms) => ms.toFixed(0)).join(', ')} ms; ${turns.map((t) => `${t.from}°→${t.to}° ${t.ms.toFixed(0)}`).join(', ')}`,
+    };
+  });
+  d.report(
+    "tuner: the needle goes to rest in v2's 120 ms as the listening stops, filmed",
+    ok,
+    seen,
+  );
+}
+
 /** How wide the accent stands in a frame of a string's circle, in points. */
 const accentWidth = (frame: Bitmap, part: Rect) => {
   const accent = hex(theme.light.accent);
@@ -659,6 +685,7 @@ export async function tunerChecks(d: IosDrive) {
   await away(d, k);
   await ended(d, k);
   await needleFilm(d, k);
+  await restFilm(d, k);
   await circleFilm(d, k);
   await pausesHymn(d, k);
   await d.drive(['close']);
