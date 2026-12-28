@@ -56,7 +56,7 @@ const starters = new Map<string, Starter>(
         'xcrun simctl io * screenshot *',
         'sips -s format bmp * --out *',
         'sips -c * * --cropOffset * * * --out *',
-        'ffmpeg -loglevel error -y -i * -vf * *',
+        'ffmpeg -loglevel error -y -fflags +igndts -i * -vf * *',
       ],
     },
     'ios-store.ts': {
