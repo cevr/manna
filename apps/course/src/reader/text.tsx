@@ -1,51 +1,101 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
 import { type JSX, Match, Show, Switch } from '@solidjs/web';
-import { createEffect, For } from 'solid-js';
+import { createEffect, For, onCleanup } from 'solid-js';
 
 import type { Block, Opens, Run, Target, Tie } from '../content/schema.ts';
 import { GreatImage } from './great-image.tsx';
 import { Link } from './go.ts';
-import { Row, Runs } from './row.tsx';
+import { moveToShow, placed } from './margin.ts';
+import { OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
 import { hrefOf } from './url.ts';
 import { Option } from 'effect';
 
 const WIDE = '(min-width: 64rem)';
-/** The least room between two things in the margin, in pixels. */
-const APART = 24;
+/** What stands beside the text: what a row keeps there, and what its links open. */
+const things = (article: HTMLElement) =>
+  [...article.querySelectorAll<HTMLElement>('.margin, .opened')].filter(
+    (thing) =>
+      thing.offsetHeight > 0 && !thing.parentElement?.closest('.margin, .opened, .under-row'),
+  );
 
-/** On a wide screen, sets each margin level with its line and never on top of the one above it. */
-const placeMargins = (article: HTMLElement) => {
-  const isWide = window.matchMedia(WIDE).matches;
-  let end = 0;
-  for (const row of article.querySelectorAll<HTMLElement>('.row')) {
-    const margin = row.querySelector<HTMLElement>('.margin');
-    if (margin === null) continue;
-    margin.style.top = '';
-    if (!isWide || margin.offsetHeight === 0) continue;
-    const top = Math.max(row.offsetTop, end);
-    margin.style.top = `${String(top - row.offsetTop)}px`;
-    end = top + margin.offsetHeight + APART;
+const topOf = (element: Element) => element.getClientRects()[0]?.top ?? 0;
+
+/** The top of the line a thing stands beside: the link that opened it, or the row it is kept by. */
+const lineOf = (thing: HTMLElement) =>
+  topOf(document.querySelector(`[aria-controls="${thing.id}"]`) ?? thing.parentElement ?? thing);
+
+/** The thing the reader has in hand, and how far under its line it stands. */
+interface InHand {
+  readonly thing: HTMLElement;
+  readonly under: number;
+}
+
+/**
+ * On a wide screen, sets each thing level with its line and never on top of another, the one in
+ * hand staying where it is. It answers what is in hand: what has the focus, or what had it last.
+ */
+const placeMargins = (article: HTMLElement, last: InHand | undefined): InHand | undefined => {
+  if (!window.matchMedia(WIDE).matches) {
+    for (const thing of article.querySelectorAll<HTMLElement>('.margin, .opened'))
+      thing.style.top = '';
+    article.style.minHeight = '';
+    return undefined;
   }
-  article.style.minHeight = isWide && end > 0 ? `${String(end)}px` : '';
+  const from = topOf(article);
+  const all = things(article)
+    .map((thing) => ({ thing, level: lineOf(thing) - from, height: thing.offsetHeight }))
+    .toSorted((a, b) => a.level - b.level);
+  const focused = all.find(({ thing }) => thing.contains(document.activeElement));
+  const inHand =
+    focused === undefined || focused.thing === last?.thing
+      ? last
+      : { thing: focused.thing, under: topOf(focused.thing) - from - focused.level };
+  const at = all.findIndex(({ thing }) => thing === inHand?.thing);
+  const held = at < 0 ? undefined : { at, top: (all[at]?.level ?? 0) + (inHand?.under ?? 0) };
+  const tops = placed(all, Option.fromUndefinedOr(held));
+  let end = 0;
+  all.forEach(({ thing, height }, each) => {
+    const top = tops[each] ?? 0;
+    const within = topOf(thing.offsetParent ?? article) - from;
+    thing.style.top = `${String(top - within)}px`;
+    end = Math.max(end, top + height);
+  });
+  article.style.minHeight = `${String(end)}px`;
+  return at < 0 ? undefined : inHand;
 };
 
 /** A page's one column of text, with the margin beside it kept in order as anything opens or closes. */
 export const Article = (props: { readonly class?: string; readonly children: JSX.Element }) => {
   let article: HTMLElement | undefined;
+  let inHand: InHand | undefined;
+  const place = () => {
+    if (article !== undefined) inHand = placeMargins(article, inHand);
+  };
+  const observer = new ResizeObserver(place);
+  onCleanup(() => observer.disconnect());
+  const show: ShowOpened = (link, box) => {
+    observer.observe(box);
+    const isNested = box.parentElement?.closest('.margin, .opened, .under-row');
+    if (!isNested) inHand = { thing: box, under: 0 };
+    place();
+    const by = moveToShow(
+      { top: topOf(link) },
+      box.getBoundingClientRect(),
+      document.documentElement.clientHeight,
+    );
+    if (by > 0) window.scrollBy({ top: by });
+  };
   createEffect(
     () => props.class,
     () => {
       if (article === undefined) return;
-      const own = article;
-      const observer = new ResizeObserver(() => placeMargins(own));
       observer.observe(document.body);
-      for (const margin of own.querySelectorAll('.margin')) observer.observe(margin);
-      return () => observer.disconnect();
+      for (const margin of article.querySelectorAll('.margin')) observer.observe(margin);
     },
   );
   return (
     <article class={`page text ${props.class ?? ''}`} ref={(element) => (article = element)}>
-      {props.children}
+      <Showing value={show}>{props.children}</Showing>
     </article>
   );
 };
@@ -127,151 +177,168 @@ export const Piece = (props: {
     return isBlock(block, tag) ? block : undefined;
   };
   return (
-    <Switch>
-      <Match when={as('Heading')}>{(block) => <h2 id={block().id}>{block().text}</h2>}</Match>
-      <Match when={as('Words')}>
-        {(block) => (
-          <Row
-            opens={props.opens}
-            beside={
-              <>
-                <Gloss gloss={block().gloss} />
-                {props.beside}
-              </>
-            }
-          >
-            <p
-              id={block().id === '' ? undefined : block().id}
-              class={{ lead: props.lead === true, poem: block().poem === true }}
+    <OpensOf value={props.opens}>
+      <Switch>
+        <Match when={as('Heading')}>{(block) => <h2 id={block().id}>{block().text}</h2>}</Match>
+        <Match when={as('Words')}>
+          {(block) => (
+            <Row
+              beside={
+                <>
+                  <Gloss gloss={block().gloss} />
+                  {props.beside}
+                </>
+              }
             >
-              <Show
-                when={block().poem === true}
-                fallback={<Runs runs={block().runs} lit={props.lit} />}
+              <p
+                id={block().id === '' ? undefined : block().id}
+                class={{ lead: props.lead === true, poem: block().poem === true }}
               >
-                <For each={linesOf(block().runs)}>
-                  {(line) => (
-                    <span class="line">
-                      <Runs runs={line} lit={props.lit} />
-                    </span>
+                <Show
+                  when={block().poem === true}
+                  fallback={<Runs runs={block().runs} lit={props.lit} />}
+                >
+                  <For each={linesOf(block().runs)}>
+                    {(line) => (
+                      <span class="line">
+                        <Runs runs={line} lit={props.lit} />
+                      </span>
+                    )}
+                  </For>
+                </Show>
+                <Code text={block().ref} cites={block().cites} />
+              </p>
+            </Row>
+          )}
+        </Match>
+        <Match when={as('Quote')}>
+          {(block) => (
+            <Row beside={<Gloss gloss={block().gloss} />}>
+              <blockquote class="verse">
+                <p>
+                  <Runs runs={block().runs} />
+                </p>
+                <footer>{block().ref}</footer>
+              </blockquote>
+            </Row>
+          )}
+        </Match>
+        <Match when={as('Table')}>
+          {(block) => (
+            <Row beside={props.beside}>
+              <div class="tablewrap" id={block().id === '' ? undefined : block().id}>
+                <table>
+                  <Show when={block().head.length > 0}>
+                    <thead>
+                      <tr>
+                        <For each={block().head}>{(cell) => <th scope="col">{cell}</th>}</For>
+                      </tr>
+                    </thead>
+                  </Show>
+                  <tbody>
+                    <For each={block().rows}>
+                      {(row) => (
+                        <Roomed>
+                          {(hold) => (
+                            <>
+                              <tr>
+                                <For each={row}>
+                                  {(cell, at) => (
+                                    <Show
+                                      when={at() === 0 && block().ref === ''}
+                                      fallback={
+                                        <td>
+                                          <Runs runs={cell} lit={props.lit} />
+                                        </td>
+                                      }
+                                    >
+                                      <th scope="row">
+                                        <Runs runs={cell} />
+                                      </th>
+                                    </Show>
+                                  )}
+                                </For>
+                              </tr>
+                              <tr class="room">
+                                <td colspan={row.length} ref={hold} />
+                              </tr>
+                            </>
+                          )}
+                        </Roomed>
+                      )}
+                    </For>
+                  </tbody>
+                </table>
+                <Code text={block().ref} />
+              </div>
+            </Row>
+          )}
+        </Match>
+        <Match when={as('Numbered')}>
+          {(block) => (
+            <ol class="look">
+              <For each={block().items}>
+                {(item) => (
+                  <li>
+                    <Runs runs={item} />
+                  </li>
+                )}
+              </For>
+            </ol>
+          )}
+        </Match>
+        <Match when={as('Named')}>
+          {(block) => (
+            <div class="under-row">
+              <dl class="near">
+                <For each={block().rows}>
+                  {(row) => (
+                    <div>
+                      <dt>{row.name}</dt>
+                      <dd>
+                        <Runs runs={row.runs} />
+                      </dd>
+                    </div>
                   )}
                 </For>
-              </Show>
-              <Code text={block().ref} cites={block().cites} />
-            </p>
-          </Row>
-        )}
-      </Match>
-      <Match when={as('Quote')}>
-        {(block) => (
-          <Row opens={props.opens} beside={<Gloss gloss={block().gloss} />}>
-            <blockquote class="verse">
+              </dl>
+            </div>
+          )}
+        </Match>
+        <Match when={as('SayBack')}>
+          {(block) => (
+            <aside class="say">
+              <h2>Say it back</h2>
               <p>
                 <Runs runs={block().runs} />
               </p>
-              <footer>{block().ref}</footer>
-            </blockquote>
-          </Row>
-        )}
-      </Match>
-      <Match when={as('Table')}>
-        {(block) => (
-          <Row opens={props.opens} beside={props.beside}>
-            <div class="tablewrap" id={block().id === '' ? undefined : block().id}>
-              <table>
-                <Show when={block().head.length > 0}>
-                  <thead>
-                    <tr>
-                      <For each={block().head}>{(cell) => <th scope="col">{cell}</th>}</For>
-                    </tr>
-                  </thead>
-                </Show>
-                <tbody>
-                  <For each={block().rows}>
-                    {(row) => (
-                      <tr>
-                        <For each={row}>
-                          {(cell, at) => (
-                            <Show
-                              when={at() === 0 && block().ref === ''}
-                              fallback={
-                                <td>
-                                  <Runs runs={cell} lit={props.lit} />
-                                </td>
-                              }
-                            >
-                              <th scope="row">
-                                <Runs runs={cell} />
-                              </th>
-                            </Show>
-                          )}
-                        </For>
-                      </tr>
-                    )}
-                  </For>
-                </tbody>
-              </table>
-              <Code text={block().ref} />
-            </div>
-          </Row>
-        )}
-      </Match>
-      <Match when={as('Numbered')}>
-        {(block) => (
-          <ol class="look">
-            <For each={block().items}>
-              {(item) => (
-                <li>
-                  <Runs runs={item} />
-                </li>
-              )}
-            </For>
-          </ol>
-        )}
-      </Match>
-      <Match when={as('Named')}>
-        {(block) => (
-          <Row opens={props.opens} under>
-            <dl class="near">
-              <For each={block().rows}>
-                {(row) => (
-                  <div>
-                    <dt>{row.name}</dt>
-                    <dd>
-                      <Runs runs={row.runs} />
-                    </dd>
-                  </div>
+            </aside>
+          )}
+        </Match>
+        <Match when={as('Picture')}>
+          {(block) => (
+            <figure>
+              <img src={block().address} alt="" />
+              <figcaption>{block().caption}</figcaption>
+            </figure>
+          )}
+        </Match>
+        <Match when={as('GreatImage')}>
+          {(block) => (
+            <Row>
+              <Roomed>
+                {(hold) => (
+                  <>
+                    <GreatImage drawing={block()} />
+                    <div ref={hold} />
+                  </>
                 )}
-              </For>
-            </dl>
-          </Row>
-        )}
-      </Match>
-      <Match when={as('SayBack')}>
-        {(block) => (
-          <aside class="say">
-            <h2>Say it back</h2>
-            <p>
-              <Runs runs={block().runs} />
-            </p>
-          </aside>
-        )}
-      </Match>
-      <Match when={as('Picture')}>
-        {(block) => (
-          <figure>
-            <img src={block().address} alt="" />
-            <figcaption>{block().caption}</figcaption>
-          </figure>
-        )}
-      </Match>
-      <Match when={as('GreatImage')}>
-        {(block) => (
-          <Row opens={props.opens}>
-            <GreatImage drawing={block()} />
-          </Row>
-        )}
-      </Match>
-    </Switch>
+              </Roomed>
+            </Row>
+          )}
+        </Match>
+      </Switch>
+    </OpensOf>
   );
 };
 

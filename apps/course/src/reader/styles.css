@@ -371,6 +371,49 @@ section > h2 {
     margin: 0.2rem 0 0;
   }
 }
+/* A float too wide for the rest of its line stands under that line, and the words of the line stay whole. */
+.opened {
+  float: left;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  text-indent: 0;
+  white-space: normal;
+  color: var(--ink);
+}
+.text :has(> .opened, > span > .opened):not(td) {
+  display: flow-root;
+}
+.text span:has(> .opened):not(.line) {
+  display: inline;
+}
+@media (max-width: 63.99rem) {
+  /* A box that opens in a paragraph ends `pretty`, and its lines would be set anew under the reader. */
+  .text p {
+    text-wrap: wrap;
+  }
+}
+.room:not(:has(.opened)) {
+  display: none;
+}
+.room > td {
+  border: 0;
+  padding: 0;
+}
+@media (min-width: 64rem) {
+  .opened {
+    position: absolute;
+    left: calc(var(--col) + var(--gap));
+    width: var(--side);
+  }
+  :is(.margin, .opened, .under-row) .opened {
+    position: static;
+    width: 100%;
+  }
+}
 .verse {
   margin: 0 0 1.15rem;
   padding: 0.35rem 0 0.35rem 1.75rem;
@@ -438,7 +481,6 @@ section > h2 {
 .fn .ref {
   font-size: var(--t-s);
   color: var(--soft);
-  white-space: nowrap;
 }
 .pg {
   font-size: 0.75rem;
@@ -451,7 +493,12 @@ section > h2 {
 .opened {
   border-top: 2px solid var(--green);
   padding: 0.7rem 0 0.4rem;
-  margin-bottom: 1rem;
+  margin: 0.35rem 0 1rem;
+}
+@media (min-width: 64rem) {
+  .opened {
+    margin-top: 0.2rem;
+  }
 }
 .opened p {
   margin: 0 0 0.5rem;

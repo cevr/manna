@@ -60,6 +60,32 @@ describe('a paragraph of the corpus', () => {
     });
   });
 
+  test('keeps the italics of a reference that stands within them', () => {
+    const { block } = blockOf(
+      paragraph([
+        {
+          _tag: 'Emphasis',
+          children: [
+            text('Notes on '),
+            {
+              _tag: 'ScriptureRef',
+              title: 'Daniel 7',
+              dataLink: '',
+              children: [text('Daniel 7')],
+            },
+          ],
+        },
+      ]),
+      { cite: () => Option.some('daniel-7'), page: 0 },
+    );
+    expect(block).toMatchObject({
+      runs: [
+        { text: 'Notes on ', stress: 'em' },
+        { text: 'Daniel 7', stress: 'em', link: { kind: 'verse', id: 'daniel-7' } },
+      ],
+    });
+  });
+
   test('keeps a numbered note in the line and opens any other from its mark', () => {
     const { block } = read([
       text('A word'),

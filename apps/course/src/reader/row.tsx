@@ -1,5 +1,5 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
-import { type JSX, Match, Show, Switch } from '@solidjs/web';
+import { type JSX, Match, Portal, Show, Switch } from '@solidjs/web';
 import { Option } from 'effect';
 import {
   createContext,
@@ -17,80 +17,130 @@ import { Link } from './go.ts';
 import { hrefOf, to } from './url.ts';
 
 /** What a line opens beside it: what a link leads to, or a note the book prints. */
-type Opening = Target | { readonly kind: 'aside'; readonly id: string; readonly aside: Aside };
+type Opening = Target | { readonly kind: 'aside'; readonly aside: Aside };
 
-/** What the links and marks of one line do: open what they stand for beside the line, and close it again. */
-interface Opener {
-  readonly idOf: (opening: Opening) => string | undefined;
-  readonly toggle: (opening: Opening, from: HTMLElement) => void;
-}
+/** What the links of a text open, by what they lead to. */
+export const OpensOf = createContext<Opens>({ verses: {}, notes: {} });
 
-const Line = createContext<Opener>({ idOf: () => undefined, toggle: () => undefined });
+/** Shows what a link has just opened: sets it in its place beside the text, and brings it in sight. */
+export type ShowOpened = (link: HTMLElement, box: HTMLElement) => void;
+export const Showing = createContext<ShowOpened>(() => undefined);
+
+/** Where the links of a table or a drawing open, for a box has no room among their words. */
+const Room = createContext<() => HTMLElement | undefined>(() => undefined);
+
+/**
+ * A link or a mark with what it opens. The box is written after the line that is pressed: on a
+ * narrow screen it stands under that line, on a wide one beside it.
+ */
+const Openable = (props: {
+  readonly opening: Opening;
+  readonly children: (link: {
+    readonly id: string | undefined;
+    readonly toggle: (link: HTMLElement) => void;
+  }) => JSX.Element;
+}) => {
+  const own = createUniqueId();
+  const room = useContext(Room);
+  const [from, setFrom] = createSignal<HTMLElement | undefined>(undefined);
+  const close = () => {
+    const link = untrack(from);
+    setFrom(undefined);
+    link?.focus();
+  };
+  const box = (link: () => HTMLElement) => (
+    <Opened id={own} from={link()} opening={props.opening} close={close} />
+  );
+  return (
+    <>
+      {props.children({
+        get id() {
+          return from() === undefined ? undefined : own;
+        },
+        toggle: (link) => {
+          if (untrack(from) === undefined) setFrom(link);
+          else close();
+        },
+      })}
+      <Show when={from()}>
+        {(link) => (
+          <Show when={room()} fallback={box(link)}>
+            {(mount) => <Portal mount={mount()}>{box(link)}</Portal>}
+          </Show>
+        )}
+      </Show>
+    </>
+  );
+};
 
 /** A link that opens what it leads to beside its line. */
-const Beside = (props: { readonly run: Run; readonly target: Target }) => {
-  const line = useContext(Line);
-  const id = () => line.idOf(props.target);
-  const link = () => (
-    <Show
-      when={props.target.kind === 'note'}
-      fallback={
+const Beside = (props: { readonly run: Run; readonly target: Target }) => (
+  <Openable opening={props.target}>
+    {(link) => (
+      <span class={{ nb: props.run.after !== undefined, fn: props.run.footnote === true }}>
+        {props.run.before}
+        <Show
+          when={props.target.kind === 'note'}
+          fallback={
+            <button
+              type="button"
+              class="ref"
+              aria-expanded={link.id === undefined ? 'false' : 'true'}
+              aria-controls={link.id}
+              onClick={(event) => link.toggle(event.currentTarget)}
+            >
+              <Stressed run={props.run} />
+            </button>
+          }
+        >
+          <a
+            class="note"
+            href={Option.getOrUndefined(hrefOf(props.target))}
+            aria-expanded={link.id === undefined ? 'false' : 'true'}
+            aria-controls={link.id}
+            onClick={(event) => {
+              if (!isPlain(event)) return;
+              event.preventDefault();
+              link.toggle(event.currentTarget);
+            }}
+          >
+            <Stressed run={props.run} />
+          </a>
+        </Show>
+        {props.run.after}
+      </span>
+    )}
+  </Openable>
+);
+
+/** The mark of a note the book prints, which opens it beside the line. */
+const Mark = (props: { readonly aside: Aside }) => (
+  <Openable opening={{ kind: 'aside', aside: props.aside }}>
+    {(link) => (
+      <span class="fn">
         <button
           type="button"
           class="ref"
-          aria-expanded={id() === undefined ? 'false' : 'true'}
-          aria-controls={id()}
-          onClick={(event) => line.toggle(props.target, event.currentTarget)}
+          aria-label={`The printed note, ${props.aside.mark}`}
+          aria-expanded={link.id === undefined ? 'false' : 'true'}
+          aria-controls={link.id}
+          onClick={(event) => link.toggle(event.currentTarget)}
         >
-          {props.run.text}
+          {props.aside.mark.toLowerCase()}
         </button>
-      }
-    >
-      <a
-        class="note"
-        href={Option.getOrUndefined(hrefOf(props.target))}
-        aria-expanded={id() === undefined ? 'false' : 'true'}
-        aria-controls={id()}
-        onClick={(event) => {
-          if (!isPlain(event)) return;
-          event.preventDefault();
-          line.toggle(props.target, event.currentTarget);
-        }}
-      >
-        {props.run.text}
-      </a>
-    </Show>
-  );
-  return (
-    <span class={{ nb: props.run.after !== undefined, fn: props.run.footnote === true }}>
-      {props.run.before}
-      {link()}
-      {props.run.after}
-    </span>
-  );
-};
+      </span>
+    )}
+  </Openable>
+);
 
-/** The mark of a note the book prints, which opens it beside the line. */
-const Mark = (props: { readonly aside: Aside }) => {
-  const line = useContext(Line);
-  const own = createUniqueId();
-  const opening = (): Opening => ({ kind: 'aside', id: own, aside: props.aside });
-  const id = () => line.idOf(opening());
-  return (
-    <span class="fn">
-      <button
-        type="button"
-        class="ref"
-        aria-label={`The printed note, ${props.aside.mark}`}
-        aria-expanded={id() === undefined ? 'false' : 'true'}
-        aria-controls={id()}
-        onClick={(event) => line.toggle(opening(), event.currentTarget)}
-      >
-        {props.aside.mark.toLowerCase()}
-      </button>
-    </span>
-  );
-};
+/** The words of a run as they are printed: plain, slanted or heavy. */
+const Stressed = (props: { readonly run: Run }) => (
+  <Show when={props.run.stress} fallback={props.run.text}>
+    <Show when={props.run.stress === 'em'} fallback={<b>{props.run.text}</b>}>
+      <em>{props.run.text}</em>
+    </Show>
+  </Show>
+);
 
 /** One run of a text as it is set, its words lit when they answer the question that is open. */
 const Piece = (props: { readonly run: Run; readonly lit: string }) => (
@@ -115,16 +165,7 @@ const Said = (props: { readonly run: Run; readonly lit: string }) => (
       lit: props.lit !== '' && props.run.answers?.includes(props.lit) === true,
     }}
   >
-    <Show
-      when={props.run.link}
-      fallback={
-        <Show when={props.run.stress} fallback={props.run.text}>
-          <Show when={props.run.stress === 'em'} fallback={<b>{props.run.text}</b>}>
-            <em>{props.run.text}</em>
-          </Show>
-        </Show>
-      }
-    >
+    <Show when={props.run.link} fallback={<Stressed run={props.run} />}>
       {(target) => (
         <Show
           when={target().kind === 'lesson' || target().kind === 'chapter'}
@@ -132,7 +173,9 @@ const Said = (props: { readonly run: Run; readonly lit: string }) => (
         >
           <span class={{ nb: props.run.after !== undefined }}>
             {props.run.before}
-            <Link href={Option.getOrElse(hrefOf(target()), () => '')}>{props.run.text}</Link>
+            <Link href={Option.getOrElse(hrefOf(target()), () => '')}>
+              <Stressed run={props.run} />
+            </Link>
             {props.run.after}
           </span>
         </Show>
@@ -166,39 +209,40 @@ export const Name = (props: { readonly runs: ReadonlyArray<Run> }) => (
   </For>
 );
 
-interface OpenedLink {
-  readonly id: string;
-  readonly opening: Opening;
-  readonly from: HTMLElement;
-}
-
 /** The most verses that stand open whole; more of them scroll in their place. */
 const MANY = 8;
 
 const Opened = (props: {
-  readonly link: OpenedLink;
-  readonly opens: Opens;
+  readonly id: string;
+  readonly from: HTMLElement;
+  readonly opening: Opening;
   readonly close: () => void;
 }) => {
+  const opens = useContext(OpensOf);
+  const show = useContext(Showing);
   let box: HTMLElement | undefined;
   onSettled(() => {
-    box?.focus({ preventScroll: true });
-    box?.scrollIntoView({ block: 'nearest' });
+    if (box === undefined) return;
+    box.focus({ preventScroll: true });
+    show(props.from, box);
   });
-  const opening = untrack(() => props.link.opening);
-  const verse = () => (opening.kind === 'verse' ? props.opens.verses[opening.id] : undefined);
-  const note = () => (opening.kind === 'note' ? props.opens.notes[opening.id] : undefined);
+  const opening = untrack(() => props.opening);
+  const verse = () => (opening.kind === 'verse' ? opens.verses[opening.id] : undefined);
+  const noteId = opening.kind === 'note' ? opening.id : '';
+  const note = () => opens.notes[noteId];
   const aside = () => (opening.kind === 'aside' ? opening.aside : undefined);
   return (
     <div
       class="opened"
-      id={props.link.id}
+      id={props.id}
       tabindex="-1"
       role="group"
       aria-label={verse()?.ref ?? note()?.title ?? 'The printed note'}
       ref={(element) => (box = element)}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') props.close();
+        if (event.key !== 'Escape') return;
+        event.stopPropagation();
+        props.close();
       }}
     >
       <Show when={verse()}>
@@ -233,7 +277,7 @@ const Opened = (props: {
             <p class="o-t">{open().title}</p>
             <p>{open().text}</p>
             <p>
-              <Link href={to.note(opening.id)}>Open this note</Link>
+              <Link href={to.note(noteId)}>Open this note</Link>
             </p>
           </>
         )}
@@ -241,7 +285,9 @@ const Opened = (props: {
       <Show when={aside()}>
         {(open) => (
           <p>
-            <Runs runs={open().runs} />
+            <Room value={() => undefined}>
+              <Runs runs={open().runs} />
+            </Room>
           </p>
         )}
       </Show>
@@ -252,43 +298,20 @@ const Opened = (props: {
   );
 };
 
-/** A line of the page with what stands beside it: what its links open, then `beside`. */
-export const Row = (props: {
-  readonly opens: Opens;
-  readonly children: JSX.Element;
-  readonly beside?: JSX.Element;
-  /** What stands under the line at every width, in place of the margin. */
-  readonly under?: boolean;
-}) => {
-  const prefix = createUniqueId();
-  const [opened, setOpened] = createSignal<ReadonlyArray<OpenedLink>>([]);
-  const isOf = (opening: Opening) => (link: OpenedLink) =>
-    link.opening.kind === opening.kind && link.opening.id === opening.id;
-  /** Closes what a link opened, and with it what was opened from within that. */
-  const close = (link: OpenedLink) => {
-    const box = document.getElementById(link.id);
-    setOpened((all) => all.filter((each) => each !== link && box?.contains(each.from) !== true));
-    link.from.focus();
-  };
-  const opener: Opener = {
-    idOf: (opening) => opened().find(isOf(opening))?.id,
-    toggle: (opening, from) => {
-      const open = opened().find(isOf(opening));
-      if (open !== undefined) return close(open);
-      setOpened((all) => [{ id: `${prefix}-${opening.id}`, opening, from }, ...all]);
-    },
-  };
-  return (
-    <div class={props.under === true ? 'under-row' : 'row'}>
-      <Line value={opener}>
-        {props.children}
-        <div class={props.under === true ? 'nearout' : 'margin'} aria-live="polite">
-          <For each={opened()}>
-            {(link) => <Opened link={link} opens={props.opens} close={() => close(link)} />}
-          </For>
-          {props.beside}
-        </div>
-      </Line>
+/** A line of the page, and what stands beside it at every time. */
+export const Row = (props: { readonly children: JSX.Element; readonly beside?: JSX.Element }) => (
+  <div class="row">
+    {props.children}
+    <div class="margin" aria-live="polite">
+      {props.beside}
     </div>
-  );
+  </div>
+);
+
+/** A row of a table or a drawing, with the place where its links open: `children` is given what marks it. */
+export const Roomed = (props: {
+  readonly children: (hold: (place: HTMLElement) => void) => JSX.Element;
+}) => {
+  const [room, setRoom] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  return <Room value={room}>{props.children((place) => setRoom(place))}</Room>;
 };

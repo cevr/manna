@@ -7,9 +7,12 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
+import * as BunServices from '@effect/platform-bun/BunServices';
 import type { Browser, Locator, Page } from '@playwright/test';
+import { Effect, FileSystem, Schema } from 'effect';
 
 import { serveDist } from '../scripts/serve.ts';
+import { IndexedBook } from '../src/content/record.ts';
 import { launch } from './chromium.ts';
 
 const SHOTS = `${import.meta.dir}/../node_modules/.cache/reader-shots`;
@@ -34,6 +37,27 @@ const CHAPTERS = {
   'chapter of DAR': '/books/dar/9',
 } as const;
 const ANSWERS = 76;
+
+const decodeBook = Schema.decodeUnknownSync(Schema.fromJsonString(IndexedBook));
+// oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
+const indexed = await Effect.runPromise(
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const text = yield* fs.readFileString(`${import.meta.dir}/../content/books/index.jsonl`);
+    return text
+      .trim()
+      .split('\n')
+      .map((line) => decodeBook(line));
+  }).pipe(Effect.provide(BunServices.layer)),
+);
+const allChapters = indexed.flatMap(({ id, chapters }) =>
+  chapters.map(({ n }) => `/books/${id}/${String(n)}`),
+);
+/** Every chapter's path, ten at a time, each ten by the first of them. */
+const inTens = Array.from({ length: Math.ceil(allChapters.length / 10) }, (_, at) => {
+  const ten = allChapters.slice(at * 10, at * 10 + 10);
+  return [ten[0] ?? '', ten] as const;
+});
 
 const server = serveDist();
 let browser: Browser;
@@ -90,6 +114,34 @@ const atRest = (page: Page) =>
         requestAnimationFrame(frame);
       }),
   );
+
+/** Where a pressed line and the box it opened stand in the window. */
+const standing = (link: Locator) =>
+  link.evaluate((pressed) => {
+    const box = document.getElementById(pressed.getAttribute('aria-controls') ?? '');
+    const { top = 0, bottom = 0 } = box?.getBoundingClientRect() ?? {};
+    return {
+      line: pressed.getClientRects()[0]?.top ?? -1,
+      top,
+      bottom,
+      height: window.innerHeight,
+    };
+  });
+
+type Standing = Awaited<ReturnType<typeof standing>>;
+
+/**
+ * Whether the line is still in the window, whether what it opened begins there, and whether the
+ * page moved no more than showing that needed: not at all, until its end is in sight, or until the
+ * line is at the top.
+ */
+const held = (before: Standing, after: Standing) => ({
+  isLineSeen: after.line >= 0 && after.line < after.height,
+  isBoxSeen: after.top >= 0 && after.top <= after.height - 40 && after.bottom > after.top,
+  isNeeded:
+    Math.abs(after.line - before.line) < 1 ||
+    (after.line < before.line && (after.bottom >= after.height - 40 || after.line < 100)),
+});
 
 /** Follows `link`, comes back with the browser's own button, and holds the page to stand where it was left. */
 const thereAndBack = async (page: Page, link: Locator, to: string) => {
@@ -252,6 +304,47 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
     });
   });
 
+  test.each([
+    ['/books/ssp/12', '.text', 0],
+    ['/books/ssp/12', '.text', 5],
+    ['/books/ssp/12', '.text', 9],
+    ['/books/sdp/11', '.text', 0],
+    ['/books/sdp/11', '.text', 7],
+    ['/books/sdp/11', '.text', 15],
+    ['/books/gc/18', '.text', 22],
+    ['/books/dar/2', '.text', 0],
+    ['/books/dar/2', '.text', 12],
+    ['/books/dar/17', '.text', 12],
+    ['/books/dar/17', '.text', 30],
+    ['/books/cis/34', 'td', 0],
+    [PAGES.lesson, '.text', 0],
+    [PAGES.lesson, '.text', 4],
+    [PAGES.lesson, '.text', 8],
+    [PAGES.lesson, '.labels', 0],
+  ] as const)(
+    'keeps the line of %s that was pressed in sight, and what it opens (%s %i)',
+    async (path, within, at) => {
+      await visit(look, path, async (page) => {
+        const link = page.locator(`${within} button.ref`).nth(at);
+        await link.evaluate((pressed) =>
+          pressed.scrollIntoView({ block: 'center', behavior: 'instant' }),
+        );
+        await atRest(page);
+        const before = await standing(link);
+        await link.click();
+        await atRest(page);
+        expect(held(before, await standing(link))).toEqual({
+          isLineSeen: true,
+          isBoxSeen: true,
+          isNeeded: true,
+        });
+        await page.keyboard.press('Escape');
+        await page.locator('.opened').waitFor({ state: 'detached' });
+        expect(await link.evaluate((pressed) => pressed === document.activeElement)).toBe(true);
+      });
+    },
+  );
+
   test('goes to the chapter before, the one after, and the book’s contents', async () => {
     await visit(look, '/books/dar/13', async (page) => {
       const steps = page.getByRole('navigation', { name: 'Chapters' }).getByRole('link');
@@ -283,6 +376,27 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
   });
 });
 
+describe('every chapter at 390 px', () => {
+  test.each(inTens)('needs no scrolling sideways, from %s', async (_, paths) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
+    const over = await Promise.all(
+      paths.map(async (path) => {
+        const page = await context.newPage();
+        await page.goto(new URL(path, server.url).href);
+        await page.locator('h1').waitFor();
+        const by = await page.evaluate(() =>
+          document.fonts.ready.then(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          ),
+        );
+        return [{ path, by }].filter((each) => each.by > 0);
+      }),
+    );
+    await context.close();
+    expect(over.flat()).toEqual([]);
+  });
+});
+
 describe.each([
   { width: 390, reducedMotion: 'no-preference' },
   { width: 1280, reducedMotion: 'no-preference' },
@@ -311,6 +425,27 @@ describe.each([
       const lesson = page.locator('.links').getByRole('link', { name: /^33\. / });
       await thereAndBack(page, lesson, PAGES.lesson);
       expect(await page.locator('.opened').count()).toBe(1);
+    });
+  });
+
+  test('returns to a printed note and a later verse that were open', async () => {
+    await visit(look, CHAPTERS['chapter of SDP'], async (page) => {
+      const note = page.getByRole('button', { name: /^The printed note/ }).first();
+      const after = page.locator('.row:has([aria-expanded="true"]) + .row ~ .row button.ref');
+      await note.click();
+      await page.locator('.opened').waitFor();
+      await after.first().click();
+      await page.locator('.opened').nth(1).waitFor();
+      await page.locator('.opened button.ref').last().click();
+      await page.locator('.opened').nth(2).waitFor();
+      const labels = () =>
+        page
+          .locator('.opened')
+          .evaluateAll((all) => all.map((box) => box.getAttribute('aria-label')));
+      const left = await labels();
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.locator('.opened').nth(2).waitFor();
+      expect(await labels()).toEqual(left);
     });
   });
 

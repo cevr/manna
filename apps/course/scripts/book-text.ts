@@ -62,18 +62,15 @@ const rawRuns = (
     if (node._tag === 'LineBreak') return [{ text: '', turn: true }];
     if (node._tag === 'PageBreak') return [{ text: '', page: node.page }];
     if (node._tag === 'ScriptureRef') {
-      const { footnote } = own;
       const text = wordsIn(node.children);
       return Option.match(cite(node), {
         onNone: () => [{ text, ...own }],
-        onSome: (id) => [
-          { text, link: { kind: 'verse', id }, ...[{ footnote }].find((each) => each.footnote) },
-        ],
+        onSome: (id) => [{ text, link: { kind: 'verse', id }, ...own }],
       });
     }
     if (node._tag === 'Emphasis') return rawRuns(node.children, cite, { ...own, stress: 'em' });
     if (isTag(node, 'strong')) return rawRuns(node.children, cite, { ...own, stress: 'strong' });
-    if (isTag(node, 'sup')) return noteRuns(node, cite);
+    if (isTag(node, 'sup')) return noteRuns(node, cite, own);
     return rawRuns(childrenOf(node), cite, own);
   });
 
@@ -81,13 +78,18 @@ const rawRuns = (
  * A printed note. A numbered one that holds references and at most a word or two stands in the
  * line, small; any other keeps the mark it is printed with, and opens from it.
  */
-const noteRuns = (note: Tagged<'Unknown'>, cite: Cite): ReadonlyArray<Run> => {
+const noteRuns = (
+  note: Tagged<'Unknown'>,
+  cite: Cite,
+  own: Partial<Pick<Run, 'stress' | 'footnote'>>,
+): ReadonlyArray<Run> => {
   const [anchor] = found(note.children, 'a');
   const [mark, ...body] = anchor?.children ?? [];
   const name = wordsIn([mark ?? []].flat());
   const words = wordsIn(body);
-  if (/^\d+$/.test(name) && words.length < 90) return rawRuns(body, cite, { footnote: true });
-  return [{ text: '', aside: { mark: name, runs: asidesOwn(tidy(rawRuns(body, cite, {}), 0)) } }];
+  if (/^\d+$/.test(name) && words.length < 90)
+    return rawRuns(body, cite, { ...own, footnote: true });
+  return [{ text: '', aside: { mark: name, runs: asidesOwn(tidy(rawRuns(body, cite, own), 0)) } }];
 };
 
 /** A note's runs, which hold no note of their own. */

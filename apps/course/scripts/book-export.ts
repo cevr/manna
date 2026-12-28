@@ -68,13 +68,12 @@ const exported = Effect.gen(function* () {
   };
 });
 
-/** Every record of the books by its path under `content/`, read from the corpus at `corpus`. */
-export const exportBooks = (corpus: string) =>
-  exported.pipe(
-    Effect.provide(
-      EGWParagraphDatabase.layerExisting.pipe(
-        Layer.provide(SqlAtomic.layerTransaction),
-        Layer.provideMerge(EgwDbBun.layerBunReadOnlyClient(corpus)),
-      ),
-    ),
+/** The corpus in the file at `corpus`, to be read only. */
+export const corpusLayer = (corpus: string) =>
+  EGWParagraphDatabase.layerExisting.pipe(
+    Layer.provide(SqlAtomic.layerTransaction),
+    Layer.provideMerge(EgwDbBun.layerBunReadOnlyClient(corpus)),
   );
+
+/** Every record of the books by its path under `content/`, read from the corpus at `corpus`. */
+export const exportBooks = (corpus: string) => exported.pipe(Effect.provide(corpusLayer(corpus)));

@@ -41,10 +41,14 @@ const titled = (heading: string | undefined) => {
 
 const jump = (at: Section) => document.getElementById(at)?.scrollIntoView({ block: 'start' });
 
-/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line. */
-const foldsOf = (page: HTMLElement) => [
-  ...page.querySelectorAll<HTMLElement>('details, [aria-expanded]'),
-];
+/**
+ * What a page folds away: a part of the path, a passage of a book, a note or verse beside its line.
+ * What an opened box folds away itself comes after the rest, so opening one moves no other's place.
+ */
+const foldsOf = (page: HTMLElement) =>
+  [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')].toSorted(
+    (a, b) => Number(a.closest('.opened') !== null) - Number(b.closest('.opened') !== null),
+  );
 
 const isOpen = (fold: HTMLElement) => {
   if (fold instanceof HTMLDetailsElement) return fold.open;
