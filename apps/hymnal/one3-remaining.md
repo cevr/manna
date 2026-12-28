@@ -1,6 +1,6 @@
 # One 3 hymnal: what is left
 
-The 84 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of the first seven may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
+The 74 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of units 1 to 7 may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
 
 A unit is done when its Done line holds, each of its rows is `verified` with its check named, its check was seen red, and `app-one3/ledger.test.ts` is green. Its entry here then goes.
 
@@ -12,15 +12,6 @@ The tuner is held only on a fed string: its permission, its refusals and its tim
 - Writes: `app-one3/tuner/*`; `tools/ios-steps/one3-hy-native.ts`, new `tools/parity-steps/one3-tuner.ts`
 - Simulator: yes, and the phone for O5
 - Done: steps read the denied screen (`Microphone is off for Hymnal`, `Open Settings` opening Settings), the ended screen (`Tap to listen again`), a sounding hymn paused as the tuner opens, no frames read while the app is away, the latch after 8 frames, the reading said at most once a second, and a film of the needle and the peg against v2's times; web-parity compares the web tuner's `‹ Hymns` link; O5's own microphone is heard on the phone and an interruption ends it.
-
-## 2. `one3-cue-log`
-
-Each cue's rule is tested and none is seen told: a list could stop calling its rule and every check would stay green.
-
-- Rows: C4, C12, C14, D19, D31, I9, K3, N1b, P4, P5, P6
-- Writes: `app-one3/feel/*`; new `tools/ios-steps/one3-cues.ts`, new `tools/parity-steps/one3-cues.ts`
-- Simulator: yes
-- Done: the feel writes each cue it tells where a simulator step can read it, through a seam only a test build has (as `app-one3/offline/origin.ios.ts`), and steps read the cues of a tab, a pinned topic, a scroll, a drum, the dial's wall and reset, a seek's grab, tick and release, and Downloads; none on a plain row tap; none after the switch goes off while the app runs, nor a drum's detent with Sound off, VoiceOver's step up and down on a drum included; the web plays no sound. Each is red with its call removed. P4's Android half stays with `one3-android`.
 
 ## 3. `one3-page-rest`
 
@@ -78,12 +69,12 @@ What no simulator tells: a cue felt and heard, VoiceOver's focus, the silent swi
 
 ## 9. `one3-android`
 
-Waits on the owner's call: does the One 3 hymnal ship on Android? (P4's Android haptics go with it.)
+Waits on the owner's call: does the One 3 hymnal ship on Android? (P4b, Android's haptics, goes with it.)
 
-- Rows: A22, H18
+- Rows: A22, H18, P4b
 - Writes: `app-one3/player/*.android.tsx`, `app-one3/config/*`
 - Simulator: no: an Android device or emulator
-- Done: ruled out, the rows are dropped with the ruling's words; ruled in, a hymn plays through the `One.Audio` One 3.23.0's Android host ships, and Back and the position bar are read on an emulator.
+- Done: ruled out, the rows are dropped with the ruling's words; ruled in, a hymn plays through the `One.Audio` One 3.23.0's Android host ships, and Back and the position bar are read on an emulator, where a cue is felt and makes no sound.
 
 ## 10. `one3-hy-cutover`
 

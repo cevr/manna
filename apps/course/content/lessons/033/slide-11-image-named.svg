@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Four metals, four kingdoms, named</title>
+<rect width="1920" height="1080" fill="#000"/><g transform="translate(330 36)">
+<g stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#5f666e" d="M238 680 L290 680 Q296 740 286 800 L282 900 L240 900 L236 800 Q224 740 238 680 Z"/>
+<path fill="#5f666e" d="M362 680 L310 680 Q304 740 314 800 L318 900 L360 900 L364 800 Q376 740 362 680 Z"/>
+<path fill="none" d="M244 706 Q264 722 284 706 M356 706 Q336 722 316 706 M261 740 V880 M339 740 V880"/>
+<path fill="#5f666e" d="M240 900 L282 900 L288 948 L196 948 Q198 928 240 900 Z"/>
+<path fill="#5f666e" d="M360 900 L318 900 L312 948 L404 948 Q402 928 360 900 Z"/>
+<path fill="#8a5a3c" d="M222 912 L244 920 L238 948 L196 948 Q200 928 222 912 Z M288 948 L262 948 L266 922 L285 916 Z M378 912 L356 920 L362 948 L404 948 Q400 928 378 912 Z M312 948 L338 948 L334 922 L315 916 Z"/>
+<path fill="#b0713a" d="M232 396 L368 396 Q372 440 370 470 L394 684 Q300 704 206 684 L230 470 Q228 440 232 396 Z"/>
+<path fill="none" d="M230 468 Q300 484 370 468 M228 492 Q300 508 372 492 M300 502 V696 M264 500 L250 692 M336 500 L350 692 M300 410 V452"/>
+<path fill="#b9bec3" d="M200 236 Q158 244 150 300 Q140 350 146 400 L150 490 Q146 520 160 532 Q180 534 184 508 L190 400 Q204 350 210 310 Z"/>
+<path fill="#b9bec3" d="M400 236 Q442 244 450 300 Q460 350 454 400 L450 490 Q454 520 440 532 Q420 534 416 508 L410 400 Q396 350 390 310 Z"/>
+<path fill="none" d="M147 408 Q168 418 189 408 M453 408 Q432 418 411 408 M148 480 H184 M452 480 H416"/>
+<path fill="#b9bec3" d="M200 236 Q250 214 272 204 L328 204 Q350 214 400 236 Q398 300 380 340 L368 396 Q300 412 232 396 L220 340 Q202 300 200 236 Z"/>
+<path fill="none" d="M300 262 V392 M222 312 Q262 340 300 316 Q338 340 378 312 M262 214 Q300 250 338 214"/>
+<path fill="#d9a93a" d="M252 96 Q244 150 250 204 L350 204 Q356 150 348 96 Z"/>
+<path fill="#d9a93a" d="M262 96 L338 96 Q342 140 334 160 L330 214 Q300 238 270 214 L266 160 Q258 140 262 96 Z"/>
+<path fill="#d9a93a" d="M256 40 Q300 28 344 40 L350 98 Q300 86 250 98 Z"/>
+<path fill="none" d="M252 78 Q300 66 348 78 M272 114 Q282 108 292 114 M308 114 Q318 108 328 114 M276 122 H290 M310 122 H324 M300 116 L296 144 H304 M266 154 Q284 162 300 152 Q316 162 334 154 M290 166 H310 M284 176 V214 M300 178 V222 M316 176 V214"/>
+</g></g>
+<g><path d="M688 164 H930" stroke="#fff" stroke-width="2"/><text x="960" y="178" font-size="34" dy="-52" fill="#999">Gold</text><text x="960" y="184" font-size="66" font-weight="700" fill="#fff">Babylon</text><text x="960" y="230" font-size="32" fill="#999">Daniel 2:38</text></g>
+<g><path d="M790 346 H930" stroke="#fff" stroke-width="2"/><text x="960" y="360" font-size="34" dy="-52" fill="#999">Silver</text><text x="960" y="366" font-size="66" font-weight="700" fill="#fff">Medo-Persia</text><text x="960" y="412" font-size="32" fill="#999">Daniel 5:28; 8:20</text></g>
+<g><path d="M722 586 H930" stroke="#fff" stroke-width="2"/><text x="960" y="600" font-size="34" dy="-52" fill="#999">Brass</text><text x="960" y="606" font-size="66" font-weight="700" fill="#fff">Greece</text><text x="960" y="652" font-size="32" fill="#999">Daniel 2:39; 8:21</text></g>
+<g><path d="M708 826 H930" stroke="#fff" stroke-width="2"/><text x="960" y="840" font-size="34" dy="-52" fill="#999">Iron</text><text x="960" y="846" font-size="66" font-weight="700" fill="#fff">Rome</text><text x="960" y="892" font-size="32" fill="#999">Daniel 2:40; Luke 2:1</text></g>
+</svg>
