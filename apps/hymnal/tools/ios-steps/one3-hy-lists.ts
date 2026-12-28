@@ -677,11 +677,9 @@ async function deepList(kit: Kit) {
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
-  /** The row at the list's very top running on under the middle of the pinned topic's band, if a row, not a heading, is there: its topic is the one pinned. */
+  /** The first hymn whose row reaches past the middle of the pinned topic's band: with no topic's heading pushing the band, its topic is the one pinned. */
   const beneath = (nodes: Array<Node>) =>
-    rows(nodes).find(
-      (n) => (n.rect?.y ?? 0) <= start + 1 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > start + 18,
-    );
+    rows(nodes).find((n) => (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > start + 18);
   /** The tree once the list has coasted to rest, its hymns where they stood in the tree before: a tree read while it coasts is of another place than the picture after it. Empty when it never rests in 10 s, which fails the check. */
   const atRest = async () => {
     const places = (nodes: Array<Node>) =>
@@ -1555,20 +1553,29 @@ async function smoothScroll(kit: Kit) {
   const { drive, report, raw, store, open } = kit;
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
   await open();
+  /** Whether the list's end is on the screen, read with the list at rest: a tree read holds up a list still coasting. */
+  const atEnd = async () => {
+    await Bun.sleep(2500);
+    return (await raw()).some((n) => n.identifier === 'list-end' && (n.rect?.y ?? 9999) < 874);
+  };
+  let ended = false;
   const profiles = await timed(
     kit,
     'scroll',
     async () => {
-      for (let flung = 0; flung < 14; flung++) {
-        await drive(['gesture', 'fling', 'up', '200', '700', '600']);
-        await Bun.sleep(300);
+      /** iOS speeds a list on by each fling that follows the last soon enough, so how far fourteen carry it hangs on how fast the host sends them: a list short of its end is flung on. */
+      for (let round = 0; round < 3 && !ended; round++) {
+        for (let flung = 0; flung < 14; flung++) {
+          await drive(['gesture', 'fling', 'up', '200', '700', '600']);
+          await Bun.sleep(300);
+        }
+        ended = await atEnd();
       }
     },
     1500,
     profileOf,
     'scale=201:874,crop=133:640:32:120',
   );
-  const ended = (await raw()).some((n) => n.identifier === 'list-end' && (n.rect?.y ?? 9999) < 874);
   const moves = profiles.slice(1).map((p, i) => movedBy(profiles[i] ?? [], p));
   const ran = moves.filter((by) => by > 0).length;
   const { late, longest } = lateIn(moves);
