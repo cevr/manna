@@ -396,25 +396,37 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
     },
   );
 
-  test.each([PAGES.lesson, '/books/cis/34'])(
-    'shows each box a table of %s opens, with the ones before it left open',
-    async (path) => {
+  test.each([
+    ['/lessons/33', 0],
+    ['/lessons/33', 7],
+    ['/books/cis/34', 0],
+    ['/books/cis/34', 11],
+  ] as const)(
+    'shows each box the tables of %s open from link %i on, one after another, none closed',
+    async (path, from) => {
       await visit({ ...look, reducedMotion: 'reduce' }, path, async (page) => {
-        const links = await page.locator('td button.ref').all();
-        expect(links.length).toBeGreaterThan(5);
-        const stood = await Array.fromAsync(links.slice(0, 12), async (link) => {
+        const closed = page.locator(':is(td, .labels) button.ref[aria-expanded="false"]');
+        const stood = await Array.fromAsync({ length: 11 }, async (_, turn) => {
+          if ((await closed.count()) <= from) return [];
+          await closed
+            .nth(from)
+            .evaluate((next, nth) => next.setAttribute('data-nth', nth), String(turn));
+          const link = page.locator(`[data-nth="${String(turn)}"]`);
           await link.evaluate((pressed) =>
             pressed.scrollIntoView({ block: 'center', behavior: 'instant' }),
           );
           const before = await standing(link);
           await link.click();
           await atRest(page);
-          return { box: await link.textContent(), ...held(before, await standing(link)) };
+          return [{ box: await link.textContent(), ...held(before, await standing(link)) }];
         });
+        expect(stood.flat().length).toBeGreaterThan(5);
         expect(
-          stood.filter(
-            ({ isLineSeen, isBoxSeen, isNeeded }) => !(isLineSeen && isBoxSeen && isNeeded),
-          ),
+          stood
+            .flat()
+            .filter(
+              ({ isLineSeen, isBoxSeen, isNeeded }) => !(isLineSeen && isBoxSeen && isNeeded),
+            ),
         ).toEqual([]);
       });
     },
@@ -562,6 +574,17 @@ describe.each([
         expect((await viewOf(page)).boxes).toEqual(before.boxes);
         await page.goForward();
         expect(await viewOf(page)).toEqual(after);
+      });
+    },
+  );
+
+  test.each(['/books/sdp/8', '/books/ssp/12', '/books/pk/40'])(
+    'stands %s as it was left on a reload, and on a return from the workshop',
+    async (path) => {
+      await visit(look, path, async (page) => {
+        await openSome(page);
+        await page.evaluate(() => window.scrollBy({ top: 1500, behavior: 'instant' }));
+        const after = await viewOf(page);
         await page.reload({ waitUntil: 'networkidle' });
         expect(await viewOf(page)).toEqual(after);
         await follow(page, page.getByRole('link', { name: 'Workshop' }));
