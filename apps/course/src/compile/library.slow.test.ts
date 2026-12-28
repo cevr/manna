@@ -39,6 +39,7 @@ describe('every chapter of the nine books', () => {
         .flatMap(({ text }) =>
           text.flatMap((block) => ('ref' in block && block.ref !== '' && block.ref) || []),
         );
+      expect(refs.length).toBeGreaterThan(200);
       expect(refs.filter((ref, at) => refs.indexOf(ref) !== at)).toEqual([]);
     }
   });
