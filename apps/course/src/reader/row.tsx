@@ -103,6 +103,26 @@ export const Runs = (props: { readonly runs: ReadonlyArray<Run>; readonly lit?: 
   <For each={props.runs}>{(run) => <Piece run={run} lit={props.lit ?? ''} />}</For>
 );
 
+/** A title or a name set outside the text, its links leading straight to their pages. */
+export const Name = (props: { readonly runs: ReadonlyArray<Run> }) => (
+  <For each={props.runs}>
+    {(run) => (
+      <Show
+        when={Option.getOrUndefined(Option.flatMap(Option.fromUndefinedOr(run.link), hrefOf))}
+        fallback={run.text}
+      >
+        {(href) => (
+          <>
+            {run.before}
+            <Link href={href()}>{run.text}</Link>
+            {run.after}
+          </>
+        )}
+      </Show>
+    )}
+  </For>
+);
+
 interface OpenedLink {
   readonly id: string;
   readonly target: Target;

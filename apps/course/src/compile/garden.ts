@@ -426,6 +426,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (content: Con
       _tag: 'ReadLesson',
       n,
       title: titleOf(n),
+      heading: typed((plans.get(n)?.title ?? '').replace(/^\d+\. /, '')),
       part: { n: partOf(n)?.n ?? 0, title: set(partOf(n)?.title ?? '') },
       lead: own?.lead ?? `After this lesson you can ${readable(lesson.can)}`,
       painting: Option.map(Option.fromUndefinedOr(own), ({ painting }) => painting),

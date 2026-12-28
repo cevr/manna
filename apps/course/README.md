@@ -103,6 +103,9 @@ these marks taken out.
 The reader marks his own answers. The marks are kept in his browser, one entry of `localStorage` a
 chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it is read.
 
+Back, Forward and a reload bring the reader to where he stood, with the parts he opened open:
+`src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`.
+
 Literata, the reader's typeface, is under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
 
 ## Where a backend would attach

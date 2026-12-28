@@ -4,6 +4,7 @@ import { For } from 'solid-js';
 
 import type { LessonRef, ReadLesson } from '../content/schema.ts';
 import { Link } from './go.ts';
+import { Name } from './row.tsx';
 import { Article, Piece, Ties } from './text.tsx';
 import { to } from './url.ts';
 
@@ -28,7 +29,9 @@ export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
     <p class="kicker">
       Lesson {props.lesson.n} · Part {props.lesson.part.n}, {props.lesson.part.title}
     </p>
-    <h1>{props.lesson.title}</h1>
+    <h1>
+      <Name runs={props.lesson.heading} />
+    </h1>
     <p class="lead">{props.lesson.lead}</p>
     <Show when={Option.getOrUndefined(props.lesson.painting)}>
       {(painting) => (

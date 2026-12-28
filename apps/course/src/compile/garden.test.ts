@@ -5,6 +5,7 @@ import type { Block, SiteFile, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
 import { content, textOf } from './fixtures.ts';
 import { compileGarden } from './garden.ts';
+import { wordsOf } from './links.ts';
 
 const site = Effect.runSync(compileGarden(content));
 const files = [...site.files.values()];
@@ -137,6 +138,34 @@ describe('the links between records', () => {
       'Prophets and Kings',
       'The Story of Daniel the Prophet',
     ]);
+  });
+
+  test('are found again on every page a note lists: the page that is listed links to the note', () => {
+    const linksOn = new Map<string, ReadonlyArray<string>>([
+      ...lessons.map(({ n, heading, text, plan }) => {
+        const read = [...text, ...[plan].filter(() => text.length === 0)];
+        const runs = [...heading, ...runsOf(read)];
+        return [`lesson:${String(n)}`, runs.flatMap((run) => run.link ?? []).map(nameOf)] as const;
+      }),
+      ...notes.map(
+        ({ id, text, neighbours }) =>
+          [
+            `note:${id}`,
+            runsOf([...text, ...neighbours])
+              .flatMap((run) => run.link ?? [])
+              .map(nameOf),
+          ] as const,
+      ),
+    ]);
+    const oneWay = notes.flatMap((note) =>
+      namesOf(note.linkedFrom.filter((tie) => tie.to))
+        .filter((page) => linksOn.get(page)?.includes(`note:${note.id}`) !== true)
+        .map((page) => `${page} to ${note.id}`),
+    );
+    expect(oneWay).toEqual([]);
+    expect(lessons.map(({ heading }) => wordsOf(heading))).toEqual(
+      lessons.map(({ title }) => title),
+    );
   });
 
   test('add one line to the page they lead to, with the sentence that says it', () => {

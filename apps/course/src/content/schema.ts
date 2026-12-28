@@ -348,6 +348,8 @@ const Painting = Schema.Struct({
 const ReadLessonFile = Schema.TaggedStruct('ReadLesson', {
   n: Schema.Int,
   title: Schema.String,
+  /** The title as the page's head sets it, with the links written in it. */
+  heading: Schema.Array(Run),
   part: Schema.Struct({ n: Schema.Int, title: Schema.String }),
   lead: Schema.String,
   painting: Schema.OptionFromOptionalKey(Painting),

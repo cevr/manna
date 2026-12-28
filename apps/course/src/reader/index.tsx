@@ -15,7 +15,9 @@ if (Option.isSome(root)) {
   const page = Schema.decodeSync(Front)(front);
   render(
     () => (
-      <RegistryProvider initialValues={[[UrlAtom.layer, layerBrowser()]]}>
+      <RegistryProvider
+        initialValues={[[UrlAtom.layer, layerBrowser({ scrollRestoration: 'manual' })]]}
+      >
         <App front={page} />
       </RegistryProvider>
     ),

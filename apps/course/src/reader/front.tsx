@@ -1,23 +1,9 @@
-import { Show } from '@solidjs/web';
 import { For } from 'solid-js';
 
 import type { Front } from '../content/schema.ts';
 import { Link } from './go.ts';
-import { Runs } from './row.tsx';
+import { Name, Runs } from './row.tsx';
 import { to } from './url.ts';
-
-type Entry = Front['index'][number]['entries'][number];
-
-/** An index entry's name, a link to its note where it has one. */
-const Named = (props: { readonly entry: Entry }) => (
-  <For each={props.entry.name}>
-    {(run) => (
-      <Show when={run.link} fallback={run.text}>
-        {(note) => <Link href={to.note(note().id)}>{run.text}</Link>}
-      </Show>
-    )}
-  </For>
-);
 
 /** The front page: what the site is for, the lesson to open first, the path, the books and the index. */
 export const FrontPage = (props: { readonly front: Front }) => {
@@ -142,7 +128,7 @@ export const FrontPage = (props: { readonly front: Front }) => {
                     {(entry) => (
                       <div>
                         <dt>
-                          <Named entry={entry} />
+                          <Name runs={entry.name} />
                           <span>{entry.more}</span>
                         </dt>
                         <dd>

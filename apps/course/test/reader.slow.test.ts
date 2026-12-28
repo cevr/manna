@@ -7,7 +7,7 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import type { Browser, Page } from '@playwright/test';
+import type { Browser, Locator, Page } from '@playwright/test';
 
 import { serveDist } from '../scripts/serve.ts';
 import { launch } from './chromium.ts';
@@ -33,13 +33,15 @@ afterAll(async () => {
 
 interface Look {
   readonly width: number;
+  readonly reducedMotion?: 'reduce' | 'no-preference';
   readonly colorScheme?: 'light' | 'dark';
 }
 
 /** Reads the page at `path` with `read`, and holds it to say no error and to need no scrolling sideways. */
 const visit = async <A>(look: Look, path: string, read: (page: Page) => Promise<A>) => {
-  const { width, colorScheme = 'light' } = look;
-  const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
+  const { width, colorScheme = 'light', reducedMotion = 'no-preference' } = look;
+  const viewport = { width, height: 900 };
+  const context = await browser.newContext({ viewport, colorScheme, reducedMotion });
   const page = await context.newPage();
   const errors: Array<string> = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -55,6 +57,27 @@ const visit = async <A>(look: Look, path: string, read: (page: Page) => Promise<
   await context.close();
   expect({ path, errors, over }).toEqual({ path, errors: [], over: 0 });
   return found;
+};
+
+/** Follows `link`, comes back with the browser's own button, and holds the page to stand where it was left. */
+const thereAndBack = async (page: Page, link: Locator, to: string) => {
+  const from = page.url();
+  await link.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  const left = await page.evaluate(() => window.scrollY);
+  await link.click();
+  await page.waitForURL((url) => url.pathname === to);
+  await page.locator('h1').waitFor();
+  await page.goBack();
+  await page.waitForURL(from);
+  await page.locator('h1').waitFor();
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(
+    () => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))),
+  );
+  expect(left).toBeGreaterThan(300);
+  expect({ to, top: await page.evaluate(() => window.scrollY) }).toEqual({ to, top: left });
 };
 
 const tallyOf = (page: Page) => page.locator('.tally').textContent();
@@ -152,6 +175,52 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
       );
       await page.getByRole('link', { name: /^Read chapter 1/ }).click();
       await page.getByRole('heading', { level: 1, name: 'Light in the Darkness' }).waitFor();
+    });
+  });
+});
+
+describe.each([
+  { width: 390, reducedMotion: 'no-preference' },
+  { width: 1280, reducedMotion: 'no-preference' },
+  { width: 390, reducedMotion: 'reduce' },
+  { width: 1280, reducedMotion: 'reduce' },
+] as const)('Back at $width px, motion $reducedMotion', (look) => {
+  test('returns to the line of a note whose link was followed, and Forward to the lesson', async () => {
+    await visit(look, PAGES.note, async (page) => {
+      const lesson = page.locator('.links').getByRole('link', { name: /^33\. / });
+      await thereAndBack(page, lesson, PAGES.lesson);
+      await lesson.click();
+      await page.getByRole('heading', { level: 1, name: 'Gold, silver, brass, iron' }).waitFor();
+      await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+      await page.goBack();
+      await lesson.waitFor();
+      await page.goForward();
+      await page.waitForFunction(() => window.scrollY === 2000);
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.waitForFunction(() => window.scrollY === 2000);
+    });
+  });
+
+  test('returns to the path with the part that was opened open', async () => {
+    await visit(look, PAGES.front, async (page) => {
+      await page
+        .getByRole('navigation', { name: 'Site' })
+        .getByRole('link', { name: 'The path' })
+        .click();
+      const part = page.locator('details.part').nth(3);
+      await part.locator('summary').click();
+      const lesson = part.getByRole('link').last();
+      await thereAndBack(page, lesson, (await lesson.getAttribute('href')) ?? '');
+      expect(await page.locator('details.part[open]').count()).toBe(1);
+      expect(await part.getAttribute('open')).toBe('');
+    });
+  });
+
+  test('returns to a note opened beside its line, and from the workshop', async () => {
+    await visit(look, PAGES.lesson, async (page) => {
+      await page.locator('a.note', { hasText: 'Babylon' }).first().click();
+      await thereAndBack(page, page.getByRole('link', { name: 'Open this note' }), PAGES.note);
+      await thereAndBack(page, page.getByRole('link', { name: 'Workshop' }), '/workshop');
     });
   });
 });
