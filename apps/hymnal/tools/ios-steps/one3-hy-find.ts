@@ -790,51 +790,63 @@ async function typedAsIs(d: IosDrive, k: Kit) {
   await k.pressId('find-cancel');
 }
 
-/** The most points a frame may show between the bar's foot and the keyboard's top at the screen's left edge while they move: `HASH_GAP`, and the keyboard's rounded corner, which that edge meets lower the faster it is drawn in. */
-const RIDDEN = 52;
+/** The most points a frame's gap may stand from the one its keyboard's place asks for: the films' own reading is out by one less to three more. */
+const RIDES_WITHIN = 4;
+/** The points the keyboard slides past its own height as it leaves, under the screen's foot: the home indicator's inset. */
+const INSET = 34;
+/** The column the keyboard's top is read on, in points: inside both its round corners, and clear of the open capsule and of the keys. */
+const KEYS_X = 362;
+/** The rows of the keyboard's own ground that tell its top. */
+const KEYS_RUN = 8;
 
 /** The light keyboard's ground, on the simulator's screen. */
 const KEYS = [223, 223, 226] as const;
 
-/** The bar and the keyboard in one frame: the keyboard's top at the screen's left edge, known by its own ground under it so nothing the list draws is taken for it, and the points from the foot of the bar's glass at `x` up to it. Where less than the whole bar shows, the keyboard is drawn over the rest of it, so its foot stands that rest past the keyboard's top, read as less than 0: `-HASH` where none of the bar shows, its foot then at least that far past. */
-const riding = (f: Bitmap, x: number) => {
+/** The bar and the keyboard in one frame: the keyboard's top, known by its own ground under it (the screen's foot, 874, when none shows), and the points from the foot of the bar's glass up to it. The foot is read on whichever column shows the capsule tallest, since its round ends, its marks and `Cancel` cross each column in turn; a run taller than the capsule is glass met with something under it, and no reading. Where the glass meets the keyboard, the keyboard is drawn over the rest of the bar, so the foot stands that rest past the top, read as less than 0. */
+const riding = (f: Bitmap) => {
   const glass = glassOver('light');
-  const ground = hex(theme.light.ground);
   const isTop = (y: number) =>
-    !near(f.at(2, y), ground, 3) && y + 10 < 874 && near(f.at(2, y + 10), KEYS, 5);
+    Array.from({ length: KEYS_RUN }, (_, i) => f.at(KEYS_X, y + i)).every((c) => near(c, KEYS));
   let keys = 440;
-  while (keys < 874 && !isTop(keys)) keys++;
+  while (keys < 874 - KEYS_RUN && !isTop(keys)) keys++;
+  if (keys === 874 - KEYS_RUN) keys = 874;
   let foot = 0;
   let shown = 0;
-  let run = 0;
-  for (let y = 440; y < 874; y++) {
-    if (near(f.at(x, y), glass, 10)) {
-      run++;
-      continue;
+  for (let x = 262; x <= 380; x += 2) {
+    let run = 0;
+    for (let y = 440; y <= 874; y++) {
+      if (y < 874 && near(f.at(x, y), glass, 10)) {
+        run++;
+        continue;
+      }
+      if (run > shown && run <= HASH + 2) [shown, foot] = [run, y];
+      run = 0;
     }
-    if (run > shown) [shown, foot] = [run, y];
-    run = 0;
   }
-  return { keys, apart: shown >= WHOLE ? keys - foot : shown - HASH };
+  return { keys, apart: foot >= keys - 1 ? shown - HASH : keys - foot };
 };
 
-/** The bar and the keyboard filmed as Search opens the box and as Cancel folds it: on every frame the keyboard is on its way, up or down, the bar stands just over it, so it moves with it and in its time. */
+/** The points between the bar's foot and the keyboard's top at `keys`, the keyboard's top at rest being `up`: `HASH_GAP` at rest, and more as it leaves, for the bar follows the keyboard's height down to 0 while iOS slides the keyboard `INSET` further in the same time. */
+const askedApart = (keys: number, up: number) =>
+  HASH_GAP + ((keys - up) * INSET) / (874 - up + INSET);
+
+/** The bar and the keyboard filmed as Search opens the box and as Cancel folds it: on every frame the keyboard is on its way, up or down, the bar stands as far over it as its height there asks, so it moves with it and in its time. */
 async function ridesKeyboard(d: IosDrive, k: Kit) {
   await k.home();
-  for (const [way, id, x] of [
-    ['up', 'find-search', 270],
-    ['down', 'find-cancel', 342],
+  for (const [way, id] of [
+    ['up', 'find-search'],
+    ['down', 'find-cancel'],
   ] as const) {
     const frames = (await film(d.udid, `find-keyboard-${way}`, () => k.pressId(id), 1200)).map(
-      (f) => riding(f, x),
+      riding,
     );
     const up = Math.min(...frames.map((f) => f.keys));
-    const moving = frames.filter((f) => f.keys > up + 2 && f.keys < 850);
-    const apart = moving.map((f) => f.apart);
+    const moving = frames.filter((f) => f.keys > up + 1 && f.keys < 874);
+    const off = moving.map((f) => f.apart - askedApart(f.keys, up));
     d.report(
       `find: the bar rides the keyboard ${way}, just over it on every frame of its way`,
-      up < 600 && moving.length >= 5 && apart.every((gap) => gap >= HASH_GAP && gap <= RIDDEN),
-      `${frames.length} frames, keyboard's top at rest ${up}, ${moving.length} on its way: points from the bar's foot to it (less than 0: behind it, ${-HASH} at least that far) ${apart.join(' ')}`,
+      up < 600 && moving.length >= 5 && off.every((by) => Math.abs(by) <= RIDES_WITHIN),
+      `${frames.length} frames, keyboard's top at rest ${up}, ${moving.length} on its way: points from the bar's foot to it (less than 0: behind it), and the points asked there: ${moving.map((f) => `${f.apart}/${Math.round(askedApart(f.keys, up))}`).join(' ')}`,
     );
     await Bun.sleep(600);
   }

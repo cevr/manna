@@ -1664,6 +1664,8 @@ const zoomedAt = (frame: Bitmap, shut: Bitmap, shown: Bitmap, top: number) => {
   }
   return best;
 };
+/** The samples of a frame that may shift with no picture changing: the recorder draws a still screen's pixels anew as the status bar's minute turns, and one of the 825 comes back 6 off. A row's shade alone moves over 120. */
+const REDRAWN = 8;
 /** The frame a film rests longest on, other than its first. */
 const longestRest = (frames: ReadonlyArray<Bitmap>) => {
   const looks = frames.map((f) => {
@@ -1672,7 +1674,7 @@ const longestRest = (frames: ReadonlyArray<Bitmap>) => {
     return seen;
   });
   const same = (a: Profile = [], b: Profile = []) =>
-    a.every((v, i) => Math.abs(v - (b[i] ?? 0)) < 6);
+    a.filter((v, i) => Math.abs(v - (b[i] ?? 0)) >= 6).length <= REDRAWN;
   let best = { at: 0, length: 0 };
   let from = 0;
   for (let i = 1; i <= looks.length; i++) {
