@@ -36,7 +36,7 @@ import {
   microphoneGranted,
   feelLog,
 } from '../ios-sim';
-import { describePoint } from '../ios-describe';
+import { describeAll, describePoint, inFront } from '../ios-describe';
 import { type Bitmap, bitmap } from '../ios-bitmap';
 import { folder, removed } from '../ios-files';
 import { filmed } from '../ios-film';
@@ -332,6 +332,20 @@ async function feelVoice(d: IosDrive) {
   );
 }
 
+/** The labels on the screen, read by idb, which sends no touch: a step reads so while the Settings it opened still runs, since the system's shortcuts wake that Settings unseen at a time of their own, and the drive sends nothing once another app was asked for. */
+async function labelsInFront(udid: string) {
+  const out = await describeAll(udid);
+  if (out.exitCode !== 0) return [];
+  const all: { AXLabel?: string | null }[] = JSON.parse(out.stdout);
+  return all.map((e) => e.AXLabel ?? '');
+}
+
+/** Waits until the screen says `words`, at most `ms`. */
+async function saidInFront(udid: string, words: string, ms: number) {
+  const by = Date.now() + ms;
+  while (Date.now() < by && !(await labelsInFront(udid)).includes(words)) await Bun.sleep(300);
+}
+
 /** The microphone refused on the system's prompt: the denied screen, and its button opening Settings and nothing else; the hymnal shown again asks no second time, by the tuner's own notes: refused once, iOS answers a request with no prompt. */
 async function denied(d: IosDrive, k: Kit) {
   await d.open();
@@ -363,14 +377,19 @@ async function denied(d: IosDrive, k: Kit) {
   d.report('tuner: Open Settings opens Settings, and nothing else', opened, front);
   frontBegins(d.udid);
   await d.drive(['open', app]);
-  const still = await k.until('Microphone is off for Hymnal', 6000);
-  const prompted = (await k.all()).some((n) => /^Don.t Allow$/.test(n.label ?? ''));
+  const words = 'Microphone is off for Hymnal';
+  await saidInFront(d.udid, words, 6000);
   await Bun.sleep(1000);
+  const labels = await labelsInFront(d.udid);
+  const said = labels.includes(words);
+  const prompted = labels.some((l) => /^Don.t Allow$/.test(l));
+  const since = (await strayed(d.udid)) ?? 'the hymnal alone';
+  const { name } = await inFront(d.udid);
   const asked = (await k.noted()).filter((n) => n.what === 'asks for the microphone').length;
   d.report(
     'tuner: back from Settings with the microphone still off, it says so and does not ask again',
-    still !== undefined && !prompted && asked === 1,
-    `words=${still?.label ?? 'none'} prompted again=${prompted} asked=${asked}`,
+    said && name === 'Hymnal' && !prompted && asked === 1,
+    `words said=${said} in front=${name} prompted again=${prompted} asked=${asked}; since then: ${since}`,
   );
 }
 
