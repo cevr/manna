@@ -802,9 +802,9 @@ const KEYS_RUN = 8;
 /** The light keyboard's ground, on the simulator's screen. */
 const KEYS = [223, 223, 226] as const;
 
-/** The bar and the keyboard in one frame: the keyboard's top, known by its own ground under it (the screen's foot, 874, when none shows), and the points from the foot of the bar's glass up to it. The foot is read on whichever column shows the capsule tallest, since its round ends, its marks and `Cancel` cross each column in turn; a run taller than the capsule is glass met with something under it, and no reading. Where the glass meets the keyboard, the keyboard is drawn over the rest of the bar, so the foot stands that rest past the top, read as less than 0. */
+/** The bar and the keyboard in one frame: the keyboard's top, known by its own ground under it (the screen's foot, 874, when none shows), and the points from the foot of the bar's glass up to it. The open capsule stands on the screen in the glass's own colour, and is looked for in that: the glass mixed with the ground stands nearer the ground, and takes the film's blurred edges for more of the capsule. The foot is read on whichever column shows the capsule tallest, since its round ends, its marks and `Cancel` cross each column in turn; a run taller than the capsule is glass met with something under it, and no reading. Where the glass meets the keyboard, the keyboard is drawn over the rest of the bar, so the foot stands that rest past the top, read as less than 0. */
 const riding = (f: Bitmap) => {
-  const glass = glassOver('light');
+  const glass = hex(theme.light.glass);
   const isTop = (y: number) =>
     Array.from({ length: KEYS_RUN }, (_, i) => f.at(KEYS_X, y + i)).every((c) => near(c, KEYS));
   let keys = 440;
