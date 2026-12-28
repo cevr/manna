@@ -110,6 +110,9 @@ export const uninstalled = async (udid: string) =>
   tried(['xcrun', 'simctl', 'uninstall', simulator(udid), app]);
 export const terminated = async (udid: string) =>
   tried(['xcrun', 'simctl', 'terminate', simulator(udid), app]);
+/** Settings ended, by the step that opened it: left running, it tells the system its shortcuts, which some half a minute later has it opened again. */
+export const settingsEnded = async (udid: string) =>
+  run(['xcrun', 'simctl', 'terminate', simulator(udid), 'com.apple.Preferences']);
 /** The app's data folder on this Mac. */
 export const container = async (udid: string) =>
   (await run(['xcrun', 'simctl', 'get_app_container', simulator(udid), app, 'data'])).stdout.trim();

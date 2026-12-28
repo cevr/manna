@@ -34,6 +34,7 @@ import {
   microphoneGranted,
   feelLog,
   microphoneAsks,
+  settingsEnded,
 } from '../ios-sim';
 import { describePoint } from '../ios-describe';
 import { type Bitmap, bitmap } from '../ios-bitmap';
@@ -361,6 +362,7 @@ async function denied(d: IosDrive, k: Kit) {
     front = (await strayed(d.udid)) ?? 'the hymnal alone';
   const opened = front.startsWith(right);
   d.report('tuner: Open Settings opens Settings, and nothing else', opened, front);
+  if (opened) await settingsEnded(d.udid);
   frontBegins(d.udid);
   await d.drive(['open', app]);
   const still = await k.until('Microphone is off for Hymnal', 6000);
