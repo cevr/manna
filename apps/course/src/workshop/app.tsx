@@ -44,7 +44,7 @@ const titleOf = (route: Route) => {
 
 const pathOf = (href: string) => href.replace(/[?#].*$/, '');
 
-/** The course's pages under one head, the address choosing between them. */
+/** The workshop's pages under one head, the address choosing between them. */
 export const App = (props: { readonly home: Home }) => {
   const entry = useAtomValue(() => UrlAtom.entry);
   const href = useAtomValue(() => UrlAtom.href);
@@ -57,7 +57,7 @@ export const App = (props: { readonly home: Home }) => {
   createEffect(
     () => pathOf(href()),
     (_, before) => {
-      document.title = `${titleOf(route())} · The prophecy course`;
+      document.title = `${titleOf(route())} · Workshop`;
       if (before === undefined || entry().navigation === 'traverse') return;
       window.scrollTo(0, 0);
       main?.focus({ preventScroll: true });
@@ -70,7 +70,9 @@ export const App = (props: { readonly home: Home }) => {
         Skip to the page
       </a>
       <header class="masthead">
-        <p>The prophecy course</p>
+        <p>
+          <a href="/">Prophecy and History</a> · Workshop
+        </p>
         <nav aria-label="The course">
           <For each={NAV}>
             {(each) => (

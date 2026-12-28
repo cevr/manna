@@ -4,7 +4,8 @@ import { For } from 'solid-js';
 
 import { fileName } from '../content/names.ts';
 import type { Home, Visual } from '../content/schema.ts';
-import { File, Filters, KIND_WORDS, Line, Link } from './parts.tsx';
+import { File } from '../parts/file.tsx';
+import { Filters, KIND_WORDS, Line, Link } from './parts.tsx';
 import { KINDS, to } from './url.ts';
 
 /** Every visual the lessons call for, by kind and by the part whose lessons use it. */

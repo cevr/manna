@@ -6,7 +6,8 @@ import { For } from 'solid-js';
 import { fileName } from '../content/names.ts';
 import type { Decision } from '../content/schema.ts';
 import { Turn } from './lessons.tsx';
-import { File, Filters, Line, Link, Prose } from './parts.tsx';
+import { File } from '../parts/file.tsx';
+import { Filters, Line, Link, Prose } from './parts.tsx';
 import { ANSWERED, to } from './url.ts';
 
 const WORDS = { all: 'All', open: 'Not yet answered', answered: 'Answered' } as const;

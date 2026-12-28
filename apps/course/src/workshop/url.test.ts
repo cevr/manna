@@ -36,35 +36,37 @@ describe('an address', () => {
     [to.researchFile('01', 4), { _tag: 'ResearchFile', file: '01', section: 4 }],
     [to.visuals('paint', 2), { _tag: 'Visuals', kind: 'paint', part: 2 }],
   ])('%s leads where the link that wrote it says', (href, route) => {
+    expect(href).toStartWith('/workshop');
     expect(read(href)).toEqual(route);
   });
 
   test('leaves what is at its default out', () => {
     expect([to.sheet('cis', 1), to.lesson(4), to.lessons(), to.decisions(), to.visuals()]).toEqual([
-      '/guides/cis/1',
-      '/lessons/4',
-      '/lessons',
-      '/decisions',
-      '/visuals',
+      '/workshop/guides/cis/1',
+      '/workshop/lessons/4',
+      '/workshop/lessons',
+      '/workshop/decisions',
+      '/workshop/visuals',
     ]);
   });
 
   test.each([
-    '/lessons/31',
-    '/lessons/0',
-    '/lessons/four',
-    '/decisions/22',
-    '/guides/cis/51',
-    '/guides/pp/1',
-    '/guides/cis/about/none',
-    '/guides/xx',
-    '/research/15',
-    '/elsewhere',
+    '/workshop/lessons/31',
+    '/workshop/lessons/0',
+    '/workshop/lessons/four',
+    '/workshop/decisions/22',
+    '/workshop/guides/cis/51',
+    '/workshop/guides/pp/1',
+    '/workshop/guides/cis/about/none',
+    '/workshop/guides/xx',
+    '/workshop/research/15',
+    '/workshop/elsewhere',
+    '/decisions/4',
   ])('%s names nothing the course holds, and leads nowhere', (href) => {
     expect(read(href)).toEqual({ _tag: 'Nowhere' });
   });
 
   test('reads a broken filter as its default', () => {
-    expect(read('/decisions?show=banana')).toEqual({ _tag: 'Decisions', show: 'all' });
+    expect(read('/workshop/decisions?show=banana')).toEqual({ _tag: 'Decisions', show: 'all' });
   });
 });
