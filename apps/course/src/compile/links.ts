@@ -44,20 +44,24 @@ const runOf = (match: RegExpMatchArray): Run => {
   return { ...link, footnote: true };
 };
 
+/** Whether a run is a mark that has no words: a page, a line's end, a printed note. */
+const isMark = (run: Run) =>
+  run.page !== undefined || run.turn !== undefined || run.aside !== undefined;
+
 const OPENING = /[(“‘]+$/;
 const CLOSING = /^[.,;:?!)”’]+/;
 
 /** Moves the stops that touch a link from the words on either side of it onto the link. */
 export const joined = (runs: ReadonlyArray<Run>): ReadonlyArray<Run> => {
   const isPlain = (run: Run | undefined): run is Run =>
-    run !== undefined && run.link === undefined && run.page === undefined;
+    run !== undefined && run.link === undefined && !isMark(run);
   const taken = (run: Run | undefined, stops: RegExp) => {
     if (!isPlain(run) || run.stress !== undefined) return '';
     return stops.exec(run.text)?.[0] ?? '';
   };
   return runs
     .map((run, at): Run => {
-      if (run.link === undefined) {
+      if (run.link === undefined && !isMark(run)) {
         const head = [taken(run, CLOSING)].filter(() => runs[at - 1]?.link !== undefined).join('');
         const rest = run.text.slice(head.length);
         const tail = [OPENING.exec(rest)?.[0] ?? '']
@@ -65,6 +69,7 @@ export const joined = (runs: ReadonlyArray<Run>): ReadonlyArray<Run> => {
           .join('');
         return { ...run, text: rest.slice(0, rest.length - tail.length) };
       }
+      if (run.link === undefined) return run;
       const before = taken(runs[at - 1], OPENING);
       const after = taken(runs[at + 1], CLOSING);
       return {
@@ -73,7 +78,7 @@ export const joined = (runs: ReadonlyArray<Run>): ReadonlyArray<Run> => {
         ...Object.fromEntries([['after', after] as const].filter(([, stops]) => stops !== '')),
       };
     })
-    .filter((run) => run.text !== '' || run.page !== undefined);
+    .filter((run) => run.text !== '' || isMark(run));
 };
 
 /** A line's text in runs, each stop still where it was typed. */
@@ -96,9 +101,12 @@ export const runsOf = (text: string) => joined(looseRunsOf(text));
 export const wordsOf = (runs: ReadonlyArray<Run>) =>
   runs.map((run) => `${run.before ?? ''}${run.text}${run.after ?? ''}`).join('');
 
-/** Everything some runs link to, in order. */
+/** Everything some runs link to, in order, the links of their printed notes among them. */
 export const targetsOf = (runs: ReadonlyArray<Run>): ReadonlyArray<Target> =>
-  runs.flatMap((run) => run.link ?? []);
+  runs.flatMap((run) => [
+    ...[run.link ?? []].flat(),
+    ...(run.aside?.runs ?? []).flatMap((each) => each.link ?? []),
+  ]);
 
 const typeset = (text: string, after: string) => {
   const from = after.length;

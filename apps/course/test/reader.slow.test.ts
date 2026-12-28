@@ -1,8 +1,8 @@
 /* oxlint-disable effect/noAsyncFunction, effect/noNewPromise, effect/noTestLifecycleHooks -- a browser check, a host boundary: Playwright answers with promises, and one browser and one server serve every case. */
 
 /**
- * The built site as its reader opens it: its four pages at a phone's width and a laptop's, in light
- * and in dark. It needs `bun run build` first; `bun run test:slow` builds, then runs it.
+ * The built site as its reader opens it: each kind of page, and a chapter of each of the nine books,
+ * at a phone's width and a laptop's, in light and in dark. It needs `bun run build` first; `bun run test:slow` builds, then runs it.
  * A picture of each page is kept in `node_modules/.cache/reader-shots/`.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
@@ -18,6 +18,20 @@ const PAGES = {
   lesson: '/lessons/33',
   chapter: '/books/cis/1',
   note: '/notes/babylon',
+  books: '/#books',
+  contents: '/books/cis',
+} as const;
+/** A chapter of each of the nine books: pages many screens long, pictured only where they open. */
+const CHAPTERS = {
+  'chapter of SDP': '/books/sdp/8',
+  'chapter of SSP': '/books/ssp/4',
+  'chapter of CIS': '/books/cis/14',
+  'chapter of PP': '/books/pp/1',
+  'chapter of PK': '/books/pk/40',
+  'chapter of DA': '/books/da/1',
+  'chapter of AA': '/books/aa/1',
+  'chapter of GC': '/books/gc/1',
+  'chapter of DAR': '/books/dar/9',
 } as const;
 const ANSWERS = 76;
 
@@ -107,31 +121,48 @@ describe.each([
   { width: 1280, colorScheme: 'light' },
   { width: 1280, colorScheme: 'dark' },
 ] as const)('the reader at $width px in $colorScheme', (look) => {
-  test.each(Object.entries(PAGES))(
-    'opens the %s, with one way to the workshop',
-    async (name, path) => {
-      await visit(look, path, async (page) => {
-        const paper = await page.evaluate(() => {
-          const [red = 0] = getComputedStyle(document.body).backgroundColor.match(/\d+/g) ?? [];
-          return Number(red) > 128;
-        });
-        expect(paper).toBe(look.colorScheme === 'light');
-        expect(await page.locator('a[href^="/workshop"]').count()).toBe(1);
-        const drawn = await page
-          .locator('img')
-          .evaluateAll((all) =>
-            Promise.all(
-              all.map(
-                (image) => image instanceof HTMLImageElement && image.decode().then(() => true),
-              ),
-            ),
-          );
-        expect(drawn).toEqual(drawn.map(() => true));
-        const file = `${SHOTS}/${name}-${String(look.width)}-${look.colorScheme}`;
-        await page.screenshot({ path: `${file}.png` });
-        await page.screenshot({ path: `${file}-whole.png`, fullPage: true });
+  const opens = (
+    name: string,
+    path: string,
+    picture: (page: Page, file: string) => Promise<unknown>,
+  ) =>
+    visit(look, path, async (page) => {
+      const paper = await page.evaluate(() => {
+        const [red = 0] = getComputedStyle(document.body).backgroundColor.match(/\d+/g) ?? [];
+        return Number(red) > 128;
       });
-    },
+      expect(paper).toBe(look.colorScheme === 'light');
+      expect(await page.locator('a[href^="/workshop"]').count()).toBe(1);
+      const drawn = await page
+        .locator('img')
+        .evaluateAll((all) =>
+          Promise.all(
+            all.map(
+              (image) => image instanceof HTMLImageElement && image.decode().then(() => true),
+            ),
+          ),
+        );
+      expect(drawn).toEqual(drawn.map(() => true));
+      const file = `${SHOTS}/${name.replaceAll(' ', '-')}-${String(look.width)}-${look.colorScheme}`;
+      await page.screenshot({ path: `${file}.png` });
+      await picture(page, file);
+    });
+
+  test.each(Object.entries(PAGES))('opens the %s, with one way to the workshop', (name, path) =>
+    opens(name, path, (page, file) =>
+      page.screenshot({ path: `${file}-whole.png`, fullPage: true }),
+    ),
+  );
+
+  test.each(Object.entries(CHAPTERS))(
+    'opens a %s, with verses to open and a way on',
+    (name, path) =>
+      opens(name, path, async (page) => {
+        expect(await page.locator('.text button.ref').count()).toBeGreaterThan(0);
+        expect(
+          await page.getByRole('navigation', { name: 'Chapters' }).getByRole('link').count(),
+        ).toBeGreaterThan(0);
+      }),
   );
 });
 
@@ -192,8 +223,62 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
       await page.waitForFunction(
         () => (document.getElementById('books')?.getBoundingClientRect().top ?? 900) < 200,
       );
-      await page.getByRole('link', { name: /^Read chapter 1/ }).click();
+      await page.getByRole('link', { name: 'The Cross and Its Shadow' }).click();
+      await page.getByRole('heading', { level: 1, name: 'The Cross and Its Shadow' }).waitFor();
+      expect(await page.locator('.contents li').count()).toBe(50);
+      await page.getByRole('link', { name: 'Light in the Darkness' }).click();
       await page.getByRole('heading', { level: 1, name: 'Light in the Darkness' }).waitFor();
+    });
+  });
+
+  test('opens a verse and a printed note beside the line of an old book', async () => {
+    await visit(look, CHAPTERS['chapter of SDP'], async (page) => {
+      const mark = page.getByRole('button', { name: /^The printed note/ }).first();
+      await mark.click();
+      const note = page.getByRole('group', { name: 'The printed note' });
+      const verse = note.locator('button.ref').first();
+      await verse.click();
+      await page.locator('.opened .o-v').waitFor();
+      expect(await verse.getAttribute('aria-expanded')).toBe('true');
+      await page.keyboard.press('Escape');
+      await page.locator('.opened .o-v').waitFor({ state: 'detached' });
+      expect(await verse.evaluate((link) => link === document.activeElement)).toBe(true);
+      await verse.click();
+      await page.locator('.opened .o-v').waitFor();
+      await mark.click();
+      await page.locator('.opened').first().waitFor({ state: 'detached' });
+      expect(await page.locator('.opened').count()).toBe(0);
+      expect(await mark.evaluate((link) => link === document.activeElement)).toBe(true);
+    });
+  });
+
+  test('goes to the chapter before, the one after, and the book’s contents', async () => {
+    await visit(look, '/books/dar/13', async (page) => {
+      const steps = page.getByRole('navigation', { name: 'Chapters' }).getByRole('link');
+      expect(await steps.count()).toBe(2);
+      await steps.last().click();
+      await page.waitForURL((url) => url.pathname === '/books/dar/14');
+      await page.locator('h1').waitFor();
+      await steps.first().click();
+      await page.waitForURL((url) => url.pathname === '/books/dar/13');
+      await page.locator('.kicker').getByRole('link').click();
+      await page.getByRole('heading', { level: 1, name: 'Daniel and the Revelation' }).waitFor();
+      expect(await page.locator('.contents').count()).toBe(2);
+      await page.locator('.contents').first().getByRole('link').first().click();
+      await page.waitForURL((url) => url.pathname === '/books/dar/1');
+      await page.locator('h1').waitFor();
+      expect(await steps.count()).toBe(1);
+    });
+  });
+
+  test('goes from a lesson to the chapter it is taken from, which lists the lesson', async () => {
+    await visit(look, PAGES.lesson, async (page) => {
+      await page.locator('.near').getByRole('link', { name: 'chapter 40' }).click();
+      await page.waitForURL((url) => url.pathname === CHAPTERS['chapter of PK']);
+      await page
+        .locator('.links')
+        .getByRole('link', { name: /^33\. / })
+        .waitFor();
     });
   });
 });
@@ -217,6 +302,15 @@ describe.each([
       await page.waitForFunction(() => window.scrollY === 2000);
       await page.reload({ waitUntil: 'networkidle' });
       await page.waitForFunction(() => window.scrollY === 2000);
+    });
+  });
+
+  test('returns to the line of a chapter whose lesson was followed', async () => {
+    await visit(look, CHAPTERS['chapter of PK'], async (page) => {
+      await page.locator('.text button.ref').first().click();
+      const lesson = page.locator('.links').getByRole('link', { name: /^33\. / });
+      await thereAndBack(page, lesson, PAGES.lesson);
+      expect(await page.locator('.opened').count()).toBe(1);
     });
   });
 

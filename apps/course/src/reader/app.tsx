@@ -9,6 +9,7 @@ import { fileName } from '../content/names.ts';
 import type { Front } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
 import { isPlain } from '../parts/link.tsx';
+import { BookPage } from './book.tsx';
 import { ChapterPage } from './chapter.tsx';
 import { FrontPage } from './front.tsx';
 import { go, Link } from './go.ts';
@@ -215,6 +216,17 @@ export const App = (props: { readonly front: Front }) => {
                   {(lesson) => (
                     <Titled title={lesson.title}>
                       <LessonPage lesson={lesson} />
+                    </Titled>
+                  )}
+                </File>
+              )}
+            </Match>
+            <Match when={at('Book')}>
+              {(now) => (
+                <File name={fileName.book(now().book)} kind="Book">
+                  {(book) => (
+                    <Titled title={book.title}>
+                      <BookPage book={book} />
                     </Titled>
                   )}
                 </File>

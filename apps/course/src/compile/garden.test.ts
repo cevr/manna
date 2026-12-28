@@ -1,25 +1,30 @@
 import { describe, expect, test } from 'bun:test';
 import { Effect, Option } from 'effect';
 
-import type { Block, SiteFile, Target, Tie } from '../content/schema.ts';
+import { RecordBlock, recordFile } from '../content/record.ts';
+import type { Block, Run, SiteFile, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { content, textOf } from './fixtures.ts';
+import { CHAPTERS, content, textOf } from './fixtures.ts';
 import { compileGarden } from './garden.ts';
-import { wordsOf } from './links.ts';
+import { targetsOf, wordsOf } from './links.ts';
+import { decodeJsonl } from './source.ts';
 
-const site = Effect.runSync(compileGarden(content));
+const FIRST = recordFile.chapter('cis', 1);
+const site = Effect.runSync(compileGarden(content, CHAPTERS));
 const files = [...site.files.values()];
 
 const ofTag = <K extends SiteFile['_tag']>(tag: K) =>
   files.filter((file): file is Extract<SiteFile, { readonly _tag: K }> => file._tag === tag);
 const notes = ofTag('Note');
 const lessons = ofTag('ReadLesson');
-const [chapter] = ofTag('ReadChapter');
+const chapters = ofTag('ReadChapter');
+const books = ofTag('Book');
+const [chapter] = chapters;
 
 /** What the site compiles to with one record's words changed: what it refuses with, or its files. */
 const compiledWith = (file: string, change: (text: string) => string) =>
   Effect.runSync(
-    compileGarden(new Map([...content, [file, change(textOf(file))]])).pipe(
+    compileGarden(new Map([...content, [file, change(textOf(file))]]), CHAPTERS).pipe(
       Effect.match({
         onFailure: (problem) => ({ refusal: problem.message, files: [] }),
         onSuccess: (garden) => ({ refusal: '', files: [...garden.files.values()] }),
@@ -31,6 +36,11 @@ const refusalOf = (file: string, change: (text: string) => string) =>
 
 const runsOf = (blocks: ReadonlyArray<Block>) =>
   blocks.flatMap((block) => passagesOf(block).flat());
+/** Everything some blocks link to: in their words, and by the chapter a reference of theirs cites. */
+const linksIn = (blocks: ReadonlyArray<Block>) => [
+  ...blocks.flatMap((block) => passagesOf(block).flatMap(targetsOf)),
+  ...blocks.flatMap((block) => ('cites' in block && block.cites) || []),
+];
 const nameOf = (target: Target) => `${target.kind}:${target.id}`;
 const namesOf = (ties: ReadonlyArray<Tie>) =>
   ties.map((tie) =>
@@ -51,7 +61,8 @@ const pointing = (link: string) => ({
     .map(([file]) => `lesson:${String(Number(file.slice(8, 11)))}`),
   chapters: textOf('garden/chapters.md')
     .split('\n')
-    .filter((line) => line.startsWith('- ') && line.includes(`[[${link}|`)).length,
+    .filter((line) => line.includes(`[[${link}|`))
+    .map((line) => `chapter:${line.slice(2, line.indexOf(':')).toLowerCase().replace(' ', '-')}`),
   notes: [...content]
     .filter(([file, text]) => file.startsWith('garden/notes/') && text.includes(`[[${link}|`))
     .map(([file]) => `note:${file.slice(13, -3)}`),
@@ -62,11 +73,20 @@ describe('the links between records', () => {
     const pages = new Set([
       ...lessons.map((lesson) => `lesson:${String(lesson.n)}`),
       ...notes.map((note) => `note:${note.id}`),
+      ...books.flatMap(({ id, sections }) =>
+        sections.flatMap((section) =>
+          section.chapters.map(({ n }) => `chapter:${id}-${String(n)}`),
+        ),
+      ),
     ]);
     const leading = [
       ...lessons.map((lesson) => ({
         opens: lesson.opens,
-        blocks: [...lesson.text, ...[lesson.plan].filter(() => lesson.text.length === 0)],
+        blocks: [
+          ...lesson.text,
+          lesson.books,
+          ...[lesson.plan].filter(() => lesson.text.length === 0),
+        ],
         ties: [...lesson.needs, ...lesson.linkedFrom],
       })),
       ...notes.map((note) => ({
@@ -74,7 +94,7 @@ describe('the links between records', () => {
         blocks: [...note.text, ...note.neighbours],
         ties: note.linkedFrom,
       })),
-      ...ofTag('ReadChapter').map(({ opens, text }) => ({ opens, blocks: text, ties: [] })),
+      ...chapters.map(({ opens, text, linkedFrom }) => ({ opens, blocks: text, ties: linkedFrom })),
       {
         opens: { verses: {}, notes: {} },
         blocks: [],
@@ -88,9 +108,7 @@ describe('the links between records', () => {
       },
     ];
     const targets = leading.flatMap(({ opens, blocks, ties }) => [
-      ...runsOf(blocks)
-        .flatMap((run) => run.link ?? [])
-        .map((to) => ({ to, opens })),
+      ...linksIn(blocks).map((to) => ({ to, opens })),
       ...ties.flatMap(({ to }) => to ?? []).map((to) => ({ to, opens })),
     ]);
     expect(targets.length).toBeGreaterThan(300);
@@ -127,34 +145,61 @@ describe('the links between records', () => {
     for (const note of notes) {
       const from = pointing(`note:${note.id}`);
       const names = namesOf(note.linkedFrom);
-      const linked = new Set([...from.lessons, ...from.written, ...from.notes]);
-      expect(names.filter((name) => name.includes(':')).toSorted()).toEqual([...linked].toSorted());
-      expect(names.length).toBe(linked.size + from.chapters);
+      const linked = new Set([...from.lessons, ...from.written, ...from.notes, ...from.chapters]);
+      expect(names.toSorted()).toEqual([...linked].toSorted());
     }
     const babylon = notes.find((note) => note.id === 'babylon');
     expect(namesOf(babylon?.linkedFrom ?? [])).toEqual([
       ...[28, 29, 32, 33, 35, 38, 44, 140, 146, 150].map((n) => `lesson:${String(n)}`),
-      'Prophets and Kings',
-      'Prophets and Kings',
-      'The Story of Daniel the Prophet',
+      'chapter:pk-37',
+      'chapter:pk-39',
+      'chapter:sdp-5',
     ]);
+  });
+
+  test('are counted back to a chapter: it lists every lesson taken from its pages, and the notes that cite it', () => {
+    const listed = new Map(chapters.map((each) => [`${each.book.id} ${String(each.n)}`, each]));
+    expect(listed.get('cis 1')?.linkedFrom).toEqual([
+      { to: { kind: 'lesson', id: '4' }, title: '4. Why a lamb?', why: 'Taken from CIS 15–27.' },
+    ]);
+    for (const { book, n, linkedFrom } of chapters) {
+      const to = `chapter:${book.id}-${String(n)}`;
+      const from = [
+        ...lessons.map((lesson) => ({
+          name: `lesson:${String(lesson.n)}`,
+          blocks: [lesson.books, ...lesson.text],
+        })),
+        ...notes.map((note) => ({
+          name: `note:${note.id}`,
+          blocks: [...note.text, ...note.neighbours],
+        })),
+      ].filter(({ blocks }) => linksIn(blocks).map(nameOf).includes(to));
+      expect(namesOf(linkedFrom)).toEqual(from.map(({ name }) => name));
+    }
+  });
+
+  test('name a chapter by the title it has, or are refused', () => {
+    expect(
+      refusalOf('garden/chapters.md', (text) => text.replace('In the Court', 'At the Court')),
+    ).toBe('content/garden/chapters.md:4: the book has "In the Court of Babylon" here');
   });
 
   test('are found again on every page a note lists: the page that is listed links to the note', () => {
     const linksOn = new Map<string, ReadonlyArray<string>>([
       ...lessons.map(({ n, heading, text, plan }) => {
         const read = [...text, ...[plan].filter(() => text.length === 0)];
-        const runs = [...heading, ...runsOf(read)];
-        return [`lesson:${String(n)}`, runs.flatMap((run) => run.link ?? []).map(nameOf)] as const;
+        return [
+          `lesson:${String(n)}`,
+          [...targetsOf(heading), ...linksIn(read)].map(nameOf),
+        ] as const;
       }),
+      ...chapters.map(
+        ({ book, n, heading }) =>
+          [`chapter:${book.id}-${String(n)}`, targetsOf(heading).map(nameOf)] as const,
+      ),
       ...notes.map(
         ({ id, text, neighbours }) =>
-          [
-            `note:${id}`,
-            runsOf([...text, ...neighbours])
-              .flatMap((run) => run.link ?? [])
-              .map(nameOf),
-          ] as const,
+          [`note:${id}`, linksIn([...text, ...neighbours]).map(nameOf)] as const,
       ),
     ]);
     const oneWay = notes.flatMap((note) =>
@@ -213,9 +258,17 @@ describe('a lesson', () => {
 });
 
 describe('the first chapter of The Cross and Its Shadow', () => {
-  const printed = textOf('garden/chapters/cis-001.md')
-    .replace(/\[\[page:\d+\]\] ?/g, '')
-    .replace(/\^?\[\[\w+:[\w-]+\|([^\]]+)\]\]/g, '$1');
+  /** The words of the record as it is stored, a line for each block and for each row of a table. */
+  const printed = Effect.runSync(
+    decodeJsonl(FIRST, textOf(FIRST).slice(textOf(FIRST).indexOf('\n') + 1), RecordBlock),
+  )
+    .flatMap(({ record }) => {
+      const wordsIn = (runs: ReadonlyArray<Run>) => runs.map((run) => run.text).join('');
+      if (record._tag === 'Heading') return [record.text];
+      if (record._tag === 'Words') return [wordsIn(record.runs)];
+      return record.rows.map((row) => row.map(wordsIn).join(' | '));
+    })
+    .join('\n');
 
   test('asks its 76 questions, the words of every answer in the text as it is stored', () => {
     expect(chapter?.asks.length).toBe(76);
@@ -244,7 +297,7 @@ describe('the first chapter of The Cross and Its Shadow', () => {
 
   test('is refused when its text no longer holds an answer', () => {
     expect(
-      refusalOf('garden/chapters/cis-001.md', (text) =>
+      refusalOf(FIRST, (text) =>
         text.replace('the Lord has given a compass', 'the Lord gave a compass'),
       ),
     ).toMatch(/cis-key\.jsonl:1: the answer to q1a is not in CIS 15\.1/);

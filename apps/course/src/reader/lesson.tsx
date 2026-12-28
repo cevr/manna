@@ -2,26 +2,16 @@ import { Match, Show, Switch } from '@solidjs/web';
 import { Option } from 'effect';
 import { For } from 'solid-js';
 
-import type { LessonRef, ReadLesson } from '../content/schema.ts';
-import { Link } from './go.ts';
+import type { Block, LessonRef, ReadLesson } from '../content/schema.ts';
 import { Name } from './row.tsx';
-import { Article, Piece, Ties } from './text.tsx';
+import { Article, Code, Piece, Step, Ties } from './text.tsx';
 import { to } from './url.ts';
 
-const Step = (props: { readonly says: string; readonly lesson: Option.Option<LessonRef> }) => (
-  <p>
-    <Show when={Option.getOrUndefined(props.lesson)}>
-      {(lesson) => (
-        <>
-          <span>{props.says}</span>
-          <Link href={to.lesson(lesson().n)}>
-            {lesson().n}. {lesson().title}
-          </Link>
-        </>
-      )}
-    </Show>
-  </p>
-);
+const placeOf = (lesson: Option.Option<LessonRef>) =>
+  Option.map(lesson, ({ n, title }) => ({ href: to.lesson(n), text: `${String(n)}. ${title}` }));
+
+/** Whether a block of named rows has any. */
+const hasRows = (block: Block) => block._tag === 'Named' && block.rows.length > 0;
 
 /** A lesson: its written text, or its plan alone, then what it needs and everything that links to it. */
 export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
@@ -60,7 +50,12 @@ export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
         </section>
       </Match>
     </Switch>
-    <Show when={props.lesson.deeper.length > 0}>
+    <Show
+      when={
+        props.lesson.text.length > 0 &&
+        (props.lesson.deeper.length > 0 || hasRows(props.lesson.books))
+      }
+    >
       <section class="end">
         <h2>Go deeper</h2>
         <For each={props.lesson.deeper}>
@@ -72,18 +67,21 @@ export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
               </summary>
               <blockquote class="old">
                 <p>{book.text}</p>
-                <footer>{book.ref}</footer>
+                <footer>
+                  <Code text={book.ref} cites={book.cites} />
+                </footer>
               </blockquote>
             </details>
           )}
         </For>
+        <Piece block={props.lesson.books} opens={props.lesson.opens} />
       </section>
     </Show>
     <Ties title="Needs first" ties={props.lesson.needs} />
     <Ties title="Linked from" ties={props.lesson.linkedFrom} />
     <nav class="step" aria-label="Lessons">
-      <Step says="Before this" lesson={props.lesson.before} />
-      <Step says="After this" lesson={props.lesson.after} />
+      <Step says="Before this" to={placeOf(props.lesson.before)} />
+      <Step says="After this" to={placeOf(props.lesson.after)} />
     </nav>
   </Article>
 );

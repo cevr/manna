@@ -286,7 +286,8 @@ section > h2 {
   padding: 0.55rem 0;
   line-height: 1.4;
 }
-.books span {
+.books span,
+.books a {
   display: block;
 }
 .b-t {
@@ -296,10 +297,22 @@ section > h2 {
   color: var(--soft);
   font-size: var(--t-s);
 }
-.books a {
+.contents {
+  margin: 1.5rem 0 0;
+  padding: 0 0 0 2rem;
+}
+.contents li {
+  line-height: 1.4;
+  padding: 0.4rem 0 0.4rem 0.35rem;
+}
+.contents li::marker {
+  color: var(--soft);
+  font-size: var(--t-s);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.contents a {
   display: inline-block;
-  padding: 0.3rem 0;
-  font-size: 1.0625rem;
+  padding: 0.2rem 0;
 }
 .index {
   display: grid;
@@ -421,6 +434,7 @@ section > h2 {
   outline-offset: 3px;
   border-radius: 2px;
 }
+.fn,
 .fn .ref {
   font-size: var(--t-s);
   color: var(--soft);
@@ -448,6 +462,18 @@ section > h2 {
 .o-v {
   font-size: 1.0625rem;
   line-height: 1.55;
+}
+.o-v.long {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.poem {
+  padding-left: 1.75rem;
+}
+.line {
+  display: block;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
 }
 .vn {
   font-size: 0.7em;
@@ -727,6 +753,9 @@ thead th {
 .near a {
   margin-right: 1.25rem;
   padding: 0.35rem 0;
+}
+.near .nb a {
+  margin-right: 0;
 }
 .tally {
   position: sticky;

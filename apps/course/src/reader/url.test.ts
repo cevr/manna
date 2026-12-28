@@ -7,7 +7,7 @@ import { hrefOf, routeOf, to, WORKSHOP } from './url.ts';
 
 const front: Pick<Front, 'last' | 'books' | 'notes'> = {
   last: 191,
-  books: [{ id: 'cis', title: '', author: '', chapters: 50, here: [{ n: 1, title: '' }] }],
+  books: [{ id: 'cis', title: '', author: '', chapters: 50 }],
   notes: ['babylon'],
 };
 const read = (href: string) => routeOf(front, href);
@@ -17,6 +17,8 @@ describe('the reader’s addresses', () => {
     expect(read(to.front())).toEqual({ _tag: 'Front', at: '' });
     expect(read(to.front('books'))).toEqual({ _tag: 'Front', at: 'books' });
     expect(read(to.lesson(33))).toEqual({ _tag: 'Lesson', lesson: 33 });
+    expect(read(to.book('cis'))).toEqual({ _tag: 'Book', book: 'cis' });
+    expect(read(to.chapter('cis', 50))).toEqual({ _tag: 'Chapter', book: 'cis', chapter: 50 });
     expect(read(to.chapter('cis', 1))).toEqual({ _tag: 'Chapter', book: 'cis', chapter: 1 });
     expect(read(to.note('babylon'))).toEqual({ _tag: 'Note', note: 'babylon' });
   });
@@ -26,8 +28,9 @@ describe('the reader’s addresses', () => {
       '/lessons/192',
       '/lessons/0',
       '/lessons',
-      '/books/cis/2',
-      '/books/sdp/1',
+      '/books/cis/51',
+      '/books/cis/0',
+      '/books/xx',
       '/books/xx/1',
       '/notes/tyre',
       '/decisions',
@@ -46,6 +49,7 @@ describe('the reader’s addresses', () => {
   test('are what a link in a record leads to; a verse opens beside its line', () => {
     expect(hrefOf({ kind: 'note', id: 'babylon' })).toEqual(Option.some('/notes/babylon'));
     expect(hrefOf({ kind: 'lesson', id: '33' })).toEqual(Option.some('/lessons/33'));
+    expect(hrefOf({ kind: 'chapter', id: 'cis-2' })).toEqual(Option.some('/books/cis/2'));
     expect(hrefOf({ kind: 'verse', id: 'daniel-2-38' })).toEqual(Option.none());
   });
 });

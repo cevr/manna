@@ -4,8 +4,9 @@ A static site in two apps, compiled from the same records. Solid 2 and Vite; `@m
 holds every view's address, and an effect-machine the life of each file a page fetches.
 
 - **The reader's site** (`index.html`, `src/reader/`): the front page with the path of 191 lessons,
-  the books and the index; a lesson, or its plan where it is not written; a chapter of an old book
-  with questions beside the lines that answer them; a note, with everything that links to it.
+  the books and the index; a lesson, or its plan where it is not written; the nine old books, each
+  with its contents and every chapter of it, the first of The Cross and Its Shadow with questions
+  beside the lines that answer them; a note. Each lists everything that links to it.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
   follows the work, its ladder, lessons in all their forms, study guides, decisions, research and
   visuals. One link in the reader's foot leads there.
@@ -20,7 +21,7 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden` and `test:reader`. The browser check keeps a picture of each reader's page, light and
+`test:garden`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
 dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
@@ -96,9 +97,33 @@ these marks taken out.
 - **A note** is `garden/notes/<id>.md`: its title, kind and verses between `---` lines, then its text.
 - **A written lesson** is on the reader's site once `garden/lessons/NNN.json` names its painting, the
   drawings the page makes itself, and the quotes of "Go deeper".
-- **A chapter to read** is `garden/chapters/<book>-NNN.md`. Its questions come from
-  `cis-questions/cis-key.jsonl` alone, each beside the paragraph its reference names; an answer whose
-  words the paragraph does not hold is refused.
+- **A chapter to read** is a record of `books/`, below. The questions of The Cross and Its Shadow,
+  chapter 1, come from `cis-questions/cis-key.jsonl` alone, each beside the paragraph its reference
+  names; an answer whose words the paragraph does not hold is refused.
+- **A printed reference** (`SDP 37.2`, `DAR 32-60`), in a lesson's sources, in its quotes or at the
+  end of a paragraph, leads to the chapter it stands in, and that chapter lists the page.
+
+### The old books
+
+`books/` is written by `bun run export-books` from the EGW corpus of the machine it runs on
+(`~/.bible/egw-paragraphs.db`, opened to be read only), and committed; nothing else reads the corpus
+but `scripts/export-books.slow.test.ts`, which holds the records to it. Never edit them by hand. The
+same corpus gives the same bytes. `src/content/record.ts` is their schema:
+
+| File               | What it is                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `index.jsonl`      | a line a book: its edition, and its chapters with their titles and first and last references |
+| `<book>/NNN.jsonl` | a chapter: a line that names it, then a line for each heading, paragraph, poem and table     |
+| `verses.jsonl`     | a line for each chapter of the Bible the books cite, with the verses they cite (King James)  |
+
+- The words stand as the corpus has them, misprints with them. A heading set all in capitals, or all
+  without, is set as the book's other titles are.
+- Five headings are lost in the corpus. `scripts/book-chapters.ts` names each and what its text opens
+  under; the four whose title comes from the book's own questions say so on their page.
+- Prefaces, introductions, appendices and indexes are not chapters, and are not here.
+- The build reads every record and refuses, by file and line, one that does not decode, a chapter
+  missing or out of its place, a reference said twice or out of order, and a link to a verse that is
+  not here. The unit tests read the index and four chapters; `library.slow.test.ts` reads them all.
 
 The reader marks his own answers. The marks are kept in his browser, one entry of `localStorage` a
 chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it is read.

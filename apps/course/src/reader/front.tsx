@@ -92,23 +92,20 @@ export const FrontPage = (props: { readonly front: Front }) => {
       <section id="books" aria-labelledby="books-h">
         <h2 id="books-h">Books to read and answer</h2>
         <p class="under">
-          The old books themselves, chapter by chapter, with questions beside the page.
+          The old books themselves, chapter by chapter, each verse they cite opened beside its line.
+          The first chapter of The Cross and Its Shadow has{' '}
+          <Link href={to.chapter('cis', 1)}>its questions beside the page</Link>.
         </p>
         <ul class="books">
           <For each={props.front.books}>
             {(book) => (
               <li>
-                <span class="b-t">{book.title}</span>
+                <Link class="b-t" href={to.book(book.id)}>
+                  {book.title}
+                </Link>
                 <span class="b-a">
                   {book.author}, {book.chapters} chapters
                 </span>
-                <For each={book.here}>
-                  {(chapter) => (
-                    <Link href={to.chapter(book.id, chapter.n)}>
-                      Read chapter {chapter.n}, {chapter.title}
-                    </Link>
-                  )}
-                </For>
               </li>
             )}
           </For>

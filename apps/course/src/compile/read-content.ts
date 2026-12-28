@@ -11,14 +11,18 @@ export const CONTENT = join(import.meta.dirname, '../../content');
 /** What a picture's address carries, so that a changed picture has a new one. */
 const markOf = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex').slice(0, 8);
 
-/** Every text file of `content/` by its path there, and the mark of each picture a written lesson has. */
-export const readContent = (): Content =>
+/**
+ * Every text file of `content/` by its path there, and the mark of each picture a written lesson
+ * has. The chapters of the old books are many and long: `chapters` names the files of those to read.
+ */
+export const readContent = (chapters: (file: string) => boolean = () => true): Content =>
   new Map(
     readdirSync(CONTENT, { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile())
       .flatMap((entry) => {
         const path = join(entry.parentPath, entry.name);
         const file = relative(CONTENT, path);
+        if (/^books\/\w+\//.test(file) && !chapters(file)) return [];
         if (/\.(?:md|jsonl?)$/.test(file)) return [[file, readFileSync(path, 'utf8')] as const];
         if (/^(?:lessons|garden)\/.+\.(?:svg|png|jpg)$/.test(file))
           return [[file, markOf(readFileSync(path))] as const];

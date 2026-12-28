@@ -2,7 +2,7 @@
 import { type JSX, Match, Show, Switch } from '@solidjs/web';
 import { createEffect, For } from 'solid-js';
 
-import type { Block, Opens, Tie } from '../content/schema.ts';
+import type { Block, Opens, Run, Target, Tie } from '../content/schema.ts';
 import { GreatImage } from './great-image.tsx';
 import { Link } from './go.ts';
 import { Row, Runs } from './row.tsx';
@@ -65,12 +65,49 @@ const Gloss = (props: { readonly gloss: Extract<Block, { readonly _tag: 'Words' 
   </Show>
 );
 
-const Code = (props: { readonly text: string }) => (
+/** A printed reference, leading to the chapter it cites where that is here. */
+export const Code = (props: { readonly text: string; readonly cites?: Target | undefined }) => (
   <Show when={props.text !== ''}>
     {' '}
-    <span class="code">{props.text}</span>
+    <span class="code">
+      <Show
+        when={Option.getOrUndefined(Option.flatMap(Option.fromUndefinedOr(props.cites), hrefOf))}
+        fallback={props.text}
+      >
+        {(href) => <Link href={href()}>{props.text}</Link>}
+      </Show>
+    </span>
   </Show>
 );
+
+interface StepTo {
+  readonly href: string;
+  readonly text: string;
+}
+
+/** The way to the page before this one or after it, nothing where there is none. */
+export const Step = (props: { readonly says: string; readonly to: Option.Option<StepTo> }) => (
+  <p>
+    <Show when={Option.getOrUndefined(props.to)}>
+      {(at) => (
+        <>
+          <span>{props.says}</span>
+          <Link href={at().href}>{at().text}</Link>
+        </>
+      )}
+    </Show>
+  </p>
+);
+
+/** The lines of a poem, as the book turns them. */
+const linesOf = (runs: ReadonlyArray<Run>) => {
+  const lines: Array<Array<Run>> = [[]];
+  for (const run of runs) {
+    if (run.turn === true) lines.push([]);
+    else lines.at(-1)?.push(run);
+  }
+  return lines;
+};
 
 const isBlock = <K extends Block['_tag']>(
   block: Block,
@@ -105,10 +142,21 @@ export const Piece = (props: {
           >
             <p
               id={block().id === '' ? undefined : block().id}
-              class={props.lead === true ? 'lead' : undefined}
+              class={{ lead: props.lead === true, poem: block().poem === true }}
             >
-              <Runs runs={block().runs} lit={props.lit} />
-              <Code text={block().ref} />
+              <Show
+                when={block().poem === true}
+                fallback={<Runs runs={block().runs} lit={props.lit} />}
+              >
+                <For each={linesOf(block().runs)}>
+                  {(line) => (
+                    <span class="line">
+                      <Runs runs={line} lit={props.lit} />
+                    </span>
+                  )}
+                </For>
+              </Show>
+              <Code text={block().ref} cites={block().cites} />
             </p>
           </Row>
         )}
@@ -130,11 +178,13 @@ export const Piece = (props: {
           <Row opens={props.opens} beside={props.beside}>
             <div class="tablewrap" id={block().id === '' ? undefined : block().id}>
               <table>
-                <thead>
-                  <tr>
-                    <For each={block().head}>{(cell) => <th scope="col">{cell}</th>}</For>
-                  </tr>
-                </thead>
+                <Show when={block().head.length > 0}>
+                  <thead>
+                    <tr>
+                      <For each={block().head}>{(cell) => <th scope="col">{cell}</th>}</For>
+                    </tr>
+                  </thead>
+                </Show>
                 <tbody>
                   <For each={block().rows}>
                     {(row) => (

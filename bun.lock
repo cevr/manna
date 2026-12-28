@@ -75,6 +75,7 @@
         "solid-js": "catalog:",
       },
       "devDependencies": {
+        "@manna/core": "workspace:*",
         "@playwright/test": "1.65.1",
         "effect-bun-test": "catalog:",
         "marked": "18.2.1",
