@@ -59,13 +59,32 @@ const visit = async <A>(look: Look, path: string, read: (page: Page) => Promise<
   return found;
 };
 
+/** Resolves with the page's offset once it has stood at one offset for twelve frames, so a smooth scroll still under way is over. */
+const atRest = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((settled) => {
+        let last = window.scrollY;
+        let same = 0;
+        const frame = () => {
+          if (window.scrollY === last) same += 1;
+          else same = 0;
+          last = window.scrollY;
+          if (same >= 12) settled(last);
+          else requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }),
+  );
+
 /** Follows `link`, comes back with the browser's own button, and holds the page to stand where it was left. */
 const thereAndBack = async (page: Page, link: Locator, to: string) => {
   const from = page.url();
+  await atRest(page);
   await link.evaluate((element) =>
     element.scrollIntoView({ block: 'center', behavior: 'instant' }),
   );
-  const left = await page.evaluate(() => window.scrollY);
+  const left = await atRest(page);
   await link.click();
   await page.waitForURL((url) => url.pathname === to);
   await page.locator('h1').waitFor();
