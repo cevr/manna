@@ -354,8 +354,12 @@ async function denied(d: IosDrive, k: Kit) {
     `prompt refused=${refused} words=${off?.label ?? 'none'} button=${settings?.label ?? 'none'} gauge=${gauge}`,
   );
   await k.press(settings);
-  const front = (await strayed(d.udid)) ?? 'the hymnal alone';
-  const opened = front.startsWith('com.apple.Preferences was opened, Settings in front');
+  const right = 'com.apple.Preferences was opened, Settings in front';
+  const by = Date.now() + 10_000;
+  let front = (await strayed(d.udid)) ?? 'the hymnal alone';
+  while (!front.startsWith(right) && Date.now() < by)
+    front = (await strayed(d.udid)) ?? 'the hymnal alone';
+  const opened = front.startsWith(right);
   d.report('tuner: Open Settings opens Settings, and nothing else', opened, front);
   frontBegins(d.udid);
   await d.drive(['open', app]);

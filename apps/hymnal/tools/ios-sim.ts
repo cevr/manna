@@ -134,7 +134,7 @@ export const feelLog = async (udid: string) =>
     '--predicate',
     'eventMessage CONTAINS "[feel]"',
   ]);
-/** The tuner's requests for the microphone in the app's log since `from`, in ms. */
+/** The tuner's requests for the microphone in the app's log since `from`, in ms: the app's own lines alone, since `log show` logs its arguments, these words among them. */
 export const microphoneAsks = async (udid: string, from: number) => {
   const shown = await run([
     'xcrun',
@@ -148,7 +148,7 @@ export const microphoneAsks = async (udid: string, from: number) => {
     '--style',
     'compact',
     '--predicate',
-    'eventMessage CONTAINS "[tuner] asks for the microphone"',
+    'process == "Hymnal" AND eventMessage CONTAINS "[tuner] asks for the microphone"',
   ]);
   return shown.stdout.split('\n').filter((l) => l.includes('[tuner] asks for the microphone'))
     .length;
