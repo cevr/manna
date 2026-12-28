@@ -113,6 +113,7 @@ const liveDevice: Device = {
   readPermission: Effect.tryPromise(() => One.Audio.getRecordingPermissionStatus()),
   askPermission: Effect.tryPromise(() => {
     log('[tuner] asks for the microphone');
+    if (feedOn()) note('asks for the microphone');
     return One.Audio.requestRecordingPermission();
   }),
   openSettings: () => fork(Effect.promise(() => One.openSettings())),

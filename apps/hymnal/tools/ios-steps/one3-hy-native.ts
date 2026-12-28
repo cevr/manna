@@ -30,17 +30,17 @@ import {
   openLink,
   installed,
   uninstalled,
+  booted,
   container,
+  shutDown,
   microphoneGranted,
   feelLog,
-  microphoneAsks,
-  settingsEnded,
 } from '../ios-sim';
 import { describePoint } from '../ios-describe';
 import { type Bitmap, bitmap } from '../ios-bitmap';
 import { folder, removed } from '../ios-files';
 import { filmed } from '../ios-film';
-import { frontBegins, strayed } from '../ios-front';
+import { frontBegins, strayed, watchFront } from '../ios-front';
 import { everyTake } from '../ios-takes';
 import { app } from '../ios-touch';
 import { Option } from 'effect';
@@ -332,9 +332,8 @@ async function feelVoice(d: IosDrive) {
   );
 }
 
-/** The microphone refused on the system's prompt: the denied screen, and its button opening Settings and nothing else; the hymnal shown again asks no second time, by the app's log: refused once, iOS answers a request with no prompt. */
+/** The microphone refused on the system's prompt: the denied screen, and its button opening Settings and nothing else; the hymnal shown again asks no second time, by the tuner's own notes: refused once, iOS answers a request with no prompt. */
 async function denied(d: IosDrive, k: Kit) {
-  const from = Date.now();
   await d.open();
   await openLink(d.udid, tunerLink);
   let refused = false;
@@ -362,18 +361,25 @@ async function denied(d: IosDrive, k: Kit) {
     front = (await strayed(d.udid)) ?? 'the hymnal alone';
   const opened = front.startsWith(right);
   d.report('tuner: Open Settings opens Settings, and nothing else', opened, front);
-  if (opened) await settingsEnded(d.udid);
   frontBegins(d.udid);
   await d.drive(['open', app]);
   const still = await k.until('Microphone is off for Hymnal', 6000);
   const prompted = (await k.all()).some((n) => /^Don.t Allow$/.test(n.label ?? ''));
   await Bun.sleep(1000);
-  const asked = await microphoneAsks(d.udid, from);
+  const asked = (await k.noted()).filter((n) => n.what === 'asks for the microphone').length;
   d.report(
     'tuner: back from Settings with the microphone still off, it says so and does not ask again',
     still !== undefined && !prompted && asked === 1,
     `words=${still?.label ?? 'none'} prompted again=${prompted} asked=${asked}`,
   );
+}
+
+/** The simulator started again, its front watched anew: it ends the Settings a step opened. Left running, Settings tells the system its shortcuts, which some half a minute later has it opened again. */
+async function startedAgain(d: IosDrive) {
+  await d.drive(['close']);
+  await shutDown(d.udid);
+  await booted(d.udid);
+  await watchFront(d.udid);
 }
 
 /** Nothing heard yet, in Auto and then with a string picked: the reading says Listening. */
@@ -690,6 +696,7 @@ export async function tunerChecks(d: IosDrive) {
   const k = kit(d);
   await k.fresh(false);
   await denied(d, k);
+  await startedAgain(d);
   await k.fresh(true);
   await feelVoice(d);
   await fedReading(d, k);
