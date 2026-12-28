@@ -1,0 +1,245 @@
+/* oxlint-disable effect/noAsyncFunction, effect/noNewPromise, effect/noTestLifecycleHooks -- a browser check, a host boundary: Playwright answers with promises, and one browser and one server serve every case. */
+
+/**
+ * The built site as its reader opens it: its four pages at a phone's width and a laptop's, in light
+ * and in dark. It needs `bun run build` first; `bun run test:slow` builds, then runs it.
+ * A picture of each page is kept in `node_modules/.cache/reader-shots/`.
+ */
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+
+import type { Browser, Locator, Page } from '@playwright/test';
+
+import { serveDist } from '../scripts/serve.ts';
+import { launch } from './chromium.ts';
+
+const SHOTS = `${import.meta.dir}/../node_modules/.cache/reader-shots`;
+const PAGES = {
+  front: '/',
+  lesson: '/lessons/33',
+  chapter: '/books/cis/1',
+  note: '/notes/babylon',
+} as const;
+const ANSWERS = 76;
+
+const server = serveDist();
+let browser: Browser;
+beforeAll(async () => {
+  browser = await launch([]);
+});
+afterAll(async () => {
+  await browser.close();
+  await server.stop(true);
+});
+
+interface Look {
+  readonly width: number;
+  readonly reducedMotion?: 'reduce' | 'no-preference';
+  readonly colorScheme?: 'light' | 'dark';
+}
+
+/** Reads the page at `path` with `read`, and holds it to say no error and to need no scrolling sideways. */
+const visit = async <A>(look: Look, path: string, read: (page: Page) => Promise<A>) => {
+  const { width, colorScheme = 'light', reducedMotion = 'no-preference' } = look;
+  const viewport = { width, height: 900 };
+  const context = await browser.newContext({ viewport, colorScheme, reducedMotion });
+  const page = await context.newPage();
+  const errors: Array<string> = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto(new URL(path, server.url).href, { waitUntil: 'networkidle' });
+  await page.locator('h1').waitFor();
+  const found = await read(page);
+  const over = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  await context.close();
+  expect({ path, errors, over }).toEqual({ path, errors: [], over: 0 });
+  return found;
+};
+
+/** Resolves with the page's offset once it has stood at one offset for twelve frames, so a smooth scroll still under way is over. */
+const atRest = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((settled) => {
+        let last = window.scrollY;
+        let same = 0;
+        const frame = () => {
+          if (window.scrollY === last) same += 1;
+          else same = 0;
+          last = window.scrollY;
+          if (same >= 12) settled(last);
+          else requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }),
+  );
+
+/** Follows `link`, comes back with the browser's own button, and holds the page to stand where it was left. */
+const thereAndBack = async (page: Page, link: Locator, to: string) => {
+  const from = page.url();
+  await atRest(page);
+  await link.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  const left = await atRest(page);
+  await link.click();
+  await page.waitForURL((url) => url.pathname === to);
+  await page.locator('h1').waitFor();
+  await page.goBack();
+  await page.waitForURL(from);
+  await page.locator('h1').waitFor();
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(
+    () => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))),
+  );
+  expect(left).toBeGreaterThan(300);
+  expect({ to, top: await page.evaluate(() => window.scrollY) }).toEqual({ to, top: left });
+};
+
+const tallyOf = (page: Page) => page.locator('.tally').textContent();
+
+describe.each([
+  { width: 390, colorScheme: 'light' },
+  { width: 390, colorScheme: 'dark' },
+  { width: 1280, colorScheme: 'light' },
+  { width: 1280, colorScheme: 'dark' },
+] as const)('the reader at $width px in $colorScheme', (look) => {
+  test.each(Object.entries(PAGES))(
+    'opens the %s, with one way to the workshop',
+    async (name, path) => {
+      await visit(look, path, async (page) => {
+        const paper = await page.evaluate(() => {
+          const [red = 0] = getComputedStyle(document.body).backgroundColor.match(/\d+/g) ?? [];
+          return Number(red) > 128;
+        });
+        expect(paper).toBe(look.colorScheme === 'light');
+        expect(await page.locator('a[href^="/workshop"]').count()).toBe(1);
+        const drawn = await page
+          .locator('img')
+          .evaluateAll((all) =>
+            Promise.all(
+              all.map(
+                (image) => image instanceof HTMLImageElement && image.decode().then(() => true),
+              ),
+            ),
+          );
+        expect(drawn).toEqual(drawn.map(() => true));
+        const file = `${SHOTS}/${name}-${String(look.width)}-${look.colorScheme}`;
+        await page.screenshot({ path: `${file}.png` });
+        await page.screenshot({ path: `${file}-whole.png`, fullPage: true });
+      });
+    },
+  );
+});
+
+describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (look) => {
+  test('marks his own answers, and finds the marks again', async () => {
+    await visit(look, PAGES.chapter, async (page) => {
+      expect(await tallyOf(page)).toBe(`${String(ANSWERS)} questions in this chapter`);
+      const card = page.locator('.ask').first();
+      const asked = await card.locator('.a-q').textContent();
+      await card.getByRole('button', { name: 'Show the answer' }).click();
+      await card.locator('.a-a').waitFor();
+      await page.locator('.lit').first().waitFor();
+      const isYes = () => document.activeElement?.textContent?.trim() === 'Yes';
+      expect(await page.evaluate(isYes)).toBe(true);
+      await card.getByRole('button', { name: 'Yes' }).click();
+      const marked = `1 right, 0 to look at again, ${String(ANSWERS - 1)} still to answer`;
+      await page.getByText(marked).waitFor();
+      expect(await page.locator('.lit').count()).toBe(0);
+      expect(await card.locator('.a-q').textContent()).not.toBe(asked);
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.getByText(marked).waitFor();
+      await page.getByRole('button', { name: 'Clear my marks' }).click();
+      await page.getByText(`${String(ANSWERS)} questions in this chapter`).waitFor();
+      expect(await card.locator('.a-q').textContent()).toBe(asked);
+    });
+  });
+
+  test('opens a verse and a note beside the line, and goes back to the link on Escape', async () => {
+    await visit(look, PAGES.lesson, async (page) => {
+      const verse = page.locator('.text button.ref').first();
+      await verse.click();
+      await page.locator('.opened .o-v').waitFor();
+      expect(await verse.getAttribute('aria-expanded')).toBe('true');
+      await page.keyboard.press('Escape');
+      await page.locator('.opened').waitFor({ state: 'detached' });
+      expect(await verse.evaluate((link) => link === document.activeElement)).toBe(true);
+      await page.locator('a.note', { hasText: 'Babylon' }).first().click();
+      await page.getByRole('link', { name: 'Open this note' }).click();
+      await page.getByRole('heading', { level: 1, name: 'Babylon' }).waitFor();
+      expect(new URL(page.url()).pathname).toBe(PAGES.note);
+      await page
+        .locator('.links')
+        .getByRole('link', { name: /^33\. / })
+        .click();
+      await page.getByRole('heading', { level: 1, name: 'Gold, silver, brass, iron' }).waitFor();
+      expect(await page.title()).toBe('Gold, silver, brass, iron · Prophecy and History');
+    });
+  });
+
+  test('goes from any page to a section of the front page', async () => {
+    await visit(look, PAGES.note, async (page) => {
+      await page
+        .getByRole('navigation', { name: 'Site' })
+        .getByRole('link', { name: 'Books' })
+        .click();
+      const books = page.getByRole('heading', { name: 'Books to read and answer' });
+      await books.waitFor();
+      await page.waitForFunction(
+        () => (document.getElementById('books')?.getBoundingClientRect().top ?? 900) < 200,
+      );
+      await page.getByRole('link', { name: /^Read chapter 1/ }).click();
+      await page.getByRole('heading', { level: 1, name: 'Light in the Darkness' }).waitFor();
+    });
+  });
+});
+
+describe.each([
+  { width: 390, reducedMotion: 'no-preference' },
+  { width: 1280, reducedMotion: 'no-preference' },
+  { width: 390, reducedMotion: 'reduce' },
+  { width: 1280, reducedMotion: 'reduce' },
+] as const)('Back at $width px, motion $reducedMotion', (look) => {
+  test('returns to the line of a note whose link was followed, and Forward to the lesson', async () => {
+    await visit(look, PAGES.note, async (page) => {
+      const lesson = page.locator('.links').getByRole('link', { name: /^33\. / });
+      await thereAndBack(page, lesson, PAGES.lesson);
+      await lesson.click();
+      await page.getByRole('heading', { level: 1, name: 'Gold, silver, brass, iron' }).waitFor();
+      await page.evaluate(() => window.scrollTo({ top: 2000, behavior: 'instant' }));
+      await page.goBack();
+      await lesson.waitFor();
+      await page.goForward();
+      await page.waitForFunction(() => window.scrollY === 2000);
+      await page.reload({ waitUntil: 'networkidle' });
+      await page.waitForFunction(() => window.scrollY === 2000);
+    });
+  });
+
+  test('returns to the path with the part that was opened open', async () => {
+    await visit(look, PAGES.front, async (page) => {
+      await page
+        .getByRole('navigation', { name: 'Site' })
+        .getByRole('link', { name: 'The path' })
+        .click();
+      const part = page.locator('details.part').nth(3);
+      await part.locator('summary').click();
+      const lesson = part.getByRole('link').last();
+      await thereAndBack(page, lesson, (await lesson.getAttribute('href')) ?? '');
+      expect(await page.locator('details.part[open]').count()).toBe(1);
+      expect(await part.getAttribute('open')).toBe('');
+    });
+  });
+
+  test('returns to a note opened beside its line, and from the workshop', async () => {
+    await visit(look, PAGES.lesson, async (page) => {
+      await page.locator('a.note', { hasText: 'Babylon' }).first().click();
+      await thereAndBack(page, page.getByRole('link', { name: 'Open this note' }), PAGES.note);
+      await thereAndBack(page, page.getByRole('link', { name: 'Workshop' }), '/workshop');
+    });
+  });
+});

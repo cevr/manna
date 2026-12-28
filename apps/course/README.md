@@ -1,18 +1,27 @@
-# The prophecy course's page
+# Prophecy and History
 
-A static page where the owner follows the course and the work on it: the ladder from 0 to 100, the
-191 lessons, the nine study guides, his decisions, the research and the visuals. Solid 2 and Vite;
-`@manna/url-state` holds every view's address, `@manna/ui` the teacher's switch, and an
-effect-machine the life of each file the page fetches.
+A static site in two apps, compiled from the same records. Solid 2 and Vite; `@manna/url-state`
+holds every view's address, and an effect-machine the life of each file a page fetches.
+
+- **The reader's site** (`index.html`, `src/reader/`): the front page with the path of 191 lessons,
+  the books and the index; a lesson, or its plan where it is not written; a chapter of an old book
+  with questions beside the lines that answer them; a note, with everything that links to it.
+- **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
+  follows the work, its ladder, lessons in all their forms, study guides, decisions, research and
+  visuals. One link in the reader's foot leads there.
+
+`src/parts/` is what both use: the file a page fetches, and a link that moves the page.
 
 ```bash
-bun run dev        # the page on port 5294, read again whenever a file of content/ changes
-bun run build      # dist/, the page and one JSON file per lesson part, chapter and document
+bun run dev        # the site on port 5294, read again whenever a file of content/ changes
+bun run build      # dist/, the two pages and one JSON file per lesson, note, chapter and document
 bunx vite preview --host 0.0.0.0 --port 8268 --strictPort   # serves dist/ to the other devices
 bun run test:slow  # typecheck, every unit test, the build, and the browser check at 390 and 1280 px
 ```
 
-The unit tests are cut into `test:law`, `test:guides`, `test:site` and `test:page`.
+The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
+`test:garden` and `test:reader`. The browser check keeps a picture of each reader's page, light and
+dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
 
@@ -34,6 +43,7 @@ no longer reads fails the build and the tests with its name and line:
 | `sdp-questions/`                | Haskell's 642 questions on Daniel, the chapters' titles, the Outline Study and its diagram    |
 | `ssp-questions/questions.jsonl` | Haskell's 797 questions on Revelation, taken from the local corpus by `bun run ssp-questions` |
 | `cis-questions/`                | the 824 questions and 215 exercises written for The Cross and Its Shadow, with their key      |
+| `garden/`                       | what the reader's site alone has: notes, verses, chapters to read, the index                  |
 
 **An answer** is one entry of `decisions-answers.json`:
 
@@ -63,10 +73,45 @@ The tests hold the totals (191 lessons, 11 parts, 163 visuals, 21 decisions, 15 
 questions of each chapter against the counts their sources give). When the course itself changes
 size, change the number there with it.
 
+## Links, notes and chapters
+
+A link is written in a record's own words, in `course.md`, in a lesson's `chapter.md` or in
+`garden/`, and read by `src/compile/links.ts`:
+
+| Written                              | What it is                                              |
+| ------------------------------------ | ------------------------------------------------------- |
+| `[[note:babylon\|Babylon]]`          | the words link to `garden/notes/babylon.md`             |
+| `[[lesson:33\|the head of gold]]`    | to a lesson; with no words, its number stands           |
+| `[[verse:daniel-2-38\|Daniel 2:38]]` | opens the verse of `garden/verses.json` beside its line |
+| `^[[verse:john-1-9\|John 1:9]]`      | the same, set small as a footnote                       |
+| `[[page:20]]`                        | where page 20 of the printed book begins                |
+| `{CIS 15.1}` at a paragraph's end    | the paragraph's reference                               |
+| `^ Brass: a hard yellow metal`       | under a paragraph: a hard word explained beside it      |
+
+A link that leads nowhere fails the build with its file and line. **What links to a page is worked
+out and written nowhere**: a note lists the lessons, chapter titles (`garden/chapters.md`) and notes
+that link to it, each with the words the link stands in. The workshop reads the same files with
+these marks taken out.
+
+- **A note** is `garden/notes/<id>.md`: its title, kind and verses between `---` lines, then its text.
+- **A written lesson** is on the reader's site once `garden/lessons/NNN.json` names its painting, the
+  drawings the page makes itself, and the quotes of "Go deeper".
+- **A chapter to read** is `garden/chapters/<book>-NNN.md`. Its questions come from
+  `cis-questions/cis-key.jsonl` alone, each beside the paragraph its reference names; an answer whose
+  words the paragraph does not hold is refused.
+
+The reader marks his own answers. The marks are kept in his browser, one entry of `localStorage` a
+chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it is read.
+
+Back, Forward and a reload bring the reader to where he stood, with the parts he opened open:
+`src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`.
+
+Literata, the reader's typeface, is under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
+
 ## Where a backend would attach
 
 There is none: every file is built once and the same for every reader. Two things would need one.
 The owner's answers, given on the page, would be written where `decisions-answers.json` is read
-now. A learner's progress, his lessons done and his answers on a sheet, would be a service beside
-`src/page/files.ts`, which is the one place the page fetches from, keyed by the lesson and by the
-book, chapter and item numbers the addresses already carry.
+now. A learner's progress, his lessons done and his answers on a sheet or in a chapter, would be a
+service beside `src/parts/files.ts`, which is the one place a page fetches from, keyed by the lesson
+and by the book, chapter and item numbers the addresses already carry.

@@ -1,0 +1,70 @@
+{
+  "picture": {
+    "file": "pictures/033-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "Daniel, in a plain robe, speaks to King Nebuchadnezzar on his throne. Behind them stands a great statue with a shining golden head.",
+    "caption": "“Thou art this head of gold.” Daniel 2:38"
+  },
+  "drawings": [
+    {
+      "file": "image-labelled.svg",
+      "drawing": "great-image",
+      "labels": [
+        {
+          "part": "gold",
+          "at": 11.2,
+          "text": "Head: gold",
+          "name": "Babylon",
+          "refs": "[[verse:daniel-2-38|Daniel 2:38]]"
+        },
+        {
+          "part": "silver",
+          "at": 30.7,
+          "text": "Breast and arms: silver",
+          "name": "Medo-Persia",
+          "refs": "[[verse:daniel-5-28|Daniel 5:28]]; [[verse:daniel-8-20|8:20]]"
+        },
+        {
+          "part": "brass",
+          "at": 56.4,
+          "text": "Belly and thighs: brass",
+          "name": "Greece",
+          "refs": "[[verse:daniel-2-39|Daniel 2:39]]; [[verse:daniel-8-21|8:21]]"
+        },
+        {
+          "part": "iron",
+          "at": 82.2,
+          "text": "Legs: iron",
+          "name": "Rome",
+          "refs": "[[verse:daniel-2-40|Daniel 2:40]]; [[verse:luke-2-1|Luke 2:1]]"
+        },
+        {
+          "part": "feet",
+          "at": 97,
+          "text": "Feet, iron and clay: lesson 34"
+        }
+      ]
+    }
+  ],
+  "deeper": [
+    {
+      "book": "sdp",
+      "where": "Chapter 2, “A Controversy Between Truth and Error”, pages 28–38",
+      "text": "The image was a comprehensive outline of the world’s history. The “glory of kingdoms” formed the head of gold, all following kingdoms deteriorated from Babylon as shown by the grade of metals forming the image. First gold, then silver, brass, and iron. In the latter part of the world’s history, a marked change was revealed by the iron being mixed with miry clay. There were to be no more universal kingdoms ruled by men when the power of the fourth kingdom was broken, it was to remain divided until the end. In place of one kingdom there would be several.",
+      "ref": "SDP 35.3"
+    },
+    {
+      "book": "dar",
+      "where": "Chapter 2, “The Great Image”, pages 32–77",
+      "text": "Thus far in the application of this prophecy there is a general agreement among expositors. That Babylon, Medo-Persia, and Grecia are represented respectively by the head of gold, the breast and arms of silver, and the sides of brass, is acknowledged by all. But with just as little ground for a diversity of views, there is strangely a difference of opinion as to what kingdom is symbolized by the fourth division of the great image, — the legs of iron. On this point we have only to inquire, What kingdom did succeed Grecia in the empire of the world? for the legs of iron denote the fourth kingdom in the series. The testimony of history is full and explicit on this point. One kingdom did this, and one only, and that was Rome. It conquered Grecia; it subdued all things; like iron, it broke in pieces and bruised. Gibbon, following the symbolic imagery of Daniel, thus describes this empire: —",
+      "ref": "DAR 56.3"
+    },
+    {
+      "book": "pk",
+      "where": "Chapter 40, “Nebuchadnezzar’s Dream”, pages 491–502",
+      "text": "Hundreds of years before certain nations came upon the stage of action, the Omniscient One looked down the ages and predicted the rise and fall of the universal kingdoms. God declared to Nebuchadnezzar that the kingdom of Babylon should fall, and a second kingdom would arise, which also would have its period of trial. Failing to exalt the true God, its glory would fade, and a third kingdom would occupy its place. This also would pass away; and a fourth, strong as iron, would subdue the nations of the world.",
+      "ref": "PK 501.1"
+    }
+  ]
+}

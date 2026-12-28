@@ -37,13 +37,13 @@ const visit = async <A>(width: number, path: string, read: (page: Page) => Promi
   return found;
 };
 
-describe.each([390, 1280])('the built page at %d px', (width) => {
+describe.each([390, 1280])('the built workshop at %d px', (width) => {
   test('opens on the six stages and the work so far, and fetches none of the rest', async () => {
     const context = await browser.newContext({ viewport: { width, height: 844 } });
     const page = await context.newPage();
     const asked: Array<string> = [];
     page.on('request', (request) => asked.push(new URL(request.url()).pathname));
-    await page.goto(server.url.href, { waitUntil: 'networkidle' });
+    await page.goto(new URL('/workshop', server.url).href, { waitUntil: 'networkidle' });
     expect(await page.locator('.ladder .at').allTextContents()).toEqual([
       '0',
       '10',
@@ -62,13 +62,13 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
   });
 
   test('lists 191 lessons, and a lesson links what it needs and what it unlocks', async () => {
-    expect(await visit(width, '/lessons', (page) => page.locator('.lessons > li').count())).toBe(
-      191,
-    );
-    await visit(width, '/lessons/4', async (page) => {
+    expect(
+      await visit(width, '/workshop/lessons', (page) => page.locator('.lessons > li').count()),
+    ).toBe(191);
+    await visit(width, '/workshop/lessons/4', async (page) => {
       const needs = page.locator('.block > div', { hasText: 'Needs first' }).getByRole('link');
       expect(await needs.evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual([
-        '/lessons/3',
+        '/workshop/lessons/3',
       ]);
       await needs.first().click();
       await page.getByRole('heading', { level: 1, name: /^3\. / }).waitFor();
@@ -78,7 +78,7 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
   });
 
   test('asks the Cross’s first question, and answers it only on the teacher’s sheet', async () => {
-    await visit(width, '/guides/cis/1', async (page) => {
+    await visit(width, '/workshop/guides/cis/1', async (page) => {
       const first = page.locator('.sheet > li').first();
       expect(await first.textContent()).toBe(
         'What has the Lord given to every voyager on the sea of life? When was it given? Repeat the words of which it consists.',
@@ -99,19 +99,19 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
       visit(width, path, (page) => page.locator(what).count());
     expect(
       await Promise.all([
-        count('/decisions', '.decisions > li'),
-        count('/research', '.lessons > li'),
-        count('/visuals', '.visuals > li'),
-        count('/guides', '.work > li'),
-        count('/guides/sdp/about/outline', '.diagram img'),
-        count('/plan', '.document article'),
-        count('/lessons/192', 'main h1'),
+        count('/workshop/decisions', '.decisions > li'),
+        count('/workshop/research', '.lessons > li'),
+        count('/workshop/visuals', '.visuals > li'),
+        count('/workshop/guides', '.work > li'),
+        count('/workshop/guides/sdp/about/outline', '.diagram img'),
+        count('/workshop/plan', '.document article'),
+        count('/workshop/lessons/192', 'main h1'),
       ]),
     ).toEqual([21, 15, 163, 9, 1, 1, 1]);
   });
 
   test('shows his answer under each decision, in his words, and the question in full', async () => {
-    await visit(width, '/decisions', async (page) => {
+    await visit(width, '/workshop/decisions', async (page) => {
       await page.locator('.decisions > li').first().waitFor();
       expect(await page.locator('.decisions > li > .given').count()).toBe(21);
       const own = page.locator('#decision-10 .given');
@@ -119,13 +119,13 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
       expect(await own.locator('blockquote').textContent()).toBe("“find DAR's sources”");
       await page.getByRole('link', { name: 'Read question 10 in full' }).click();
       await page.getByRole('heading', { level: 2, name: 'The choices' }).waitFor();
-      expect(new URL(page.url()).pathname).toBe('/decisions/10');
+      expect(new URL(page.url()).pathname).toBe('/workshop/decisions/10');
       expect(await page.locator('.given blockquote').textContent()).toBe("“find DAR's sources”");
     });
-    await visit(width, '/decisions?show=open', async (page) => {
+    await visit(width, '/workshop/decisions?show=open', async (page) => {
       await page.getByText('None yet.').waitFor();
     });
-    const all = Array.from({ length: 21 }, (_, at) => `/decisions/${String(at + 1)}`);
+    const all = Array.from({ length: 21 }, (_, at) => `/workshop/decisions/${String(at + 1)}`);
     expect(
       await Promise.all(
         all.map((path) => visit(width, path, (page) => page.locator('.given').count())),
@@ -134,17 +134,17 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
   });
 
   test('marks lesson 33 written, and reads its chapter, guide, key and outline there, the slides apart', async () => {
-    await visit(width, '/lessons', async (page) => {
+    await visit(width, '/workshop/lessons', async (page) => {
       const written = page.locator('.lessons > li', { has: page.locator('.written') });
       expect(await written.locator('a').allTextContents()).toEqual([
         '33 Gold, silver, brass, iron written',
       ]);
     });
-    await visit(width, '/lessons/34', async (page) => {
+    await visit(width, '/workshop/lessons/34', async (page) => {
       await page.getByRole('heading', { level: 1, name: /^34\. / }).waitFor();
       expect(await page.locator('.written-lesson').count()).toBe(0);
     });
-    await visit(width, '/lessons/33', async (page) => {
+    await visit(width, '/workshop/lessons/33', async (page) => {
       const lesson = page.locator('.written-lesson');
       const drawn = () =>
         lesson
@@ -181,7 +181,9 @@ describe.each([390, 1280])('the built page at %d px', (width) => {
     expect(
       await Promise.all(
         files.map((file) =>
-          visit(width, `/research/${file}`, (page) => page.locator('.document article').count()),
+          visit(width, `/workshop/research/${file}`, (page) =>
+            page.locator('.document article').count(),
+          ),
         ),
       ),
     ).toEqual(files.map(() => 1));

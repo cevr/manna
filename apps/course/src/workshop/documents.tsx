@@ -4,8 +4,9 @@ import { createEffect, createMemo, For } from 'solid-js';
 
 import { fileName } from '../content/names.ts';
 import type { DocumentFile } from '../content/schema.ts';
-import { DIAGRAM } from './files.ts';
-import { File, Line, Link, Prose } from './parts.tsx';
+import { DIAGRAM } from '../parts/files.ts';
+import { File } from '../parts/file.tsx';
+import { Line, Link, Prose } from './parts.tsx';
 import { to } from './url.ts';
 
 /** A long document a section at a time, its contents beside it, its findings first. */
