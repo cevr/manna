@@ -84,3 +84,13 @@ export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: st
   ];
   return Option.getOrElse(Option.firstSomeOf(readings), (): Route => ({ _tag: 'Nowhere' }));
 };
+
+/** The one address of the page a route shows, however the reader's address wrote it. */
+export const pageOf = (route: Route): string => {
+  if (route._tag === 'Front') return to.front();
+  if (route._tag === 'Lesson') return to.lesson(route.lesson);
+  if (route._tag === 'Book') return to.book(route.book);
+  if (route._tag === 'Chapter') return to.chapter(route.book, route.chapter);
+  if (route._tag === 'Note') return to.note(route.note);
+  return '';
+};

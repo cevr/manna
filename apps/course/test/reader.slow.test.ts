@@ -143,6 +143,57 @@ const held = (before: Standing, after: Standing) => ({
     (after.line < before.line && (after.bottom >= after.height - 40 || after.line < 100)),
 });
 
+/**
+ * What the reader sees: the boxes that are open and in what order, where the page stands, and the
+ * paragraph 200 pixels down the window, with where that begins.
+ */
+const viewOf = async (page: Page) => {
+  await atRest(page);
+  return page.evaluate(() => {
+    const lines = [...document.querySelectorAll('main h1, main .text p, main p')].filter(
+      (each) => !each.closest('.opened') && each.getBoundingClientRect().bottom > 200,
+    );
+    return {
+      title: document.querySelector('h1')?.textContent,
+      boxes: [...document.querySelectorAll('.opened')].map((box) => [
+        box.getAttribute('aria-label'),
+        document.querySelector(`[aria-controls="${box.id}"]`)?.textContent,
+      ]),
+      top: Math.round(window.scrollY),
+      line: lines[0]?.textContent?.slice(0, 60),
+      at: Math.round(lines[0]?.getBoundingClientRect().top ?? -1),
+    };
+  });
+};
+
+/** Follows a link from the keyboard, so the page does not move to it first. */
+const follow = async (page: Page, link: Locator) => {
+  await link.evaluate((element) => {
+    if (element instanceof HTMLElement) element.focus({ preventScroll: true });
+  });
+  await page.keyboard.press('Enter');
+};
+
+/** Goes by one of the chapter's own ways to the chapter next to it. */
+const step = async (page: Page, which: 'first' | 'last') => {
+  const link = page.getByRole('navigation', { name: 'Chapters' }).getByRole('link')[which]();
+  const to = (await link.getAttribute('href')) ?? '';
+  await follow(page, link);
+  await page.waitForURL((url) => url.pathname === to);
+  await page.waitForLoadState('networkidle');
+  await atRest(page);
+};
+
+/** Opens a note or a verse, a later one, and one in the first box where it holds any. */
+const openSome = async (page: Page) => {
+  const closed = page.locator('.text > .row button.ref[aria-expanded="false"]');
+  await closed.nth(2).click();
+  await closed.first().click();
+  const inside = page.locator('.opened button.ref');
+  if ((await inside.count()) > 0) await inside.first().click();
+  await atRest(page);
+};
+
 /** Follows `link`, comes back with the browser's own button, and holds the page to stand where it was left. */
 const thereAndBack = async (page: Page, link: Locator, to: string) => {
   const from = page.url();
@@ -345,6 +396,30 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
     },
   );
 
+  test.each([PAGES.lesson, '/books/cis/34'])(
+    'shows each box a table of %s opens, with the ones before it left open',
+    async (path) => {
+      await visit({ ...look, reducedMotion: 'reduce' }, path, async (page) => {
+        const links = await page.locator('td button.ref').all();
+        expect(links.length).toBeGreaterThan(5);
+        const stood = await Array.fromAsync(links.slice(0, 12), async (link) => {
+          await link.evaluate((pressed) =>
+            pressed.scrollIntoView({ block: 'center', behavior: 'instant' }),
+          );
+          const before = await standing(link);
+          await link.click();
+          await atRest(page);
+          return { box: await link.textContent(), ...held(before, await standing(link)) };
+        });
+        expect(
+          stood.filter(
+            ({ isLineSeen, isBoxSeen, isNeeded }) => !(isLineSeen && isBoxSeen && isNeeded),
+          ),
+        ).toEqual([]);
+      });
+    },
+  );
+
   test('goes to the chapter before, the one after, and the book’s contents', async () => {
     await visit(look, '/books/dar/13', async (page) => {
       const steps = page.getByRole('navigation', { name: 'Chapters' }).getByRole('link');
@@ -448,6 +523,54 @@ describe.each([
       expect(await labels()).toEqual(left);
     });
   });
+
+  test.each([
+    ['/books/sdp/8', 'last'],
+    ['/books/ssp/12', 'last'],
+    ['/books/pk/40', 'last'],
+    ['/books/sdp/8', 'first'],
+    ['/books/ssp/12', 'first'],
+    ['/books/pk/40', 'first'],
+  ] as const)(
+    'returns to %s as it was left, from the chapter that is %s of its ways on',
+    async (path, which) => {
+      await visit(look, path, async (page) => {
+        await openSome(page);
+        await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+        const left = await viewOf(page);
+        expect(left.boxes.length).toBeGreaterThan(1);
+        await step(page, which);
+        expect(await viewOf(page)).toMatchObject({ boxes: [], top: 0 });
+        await page.goBack();
+        expect(await viewOf(page)).toEqual(left);
+      });
+    },
+  );
+
+  test.each(['/books/sdp/7', '/books/ssp/11', '/books/pk/39'])(
+    'goes Back to %s and Forward, each as it was left',
+    async (path) => {
+      await visit(look, path, async (page) => {
+        await openSome(page);
+        const before = await viewOf(page);
+        await step(page, 'last');
+        await openSome(page);
+        await page.evaluate(() => window.scrollBy({ top: 1500, behavior: 'instant' }));
+        const after = await viewOf(page);
+        expect(after.title).not.toBe(before.title);
+        await page.goBack();
+        expect((await viewOf(page)).boxes).toEqual(before.boxes);
+        await page.goForward();
+        expect(await viewOf(page)).toEqual(after);
+        await page.reload({ waitUntil: 'networkidle' });
+        expect(await viewOf(page)).toEqual(after);
+        await follow(page, page.getByRole('link', { name: 'Workshop' }));
+        await page.waitForURL('**/workshop');
+        await page.goBack({ waitUntil: 'networkidle' });
+        expect(await viewOf(page)).toEqual(after);
+      });
+    },
+  );
 
   test('returns to the path with the part that was opened open', async () => {
     await visit(look, PAGES.front, async (page) => {

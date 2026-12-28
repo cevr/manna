@@ -239,7 +239,7 @@ export const Piece = (props: {
                     <For each={block().rows}>
                       {(row) => (
                         <Roomed>
-                          {(hold) => (
+                          {(boxes) => (
                             <>
                               <tr>
                                 <For each={row}>
@@ -260,7 +260,7 @@ export const Piece = (props: {
                                 </For>
                               </tr>
                               <tr class="room">
-                                <td colspan={row.length} ref={hold} />
+                                <td colspan={row.length}>{boxes}</td>
                               </tr>
                             </>
                           )}
@@ -327,10 +327,10 @@ export const Piece = (props: {
           {(block) => (
             <Row>
               <Roomed>
-                {(hold) => (
+                {(boxes) => (
                   <>
                     <GreatImage drawing={block()} />
-                    <div ref={hold} />
+                    <div>{boxes}</div>
                   </>
                 )}
               </Roomed>

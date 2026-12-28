@@ -1,5 +1,5 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
-import { type JSX, Match, Portal, Show, Switch } from '@solidjs/web';
+import { type JSX, Match, Show, Switch } from '@solidjs/web';
 import { Option } from 'effect';
 import {
   createContext,
@@ -26,8 +26,21 @@ export const OpensOf = createContext<Opens>({ verses: {}, notes: {} });
 export type ShowOpened = (link: HTMLElement, box: HTMLElement) => void;
 export const Showing = createContext<ShowOpened>(() => undefined);
 
+/** A box to draw in a room, by its id. */
+interface Box {
+  readonly id: string;
+  readonly draw: () => JSX.Element;
+}
+
 /** Where the links of a table or a drawing open, for a box has no room among their words. */
-const Room = createContext<() => HTMLElement | undefined>(() => undefined);
+interface Room {
+  readonly add: (box: Box) => void;
+  readonly drop: (id: string) => void;
+}
+const Room = createContext<Option.Option<Room>>(Option.none());
+
+/** How many boxes were opened so far, which gives each its turn. */
+let turns = 0;
 
 /**
  * A link or a mark with what it opens. The box is written after the line that is pressed: on a
@@ -46,6 +59,7 @@ const Openable = (props: {
   const close = () => {
     const link = untrack(from);
     setFrom(undefined);
+    Option.map(room, ({ drop }) => drop(own));
     link?.focus();
   };
   const box = (link: () => HTMLElement) => (
@@ -58,17 +72,12 @@ const Openable = (props: {
           return from() === undefined ? undefined : own;
         },
         toggle: (link) => {
-          if (untrack(from) === undefined) setFrom(link);
-          else close();
+          if (untrack(from) !== undefined) return close();
+          setFrom(link);
+          Option.map(room, ({ add }) => add({ id: own, draw: () => box(() => link) }));
         },
       })}
-      <Show when={from()}>
-        {(link) => (
-          <Show when={room()} fallback={box(link)}>
-            {(mount) => <Portal mount={mount()}>{box(link)}</Portal>}
-          </Show>
-        )}
-      </Show>
+      <Show when={Option.isNone(room) ? from() : undefined}>{(link) => box(link)}</Show>
     </>
   );
 };
@@ -227,6 +236,8 @@ const Opened = (props: {
     show(props.from, box);
   });
   const opening = untrack(() => props.opening);
+  turns += 1;
+  const turn = String(turns);
   const verse = () => (opening.kind === 'verse' ? opens.verses[opening.id] : undefined);
   const noteId = opening.kind === 'note' ? opening.id : '';
   const note = () => opens.notes[noteId];
@@ -234,6 +245,7 @@ const Opened = (props: {
   return (
     <div
       class="opened"
+      data-turn={turn}
       id={props.id}
       tabindex="-1"
       role="group"
@@ -285,7 +297,7 @@ const Opened = (props: {
       <Show when={aside()}>
         {(open) => (
           <p>
-            <Room value={() => undefined}>
+            <Room value={Option.none()}>
               <Runs runs={open().runs} />
             </Room>
           </p>
@@ -308,10 +320,19 @@ export const Row = (props: { readonly children: JSX.Element; readonly beside?: J
   </div>
 );
 
-/** A row of a table or a drawing, with the place where its links open: `children` is given what marks it. */
-export const Roomed = (props: {
-  readonly children: (hold: (place: HTMLElement) => void) => JSX.Element;
-}) => {
-  const [room, setRoom] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  return <Room value={room}>{props.children((place) => setRoom(place))}</Room>;
+/**
+ * A row of a table or a drawing: `children` is given the boxes its links open, to set under it. The
+ * newest stands first, next to the row, so any that were left open do not push it out of sight.
+ */
+export const Roomed = (props: { readonly children: (boxes: JSX.Element) => JSX.Element }) => {
+  const [boxes, setBoxes] = createSignal<ReadonlyArray<Box>>([]);
+  const room: Room = {
+    add: (box) => setBoxes((all) => [box, ...all]),
+    drop: (id) => setBoxes((all) => all.filter((box) => box.id !== id)),
+  };
+  return (
+    <Room value={Option.some(room)}>
+      {props.children(<For each={boxes()}>{(box) => box.draw()}</For>)}
+    </Room>
+  );
 };
