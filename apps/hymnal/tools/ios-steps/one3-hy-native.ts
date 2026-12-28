@@ -558,18 +558,25 @@ const needleAt = (frame: Bitmap) => {
   return median(best.turns);
 };
 
-/** The times in ms the needle takes from one rest to the next, from the last frame at the one to the first at the other; a rest is a place it stands four frames or more. */
+/** The times in ms the needle takes from one rest to the next, from the last frame at the one to the first at the other. A rest is four frames or more, each within half a degree of the one before, and stands at their median: a turn's slow first and last frames are the turn's, so its whole time is told. */
 const turnsOf = (angles: ReadonlyArray<number>) => {
-  const rests: Array<{ at: number; from: number; to: number }> = [];
+  const runs: Array<{ angles: number[]; from: number }> = [];
   for (const [i, angle] of angles.entries()) {
-    const now = rests.at(-1);
-    if (now !== undefined && Math.abs(angle - now.at) <= 1) now.to = i;
-    else rests.push({ at: angle, from: i, to: i });
+    const now = runs.at(-1);
+    if (now !== undefined && Math.abs(angle - (now.angles.at(-1) ?? angle)) <= 0.5)
+      now.angles.push(angle);
+    else runs.push({ angles: [angle], from: i });
   }
-  const held = rests.filter((r) => r.to - r.from >= 3);
-  return held.slice(1).map((r, i) => ({
-    ms: (r.from - (held[i]?.to ?? 0)) * MS,
-    from: held[i]?.at ?? 0,
+  const rests = runs
+    .filter((run) => run.angles.length >= 4)
+    .map((run) => ({
+      at: median(run.angles),
+      from: run.from,
+      to: run.from + run.angles.length - 1,
+    }));
+  return rests.slice(1).map((r, i) => ({
+    ms: (r.from - (rests[i]?.to ?? 0)) * MS,
+    from: rests[i]?.at ?? 0,
     to: r.at,
   }));
 };
