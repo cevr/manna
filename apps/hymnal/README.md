@@ -76,6 +76,13 @@ the chord sheet's `Tuner` button where the device has the ear. A
 `hymnal-tuner-feed` (`tuner/feed.ios.ts`), which only the simulator drive
 writes (`tools/ios-steps/one3-hy-native.ts`, `IOS_PILOT_STEPS=tuner`). The
 Feel (haptics, and the voice through `Voice.swift`) is `app-one3/feel/Feel.tsx`.
+A simulator build whose documents hold `hymnal-cue-log` writes each cue told
+there, with the haptic and the sound it gave it (`app-one3/feel/cueLog.ts`),
+and takes VoiceOver's step on a dial from `hymnal-voiceover-step`; a phone's
+build does neither. The steps that read them are `tools/ios-steps/one3-cues.ts` (`IOS_PILOT_STEPS=cues`).
+VoiceOver steps a One 3 dial, drum or bar through a clear SwiftUI slider laid
+over it (`app-one3/player/Adjustable.ios.tsx`): One 3.23's range input reads
+0 whatever its value, so its step up reads as a step down.
 
 On One 3 the saved recordings are v2's cache (`src/offline/cache.ts`: the
 queue, ranged saves, retry ownership) over v2's storage on One's file
