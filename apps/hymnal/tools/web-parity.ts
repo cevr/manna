@@ -44,6 +44,7 @@ import { chromium, type Browser, type Page } from '@playwright/test';
 import { barTitleSteps } from './parity-steps/one3-hy-bar-title';
 import { chordsSteps } from './parity-steps/one3-hy-chords';
 import { dialsSteps } from './parity-steps/one3-hy-dials';
+import { cuesSteps } from './parity-steps/one3-cues';
 import { findSteps } from './parity-steps/one3-hy-find';
 import { followSteps } from './parity-steps/one3-hy-follow';
 import { pagerSteps } from './parity-steps/one3-hy-pager';
@@ -696,6 +697,7 @@ async function drive(target: Target, port: number, browser: Browser) {
   await pagerSteps({ browser, base, step, settle, watch });
   await barTitleSteps({ browser, base, step, settle, watch });
   await tunerSteps({ browser, base, step, settle, watch });
+  await cuesSteps({ browser, base, step, settle, watch });
   return seen;
 }
 

@@ -1,0 +1,29 @@
+import { Effect, Schema } from 'effect';
+
+import { readContent } from './read-content.ts';
+import { compileSite } from './site.ts';
+
+/** The committed content as it is, for the laws to hold. */
+export const content = readContent();
+
+export const textOf = (file: string) => content.get(file) ?? '';
+
+/** What the compiler says of the content with one file's words changed: the message it refuses with, or none. */
+export const refusalOf = (file: string, change: (text: string) => string) =>
+  Effect.runSync(
+    compileSite(new Map([...content, [file, change(textOf(file))]])).pipe(
+      Effect.match({ onFailure: (problem) => problem.message, onSuccess: () => '' }),
+    ),
+  );
+
+/** The number of the first line of `file` that holds `words`. */
+export const lineOf = (file: string, words: string) =>
+  textOf(file)
+    .split('\n')
+    .findIndex((line) => line.includes(words)) + 1;
+
+/** A hand-edited JSON file's text, written and read. */
+export const jsonOf = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+export const recordOf = Schema.decodeSync(
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
+);

@@ -61,6 +61,27 @@
         "vite-plugin-solid": "catalog:",
       },
     },
+    "apps/course": {
+      "name": "@manna/course",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect/platform-bun": "catalog:",
+        "@manna/atom-solid": "workspace:*",
+        "@manna/ui": "workspace:*",
+        "@manna/url-state": "workspace:*",
+        "@solidjs/web": "catalog:",
+        "effect": "catalog:",
+        "effect-machine": "catalog:",
+        "solid-js": "catalog:",
+      },
+      "devDependencies": {
+        "@playwright/test": "1.65.1",
+        "effect-bun-test": "catalog:",
+        "marked": "18.2.1",
+        "vite": "^8.3.8",
+        "vite-plugin-solid": "catalog:",
+      },
+    },
     "apps/egw-search": {
       "name": "@manna/egw-search",
       "version": "0.1.0",
@@ -794,6 +815,8 @@
     "@manna/cli": ["@manna/cli@workspace:packages/cli"],
 
     "@manna/core": ["@manna/core@workspace:packages/core"],
+
+    "@manna/course": ["@manna/course@workspace:apps/course"],
 
     "@manna/egw-search": ["@manna/egw-search@workspace:apps/egw-search"],
 
