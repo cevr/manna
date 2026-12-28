@@ -588,7 +588,7 @@ Stories in time order. Each one leaves behind one picture that a later prophecy 
 - **Handbook study:** none; the lesson's own ten texts serve
 - **Take care:** No year is given to the learner; the maps in the research did not check one.
 
-#### 28. Visitors from Babylon
+#### 28. Visitors from [[note:babylon|Babylon]]
 
 - **After it the learner can:** tell what Hezekiah showed and what Isaiah said would follow.
 - **Needs first:** 27
@@ -606,7 +606,7 @@ Stories in time order. Each one leaves behind one picture that a later prophecy 
 - **Needs first:** 11, 28
 - **Scripture:** 2 Kings 24-25 (picked); Jeremiah 25:11-12; Daniel 1:1-2
 - **Sources:** PK 407-476; SDP 14-19
-- **History:** 606 B.C., Daniel carried away; Jeremiah's seventy years
+- **History:** 606 B.C., Daniel [[note:babylon|carried away]]; Jeremiah's seventy years
 - **Types:** none
 - **Visuals:** V28 Kings and captivities of Israel and Judah (to draw); V30 Babylon and its neighbours, about 600 B.C. (found map)
 - **Questions from:** PK 34-38; SDP I
@@ -635,7 +635,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 30
 - **Scripture:** Daniel 1
 - **Sources:** SDP 13-27; PK 479-490; DAR 24-31
-- **History:** Nebuchadnezzar's court
+- **History:** [[note:nebuchadnezzar|Nebuchadnezzar's]] court
 - **Types:** Daniel's test stands beside Adam's and Christ's (SDP 23.2, 24.1)
 - **Visuals:** V32 Four youths at the king's table (to paint)
 - **Questions from:** SDP I; PK 39; DAR 1
@@ -647,7 +647,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 31
 - **Scripture:** Daniel 2:1-30
 - **Sources:** SDP 28-38; PK 491-502; DAR 32-40
-- **History:** The wise men of Babylon
+- **History:** The wise men of [[note:babylon|Babylon]]
 - **Types:** none
 - **Visuals:** V33 The great image (found)
 - **Questions from:** SDP II; PK 40
@@ -685,7 +685,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 33
 - **Scripture:** Daniel 4:30; Isaiah 13:19; Jeremiah 51:7
 - **Sources:** SDP 60-67; PK 514-521; BHB 116.2-117.5
-- **History:** Babylon under Nebuchadnezzar
+- **History:** [[note:babylon|Babylon]] under [[note:nebuchadnezzar|Nebuchadnezzar]]
 - **Types:** Babylon: "God's object lesson to the world of to-day" (SDP 37.2)
 - **Visuals:** V36 Babylon in her glory (found)
 - **Questions from:** SDP V
@@ -723,14 +723,14 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 35, 37
 - **Scripture:** Daniel 5; Isaiah 44:27-45:1
 - **Sources:** SDP 68-76; PK 522-538; DAR 94-105
-- **History:** 538 B.C., Cyrus takes the city
+- **History:** 538 B.C., Cyrus takes [[note:babylon|the city]]
 - **Types:** Babylon's fall and the river: read again at Revelation 16:12
 - **Visuals:** V39 The hand on the wall (found)
 - **Questions from:** SDP VI; PK 43
 - **Handbook study:** new study 25
 - **Take care:** Gloss of years. Babylon falls: 538 (Smith, DAR 53.1; Haskell, SDP 63.3), taught; 539 (BHB 115.10, "the rumor"); October 539 (reference histories). How they fit: Haskell has the Persians set out in 539, lose a year at a river, and take the city the next spring (SDP 66.1, 67.1), so 539 is the rumour and 538 the overthrow. The histories put both in 539.
 
-#### 39. The Medes and the Persians
+#### 39. [[note:medo-persia|The Medes and the Persians]]
 
 - **After it the learner can:** say who Darius and Cyrus were.
 - **Needs first:** 38
@@ -756,7 +756,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Handbook study:** new study 25
 - **Take care:** This Darius is not the later Darius of Ezra 6.
 
-#### 41. Alexander and the Greeks
+#### 41. Alexander and the [[note:greece|Greeks]]
 
 - **After it the learner can:** tell how fast Greece rose and how it broke in four.
 - **Needs first:** 39
@@ -769,7 +769,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Handbook study:** new study 42
 - **Take care:** Gloss of years. The empire in four: 302 (Haskell, SDP 188.1), taught; 308 (DAR1909 131.3). How they fit: Haskell has about twenty years of war before the settlement of 302 (SDP 188.1); 308 falls inside those wars. That joining is ours.
 
-#### 42. Rome, strong as iron
+#### 42. [[note:rome|Rome]], strong as iron
 
 - **After it the learner can:** say how Rome came to rule and who ruled when Jesus was born.
 - **Needs first:** 41
@@ -804,7 +804,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Needs first:** 10, 43
 - **Scripture:** Daniel 7:1-6, 17
 - **Sources:** SDP 88-92; DAR 113-117
-- **History:** Babylon, Medo-Persia, Greece
+- **History:** [[note:babylon|Babylon]], [[note:medo-persia|Medo-Persia]], [[note:greece|Greece]]
 - **Types:** none
 - **Visuals:** V45 The four beasts (found); V46 Daniel 2, 7, 8 and 11 side by side (to draw)
 - **Questions from:** SDP VIII; DAR 7
@@ -2044,7 +2044,7 @@ From the open book of 1798 to the last message.
 - **Scripture:** Revelation 14:8; Jeremiah 51:7-9
 - **Sources:** GC 375-390; SSP 246-265; DAR 582-633; TAR 38-68
 - **History:** Summer 1844
-- **Types:** Babylon of old: the religion of confusion
+- **Types:** [[note:babylon|Babylon]] of old: the religion of confusion
 - **Visuals:** V134 The three angels (found); V135 When each message sounded (to draw)
 - **Questions from:** GC 21; SSP XV
 - **Handbook study:** BHB 55.6-56.15
@@ -2123,7 +2123,7 @@ What is still future, in the order the chapters give it.
 - **Scripture:** Revelation 16:12-16
 - **Sources:** SSP 273-288; DAR 646-654; BHB 128.2-129.7
 - **History:** Still future
-- **Types:** Babylon's river dried up: the Euphrates of Revelation
+- **Types:** [[note:babylon|Babylon's]] river dried up: the Euphrates of Revelation
 - **Visuals:** V138 The seven plagues (to draw); V139 The Eastern question (found)
 - **Questions from:** SSP XVII; DAR Rev 16
 - **Handbook study:** BHB 128.2-129.7
@@ -2175,7 +2175,7 @@ What is still future, in the order the chapters give it.
 - **Scripture:** Revelation 18; Jeremiah 51:6, 45
 - **Sources:** SSP 300-313; DAR 663-679; GC 603-612; EW 273-279
 - **History:** Still future
-- **Types:** Babylon's fall by Cyrus: Babylon's last fall
+- **Types:** [[note:babylon|Babylon's]] fall by Cyrus: Babylon's last fall
 - **Visuals:** V142 "Come out of her" (have)
 - **Questions from:** SSP XIX; DAR Rev 18; GC 38
 - **Handbook study:** BHB 111.3-112.7

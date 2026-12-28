@@ -20,7 +20,7 @@ export const readContent = (): Content =>
         const path = join(entry.parentPath, entry.name);
         const file = relative(CONTENT, path);
         if (/\.(?:md|jsonl?)$/.test(file)) return [[file, readFileSync(path, 'utf8')] as const];
-        if (/^lessons\/.+\.(?:svg|png)$/.test(file))
+        if (/^(?:lessons|garden)\/.+\.(?:svg|png|jpg)$/.test(file))
           return [[file, markOf(readFileSync(path))] as const];
         return [];
       }),

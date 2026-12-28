@@ -5,6 +5,7 @@ import { type BookId, type Guide, type Home, SiteFile, type SheetFile } from '..
 import { readCourse } from './course.ts';
 import { readDecisions } from './decisions.ts';
 import { questionFile, readDocument, readPlan, readQuestion, readResearch } from './documents.ts';
+import { withoutMarks } from './links.ts';
 import { readProgress } from './progress.ts';
 import { readCross, readDaniel, readPatmos } from './questions.ts';
 import { refuse } from './source.ts';
@@ -60,7 +61,12 @@ const DOCUMENTS: ReadonlyArray<{
 const encode = Schema.encodeSync(Schema.fromJsonString(SiteFile));
 
 /** The whole site compiled: what the first screen shows, and every file the rest fetches, by name. */
-export const compileSite = Effect.fn('course.compile')(function* (content: Content) {
+export const compileSite = Effect.fn('course.compile')(function* (records: Content) {
+  const content: Content = new Map(
+    [...records]
+      .filter(([file]) => !file.startsWith('garden/'))
+      .map(([file, text]) => [file, withoutMarks(text)]),
+  );
   const read = (file: string) => textOf(content, file);
   const course = yield* readCourse(yield* read('course.md'));
   const written = yield* readWritten(content, course);

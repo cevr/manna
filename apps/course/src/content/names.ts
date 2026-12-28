@@ -14,4 +14,7 @@ export const fileName = {
   researchFile: (id: string) => `research-${id}`,
   visuals: 'visuals',
   plan: 'plan',
+  readLesson: (n: number) => `read-lesson-${String(n)}`,
+  readChapter: (book: BookId, chapter: number) => `read-chapter-${book}-${String(chapter)}`,
+  note: (id: string) => `note-${id}`,
 } as const;
