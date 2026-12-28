@@ -26,8 +26,6 @@ import { shotTo, asBitmap, partOf } from '../ios-pictures';
 import { type Bitmap, bitmap } from '../ios-bitmap';
 import { describePoint } from '../ios-describe';
 import { filmed } from '../ios-film';
-import { removed } from '../ios-files';
-import { shareOf } from '../../app-one3/dials/film';
 import { tileTimes } from '../../src/home/tile-times';
 import { theme } from '../../src/theme';
 import { wordReader } from '../ios-words';
@@ -1174,26 +1172,6 @@ async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
   await Bun.sleep(900);
 }
 
-/** The home list's part the tiles come over, `from` to `to` points down the screen, of the frame at `path`. */
-const partAt = async (path: string, from: number, to: number) => {
-  const bmp = path.replace(/\.png$/, '.bmp');
-  await asBitmap(path, bmp);
-  const whole = await bitmap(bmp);
-  await removed(bmp);
-  const at = (x: number, y: number) => whole.at(x, y + from * 3);
-  return { width: whole.width, height: (to - from) * 3, at };
-};
-
-/** How solid All at once stands in each frame of a film of it opened, rested (at frame `rest`) and closed: a fade has frames between shut and shown, a cut has none. */
-const fadeShares = async (paths: ReadonlyArray<string>, rest: number) => {
-  const part = (path = '') => partAt(path, 100, 300);
-  const shut = await part(paths[0]);
-  const shown = await part(paths[rest]);
-  const shares: Array<number> = [];
-  for (const path of paths) shares.push(shareOf(await part(path), shut, shown));
-  return shares.filter((s) => s > 0.05 && s < 0.95);
-};
-
 /** With Reduce Motion on, the pinned tab row fades in where it rests and All at once fades in at its size: no frame shows either anywhere else. */
 async function reducedMotion(kit: Kit) {
   const { udid, drive, report, raw, store, open, read, recorded, pan } = kit;
@@ -1227,28 +1205,33 @@ async function reducedMotion(kit: Kit) {
   all = await raw();
   const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
   /** All at once opened, rested, and closed by `Done` in one film: the recorder writes a frame only as the screen changes, so a film that ended with the open would hold no frame at rest. */
-  const tileFrames = await recorded('reduced-tiles', async () => {
-    await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 300))]);
-    await Bun.sleep(1200);
-    await kit.tap('Done');
-    await Bun.sleep(900);
-  });
-  /** A tile's name in each frame, read where the home list under it is bare, so no word behind it joins it as it fades: a zoom moves its start and grows it, a fade does neither. */
-  const tile: Array<Line & { frame: number }> = [];
-  for (const [frame, f] of tileFrames.entries())
-    for (const l of await read(f, 100, 300))
-      if (l.text === 'Morning Worship') tile.push({ ...l, frame });
-  const named = tile[Math.floor(tile.length / 2)]?.frame;
-  const fading = named === undefined ? [] : await fadeShares(tileFrames, named);
-  const spread = (v: Array<number>) => Math.max(...v) - Math.min(...v);
+  const frames = await timed(
+    kit,
+    'reduced-tiles',
+    async () => {
+      await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 300))]);
+      await Bun.sleep(1200);
+      await kit.tap('Done');
+    },
+    900,
+    (f) => f,
+  );
+  const still = longestRest(frames);
+  const shut = frames.at(-1);
+  const shown = frames[still.at];
+  const top = kit.listTop(all);
+  const fading =
+    shut === undefined || shown === undefined || still.length === 0
+      ? []
+      : frames
+          .slice(Math.max(0, still.at - 45), still.at)
+          .concat(frames.slice(still.at + still.length, still.at + still.length + 45))
+          .map((f) => zoomedAt(f, shut, shown, top))
+          .filter((z) => z.share > 0.05 && z.share < 0.95);
   report(
     'lists: with Reduce Motion All at once fades in at its size, never zooming',
-    tile.length > 0 &&
-      fading.length >= 4 &&
-      spread(tile.map((l) => l.x)) <= 2 &&
-      spread(tile.map((l) => l.y)) <= 2 &&
-      spread(tile.map((l) => l.h)) <= 3,
-    `${tileFrames.length} frames, ${fading.length} mid-fade (${fading.map((s) => s.toFixed(2)).join(' ')}), Morning Worship in ${tile.length}, x:y:height across them=${[...new Set(tile.map((l) => [l.x, l.y, l.h].map(Math.round).join(':')))].join(',')}`,
+    fading.length >= 8 && fading.every((z) => z.scale === 1),
+    `${frames.length} frames, ${still.length} at rest, mid-fade ${fading.map((z) => `${z.share.toFixed(2)}x${z.scale.toFixed(2)}`).join(' ')}`,
   );
   await motion(false);
 }
@@ -1666,7 +1649,7 @@ const zoomedAt = (frame: Bitmap, shut: Bitmap, shown: Bitmap, top: number) => {
 };
 /** The samples of a frame that may shift with no picture changing: the recorder draws a still screen's pixels anew as the status bar's minute turns, and one of the 825 comes back 6 off. A row's shade alone moves over 120. */
 const REDRAWN = 8;
-/** The frame a film rests longest on, other than its first. */
+/** The frame a film rests longest on, other than its last: a film of All at once ends on the list it closed to, still by then, while its first frames may hold the list yet settling from a scroll. */
 const longestRest = (frames: ReadonlyArray<Bitmap>) => {
   const looks = frames.map((f) => {
     const seen: Array<number> = [];
@@ -1679,7 +1662,7 @@ const longestRest = (frames: ReadonlyArray<Bitmap>) => {
   let from = 0;
   for (let i = 1; i <= looks.length; i++) {
     if (i < looks.length && same(looks[i], looks[from])) continue;
-    if (!same(looks[from], looks[0]) && i - from > best.length)
+    if (!same(looks[from], looks.at(-1)) && i - from > best.length)
       best = { at: from, length: i - from };
     from = i;
   }
@@ -1720,7 +1703,7 @@ async function zoomTimes(kit: Kit) {
       (f) => f,
     );
     const rest = longestRest(frames);
-    const shut = frames[0];
+    const shut = frames.at(-1);
     const shown = frames[rest.at];
     if (shut === undefined || shown === undefined || rest.length === 0)
       return { frames: frames.length, ok: false, seen: 'All at once never rested' };
