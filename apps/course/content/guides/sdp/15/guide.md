@@ -30,12 +30,12 @@ Read SDP pages 200 to 217.
 - **Tribute, subsidy:** money a weaker land must pay a stronger.
 - **Despotism:** rule by one man with no limit.
 - **Carthage:** a great city in Africa that Rome destroyed.
-- **Pompey, Crassus, Cæsar:** the first three who shared the rule of Rome.
+- **Pompey, Crassus, Cæsar:** three leading men of Rome.
 - **Cleopatra:** the queen of Egypt.
 - **Seleucidæ:** the family of Seleucus, kings of Syria.
-- **Augustus:** the first emperor of Rome, the raiser of taxes.
-- **Tiberius:** the emperor when Jesus died, called a vile person.
-- **Pontifex Maximus:** Rome's highest priest.
+- **Augustus:** a Roman emperor, ruler when Jesus was born.
+- **Tiberius:** the emperor after Augustus, ruler when Jesus died.
+- **Pontifex Maximus:** a Latin title for a chief priest.
 - **Centurion:** a Roman officer over a hundred men.
 
 ## 3. Verses at hand
@@ -45,7 +45,7 @@ Find each verse in your own Bible first.
 1. Daniel 11:14: Rome comes in
 2. Daniel 11:16: In the glorious land
 3. Daniel 11:19: He falls
-4. Daniel 11:20: A raiser of taxes
+4. Daniel 11:20: The next ruler
 5. Luke 2:1-2: The taxing
 6. Micah 5:2: The place
 7. Daniel 11:21-22: The prince of the covenant
@@ -122,7 +122,7 @@ These are Haskell's own, just as he printed them. The number after each one show
 
 These three are new.
 
-1. *What does it mean?* What does it mean that Augustus was "a raiser of taxes"?
+1. *What does it mean?* What does it mean that a ruler would stand up "in the glory of the kingdom"?
 2. *How do you know?* How do you know from the Bible that God had chosen Bethlehem long before?
 3. *So what?* Rome said that it was free, and it made slaves. When are you truly free?
 

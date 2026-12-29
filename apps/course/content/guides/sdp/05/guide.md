@@ -14,25 +14,25 @@ This sheet goes with chapter 5 of *The Story of Daniel the Prophet*, by Stephen 
 
 Read SDP pages 60 to 67.
 
-1. Nebuchadnezzar died, and in about twenty-five years his kingdom went down to its end.
+1. Nebuchadnezzar died, and not many years later his kingdom went down to its end.
 2. His grandson Belshazzar was cruel and careless, and Daniel was no longer kept at court.
 3. God had told of Babylon's fall long before, so the Jews who listened had time to get out.
 
 ## 2. Words explained
 
-- **Evil-merodach:** Nebuchadnezzar's son, who was kind to a captive king.
+- **Evil-merodach:** a king of Babylon who was kind to a captive king.
 - **Jehoiachin:** a king of Judah who was in prison in Babylon from the age of eighteen.
-- **Nabonadius:** Nebuchadnezzar's son-in-law, a late king of Babylon.
+- **Nabonadius:** a late king of Babylon.
 - **Belshazzar:** the son of Nabonadius, who ruled beside his father.
-- **Shushan:** the chief city of Elam, east of Babylon.
+- **Shushan:** a city east of Babylon.
 - **Cyrus:** the general of the Medes and Persians, who took Babylon.
-- **Medes and Persians:** two peoples of the east who fought as one army.
+- **Medes and Persians:** two peoples of the east, often named together.
 - **Counterfeit:** to make a false copy.
 - **Alloy:** a cheaper metal mixed with a better one.
 - **Vindicate:** to show that someone is in the right.
 - **Dissolute:** given up to wild living.
 - **Conjointly:** together, side by side.
-- **Jacob's trouble:** a time of great distress for the people of God.
+- **Jacob's trouble:** a name in Jeremiah for days of great distress.
 - **Climax:** the highest point.
 - **Messiah:** the One God promised to send, whom the Greeks call Christ.
 

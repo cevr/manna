@@ -21,13 +21,13 @@ Read SDP pages 161 to 178.
 ## 2. Words explained
 
 - **Unbiased:** telling the truth without taking sides.
-- **Cambyses:** the son of Cyrus, second king of Persia; Ezra calls him Ahasuerus.
-- **False Smerdis:** a man who stole the throne by a lie; Ezra calls him Artaxerxes.
+- **Cambyses:** the son of Cyrus.
+- **False Smerdis:** a man who stole the throne by a lie.
 - **Impostor:** someone who pretends to be another person.
 - **Darius Hystaspes:** the king whose decree let the temple be finished.
-- **Xerxes:** the rich king who married Esther; the Bible calls him Ahasuerus.
+- **Xerxes:** the rich ruler who married Esther.
 - **Artaxerxes Longimanus:** the king who sent Ezra and Nehemiah.
-- **Haggai and Zechariah:** the two prophets who told the people to build.
+- **Haggai and Zechariah:** two men whose books stand near the end of the Old Testament.
 - **Zerubbabel and Jeshua:** the leader and the high priest of those who went home.
 - **Tatnai:** a Persian governor near Jerusalem.
 - **Hadassah:** the Hebrew name of Esther.

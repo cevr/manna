@@ -20,15 +20,15 @@ Read SDP pages 104 to 116.
 
 ## 2. Words explained
 
-- **Shushan:** the palace city in Elam where Daniel was staying.
-- **Ulai:** the river by Shushan where he saw the vision.
-- **Ram:** a male sheep; here, Media and Persia.
-- **Goat:** here, Greece.
+- **Shushan:** a great city east of Babylon.
+- **Ulai:** a river near Shushan.
+- **Ram:** a male sheep, with strong horns.
+- **Goat:** an animal with horns, kept in flocks.
 - **Grecia:** Greece.
-- **Alexander the Great:** the first king of the Greek empire, the great horn.
-- **Ptolemy, Seleucus, Lysimachus, Cassander:** Alexander's four generals, who divided his empire.
+- **Alexander the Great:** the first king of the Greek empire.
+- **Ptolemy, Seleucus, Lysimachus, Cassander:** four men of the Greek army.
 - **Xerxes:** the rich Persian king who marched on Greece; Esther calls him Ahasuerus.
-- **Gabriel:** the angel who explains prophecy to Daniel.
+- **Gabriel:** an angel whose name is also in the book of Luke.
 - **Michael:** the name Daniel is given for Christ, the prince.
 - **Policy, craft:** clever and dishonest planning.
 - **Hierarchy:** church rulers set in ranks, one above another.

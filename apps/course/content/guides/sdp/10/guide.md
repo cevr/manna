@@ -21,22 +21,22 @@ Read SDP pages 118 to 133.
 ## 2. Words explained
 
 - **Seventy weeks:** 490 days of prophecy, which stand for 490 years.
-- **Determined:** set apart, allotted.
-- **Messiah, Christ:** both words mean the Anointed One.
-- **Anointed:** set apart for a work, with oil or by the Holy Spirit.
+- **Determined:** decided beforehand.
+- **Messiah, Christ:** two names for Jesus, God's chosen One.
+- **Anointed:** set apart for a work, often with oil.
 - **Oblation:** an offering.
 - **Covenant:** a solemn promise between God and His people.
 - **Reconciliation:** making peace where there was wrong.
 - **Decree:** an order from a ruler.
 - **Cyrus, Darius, Artaxerxes:** the three kings of Persia whose decrees make one command.
-- **Nehemiah:** the king's cupbearer, who built the walls of Jerusalem.
+- **Nehemiah:** a Jew in Persia; a book of the Bible has his name.
 - **Ezra:** the priest who carried the third decree.
-- **Haggai and Zechariah:** prophets who told the people to go on building the temple.
-- **Samaritans:** people who lived in the land and tried to stop the work.
+- **Haggai and Zechariah:** two men whose books stand near the end of the Old Testament.
+- **Samaritans:** the people of Samaria, north of Jerusalem.
 - **Usury:** money charged for a loan.
 - **Stephen:** the first Christian to be killed for his faith.
 - **Gentiles:** all people who are not Jews.
-- **William Miller:** the American farmer who studied and preached the 2300 days.
+- **William Miller:** an American farmer who studied the Bible.
 
 ## 3. Verses at hand
 
@@ -59,7 +59,7 @@ The same verses in full:
 - _Dan 9:24._ "Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy." — A set time was given to Daniel's own people. *(The Desire of Ages, 233)*
 - _Dan 9:25._ "Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times." — Count from the command to build Jerusalem, and 69 weeks reach the Messiah. *(The Desire of Ages, 233)*
 - _Ezra 6:14._ "And the elders of the Jews builded, and they prospered through the prophesying of Haggai the prophet and Zechariah the son of Iddo. And they builded, and finished it, according to the commandment of the God of Israel, and according to the commandment of Cyrus, and Darius, and Artaxerxes king of Persia." — The Bible joins the three decrees into one commandment. *(Prophets and Kings, 607)*
-- _Mark 1:14-15._ "Now after that John was put in prison, Jesus came into Galilee, preaching the gospel of the kingdom of God, And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel." — Jesus Himself said that the time had come, right after His baptism. *(The Desire of Ages, 233)*
+- _Mark 1:14-15._ "Now after that John was put in prison, Jesus came into Galilee, preaching the gospel of the kingdom of God, And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel." — Jesus Himself said that the time had come, after John was put in prison. *(The Desire of Ages, 233)*
 - _Dan 9:26-27._ "And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined. And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate." — The Messiah would be cut off, and the sacrifices would lose their meaning. *(The Desire of Ages, 233)*
 - _Dan 8:14._ "And he said unto me, Unto two thousand and three hundred days; then shall the sanctuary be cleansed." — The seventy weeks are the first part of this longer time. *(The Great Controversy, 326)*
 - _Numbers 14:34._ "After the number of the days in which ye searched the land, even forty days, each day for a year, shall ye bear your iniquities, even forty years, and ye shall know my breach of promise." — This rule turns the 2300 days into years.

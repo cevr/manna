@@ -64,7 +64,7 @@ Ellen White, PK 506.2: "In the midst of the worshipping multitude there were thr
 
 ## 4. Haskell's questions
 
-These are Haskell's own, just as he printed them. The number after each one shows where to look. Take a few at a time.
+These are Haskell's own, just as he printed them. The number after a question shows where to look. Where there is none (26, 28), our copy of the book lacks the words that were asked about; ask your teacher. Take a few at a time.
 
 1. Give the first sentence in the chapter. How long since the events recorded in the second chapter had taken place? What position did Daniel and his three friends now hold? What had these men been doing in these twenty-three years? What had happened to Jerusalem and the Jews? Where was their king? What did appearances seem to indicate? (SDP 39.1)
 2. What is said of Nebuchadnezzar at the time his dream was interpreted? What is said of his condition at the time he made the image? After what model was the image made? In what respect did the image differ from the one seen in the dream? What was left out? Describe the image? (SDP 39.2)
@@ -88,11 +88,11 @@ These are Haskell's own, just as he printed them. The number after each one show
 20. What had the Jews failed to do? How did God accomplish the work? How widely was the story told? State five important truths that were widely circulated. What became the absorbing theme? What was the result of that day's experience? (SDP 45.2)
 21. What did the king again acknowledge? What was the result of Daniel's interpreting the dream? What was the result of the three Hebrews being saved from the furnace? (SDP 46.1)
 22. What did the king at first gain? To what did it lead? What was the result? Instead of the death of three what was gained? (SDP 46.2)
-23. What probably was taking place in Jerusalem, at this time? What message had the prophet given Zedekiah a short time before this?
-24. What seemingly strange message did the prophet give Zedekiah a little later?
-25. How did Zedekiah walk? What did he lose? What only could he see? What would faith have led him to do?
+23. What probably was taking place in Jerusalem, at this time? What message had the prophet given Zedekiah a short time before this? (Jeremiah 37:9)
+24. What seemingly strange message did the prophet give Zedekiah a little later? (Jeremiah 38:17)
+25. How did Zedekiah walk? What did he lose? What only could he see? What would faith have led him to do? (Jeremiah 38:18-20)
 26. What is said of God's commands? What always accompanies the command? If Zedekiah had known of the decree what would he have done?
-27. For what had God made provision? How were the plans frustrated? Give the pleading words of the prophet. What is said of Zedekiah? If Zedekiah had gone forth to the Chaldeans what would have been the result? What fact was made plain to him?
+27. For what had God made provision? How were the plans frustrated? Give the pleading words of the prophet. What is said of Zedekiah? If Zedekiah had gone forth to the Chaldeans what would have been the result? What fact was made plain to him? (Jeremiah 38:17-20)
 28. To what was Zedekiah a stranger?
 29. What is said of the three Hebrews? Did they know they would be delivered from the fire? What does the lack of simple faith bring? What is God ever ready to do? (SDP 46.3)
 30. What is said in regard to the tests of our faith? What is said of every act? What is never closed to God's people? Who watches every movement of Satan? Why? (SDP 47.1)

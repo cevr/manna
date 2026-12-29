@@ -14,7 +14,7 @@ This sheet goes with chapter 11 of *The Story of Daniel the Prophet*, by Stephen
 
 Read SDP pages 134 to 152.
 
-1. The Bible shows three temples: the one in heaven, the one Moses built as its copy, and the human body.
+1. The Bible shows three temples: one in heaven, one that Moses built, and one much nearer to us.
 2. Every lamb, lamp and drop of blood in the tent of Moses taught what Jesus would do to take away sin.
 3. The day of atonement was a picture of the judgment that opened in heaven, and God asks His people to have a part in it now.
 
@@ -32,7 +32,7 @@ Read SDP pages 134 to 152.
 - **Incense:** sweet spices burned so that the smoke rose up.
 - **Hyssop:** a small plant used to sprinkle blood.
 - **Leper:** a person with a wasting disease of the skin.
-- **Scapegoat, Azazel:** the goat sent away alive; it stood for Satan.
+- **Scapegoat, Azazel:** the goat sent away alive on the day of atonement.
 - **Levitical laws:** the laws about offerings, kept by the priests.
 - **Afflict your souls:** humble yourselves, fast and turn from sin.
 - **Economy:** here, the whole plan of worship.

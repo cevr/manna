@@ -15,16 +15,16 @@ This sheet goes with chapter 4 of *The Story of Daniel the Prophet*, by Stephen 
 Read SDP pages 50 to 58.
 
 1. Nebuchadnezzar himself wrote this chapter and sent it to every nation.
-2. He had dreamed of a great tree cut down to its stump, and Daniel told him that the tree was the king.
+2. He had dreamed of a great tree that fell, and Daniel told him that the tree was the king.
 3. A year later he boasted, lost his mind for seven years, and learned that God rules over kings.
 
 ## 2. Words explained
 
-- **Belteshazzar:** the name Babylon gave to Daniel.
+- **Belteshazzar:** a Babylonian name.
 - **Bel and Nebo:** two gods of Babylon.
 - **Tyre:** a rich city by the sea, north of Israel.
 - **Ezekiel:** God's prophet among the captives in Babylon.
-- **Pharaoh:** the title of the kings of Egypt.
+- **Pharaoh:** the title of a ruler of Egypt.
 - **Watcher:** a messenger from heaven, who sees and guards.
 - **Emblematic of:** standing as a sign for.
 - **Dominion:** rule, and the lands that are ruled.

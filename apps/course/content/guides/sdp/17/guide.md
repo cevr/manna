@@ -30,14 +30,14 @@ Read SDP pages 235 to 248.
 - **Inquisition:** the church court that hunted those who disagreed.
 - **Waldenses:** Bible keepers of the mountains of Italy.
 - **Reformation:** the great return to the Bible, led by men like Luther.
-- **Wycliffe, Luther:** the men who gave the Bible to England and to Germany.
-- **Puritans:** English Bible people who went to America.
+- **Wycliffe, Luther:** two men who called people back to the Bible.
+- **Puritans:** English Christians who wanted a purer church.
 - **Atheism:** saying that there is no God.
 - **Feudalism:** an old order in which lords owned the land and the poor served them.
 - **Napoleon Bonaparte:** the general who made himself emperor of France.
 - **Mohammedans:** the old name for Muslims, followers of Mohammed.
 - **Crimean war:** a war over the lands of the Turks.
-- **Armageddon:** the last great battle.
+- **Armageddon:** a Hebrew name, found once in the Bible.
 
 ## 3. Verses at hand
 
@@ -67,7 +67,7 @@ Ellen White, GC 269.4: "This prophecy has received a most exact and striking ful
 
 ## 4. Haskell's questions
 
-These are Haskell's own, just as he printed them. The number after each one shows where to look. Take a few at a time.
+These are Haskell's own, just as he printed them. The number after a question shows where to look. Where there is none (32), our copy of the book lacks the words that were asked about; ask your teacher. Take a few at a time.
 
 1. What is an important date in Jewish history? What stands as a mile-post in the Christian church? What event made the former date important? What prophetic period began at this point? What did the latter date witness? What prophetic period began in 538 A. D.? What is said of the little horn of Daniel 7 during this period? To what date are we brought in the thirty-first verse of Daniel 11? (SDP 235.1)
 2. Did the papacy develop in a short period? What other powers illustrate the manner of the rise of the papacy? Who gave his power, seat, and great authority to the papacy? What two Roman emperors were conspicuous in preparing the way for the rise of the papacy? What event prepared the way for the papacy to be seated on the Tiber? How was the authority of the papacy gained? What did each of the four kingdoms have? Where did paganism and Christianity mingle their waters? Where did the papacy have its birth? Who was its mother? Describe its growth. What did Christians do with the Bible? Give the result. (SDP 235.2)

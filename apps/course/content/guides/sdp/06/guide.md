@@ -24,7 +24,7 @@ Read SDP pages 68 to 76.
 - **Bacchus:** the old god of wine; a feast of Bacchus is a drunken feast.
 - **Bel:** a chief god of Babylon.
 - **Queen-mother:** the older queen, who remembered Daniel.
-- **Darius the Mede:** the old king of the Medes who was given the kingdom.
+- **Darius the Mede:** a ruler from the land of the Medes.
 - **Mene, Tekel, Upharsin (Peres):** numbered, weighed, divided.
 - **Sacrilegious:** treating a holy thing as if it were common.
 - **Desecration:** spoiling what is holy.

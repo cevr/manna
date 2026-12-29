@@ -4,8 +4,8 @@
  * - Quotation: every quoted verse is the King James text, and every quoted sentence of a book stands
  *   word for word at a reference on its own line.
  * - Shape: the learner's sheet has its seven parts in order, five to ten verses at hand, Haskell's
- *   questions whole and unchanged, three plain questions and no answer; the key answers each of those
- *   questions, and every answer names a place that exists.
+ *   questions whole and unchanged, three plain questions, no line of another form and no answer; the
+ *   key answers each of those questions, and every answer names a place that exists.
  */
 import { Array as Arr, Option, Schema } from 'effect';
 
@@ -13,6 +13,7 @@ import type { Content } from '../src/compile/site.ts';
 import { GUIDE_PARTS, GuideHead, guideFile, type GuideForm } from '../src/content/guide.ts';
 import { CitedChapter, IndexedBook, RecordBlock, recordFile } from '../src/content/record.ts';
 import type { BookId } from '../src/content/schema.ts';
+import { givenAway, type Told } from './guide-answer.ts';
 
 const Question = Schema.Struct({ chapter: Schema.String, n: Schema.Int, text: Schema.String });
 
@@ -171,19 +172,19 @@ const PAGE = new RegExp('\\((' + [...TITLES.keys()].join('|') + '), (\\d+)\\)', 
 /** Every quotation, place and page of one file that the records do not bear out. */
 const quotationFaults = (records: Records, file: string, text: string) =>
   text.split('\n').flatMap((line, at) => {
-    if (file.endsWith('guide.md') && NUMBERED.test(line)) return [];
+    const asks = file.endsWith('guide.md') && NUMBERED.test(line);
     const where = file + ':' + String(at + 1);
     const said = line.replace(LABEL, '');
     const places = placesIn(records, said);
     const stands = (test: (words: string) => boolean) =>
       places.some(({ words }) => Option.exists(words, test));
     return [
-      ...faultIf(said.split('"').length % 2 === 0, where + ' leaves a quotation open'),
+      ...faultIf(!asks && said.split('"').length % 2 === 0, where + ' leaves a quotation open'),
       ...places
         .filter(({ words }) => Option.isNone(words))
         .map(({ ref }) => where + ' no such place: ' + ref),
       ...quotesIn(said)
-        .filter((quote) => !stands((words) => words.includes(flat(quote))))
+        .filter((quote) => !asks && !stands((words) => words.includes(flat(quote))))
         .map((quote) => where + ' not at its reference: "' + quote + '"'),
       ...[...line.matchAll(VERSE)]
         .filter(([, , verse = '']) => !stands((words) => words === flat(verse)))
@@ -196,19 +197,19 @@ const quotationFaults = (records: Records, file: string, text: string) =>
 
 /** A file cut at its headings: the lines between the two rules, then each part with its own lines. */
 const cut = (text: string) => {
-  const [, head = '', body = ''] = text.split(/^---$/m);
+  const [, head = '', ...rest] = text.split(/^---$/m);
+  const body = rest.join('---');
   const said = [...head.matchAll(/^(\w+): (?:'(.*)'|(.*))$/gm)].map(
     ([, name = '', quoted, open = '']) => [name, (quoted ?? open).replaceAll("''", "'")] as const,
   );
-  const parts = body
-    .split(/^## /m)
-    .slice(1)
-    .map((part) => {
-      const [heading = '', ...lines] = part.split('\n');
-      return { heading, lines: lines.filter((line) => line !== '') };
-    });
+  const [preface = '', ...sections] = body.split(/^## /m);
+  const parts = sections.map((part) => {
+    const [heading = '', ...lines] = part.split('\n');
+    return { heading, lines: lines.filter((line) => line !== '') };
+  });
   return {
     head: Schema.decodeUnknownOption(GuideHead)(Object.fromEntries(said)),
+    preface: preface.split('\n').filter((line) => line !== ''),
     parts: parts.map(({ heading }) => heading),
     under: (name: string) =>
       parts.filter(({ heading }) => heading.endsWith(name)).flatMap(({ lines }) => lines),
@@ -221,6 +222,8 @@ interface Chapter {
   readonly title: string;
   /** Haskell's own questions, each after its number. */
   readonly asked: ReadonlyArray<string>;
+  /** The first and the last page it has in its book. */
+  readonly pages: readonly [first: number, last: number];
 }
 
 const headFaults = (chapter: Chapter, form: GuideForm, head: Option.Option<GuideHead>) =>
@@ -242,6 +245,83 @@ const questionFaults = (asked: ReadonlyArray<string>, found: ReadonlyArray<strin
 
 const [THREE, WORDS, VERSES, HASKELL, PLAIN, PICTURE, LEADS] = GUIDE_PARTS;
 
+/** The places that end a question's line, which no other word may join. */
+const SHOWN =
+  /^(.+) \((?:(?:SDP \d+\.\d+|(?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?)(?:, |(?=\))))+\)$/;
+const GLOSSED = /^- \*\*(.+?):\*\* (.+)$/;
+const CITED = /^Ellen White, [A-Z]+ \d+\.\d+: "[^"]+"(?: \*\(([^"]+)\)\*)?$/;
+
+/** What stands before Haskell's questions, and what it says of those that show no place. */
+const questionsHead = (lines: ReadonlyArray<string>) =>
+  [
+    "These are Haskell's own, just as he printed them.",
+    Arr.match(
+      lines
+        .filter((line) => NUMBERED.test(line) && !SHOWN.test(line))
+        .map((line) => line.replace(/\..*$/, '')),
+      {
+        onEmpty: () => 'The number after each one shows where to look.',
+        onNonEmpty: (bald) =>
+          'The number after a question shows where to look. Where there is none (' +
+          bald.join(', ') +
+          '), our copy of the book lacks the words that were asked about; ask your teacher.',
+      },
+    ),
+    'Take a few at a time.',
+  ].join(' ');
+
+/** A line that must be these words and no others. */
+const exactly = (line: string) => new RegExp('^' + RegExp.escape(line) + '$');
+
+/** Every line of a sheet that has none of the forms its own part allows. */
+const strayLines = (chapter: Chapter, plan: string, text: string) => {
+  const { preface, under } = cut(text);
+  const lessons = new Map(
+    [...plan.matchAll(/^#### (\d+)\. (.+)$/gm)].map(([, n = '', title = '']) => [
+      n,
+      bare(title.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1')).replaceAll('"', ''),
+    ]),
+  );
+  const [first, last] = chapter.pages;
+  const only = (lines: ReadonlyArray<string>, ...allowed: ReadonlyArray<RegExp>) =>
+    lines.filter((line) => !allowed.some((form) => form.test(line)));
+  return [
+    ...only(
+      preface,
+      exactly('# Study guide ' + String(chapter.n) + '. ' + chapter.title),
+      exactly(
+        'This sheet goes with chapter ' +
+          String(chapter.n) +
+          ' of *The Story of Daniel the Prophet*, by Stephen Haskell, an early Adventist teacher. SDP is short for that book. The Bible comes first here. After it comes Ellen White, a writer to whom God gave messages for His church.',
+      ),
+    ),
+    ...only(
+      under(THREE),
+      NUMBERED,
+      exactly('Read SDP pages ' + String(first) + ' to ' + String(last) + '.'),
+    ),
+    ...only(under(WORDS), GLOSSED),
+    ...only(
+      under(VERSES),
+      exactly('Find each verse in your own Bible first.'),
+      exactly('The same verses in full:'),
+      /^\d+\. (?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?: ./,
+      /^- _[^_]+\._ "[^"]+" — ./,
+      CITED,
+    ),
+    ...only(under(HASKELL), NUMBERED, exactly(questionsHead(under(HASKELL)))),
+    ...only(under(PLAIN), exactly('These three are new.'), /^\d+\. \*[^*]+\?\* .+\?$/),
+    ...only(under(PICTURE), /^\*\*V\d+\.\*\* ./).concat(
+      under(PICTURE).filter((line) => !plan.includes(/V\d+/.exec(line)?.[0] ?? line)),
+    ),
+    ...only(under(LEADS), exactly('This chapter is taught in:'), /^- Lesson \d+\. ./),
+    ...under(LEADS).filter((line) => {
+      const [, n = '', title = ''] = /^- Lesson (\d+)\. (.+)$/.exec(line) ?? [];
+      return n !== '' && lessons.get(n) !== bare(title).replaceAll('"', '');
+    }),
+  ].map((line) => 'has a line that is no part of a sheet: ' + line);
+};
+
 const sheetFaults = (chapter: Chapter, text: string) => {
   const { head, parts, under } = cut(text);
   const count = (name: string, line: RegExp) => under(name).filter((one) => line.test(one)).length;
@@ -260,7 +340,7 @@ const sheetFaults = (chapter: Chapter, text: string) => {
       chapter.asked,
       under(HASKELL)
         .filter((line) => NUMBERED.test(line))
-        .map((line) => bare(line.replace(/ \(SDP [^)]*\)$/, ''))),
+        .map((line) => bare(line.replace(SHOWN, '$1'))),
     ),
     ...faultIf(count(PLAIN, NUMBERED) !== 3, 'has not three plain questions'),
     ...faultIf(count(PICTURE, /^\*\*V\d+\.\*\* ./) !== 1, 'names no picture'),
@@ -294,20 +374,49 @@ const keyFaults = (records: Records, chapter: Chapter, text: string) => {
   ];
 };
 
-/** The key's answers that stand on the learner's sheet, outside the verses it has in full. */
+/** What a sheet says in its own words: all but its verses, Ellen White's words and Haskell's questions. */
+const toldBy = (guide: string): ReadonlyArray<Told> => {
+  const { under } = cut(guide);
+  const plain = (lines: ReadonlyArray<string>) => lines.map((said) => ({ word: '', said }));
+  return [
+    ...under(WORDS).map((line) => {
+      const [, word = '', said = line] = GLOSSED.exec(line) ?? [];
+      return { word, said };
+    }),
+    ...plain(under(THREE)),
+    ...plain(
+      under(VERSES).flatMap((line) => [
+        ...[...line.matchAll(/^- _.+?_ ".+?" — (.+?)(?: \*\([^)]+\)\*)*$/g)].map(
+          ([, gloss = '']) => gloss,
+        ),
+        ...[CITED.exec(line)?.[1] ?? ''].filter((hint) => hint !== ''),
+      ]),
+    ),
+    ...plain(under(PLAIN)),
+    ...plain(under(PICTURE)),
+  ];
+};
+
+/** The questions the sheet itself answers, and the key's long quotations that stand on it. */
 const answersGiven = (guide: string, key: string) => {
-  const sheet = cut(guide);
-  const shown = flat(
-    GUIDE_PARTS.filter((name) => name !== HASKELL)
-      .flatMap((name) => sheet.under(name))
-      .filter((line) => !line.startsWith('- _'))
-      .join(' '),
-  );
-  return cut(key)
-    .under(HASKELL)
-    .flatMap((line) => quotesIn(line.replace(LABEL, '')))
-    .filter((quote) => quote.split(' ').length > 5 && shown.includes(flat(quote)))
-    .map((quote) => 'gives the key\'s answer: "' + quote + '"');
+  const keyed = cut(key);
+  const answers = [...keyed.under(HASKELL), ...keyed.under(PLAIN)]
+    .filter((line) => LABEL.test(line))
+    .map((line) => ({
+      question: bare(line.replace(/^(?:- |\d+\. )(\*\*.+?\*\*) .*$/, '$1')),
+      answer: line.replace(LABEL, '').replace(/\([^)]*\d[^)]*\)/g, ' '),
+    }));
+  const told = toldBy(guide);
+  const shown = flat(told.map(({ said }) => said).join(' '));
+  return [
+    ...givenAway(told, answers).map(
+      ({ line, question }) => 'gives the answer to "' + question + '": ' + line,
+    ),
+    ...answers
+      .flatMap(({ answer }) => quotesIn(answer))
+      .filter((quote) => quote.split(' ').length > 5 && shown.includes(flat(quote)))
+      .map((quote) => 'gives the key\'s answer: "' + quote + '"'),
+  ];
 };
 
 /**
@@ -317,15 +426,17 @@ const answersGiven = (guide: string, key: string) => {
 export const guideFaults = (content: Content, only: Option.Option<number> = Option.none()) => {
   const book = 'sdp';
   const records = recordsOf(content);
+  const plan = content.get('course.md') ?? '';
   const questions = rows(Question, content.get('sdp-questions/questions.jsonl') ?? '');
   return records
     .chaptersOf(book)
     .filter(({ n }) => Option.getOrElse(only, () => n) === n)
-    .flatMap(({ n, title }) => {
+    .flatMap(({ n, title, first, last }) => {
       const chapter = {
         book,
         n,
         title,
+        pages: [Math.trunc(Number(first)), Math.trunc(Number(last))],
         asked: questions
           .filter((question) => question.chapter === ROMAN[n - 1])
           .map((question) => bare(String(question.n) + '. ' + question.text)),
@@ -337,9 +448,11 @@ export const guideFaults = (content: Content, only: Option.Option<number> = Opti
       return [
         ...quotationFaults(records, files[0], guide),
         ...quotationFaults(records, files[1], key),
-        ...[...sheetFaults(chapter, guide), ...answersGiven(guide, key)].map(
-          (fault) => files[0] + ' ' + fault,
-        ),
+        ...[
+          ...sheetFaults(chapter, guide),
+          ...strayLines(chapter, plan, guide),
+          ...answersGiven(guide, key),
+        ].map((fault) => files[0] + ' ' + fault),
         ...keyFaults(records, chapter, key).map((fault) => files[1] + ' ' + fault),
       ];
     });

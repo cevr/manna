@@ -15,14 +15,14 @@ This sheet goes with chapter 8 of *The Story of Daniel the Prophet*, by Stephen 
 Read SDP pages 88 to 102.
 
 1. Daniel saw four beasts rise from the sea, and they are the same four kingdoms as the metals of the image.
-2. A little horn grew up in the fourth, spoke against God, hurt His people, and thought to change His law for 1260 years.
+2. A little horn grew up in the fourth, spoke against God, hurt His people, and tried to stand in God's place for 1260 years.
 3. Then he saw the judgment set in heaven, and a kingdom given to the Son of man and to His people for ever.
 
 ## 2. Words explained
 
-- **Beast:** in prophecy, a king or a kingdom.
-- **Winds:** in prophecy, war and strife.
-- **Sea, waters:** in prophecy, peoples and nations.
+- **Beast:** a picture in prophecy; the angel tells Daniel what it means.
+- **Winds:** a picture in prophecy, as the beasts and the sea are.
+- **Sea, waters:** a picture in prophecy, as the beasts are.
 - **Similitude:** a likeness; a picture that teaches.
 - **Dominion:** the right and power to rule.
 - **Little horn:** the power that rises among the ten; Haskell and the pioneers show it to be the papacy.
@@ -31,7 +31,7 @@ Read SDP pages 88 to 102.
 - **Heruli, Vandals and Ostrogoths:** three peoples who broke into the Roman empire.
 - **Arianism:** the teaching of Arius, which the church at Rome called false.
 - **Justinian:** the emperor at Constantinople who made the bishop of Rome head of the churches.
-- **A time, times, and the dividing of time:** three and a half years of prophecy, 1260 days, a day for a year.
+- **A time, times, and the dividing of time:** a Bible way to count years; a time is one year.
 - **Sanctuary:** God's dwelling; the one on earth was a copy of the one in heaven.
 - **Day of atonement:** the yearly day when Israel was cleansed of sin; it pointed to the judgment.
 - **Investigative judgment:** the opening of heaven's books before Jesus comes.
@@ -58,7 +58,7 @@ The same verses in full:
 - _Dan 7:2-3._ "Daniel spake and said, I saw in my vision by night, and, behold, the four winds of the heaven strove upon the great sea. And four great beasts came up from the sea, diverse one from another." — Four powers rise, one after another, out of war among the nations.
 - _Dan 7:17._ "These great beasts, which are four, are four kings, which shall arise out of the earth." — The Bible explains its own picture: the beasts are kings.
 - _Dan 7:23-24._ "Thus he said, The fourth beast shall be the fourth kingdom upon earth, which shall be diverse from all kingdoms, and shall devour the whole earth, and shall tread it down, and break it in pieces. And the ten horns out of this kingdom are ten kings that shall arise: and another shall rise after them; and he shall be diverse from the first, and he shall subdue three kings." — It is a kingdom on earth, and ten kings come out of it.
-- _Dan 7:25._ "And he shall speak great words against the most High, and shall wear out the saints of the most High, and think to change times and laws: and they shall be given into his hand until a time and times and the dividing of time." — It speaks against God, hurts His people, and lays hands on His law, for a set time. *(The Great Controversy, 446)*
+- _Dan 7:25._ "And he shall speak great words against the most High, and shall wear out the saints of the most High, and think to change times and laws: and they shall be given into his hand until a time and times and the dividing of time." — It speaks against God and hurts His people, but only for a set time. *(The Great Controversy, 446)*
 - _Rev 17:15._ "And he saith unto me, The waters which thou sawest, where the whore sitteth, are peoples, and multitudes, and nations, and tongues." — The Bible itself says that waters stand for peoples. *(The Great Controversy, 440)*
 - _Numbers 14:34._ "After the number of the days in which ye searched the land, even forty days, each day for a year, shall ye bear your iniquities, even forty years, and ye shall know my breach of promise." — This is the rule by which a prophetic day is counted.
 - _Dan 7:9-10._ "I beheld till the thrones were cast down, and the Ancient of days did sit, whose garment was white as snow, and the hair of his head like the pure wool: his throne was like the fiery flame, and his wheels as burning fire. A fiery stream issued and came forth from before him: thousand thousands ministered unto him, and ten thousand times ten thousand stood before him: the judgment was set, and the books were opened." — God sits as Judge, and the records are opened. *(The Great Controversy, 479)*

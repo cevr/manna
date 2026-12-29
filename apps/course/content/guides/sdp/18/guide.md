@@ -67,7 +67,7 @@ Ellen White, PK 547.2: "As we near the close of this world’s history, the prop
 
 ## 4. Haskell's questions
 
-These are Haskell's own, just as he printed them. The number after each one shows where to look. Take a few at a time.
+These are Haskell's own, just as he printed them. The number after a question shows where to look. Where there is none (17), our copy of the book lacks the words that were asked about; ask your teacher. Take a few at a time.
 
 1. How did God regard Daniel? What had God given him several times? What did the last vision cover? Before Gabriel left, what did he reveal to Daniel? What is Daniel? How many times is each of the following expressions repeated: "the time of the end," "latter days," "the end of the indignation," and "for many days"? What were the angel's closing words? How many times by positive expressions is the mind called to the closing scenes of earth? (SDP 250.1)
 2. When this vision began, where was the prophet? In what year of Cyrus' reign was the vision given? Through what kingdoms did he carry the mind of the prophet? What was shown of Grecian influence? What was the result of this moulding influence on the fourth kingdom? What did the prophet see on the throne of Rome? Before whom was the darkness scattered? To what is it compared? What nation became the battle-field between Protestantism and the papacy? (SDP 250.2)

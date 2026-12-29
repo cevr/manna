@@ -27,9 +27,9 @@ Read SDP pages 179 to 199.
 - **Zeus, Demeter, Pluto, Poseidon, Jupiter:** false gods of the Greeks and Romans.
 - **Hellenized:** made Greek in ways and thoughts.
 - **Posterity:** a man's children and those who come after.
-- **Seleucus:** the general who won the north, Syria and the east.
-- **Ptolemy:** the general who took Egypt, and the name of the kings after him.
-- **Lysimachus, Cassander:** the generals who took the north-west and Greece.
+- **Seleucus:** a general of Alexander, and the first of a line of kings.
+- **Ptolemy:** a general of Alexander, and the name of the kings after him.
+- **Lysimachus, Cassander:** two more of Alexander's generals.
 - **Antiochus:** a name of many kings of Syria.
 - **King of the north, king of the south:** the rulers of Syria and of Egypt in this part of the prophecy.
 - **Miter:** the high priest's head-dress.

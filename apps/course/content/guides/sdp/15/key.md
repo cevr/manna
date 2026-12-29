@@ -378,7 +378,7 @@ For the teacher only. Words in quotation marks are the source's own, and the ref
 
 ## Three plain questions
 
-1. **What does it mean? What does it mean that Augustus was "a raiser of taxes"?** That he had all the world counted and taxed. "there went out a decree from Caesar Augustus, that all the world should be taxed" (Luke 2:1)
+1. **What does it mean? What does it mean that a ruler would stand up "in the glory of the kingdom"?** That Rome was then at its greatest. "the kingdom was at the height of its glory" (SDP 215.3)
 2. **How do you know? How do you know from the Bible that God had chosen Bethlehem long before?** "out of thee shall he come forth unto me that is to be ruler in Israel" (Micah 5:2)
 3. **So what? Rome said that it was free, and it made slaves. When are you truly free?** The learner's own words. "liberty is known only when Christ is enthroned in the heart" (SDP 206.3)
 

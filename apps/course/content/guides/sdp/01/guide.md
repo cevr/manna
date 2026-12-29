@@ -15,7 +15,7 @@ This sheet goes with chapter 1 of *The Story of Daniel the Prophet*, by Stephen 
 Read SDP pages 13 to 27.
 
 1. Babylon's king took part of the treasure of God's house and some of the princes of Judah, because Judah's kings had not listened to God.
-2. Four of the young captives, Daniel, Hananiah, Mishael and Azariah, had been taught at home to know God and to rule their appetite.
+2. Daniel and his three friends, young captives, had been taught at home to know God and to rule their appetite.
 3. They would not eat the king's food, God blessed them, and they were found the wisest in the kingdom.
 
 ## 2. Words explained
@@ -24,17 +24,17 @@ Read SDP pages 13 to 27.
 - **Judah:** the southern kingdom of the Jews; Jerusalem was its chief city.
 - **Nebuchadnezzar:** the king of Babylon.
 - **Jehoiakim:** the king of Judah when Daniel was taken.
-- **Hezekiah:** a good king of Judah, about a hundred years before Daniel.
+- **Hezekiah:** a good king of Judah, long before Daniel.
 - **Manasseh:** Hezekiah's son, who turned to idols.
 - **Zedekiah:** the last king of Judah.
-- **Hananiah, Mishael and Azariah:** Daniel's three friends; Babylon called them Shadrach, Meshach and Abed-nego.
+- **Hananiah, Mishael and Azariah:** three Hebrew youths; Babylon called them Shadrach, Meshach and Abed-nego.
 - **Ashpenaz:** the officer who had charge of the young captives.
 - **Eunuch:** a servant kept for the king's palace.
 - **Siege:** an army shutting a city in until it gives up.
 - **Captivity:** being carried off to live as prisoners in another land.
 - **Culmination:** the last and highest step of something.
 - **Maxim:** a short, wise saying.
-- **King's meat:** the food of the king's table; it had first been offered to idols.
+- **King's meat:** the rich food served at the king's table.
 - **Pulse:** plain food from plants, such as peas and beans.
 - **Temperance:** using good things with care and leaving harmful things alone.
 

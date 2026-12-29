@@ -22,7 +22,7 @@ Read SDP pages 77 to 87.
 
 - **Medes:** the people of a hill country north-east of Babylon.
 - **Darius the Mede:** the first king after Babylon fell.
-- **Cyrus:** the Persian, leader of the army and next king.
+- **Cyrus:** leader of the army, and the next king.
 - **Province:** one part of an empire, with its own ruler.
 - **President:** here, a chief officer over the princes.
 - **Decree:** an order from a ruler.

@@ -28,7 +28,7 @@ Read SDP pages 28 to 38.
 - **Arioch:** the captain of the king's guard.
 - **Medo-Persia:** the kingdom of the Medes and the Persians, two peoples joined.
 - **Grecia:** Greece.
-- **Rome:** the fourth kingdom, whose chief city was Rome.
+- **Rome:** a city in Italy, and the kingdom it ruled.
 - **Image:** a statue.
 - **Counterfeit:** to make a false copy.
 - **Monarchy:** rule by one king.
