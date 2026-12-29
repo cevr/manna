@@ -82,7 +82,8 @@ lines of the plan that stand on a page, and the build is refused with the file, 
 at a stock word, a signpost, a label that announces, a thing made to do what a person does, "not only
 X, but Y", a dash in the middle of a sentence, or a third paragraph running that opens with "So",
 "Yet" or "But". Words between quotation marks and verses set apart are not read. `copy.test.ts` holds
-the words written in the reader's own pages to the same.
+the words written in the reader's own pages to the same. `REACH` in `copy.ts` lists all that the law
+reads; the study guides in `content/guides/` are not in it.
 
 ## Links, notes and chapters
 

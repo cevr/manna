@@ -68,8 +68,22 @@ const TELLS: ReadonlyArray<Tell> = [
 /** The lines of the plan that stand on a reader's page. */
 const PLANNED = /^(?:### Part |#### |- \*\*(?:After it the learner can|History|Types):\*\*)/;
 
-/** The files a learner or his teacher reads: a written lesson but not its record of sources, and the garden. */
-const READ = /^(?:lessons\/.+\/(?!sources\.md)[^/]+\.md|garden\/.+\.(?:md|jsonl?)|course\.md)$/;
+/**
+ * All that the law reads, and the one place that says so: the files of the content by their paths, and the
+ * folders of `src/` whose pages have the site's own words. The study guides in `content/guides` are not read.
+ */
+export const REACH = {
+  content: {
+    lessons: /^lessons\/.+\/(?!sources\.md)[^/]+\.md$/,
+    garden: /^garden\/.+\.(?:md|jsonl?)$/,
+    plan: /^course\.md$/,
+  },
+  site: ['reader', 'parts'],
+} as const;
+
+/** Whether the law reads a file of the content. */
+export const isRead = (file: string) =>
+  Object.values(REACH.content).some((files) => files.test(file));
 
 /** Our own words in a record kept as JSON: what a picture shows, and a row of types. The rest of it is quoted. */
 const KEPT = /"(?:alt|caption|type|antitype)": ?"((?:[^"\\]|\\.)*)"/g;
@@ -123,7 +137,7 @@ export const tellsIn = (lines: ReadonlyArray<Line>) => [
 
 /** Each file a learner or his teacher reads, by its lines that stand on a page. */
 export const pagesRead = (content: ReadonlyMap<string, string>) =>
-  [...content].filter(([file]) => READ.test(file)).map(([file, text]) => linesRead(file, text));
+  [...content].filter(([file]) => isRead(file)).map(([file, text]) => linesRead(file, text));
 
 /** Refuses content whose own sentences carry a mark of machine-written prose. */
 export const plainCopy = Effect.fn('copy.plain')(function* (content: ReadonlyMap<string, string>) {

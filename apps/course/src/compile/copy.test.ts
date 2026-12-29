@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 import { Effect } from 'effect';
 
-import { pagesRead, plainCopy, tellsIn } from './copy.ts';
+import { isRead, pagesRead, plainCopy, REACH, tellsIn } from './copy.ts';
 import { readContent, readPages } from './read-content.ts';
 import { linesOf } from './source.ts';
 
 const content = readContent(() => false);
 const pages = pagesRead(content);
 
-const shown = [...readPages()].flatMap(([file, source]) =>
+const shown = [...readPages(REACH.site)].flatMap(([file, source]) =>
   [...source.matchAll(/(?<=[>}])[^<>{}=;]*[a-z] [a-z][^<>{}=;]*(?=[<{])/g)].map(([words]) => ({
     file,
     line: 1,
@@ -27,20 +27,27 @@ const DASH = 'a dash in the middle of a sentence';
 const TURNS = 'a third paragraph running that opens with So, Yet or But';
 
 describe('the copy', () => {
+  test('is read in the lessons, the garden, the plan and the site, and nowhere else', () => {
+    const places = [...content.keys()]
+      .filter(isRead)
+      .map((file) => file.replace(/^(garden|lessons)\/[^/]+\.md$/, '$1/*.md'))
+      .map((file) => file.replace(/^((?:garden|lessons)\/[^/]+)\/.+$/, '$1/'))
+      .map((file) => file.replace(/^lessons\/\d+\/$/, 'lessons/<number>/'));
+    expect([...new Set(places)].toSorted()).toEqual([
+      'course.md',
+      'garden/*.md',
+      'garden/lessons/',
+      'garden/notes/',
+      'garden/types/',
+      'garden/verses.json',
+      'lessons/<number>/',
+    ]);
+    expect([
+      ...new Set([...readPages(REACH.site).keys()].map((file) => file.split('/')[0])),
+    ]).toEqual(['reader', 'parts']);
+  });
+
   test('of every page a learner or his teacher reads has none of the marks of machine-written prose', () => {
-    const read = pages.map(([first]) => first?.file ?? '');
-    expect(read).toEqual(
-      expect.arrayContaining([
-        'course.md',
-        'garden/notes/babylon.md',
-        'garden/types/babylon.jsonl',
-        'garden/lessons/033.json',
-        'lessons/033/chapter.md',
-        'lessons/033/guide.md',
-        'lessons/033/key.md',
-        'lessons/033/outline-study.md',
-      ]),
-    );
     const tells = pages
       .flatMap(tellsIn)
       .map(({ line, name, words }) => `${line.file}:${String(line.line)}: ${name}: ${words}`);

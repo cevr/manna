@@ -33,10 +33,10 @@ export const readContent = (chapters: (file: string) => boolean = () => true): C
 /** Where the reader's own pages are written. */
 const PAGES = join(import.meta.dirname, '..');
 
-/** The source of each page and part the reader is shown, by its path in `src/`, for the law that reads its words. */
-export const readPages = (): ReadonlyMap<string, string> =>
+/** The source of each page in these folders of `src/`, by its path there, for the law that reads its words. */
+export const readPages = (folders: ReadonlyArray<string>): ReadonlyMap<string, string> =>
   new Map(
-    ['reader', 'parts'].flatMap((folder) =>
+    folders.flatMap((folder) =>
       readdirSync(join(PAGES, folder))
         .filter((name) => name.endsWith('.tsx'))
         .map(
