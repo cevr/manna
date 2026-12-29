@@ -12,12 +12,10 @@
  * as they come. Its rows are measured as they are drawn, from an estimate
  * (`estimatedRowHeight`): One 3's `measurement="exact"` draws rows put in
  * between drawn rows a batch at a time, and leaves the rest blank until the
- * list is scrolled. On the home list a row pushes its hymn; the results stay
- * mounted under it, hidden (`visibility`), so no
- * touch reaches them and assistive technology does not see them, and
- * Back returns to them at the same scroll place. On a hymn page a row puts
+ * list is scrolled. On the home list a row pushes its hymn; on a hymn page a row puts
  * its hymn in the page's place, and the page's own hymn moves nothing
- * (`openingAt`); either closes the search. An empty query lists nothing:
+ * (`openingAt`). Each closes the search, a push as its screen is left
+ * (`searchLeft`), so Back lands on the screen the search was opened on. An empty query lists nothing:
  * the results' ground covers the screen beneath. A drag on them puts the
  * keyboard away.
  *
@@ -25,19 +23,11 @@
  * meaning table read in a timer task after (`readMeaningSoon`).
  */
 
-import { useAtomSet, useAtomValue } from '@effect/atom-react';
+import { useAtomValue } from '@effect/atom-react';
 import { Effect, Fiber, Option } from 'effect';
-import { usePathname, useSafeAreaInsets, type VirtualListHandle } from 'one';
+import { usePathname, useSafeAreaInsets } from 'one';
 import { VirtualList } from 'one/ui';
-import {
-  type ReactNode,
-  useDeferredValue,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 
 import { openingAt } from '~/home/opening';
 import { hymnAt, type HymnText } from '~/hymns/hymns';
@@ -45,7 +35,7 @@ import { aboutQuery, aboutShown, afterPause, readMeaningSoon } from '~/hymns/mea
 import { find, hymnIndex } from '~/hymns/search';
 import { useFindRoom } from '~/player/context';
 import { listEndSpace } from '~/reader/end';
-import { modeAt, searchOffset, searchOpen, searchQuery } from '~/reader/place';
+import { modeAt, searchOpen, searchQuery } from '~/reader/place';
 import { resultRowsOf, type Row } from '~/reader/rows';
 
 import { rowHeight } from '../lists/look';
@@ -56,8 +46,8 @@ import { settings } from '../state/store';
 import { useCancelSearch } from './FindBar';
 import { aboutPause } from './pause';
 
-/** The search's results, seen and in reach while `here`: their screen shows, not a hymn pushed from them. */
-export function Results({ here }: { readonly here: boolean }) {
+/** The search's results, drawn while their screen shows. */
+export function Results() {
   const query = useAtomValue(searchQuery);
   const shown = useDeferredValue(query);
   const top = Math.max(useSafeAreaInsets().top, 0);
@@ -123,7 +113,6 @@ export function Results({ here }: { readonly here: boolean }) {
   return (
     <div
       data-testid="search"
-      aria-hidden={!here}
       style={{
         position: 'absolute',
         top: 0,
@@ -134,15 +123,12 @@ export function Results({ here }: { readonly here: boolean }) {
         flexDirection: 'column',
         paddingTop: top,
         backgroundColor: 'var(--ground)',
-        visibility: pick<'visible' | 'hidden'>(here, 'visible', 'hidden'),
-        pointerEvents: pick<'auto' | 'none'>(here, 'auto', 'none'),
       }}
     >
       {shown !== '' && (
         <ResultList
           key={shown}
           rows={rows}
-          here={here}
           opening={opening}
           empty={`No hymn matches “${shown}”.`}
         />
@@ -151,54 +137,25 @@ export function Results({ here }: { readonly here: boolean }) {
   );
 }
 
-/**
- * `value` while `live`, and the last value seen live while not: what a
- * screen under another keeps of what changes only for the one over it.
- */
-const useHeldWhile = <A,>(value: A, live: boolean): A => {
-  const held = useRef(value);
-  if (live) held.current = value;
-  return held.current;
-};
-
-/**
- * The rows of one query, kept at the offset the reader left them at
- * (`searchOffset`), with the room the find bar takes at their end. That
- * room is held as it was while a hymn pushed from them shows (`here`
- * false): the `#` stands lower over the hymn's player bar, and a shorter
- * end would pull a list left past its end (a drag that put the keyboard
- * down) up to the new end, so Back would find it moved.
- */
+/** The rows of one query, from their top, with the room the find bar takes at their end. */
 function ResultList({
   rows,
-  here,
   opening,
   empty,
 }: {
   readonly rows: ReadonlyArray<Row<HymnText>>;
-  readonly here: boolean;
   readonly opening: RowOpening;
   readonly empty: string;
 }) {
   const scale = useTextScale();
-  const end = listEndSpace(0, useHeldWhile(useFindRoom(), here));
-  // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
-  const list = useRef<VirtualListHandle>(null);
-  const left = useAtomValue(searchOffset);
-  const keep = useAtomSet(searchOffset);
-  const start = useRef(left);
-  useLayoutEffect(() => {
-    if (start.current > 0) list.current?.scrollTo({ y: start.current, animated: false });
-  }, []);
+  const end = listEndSpace(0, useFindRoom());
   const opened = useMemo(() => Option.some(opening), [opening]);
   return (
     <VirtualList
-      ref={list}
       items={rows}
       itemKey={(row) => row.key}
       estimatedRowHeight={rowHeight('hymn', scale)}
       keyboardDismissMode="on-drag"
-      onScrollOffsetChange={keep}
       footer={<div style={{ height: end }} />}
       style={{ flex: 1, minHeight: 0 }}
       empty={
@@ -217,9 +174,7 @@ function ResultList({
  * The stack, with the results over it and it out of reach while search is
  * open on the shown path: hidden (`visibility`), so no touch reaches it, and
  * the screen under the results hides itself from assistive technology
- * (`useCovered`), while it stays mounted in its place. The results stay mounted
- * for as long as their search is open, hidden while a hymn pushed from them
- * shows, so Back finds them as the reader left them.
+ * (`useCovered`), while it stays mounted in its place.
  */
 export function Searched({ children }: { readonly children: ReactNode }) {
   const open = useAtomValue(searchOpen);
@@ -247,7 +202,7 @@ export function Searched({ children }: { readonly children: ReactNode }) {
       >
         {children}
       </div>
-      {Option.isSome(open) && <Results here={here} />}
+      {here && <Results />}
     </div>
   );
 }

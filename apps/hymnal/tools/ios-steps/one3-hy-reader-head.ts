@@ -9,10 +9,10 @@
  * off, VoiceOver hearing each state; the heading under the bar holding no
  * button and reaching the page's right margin. Then the stanza number drawn
  * plain, in light and dark at the usual and the smallest text size: its `1`
- * and `2` at least 1.15 times as tall in ink as `Refrain`'s `R`, and the
- * `1`'s stem at least 2.2 points wide (the 17-point bold `stanzaLook`,
- * 1.2 times and 2.3 to 2.7 points; v2's 13-point semibold `1` is 0.96
- * times and 1.7 to 2 points, and read as an `i` on the phone), while
+ * and `2` at least 1.15 times as tall in ink as `Refrain`'s `R`, the
+ * `1`'s stem at least 2.2 points wide, and the `1` standing on a foot at
+ * least twice its stem's width (`stanzaNumberLook`'s serif figure; a sans
+ * `1` is a bare stem with a flag, and read as an `i` on the phone), while
  * `Refrain` keeps its 13 points (its `R` 8 to 10.5 points of ink). Each check prints one line, `ok` or `FAIL`.
  */
 
@@ -133,9 +133,9 @@ async function press(d: IosDrive, s: ReturnType<typeof steps>, star: Rect | unde
   );
 }
 
-/** The ink of the first glyph in a label's box: its height and its widest run at mid height, in points. */
+/** The ink of the first glyph in a label's box: its height, its widest run at mid height and its widest in the lowest tenth (its foot), in points. */
 async function ink(d: IosDrive, rect: Rect | undefined, name: string, ground: Rgb) {
-  if (!rect) return { height: 0, stem: 0 };
+  if (!rect) return { height: 0, stem: 0, foot: 0 };
   const shot = await d.screenshot(name, 402);
   const k = shot.scale;
   let top = -1;
@@ -149,14 +149,20 @@ async function ink(d: IosDrive, rect: Rect | undefined, name: string, ground: Rg
         bottom = y;
         break;
       }
-  const mid = Math.round((top + bottom) / 2);
-  let stem = 0;
-  let run = 0;
-  for (let x = x0; x < x1; x++) {
-    run = inked(shot.at(x, mid), ground) ? run + 1 : 0;
-    stem = Math.max(stem, run);
-  }
-  return { height: top < 0 ? 0 : (bottom - top + 1) / k, stem: stem / k };
+  const widest = (y: number) => {
+    let most = 0;
+    let run = 0;
+    for (let x = x0; x < x1; x++) {
+      run = inked(shot.at(x, y), ground) ? run + 1 : 0;
+      most = Math.max(most, run);
+    }
+    return most;
+  };
+  const stem = widest(Math.round((top + bottom) / 2));
+  let foot = 0;
+  for (let y = Math.round(bottom - (bottom - top) / 10); y <= bottom; y++)
+    foot = Math.max(foot, widest(y));
+  return { height: top < 0 ? 0 : (bottom - top + 1) / k, stem: stem / k, foot: foot / k };
 }
 
 /** The stanza number's `1` and `2` drawn plain, `Refrain` as it was, in `scheme` at `size`. */
@@ -180,13 +186,14 @@ async function stanzaNumber(
   const refrain = await ink(d, label('Refrain'), `reader-head-${scheme}-${size}`, ground);
   const f = (n: number) => n.toFixed(1);
   d.report(
-    `reader head: the stanza number reads as a number, 1 and 2 a sixth taller than Refrain's R, the 1's stem 2.2 pt, Refrain as it was, ${scheme}, ${size}`,
+    `reader head: the stanza number reads as a number, 1 and 2 a sixth taller than Refrain's R, the 1's stem 2.2 pt on a foot twice as wide, Refrain as it was, ${scheme}, ${size}`,
     one.height >= 1.15 * refrain.height &&
       two.height >= 1.15 * refrain.height &&
       one.stem >= 2.2 &&
+      one.foot >= 2 * one.stem &&
       refrain.height > 8 &&
       refrain.height < 10.5,
-    `1: ${f(one.height)} pt tall, stem ${f(one.stem)}; 2: ${f(two.height)} pt; Refrain's R: ${f(refrain.height)} pt`,
+    `1: ${f(one.height)} pt tall, stem ${f(one.stem)}, foot ${f(one.foot)}; 2: ${f(two.height)} pt; Refrain's R: ${f(refrain.height)} pt`,
   );
 }
 
