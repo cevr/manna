@@ -2,7 +2,7 @@
   "name": "@manna/course",
   "version": "0.1.0",
   "private": true,
-  "description": "The prophecy course's page: its ladder, lessons, study guides, decisions, research and visuals, compiled from the course's own files",
+  "description": "The prophecy and history site: its lessons, notes and old books to read, and the workshop that follows the work, compiled from the course's own files",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,8 +12,10 @@
     "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/course.test.ts ./src/compile/decisions.test.ts ./src/compile/progress.test.ts ./scripts",
     "test:guides": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/questions.test.ts",
     "test:site": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/site.test.ts ./src/compile/written.test.ts",
-    "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page",
-    "test:slow": "bun run typecheck && bun run test:law && bun run test:guides && bun run test:site && bun run test:page && bun run build && bun test .slow.test.",
+    "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/workshop ./src/parts",
+    "test:garden": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/garden.test.ts",
+    "test:reader": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/reader",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:guides && bun run test:site && bun run test:page && bun run test:garden && bun run test:reader && bun run build && bun test .slow.test.",
     "ssp-questions": "bun scripts/ssp-questions.ts"
   },
   "dependencies": {

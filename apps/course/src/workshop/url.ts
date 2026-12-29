@@ -1,5 +1,5 @@
 /**
- * The page's addresses. Which lesson, book and chapter, the teacher's switch and each filter are in
+ * The workshop's addresses, every one under `/workshop`. Which lesson, book and chapter, the teacher's switch and each filter are in
  * the URL and nowhere else, so every view has a link and Back works with no code that knows of it.
  */
 import { Codec, Field, Place } from '@manna/url-state';
@@ -26,38 +26,42 @@ const Written = Field.struct({
 
 /** Every address there is. `stage` is a rung of the ladder, -1 for the whole of it. */
 export const places = {
-  home: Place.make({ path: '/' }),
-  plan: Place.make({ path: '/plan', query: Section }),
+  home: Place.make({ path: '/workshop' }),
+  plan: Place.make({ path: '/workshop/plan', query: Section }),
   lessons: Place.make({
-    path: '/lessons',
+    path: '/workshop/lessons',
     query: Field.struct({ stage: Field.key(Codec.Int, { default: -1 }) }),
   }),
-  lesson: Place.make({ path: '/lessons/:lesson', params: { lesson: Whole }, query: Written }),
-  guides: Place.make({ path: '/guides' }),
-  book: Place.make({ path: '/guides/:book', params: { book: BookId } }),
+  lesson: Place.make({
+    path: '/workshop/lessons/:lesson',
+    params: { lesson: Whole },
+    query: Written,
+  }),
+  guides: Place.make({ path: '/workshop/guides' }),
+  book: Place.make({ path: '/workshop/guides/:book', params: { book: BookId } }),
   sheet: Place.make({
-    path: '/guides/:book/:chapter',
+    path: '/workshop/guides/:book/:chapter',
     params: { book: BookId, chapter: Whole },
     query: Sheet,
   }),
   document: Place.make({
-    path: '/guides/:book/about/:document',
+    path: '/workshop/guides/:book/about/:document',
     params: { book: BookId, document: Codec.Segment },
     query: Section,
   }),
   decisions: Place.make({
-    path: '/decisions',
+    path: '/workshop/decisions',
     query: Field.struct({ show: Field.key(Codec.literals(ANSWERED), { default: 'all' }) }),
   }),
-  decision: Place.make({ path: '/decisions/:decision', params: { decision: Whole } }),
-  research: Place.make({ path: '/research' }),
+  decision: Place.make({ path: '/workshop/decisions/:decision', params: { decision: Whole } }),
+  research: Place.make({ path: '/workshop/research' }),
   researchFile: Place.make({
-    path: '/research/:file',
+    path: '/workshop/research/:file',
     params: { file: Codec.Segment },
     query: Section,
   }),
   visuals: Place.make({
-    path: '/visuals',
+    path: '/workshop/visuals',
     query: Field.struct({
       kind: Field.key(Codec.literals(KINDS), { default: 'all' }),
       part: Field.key(Codec.Int, { default: 0 }),

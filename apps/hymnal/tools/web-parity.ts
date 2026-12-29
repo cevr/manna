@@ -51,6 +51,7 @@ import { pagerSteps } from './parity-steps/one3-hy-pager';
 import { listsSteps } from './parity-steps/one3-hy-lists';
 import { playerSteps } from './parity-steps/one3-hy-player';
 import { settingsSteps } from './parity-steps/one3-hy-settings';
+import { tunerSteps } from './parity-steps/one3-tuner';
 
 type Seen = { readonly value: string; readonly errors: ReadonlyArray<string> };
 
@@ -695,6 +696,7 @@ async function drive(target: Target, port: number, browser: Browser) {
   await followSteps({ browser, base, step, settle, watch });
   await pagerSteps({ browser, base, step, settle, watch });
   await barTitleSteps({ browser, base, step, settle, watch });
+  await tunerSteps({ browser, base, step, settle, watch });
   await cuesSteps({ browser, base, step, settle, watch });
   return seen;
 }

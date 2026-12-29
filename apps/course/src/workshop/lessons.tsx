@@ -5,16 +5,8 @@ import { createMemo, For } from 'solid-js';
 
 import { fileName } from '../content/names.ts';
 import type { Home, Lesson, WrittenFile } from '../content/schema.ts';
-import {
-  File,
-  Filters,
-  KIND_WORDS,
-  LessonLinks,
-  Line,
-  Link,
-  Prose,
-  TeacherSwitch,
-} from './parts.tsx';
+import { File } from '../parts/file.tsx';
+import { Filters, KIND_WORDS, LessonLinks, Line, Link, Prose, TeacherSwitch } from './parts.tsx';
 import { type FORMS, to } from './url.ts';
 
 type FormName = (typeof FORMS)[number];

@@ -6,10 +6,14 @@
  * the number rail at its right edge (`Rail`), which takes the list no further
  * than its end: a mark the list's end cannot bring to its top takes it to its
  * end (`clampedStart`, `scrollToEnd`), any other to its row
- * (`scrollToIndex`), each placed by the list's own measured rows; every other tab names its
- * groups (`groupRowsOf`), each group's row a heading that zooms out to
- * `All at once`, and says `No hymns here yet.` with none. A favourite's row
- * is starred in every tab.
+ * (`scrollToIndex`), each placed by the list's own measured rows. The list
+ * draws all its rows in its first draw (`initialRowCount`), which measures
+ * them: One 3 measures rows left for later a batch at a time and gives a row
+ * without a height no room, and a scroll asked for meanwhile can end a
+ * batch before its heights are read, its hymns then gone from the list.
+ * Every other tab names its groups (`groupRowsOf`), each group's row a
+ * heading that zooms out to `All at once`, and says `No hymns here yet.`
+ * with none. A favourite's row is starred in every tab.
  *
  * Each tab mounts its own list and opens where the reader left it in this
  * run of the app, else where the list was when the tab was chosen
@@ -273,15 +277,12 @@ function GroupedList({
     onNone: () => 0,
     onSome: (at) => clampedStart(at, rows, headHeight, heightOf, end, viewport, 0),
   });
-  const placed = Option.isSome(start) && opening > 0;
-  const pending = useRef(placed);
+  const pending = useRef(Option.isSome(start) && opening > 0);
   /**
    * The list opens at `start`: its row at the top (`scrollToIndex`), or
    * at its end where the rows after it are fewer than a screen
-   * (`clampedStart`). A list opened at a place draws all its rows at once
-   * (`initialRowCount`), so the rows before the place are measured in its
-   * first draw, and goes there again each frame until it reports standing
-   * there or the reader scrolls it.
+   * (`clampedStart`). It goes there again each frame until it reports
+   * standing there or the reader scrolls it.
    */
   const place = () => {
     if (!pending.current || Option.isNone(start)) return;
@@ -351,7 +352,7 @@ function GroupedList({
         items={rows}
         itemKey={(row) => row.key}
         measurement="exact"
-        {...(placed && { initialRowCount: rows.length })}
+        initialRowCount={rows.length}
         keyboardDismissMode="on-drag"
         scrollOffset={scroll}
         onScroll={(event) => {

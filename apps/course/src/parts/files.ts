@@ -1,4 +1,4 @@
-import { mark } from 'virtual:course-site';
+import { mark } from 'virtual:course-mark';
 
 import { Effect } from 'effect';
 import { Machine } from 'effect-machine';

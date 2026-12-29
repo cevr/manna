@@ -5,7 +5,8 @@ import { For } from 'solid-js';
 import { fileName } from '../content/names.ts';
 import type { BookId, Guide, Home, Item, SheetFile } from '../content/schema.ts';
 import { Turn } from './lessons.tsx';
-import { File, Line, Link, Prose, TeacherSwitch } from './parts.tsx';
+import { File } from '../parts/file.tsx';
+import { Line, Link, Prose, TeacherSwitch } from './parts.tsx';
 import { to } from './url.ts';
 
 const counted = (count: number, one: string, many: string) =>

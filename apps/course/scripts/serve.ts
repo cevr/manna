@@ -2,16 +2,22 @@
 
 import { join, normalize } from 'node:path';
 
-/** The file a request names under `root`, or the page itself for the root and any path no file answers. */
+/** The page a path no file answers belongs to: the workshop's under `workshop`, the reader's anywhere else. */
+const pageFor = (path: string) => {
+  if (/^workshop(?:\/|$)/.test(path)) return 'workshop/index.html';
+  return 'index.html';
+};
+
+/** The file a request names under `root`, or the page its path belongs to. */
 const fileFor = async (root: string, path: string) => {
-  const page = Bun.file(join(root, 'index.html'));
+  const page = Bun.file(join(root, pageFor(path)));
   if (path === '') return page;
   const file = Bun.file(join(root, path));
   if (await file.exists()) return file;
   return page;
 };
 
-/** Serves the built page from `dist/` on `port` (0 for any free port), every unknown path answered with the page. */
+/** Serves the built page from `dist/` on `port` (0 for any free port), every unknown path answered with the page it belongs to. */
 export const serveDist = (port = 0) => {
   const root = join(import.meta.dir, '..', 'dist');
   return Bun.serve({

@@ -41,7 +41,7 @@ import { useAtom, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import { One, useKeyboardValues, useWindowSize, useReducedMotion } from 'one';
 import { useDerive, useValue, Values } from 'one/values';
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { plain, useCue } from '~/feel/cue';
 import {
@@ -206,7 +206,7 @@ export function FindBar({
     void dim.setSource(Values.timing(Number(wheel) * BACKDROP.opacity, dimOf(wheel, reduced)));
   }, [wheel, reduced]);
 
-  const lift = useDerive(() => -liftOf(keyboard.get(), stand.get()), [keyboard, stand]);
+  const lift = useMemo(() => liftOf(Values, keyboard, stand), [keyboard, stand]);
   const barSeen = useDerive(() => seen.get() * (1 - FADE * dim.get()), [seen, dim]);
   const grown = useDerive(() => capsuleWidthAt(open, progress.get()), [open, progress]);
   const slid = useDerive(

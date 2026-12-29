@@ -253,6 +253,200 @@ const ResearchFile = Schema.TaggedStruct('Research', {
 /** Every visual the lessons call for. */
 const VisualsFile = Schema.TaggedStruct('Visuals', { visuals: Schema.Array(Visual) });
 
+/** What a link written in a record may lead to: a verse, a note, or a lesson. */
+export const LinkKind = Schema.Literals(['verse', 'note', 'lesson']);
+export type LinkKind = typeof LinkKind.Type;
+
+const Target = Schema.Struct({ kind: LinkKind, id: Schema.String });
+export type Target = typeof Target.Type;
+
+/**
+ * A stretch of text that is of one kind throughout: plain or stressed words, a link, or the mark
+ * where a printed page begins, which has no words. `before` and `after` are the stops that touch a
+ * link, kept on its line. `answers` are the questions whose answer these words are part of.
+ */
+export const Run = Schema.Struct({
+  text: Schema.String,
+  stress: Schema.optionalKey(Schema.Literals(['em', 'strong'])),
+  link: Schema.optionalKey(Target),
+  footnote: Schema.optionalKey(Schema.Literal(true)),
+  before: Schema.optionalKey(Schema.String),
+  after: Schema.optionalKey(Schema.String),
+  page: Schema.optionalKey(Schema.Int),
+  answers: Schema.optionalKey(Schema.Array(Schema.String)),
+});
+export type Run = typeof Run.Type;
+
+/** Hard words or years with what each means, which stand beside a paragraph. */
+const Gloss = Schema.Array(Schema.Struct({ term: Schema.String, means: Schema.String }));
+
+/** One label of a drawing: how far down it points, in hundredths of the height, and what it says there. */
+const Label = Schema.Struct({
+  part: Schema.Literals(['gold', 'silver', 'brass', 'iron', 'feet']),
+  at: Schema.Finite,
+  text: Schema.String,
+  name: Schema.String,
+  refs: Schema.Array(Run),
+});
+
+/** A piece of a page a reader reads. `id` is the piece's own, and empty where nothing names it. */
+export const Block = Schema.Union([
+  Schema.TaggedStruct('Heading', { id: Schema.String, text: Schema.String }),
+  Schema.TaggedStruct('Words', {
+    id: Schema.String,
+    ref: Schema.String,
+    runs: Schema.Array(Run),
+    gloss: Gloss,
+  }),
+  Schema.TaggedStruct('Quote', { runs: Schema.Array(Run), ref: Schema.String, gloss: Gloss }),
+  Schema.TaggedStruct('Table', {
+    id: Schema.String,
+    ref: Schema.String,
+    head: Schema.Array(Schema.String),
+    rows: Schema.Array(Schema.Array(Schema.Array(Run))),
+  }),
+  Schema.TaggedStruct('Numbered', { items: Schema.Array(Schema.Array(Run)) }),
+  Schema.TaggedStruct('Named', {
+    rows: Schema.Array(Schema.Struct({ name: Schema.String, runs: Schema.Array(Run) })),
+  }),
+  Schema.TaggedStruct('SayBack', { runs: Schema.Array(Run) }),
+  Schema.TaggedStruct('Picture', { address: Schema.String, caption: Schema.String }),
+  Schema.TaggedStruct('GreatImage', { caption: Schema.String, labels: Schema.Array(Label) }),
+]);
+export type Block = typeof Block.Type;
+
+export const Verse = Schema.Struct({
+  ref: Schema.String,
+  verses: Schema.Array(Schema.Struct({ n: Schema.Int, text: Schema.String })),
+});
+export type Verse = typeof Verse.Type;
+
+/** What the links of one page open beside their line, by the id each link names. */
+const Opens = Schema.Struct({
+  verses: Schema.Record(Schema.String, Verse),
+  notes: Schema.Record(Schema.String, Schema.Struct({ title: Schema.String, text: Schema.String })),
+});
+export type Opens = typeof Opens.Type;
+
+/** A record named from another one, with the words that tie the two; without `to` it cannot be opened. */
+const Tie = Schema.Struct({
+  to: Schema.optionalKey(Target),
+  title: Schema.String,
+  why: Schema.String,
+});
+export type Tie = typeof Tie.Type;
+
+const Painting = Schema.Struct({
+  address: Schema.String,
+  width: Schema.Int,
+  height: Schema.Int,
+  alt: Schema.String,
+  caption: Schema.String,
+});
+
+/** A lesson as it is read: its written text, or its plan alone where none is written. */
+const ReadLessonFile = Schema.TaggedStruct('ReadLesson', {
+  n: Schema.Int,
+  title: Schema.String,
+  /** The title as the page's head sets it, with the links written in it. */
+  heading: Schema.Array(Run),
+  part: Schema.Struct({ n: Schema.Int, title: Schema.String }),
+  lead: Schema.String,
+  painting: Schema.OptionFromOptionalKey(Painting),
+  /** Empty for a lesson that is only planned. */
+  text: Schema.Array(Block),
+  plan: Block,
+  deeper: Schema.Array(
+    Schema.Struct({
+      title: Schema.String,
+      where: Schema.String,
+      text: Schema.String,
+      ref: Schema.String,
+    }),
+  ),
+  needs: Schema.Array(Tie),
+  linkedFrom: Schema.Array(Tie),
+  before: Schema.OptionFromOptionalKey(LessonRef),
+  after: Schema.OptionFromOptionalKey(LessonRef),
+  opens: Opens,
+});
+export type ReadLesson = typeof ReadLessonFile.Type;
+
+/** One question of a chapter with the book's own words that answer it, beside the block they stand in. */
+const Ask = Schema.Struct({
+  id: Schema.String,
+  block: Schema.String,
+  /** The question this one follows from, empty for the first of its number. */
+  lead: Schema.String,
+  question: Schema.String,
+  words: Schema.Array(Schema.String),
+});
+export type Ask = typeof Ask.Type;
+
+/** A chapter of an old book, whole, with its questions. */
+const ReadChapterFile = Schema.TaggedStruct('ReadChapter', {
+  book: Schema.Struct({ id: BookId, title: Schema.String, author: Schema.String }),
+  n: Schema.Int,
+  title: Schema.String,
+  text: Schema.Array(Block),
+  asks: Schema.Array(Ask),
+  opens: Opens,
+});
+export type ReadChapter = typeof ReadChapterFile.Type;
+
+/** A note on a person, a kingdom or a thing, and everything that links to it. */
+const NoteFile = Schema.TaggedStruct('Note', {
+  id: Schema.String,
+  title: Schema.String,
+  kind: Schema.String,
+  text: Schema.Array(Block),
+  verses: Schema.Array(Verse),
+  neighbours: Schema.Array(Block),
+  linkedFrom: Schema.Array(Tie),
+  opens: Opens,
+});
+export type Note = typeof NoteFile.Type;
+
+/** The front page: the path of lessons, the books and the index, and what may be opened at all. */
+export const Front = Schema.Struct({
+  feature: Schema.Struct({
+    lesson: LessonRef,
+    painting: Painting,
+    opening: Schema.String,
+  }),
+  stages: Schema.Array(
+    Schema.Struct({
+      at: Schema.Int,
+      can: Schema.String,
+      parts: Schema.Array(
+        Schema.Struct({ title: Schema.String, lessons: Schema.Array(LessonRef) }),
+      ),
+    }),
+  ),
+  written: Schema.Array(Schema.Int),
+  books: Schema.Array(
+    Schema.Struct({
+      id: BookId,
+      title: Schema.String,
+      author: Schema.String,
+      chapters: Schema.Int,
+      here: Schema.Array(Schema.Struct({ n: Schema.Int, title: Schema.String })),
+    }),
+  ),
+  index: Schema.Array(
+    Schema.Struct({
+      title: Schema.String,
+      entries: Schema.Array(
+        Schema.Struct({ name: Schema.Array(Run), more: Schema.String, at: Schema.Array(Run) }),
+      ),
+    }),
+  ),
+  notes: Schema.Array(Schema.String),
+  /** The course's last lesson. */
+  last: Schema.Int,
+});
+export type Front = typeof Front.Type;
+
 /** Any file the page fetches. */
 export const SiteFile = Schema.Union([
   LessonsFile,
@@ -265,5 +459,8 @@ export const SiteFile = Schema.Union([
   DocumentFile,
   ResearchFile,
   VisualsFile,
+  ReadLessonFile,
+  ReadChapterFile,
+  NoteFile,
 ]);
 export type SiteFile = typeof SiteFile.Type;

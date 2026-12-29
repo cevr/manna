@@ -1,17 +1,17 @@
 # One 3 hymnal: what is left
 
-The 74 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of units 1 to 7 may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
+The 61 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of units 1 to 7 may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
 
 A unit is done when its Done line holds, each of its rows is `verified` with its check named, its check was seen red, and `app-one3/ledger.test.ts` is green. Its entry here then goes.
 
 ## 1. `one3-tuner-rest`
 
-The tuner is held only on a fed string: its permission, its refusals and its times are read by nobody.
+The tuner is held on the simulator with its feed; what is left is the microphone itself, which no simulator has.
 
-- Rows: A2c, O4, O5, O6, O7, O10, O12
-- Writes: `app-one3/tuner/*`; `tools/ios-steps/one3-hy-native.ts`, new `tools/parity-steps/one3-tuner.ts`
-- Simulator: yes, and the phone for O5
-- Done: steps read the denied screen (`Microphone is off for Hymnal`, `Open Settings` opening Settings), the ended screen (`Tap to listen again`), a sounding hymn paused as the tuner opens, no frames read while the app is away, the latch after 8 frames, the reading said at most once a second, and a film of the needle and the peg against v2's times; web-parity compares the web tuner's `‹ Hymns` link; O5's own microphone is heard on the phone and an interruption ends it.
+- Rows: O5
+- Writes: none, unless the phone shows a fault: `app-one3/tuner/*`, `native/tuner/Listen.swift`
+- Simulator: no; the owner's phone
+- Done: a plucked string is read from the phone's own microphone, and a call or a timer that interrupts it ends it on `Tap to listen again`.
 
 ## 3. `one3-page-rest`
 
@@ -33,12 +33,12 @@ The key and tempo dials: the fling, the tap tempo, moves kept apart, and what Vo
 
 ## 5. `one3-lists-find-rest`
 
-The list's speed has no bound, and the find field rides the keyboard unwatched.
+The list's scroll and a hymn's opening each have a bound that fails on the simulator, on the app `one build` makes; the owner's phone is left.
 
-- Rows: C6, C34, D8, D9, D26, D29c, D35, E21, Q4
-- Writes: `app-one3/lists/*`, `app-one3/find/*`, `app-one3/home/*`, `app-one3/ui/SearchField.tsx`; `tools/ios-steps/one3-hy-lists.ts`, `one3-hy-find.ts`, `tools/parity-steps/one3-hy-lists.ts`, `one3-hy-find.ts`
-- Simulator: yes, and the phone for C6 and E21
-- Done: a scroll of the full list and a tap to push each have a bound that fails, on a Release build; steps read the group hint, the find bar as All at once opens and closes, Recent's place after Back, `faith` typed with no capital and no correction, and films of the bar riding the keyboard and of the zoom against v2's times; web-parity compares the focus after Back.
+- Rows: C6, E21
+- Writes: none in the product; the two rows
+- Simulator: no, the phone
+- Done: `smoothScroll`'s and `quickPush`'s bounds are measured on the owner's phone, on a Release build.
 
 ## 6. `one3-player-rest`
 

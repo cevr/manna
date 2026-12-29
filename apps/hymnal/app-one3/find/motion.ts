@@ -45,9 +45,28 @@ export const FOLDED = 2 * HASH;
 /** The space between the open capsule and `Cancel`. */
 export const CANCEL_GAP = 12;
 
-/** How far the bar rises over its place while the keyboard is `keyboard` points tall: to `HASH_GAP` over the keyboard's top, never down. */
-export const liftOf = (keyboard: number, bottom: number): number =>
-  Math.max(0, keyboard + HASH_GAP - bottom) * Number(keyboard > 0);
+/** The arithmetic One's `Values` has over a value the renderer reads each frame. */
+interface Arithmetic<V> {
+  readonly add: (left: V, right: number) => V;
+  readonly subtract: (left: V, right: V) => V;
+  readonly max: (left: V, right: number) => V;
+  readonly multiply: (left: V, right: V | number) => V;
+  readonly greaterThan: (left: V, right: number) => V;
+}
+
+/**
+ * How far the bar moves from its place, up being less than 0, while the
+ * keyboard is `keyboard` points tall: to `HASH_GAP` over the keyboard's
+ * top, never down. It is built of One's own arithmetic (`of`), which the
+ * renderer works out on every frame of the keyboard's motion; a
+ * `useDerive`'s JavaScript hears only where the keyboard is going, so a
+ * bar moved by one leaps there ahead of it.
+ */
+export const liftOf = <V>(of: Arithmetic<V>, keyboard: V, bottom: V): V =>
+  of.multiply(
+    of.multiply(of.max(of.subtract(of.add(keyboard, HASH_GAP), bottom), 0), -1),
+    of.greaterThan(keyboard, 0),
+  );
 
 /** The open capsule's width in a row `width` wide beside a `cancel`-wide Cancel, never narrower than folded. */
 export const openWidthOf = (width: number, cancel: number): number =>
