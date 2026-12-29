@@ -21,7 +21,7 @@ bunx vite preview --host 0.0.0.0 --port 8268 --strictPort   # serves dist/ to th
 bun run test:slow  # typecheck, every unit test, the build, and the browser check at 390 and 1280 px
 ```
 
-The unit tests are cut into `test:law`, `test:guides`, `test:questions`, `test:site`, `test:page`,
+The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
 `test:garden`, `test:notes`, `test:copy`, `test:books` and `test:reader`. The browser check keeps a
 picture of each reader's page, light and dark, in `node_modules/.cache/reader-shots/`.
 
@@ -126,7 +126,7 @@ without the first. `content/gc-questions/003.jsonl` is a chapter whole.
 
 `bun run questions <book> [chapter]` holds a book to its laws in under a second and says where each
 chapter stands. A chapter named is held as if it were marked. The **Written law**
-(`src/compile/questions-law.ts`, in `test:questions` and in the build) refuses, with file and line:
+(`src/compile/questions-law.ts`, in `test:guides` and in the build) refuses, with file and line:
 
 - a chapter marked written whose questions are more than a quarter off the number its class asks for:
   one for every 75 words in core, 120 in supporting, 200 in background, and 100 in Smith. The rates

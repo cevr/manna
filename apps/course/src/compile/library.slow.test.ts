@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { Effect } from 'effect';
+import { Effect, Option } from 'effect';
 
 import type { SiteFile } from '../content/schema.ts';
+import { askedBooks, scopeOf } from './asked.ts';
 import { passagesOf } from './blocks.ts';
 import { BOOKS } from './books.ts';
 import { compileGarden } from './garden.ts';
@@ -54,7 +55,7 @@ describe('every chapter of the nine books', () => {
     expect(wrong).toEqual([]);
   });
 
-  test('is studied over passages that hold every answer, in the two books whose questions have their places', () => {
+  test('is studied over passages that hold every answer, in the books whose questions have their places', () => {
     expect(chapters.flatMap((chapter) => studyFaults(content, chapter))).toEqual([]);
     const asked = Map.groupBy(
       chapters.filter(({ passages }) => passages.length > 0),
@@ -65,10 +66,20 @@ describe('every chapter of the nine books', () => {
       own.length,
       own.flatMap(({ passages }) => passages.flatMap(({ asks }) => asks)).length,
     ]);
-    expect(counts).toEqual([
+    const declared = Effect.runSync(askedBooks(content));
+    const byChapter = declared.flatMap((each) =>
+      Option.match(scopeOf(each), {
+        onNone: () => [],
+        onSome: ({ written }) => [[each.book, written.length] as const],
+      }),
+    );
+    expect(counts.filter(([book]) => !byChapter.some(([each]) => each === book))).toEqual([
       ['sdp', 18, 634],
       ['cis', 50, 2833],
     ]);
+    expect(byChapter.map(([book]) => [book, asked.get(book)?.length ?? 0])).toEqual(
+      byChapter.map(([book, written]) => [book, written]),
+    );
   });
 
   test('has references said once in its whole book', () => {
