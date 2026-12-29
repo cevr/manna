@@ -13,6 +13,7 @@ import {
 
 import type { Aside, Opens, Run, Target } from '../content/schema.ts';
 import { isPlain } from '../parts/link.tsx';
+import { isBeside } from './beside.ts';
 import { Link } from './go.ts';
 import { hrefOf, to } from './url.ts';
 
@@ -60,11 +61,13 @@ const Openable = (props: {
   const own = createUniqueId();
   const room = useContext(Room);
   const [from, setFrom] = createSignal<HTMLElement | undefined>(undefined);
+  /** The link has the focus again. Its line comes into the window only where the box stood in the text. */
   const close = () => {
     const link = untrack(from);
+    const preventScroll = isBeside(own);
     setFrom(undefined);
     Option.map(room, ({ drop }) => drop(own));
-    link?.focus();
+    link?.focus({ preventScroll });
   };
   const box = (link: () => HTMLElement) => (
     <Opened id={own} from={link()} opening={props.opening} close={close} />

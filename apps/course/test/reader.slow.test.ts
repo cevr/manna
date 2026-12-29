@@ -748,6 +748,49 @@ const boxesOf = async (page: Page) => {
   );
 };
 
+/** The box opened last, which the reader is in, and the link that opened it, by its place among the links. */
+const newestOf = async (page: Page) => {
+  const { id, at } = await page.evaluate(() => {
+    const own = document.activeElement?.closest('.opened')?.id ?? '';
+    const links = [...document.querySelectorAll('[aria-expanded]')];
+    return { id: own, at: links.findIndex((each) => each.getAttribute('aria-controls') === own) };
+  });
+  return { id, line: page.locator('[aria-expanded]').nth(at), box: page.locator(`[id="${id}"]`) };
+};
+
+const topIn = (thing: Locator) => thing.evaluate((element) => element.getBoundingClientRect().top);
+
+/** Scrolls until the foot of the box is half way up the window, or its line 60 pixels above it. */
+const scrollPast = async (page: Page, line: Locator, box: Locator, place: 'foot' | 'line') => {
+  const foot = () => box.evaluate((each) => each.getBoundingClientRect().bottom - 450);
+  const past = async () => (await topIn(line)) + 60;
+  const by = await { foot, line: past }[place]();
+  await page.evaluate((top) => window.scrollBy({ top, behavior: 'instant' }), by);
+  await atRest(page);
+};
+
+const closeBy = (page: Page, box: Locator, how: 'Close' | 'Escape') =>
+  ({
+    Close: () => box.locator('> .close').click(),
+    Escape: () => page.keyboard.press('Escape'),
+  })[how]();
+
+const isFocused = (link: Locator) => link.evaluate((element) => element === document.activeElement);
+
+test('a close at 390 px, at the foot of a long note, brings its line into the window', async () => {
+  await visit({ width: 390, height: 844 }, '/books/sdp/8', async (page) => {
+    await pressEach(page, [2]);
+    const { line, box } = await newestOf(page);
+    await scrollPast(page, line, box, 'foot');
+    expect(await topIn(line)).toBeLessThan(0);
+    await closeBy(page, box, 'Close');
+    await atRest(page);
+    expect(await topIn(line)).toBeGreaterThanOrEqual(0);
+    expect(await topIn(line)).toBeLessThan(844);
+    expect(await isFocused(line)).toBe(true);
+  });
+});
+
 /** The links are numbered from 0, by their places in the text. */
 describe('a close at 1280 px', () => {
   test.each([
@@ -772,6 +815,41 @@ describe('a close at 1280 px', () => {
         );
         expect(stayed.some((box) => box.name.includes(name))).toBe(true);
         expect(after).toEqual(expect.arrayContaining(stayed));
+        const left = await viewOf(page);
+        await step(page, 'last');
+        await page.goBack();
+        expect(await viewOf(page)).toEqual(left);
+        await page.reload({ waitUntil: 'networkidle' });
+        expect(await viewOf(page)).toEqual(left);
+      });
+    },
+  );
+
+  test.each([
+    ['/books/sdp/8', 'Close', [0, 1, 2], 'foot'],
+    ['/books/sdp/8', 'Escape', [0, 1, 2], 'foot'],
+    ['/books/gc/18', 'Close', [1, 2, 3], 'line'],
+    ['/books/gc/18', 'Escape', [1, 2, 3], 'line'],
+  ] as const)(
+    'on %s by %s, the line above the window, moves nothing and gives the link focus',
+    async (path, how, links, place) => {
+      await visit({ width: 1280, height: 844 }, path, async (page) => {
+        await pressEach(page, links);
+        const { id: closed, line, box } = await newestOf(page);
+        await scrollPast(page, line, box, place);
+        const top = await atRest(page);
+        const before = await boxesOf(page);
+        expect(
+          await line.evaluate((element) => element.getBoundingClientRect().bottom),
+        ).toBeLessThan(0);
+        await closeBy(page, box, how);
+        expect(await atRest(page)).toBe(top);
+        const stayed = before.filter(
+          (each) => each.id !== closed && each.top < 844 && each.bottom > 0,
+        );
+        expect(stayed.length).toBeGreaterThan(0);
+        expect(await boxesOf(page)).toEqual(expect.arrayContaining(stayed));
+        expect(await isFocused(line)).toBe(true);
         const left = await viewOf(page);
         await step(page, 'last');
         await page.goBack();

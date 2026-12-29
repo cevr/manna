@@ -135,8 +135,11 @@ on the screen is the entry's own. What stands beside the text is seated by one r
 `arranged` in `src/reader/margin.ts`, and `src/reader/beside.ts` carries it out on the page:
 
 - An open sets the margin anew: the new box stands level with its line, and the rest make way.
-- A close moves nothing that shows in the window. What is wholly out of it goes back up towards its
-  own line as far as there is room, so that no card further on stays away from its line.
+- A close moves neither the page nor anything beside the text that shows in the window. The link has
+  the focus again, though its line may be above the window. What is wholly out of the window goes back
+  up towards its own line as far as there is room, so that no card further on stays away from its line.
+  A box that stands in the text under its line, as all do on a narrow screen, draws the text up as
+  it closes; there the page goes back to the line if it is out of the window.
 - After either, each thing's seat, how far under its line it stands, is kept with the page. Back,
   Forward and a reload set the seats again, so the margin stands as it was left.
 - Seats hold for the width they were taken at. At another width the margin stands as an open would

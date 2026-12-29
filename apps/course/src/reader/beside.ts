@@ -14,6 +14,14 @@ import {
 
 const WIDE = '(min-width: 64rem)';
 
+/** Whether the layout sets the box of this id beside the text, by itself or in another, and not under its line. */
+export const isBeside = (id: string) =>
+  Option.exists(Option.fromNullishOr(document.getElementById(id)), (box) =>
+    [...document.querySelectorAll('.margin, .opened')].some(
+      (thing) => thing.contains(box) && getComputedStyle(thing).position === 'absolute',
+    ),
+  );
+
 export const topOf = (element: Element) => element.getClientRects()[0]?.top ?? 0;
 
 /** Where a thing was set, and the level of its line then, each from the top of the article. */
@@ -62,10 +70,10 @@ const thingsOf = (article: HTMLElement, from: number) => {
 };
 
 /**
- * On a wide screen, sets each thing in its place beside the text. Where something opened or closed
+ * On a wide screen, sets each thing in its place beside the text. Where something opened
  * moves the one the reader is in, though its line has not moved, the page goes with it, so it stays
- * where it was in the window. The page is held still when only the heights change, as they do when
- * the letters come late.
+ * where it was in the window. The page is held still at a close, and when only the heights change,
+ * as they do when the letters come late.
  */
 export const placeMargin = (article: HTMLElement) => {
   const from = topOf(article);
@@ -96,8 +104,8 @@ export const placeMargin = (article: HTMLElement) => {
   });
   article.style.minHeight = `${String(end)}px`;
   margins.set(article, { margin, stood: stands });
-  if (margin.seats !== was.seats && Math.abs(moved) >= 1)
-    window.scrollBy({ top: moved, behavior: 'instant' });
+  const isOpened = margin.turns.some((turn) => !was.turns.includes(turn));
+  if (isOpened && Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' });
 };
 
 const articleOf = (page: HTMLElement) =>
