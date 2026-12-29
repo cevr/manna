@@ -47,7 +47,7 @@ class MissingPdfError extends Data.TaggedError(
 
 const year = Flag.Int('year').pipe(
   Flag.withAlias('y'),
-  Flag.withSchema(Schema.Finite.check(Schema.isLessThanOrEqualTo(currentDate.year))),
+  Flag.withSchema(Schema.Finite.check(Schema.isLessThanOrEqualTo(currentDate.year + 1))),
   Flag.optional,
   Flag.map(Option.getOrElse(() => currentDate.year)),
 );
