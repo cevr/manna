@@ -94,13 +94,13 @@ describe('the copy', () => {
       '../src/reader/row.tsx',
       '`The printed note, ',
       '`This note explains the word, ',
-      'src/reader/row.tsx:147',
+      'src/reader/row.tsx:150',
     ],
     [
       '../src/compile/garden.ts',
       'Take it after this lesson.',
       'This lesson paves the way.',
-      'src/compile/garden.ts:572',
+      'src/compile/garden.ts:584',
     ],
   ])('of %s is refused at its line where "%s" is "%s"', (file, words, planted, place) => {
     const source = site.get(file) ?? '';
