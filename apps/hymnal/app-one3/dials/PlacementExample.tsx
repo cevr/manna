@@ -18,13 +18,21 @@ import { useMemo } from 'react';
 import { playedKey } from '~/hymns/chords';
 import { hymnAt } from '~/hymns/hymns';
 import { type ChordStyle, styled } from '~/hymns/simple';
-import { readingStyle } from '~/reader/reading';
 
+import { useTextScale } from '../lists/scale';
 import { Line } from '../reader/HymnPage';
 import { pick } from '../player/pick';
 import { settings } from '../state/store';
 import { onWeb } from '../ui/platform';
-import { alikeNote, describes, type Example, exampleOf, pictureOf, SAMPLE } from './example';
+import {
+  alikeNote,
+  describes,
+  type Example,
+  exampleOf,
+  pictureOf,
+  pictureStyle,
+  SAMPLE,
+} from './example';
 import { reader } from './reader';
 import './dials.css';
 
@@ -91,6 +99,7 @@ function Picture({
   const size = useAtomValue(settings.reading.size);
   const font = useAtomValue(settings.reading.font);
   const spacing = useAtomValue(settings.reading.spacing);
+  const scale = useTextScale();
   const key = playedKey(example.key, move);
   const line = example.lines[placement];
   return (
@@ -103,7 +112,7 @@ function Picture({
         <Line
           index={0}
           words={line}
-          text={readingStyle({ size, font, spacing }, 1)}
+          text={pictureStyle({ size, font, spacing }, scale)}
           chordKey={key}
         />
       </div>

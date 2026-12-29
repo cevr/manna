@@ -15,6 +15,8 @@ import { placements } from '~/chord-choices';
 import { hasChords, type HymnChords } from '~/hymns/chords';
 import type { HymnText } from '~/hymns/hymns';
 
+import { type Reading, type ReadingStyle, readingStyle, SIZES } from '~/reader/reading';
+
 import { type LineWord, pageOf } from '../reader/lines';
 
 /** Each placement in a few plain words: where its chords change. */
@@ -123,11 +125,26 @@ export const pictureOf = (line: Line, key: Chord.Key): string => {
   return `Example: ${words} Chords: ${chords.join(', ')}`;
 };
 
+/**
+ * The picture's text: the page's, grown with the system's text size (`scale`)
+ * as far as the page's largest step and no further, so a long word keeps
+ * inside the card. The system grows these points itself.
+ */
+export const pictureStyle = (reading: Reading, scale: number): ReadingStyle => {
+  const style = readingStyle(reading, 1);
+  const held = Math.min(1, Math.max(...SIZES) / (style.words.fontSize * scale));
+  const hold = (text: ReadingStyle['words']) => ({
+    fontSize: text.fontSize * held,
+    lineHeight: text.lineHeight * held,
+  });
+  return { ...style, words: hold(style.words), chords: hold(style.chords) };
+};
+
 /** What to say where other placements lay this hymn's chords the same way: none where none does. */
 export const alikeNote = (alike: ReadonlyArray<Placement>): Option.Option<string> =>
   Option.map(
     Option.liftPredicate(alike, (others) => others.length > 0),
-    (others) => `In this hymn, the same as ${others.map(nameOf).join(' and ')}.`,
+    (others) => `Same in this hymn: ${others.map(nameOf).join(', ')}.`,
   );
 
 /** What the hymn's placement stands on, told under `Use global`. */

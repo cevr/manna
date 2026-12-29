@@ -5,8 +5,9 @@ import { Option } from 'effect';
 
 import type { HymnChords } from '~/hymns/chords';
 import type { HymnText } from '~/hymns/hymns';
+import { defaultReading } from '~/reader/reading';
 
-import { alikeNote, exampleOf, pictureOf, standingOf } from './example';
+import { alikeNote, exampleOf, pictureOf, pictureStyle, standingOf } from './example';
 
 const C: Chord.Chord = { root: 0, quality: '' };
 const G: Chord.Chord = { root: 7, quality: '' };
@@ -67,7 +68,7 @@ describe('the line that shows what a chord placement does', () => {
   test('a hymn two placements lay alike says so for those two alone', () => {
     const example = laid({ ...threeWays, simpler: threeWays.beat });
     expect(alikeNote(example.alike('simpler'))).toEqual(
-      Option.some('In this hymn, the same as On the beat.'),
+      Option.some('Same in this hymn: On the beat.'),
     );
     expect(alikeNote(example.alike('file'))).toEqual(Option.none());
   });
@@ -77,11 +78,22 @@ describe('the line that shows what a chord placement does', () => {
       'Example: Praise to God Chords: C on Praise',
     );
     expect(alikeNote(example.alike('file'))).toEqual(
-      Option.some('In this hymn, the same as On the beat and Simpler.'),
+      Option.some('Same in this hymn: On the beat, Simpler.'),
     );
   });
   test('a hymn with no chords has none', () => {
     expect(exampleOf(hymn, () => Option.none())).toEqual(Option.none());
+  });
+});
+
+describe('the size the line is drawn at', () => {
+  test('it grows with the system text size to the largest step of the page, never past it', () => {
+    const drawn = (size: number, scale: number) =>
+      pictureStyle({ ...defaultReading, size }, scale).words.fontSize * scale;
+    expect(drawn(2, 1)).toBe(17);
+    expect(drawn(2, 1.5)).toBe(25.5);
+    expect(drawn(2, 3.1)).toBeCloseTo(32);
+    expect(drawn(7, 3.1)).toBeCloseTo(32);
   });
 });
 
