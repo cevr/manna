@@ -71,18 +71,25 @@ export const libraryOf = Effect.fn('library')(function* (content: Content) {
   const books = new Map(records.map(({ record }) => [record.id, record]));
   for (const { id } of BOOKS)
     if (!books.has(id)) return yield* refuse({ file, line: 1 }, `there is no book "${id}"`);
+  const spans = new Map(
+    records.map(({ record }) => [
+      record.id,
+      record.chapters.map(({ n, first, last }) => {
+        const [page = last] = last.split('.');
+        return { cited: { book: record.id, n }, from: opens(first), to: closes(page) };
+      }),
+    ]),
+  );
   return {
     book: (id: BookId): Indexed => books.get(id) ?? { id, corpus: 0, edition: '', chapters: [] },
     chapter: (id: BookId, n: number) => Option.fromUndefinedOr(books.get(id)?.chapters[n - 1]),
     /** The chapters that some printed pages, `126-131` or `99.2-103`, lie in. */
     citedIn: (id: BookId, pages: string): ReadonlyArray<Cited> => {
-      const [from = '', to = from] = pages.split('-');
-      return (books.get(id)?.chapters ?? [])
-        .filter(({ first, last }) => {
-          const [page = last] = last.split('.');
-          return opens(first) <= closes(to) && opens(from) <= closes(page);
-        })
-        .map(({ n }) => ({ book: id, n }));
+      const [first = '', last = first] = pages.split('-');
+      const [start, end] = [opens(first), closes(last)];
+      return (spans.get(id) ?? [])
+        .filter(({ from, to }) => from <= end && start <= to)
+        .map(({ cited }) => cited);
     },
   };
 });

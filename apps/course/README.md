@@ -61,11 +61,11 @@ another choice or other words than the answer is refused.
 `sources.md`, each headed with its lesson and form, and the pictures they name. Beside them
 `look-back.md` answers the chapter's Look back questions, each with the place it comes from. It is
 refused where a question has no answer, or where an answer explains a word the chapter's margin
-explains. The compile refuses one with a file missing, a file that is none of these, a picture named and not there or there and
-not named, or a number the course has no lesson for. The slides are supplementary, so it also
-refuses a chapter, guide, key or outline study that refers to them. A `slide-*.png` is a painted
-verse slide; a diagram is an SVG. The deck may name the bare painting (`slide-1.jpg`), which is not
-kept here.
+explains. The compile refuses one with a file missing, a file that is none of these, a picture named
+and not there or there and not named, or a number the course has no lesson for. The slides are
+supplementary, so it also refuses a chapter, guide, key or outline study that refers to them. A
+`slide-*.png` is a painted verse slide; a diagram is an SVG. The deck may name the bare painting
+(`slide-1.jpg`), which is not kept here.
 
 **The work so far** is `progress.json`. Each deliverable has a `state` (`not started`, `under way`,
 `in review`, `waiting for the owner` or `done`) and a `note`, which may be empty; `visuals.drawn`
