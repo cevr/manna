@@ -1,0 +1,42 @@
+/* The table of types: what stood first on the left, an arrow, and what it points to on the right. */
+.types {
+  margin-bottom: 1.15rem;
+}
+.types table {
+  table-layout: fixed;
+}
+.types tbody {
+  border-top: 1px solid var(--rule);
+}
+.types :is(th, td) {
+  border: 0;
+}
+.types tbody td {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.types tbody tr:first-child td::before {
+  content: '→' / 'points to';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+.types p {
+  margin: 0;
+}
+.types .t-v {
+  margin-top: 0.3rem;
+  font-size: var(--t-s);
+  font-weight: 400;
+}
+.types thead th:last-child {
+  padding-left: 1.75rem;
+}
+.types .t-said td {
+  padding: 0 0 0.75rem;
+  color: var(--soft);
+  font-size: var(--t-s);
+}
+.types .room td {
+  padding: 0;
+}

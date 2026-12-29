@@ -4,8 +4,9 @@ import type { Front } from '../content/schema.ts';
 import { Link } from './go.ts';
 import { Name, Runs } from './row.tsx';
 import { to } from './url.ts';
+import { YearsDrawn } from './years.tsx';
 
-/** The front page: what the site is for, the lesson to open first, the path, the books and the index. */
+/** The front page: what the site is for, the lesson to open first, the path, the books, the years and the index. */
 export const FrontPage = (props: { readonly front: Front }) => {
   const isWritten = (n: number) => props.front.written.includes(n);
   const parts = () => props.front.stages.reduce((sum, stage) => sum + stage.parts.length, 0);
@@ -112,6 +113,12 @@ export const FrontPage = (props: { readonly front: Front }) => {
         </ul>
       </section>
 
+      <section id="years" aria-labelledby="years-h">
+        <h2 id="years-h">The years, drawn to scale</h2>
+        <p class="under">Each bar is as long as its years. It opens the lesson that teaches it.</p>
+        <YearsDrawn years={props.front.years} />
+      </section>
+
       <section id="index" aria-labelledby="index-h">
         <h2 id="index-h">Index</h2>
         <p class="under">Numbers are lessons.</p>
@@ -119,7 +126,7 @@ export const FrontPage = (props: { readonly front: Front }) => {
           <For each={props.front.index}>
             {(list) => (
               <div>
-                <h3>{list.title}</h3>
+                <h3 class="label">{list.title}</h3>
                 <dl>
                   <For each={list.entries}>
                     {(entry) => (

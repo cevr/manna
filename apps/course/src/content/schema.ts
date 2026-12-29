@@ -271,6 +271,8 @@ const runFields = {
   answers: Schema.optionalKey(Schema.Array(Schema.String)),
   /** The line ends here as printed: a line of a poem, or of a printed note. */
   turn: Schema.optionalKey(Schema.Literal(true)),
+  /** A note stands in the margin on the word before this mark, and carries the same letter. */
+  letter: Schema.optionalKey(Schema.String),
 } as const;
 
 /** A note the book prints in its margin or at the foot of the page, and the mark it goes by there. */
@@ -282,15 +284,17 @@ export type Aside = typeof Aside.Type;
 
 /**
  * A stretch of text that is of one kind throughout: plain or stressed words, a link, or a mark that
- * has no words: where a printed page begins, where a line ends, where a printed note belongs.
+ * has no words: where a printed page begins, where a line ends, the letter of a note in the margin.
  * `before` and `after` are the stops that touch a link, kept on its line. `answers` are the
  * questions whose answer these words are part of.
  */
 export const Run = Schema.Struct({ ...runFields, aside: Schema.optionalKey(Aside) });
 export type Run = typeof Run.Type;
 
-/** Hard words or years with what each means, which stand beside a paragraph. */
-const Gloss = Schema.Array(Schema.Struct({ term: Schema.String, means: Schema.String }));
+/** Hard words or years of a paragraph with what each means, which stand beside it by their letters. */
+const Gloss = Schema.Array(
+  Schema.Struct({ term: Schema.String, means: Schema.String, letter: Schema.String }),
+);
 
 /** One label of a drawing: how far down it points, in hundredths of the height, and what it says there. */
 const Label = Schema.Struct({
@@ -299,6 +303,23 @@ const Label = Schema.Struct({
   text: Schema.String,
   name: Schema.String,
   refs: Schema.Array(Run),
+});
+
+/** How much a note holds: `full` has every section a note can have, `short` a few sentences. */
+export const NoteForm = Schema.Literals(['full', 'short']);
+
+/** What a picture that a note still wants would be. */
+export const SlotKind = Schema.Literals(['map', 'painting', 'photograph']);
+
+/** Something in the Bible that stands for a later one: each with its verses, and who says so. */
+const TypeRow = Schema.Struct({
+  type: Schema.Array(Run),
+  antitype: Schema.Array(Run),
+  typeVerses: Schema.Array(Run),
+  antitypeVerses: Schema.Array(Run),
+  /** The Bible itself, or the writer by name. */
+  said: Schema.String,
+  sources: Schema.Array(Run),
 });
 
 /** A piece of a page a reader reads. `id` is the piece's own, and empty where nothing names it. */
@@ -329,6 +350,12 @@ export const Block = Schema.Union([
   Schema.TaggedStruct('SayBack', { runs: Schema.Array(Run) }),
   Schema.TaggedStruct('Picture', { address: Schema.String, caption: Schema.String }),
   Schema.TaggedStruct('GreatImage', { caption: Schema.String, labels: Schema.Array(Label) }),
+  Schema.TaggedStruct('Types', {
+    head: Schema.Struct({ type: Schema.String, antitype: Schema.String }),
+    rows: Schema.Array(TypeRow),
+  }),
+  /** Where a note wants a picture it has not got: `brief` is for whoever finds it, and no page draws it. */
+  Schema.TaggedStruct('Slot', { kind: SlotKind, brief: Schema.String }),
 ]);
 export type Block = typeof Block.Type;
 
@@ -368,6 +395,18 @@ const Painting = Schema.Struct({
   caption: Schema.String,
 });
 
+/** A source a written lesson is taken from, each once: a chapter that is here, or a book that is not. */
+const Deeper = Schema.Struct({
+  title: Schema.String,
+  where: Schema.String,
+  to: Schema.optionalKey(Target),
+  /** Words of the chapter to read at once, and the place in it they are from. */
+  excerpt: Schema.optionalKey(
+    Schema.Struct({ text: Schema.String, ref: Schema.String, at: Schema.String }),
+  ),
+});
+export type Deeper = typeof Deeper.Type;
+
 /** A lesson as it is read: its written text, or its plan alone where none is written. */
 const ReadLessonFile = Schema.TaggedStruct('ReadLesson', {
   n: Schema.Int,
@@ -380,17 +419,7 @@ const ReadLessonFile = Schema.TaggedStruct('ReadLesson', {
   /** Empty for a lesson that is only planned. */
   text: Schema.Array(Block),
   plan: Block,
-  deeper: Schema.Array(
-    Schema.Struct({
-      title: Schema.String,
-      where: Schema.String,
-      text: Schema.String,
-      ref: Schema.String,
-      cites: Schema.optionalKey(Target),
-    }),
-  ),
-  /** The chapters the lesson is taken from, by book. */
-  books: Block,
+  deeper: Schema.Array(Deeper),
   needs: Schema.Array(Tie),
   linkedFrom: Schema.Array(Tie),
   before: Schema.OptionFromOptionalKey(LessonRef),
@@ -458,7 +487,29 @@ const NoteFile = Schema.TaggedStruct('Note', {
 });
 export type Note = typeof NoteFile.Type;
 
-/** The front page: the path of lessons, the books and the index, and what may be opened at all. */
+/** The periods the course dates, on one scale: `span` years long, each place on it in years from its start. */
+const Years = Schema.Struct({
+  span: Schema.Int,
+  ticks: Schema.Array(Schema.Struct({ year: Schema.String, at: Schema.Int })),
+  groups: Schema.Array(
+    Schema.Struct({
+      title: Schema.String,
+      periods: Schema.Array(
+        Schema.Struct({
+          name: Schema.String,
+          dates: Schema.String,
+          start: Schema.Int,
+          length: Schema.Int,
+          /** The lesson that teaches it. */
+          lesson: Schema.Int,
+        }),
+      ),
+    }),
+  ),
+});
+export type Years = typeof Years.Type;
+
+/** The front page: the path of lessons, the books, the years and the index, and what may be opened at all. */
 export const Front = Schema.Struct({
   feature: Schema.Struct({
     lesson: LessonRef,
@@ -483,6 +534,7 @@ export const Front = Schema.Struct({
       chapters: Schema.Int,
     }),
   ),
+  years: Years,
   index: Schema.Array(
     Schema.Struct({
       title: Schema.String,

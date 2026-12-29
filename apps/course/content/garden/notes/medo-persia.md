@@ -1,6 +1,7 @@
 ---
 title: Medo-Persia
 kind: Kingdom
+form: short
 verses: daniel-5-28, daniel-8-20
 ---
 

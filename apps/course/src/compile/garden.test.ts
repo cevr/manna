@@ -4,10 +4,13 @@ import { Effect, Option } from 'effect';
 import { RecordBlock, recordFile } from '../content/record.ts';
 import type { Block, Run, SiteFile, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { CHAPTERS, content, textOf } from './fixtures.ts';
+import { CHAPTERS, content, refusalOf as guideRefusal, textOf } from './fixtures.ts';
 import { compileGarden } from './garden.ts';
+import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
-import { decodeJsonl } from './source.ts';
+import { retold } from './once.ts';
+import { decodeJsonl, linesOf } from './source.ts';
+import { placeOf } from './years.ts';
 
 const FIRST = recordFile.chapter('cis', 1);
 const site = Effect.runSync(compileGarden(content, CHAPTERS));
@@ -26,8 +29,12 @@ const compiledWith = (file: string, change: (text: string) => string) =>
   Effect.runSync(
     compileGarden(new Map([...content, [file, change(textOf(file))]]), CHAPTERS).pipe(
       Effect.match({
-        onFailure: (problem) => ({ refusal: problem.message, files: [] }),
-        onSuccess: (garden) => ({ refusal: '', files: [...garden.files.values()] }),
+        onFailure: (problem) => ({ refusal: problem.message, files: [], years: [] }),
+        onSuccess: (garden) => ({
+          refusal: '',
+          files: [...garden.files.values()],
+          years: [garden.front.years],
+        }),
       }),
     ),
   );
@@ -82,12 +89,12 @@ describe('the links between records', () => {
     const leading = [
       ...lessons.map((lesson) => ({
         opens: lesson.opens,
-        blocks: [
-          ...lesson.text,
-          lesson.books,
-          ...[lesson.plan].filter(() => lesson.text.length === 0),
+        blocks: [...lesson.text, ...[lesson.plan].filter(() => lesson.text.length === 0)],
+        ties: [
+          ...lesson.needs,
+          ...lesson.linkedFrom,
+          ...lesson.deeper.map((source) => ({ ...source, why: '' })),
         ],
-        ties: [...lesson.needs, ...lesson.linkedFrom],
       })),
       ...notes.map((note) => ({
         opens: note.opens,
@@ -167,13 +174,15 @@ describe('the links between records', () => {
       const from = [
         ...lessons.map((lesson) => ({
           name: `lesson:${String(lesson.n)}`,
-          blocks: [lesson.books, ...lesson.text],
+          blocks: [...lesson.text, ...[lesson.plan].filter(() => lesson.text.length === 0)],
+          sources: lesson.deeper.flatMap((source) => source.to ?? []),
         })),
         ...notes.map((note) => ({
           name: `note:${note.id}`,
           blocks: [...note.text, ...note.neighbours],
+          sources: [],
         })),
-      ].filter(({ blocks }) => linksIn(blocks).map(nameOf).includes(to));
+      ].filter(({ blocks, sources }) => [...linksIn(blocks), ...sources].map(nameOf).includes(to));
       expect(namesOf(linkedFrom)).toEqual(from.map(({ name }) => name));
     }
   });
@@ -231,6 +240,251 @@ describe('the links between records', () => {
         why: 'A note. “It took what Babylon had held.”',
       },
     ]);
+  });
+});
+
+/** The blocks of a page under each of its headings, those before the first among them. */
+const sectionsOf = (blocks: ReadonlyArray<Block>) => {
+  const starts = [0, ...blocks.flatMap((block, at) => (block._tag === 'Heading' && at) || [])];
+  return starts.map((start, at) => blocks.slice(start, starts[at + 1] ?? blocks.length));
+};
+
+describe('the margin’s marks', () => {
+  const LESSON = 'lessons/033/chapter.md';
+  const pages = [
+    ...lessons.map(({ n, text }) => ({ page: `lesson ${String(n)}`, text })),
+    ...chapters.map(({ book, n, text }) => ({ page: `${book.id} ${String(n)}`, text })),
+    ...notes.map(({ id, text }) => ({ page: id, text })),
+  ];
+  const sections = pages.flatMap(({ page, text }) =>
+    sectionsOf(text).map((blocks) => ({ page, blocks, runs: runsOf(blocks) })),
+  );
+  const glossed = pages.flatMap(({ text }) => text.filter((block) => isGlossed(block)));
+
+  test('run from a under each heading, one in the text for every note, in the order of the words', () => {
+    const lettersOf = (blocks: ReadonlyArray<Block>) =>
+      blocks.flatMap((block) => [
+        ...runsOf([block]).flatMap((run) => ('aside' in run && run.letter) || []),
+        ...[block]
+          .filter((each) => isGlossed(each))
+          .flatMap(({ gloss }) => gloss.map(({ letter }) => letter)),
+      ]);
+    const wrong = sections.filter(({ blocks, runs }) => {
+      const inText = runs.flatMap((run) => run.letter ?? []);
+      const due = inText.map((_, at) => letterOf(at)).join(' ');
+      return inText.join(' ') !== due || lettersOf(blocks).join(' ') !== due;
+    });
+    expect(wrong.map(({ page }) => page)).toEqual([]);
+    const count = (page: string) =>
+      sections
+        .filter((each) => each.page === page)
+        .map(({ runs }) => runs.filter((run) => 'letter' in run).length)
+        .filter((marks) => marks > 0);
+    expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 1]);
+    expect(count('sdp 5').reduce((sum, marks) => sum + marks, 0)).toBe(8);
+  });
+
+  test('stand against the last letter of the word their note explains', () => {
+    const apart = glossed.flatMap(({ runs, gloss }) =>
+      gloss.filter(({ term, letter }) => {
+        const at = runs.findIndex((run) => run.letter === letter);
+        const before = wordsOf(runs.slice(0, at)).toLowerCase();
+        return !term.split(', ').some((word) => before.endsWith(word.toLowerCase()));
+      }),
+    );
+    expect(apart).toEqual([]);
+    const spaced = glossed.flatMap(({ runs }) =>
+      runs.filter((run, at) => 'aside' in run && /\s$/.test(runs[at - 1]?.text ?? '')),
+    );
+    expect(spaced).toEqual([]);
+  });
+
+  test('are refused where a note explains no word of its paragraph, or stands under none, or twice on one word', () => {
+    expect(refusalOf(LESSON, (text) => text.replace('^ Brass:', '^ Bronze:'))).toMatch(
+      /^content\/lessons\/033\/chapter\.md:\d+: the note on "Bronze" explains no word of its paragraph$/,
+    );
+    expect(
+      refusalOf(LESSON, (text) => text.replace('## The head of gold\n', '$&\n^ Gold: a metal\n')),
+    ).toMatch(/chapter\.md:\d+: the note on "Gold" stands under no paragraph$/);
+    expect(
+      refusalOf(LESSON, (text) => text.replace('^ Brass:', '^ Brass: a metal\n^ Brass:')),
+    ).toMatch(/chapter\.md:\d+: the note on "Brass" explains a word that has a note already$/);
+  });
+});
+
+describe('a word the margin explains', () => {
+  const CHAPTER = 'lessons/033/chapter.md';
+  const again = (sentence: string) =>
+    retold(linesOf(CHAPTER, `${textOf(CHAPTER)}\n${sentence}`)).map(({ term }) => term);
+
+  test('is explained in no sentence of a written lesson', () => {
+    const told = [...content]
+      .filter(([file]) => /^lessons\/.+\/(?:chapter|guide)\.md$/.test(file))
+      .flatMap(([file, text]) => retold(linesOf(file, text)))
+      .map(({ line, term, sentence }) => `${line.file}:${String(line.line)} ${term}: ${sentence}`);
+    expect(told).toEqual([]);
+  });
+
+  test.each([
+    ['Image', 'An *image* here is a statue, shaped like a man.'],
+    ['Terrible', '"Terrible" means fearful to look at.'],
+    ['Terrible', '"Terrible" means frightening.'],
+    ['Brass', 'Brass is a hard metal.'],
+    ['Thou, thee, thine', 'Daniel says "thou", an old word for "you", to the king.'],
+    ['Fowls of the heaven', 'The "fowls of the heaven" are the birds.'],
+    ['Inferior', '*Inferior* means lower, or worth less.'],
+    ['Forasmuch as', 'And "forasmuch as" means because.'],
+    ['Medes and Persians', 'The Medes and the Persians were two peoples who had joined together.'],
+    ['Ram', 'Daniel saw a ram, which is a male sheep, with two horns.'],
+    ['Ram', 'A ram (a male sheep) stood there.'],
+    ['Grecia', '"Grecia" is [[note:greece|Greece]].'],
+    ['Decree', 'A *decree* is an order from a ruler.'],
+    ['Taxed', '"Taxed" here means written on a list, so that taxes could be paid.'],
+    ['Caesar Augustus', 'Caesar Augustus was the emperor, the chief ruler, of Rome.'],
+    ['Empires', 'An *empire* is one power that rules many peoples.'],
+  ])('is refused explained again: %s, in %s', (term, sentence) => {
+    expect(again(sentence)).toEqual([term]);
+  });
+
+  test.each([
+    'The brass is the third kingdom.',
+    'The image is an outline of history.',
+    'The ram was thrown down by the goat, and no sheep could stand before him.',
+    'The decree was obeyed in Galilee.',
+    'A *captive* is a person carried off in a war.',
+  ])('may be used, and another word explained: %s', (sentence) => {
+    expect(again(sentence)).toEqual([]);
+  });
+
+  test('is refused with its lesson, its line and the sentence, in the chapter and in the guide', () => {
+    const sentence = 'Brass is a hard yellow metal made from copper.';
+    const after = (file: string) => String(textOf(file).split('\n').length + 1);
+    const added = (text: string) => `${text}\n${sentence}`;
+    const said = `"Brass" is explained in the margin and again in the sentence: ${sentence}`;
+    expect(refusalOf(CHAPTER, added)).toBe(`content/${CHAPTER}:${after(CHAPTER)}: ${said}`);
+    const GUIDE = 'lessons/033/guide.md';
+    expect(guideRefusal(GUIDE, added)).toBe(`content/${GUIDE}:${after(GUIDE)}: ${said}`);
+  });
+});
+
+describe('Go deeper', () => {
+  const RECORD = 'garden/lessons/033.json';
+  const written = lessons.filter((lesson) => lesson.text.length > 0);
+
+  test('lists each source of a written lesson once, whatever its plan calls it', () => {
+    const lists = written.map(({ deeper }) => deeper.map(({ to, where }) => to?.id ?? where));
+    expect(lists).toEqual([['sdp-2', 'dar-2', 'pk-40']]);
+    expect(lists.filter((list) => new Set(list).size !== list.length)).toEqual([]);
+  });
+
+  test('takes in a source of the plan that has no words quoted', () => {
+    const { files: changed } = compiledWith('course.md', (text) =>
+      text.replace(
+        '- **Sources:** SDP 28-38; DAR 32-60',
+        '- **Sources:** SDP 28-38; GC 603-612; DAR 32-60',
+      ),
+    );
+    const added = changed.flatMap((file) => {
+      if (file._tag !== 'ReadLesson' || file.n !== 33) return [];
+      return file.deeper.filter((source) => !('excerpt' in source));
+    });
+    expect(added).toEqual([
+      {
+        title: 'The Great Controversy',
+        where: 'Ellen White, chapter 38, GC 603–612',
+        to: { kind: 'chapter', id: 'gc-38' },
+      },
+    ]);
+  });
+
+  test('leads on from every quote to its own paragraph of its chapter', () => {
+    const ways = written.flatMap(({ deeper }) =>
+      deeper.map(({ to, excerpt }) => ({ to: to?.kind, at: excerpt?.at })),
+    );
+    expect(ways).toEqual([
+      { to: 'chapter', at: 'sdp-35-3' },
+      { to: 'chapter', at: 'dar-56-3' },
+      { to: 'chapter', at: 'pk-501-1' },
+    ]);
+  });
+
+  test('is refused when a quote is of no chapter, or of one quoted already', () => {
+    expect(refusalOf(RECORD, (text) => text.replace('SDP 35.3', 'SDP 999.1'))).toBe(
+      `content/${RECORD}:1: SDP 999.1 is not in a chapter of "The Story of Daniel the Prophet"`,
+    );
+    expect(
+      refusalOf(RECORD, (text) =>
+        text.replace('"book": "dar"', '"book": "sdp"').replace('DAR 56.3', 'SDP 36.1'),
+      ),
+    ).toBe(`content/${RECORD}:1: SDP 36.1 quotes a chapter quoted before it`);
+  });
+});
+
+describe('the years drawn to scale', () => {
+  const YEARS = 'garden/years.md';
+  const { years } = site.front;
+  const barOf = (name: string, from = years) =>
+    from.groups.flatMap(({ periods }) => periods).find((period) => period.name === name);
+
+  test('begin and end where the lessons’ own dates put them, with no year zero', () => {
+    expect(years.ticks).toEqual([
+      { year: '606 B.C.', at: 0 },
+      { year: 'A.D. 1', at: 606 },
+      { year: '1000', at: 1605 },
+      { year: '1844', at: 2449 },
+    ]);
+    expect(years.span).toBe(2449);
+    expect(
+      years.groups.flatMap(({ periods }) =>
+        periods.map(({ name, dates, start, length, lesson }) => [
+          name,
+          dates,
+          start,
+          length,
+          lesson,
+        ]),
+      ),
+    ).toEqual([
+      ['Babylon', '606–538 B.C.', 0, 68, 35],
+      ['Medo-Persia', '538–331 B.C.', 68, 207, 39],
+      ['Greece', '331–161 B.C.', 275, 170, 41],
+      ['Rome', '161 B.C.–A.D. 476', 445, 636, 42],
+      ['The seventy weeks', '457 B.C.–A.D. 34', 149, 490, 64],
+      ['The 1260 years', 'A.D. 538–1798', 1143, 1260, 50],
+      ['The 2300 years', '457 B.C.–1844', 149, 2300, 68],
+    ]);
+  });
+
+  test('count one year from 1 B.C. to A.D. 1', () => {
+    expect([placeOf('2 B.C.'), placeOf('1 B.C.'), placeOf('A.D. 1')]).toEqual([-1, 0, 1]);
+  });
+
+  test('move with a date changed in its lesson alone', () => {
+    const changed = compiledWith('course.md', (text) =>
+      text.replace('[[year:babylon-falls|538 B.C.]]', '[[year:babylon-falls|539 B.C.]]'),
+    ).years;
+    expect(changed.map(({ groups }) => groups[0]?.periods.slice(0, 2))).toEqual([
+      [
+        { name: 'Babylon', dates: '606–539 B.C.', start: 0, length: 67, lesson: 35 },
+        { name: 'Medo-Persia', dates: '539–331 B.C.', start: 67, length: 208, lesson: 39 },
+      ],
+    ]);
+    expect(barOf('Greece')?.start).toBe(275);
+  });
+
+  test('are refused where the course has no such date, no era for it, or an end before its beginning', () => {
+    expect(
+      refusalOf(YEARS, (text) => `${text}- The judgment: days-end to days-over, [[lesson:55]]\n`),
+    ).toMatch(/^content\/garden\/years\.md:\d+: the course has no date for "days-over"$/);
+    expect(
+      refusalOf(YEARS, (text) => text.replace('greece-rises to rome-rises', '331 to 161')),
+    ).toContain('the course has no date for "331"');
+    expect(
+      refusalOf(YEARS, (text) => text.replace('greece-rises to rome', 'days-end to rome')),
+    ).toMatch(/: Greece ends before it begins$/);
+    expect(refusalOf('course.md', (text) => text.replace('|538 B.C.]]', '|538]]'))).toMatch(
+      /^content\/course\.md:\d+: "538" is not a year with its era/,
+    );
   });
 });
 

@@ -21,7 +21,7 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
+`test:garden`, `test:notes`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
 dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
@@ -87,19 +87,42 @@ A link is written in a record's own words, in `course.md`, in a lesson's `chapte
 | `^[[verse:john-1-9\|John 1:9]]`      | the same, set small as a footnote                       |
 | `[[page:20]]`                        | where page 20 of the printed book begins                |
 | `{CIS 15.1}` at a paragraph's end    | the paragraph's reference                               |
-| `^ Brass: a hard yellow metal`       | under a paragraph: a hard word explained beside it      |
+| `^ Brass: a hard yellow metal`       | under a paragraph: a word of it explained beside it     |
+| `[[year:babylon-falls\|538 B.C.]]`   | in `course.md`: names a date, for the years drawn below |
 
 A link that leads nowhere fails the build with its file and line. **What links to a page is worked
 out and written nowhere**: a note lists the lessons, chapter titles (`garden/chapters.md`) and notes
 that link to it, each with the words the link stands in. The workshop reads the same files with
 these marks taken out.
 
-- **A note** is `garden/notes/<id>.md`: its title, kind and verses between `---` lines, then its text.
+- **A note** is `garden/notes/<id>.md`: its title, kind, form and verses between `---` lines, then
+  its text. A `short` note is a few sentences. A `full` one (`babylon.md` is the pattern) has the
+  sections "What it was", "What the name means", "What it stands for", "Type and antitype" and
+  "Where it is taught", and marks where it wants a picture with `![map: what it shows](slot)`, which
+  no page draws. It may link to any verse of `books/verses.jsonl`. Every quotation stands word for
+  word in a verse its paragraph links to or the paragraph of an old book it ends with
+  (`{Uriah Smith, DAR 607.2}`), or the build is refused.
+- **Types** are `garden/types/<note id>.jsonl`, a row a line, drawn as a table in any note that has a
+  section "Type and antitype": `type`, `antitype`, `typeVerses`, `antitypeVerses`, `sources` and
+  `said`, which is `the Bible` or the writer who calls it a type. `quote` is his sentence, held to
+  his page. The note's field `types: Babylon of old | Babylon of Revelation` heads the two columns.
 - **A written lesson** is on the reader's site once `garden/lessons/NNN.json` names its painting, the
   drawings the page makes itself, and the quotes of "Go deeper".
 - **A chapter to read** is a record of `books/`, below. The questions of The Cross and Its Shadow,
   chapter 1, come from `cis-questions/cis-key.jsonl` alone, each beside the paragraph its reference
   names; an answer whose words the paragraph does not hold is refused.
+- **The letters of the margin** (`src/compile/letters.ts`) are not written: the compile sets a small
+  `a`, `b`, `c` after each word a `^` line explains and before its note, and on each note an old book
+  prints. They begin again at `a` under each heading. A `^` line whose word its paragraph does not
+  hold, or that stands under no paragraph, is refused.
+- **Go deeper** lists each source of a written lesson once: the quotes of its record, each ending in
+  the way to its own paragraph of the chapter, then the sources the plan names and the record does
+  not quote. A quote of no chapter, or of a chapter quoted already, is refused.
+- **The years, drawn to scale** on the front page are the periods of `garden/years.md`, each named
+  with the two dates it runs between and the lesson that teaches it. A date is written once, in the
+  lesson of `course.md` that has it, with its era; `src/compile/years.ts` works out where a bar
+  begins and how long it is (1 B.C. is followed by A.D. 1), so a date changed there moves the bar. A
+  period with a date the course does not hold is refused.
 - **A printed reference** (`SDP 37.2`, `DAR 32-60`), in a lesson's sources, in its quotes or at the
   end of a paragraph, leads to the chapter it stands in, and that chapter lists the page.
 
@@ -145,7 +168,10 @@ on the screen is the entry's own. What stands beside the text is seated by one r
 - Seats hold for the width they were taken at. At another width the margin stands as an open would
   set it, around what was opened last of all that is open.
 
-Literata, the reader's typeface, is under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
+The reader chooses the typeface of the running text in the head of every page: Atkinson Hyperlegible
+Next (the default), Literata or Open Sans. The headings are Literata whatever he chooses. The choice
+is kept in `localStorage` (`src/reader/face.ts`), and the page is drawn once its letters are here, so
+no line is set twice. The three are under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
 
 ## Where a backend would attach
 

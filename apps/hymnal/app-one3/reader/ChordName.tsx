@@ -5,12 +5,9 @@
  * `Shows how to play it`) that opens the chord sheet (`chords/href.ts`);
  * on a phone its target grows to 44 points tall and 6 to each side by a
  * padding its margin takes back, so the row it sits in does not move. Its
- * press tells the page's held seek (`chordTouch.ts`), so a finger held on a
- * chord takes no hold. On a phone the chord's press area (`PressArea`)
- * opens the sheet on the lift of a press of any length that drifts
- * as a finger does, as v2's Pressable does (One 3's button clicks only for
- * a still press under about half a second), and tells the seek the press
- * began (One 3's button gives no `pointerdown` on iOS). A box with no chord
+ * press tells the page's held seek as it begins (`chordTouch.ts`), so a
+ * finger held on a chord takes no hold, and it opens the sheet on the lift
+ * of a press of any length, as v2's Pressable does. A box with no chord
  * keeps a chord row's height: on a phone by a zero-width space at the
  * chord's line height, so it grows with the system's text size as the
  * chords do; on the web by its least height alone, as v2's, so a line
@@ -25,8 +22,6 @@ import type { ReadingStyle } from '~/reader/reading';
 import { chordHref } from '../chords/href';
 import { pick } from '../player/pick';
 import { onWeb } from '../ui/platform';
-import { PressArea } from '../ui/Press';
-import { pressable } from '../ui/pressArea';
 import { useChordTouch } from './chordTouch';
 import '../chords/chords.css';
 
@@ -88,11 +83,9 @@ export function ChordName({
         paddingBottom: slop.bottom,
         paddingLeft: slop.left,
         paddingRight: 6 + slop.right,
-        ...pressable,
       }}
     >
       <span>{names}</span>
-      <PressArea look="none" onDown={touch.pressed} />
     </button>
   );
 }

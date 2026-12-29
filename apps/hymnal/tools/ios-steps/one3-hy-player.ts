@@ -335,7 +335,7 @@ async function stanzasHeight(d: IosDrive, r: Reader, size: TextSize) {
 
 /**
  * Each toggle of the bar and the sheet tells VoiceOver its state, in both
- * states: Sound and a stanza chip as v2's `aria-checked` (on One 3.23.0 the
+ * states: Sound and a stanza chip as v2's `aria-checked` (on One 3.26.4 the
  * value `checkbox, checked` or `checkbox, unchecked`), the Intro, Click
  * and Chords switches as the system's switch (`1` or `0`).
  */

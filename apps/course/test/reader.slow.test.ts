@@ -281,6 +281,40 @@ describe.each([
         ).toBeGreaterThan(0);
       }),
   );
+
+  test('sets each type beside its antitype in the note on Babylon, and opens a verse of each', async () => {
+    await visit(look, PAGES.note, async (page) => {
+      const table = page.getByRole('table').filter({ hasText: 'Babylon of Revelation' });
+      const uneven = await table.locator('tbody > tr:first-child').evaluateAll((rows) =>
+        rows.flatMap((row) => {
+          const cells = [...row.children].map((cell) => ({
+            at: cell.getBoundingClientRect(),
+            isOver: cell.scrollWidth > cell.clientWidth,
+          }));
+          const isBeside = cells.every(
+            ({ at, isOver }, order) =>
+              !isOver &&
+              cells
+                .slice(0, order)
+                .every((left) => left.at.top === at.top && left.at.right <= at.left),
+          );
+          return [row.textContent].filter(() => !isBeside || cells.length !== 2);
+        }),
+      );
+      expect(uneven).toEqual([]);
+      const row = table.locator('tbody').nth(4);
+      const openIn = async (cell: Locator, words: string) => {
+        await cell.locator('button.ref').first().click();
+        await row.locator('.opened', { hasText: words }).waitFor();
+        await atRest(page);
+      };
+      await openIn(row.getByRole('rowheader'), 'Flee out of the midst of Babylon');
+      await openIn(row.getByRole('cell').first(), 'that ye receive not of her plagues');
+      await row.screenshot({
+        path: `${SHOTS}/types-${String(look.width)}-${String(look.colorScheme)}.png`,
+      });
+    });
+  });
 });
 
 describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (look) => {
@@ -492,14 +526,166 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
     });
   });
 
-  test('goes from a lesson to the chapter it is taken from, which lists the lesson', async () => {
+  test('reads on from a quote at its own paragraph of the chapter, which lists the lesson', async () => {
     await visit(look, PAGES.lesson, async (page) => {
-      await page.locator('.near').getByRole('link', { name: 'chapter 40' }).click();
+      const quote = page.locator('details.deep').filter({ hasText: 'Prophets and Kings' });
+      await quote.locator('summary').click();
+      await quote.getByRole('link', { name: 'Read on in the chapter' }).click();
       await page.waitForURL((url) => url.pathname === CHAPTERS['chapter of PK']);
+      await atRest(page);
+      const place = await page.evaluate(() => ({
+        id: document.activeElement?.id,
+        top: Math.round(document.activeElement?.getBoundingClientRect().top ?? -1),
+        said: document.activeElement?.textContent?.slice(0, 26),
+      }));
+      expect(place).toEqual({ id: 'pk-501-1', top: 24, said: 'Hundreds of years before c' });
+      await page.goBack();
+      await quote.getByRole('link', { name: 'Read on in the chapter' }).waitFor();
+      await page.goForward();
       await page
         .locator('.links')
         .getByRole('link', { name: /^33\. / })
         .waitFor();
+    });
+  });
+});
+
+/**
+ * Keeps on each page the tab loads what a reader saw of it: for every frame that had its heading,
+ * the face of the text, whether its letters were there, and where the first lines stood.
+ */
+const watchLetters = (page: Page) =>
+  page.addInitScript(() => {
+    const seen = new Set<string>();
+    const look = () => {
+      for (const line of [...document.querySelectorAll('main:has(h1) .text > .row p')].slice(
+        0,
+        1,
+      )) {
+        const { fontFamily, fontSize } = getComputedStyle(line);
+        const { top, height } = line.getBoundingClientRect();
+        const face = document.fonts.check(`${fontSize} ${fontFamily.split(',')[0] ?? ''}`);
+        seen.add(
+          [fontFamily.split(',')[0], face, Math.round(top + window.scrollY), height].join(' '),
+        );
+        document.documentElement.dataset['seen'] = [...seen].join('\n');
+      }
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+
+const seenOn = async (page: Page) => {
+  await page.locator('h1').waitFor();
+  await page.waitForLoadState('networkidle');
+  await atRest(page);
+  return page.evaluate(() => document.documentElement.dataset['seen']?.split('\n') ?? []);
+};
+
+const TYPEFACES = [
+  ['atkinson', '"Atkinson Hyperlegible Next"'],
+  ['literata', 'Literata'],
+  ['open-sans', '"Open Sans"'],
+] as const;
+
+describe.each([
+  { width: 390, colorScheme: 'light' },
+  { width: 390, colorScheme: 'dark' },
+  { width: 1280, colorScheme: 'light' },
+  { width: 1280, colorScheme: 'dark' },
+] as const)('the typeface at $width px in $colorScheme', (look) => {
+  test.each(
+    TYPEFACES.flatMap(([face, family]) =>
+      ([PAGES.lesson, '/books/dar/2'] as const).map((path) => [face, path, family] as const),
+    ),
+  )(
+    '%s, once chosen on %s, is the only one seen after a reload and Back',
+    async (face, path, family) => {
+      await visit(look, path, async (page) => {
+        await watchLetters(page);
+        await page.getByLabel('Typeface').selectOption(face);
+        await page.waitForFunction(
+          (chosen) => document.documentElement.dataset['face'] === chosen,
+          face,
+        );
+        const name = `face-${face}${path.replaceAll('/', '-')}`;
+        await page.screenshot({
+          path: `${SHOTS}/${name}-${String(look.width)}-${look.colorScheme}.png`,
+        });
+        await page.reload();
+        const reloaded = await seenOn(page);
+        await page.getByRole('link', { name: 'Workshop' }).click();
+        await page.waitForURL((url) => url.pathname === '/workshop');
+        await page.goBack();
+        const returned = await seenOn(page);
+        expect(reloaded).toHaveLength(1);
+        expect(reloaded[0]).toStartWith(`${family} true `);
+        expect(returned).toEqual(reloaded);
+        expect(await page.getByLabel('Typeface').inputValue()).toBe(face);
+      });
+    },
+  );
+});
+
+describe.each([{ width: 390 }, { width: 1280 }])('the look at $width px', (look) => {
+  test('is Atkinson Hyperlegible where what the browser keeps is no face', async () => {
+    await visit(look, PAGES.note, async (page) => {
+      await watchLetters(page);
+      await page.getByLabel('Typeface').selectOption('literata');
+      await page.evaluate(() => {
+        window.localStorage['face'] = 'wingdings';
+      });
+      await page.reload();
+      expect((await seenOn(page))[0]).toStartWith('"Atkinson Hyperlegible Next" true ');
+    });
+  });
+
+  test.each(Object.entries(PAGES))(
+    'sets the title, the sections and the small labels of the %s apart from its text',
+    async (_, path) => {
+      const found = await visit(look, path, (page) =>
+        page.evaluate(() => {
+          const body = getComputedStyle(document.body);
+          const size = (element: Element) => Number.parseFloat(getComputedStyle(element).fontSize);
+          const text = Number.parseFloat(body.fontSize);
+          const all = [...document.querySelectorAll('main :is(h2, h3)')];
+          const labels = all.filter((each) => each.matches('.label'));
+          const sections = all.filter((each) => !each.matches('.label'));
+          const titles = [...document.querySelectorAll('main h1')].map(size);
+          const sizes = sections.map(size);
+          return {
+            isTitleLargest: Math.min(...titles) >= Math.max(text, ...sizes) * 1.2,
+            weakSections: sections
+              .filter((each) => size(each) < text * 1.35)
+              .map((each) => each.textContent),
+            weakLabels: labels
+              .filter((each) => {
+                const { color, fontWeight } = getComputedStyle(each);
+                return size(each) > text || color === body.color || Number(fontWeight) < 700;
+              })
+              .map((each) => each.textContent),
+          };
+        }),
+      );
+      expect(found).toEqual({ isTitleLargest: true, weakSections: [], weakLabels: [] });
+    },
+  );
+
+  test('draws the years in proportion, each bar the way to its lesson', async () => {
+    await visit(look, PAGES.front, async (page) => {
+      const bars = await page.locator('.years li').evaluateAll((all) =>
+        all.map((each) => {
+          const [bar, track] = [each.querySelector('.track b'), each.querySelector('.track')];
+          return (
+            (bar?.getBoundingClientRect().width ?? 0) / (track?.getBoundingClientRect().width ?? 1)
+          );
+        }),
+      );
+      expect(bars.map((share) => Math.round(share * 2449))).toEqual(
+        [68, 207, 170, 636, 490, 1260, 2300].map((years) => expect.closeTo(years, -1)),
+      );
+      await page.getByRole('link', { name: /^Babylon 606–538 B\.C\., 68 years$/ }).click();
+      await page.getByRole('heading', { level: 1, name: 'Babylon, the golden city' }).waitFor();
     });
   });
 });
@@ -892,11 +1078,11 @@ describe('a close at 1280 px', () => {
       await page.keyboard.press('Escape');
       const left = await viewOf(page);
       const landed = Promise.withResolvers<void>();
-      await page.route(/literata-italic/, async (route) => {
+      await page.route(/atkinson-next-italic/, async (route) => {
         await landed.promise;
         await route.continue();
       });
-      const letters = page.waitForResponse(/literata-italic/);
+      const letters = page.waitForResponse(/atkinson-next-italic/);
       await page.reload({ waitUntil: 'commit' });
       await page.locator('.opened').nth(2).waitFor();
       await atRest(page);

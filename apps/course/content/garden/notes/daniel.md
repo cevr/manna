@@ -1,6 +1,7 @@
 ---
 title: Daniel
 kind: Person
+form: short
 verses: daniel-2-28
 ---
 

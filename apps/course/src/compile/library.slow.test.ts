@@ -5,6 +5,7 @@ import type { SiteFile } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
 import { BOOKS } from './books.ts';
 import { compileGarden } from './garden.ts';
+import { letterOf } from './letters.ts';
 import { targetsOf } from './links.ts';
 import { readContent } from './read-content.ts';
 
@@ -30,6 +31,25 @@ describe('every chapter of the nine books', () => {
         kind !== 'verse' || (opens.verses[id]?.verses ?? []).every(({ text }) => text === ''),
     );
     expect(dead.map(({ at, id }) => `${at} ${id}`)).toEqual([]);
+  });
+
+  test('letters its printed notes from a under each heading, against the word before', () => {
+    const wrong = chapters.flatMap(({ book, n, text }) => {
+      const at = `${book.id} ${String(n)}`;
+      let next = 0;
+      return text.flatMap((block) => {
+        if (block._tag === 'Heading') next = 0;
+        return passagesOf(block).flatMap((runs) =>
+          runs.flatMap((run, order) => {
+            if (!('aside' in run) && !('letter' in run)) return [];
+            next += 1;
+            const isApart = /\s$/.test(runs[order - 1]?.text ?? '');
+            return [at].filter(() => run.letter !== letterOf(next - 1) || isApart);
+          }),
+        );
+      });
+    });
+    expect(wrong).toEqual([]);
   });
 
   test('has references said once in its whole book', () => {

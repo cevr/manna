@@ -1081,31 +1081,28 @@ const favouriteHeard = (kit: Kit, [before, on, off]: ReadonlyArray<Node | undefi
   );
 
 /**
- * Whether `lines` show `full` word by word: each line its next words
- * whole, a line ended by an ellipsis (UIKit's truncating tail) its last
- * word whole or its start, and no line a word cut short with no ellipsis;
- * case aside, as Vision now and then capitalises a short word.
+ * Whether `lines` show `full` as UIKit's truncating tail does: its text in
+ * order from its start, whole or ended by one ellipsis on the last line. A
+ * line ends between words, or inside a word that has the line to itself (one
+ * wider than the tile, carried on by the next line). Case aside, as Vision
+ * now and then capitalises a short word.
  */
 const shownWhole = (lines: ReadonlyArray<string>, full: string) => {
-  const words = full.split(/\s+/);
+  const ellipsis = /(…|\.\.\.)$/;
+  const words = full.toLowerCase().split(/\s+/);
+  const text = words.join('');
+  const ends = new Set(words.map((_, k) => words.slice(0, k + 1).join('').length));
   let at = 0;
-  for (const line of lines) {
-    const cut = /(…|\.\.\.)$/.test(line);
-    const seen = line
-      .replace(/(…|\.\.\.)$/, '')
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
-    for (const [k, word] of seen.entries()) {
-      const due = (words[at] ?? '').toLowerCase();
-      const whole = due === word.toLowerCase();
-      const start = cut && k === seen.length - 1 && due.startsWith(word.toLowerCase());
-      if (!whole && !start) return false;
-      at += 1;
-    }
-    if (!cut && line.trim() === '') return false;
+  for (const [k, line] of lines.entries()) {
+    const last = k === lines.length - 1;
+    if (ellipsis.test(line) && !last) return false;
+    const seen = line.replace(ellipsis, '').trim().toLowerCase().split(/\s+/);
+    const read = seen.join('');
+    if (read === '' || !text.startsWith(read, at)) return false;
+    at += read.length;
+    if (!last && !ends.has(at) && seen.length > 1) return false;
   }
-  return at > 0 && (at === words.length || /(…|\.\.\.)$/.test(lines.at(-1) ?? ''));
+  return at === text.length || (at > 0 && ellipsis.test(lines.at(-1) ?? ''));
 };
 
 /** A tile's text in a screenshot, cut above its strip (`tilePadding` 12 and `stripHeight` 4 points from its foot), so Vision reads its name and count alone: the strip's marks under a count read as part of it. */
@@ -1162,7 +1159,7 @@ async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
     });
   }
   report(
-    "lists: All at once's tiles grow with the text size, each name in two lines at most and each count in one, whole or ended by an ellipsis, never cut mid-letter",
+    "lists: All at once's tiles grow with the text size, each name in two lines at most and each count in one, whole or ended by one ellipsis as UIKit ends them, never cut mid-letter",
     tile.height > 2 * 94 && reads.length >= 2 && reads.every((r) => r.ok),
     `tile=${Math.round(tile.width)}x${Math.round(tile.height)} read=${reads.map((r) => `${(r.ok && 'ok') || 'CUT'} ${r.text}`).join(' | ')}`,
   );

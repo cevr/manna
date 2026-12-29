@@ -1,4 +1,4 @@
-/* The Margin Book: one typeface, one column, and a margin where hard words, verses and questions stand beside their line. */
+/* The Margin Book: one column in the face the reader chose, headings in Literata, and a margin where hard words, verses and questions stand beside their line. */
 @font-face {
   font-family: Literata;
   src: url(fonts/literata-roman.woff2) format('woff2');
@@ -12,7 +12,36 @@
   font-style: italic;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url(fonts/atkinson-next-roman.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url(fonts/atkinson-next-italic.woff2) format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url(fonts/open-sans-roman.woff2) format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url(fonts/open-sans-italic.woff2) format('woff2');
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
+  --head: Literata, Georgia, serif;
+  --face: 'Atkinson Hyperlegible Next', Literata, sans-serif;
+  --lead: 1.6;
   --bg: #fbfcfb;
   --ink: #1f2622;
   --soft: #58635c;
@@ -29,8 +58,17 @@
   --t-s: 0.9375rem;
   --t-b: 1.1875rem;
   --t-l: 1.4375rem;
-  --t-h: 1.625rem;
+  --t-h: 2rem;
   --t-d: clamp(2.25rem, 1.6rem + 2.7vw, 3.5rem);
+}
+[data-face='literata'] {
+  --face: var(--head);
+  --lead: 1.65;
+}
+[data-face='open-sans'] {
+  --face: 'Open Sans', Literata, sans-serif;
+  --t-b: 1.125rem;
+  --lead: 1.65;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -62,10 +100,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    400 var(--t-b)/1.65 Literata,
-    Georgia,
-    serif;
+  font: 400 var(--t-b) / var(--lead) var(--face);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
@@ -124,12 +159,38 @@ button {
   gap: 1.5rem;
 }
 .top .name {
+  font-family: var(--head);
   font-weight: 600;
+}
+.face span {
+  position: absolute;
+  left: -99rem;
+}
+.face select {
+  appearance: none;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--soft) 50%) right 1.1rem center / 0.35rem 0.35rem,
+    linear-gradient(-45deg, transparent 50%, var(--soft) 50%) right 0.75rem center / 0.35rem 0.35rem,
+    var(--bg);
+  background-repeat: no-repeat;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1.75rem 0.3rem 0.75rem;
+  cursor: pointer;
+}
+.face select:hover {
+  border-color: var(--green);
 }
 h1,
 h2,
 h3 {
-  font-weight: 560;
+  font-family: var(--head);
+  font-weight: 620;
   line-height: 1.2;
   text-wrap: balance;
   margin: 0;
@@ -141,10 +202,17 @@ h1 {
 }
 h2 {
   font-size: var(--t-h);
-  margin: 3.5rem 0 0.9rem;
+  letter-spacing: -0.01em;
+  margin: 4rem 0 1rem;
 }
-h3 {
-  font-size: 1.1875rem;
+/* An aid to study or a list about the page: small, in the reading face, and never taken for a section of the text. */
+.label {
+  font: 700 1rem/1.4 var(--face);
+  letter-spacing: 0;
+  color: var(--green);
+}
+h2.label {
+  margin: 4rem 0 0.75rem;
 }
 p {
   margin: 0 0 1.15rem;
@@ -204,7 +272,7 @@ p {
 .under {
   max-width: var(--col);
 }
-section > h2 {
+section > h2:not(.label) {
   margin-top: 5rem;
 }
 .stage {
@@ -214,7 +282,8 @@ section > h2 {
   padding: 1.25rem 0 1rem;
 }
 .num {
-  font-size: var(--t-h);
+  font-family: var(--head);
+  font-size: 1.625rem;
   line-height: 1.3;
   color: var(--green);
   margin: 0.45rem 0 0;
@@ -313,6 +382,95 @@ section > h2 {
 .contents a {
   display: inline-block;
   padding: 0.2rem 0;
+}
+.years {
+  --names: 10rem;
+  --dates: 16rem;
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.years ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.years .label {
+  margin: 1.25rem 0 0.25rem;
+}
+.years li a {
+  display: grid;
+  grid-template-columns: var(--names) var(--dates) 1fr;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.y-n {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+.y-d {
+  color: var(--soft);
+  font-size: var(--t-s);
+}
+.track {
+  position: relative;
+  display: block;
+  height: 1.5rem;
+}
+.track i {
+  position: absolute;
+  inset-block: -0.65rem;
+  border-left: 1px solid var(--rule);
+}
+.track b {
+  position: absolute;
+  inset-block: 0.3rem;
+  min-width: 3px;
+  background: var(--green);
+  border-radius: 1px;
+}
+.years ul ~ ul .track b {
+  background: var(--lit);
+  border: 1px solid var(--green);
+}
+.years li a:hover .track b {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.axis {
+  margin: 0 0 0 calc(var(--names) + var(--dates));
+  color: var(--soft);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.axis span {
+  position: absolute;
+  translate: -50%;
+}
+.axis span:first-child {
+  translate: 0;
+}
+.axis span:last-child {
+  translate: -100%;
+}
+@media (max-width: 47.99rem) {
+  .axis {
+    margin: 0;
+  }
+  .years li a {
+    display: block;
+    padding: 0.55rem 0;
+  }
+  .y-n {
+    margin-right: 0.5rem;
+  }
+  .track i {
+    inset-block: 0;
+  }
 }
 .index {
   display: grid;
@@ -476,6 +634,32 @@ section > h2 {
   outline: 2px solid var(--green);
   outline-offset: 3px;
   border-radius: 2px;
+}
+.mk {
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0;
+  color: var(--green);
+  padding-left: 0.12em;
+  user-select: none;
+}
+.gloss .mk,
+.opened .mk {
+  padding: 0 0.3em 0 0;
+}
+/* The letter alone is what is pressed: room for a finger about it, the line no taller. */
+.lettered {
+  position: relative;
+  text-decoration: none;
+}
+.lettered::after {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.5rem;
+}
+.lettered[aria-expanded='true'] .mk {
+  text-decoration: underline;
 }
 .fn,
 .fn .ref {
@@ -690,8 +874,6 @@ thead th {
 }
 .say h2 {
   margin: 0 0 0.5rem;
-  font-size: 1.1875rem;
-  color: var(--green);
 }
 .say p {
   font-size: var(--t-l);
@@ -704,21 +886,22 @@ thead th {
 .look li {
   padding: 0.25rem 0 0.25rem 0.35rem;
 }
-.end h2 {
-  margin-top: 4rem;
-}
 .deep {
   border-top: 1px solid var(--rule);
 }
+.deep summary,
+div.deep {
+  padding: 0.9rem 0;
+}
 .deep summary {
   cursor: pointer;
-  padding: 0.9rem 0;
   list-style: none;
 }
 .deep summary::-webkit-details-marker {
   display: none;
 }
-.deep summary > span {
+.deep summary > span,
+div.deep > span {
   display: block;
   line-height: 1.45;
 }
@@ -744,6 +927,22 @@ thead th {
 .old footer {
   color: var(--soft);
   font-size: var(--t-s);
+}
+.on {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.9rem;
+  padding: 0.3rem 1.1rem;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  color: var(--green);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.on:hover {
+  background: var(--lit);
 }
 .links {
   list-style: none;
@@ -815,6 +1014,16 @@ thead th {
   color: var(--soft);
   z-index: 1;
   font-variant-numeric: lining-nums tabular-nums;
+}
+.text p[id] {
+  scroll-margin-top: 1.5rem;
+}
+/* The paragraph a link brought the reader to. */
+.text p[id]:focus {
+  outline: 0;
+  box-shadow:
+    -0.9rem 0 0 var(--bg),
+    -1.05rem 0 0 var(--green);
 }
 .study p[id] {
   scroll-margin-top: 5rem;
@@ -891,6 +1100,10 @@ thead th {
   :root {
     --t-b: 1.125rem;
     --t-l: 1.25rem;
+    --t-h: 1.625rem;
+  }
+  [data-face='open-sans'] {
+    --t-b: 1.0625rem;
   }
   .stage {
     grid-template-columns: 3.1rem 1fr;
@@ -905,6 +1118,10 @@ thead th {
   }
   .top {
     padding: 0.75rem 0;
+  }
+  .top nav {
+    order: 1;
+    width: 100%;
   }
   .near div {
     grid-template-columns: 1fr;

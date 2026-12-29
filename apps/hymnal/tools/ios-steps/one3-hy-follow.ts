@@ -112,7 +112,7 @@ type Kit = ReturnType<typeof kitOf>;
 const has = (label: string, type?: string) => (ns: Node[]) =>
   ns.some((n) => n.label === label && (type === undefined || n.type === type));
 
-/** Which of the lines named `words` are told selected now: named `<words>, selected` (One 3.23.0 hands iOS no selected trait from a host view, `follow/current.ios.ts`). */
+/** Which of the lines named `words` are told selected now: named `<words>, selected` (One 3.26.4 hands iOS no selected trait from a host view, `follow/current.ios.ts`). */
 const selectedOf = (ns: Node[], words: ReadonlyArray<string>) =>
   words.map((w) => ns.some((n) => n.label === `${w}, selected`));
 /** The lines on the screen told selected. */

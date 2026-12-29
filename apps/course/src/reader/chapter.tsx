@@ -249,7 +249,7 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
       </For>
       <Show when={isAsked}>
         <section class="end">
-          <h2>Your marks</h2>
+          <h2 class="label">Your marks</h2>
           <p>
             <Show when={done() > 0} fallback="You have not marked an answer yet.">
               You have answered {done()} of {ids.length}. You had {tally().right} of them.
