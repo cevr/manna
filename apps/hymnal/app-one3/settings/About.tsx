@@ -66,7 +66,7 @@ function GemmaTerms() {
         onClick={() => setOpen((was) => !was)}
         className="settings-terms-button"
       >
-        {GEMMA_NOTICE.termsButton}
+        <span>{GEMMA_NOTICE.termsButton}</span>
         <PressArea look="fade" />
       </button>
       {open && (
