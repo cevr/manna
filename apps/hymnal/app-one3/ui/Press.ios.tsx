@@ -36,12 +36,9 @@ const LOOKS = {
  * area's. It is hidden from VoiceOver, so the control reads as it does
  * bare. From the finger's landing until the press ends or the scroll takes
  * the touch the control shows its pressed `look`, as `:active` draws it on
- * the web (One's iOS host draws no `:active`). `onDown` hears the finger
- * land.
+ * the web (One's iOS host draws no `:active`).
  */
-export function PressArea({ onDown, look = 'soft', children, style }: PressAreaProps) {
-  const down = useRef(onDown);
-  down.current = onDown;
+export function PressArea({ look = 'soft', children, style }: PressAreaProps) {
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const area = useRef<HTMLElement | null>(null);
   const was = useRef('');
@@ -57,7 +54,6 @@ export function PressArea({ onDown, look = 'soft', children, style }: PressAreaP
             was.current =
               (look !== 'none' && shown?.style.getPropertyValue(LOOKS[look].property)) || '';
             if (look !== 'none') shown?.style.setProperty(LOOKS[look].property, LOOKS[look].value);
-            down.current?.();
           },
           onEnd: (_event, success) => {
             if (success) control()?.click();

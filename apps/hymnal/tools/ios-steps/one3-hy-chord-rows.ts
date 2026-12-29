@@ -642,13 +642,14 @@ async function chordHold(k: Kit) {
   if (sheet) await k.press(sheet.rect, 0.5, 0.5);
 }
 
-/** Each boxed line's rows of words: the first row's chord row over it, the spacing between rows, the least room between two boxes in a row. */
+/** Each boxed line's rows of words, its chords' buttons (a finger's target, wider than the row) left out: the first row's chord row over it, the spacing between rows, the least room between two boxes in a row. */
 const rowsOf = (ns: Node[]) =>
   ns
     .filter((n) => n.identifier === 'line')
     .flatMap((line) => {
       const kids = ns.filter(
-        (n) => n.parentIndex === line.index && (n.label ?? '') !== '' && n.rect,
+        (n) =>
+          n.parentIndex === line.index && n.type !== 'Button' && (n.label ?? '') !== '' && n.rect,
       );
       const ys = [...new Set(kids.map((n) => Math.round(n.rect?.y ?? 0)))].toSorted(
         (a, b) => a - b,
