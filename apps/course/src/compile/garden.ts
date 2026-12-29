@@ -36,6 +36,7 @@ import {
   versesOf,
 } from './library.ts';
 import { annotated, lettered } from './letters.ts';
+import { answered } from './look-back.ts';
 import { joined, set, targetsOf, withoutMarks, wordsOf } from './links.ts';
 import type { Content } from './site.ts';
 import { decodeJson, type Line, linesOf, refuse, sectionsOf } from './source.ts';
@@ -360,27 +361,30 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       const painted = `${GARDEN}${picture.file}`;
       if (!content.has(painted))
         return yield* refuse({ file, line: 1 }, `there is no picture "${picture.file}"`);
-      const blocks = yield* Effect.forEach(text, (block) => {
-        if (block._tag !== 'Picture') return Effect.succeed(block);
-        const drawn = drawings.find((each) => each.file === block.address);
-        if (drawn !== undefined)
-          return Effect.succeed<Block>({
-            _tag: 'GreatImage',
-            caption: block.caption,
-            labels: drawn.labels.map(({ part, at, text: label, name = '', refs = '' }) => ({
-              part,
-              at,
-              text: label,
-              name,
-              refs: typed(refs),
-            })),
-          });
-        const own = `lessons/${number}/${block.address}`;
-        if (!content.has(own))
-          return refuse({ file: chapter, line: 1 }, `there is no picture "${block.address}"`);
-        const stem = `read-${number}-${block.address.slice(0, block.address.lastIndexOf('.'))}`;
-        return Effect.succeed<Block>({ ...block, address: served(stem, own) });
-      }).pipe(Effect.map((all) => all.map(citing)));
+      const blocks = yield* Effect.forEach(
+        yield* answered(content, `lessons/${number}`, text),
+        (block) => {
+          if (block._tag !== 'Picture') return Effect.succeed(block);
+          const drawn = drawings.find((each) => each.file === block.address);
+          if (drawn !== undefined)
+            return Effect.succeed<Block>({
+              _tag: 'GreatImage',
+              caption: block.caption,
+              labels: drawn.labels.map(({ part, at, text: label, name = '', refs = '' }) => ({
+                part,
+                at,
+                text: label,
+                name,
+                refs: typed(refs),
+              })),
+            });
+          const own = `lessons/${number}/${block.address}`;
+          if (!content.has(own))
+            return refuse({ file: chapter, line: 1 }, `there is no picture "${block.address}"`);
+          const stem = `read-${number}-${block.address.slice(0, block.address.lastIndexOf('.'))}`;
+          return Effect.succeed<Block>({ ...block, address: served(stem, own) });
+        },
+      ).pipe(Effect.map((all) => all.map(citing)));
       return {
         n,
         lead: wordsOf(lead.runs),

@@ -307,6 +307,30 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
     });
   });
 
+  test('shows the answer to each Look back question on request, and the verse it comes from', async () => {
+    await visit(look, PAGES.lesson, async (page) => {
+      const asked = page.locator('.look > li');
+      expect(await asked.count()).toBe(3);
+      expect(await page.getByText('God did:').count()).toBe(0);
+      const show = page.getByRole('button', { name: 'Show the answer' });
+      expect(await show.count()).toBe(3);
+      await show.first().click();
+      const answer = page.getByRole('group', { name: 'The answer' });
+      await answer.getByText('God did:').waitFor();
+      expect(await show.first().getAttribute('aria-expanded')).toBe('true');
+      expect(
+        await asked.evaluateAll((all) => all.map((each) => getComputedStyle(each).display)),
+      ).toEqual(['list-item', 'list-item', 'list-item']);
+      await answer.getByRole('button', { name: 'Daniel 2:37, 38' }).click();
+      await page.locator('.opened .o-v').waitFor();
+      await show.nth(2).click();
+      await page.getByText('History shows that Rome conquered Greece').waitFor();
+      const left = await viewOf(page);
+      await page.reload({ waitUntil: 'networkidle' });
+      expect(await viewOf(page)).toEqual(left);
+    });
+  });
+
   test('opens a verse and a note beside the line, and goes back to the link on Escape', async () => {
     await visit(look, PAGES.lesson, async (page) => {
       const verse = page.locator('.text button.ref').first();

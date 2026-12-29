@@ -19,3 +19,9 @@ export const fileName = {
   book: (book: BookId) => `book-${book}`,
   note: (id: string) => `note-${id}`,
 } as const;
+
+/** The heading a written lesson's own questions stand under, by its name on the page. */
+export const LOOK_BACK_ID = 'look-back';
+
+/** Where the answers to those questions are kept, in the lesson's folder. */
+export const lookBackFile = (folder: string) => `${folder}/look-back.md`;

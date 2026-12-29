@@ -501,3 +501,47 @@ describe('the first chapter of The Cross and Its Shadow', () => {
     ).toMatch(/cis-key\.jsonl:1: the answer to q1a is not in CIS 15\.1/);
   });
 });
+
+describe('Look back', () => {
+  const file = 'lessons/033/look-back.md';
+  const items = lessons.flatMap(({ n, text }) =>
+    text.flatMap((block) =>
+      [block]
+        .flatMap((each) => (each._tag === 'LookBack' && each.items) || [])
+        .map((item) => ({ n, ...item })),
+    ),
+  );
+
+  test('has an answer to every question of every written lesson, each with a place that opens', () => {
+    const asked = [...content].flatMap(([name, text]) => {
+      if (!/^lessons\/.+\/chapter\.md$/.test(name)) return [];
+      return text.split('## Look back')[1]?.match(/^\d+\. /gm) ?? [];
+    });
+    expect(asked.length).toBe(3);
+    expect(items.length).toBe(asked.length);
+    const dead = items.filter(({ n, answer }) => {
+      const verses = lessons.find((each) => each.n === n)?.opens.verses ?? {};
+      const places = targetsOf(answer);
+      return (
+        places.length === 0 ||
+        places.some(({ kind, id }) => kind === 'verse' && !Object.hasOwn(verses, id))
+      );
+    });
+    expect(dead).toEqual([]);
+  });
+
+  test('is refused with a question unanswered, an answer to none, or one that names no place', () => {
+    expect(refusalOf(file, (text) => text.replace(/^3\. .+\n/m, ''))).toBe(
+      `content/${file}:1: Look back question 3 has no answer`,
+    );
+    expect(refusalOf(file, (text) => `${text}4. Rome.\n`)).toBe(
+      `content/${file}:11: this answers no question of its place`,
+    );
+    expect(refusalOf(file, (text) => text.replace(/^1\. .+$/m, '1. God did.'))).toBe(
+      `content/${file}:8: the answer names no place`,
+    );
+    expect(refusalOf(file, (text) => text.replace('verse:luke-2-1|', 'verse:luke-2-9|'))).toBe(
+      `content/${file}:10: a link leads to verse "luke-2-9", and there is none`,
+    );
+  });
+});

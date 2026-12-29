@@ -327,6 +327,10 @@ export const Block = Schema.Union([
     rows: Schema.Array(Schema.Array(Schema.Array(Run))),
   }),
   Schema.TaggedStruct('Numbered', { items: Schema.Array(Schema.Array(Run)) }),
+  /** A lesson's own questions, each with its answer and the place that gives it. */
+  Schema.TaggedStruct('LookBack', {
+    items: Schema.Array(Schema.Struct({ asks: Schema.Array(Run), answer: Schema.Array(Run) })),
+  }),
   Schema.TaggedStruct('Named', {
     rows: Schema.Array(Schema.Struct({ name: Schema.String, runs: Schema.Array(Run) })),
   }),

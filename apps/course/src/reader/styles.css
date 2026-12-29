@@ -545,6 +545,9 @@ section > h2:not(.label) {
 .text :has(> .opened, > span > .opened):not(td) {
   display: flow-root;
 }
+.text li:has(> .opened, > span > .opened) {
+  display: list-item;
+}
 .text span:has(> .opened):not(.line) {
   display: inline;
 }
@@ -882,6 +885,10 @@ thead th {
 }
 .look {
   padding-left: 1.5rem;
+}
+.reveal {
+  font-size: 1rem;
+  color: var(--soft);
 }
 .look li {
   padding: 0.25rem 0 0.25rem 0.35rem;

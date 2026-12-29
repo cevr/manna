@@ -134,6 +134,7 @@ export const blocksOf = (
 export const passagesOf = (block: Block): ReadonlyArray<ReadonlyArray<Run>> => {
   if (block._tag === 'Table') return block.rows.flat();
   if (block._tag === 'Numbered') return block.items;
+  if (block._tag === 'LookBack') return block.items.flatMap(({ asks, answer }) => [asks, answer]);
   if (block._tag === 'Named') return block.rows.map((row) => row.runs);
   if (block._tag === 'GreatImage') return block.labels.map((label) => label.refs);
   if (block._tag === 'Heading') return [];

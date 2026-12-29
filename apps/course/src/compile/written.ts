@@ -1,7 +1,7 @@
 /* oxlint-disable effect/noNullish -- a reader of text: `RegExp.exec` answers null and a lookup undefined where nothing matches, and each is turned to a refusal or a default on the spot. */
 import { Effect } from 'effect';
 
-import { fileName } from '../content/names.ts';
+import { fileName, lookBackFile } from '../content/names.ts';
 import type { WrittenFile } from '../content/schema.ts';
 import type { Course } from './course.ts';
 import { html, plain } from './markdown.ts';
@@ -104,7 +104,9 @@ const lessonOf = Effect.fn('course.writtenLesson')(function* (
     return yield* refuse({ file: folder, line: 1 }, 'the course has no lesson of this number');
   const own = [...content.keys()].filter((file) => file.startsWith(`${folder}/`));
   const files = Object.values(FORMS).map((each) => `${folder}/${each.file}`);
-  const stray = own.find((file) => !PICTURE.test(file) && !files.includes(file));
+  const stray = own.find(
+    (file) => !PICTURE.test(file) && ![...files, lookBackFile(folder)].includes(file),
+  );
   if (stray !== undefined)
     return yield* refuse({ file: stray, line: 1 }, "this is none of a written lesson's files");
   const pictures = own
