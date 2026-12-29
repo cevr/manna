@@ -132,9 +132,9 @@ The learner begins with no understanding of prophecy and learns the whole of it 
 | **0** | none | Nothing is assumed: not where Daniel is, not what B.C. means | Listen and read |
 | **10** | 1-30 | The story of the great war between Christ and Satan; how a picture-word and a prophetic day work; Israel's road from Eden to Babylon | Find a verse; use five rules; count from B.C. to A.D.; tell twelve stories in order; explain a "type" |
 | **25** | 31-56 | Four kingdoms, a divided fifth stage, the little horn, 1260 years, a judgment in heaven | Draw the image and the beasts side by side, with names; show from history who the horn is |
-| **50** | 57-103 | The 2300 years, the date and meaning of the cross, the whole sanctuary, what began in 1844 | Do the whole sum on a blank time line; walk someone through the sanctuary; explain the judgment without fear |
+| **50** | 57-103 | The 2300 years, the date and meaning of the cross, the whole sanctuary, what began in 1844 | Do the whole sum on a blank time line; take someone through the sanctuary room by room and say what each thing in it means; explain the judgment without fear |
 | **75** | 104-154 | Churches, seals, trumpets, the beasts, the United States, the three angels, the plagues, the thousand years | Open any chapter of Revelation from 1 to 20 and say where it stands in time; give the last message from memory |
-| **100** | 155-191 | Daniel 10 to 12, the signs, the sealing, the last events in order, the new earth | Walk the whole line from Babylon to home; say what is fulfilled and what is not; make a Bible reading and teach it |
+| **100** | 155-191 | Daniel 10 to 12, the signs, the sealing, the last events in order, the new earth | Tell the whole story in order, from Babylon to the new earth; say what is fulfilled and what is not; make a Bible reading and teach it |
 
 100 does not mean that nothing is left to learn. It means he can open any chapter of Daniel or Revelation, say what it means, show why from the Bible and history, say where good men differed, and teach it to another.
 

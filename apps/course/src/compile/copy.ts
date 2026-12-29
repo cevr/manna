@@ -6,7 +6,7 @@
 import { Effect, Option } from 'effect';
 
 import { glossOf, withoutMarks } from './links.ts';
-import { type Line, linesOf, refuse } from './source.ts';
+import { cellsOf, type Line, linesOf, refuse } from './source.ts';
 
 /** A mark of machine-written prose: its name, and what of a sentence is one. */
 interface Tell {
@@ -53,6 +53,7 @@ const TELLS: ReadonlyArray<Tell> = [
         `\\b${THING}${BETWEEN} (?:must|will|can|does|did)${BETWEEN} (?:not )?(?:${ANNOUNCE})\\b`,
         `\\b${THING}${BETWEEN} (?:has|had)${BETWEEN} ${ANNOUNCED}\\b`,
         `\\b${THINGS}${BETWEEN} (?:${ANNOUNCE})\\b`,
+        `\\b(?:does|did|do) (?:the |this |our )?(?:${THING}|${THINGS}|(?:\\d )?[A-Z]\\w+ \\d+:[\\d, -]*\\d) (?:${ANNOUNCE})\\b`,
       ].join('|'),
       'i',
     ),
@@ -65,34 +66,45 @@ const TELLS: ReadonlyArray<Tell> = [
   { name: 'a dash in the middle of a sentence', finds: /[\p{L}\d]—[\p{L}\d]/u },
 ];
 
-/** The lines of the plan that stand on a reader's page. */
-const PLANNED = /^(?:### Part |#### |- \*\*(?:After it the learner can|History|Types):\*\*)/;
+/** The lines of the plan that stand on a reader's page, and the rows of its tables. */
+const PLANNED =
+  /^(?:\||### Part |#### |- \*\*(?:After it the learner can|Scripture|Sources|History|Types):\*\*)/;
 
 /**
  * All that the law reads, and the one place that says so: the files of the content by their paths, and the
- * folders of `src/` whose pages have the site's own words. The study guides in `content/guides` are not read.
+ * site's own files that have words of ours. The study guides in `content/guides` are not read.
  */
 export const REACH = {
   content: {
     lessons: /^lessons\/.+\/(?!sources\.md)[^/]+\.md$/,
     garden: /^garden\/.+\.(?:md|jsonl?)$/,
     plan: /^course\.md$/,
+    questions: /^cis-questions\/cis-key\.jsonl$/,
   },
-  site: ['reader', 'parts'],
+  site: ['index.html', 'src/reader', 'src/parts', 'src/compile/garden.ts'],
 } as const;
 
 /** Whether the law reads a file of the content. */
 export const isRead = (file: string) =>
   Object.values(REACH.content).some((files) => files.test(file));
 
-/** Our own words in a record kept as JSON: what a picture shows, and a row of types. The rest of it is quoted. */
-const KEPT = /"(?:alt|caption|type|antitype)": ?"((?:[^"\\]|\\.)*)"/g;
+/** What stands before the words of a picture's label in its record: how far down the picture it is. */
+const LABELLED = /("at": [\d.]+,\s*)"text"/g;
 
-/** The lines of a file that stand on a page. */
+/** Our own words in a record kept as JSON: what a picture shows and its labels, a row of types, a question. The rest of it is quoted. */
+const KEPT = /"(?:alt|caption|label|where|type|antitype|question)": ?"((?:[^"\\]|\\.)*)"/g;
+
+/** A row of a table cut into its cells, or a line that is none. */
+const inCells = (line: Line): ReadonlyArray<Line> => {
+  if (!line.text.startsWith('|')) return [line];
+  return cellsOf(withoutMarks(line.text)).map((text) => ({ ...line, text }));
+};
+
+/** The lines of a file that stand on a page, a table's by its cells. */
 const linesRead = (file: string, text: string): ReadonlyArray<Line> => {
-  const lines = linesOf(file, text);
-  if (file === 'course.md') return lines.filter((line) => PLANNED.test(line.text));
-  if (file.endsWith('.md')) return lines;
+  const lines = linesOf(file, text.replace(LABELLED, '$1"label"'));
+  if (file === 'course.md') return lines.filter((line) => PLANNED.test(line.text)).flatMap(inCells);
+  if (file.endsWith('.md')) return lines.flatMap(inCells);
   return lines.flatMap((line) =>
     [...line.text.matchAll(KEPT)].map(([, words = '']) => ({ ...line, text: words })),
   );
@@ -101,7 +113,7 @@ const linesRead = (file: string, text: string): ReadonlyArray<Line> => {
 /** A line in our own words alone: no verse set apart, no words between quotation marks, no mark of a link. */
 const ownWords = (text: string) => {
   if (text.startsWith('>')) return '';
-  return withoutMarks(text).replace(/"[^"]*"|“[^”]*”/g, '""');
+  return withoutMarks(text.replace(/^\^ /, '')).replace(/"[^"]*"|“[^”]*”/g, '""');
 };
 
 /** A paragraph that opens by turning from the one before it. */
@@ -139,9 +151,41 @@ export const tellsIn = (lines: ReadonlyArray<Line>) => [
 export const pagesRead = (content: ReadonlyMap<string, string>) =>
   [...content].filter(([file]) => isRead(file)).map(([file, text]) => linesRead(file, text));
 
+/** The words a page's source sets between its tags, and those it holds as a string. */
+const SET =
+  /(?<=[>}])[^<>{}=;]*[a-z] [a-z][^<>{}=;]*(?=[<{])|(?<=[\s=([{,:?])(["'`])(?=[^"'`]*[a-z] [a-z])[^"'`]*\1/g;
+
+/** The words of ours in each of the site's own files, each with the line it opens on. */
+export const siteRead = (sources: ReadonlyMap<string, string>): ReadonlyArray<Line> =>
+  [...sources].flatMap(([file, source]) => {
+    const code = source.replace(/\/\*.*?\*\//gs, (note) => note.replace(/[^\n]/g, ''));
+    return [...code.matchAll(SET)].map(({ 0: words, 1: quote = '', index }) => {
+      const before = code.slice(0, index) + (/^\s*/.exec(words)?.[0] ?? '');
+      return {
+        file,
+        line: before.split('\n').length,
+        text: words
+          .slice(quote.length, words.length - quote.length)
+          .replace(/\s+/g, ' ')
+          .trim(),
+      };
+    });
+  });
+
+/** Refuses each mark of machine-written prose, at its place. */
+const refuseTells = (tells: ReturnType<typeof tellsIn>) =>
+  Effect.forEach(tells, ({ line, name, words }) => refuse(line, `${name}: ${words}`), {
+    discard: true,
+  });
+
 /** Refuses content whose own sentences carry a mark of machine-written prose. */
 export const plainCopy = Effect.fn('copy.plain')(function* (content: ReadonlyMap<string, string>) {
-  yield* Effect.forEach(pagesRead(content).flatMap(tellsIn), ({ line, name, words }) =>
-    refuse(line, `${name}: ${words}`),
-  );
+  yield* refuseTells(pagesRead(content).flatMap(tellsIn));
+});
+
+/** Refuses the site's own files when their words carry one. */
+export const plainSite = Effect.fn('copy.plainSite')(function* (
+  sources: ReadonlyMap<string, string>,
+) {
+  yield* refuseTells(siteRead(sources).flatMap((line) => tellsIn([line])));
 });

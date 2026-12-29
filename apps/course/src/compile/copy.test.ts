@@ -1,20 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 import { Effect } from 'effect';
 
-import { isRead, pagesRead, plainCopy, REACH, tellsIn } from './copy.ts';
+import { isRead, pagesRead, plainCopy, plainSite, REACH, siteRead, tellsIn } from './copy.ts';
 import { readContent, readPages } from './read-content.ts';
 import { linesOf } from './source.ts';
 
 const content = readContent(() => false);
 const pages = pagesRead(content);
 
-const shown = [...readPages(REACH.site)].flatMap(([file, source]) =>
-  [...source.matchAll(/(?<=[>}])[^<>{}=;]*[a-z] [a-z][^<>{}=;]*(?=[<{])/g)].map(([words]) => ({
-    file,
-    line: 1,
-    text: words.replace(/\s+/g, ' ').trim(),
-  })),
-);
+const site = readPages(REACH.site);
+const shown = siteRead(site);
 
 const found = (text: string) => tellsIn(linesOf('a.md', text)).map(({ name }) => name);
 
@@ -26,14 +21,20 @@ const ONLY = '"not only X, but Y"';
 const DASH = 'a dash in the middle of a sentence';
 const TURNS = 'a third paragraph running that opens with So, Yet or But';
 
+const saidOf = (law: ReturnType<typeof plainCopy>) =>
+  Effect.runSync(
+    law.pipe(Effect.match({ onFailure: (problem) => problem.message, onSuccess: () => '' })),
+  );
+
 describe('the copy', () => {
-  test('is read in the lessons, the garden, the plan and the site, and nowhere else', () => {
+  test('is read in the lessons, the garden, the plan, the questions and the site, and nowhere else', () => {
     const places = [...content.keys()]
       .filter(isRead)
       .map((file) => file.replace(/^(garden|lessons)\/[^/]+\.md$/, '$1/*.md'))
       .map((file) => file.replace(/^((?:garden|lessons)\/[^/]+)\/.+$/, '$1/'))
       .map((file) => file.replace(/^lessons\/\d+\/$/, 'lessons/<number>/'));
     expect([...new Set(places)].toSorted()).toEqual([
+      'cis-questions/cis-key.jsonl',
       'course.md',
       'garden/*.md',
       'garden/lessons/',
@@ -43,8 +44,10 @@ describe('the copy', () => {
       'lessons/<number>/',
     ]);
     expect([
-      ...new Set([...readPages(REACH.site).keys()].map((file) => file.split('/')[0])),
-    ]).toEqual(['reader', 'parts']);
+      ...new Set(
+        [...site.keys()].map((file) => file.replace(/^(\.\.\/src\/(?:reader|parts))\/.+$/, '$1/')),
+      ),
+    ]).toEqual(['../index.html', '../src/reader/', '../src/parts/', '../src/compile/garden.ts']);
   });
 
   test('of every page a learner or his teacher reads has none of the marks of machine-written prose', () => {
@@ -59,20 +62,52 @@ describe('the copy', () => {
     expect(shown.flatMap((line) => tellsIn([line]))).toEqual([]);
   });
 
-  test('is refused with its file, its line and the mark', () => {
-    const NOTE = 'garden/notes/babylon.md';
-    const text = content.get(NOTE) ?? '';
+  test.each([
+    ['garden/notes/babylon.md', '**The Bible names it.** After the flood.', LABEL],
+    ['garden/notes/babylon.md', '^ Shinar: a place with a rich history', WORD],
+    ['garden/notes/babylon.md', '| Gold | Not just a king, but a kingdom |', ONLY],
+    [
+      'course.md',
+      '| **25** | 31-56 | Four kingdoms | Name not just the horn but the judgment |',
+      ONLY,
+    ],
+    ['course.md', '| Babylon | **History shows it.** |', LABEL],
+    ['course.md', '- **Sources:** SDP 50, a pivotal chapter', WORD],
+    ['garden/lessons/033.json', '"at": 11.2, "text": "A vibrant head of gold"', WORD],
+    ['cis-questions/cis-key.jsonl', '{"question": "What does Psalm 56:8 show?"}', THING],
+  ])('of %s is refused at its line for "%s"', (file, planted, name) => {
+    const text = content.get(file) ?? '';
     const line = String(text.split('\n').length + 1);
-    const added = new Map([
-      ...content,
-      [NOTE, `${text}\n**The Bible names it.** After the flood.`],
-    ]);
-    const said = Effect.runSync(
-      plainCopy(added).pipe(
-        Effect.match({ onFailure: (problem) => problem.message, onSuccess: () => '' }),
-      ),
+    const said = saidOf(plainCopy(new Map([...content, [file, `${text}\n${planted}`]])));
+    expect(said).toStartWith(`content/${file}:${line}: ${name}: `);
+  });
+
+  test.each([
+    [
+      '../index.html',
+      'Learn Bible prophecy',
+      'Not just a course but a vibrant journey',
+      'index.html:10',
+    ],
+    ['../index.html', '>Prophecy and History', '>A deep dive into prophecy', 'index.html:7'],
+    [
+      '../src/reader/row.tsx',
+      '`The printed note, ',
+      '`This note explains the word, ',
+      'src/reader/row.tsx:147',
+    ],
+    [
+      '../src/compile/garden.ts',
+      'Take it after this lesson.',
+      'This lesson paves the way.',
+      'src/compile/garden.ts:572',
+    ],
+  ])('of %s is refused at its line where "%s" is "%s"', (file, words, planted, place) => {
+    const source = site.get(file) ?? '';
+    expect(source).toContain(words);
+    expect(saidOf(plainSite(new Map([[file, source.replace(words, planted)]])))).toStartWith(
+      `${place}: `,
     );
-    expect(said).toBe(`content/${NOTE}:${line}: ${LABEL}: **The Bible names it.**`);
   });
 });
 
@@ -88,6 +123,7 @@ describe('a mark', () => {
     [THING, 'History shows it, and [[verse:luke-2-1|Luke 2:1]] agrees.'],
     [THING, 'Lesson 38 tells the whole story.'],
     [THING, 'Which verses name them?'],
+    [THING, 'What does Matthew 12:36, 37 show to be recorded?'],
     [THING, 'This course counts the kingdom from 606 B.C.'],
     [THING, 'The chapter says only "worth less".'],
     [WORD, 'The statue stands as a picture of history.'],

@@ -114,7 +114,7 @@ Ellen White says what is in the cup: "This cup of intoxication which she present
 
 ^ Intoxication: being drunk
 
-Haskell says why such a cup is hard to refuse: it holds "a mixture of truth and error". {Stephen Haskell, SSP 257.1}
+Such a cup is hard to refuse, Haskell says, because it holds "a mixture of truth and error". {Stephen Haskell, SSP 257.1}
 
 **The fall.** Isaiah cried of the old city, "Babylon is fallen, is fallen" ([[verse:isaiah-21-9|Isaiah 21:9]]). The second angel cries the same words ([[verse:revelation-14-8|Revelation 14:8]]). But after this fall God's people are still inside, and are called out ([[verse:revelation-18-2-4|Revelation 18:2-4]]). So Smith says, "The fall is therefore a moral fall". {Uriah Smith, DAR 607.2}
 
@@ -162,8 +162,6 @@ Ellen White says the churches fell in part then, and the rest is still to come: 
 
 ^ Progressive: going on step by step
 
-We do not settle these questions here.
-
 ## Type and antitype
 
 A type is something God gave first to point to something later, and the later thing is its antitype. Paul said of Israel in the desert, "all these things happened unto them for ensamples: and they are written for our admonition" ([[verse:1-corinthians-10-11|1 Corinthians 10:11]]).
@@ -175,9 +173,9 @@ Haskell says that what was written of the old city and its end "is to be fulfill
 
 ## Where it is taught
 
-**Babylon of old.** The tower and its name are in [[lesson:15|Lesson 15]]. The captives are in [[lesson:28|Lesson 28]] and [[lesson:29|Lesson 29]]. The head of gold is in [[lesson:33|Lesson 33]], and the golden city in [[lesson:35|Lesson 35]]. The night it fell is in [[lesson:38|Lesson 38]]. Babylon is a lion from the sea in [[lesson:44|Lesson 44]].
+**Babylon of old.** We read of the tower and its name in [[lesson:15|Lesson 15]], and of the captives in [[lesson:28|Lesson 28]] and [[lesson:29|Lesson 29]]. We come to the head of gold in [[lesson:33|Lesson 33]] and to the golden city in [[lesson:35|Lesson 35]]. We read of the night it fell in [[lesson:38|Lesson 38]], and of the lion from the sea in [[lesson:44|Lesson 44]].
 
-**Babylon of Revelation.** The second angel is in [[lesson:140|Lesson 140]], and the river Euphrates in [[lesson:146|Lesson 146]]. The woman and the beast are in [[lesson:148|Lesson 148]] and [[lesson:149|Lesson 149]]. The call to come out is in [[lesson:150|Lesson 150]].
+**Babylon of Revelation.** We read of the second angel in [[lesson:140|Lesson 140]], and of the river Euphrates in [[lesson:146|Lesson 146]]. We come to the woman and the beast in [[lesson:148|Lesson 148]] and [[lesson:149|Lesson 149]], and to the call to come out in [[lesson:150|Lesson 150]].
 
 ## Neighbours
 
