@@ -5,8 +5,9 @@ holds every view's address, and an effect-machine the life of each file a page f
 
 - **The reader's site** (`index.html`, `src/reader/`): the front page with the path of 191 lessons,
   the books and the index; a lesson, or its plan where it is not written; the nine old books, each
-  with its contents and every chapter of it, the first of The Cross and Its Shadow with questions
-  beside the lines that answer them; a note. Each lists everything that links to it.
+  with its contents and every chapter of it; the study of a chapter whose questions all have their
+  passages in it, which covers a passage and asks (`src/compile/asks.ts`: The Cross and Its Shadow and
+  Daniel); a note. Each page but a study lists everything that links to it.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
   follows the work, its ladder, lessons in all their forms, study guides, decisions, research and
   visuals. One link in the reader's foot leads there.
@@ -57,7 +58,9 @@ repeats both; the page takes only its "What changed" lines from there, and a rec
 another choice or other words than the answer is refused.
 
 **A written lesson** is `chapter.md`, `guide.md`, `key.md`, `outline-study.md`, `deck.md` and
-`sources.md`, each headed with its lesson and form, and the pictures they name. The compile refuses
+`sources.md`, each headed with its lesson and form, and the pictures they name; `look-back.md` beside them
+answers the chapter's Look back questions, each with the place it comes from, and is refused where one
+has no answer. The compile refuses
 one with a file missing, a file that is none of these, a picture named and not there or there and
 not named, or a number the course has no lesson for. The slides are supplementary, so it also
 refuses a chapter, guide, key or outline study that refers to them. A `slide-*.png` is a painted
@@ -136,10 +139,11 @@ same corpus gives the same bytes. `src/content/record.ts` is their schema:
 - Prefaces, introductions, appendices and indexes are not chapters, and are not here.
 - The build reads every record and refuses, by file and line, one that does not decode, a chapter
   missing or out of its place, a reference said twice or out of order, and a link to a verse that is
-  not here. The unit tests read the index and four chapters; `library.slow.test.ts` reads them all.
+  not here. The unit tests read the index and six chapters; `library.slow.test.ts` reads them all.
 
-The reader marks his own answers. The marks are kept in his browser, one entry of `localStorage` a
-chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it is read.
+The reader marks his own answers in a chapter's study. The marks are his tally, kept in his browser,
+one entry of `localStorage` a chapter (`src/reader/marks.ts`); a mark whose question is gone is
+dropped as it is read.
 
 Back, Forward and a reload bring the reader to where he stood, with the parts he opened open:
 `src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`, and is the one
