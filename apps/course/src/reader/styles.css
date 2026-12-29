@@ -1015,12 +1015,30 @@ div.deep > span {
   top: 0;
   background: var(--bg);
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--rule);
   margin-bottom: 1.75rem;
   font-size: var(--t-s);
   color: var(--soft);
   z-index: 1;
   font-variant-numeric: lining-nums tabular-nums;
+}
+.tally p {
+  margin: 0 0 0.5rem;
+}
+.meter {
+  display: flex;
+  height: 0.375rem;
+  border-radius: 2px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.meter i {
+  flex-basis: 0;
+}
+.m-found {
+  background: var(--green);
+}
+.m-yet {
+  background: var(--fill4);
 }
 .text p[id] {
   scroll-margin-top: 1.5rem;
@@ -1035,39 +1053,57 @@ div.deep > span {
 .study p[id] {
   scroll-margin-top: 5rem;
 }
-.study .row {
-  margin-bottom: 0.35rem;
-}
 .lit {
   background: var(--lit);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   padding: 0.12em 0;
 }
-.ask {
-  border-top: 1px solid var(--rule);
-  padding: 0.75rem 0 0.25rem;
+/* A passage of the study: its words, and under them the card that covers them and asks. */
+.passage {
+  margin-bottom: 2.75rem;
 }
-.ask p {
-  margin: 0 0 0.45rem;
+.covered .words {
+  display: none;
 }
-.a-n,
-.a-lead,
-.a-m {
-  font-size: var(--t-s);
-  color: var(--soft);
+.card p {
+  margin: 0 0 0.6rem;
+}
+.covered .card,
+.uncovered .card {
+  background: var(--bg);
+  border-block: 1px solid var(--rule);
+  padding: 1rem 0;
+}
+.covered .card {
+  border-top: 0.375rem solid var(--green);
+  padding-block: 1.5rem;
+}
+/* A window too low to hold the passage beside the card lets the card go by. */
+@media (min-height: 36rem) {
+  .uncovered .card {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+}
+.card .main {
+  min-width: 6.5rem;
+}
+/* Said to those who hear the page: others see the same words marked. */
+.heard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.invite h2 {
+  margin-top: 4rem;
 }
 .a-q {
   font-size: 1.125rem;
   line-height: 1.45;
-}
-.a-a {
-  line-height: 1.5;
-}
-@media (min-width: 64rem) {
-  .study .a-a {
-    font-size: 1rem;
-  }
 }
 .bar {
   display: flex;
@@ -1087,15 +1123,6 @@ div.deep > span {
 }
 .main:hover {
   background: var(--lit);
-}
-@media (max-width: 63.99rem) {
-  .study .margin {
-    margin: 0 0 2.25rem;
-  }
-  .ask {
-    border-block: 1px solid var(--rule);
-    padding: 1rem 0;
-  }
 }
 .foot {
   border-top: 1px solid var(--rule);

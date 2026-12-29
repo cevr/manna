@@ -112,13 +112,12 @@ const isBlock = <K extends Block['_tag']>(
   tag: K,
 ): block is Extract<Block, { readonly _tag: K }> => block._tag === tag;
 
-/** One block of a text. `beside` stands in its margin, and `lit` names the answer whose words are lit. */
+/** One block of a text. `lit` names the answer whose words are lit. */
 export const Piece = (props: {
   readonly block: Block;
   readonly opens: Opens;
   readonly lead?: boolean;
   readonly lit?: string;
-  readonly beside?: JSX.Element;
 }) => {
   const as = <K extends Block['_tag']>(tag: K) => {
     const { block } = props;
@@ -136,14 +135,7 @@ export const Piece = (props: {
         </Match>
         <Match when={as('Words')}>
           {(block) => (
-            <Row
-              beside={
-                <>
-                  <Gloss gloss={block().gloss} />
-                  {props.beside}
-                </>
-              }
-            >
+            <Row beside={<Gloss gloss={block().gloss} />}>
               <p
                 id={block().id === '' ? undefined : block().id}
                 class={{ lead: props.lead === true, poem: block().poem === true }}
@@ -179,7 +171,7 @@ export const Piece = (props: {
         </Match>
         <Match when={as('Table')}>
           {(block) => (
-            <Row beside={props.beside}>
+            <Row>
               <div class="tablewrap" id={block().id === '' ? undefined : block().id}>
                 <table>
                   <Show when={block().head.length > 0}>

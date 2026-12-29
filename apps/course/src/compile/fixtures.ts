@@ -1,15 +1,20 @@
 import { Effect, Schema } from 'effect';
 
-import { recordFile } from '../content/record.ts';
+import { RecordBlock, recordFile } from '../content/record.ts';
+import type { ReadChapter } from '../content/schema.ts';
+import { passagesOf, slugOf } from './blocks.ts';
 import { readContent } from './read-content.ts';
-import { compileSite } from './site.ts';
+import { type Content, compileSite } from './site.ts';
+import { decodeJsonl } from './source.ts';
 
-/** The chapters of the old books the unit tests read: the one with questions, and those whose titles name a note. */
+/** The chapters of the old books the unit tests read: some with questions that have their places, one whose questions have none, and those whose titles name a note. */
 export const CHAPTERS = [
   { book: 'cis', n: 1 },
   { book: 'pk', n: 37 },
   { book: 'pk', n: 39 },
   { book: 'sdp', n: 5 },
+  { book: 'sdp', n: 3 },
+  { book: 'ssp', n: 16 },
 ] as const;
 const chapterFiles = CHAPTERS.map(({ book, n }) => recordFile.chapter(book, n));
 
@@ -37,3 +42,54 @@ export const jsonOf = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 export const recordOf = Schema.decodeSync(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
 );
+
+const cellsOf = (record: Exclude<RecordBlock, { readonly _tag: 'Heading' }>) => {
+  if (record._tag === 'Table') return record.rows.flat();
+  return [record.runs];
+};
+
+/**
+ * The Study law on one chapter: what of its study breaks it. Every question has a passage, whose
+ * blocks are the chapter's own and follow one another; every answer's words are there, as the
+ * chapter's record is stored in `from`, and are marked in the text.
+ */
+export const studyFaults = (from: Content, { book, n, text, passages }: ReadChapter) => {
+  const file = recordFile.chapter(book.id, n);
+  const [, ...lines] = (from.get(file) ?? '').split('\n');
+  const stored = new Map(
+    Effect.runSync(decodeJsonl(file, lines.join('\n'), RecordBlock)).flatMap(({ record }) => {
+      if (record._tag === 'Heading') return [];
+      const cells = cellsOf(record);
+      return [
+        [slugOf(record.ref), cells.map((runs) => runs.map((run) => run.text).join('')).join('\n')],
+      ] as const;
+    }),
+  );
+  const ids = text.map((block) => ('ref' in block && 'id' in block && block.id) || '');
+  const lettersOf = (words: string) => words.replace(/[^\p{L}\d]/gu, '');
+  const litBy = (id: string) =>
+    lettersOf(
+      text
+        .flatMap((block) => passagesOf(block).flat())
+        .filter((run) => run.answers?.includes(id) === true)
+        .map((run) => `${run.before ?? ''}${run.text}${run.after ?? ''}`)
+        .join(''),
+    );
+  return passages.flatMap(({ blocks, asks }) => {
+    const first = ids.indexOf(blocks[0] ?? '-');
+    const isWhole =
+      first >= 0 && blocks.every((id, at) => stored.has(id) && ids[first + at] === id);
+    const says = blocks.map((id) => stored.get(id) ?? '');
+    return [
+      ...[`no passage at ${blocks.join(', ')}`].filter(() => !isWhole || asks.length === 0),
+      ...asks.flatMap(({ id, words }) =>
+        words
+          .filter(
+            (each) =>
+              !says.some((said) => said.includes(each)) || !litBy(id).includes(lettersOf(each)),
+          )
+          .map((each) => `${book.id} ${String(n)} ${id}: ${each}`),
+      ),
+    ];
+  });
+};

@@ -1,14 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { Effect, Option } from 'effect';
 
-import { RecordBlock, recordFile } from '../content/record.ts';
-import type { Block, Run, SiteFile, Target, Tie } from '../content/schema.ts';
+import { recordFile } from '../content/record.ts';
+import type { Block, SiteFile, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { CHAPTERS, content, textOf } from './fixtures.ts';
+import { CHAPTERS, content, studyFaults, textOf } from './fixtures.ts';
 import { compileGarden } from './garden.ts';
 import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
-import { decodeJsonl } from './source.ts';
 import { placeOf } from './years.ts';
 
 const FIRST = recordFile.chapter('cis', 1);
@@ -21,7 +20,6 @@ const notes = ofTag('Note');
 const lessons = ofTag('ReadLesson');
 const chapters = ofTag('ReadChapter');
 const books = ofTag('Book');
-const [chapter] = chapters;
 
 /** What the site compiles to with one record's words changed: what it refuses with, or its files. */
 const compiledWith = (file: string, change: (text: string) => string) =>
@@ -455,42 +453,43 @@ describe('a lesson', () => {
   });
 });
 
-describe('the first chapter of The Cross and Its Shadow', () => {
-  /** The words of the record as it is stored, a line for each block and for each row of a table. */
-  const printed = Effect.runSync(
-    decodeJsonl(FIRST, textOf(FIRST).slice(textOf(FIRST).indexOf('\n') + 1), RecordBlock),
-  )
-    .flatMap(({ record }) => {
-      const wordsIn = (runs: ReadonlyArray<Run>) => runs.map((run) => run.text).join('');
-      if (record._tag === 'Heading') return [record.text];
-      if (record._tag === 'Words') return [wordsIn(record.runs)];
-      return record.rows.map((row) => row.map(wordsIn).join(' | '));
-    })
-    .join('\n');
+describe('the study of a chapter', () => {
+  const studied = (book: string, n: number) =>
+    chapters.find((each) => each.book.id === book && each.n === n);
+  const asksIn = (book: string, n: number) =>
+    (studied(book, n)?.passages ?? []).flatMap(({ asks }) => asks);
 
-  test('asks its 76 questions, the words of every answer in the text as it is stored', () => {
-    expect(chapter?.asks.length).toBe(76);
-    const words = (chapter?.asks ?? []).flatMap((ask) => ask.words.map((each) => ({ ask, each })));
-    const strange = words.filter(({ each }) => {
-      if (printed.includes(each)) return false;
-      return !printed.replace(/ \| /g, '\n').includes(each);
-    });
-    expect(strange.map(({ ask }) => ask.id)).toEqual([]);
+  test('asks every question over a passage that holds the words of its answer, as it is stored', () => {
+    expect(chapters.flatMap((each) => studyFaults(content, each))).toEqual([]);
+    expect(asksIn('cis', 1).length).toBe(76);
+    expect(asksIn('cis', 1).filter(({ words }) => words.length === 0)).toEqual([]);
   });
 
-  test('marks each answer’s words where they stand, beside the block that holds them', () => {
-    for (const ask of chapter?.asks ?? []) {
-      const holding = (chapter?.text ?? []).filter((block) =>
-        runsOf([block]).some((run) => run.answers?.includes(ask.id) === true),
-      );
-      expect(holding.map((block) => 'id' in block && block.id)).toEqual([ask.block]);
-      const lit = runsOf(holding)
-        .filter((run) => run.answers?.includes(ask.id) === true)
-        .map((run) => `${run.before ?? ''}${run.text}${run.after ?? ''}`)
-        .join('');
-      const letters = (text: string) => text.replace(/[^a-z0-9]/gi, '');
-      for (const words of ask.words) expect(letters(lit)).toContain(letters(words));
-    }
+  test('asks Haskell’s own questions over the paragraphs they name, with no words marked where no key gives them', () => {
+    expect(asksIn('sdp', 5).length).toBe(20);
+    expect(asksIn('sdp', 5).flatMap(({ words }) => words)).toEqual([]);
+    const both = studied('sdp', 3)?.passages.find(({ blocks }) => blocks.includes('sdp-40-6'));
+    expect(both?.blocks).toEqual(['sdp-40-5', 'sdp-40-6']);
+  });
+
+  test('leaves out the questions on words our copy of the book lacks', () => {
+    const left = Array.from({ length: 34 }, (_, at) => `h${String(at + 1)}`).filter(
+      (id) => !asksIn('sdp', 3).some((ask) => ask.id === id),
+    );
+    expect(left).toEqual(['h23', 'h24', 'h25', 'h26', 'h27', 'h28']);
+  });
+
+  test('is offered by no chapter without questions, or whose questions have no passage in it', () => {
+    expect(studied('pk', 37)?.passages).toEqual([]);
+    expect(textOf('ssp-questions/questions.jsonl')).toContain('{"chapter":"XVI",');
+    expect(studied('ssp', 16)?.text.length).toBeGreaterThan(0);
+    expect(studied('ssp', 16)?.passages).toEqual([]);
+  });
+
+  test('says of a question that goes on with "it" what that is', () => {
+    const asked = asksIn('cis', 1).find(({ id }) => id === 't3a');
+    expect(asked?.question).toBe('What did John call it? Give the text.');
+    expect(asked?.lead).toBe('What did Solomon call the heavenly sanctuary? Give the text.');
   });
 
   test('is refused when its text no longer holds an answer', () => {

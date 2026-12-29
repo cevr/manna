@@ -20,7 +20,7 @@ import {
   type Tie,
   Verse,
 } from '../content/schema.ts';
-import { tieAsks } from './asks.ts';
+import { asksOf, studyOf } from './asks.ts';
 import { blocksOf, passagesOf, recordOf, slugOf, typed } from './blocks.ts';
 import { BOOKS } from './books.ts';
 import { readCourse } from './course.ts';
@@ -169,9 +169,6 @@ const readable = (html: string) =>
 
 const authorOf = (id: BookId) => BOOKS.find((book) => book.id === id);
 const titleIn = (id: BookId) => authorOf(id)?.title ?? '';
-
-/** The chapter whose questions stand beside its text, and the key they are read from. */
-const ASKS = { book: 'cis', n: 1, file: 'cis-questions/cis-key.jsonl' } as const;
 
 /** The lines of each lesson in the plan, with their links, by the lesson's number. */
 const plansOf = (text: string) => {
@@ -491,7 +488,6 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
   const every = BOOKS.flatMap(({ id }) =>
     library.book(id).chapters.map(({ n }): Cited => ({ book: id, n })),
   );
-  const asked = yield* read(ASKS.file);
   const chapters = yield* Effect.forEach(only ?? every, (cited) =>
     Effect.gen(function* () {
       const {
@@ -500,8 +496,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
         verses: cites,
       } = yield* chapterOf(content, library, verseOf, cited);
       const { book, n } = cited;
-      const key = [asked].filter(() => book === ASKS.book && n === ASKS.n).join('');
-      const { asks, text: tied } = yield* tieAsks(key, n, printed);
+      const { passages, text: tied } = yield* studyOf(yield* asksOf(content, cited), printed);
       const text = lettered(tied);
       const self = targetOf(cited);
       const near = (at: number) => Option.map(library.chapter(book, at), refOf);
@@ -516,7 +511,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
         before: near(n - 1),
         after: near(n + 1),
         text,
-        asks,
+        passages,
         opens: { verses: cites, notes: {} },
       } as const;
     }),

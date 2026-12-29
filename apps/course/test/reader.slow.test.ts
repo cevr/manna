@@ -23,6 +23,7 @@ const PAGES = {
   note: '/notes/babylon',
   books: '/#books',
   contents: '/books/cis',
+  study: '/books/cis/1/study',
 } as const;
 /** A chapter of each of the nine books: pages many screens long, pictured only where they open. */
 const CHAPTERS = {
@@ -232,6 +233,12 @@ const thereAndBack = async (page: Page, link: Locator, to: string) => {
 
 const tallyOf = (page: Page) => page.locator('.tally').textContent();
 
+/** Whether an element, or the first line of it, stands whole in the window. */
+const isInWindow = (element: Element) => {
+  const [line] = element.getClientRects();
+  return [line].some((each) => each && each.top >= 0 && each.bottom <= window.innerHeight);
+};
+
 describe.each([
   { width: 390, colorScheme: 'light' },
   { width: 390, colorScheme: 'dark' },
@@ -284,26 +291,87 @@ describe.each([
 });
 
 describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (look) => {
-  test('marks his own answers, and finds the marks again', async () => {
-    await visit(look, PAGES.chapter, async (page) => {
-      expect(await tallyOf(page)).toBe(`${String(ANSWERS)} questions in this chapter`);
-      const card = page.locator('.ask').first();
-      const asked = await card.locator('.a-q').textContent();
-      await card.getByRole('button', { name: 'Show the answer' }).click();
-      await card.locator('.a-a').waitFor();
-      await page.locator('.lit').first().waitFor();
-      const isYes = () => document.activeElement?.textContent?.trim() === 'Yes';
-      expect(await page.evaluate(isYes)).toBe(true);
-      await card.getByRole('button', { name: 'Yes' }).click();
-      const marked = `1 right, 0 to look at again, ${String(ANSWERS - 1)} still to answer`;
-      await page.getByText(marked).waitFor();
-      expect(await page.locator('.lit').count()).toBe(0);
-      expect(await card.locator('.a-q').textContent()).not.toBe(asked);
-      await page.reload({ waitUntil: 'networkidle' });
-      await page.getByText(marked).waitFor();
-      await page.getByRole('button', { name: 'Clear my marks' }).click();
-      await page.getByText(`${String(ANSWERS)} questions in this chapter`).waitFor();
-      expect(await card.locator('.a-q').textContent()).toBe(asked);
+  test.each([
+    ['CIS', PAGES.chapter, ANSWERS, true],
+    ['SDP', '/books/sdp/5', 20, false],
+  ] as const)(
+    'covers a passage of %s, uncovers it, and keeps what he says of his answer',
+    async (_, chapter, questions, isMarked) => {
+      await visit(look, chapter, async (page) => {
+        await page.getByText(`There are ${String(questions)} questions.`).waitFor();
+        await page.getByRole('link', { name: 'Study this chapter' }).click();
+        const passage = page.locator('.passage').first();
+        const words = passage.locator('.words');
+        await words.waitFor();
+        expect(new URL(page.url()).pathname).toBe(`${chapter}/study`);
+        expect(await tallyOf(page)).toBe(`${String(questions)} questions`);
+        const isOn = (name: string) =>
+          passage
+            .getByRole('button', { name })
+            .evaluate((button) => button === document.activeElement);
+
+        await passage.getByRole('button', { name: 'Cover it and answer' }).click();
+        await words.waitFor({ state: 'hidden' });
+        const asked = await passage.locator('.a-q').textContent();
+        expect(await isOn('Uncover')).toBe(true);
+        expect(await passage.locator('.card').evaluate(isInWindow)).toBe(true);
+
+        await passage.getByRole('button', { name: 'Uncover' }).click();
+        await words.waitFor();
+        expect(await isOn('Yes')).toBe(true);
+        expect(await passage.locator('.a-q').textContent()).toBe(asked);
+        expect(await passage.locator('.a-q').evaluate(isInWindow)).toBe(true);
+        expect((await page.locator('.lit').count()) > 0).toBe(isMarked);
+        const answer = page.locator('.lit').first();
+        if (isMarked) expect(await answer.evaluate(isInWindow)).toBe(true);
+
+        await passage.getByRole('button', { name: 'Not yet' }).click();
+        const notYet = `0 found, 1 not yet, ${String(questions - 1)} to go`;
+        await page.locator('.tally').getByText(notYet).waitFor();
+        expect(await page.locator('.lit').count()).toBe(0);
+
+        const next = page.locator('.passage').nth(1);
+        await next.getByRole('button', { name: 'Cover it and answer' }).click();
+        await next.getByRole('button', { name: 'Uncover' }).click();
+        await next.getByRole('button', { name: 'Yes' }).click();
+        const marked = `1 found, 1 not yet, ${String(questions - 2)} to go`;
+        await page.locator('.tally').getByText(marked).waitFor();
+        await page.reload({ waitUntil: 'networkidle' });
+        await page.locator('.tally').getByText(marked).waitFor();
+
+        await page.getByRole('link', { name: 'Back to the chapter' }).click();
+        await page.getByText(`So far you have found 1 of ${String(questions)} answers.`).waitFor();
+        await page.getByRole('link', { name: 'Go on with the study' }).click();
+        await page.getByRole('button', { name: 'Clear my tally' }).click();
+        await page
+          .locator('.tally')
+          .getByText(`${String(questions)} questions`)
+          .waitFor();
+      });
+    },
+  );
+
+  test('goes on through the questions of a passage, and opens it after the last', async () => {
+    await visit(look, PAGES.study, async (page) => {
+      const passage = page.locator('.passage').nth(2);
+      const cover = passage.getByRole('button', { name: 'Cover it and answer' });
+      await cover.click();
+      await [1, 2, 3].reduce(async (before, at) => {
+        await before;
+        await passage.getByText(`Question ${String(at)} of 3`).waitFor();
+        await passage.getByRole('button', { name: 'Uncover' }).click();
+        await passage.getByRole('button', { name: 'Yes' }).click();
+      }, Promise.resolve());
+      await passage.getByText('3 of 3 found').waitFor();
+      expect(await passage.locator('.words').isVisible()).toBe(true);
+      expect(await cover.evaluate((button) => button === document.activeElement)).toBe(true);
+    });
+  });
+
+  test('offers no study of a chapter whose questions have no passage', async () => {
+    await visit(look, CHAPTERS['chapter of SSP'], async (page) => {
+      expect(await page.locator('.text button.ref').count()).toBeGreaterThan(0);
+      expect(await page.locator('a[href$="/study"]').count()).toBe(0);
     });
   });
 
@@ -853,30 +921,39 @@ describe.each([
   );
 
   test.each([
-    ['after them', [0, 1, 'answer']],
-    ['before them', ['answer', 0, 1]],
-    ['before the last, which is closed', [0, 'answer', 1, 1]],
-  ] as const)('stands an answer shown %s and the boxes where they stood', async (_, presses) => {
-    await visit(look, PAGES.chapter, async (page) => {
+    ['covered after them', [0, 1, 'cover']],
+    ['covered before them', ['cover', 0, 1]],
+    ['uncovered after them', [0, 1, 'cover', 'uncover']],
+    ['uncovered before them', ['cover', 'uncover', 0, 1]],
+    ['uncovered before the last, which is closed', [0, 'cover', 'uncover', 1, 1]],
+  ] as const)('stands a passage %s and the boxes where they stood', async (_, presses) => {
+    await visit(look, PAGES.study, async (page) => {
+      const passage = page.locator('.passage').first();
+      const verses = await page
+        .locator('.passage ~ .passage .words > .row button.ref')
+        .elementHandles();
       await presses.reduce(async (before, each) => {
         await before;
-        if (each === 'answer')
-          await page.getByRole('button', { name: 'Show the answer' }).first().click();
-        else await page.locator('.text > .row button.ref:not(.opened *)').nth(each).click();
+        if (each === 'cover')
+          await passage.getByRole('button', { name: 'Cover it and answer' }).click();
+        else if (each === 'uncover') await passage.getByRole('button', { name: 'Uncover' }).click();
+        else await verses[each]?.click();
         await atRest(page);
       }, Promise.resolve());
-      const answer = page.locator('.ask .a-a');
       const seen = async () => ({
         ...(await viewOf(page)),
-        answers: await answer.allTextContents(),
-        heights: await answer.evaluateAll((all) =>
-          all.map((each) => Math.round(each.getBoundingClientRect().top)),
-        ),
+        asked: await page.locator('.a-q').allTextContents(),
+        isRead: await passage.locator('.words').isVisible(),
+        card: await passage
+          .locator('.card')
+          .evaluate((card) => Math.round(card.getBoundingClientRect().top)),
       });
       const left = await seen();
-      expect(left.answers.length).toBe(1);
+      expect(left.asked.length).toBe(1);
       expect(left.boxes.length).toBeGreaterThan(0);
-      await step(page, 'last');
+      await follow(page, page.getByRole('link', { name: 'Back to the chapter' }));
+      await page.waitForURL((url) => url.pathname === PAGES.chapter);
+      await page.waitForLoadState('networkidle');
       await page.goBack();
       expect(await seen()).toEqual(left);
       await page.reload({ waitUntil: 'networkidle' });

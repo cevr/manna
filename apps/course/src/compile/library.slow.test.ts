@@ -7,9 +7,11 @@ import { BOOKS } from './books.ts';
 import { compileGarden } from './garden.ts';
 import { letterOf } from './letters.ts';
 import { targetsOf } from './links.ts';
+import { studyFaults } from './fixtures.ts';
 import { readContent } from './read-content.ts';
 
-const site = Effect.runSync(compileGarden(readContent()));
+const content = readContent();
+const site = Effect.runSync(compileGarden(content));
 const chapters = [...site.files.values()].filter(
   (file): file is Extract<SiteFile, { readonly _tag: 'ReadChapter' }> =>
     file._tag === 'ReadChapter',
@@ -50,6 +52,23 @@ describe('every chapter of the nine books', () => {
       });
     });
     expect(wrong).toEqual([]);
+  });
+
+  test('is studied over passages that hold every answer, in the two books whose questions have their places', () => {
+    expect(chapters.flatMap((chapter) => studyFaults(content, chapter))).toEqual([]);
+    const asked = Map.groupBy(
+      chapters.filter(({ passages }) => passages.length > 0),
+      ({ book }) => book.id,
+    );
+    const counts = [...asked].map(([book, own]) => [
+      book,
+      own.length,
+      own.flatMap(({ passages }) => passages.flatMap(({ asks }) => asks)).length,
+    ]);
+    expect(counts).toEqual([
+      ['sdp', 18, 634],
+      ['cis', 50, 2833],
+    ]);
   });
 
   test('has references said once in its whole book', () => {

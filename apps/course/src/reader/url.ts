@@ -1,4 +1,4 @@
-/** The reader's addresses: the front page and where it opens, a lesson, a book, a chapter of it, a note. */
+/** The reader's addresses: the front page and where it opens, a lesson, a book, a chapter of it and its study, a note. */
 import { Codec, Field, Place } from '@manna/url-state';
 import { Option, Schema } from 'effect';
 
@@ -27,6 +27,10 @@ export const places = {
       at: Field.key(Codec.Text, { default: '', history: 'push' }),
     }),
   }),
+  study: Place.make({
+    path: '/books/:book/:chapter/study',
+    params: { book: BookId, chapter: Whole },
+  }),
   note: Place.make({ path: '/notes/:note', params: { note: Codec.Segment } }),
 } as const;
 
@@ -37,6 +41,8 @@ export const to = {
   book: (book: BookId) => Place.href(places.book, { path: { book }, query: {}, hash: {} }),
   chapter: (book: BookId, chapter: number, at = '') =>
     Place.href(places.chapter, { path: { book, chapter }, query: {}, hash: { at } }),
+  study: (book: BookId, chapter: number) =>
+    Place.href(places.study, { path: { book, chapter }, query: {}, hash: {} }),
   note: (note: string) => Place.href(places.note, { path: { note }, query: {}, hash: {} }),
 } as const;
 
@@ -66,6 +72,7 @@ export type Route =
       readonly chapter: number;
       readonly at: string;
     }
+  | { readonly _tag: 'Study'; readonly book: BookId; readonly chapter: number }
   | { readonly _tag: 'Note'; readonly note: string }
   | { readonly _tag: 'Nowhere' };
 
@@ -87,6 +94,12 @@ export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: st
       ({ path, hash }) => ({ _tag: 'Chapter', ...path, ...hash }),
     ),
     Option.map(
+      Option.filter(Place.decode(places.study, href), ({ path }) =>
+        isHere(path.book, path.chapter),
+      ),
+      ({ path }) => ({ _tag: 'Study', ...path }),
+    ),
+    Option.map(
       Option.filter(Place.decode(places.note, href), ({ path }) => front.notes.includes(path.note)),
       ({ path }) => ({ _tag: 'Note', ...path }),
     ),
@@ -106,6 +119,7 @@ export const pageOf = (route: Route): string => {
   if (route._tag === 'Lesson') return to.lesson(route.lesson);
   if (route._tag === 'Book') return to.book(route.book);
   if (route._tag === 'Chapter') return to.chapter(route.book, route.chapter);
+  if (route._tag === 'Study') return to.study(route.book, route.chapter);
   if (route._tag === 'Note') return to.note(route.note);
   return '';
 };
