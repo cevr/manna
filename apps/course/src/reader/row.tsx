@@ -39,8 +39,12 @@ interface Room {
 }
 const Room = createContext<Option.Option<Room>>(Option.none());
 
-/** How many boxes were opened so far, which gives each its turn. */
 let turns = 0;
+/** The turn of what is opened now: how many things were opened before it, and it. */
+export const nextTurn = () => {
+  turns += 1;
+  return String(turns);
+};
 
 /**
  * A link or a mark with what it opens. The box is written after the line that is pressed: on a
@@ -236,8 +240,7 @@ const Opened = (props: {
     show(props.from, box);
   });
   const opening = untrack(() => props.opening);
-  turns += 1;
-  const turn = String(turns);
+  const turn = nextTurn();
   const verse = () => (opening.kind === 'verse' ? opens.verses[opening.id] : undefined);
   const noteId = opening.kind === 'note' ? opening.id : '';
   const note = () => opens.notes[noteId];

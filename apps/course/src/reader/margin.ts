@@ -1,47 +1,36 @@
-/**
- * Where the things beside the text stand, and how far the page moves to show one that was opened.
- * Every number is in pixels.
- */
-import { Option } from 'effect';
-
-/** The least room between two things in the margin. */
+/** The least room between two things in the margin, in pixels as every number here. */
 const APART = 24;
 /** The room a line keeps from the top of the window, where a page may hold its tally. */
 const HEAD = 72;
 /** The room an opened box keeps from the foot of the window. */
 const FOOT = 16;
 
-/** A thing in the margin: how far down the page its line is, and how tall it is itself. */
+/** A thing in the margin: how far down the page its line is, how tall it is, and when it was opened. */
 export interface Beside {
   readonly level: number;
   readonly height: number;
-}
-
-/** The thing the reader has in hand, by its place in the list, and where it is to stand. */
-export interface Held {
-  readonly at: number;
-  readonly top: number;
+  /** The turn of what was opened last in it, against everything else opened; 0 where nothing was. */
+  readonly turn: number;
 }
 
 /**
- * The top of each thing of the margin, given in the order of their lines: level with its line, or
- * under the one before it where that is in the way. The one in hand stands where it is to stand,
- * and a thing that would run into it goes under it.
+ * The top of each thing of the margin, given in the order of their lines. The one opened last stands
+ * level with its line. Any other stands level with its own, or under the one before it where that is
+ * in the way, and goes under the one opened last if it would run into it. Nothing else is asked, so
+ * the same things opened in the same order stand the same, whatever was closed between.
  */
-export const placed = (
-  things: ReadonlyArray<Beside>,
-  held: Option.Option<Held>,
-): ReadonlyArray<number> => {
-  const { at: kept, top: from } = Option.getOrElse(held, () => ({ at: -1, top: 0 }));
-  const under = things
-    .slice(Math.max(kept, 0), kept + 1)
-    .reduce((end, { height }) => end + height + APART, from);
+export const placed = (things: ReadonlyArray<Beside>): ReadonlyArray<number> => {
+  const latest = Math.max(0, ...things.map(({ turn }) => turn));
+  const newest = things.findIndex(({ turn }) => turn > 0 && turn === latest);
+  const inHand = things.filter((_, at) => at === newest);
   let end = 0;
   return things.map(({ level, height }, at) => {
-    if (at === kept) return from;
+    if (at === newest) return level;
     const own = Math.max(level, end);
-    const isInTheWay = kept >= 0 && own < under && own + height + APART > from;
-    const top = Math.max(own, under * Number(isInTheWay));
+    const under = inHand
+      .filter((it) => own < it.level + it.height + APART && own + height + APART > it.level)
+      .map((it) => it.level + it.height + APART);
+    const top = Math.max(own, ...under);
     end = top + height + APART;
     return top;
   });

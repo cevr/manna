@@ -24,59 +24,72 @@ const topOf = (element: Element) => element.getClientRects()[0]?.top ?? 0;
 const lineOf = (thing: HTMLElement) =>
   topOf(document.querySelector(`[aria-controls="${thing.id}"]`) ?? thing.parentElement ?? thing);
 
-/** The thing the reader has in hand, and how far under its line it stands. */
-interface InHand {
-  readonly thing: HTMLElement;
-  readonly under: number;
+/** The turn of what was opened last in a thing, itself or a part of it. */
+const turnOf = (thing: HTMLElement) =>
+  Math.max(
+    0,
+    ...[thing, ...thing.querySelectorAll<HTMLElement>('[data-turn]')].map(({ dataset }) =>
+      Number(dataset['turn'] ?? 0),
+    ),
+  );
+
+/** Where a thing was set, and the level of its line then, each from the top of the article. */
+interface Stood {
+  readonly top: number;
+  readonly level: number;
 }
 
 /**
- * On a wide screen, sets each thing level with its line and never on top of another, the one in
- * hand staying where it is. It answers what is in hand: what has the focus, or what had it last.
+ * On a wide screen, sets each thing beside its line and never on top of another. Where that moves
+ * the one the reader is in, though its line has not moved, the page goes with it, so it stays where
+ * it was in the window.
  */
-const placeMargins = (article: HTMLElement, last: InHand | undefined): InHand | undefined => {
+const placeMargins = (article: HTMLElement, stood: WeakMap<HTMLElement, Stood>) => {
   if (!window.matchMedia(WIDE).matches) {
-    for (const thing of article.querySelectorAll<HTMLElement>('.margin, .opened'))
+    for (const thing of article.querySelectorAll<HTMLElement>('.margin, .opened')) {
       thing.style.top = '';
+      stood.delete(thing);
+    }
     article.style.minHeight = '';
-    return undefined;
+    return;
   }
   const from = topOf(article);
   const all = things(article)
-    .map((thing) => ({ thing, level: lineOf(thing) - from, height: thing.offsetHeight }))
+    .map((thing) => ({
+      thing,
+      level: lineOf(thing) - from,
+      height: thing.offsetHeight,
+      turn: turnOf(thing),
+    }))
     .toSorted((a, b) => a.level - b.level);
-  const focused = all.find(({ thing }) => thing.contains(document.activeElement));
-  const inHand =
-    focused === undefined || focused.thing === last?.thing
-      ? last
-      : { thing: focused.thing, under: topOf(focused.thing) - from - focused.level };
-  const at = all.findIndex(({ thing }) => thing === inHand?.thing);
-  const held = at < 0 ? undefined : { at, top: (all[at]?.level ?? 0) + (inHand?.under ?? 0) };
-  const tops = placed(all, Option.fromUndefinedOr(held));
+  const tops = placed(all);
   let end = 0;
-  all.forEach(({ thing, height }, each) => {
+  let moved = 0;
+  all.forEach(({ thing, height, level }, each) => {
     const top = tops[each] ?? 0;
     const within = topOf(thing.offsetParent ?? article) - from;
     thing.style.top = `${String(top - within)}px`;
     end = Math.max(end, top + height);
+    const was = stood.get(thing);
+    const isSameLine = was !== undefined && Math.abs(was.level - level) < 1;
+    if (isSameLine && thing.contains(document.activeElement)) moved = top - was.top;
+    stood.set(thing, { top, level });
   });
   article.style.minHeight = `${String(end)}px`;
-  return at < 0 ? undefined : inHand;
+  if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' });
 };
 
 /** A page's one column of text, with the margin beside it kept in order as anything opens or closes. */
 export const Article = (props: { readonly class?: string; readonly children: JSX.Element }) => {
   let article: HTMLElement | undefined;
-  let inHand: InHand | undefined;
+  const stood = new WeakMap<HTMLElement, Stood>();
   const place = () => {
-    if (article !== undefined) inHand = placeMargins(article, inHand);
+    if (article !== undefined) placeMargins(article, stood);
   };
   const observer = new ResizeObserver(place);
   onCleanup(() => observer.disconnect());
   const show: ShowOpened = (link, box) => {
     observer.observe(box);
-    const isNested = box.parentElement?.closest('.margin, .opened, .under-row');
-    if (!isNested) inHand = { thing: box, under: 0 };
     place();
     const by = moveToShow(
       { top: topOf(link) },

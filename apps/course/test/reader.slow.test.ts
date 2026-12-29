@@ -144,7 +144,7 @@ const held = (before: Standing, after: Standing) => ({
 });
 
 /**
- * What the reader sees: the boxes that are open and in what order, where the page stands, and the
+ * What the reader sees: the boxes that are open, in what order and at what height, where the page stands, and the
  * paragraph 200 pixels down the window, with where that begins.
  */
 const viewOf = async (page: Page) => {
@@ -159,6 +159,9 @@ const viewOf = async (page: Page) => {
         box.getAttribute('aria-label'),
         document.querySelector(`[aria-controls="${box.id}"]`)?.textContent,
       ]),
+      tops: [...document.querySelectorAll('.opened')].map((box) =>
+        Math.round(box.getBoundingClientRect().top),
+      ),
       top: Math.round(window.scrollY),
       line: lines[0]?.textContent?.slice(0, 60),
       at: Math.round(lines[0]?.getBoundingClientRect().top ?? -1),
@@ -192,6 +195,16 @@ const openSome = async (page: Page) => {
   const inside = page.locator('.opened button.ref');
   if ((await inside.count()) > 0) await inside.first().click();
   await atRest(page);
+};
+
+/** Presses links of the text by their numbers, one after another, however often. */
+const pressEach = async (page: Page, links: ReadonlyArray<number>) => {
+  const all = await page.locator('.text > .row button.ref:not(.opened *)').elementHandles();
+  await links.reduce(async (before, at) => {
+    await before;
+    await all[at]?.click();
+    await atRest(page);
+  }, Promise.resolve());
 };
 
 /** Follows `link`, comes back with the browser's own button, and holds the page to stand where it was left. */
@@ -312,6 +325,33 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
         .click();
       await page.getByRole('heading', { level: 1, name: 'Gold, silver, brass, iron' }).waitFor();
       expect(await page.title()).toBe('Gold, silver, brass, iron · Prophecy and History');
+    });
+  });
+
+  test('keeps a link inside an older box where it was pressed, and as it closes', async () => {
+    await visit(look, CHAPTERS['chapter of SDP'], async (page) => {
+      await page
+        .getByRole('button', { name: /^The printed note/ })
+        .first()
+        .click();
+      const inside = page.locator('.opened button.ref').first();
+      await pressEach(page, [1]);
+      await inside.evaluate((link) =>
+        link.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      );
+      await atRest(page);
+      const before = await standing(inside);
+      await inside.click();
+      await atRest(page);
+      expect(held(before, await standing(inside))).toEqual({
+        isLineSeen: true,
+        isBoxSeen: true,
+        isNeeded: true,
+      });
+      const { line } = await standing(inside);
+      await page.keyboard.press('Escape');
+      await atRest(page);
+      expect(Math.abs((await standing(inside)).line - line)).toBeLessThan(1.5);
     });
   });
 
@@ -594,6 +634,78 @@ describe.each([
       });
     },
   );
+
+  test.each([
+    ['/books/gc/18', 'the last is closed', [1, 4, 5, 5, 5, 7, 7]],
+    ['/books/cis/33', 'the last is closed', [1, 4, 5, 5, 5, 7, 7]],
+    ['/books/gc/18', 'a middle one is closed', [1, 4, 5, 4]],
+    ['/books/cis/33', 'a middle one is closed', [1, 4, 5, 4]],
+  ] as const)(
+    'stands the boxes of %s where they stood after %s, on Back and on a reload',
+    async (path, _, links) => {
+      await visit(look, path, async (page) => {
+        await pressEach(page, links);
+        const left = await viewOf(page);
+        expect(left.boxes.length).toBeGreaterThan(1);
+        await step(page, 'last');
+        await page.goBack();
+        expect(await viewOf(page)).toEqual(left);
+        await page.reload({ waitUntil: 'networkidle' });
+        expect(await viewOf(page)).toEqual(left);
+      });
+    },
+  );
+
+  test.each(['/books/gc/18', '/books/cis/33', '/books/dar/17', '/books/sdp/8'])(
+    'stands the boxes of %s where they stood after a return and a close, on Forward and Back',
+    async (path) => {
+      await visit(look, path, async (page) => {
+        await pressEach(page, [1, 2, 0]);
+        await step(page, 'last');
+        await page.goBack();
+        await atRest(page);
+        await page.locator('.opened').first().getByRole('button', { name: 'Close' }).click();
+        const left = await viewOf(page);
+        expect(left.boxes.length).toBeGreaterThan(1);
+        await page.goForward();
+        await atRest(page);
+        await page.goBack();
+        expect(await viewOf(page)).toEqual(left);
+      });
+    },
+  );
+
+  test.each([
+    ['after them', [0, 1, 'answer']],
+    ['before them', ['answer', 0, 1]],
+    ['before the last, which is closed', [0, 'answer', 1, 1]],
+  ] as const)('stands an answer shown %s and the boxes where they stood', async (_, presses) => {
+    await visit(look, PAGES.chapter, async (page) => {
+      await presses.reduce(async (before, each) => {
+        await before;
+        if (each === 'answer')
+          await page.getByRole('button', { name: 'Show the answer' }).first().click();
+        else await page.locator('.text > .row button.ref:not(.opened *)').nth(each).click();
+        await atRest(page);
+      }, Promise.resolve());
+      const answer = page.locator('.ask .a-a');
+      const seen = async () => ({
+        ...(await viewOf(page)),
+        answers: await answer.allTextContents(),
+        heights: await answer.evaluateAll((all) =>
+          all.map((each) => Math.round(each.getBoundingClientRect().top)),
+        ),
+      });
+      const left = await seen();
+      expect(left.answers.length).toBe(1);
+      expect(left.boxes.length).toBeGreaterThan(0);
+      await step(page, 'last');
+      await page.goBack();
+      expect(await seen()).toEqual(left);
+      await page.reload({ waitUntil: 'networkidle' });
+      expect(await seen()).toEqual(left);
+    });
+  });
 
   test('returns to the path with the part that was opened open', async () => {
     await visit(look, PAGES.front, async (page) => {

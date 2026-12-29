@@ -90,12 +90,36 @@ describe('what is done on the screen', () => {
     const open: Folds = [
       ['a', true],
       ['a/0', true],
-      ['1', true],
       ['3', true],
+      ['1', true],
       ['3/0', true],
       ['3/1', true],
     ];
     expect(stepOf(again, screen(EIGHT, open)).press).toEqual(['a', '3/1']);
+  });
+
+  test('opens again, in their order, what was opened in another one', () => {
+    const open: Folds = [
+      ['1', true],
+      ['3', true],
+    ];
+    expect(stepOf(again, screen(EIGHT, open)).press).toEqual(['1', '3', '3', '1']);
+  });
+
+  test('has what was opened after a part inside a box wait for that part', () => {
+    const landing = { ...again, goal: Goal.Again({ stand: { top: 0, open: ['3', '3/0', '1'] } }) };
+    expect(stepOf(landing, screen(EIGHT, shut)).press).toEqual(['3']);
+    const opened: Folds = [
+      ['1', false],
+      ['3/0', false],
+      ['3', true],
+    ];
+    expect(stepOf(landing, screen(EIGHT, opened)).press).toEqual(['3/0', '1']);
+  });
+
+  test('passes over a part the page no longer has', () => {
+    const landing = { ...again, goal: Goal.Again({ stand: { top: 0, open: ['9', '9/0', '1'] } }) };
+    expect(stepOf(landing, screen(EIGHT, shut)).press).toEqual(['1']);
   });
 
   test('goes to the top or the section once, so the reader is not taken back there', () => {

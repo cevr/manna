@@ -131,7 +131,9 @@ chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it 
 Back, Forward and a reload bring the reader to where he stood, with the parts he opened open:
 `src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`, and is the one
 model of what is done on arriving at an entry, however he came to it. Nothing is done until the page
-on the screen is the entry's own.
+on the screen is the entry's own. What stands in the margin is set by one rule, `placed` in
+`src/reader/margin.ts`: what was opened last of all that is open stands level with its line. It reads
+only what `stand.ts` keeps, so a close, Back and a reload leave the margin the same.
 
 Literata, the reader's typeface, is under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
 

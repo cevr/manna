@@ -9,7 +9,8 @@ import type { Section } from './url.ts';
 /**
  * How far down a page he stood, and which of the parts it folds away were open, in the order he
  * opened them. A part goes by its place among the page's own, and one inside an opened box by the
- * box's place and then its own there: `3/0`. So no part's name changes when another opens.
+ * box's place and then its own there: `3/0`. An answer goes by its card's place and its question's: `q2/0`. So no part's name changes when
+ * another opens.
  */
 const Stand = Schema.Struct({ top: Schema.Finite, open: Schema.Array(Schema.String) });
 export type Stand = typeof Stand.Type;
@@ -111,8 +112,10 @@ const isInside = (at: string, other: string) => at.startsWith(`${other}/`);
 
 /**
  * The next step of a landing, given what is on the screen. Nothing is done to a page the landing is
- * not for. A return opens what was open and closes what was not; a part inside a box comes on the
- * screen only once the box is open, so a return is asked again until there is nothing to press.
+ * not for. A return opens what was open and closes what was not, and what was opened in another
+ * order, so that everything takes its turn again. A part inside a box comes on the screen only once
+ * the box is open, so what was opened after it waits too, and a return is asked again until there is
+ * nothing to press: at most once for each part that was open, and once more.
  */
 export const stepOf = (landing: Landing, screen: Screen): Step => {
   const { page, goal } = landing;
@@ -120,14 +123,19 @@ export const stepOf = (landing: Landing, screen: Screen): Step => {
   if (!Option.contains(screen.page, page)) return { ...stay, next: landing };
   if (goal._tag !== 'Again') return { ...stay, move: goal, next: { page, goal: Goal.Stay() } };
   const { open } = goal.stand;
-  const extra = screen.folds.filter(({ at, isOpen }) => isOpen && !open.includes(at));
-  const toClose = extra.filter(({ at }) => !extra.some((other) => isInside(at, other.at)));
-  const closed = screen.folds.filter(({ isOpen }) => !isOpen).map(({ at }) => at);
-  return {
-    press: [...toClose.map(({ at }) => at), ...open.filter((at) => closed.includes(at))],
-    move: goal,
-    next: landing,
-  };
+  const isHere = (at: string) => screen.folds.some((fold) => fold.at === at);
+  const here = open.filter(isHere);
+  const now = screen.folds.filter(({ isOpen }) => isOpen).map(({ at }) => at);
+  const known = now.filter((at) => open.includes(at));
+  const stays = known.filter((_, n) => known.slice(0, n + 1).every((at, k) => at === here[k]));
+  const extra = now.filter((at) => !stays.includes(at));
+  const toClose = extra.filter((at) => !extra.some((other) => isInside(at, other)));
+  const toOpen = open.filter((at) => !stays.includes(at));
+  const comes = here.filter((at) => toOpen.includes(at));
+  const due = toOpen.filter((at) => isHere(at) || comes.some((other) => isInside(at, other)));
+  const waits = due.findIndex((at) => due.some((other) => isInside(at, other)));
+  const first = due.slice(0, [waits, due.length][Number(waits < 0)]);
+  return { press: [...toClose, ...first], move: goal, next: landing };
 };
 
 /**

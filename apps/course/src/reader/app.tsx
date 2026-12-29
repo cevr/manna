@@ -18,7 +18,7 @@ import type { Front } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
 import { isPlain } from '../parts/link.tsx';
 import { BookPage } from './book.tsx';
-import { ChapterPage } from './chapter.tsx';
+import { ChapterPage, TURN_CARD } from './chapter.tsx';
 import { FrontPage } from './front.tsx';
 import { go, Link } from './go.ts';
 import { LessonPage } from './lesson.tsx';
@@ -56,43 +56,52 @@ const titled = (heading: string | undefined) => {
 
 const jump = (at: Section) => document.getElementById(at)?.scrollIntoView({ block: 'start' });
 
-/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line. */
+/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line, an answer. */
 interface FoldAt {
   readonly at: string;
-  readonly fold: HTMLElement;
+  readonly isOpen: boolean;
   /** When it was opened, against the others that open beside their lines. */
   readonly turn: number;
+  /** Opens it if it is closed, and closes it if it is open. */
+  readonly press: () => void;
 }
-
-/** Everything `page` folds away, each by its place: see `Stand`. */
-const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
-  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')];
-  const inside = (box: Element | null, before: string): ReadonlyArray<FoldAt> =>
-    all
-      .filter((fold) => fold.closest('.opened') === box)
-      .flatMap((fold, n) => {
-        const at = `${before}${String(n)}`;
-        const own = document.getElementById(fold.getAttribute('aria-controls') ?? '');
-        const turn = Number(own?.dataset['turn'] ?? 0);
-        return [{ at, fold, turn }, ...(own === null ? [] : inside(own, `${at}/`))];
-      });
-  return inside(null, '').toSorted((a, b) => a.turn - b.turn);
-};
 
 const isOpen = (fold: HTMLElement) => {
   if (fold instanceof HTMLDetailsElement) return fold.open;
   return fold.getAttribute('aria-expanded') === 'true';
 };
 
-/** Opens a fold that is closed, and closes one that is open, before it answers. */
 const press = (fold: HTMLElement) => {
   if (fold instanceof HTMLDetailsElement) fold.open = !fold.open;
   else fold.click();
-  flush();
 };
 
-/** How deep one opened box may stand in another, with room to spare. */
-const DEEP = 8;
+const turnOf = (thing: HTMLElement | null) => Number(thing?.dataset['turn'] ?? 0);
+
+/** The answers a card of questions shows, one at a time: each by the card's place and then its own. */
+const answersOf = (card: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
+  Array.from({ length: Number(card.dataset['asks'] ?? 0) }, (_, asked) => ({
+    at: `q${String(n)}/${String(asked)}`,
+    isOpen: card.dataset['shown'] === String(asked),
+    turn: turnOf(card),
+    press: () => void card.dispatchEvent(new CustomEvent(TURN_CARD, { detail: asked })),
+  }));
+
+/** Everything `page` folds away, each by its place: see `Stand`. */
+const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
+  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')];
+  const cards = [...page.querySelectorAll<HTMLElement>('.ask')];
+  const inside = (box: Element | null, before: string): ReadonlyArray<FoldAt> =>
+    all
+      .filter((fold) => fold.closest('.opened') === box)
+      .flatMap((fold, n) => {
+        const at = `${before}${String(n)}`;
+        const own = document.getElementById(fold.getAttribute('aria-controls') ?? '');
+        const here = { at, isOpen: isOpen(fold), turn: turnOf(own), press: () => press(fold) };
+        return [here, ...(own === null ? [] : inside(own, `${at}/`))];
+      });
+  return [...inside(null, ''), ...cards.flatMap(answersOf)].toSorted((a, b) => a.turn - b.turn);
+};
 
 /**
  * What takes the reader from a page. They must be heard before the address moves, so the app
@@ -141,7 +150,7 @@ export const App = (props: { readonly front: Front }) => {
   const screenOf = (folds: ReadonlyArray<FoldAt>): Screen => ({
     page: onScreen,
     top: window.scrollY,
-    folds: folds.map(({ at, fold }) => ({ at, isOpen: isOpen(fold) })),
+    folds: folds.map(({ at, isOpen: open }) => ({ at, isOpen: open })),
   });
   const leave = (event: Event) => {
     if (main === undefined || !event.isTrusted) return;
@@ -165,8 +174,13 @@ export const App = (props: { readonly front: Front }) => {
     const step = stepOf(landing, screenOf(folds));
     landing = step.next;
     const pressed = step.press.flatMap((at) => folds.filter((each) => each.at === at));
-    for (const { fold } of pressed) press(fold);
-    if (pressed.length > 0 && depth < DEEP) {
+    for (const each of pressed) {
+      each.press();
+      flush();
+    }
+    const { goal } = landing;
+    const most = goal._tag === 'Again' ? goal.stand.open.length : 0;
+    if (pressed.length > 0 && depth <= most) {
       land(depth + 1);
       return true;
     }

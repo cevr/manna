@@ -12,13 +12,20 @@ import type { Ask, Block, ChapterRef, ReadChapter } from '../content/schema.ts';
 import { AskEvent, askMachine, AskState } from './ask-machine.ts';
 import { keyOf, type Mark, type Marks, marksAtom, tallyOf } from './marks.ts';
 import { Link } from './go.ts';
-import { Name } from './row.tsx';
+import { Name, nextTurn } from './row.tsx';
 import { Article, Piece, Step, Ties } from './text.tsx';
 import { to } from './url.ts';
 
 const MARKED: Readonly<Record<Mark, string>> = { right: ', right', again: ', to look at again' };
 
-/** The questions that stand beside one block, one at a time. `light` is told whose answer is shown, or none. */
+/** Told to a card of questions, to show the answer of the question it names, or to hide it if it is shown. */
+export const TURN_CARD = 'turncard';
+
+/**
+ * The questions that stand beside one block, one at a time. While it shows an answer, the card says
+ * whose, and its turn among what is opened: it says so as it is pressed, before it is drawn again.
+ * `light` is told whose answer is shown, or none.
+ */
 const Asks = (props: {
   readonly asks: ReadonlyArray<Ask>;
   readonly marks: Marks;
@@ -74,21 +81,45 @@ const Asks = (props: {
       props.light(id);
     },
   );
+  const show = (asked: number) => {
+    card?.setAttribute('data-shown', String(asked));
+    card?.setAttribute('data-turn', nextTurn());
+    return AskEvent.Show({ at: asked });
+  };
+  const hide = (then: AskEvent) => {
+    card?.removeAttribute('data-shown');
+    card?.removeAttribute('data-turn');
+    return then;
+  };
   createEffect(
     () => Object.keys(props.marks).length === 0,
     (isClear, before) => {
-      if (isClear && before === false) send(AskEvent.Cleared);
+      if (!isClear || before !== false) return;
+      send(hide(AskEvent.Cleared));
     },
   );
+  const turned = (event: Event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const asked = Number(event.detail);
+    if (card?.dataset['shown'] === String(asked)) send(hide(AskEvent.Hide));
+    else send(show(asked));
+  };
   const said = (mark: Mark) => {
     const now = ask();
     if (now !== undefined) props.mark(now.id, mark);
-    act(AskEvent.Marked);
+    act(hide(AskEvent.Marked));
   };
   return (
     <Show when={ask()}>
       {(now) => (
-        <div class="ask" ref={(element) => (card = element)}>
+        <div
+          class="ask"
+          data-asks={asks.length}
+          ref={(element) => {
+            card = element;
+            element.addEventListener(TURN_CARD, turned);
+          }}
+        >
           <p class="a-n">
             Question {at() + 1} of {asks.length}
             {props.marks[now().id] === undefined ? '' : MARKED[props.marks[now().id] ?? 'again']}
@@ -101,7 +132,7 @@ const Asks = (props: {
             when={isShown()}
             fallback={
               <div class="bar">
-                <button type="button" class="main" onClick={() => act(AskEvent.Show)}>
+                <button type="button" class="main" onClick={() => act(show(at()))}>
                   Show the answer
                 </button>
                 <Show when={at() > 0}>
