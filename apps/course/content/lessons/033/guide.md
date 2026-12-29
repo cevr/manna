@@ -7,7 +7,7 @@ form: guide
 
 # Study guide 33. Gold, Silver, Brass, Iron
 
-**Four metals in one statue stand for four kingdoms, and the Bible itself tells us who they are.**
+**The four metals in the statue stand for four kingdoms, and we can learn from the Bible who they are.**
 
 Name: ______________________  Date: ______________
 
@@ -28,13 +28,13 @@ From earlier lessons. Say the answers aloud.
 5. Brass: Greece — Dan 8:20-21
 6. Iron: Rome — Luke 2:1
 
-How to read the notes: the Bible verse comes first, then one line that says what it shows. *Prophets and Kings* is a book by Ellen White, the early Adventist writer you met in lesson 1. "PK 501.1" means page 501 of that book, paragraph 1.
+How to read the notes: first comes the Bible verse, then one line on what we learn from it. *Prophets and Kings* is a book by Ellen White, the early Adventist writer you met in lesson 1. "PK 501.1" means page 501 of that book, paragraph 1.
 
 ---
 
 ## 1. The dream — Dan 2:31-33
 
-- _Dan 2:31-33._ "Thou, O king, sawest, and behold a great image. This great image, whose brightness was excellent, stood before thee; and the form thereof was terrible. This image's head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass, His legs of iron, his feet part of iron and part of clay." — one statue, four metals, read from the head down. *(Prophets and Kings, 497)*
+- _Dan 2:31-33._ "Thou, O king, sawest, and behold a great image. This great image, whose brightness was excellent, stood before thee; and the form thereof was terrible. This image's head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass, His legs of iron, his feet part of iron and part of clay." — the king saw one statue of four metals, and we read it from the head down. *(Prophets and Kings, 497)*
 
 *Words.* **Image:** a statue. **Terrible:** fearful to look at. **Brass:** a hard yellow metal made from copper.
 
@@ -55,9 +55,9 @@ Ellen White, PK 501.1: "God declared to Nebuchadnezzar that the kingdom of Babyl
 
 ## 4. Silver: the Medes and the Persians — Dan 5:28
 
-- _Dan 5:28._ "PERES; Thy kingdom is divided, and given to the Medes and Persians." — the Bible names the second kingdom: Medo-Persia took the place of Babylon. *(Prophets and Kings, 531)*
+- _Dan 5:28._ "PERES; Thy kingdom is divided, and given to the Medes and Persians." — the second kingdom is Medo-Persia, which took the place of Babylon. *(Prophets and Kings, 531)*
 
-*Words.* **Peres:** one of the words written on the palace wall; the verse gives its meaning. **Medes and Persians:** two peoples who joined together.
+*Words.* **Peres:** one of the words written on the palace wall; you can read its meaning in the verse. **Medes and Persians:** two peoples who joined together.
 
 ## 5. Brass: Greece — Dan 8:20-21
 
@@ -67,7 +67,7 @@ Ellen White, PK 501.1: "God declared to Nebuchadnezzar that the kingdom of Babyl
 
 ## 6. Iron: Rome — Luke 2:1
 
-- _Luke 2:1._ "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed." — when Jesus was born the ruler of Rome gave orders to the world. Daniel does not name Rome; history and this verse show us. *(The Desire of Ages, 44)*
+- _Luke 2:1._ "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed." — when Jesus was born the ruler of Rome gave orders to the world. Daniel does not name Rome; we learn it from history and from this verse. *(The Desire of Ages, 44)*
 
 Ellen White, PK 535.1: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome."
 
@@ -79,7 +79,7 @@ Ellen White, PK 535.1: "Prophecy has traced the rise and progress of the world�
 
 ![The image with empty lines to fill in](image-blank.svg)
 
-The statue has four metals. Beside each one are two empty lines. On the first write the kingdom. On the second write the verse that names it or shows it. The feet wait for lesson 34.
+The statue has four metals. Beside each one are two empty lines. On the first write the kingdom. On the second write the verse where you found it. Leave the feet until lesson 34.
 
 ## Questions
 
@@ -103,7 +103,7 @@ The statue has four metals. Beside each one are two empty lines. On the first wr
 **Three plain questions.**
 
 13. *What does it mean?* In your own words, what was God showing the king?
-14. *How do you know?* Which three kingdoms does the book of Daniel name, and how do we find the fourth?
+14. *How do you know?* Which three kingdoms can we name from the book of Daniel, and how do we find the fourth?
 15. *So what?* God told of these kingdoms before they came. How does that help you to trust Him?
 
 **Say it back:** Gold is Babylon, silver is Medo-Persia, brass is Greece and iron is Rome. God told of them in order before it happened.

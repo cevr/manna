@@ -39,6 +39,21 @@ The reader is anyone. Clear writing serves the child and the scholar alike, so t
 - **The learner may be anyone, Adventist or not.** Each point is proved from the Bible before Ellen White is quoted, and she is named as a writer. One plain line introduces her where she is first quoted, in lesson 1. "Spirit of Prophecy" is explained before it is used. Where a point rests mainly on her, as the order of the last events does (lesson 187), the page says so.
 - **The *Great Controversy* is quoted from 1911.** Where 1888 differs, its wording goes in the teacher's note. Lesson 140 matters most.
 
+**How we write.** The learner should hear a careful teacher speaking to someone he respects. These rules hold for every sentence of ours: lessons, guides, keys, notes and the words on the site. A quotation keeps the words of the man who wrote it.
+
+- **Say who did it.** Moses wrote, Daniel told the king, John saw, God said through Isaiah, Haskell says, we read. Wrong: "Revelation uses its name again, for something still to be judged." Right: "John wrote in Revelation about another Babylon, which God has still to judge."
+- **A book may speak in the plain old way,** as the Bible and the pioneers have it: "the scripture saith", "Genesis says", "it is written". It does not name, show, tell or explain things as a person would. Wrong: "The Bible has named the third kingdom." Right: "We have the name from the Bible itself." Our own lesson, page and chapter do nothing at all: we do. Wrong: "The next lesson is about those." Right: "We will come to those in the next lesson."
+- **A label says what the paragraph is about,** or there is no label. Wrong: "The Bible names it." and "The name comes back." Right: "From the Bible." and "Babylon in Revelation."
+- **Keep what the Bible says apart from what history adds,** and say it as a person would. Wrong: "History shows it, and Luke 2:1 agrees." Right: "We learn it from history and from Luke 2:1."
+- **Begin with the thing itself.** Do not announce it, and do not ask a question only to answer it. Wrong: "Now hear the last call." Right: "John heard a voice from heaven give the last call." Wrong: "What did the statue mean? Daniel went on to explain it." Right: "Then Daniel told the king what the statue meant." A question the learner must answer is a real one, and stays.
+- **Stop when the thing is said.** No last line that sums up the paragraph or ends it with a flourish. Wrong: "The strongest king on earth was holding a gift." Right: "Even the strongest king on earth had only what God gave him."
+- **Say what a thing is.** Write "not this, but that" only where a reader might really think "this". Wrong: "Nothing is assumed: not where Daniel is, not what B.C. means." Right: "You do not need to know where to find Daniel, or what B.C. means."
+- **Give as many things as there are.** Do not make three for the sound, and do not chop one sentence into pieces. Wrong: "One statue, four metals, read from the head down." Right: "The king saw one statue of four metals, and we read it from the head down."
+- **Use the everyday word,** and "is" before any grander word. Write "Babylon is a picture-word", not "Babylon stands as a powerful symbol". The words a machine likes best (crucial, pivotal, rich, vibrant, journey, landscape, testament to) are not ours.
+- **Join sentences as speech does.** A few may open with "So", "But" or "Yet", never one paragraph after another. Let a long sentence stand among short ones. No dash in the middle of a sentence.
+
+`src/compile/copy.ts` refuses the marks a script can tell. The rest needs a reader: read each page aloud before it goes out.
+
 **How a lesson is kept to one sitting of 20 to 30 minutes.** One "after it the learner can" line. At most one main passage, three new words, two new dates and one sum. The chapter runs 900 to 1,200 words, and the sheet has 12 to 15 questions. If a lesson needs more, it is cut in two; it is not squeezed. A long passage is read at home before the lesson.
 
 A sitting: review questions (3 minutes); the story (5); the passage read aloud (5); the picture or diagram (5); the questions (8); say the one thing back (2).
@@ -62,7 +77,7 @@ The page is a numbered map with Ellen White on it, as in the owner's December me
 A sample of "verses at hand", for Daniel 2 (the gloss wording is this file's own):
 
 > **Daniel 2:38.** "...Thou art this head of gold."
-> The Bible itself names the first kingdom: Babylon.
+> The first kingdom is Babylon.
 
 (The full verse is printed in the guide, not cut as here.)
 
@@ -110,7 +125,7 @@ The course can be compiled as soon as SDP, SSP, CIS, Smith and the 101 core chap
 
 ## 4. From 0 to 100
 
-How does someone go from no understanding of prophecy to the whole of it? In six stages. Each stage is a place where he can stop and already have something whole.
+The learner begins with no understanding of prophecy and learns the whole of it in six stages. He can stop after any stage and still have learned something complete.
 
 | Stage | Lessons | What he knows | What he can do |
 |---|---|---|---|
@@ -284,7 +299,7 @@ Begin with a Bible in the learner's hand and no other book.
 
 #### 4. Why a lamb?
 
-- **After it the learner can:** say what the first sacrifice taught, and what "type" means.
+- **After it the learner can:** say what the first sacrifice meant, and what "type" means.
 - **Needs first:** 3
 - **Scripture:** Genesis 3:21; 4:1-8; John 1:29
 - **Sources:** CIS 15-27; PP 63-79
@@ -427,7 +442,7 @@ Stories in time order. Each one leaves behind one picture that a later prophecy 
 
 #### 15. The tower of Babel
 
-- **After it the learner can:** say what Babel wanted and why the name comes back.
+- **After it the learner can:** say what the builders of Babel wanted and why John wrote of Babylon long after.
 - **Needs first:** 14
 - **Scripture:** Genesis 11:1-9
 - **Sources:** PP 117-124
@@ -527,7 +542,7 @@ Stories in time order. Each one leaves behind one picture that a later prophecy 
 
 #### 23. Bread, water and a serpent
 
-- **After it the learner can:** say how manna, rock and serpent each show Christ.
+- **After it the learner can:** say how we see Christ in the manna, the rock and the serpent.
 - **Needs first:** 22
 - **Scripture:** Exodus 16:14-15; 17:1-6; Numbers 21:4-9; John 3:14; 6:32-35
 - **Sources:** PP 291-302, 411-432; CIS 266-273
@@ -1317,7 +1332,7 @@ Part 5 asked what the sanctuary is. This part answers, room by room, gift by gif
 
 #### 84. Offerings of fire, flour and drink
 
-- **After it the learner can:** say what each gift said to God.
+- **After it the learner can:** say what the people told God by each gift.
 - **Needs first:** 75
 - **Scripture:** Leviticus 1; 2; Numbers 15:5-10; Romans 12:1
 - **Sources:** CIS 132-142; PP 352.3
@@ -1354,7 +1369,7 @@ Part 5 asked what the sanctuary is. This part answers, room by room, gift by gif
 
 #### 87. The peace-offering and the leper made clean
 
-- **After it the learner can:** tell what the two birds showed.
+- **After it the learner can:** tell what the two birds stood for.
 - **Needs first:** 86
 - **Scripture:** Leviticus 3; 7:11-18; 14:1-7; Matthew 8:1-4
 - **Sources:** CIS 153-170; DA 262-271
@@ -1430,7 +1445,7 @@ Part 5 asked what the sanctuary is. This part answers, room by room, gift by gif
 
 #### 93. The feast of Trumpets
 
-- **After it the learner can:** say what the trumpets warned of.
+- **After it the learner can:** say why the trumpets were blown.
 - **Needs first:** 71, 92
 - **Scripture:** Leviticus 23:23-25; Numbers 10:1-10; Revelation 14:7
 - **Sources:** CIS 201-208; GC 299-374
@@ -1482,7 +1497,7 @@ Part 5 asked what the sanctuary is. This part answers, room by room, gift by gif
 
 #### 97. The books in heaven
 
-- **After it the learner can:** name the books and what each holds.
+- **After it the learner can:** name the books and say what is written in each.
 - **Needs first:** 96
 - **Scripture:** Daniel 7:10; Malachi 3:16; Revelation 3:5; 20:12
 - **Sources:** CIS 230-238; GC 479-491; BHB 42.3-43.3
@@ -1508,7 +1523,7 @@ Part 5 asked what the sanctuary is. This part answers, room by room, gift by gif
 
 #### 99. The feast of Tabernacles
 
-- **After it the learner can:** say what the tents looked back to and forward to.
+- **After it the learner can:** say what the people remembered in the tents and what they looked forward to.
 - **Needs first:** 98
 - **Scripture:** Leviticus 23:34-43; Zechariah 14:16; John 7:37-38; 8:12
 - **Sources:** CIS 239-246; DA 447-475; PP 540-542
@@ -1754,7 +1769,7 @@ Every vision here opens in a room the learner has already walked through.
 
 #### 118. Four winds held, and silence in heaven
 
-- **After it the learner can:** say what holds the winds and why heaven falls silent.
+- **After it the learner can:** say who holds the winds and why there is silence in heaven.
 - **Needs first:** 117
 - **Scripture:** Revelation 7:1-3; 8:1; Matthew 25:31
 - **Sources:** SSP 127-135, 142-143; DAR 435-446, 452.4-453.1
@@ -2487,7 +2502,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 174. Jacob's sons: Gad to Zebulun
 
-- **After it the learner can:** the same for four more.
+- **After it the learner can:** tell one weakness and one victory for each of four more.
 - **Needs first:** 173
 - **Scripture:** Genesis 49:13-19; Deuteronomy 33
 - **Sources:** CIS 317-338
@@ -2512,7 +2527,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 176. The 144,000
 
-- **After it the learner can:** say what the Bible tells of them and what it does not.
+- **After it the learner can:** say what we read about them in the Bible and what we are not told.
 - **Needs first:** 118, 175
 - **Scripture:** Revelation 7:4-17; 14:1-5
 - **Sources:** CIS 358-367; SSP 136-141, 246-252; DAR 446-451; EW 14.1-15.1
@@ -2525,7 +2540,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 177. Sealed for safety
 
-- **After it the learner can:** say what the seal does and how one is made ready.
+- **After it the learner can:** say what the seal is for and how one is made ready.
 - **Needs first:** 138, 176
 - **Scripture:** Ezekiel 9:1-6; Revelation 7:1-3; Ephesians 4:30
 - **Sources:** DAR 437-444; SSP 132-136; BHB 88.4-88.5; CIS 358-367
@@ -2574,7 +2589,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 181. Three powers join hands
 
-- **After it the learner can:** say who the three are and what two errors join them.
+- **After it the learner can:** say who the three are and in what two errors they join.
 - **Needs first:** 138, 148, 180
 - **Scripture:** Revelation 13:13-17; 16:13-14
 - **Sources:** GC 563-592; BHB 27.4
@@ -2613,7 +2628,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 184. Jacob's trouble
 
-- **After it the learner can:** tell how Jacob's night gives courage.
+- **After it the learner can:** say how we can take courage from Jacob's night.
 - **Needs first:** 18, 183
 - **Scripture:** Jeremiah 30:7; Genesis 32:24-30; Psalm 91; Isaiah 33:16
 - **Sources:** GC 616-634; PP 201-203
@@ -2637,7 +2652,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 186. He comes
 
-- **After it the learner can:** say five things the Bible tells about the coming.
+- **After it the learner can:** say five things we know from the Bible about the coming.
 - **Needs first:** 180, 185
 - **Scripture:** Acts 1:9-11; Matthew 24:27-31; 1 Thessalonians 4:13-18; Revelation 1:7
 - **Sources:** GC 640-652; DA 829-835; EW 285-288; BHB 21-24
@@ -2687,7 +2702,7 @@ The loose ends tied, the last events set in order, and home.
 
 #### 190. Review 11: the whole wall, Babylon to home
 
-- **After it the learner can:** walk the long line and say what each prophecy adds.
+- **After it the learner can:** walk the long line and say what we learn from each prophecy.
 - **Needs first:** 124, 170, 189
 - **Scripture:** Daniel 2; 7; 8; Revelation 1 to 22
 - **Sources:** BRHC89 429.2-429.8; SYNPT 5-333; FEE 15-256

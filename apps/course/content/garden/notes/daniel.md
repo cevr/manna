@@ -5,4 +5,4 @@ form: short
 verses: daniel-2-28
 ---
 
-Daniel was about twenty-one, a captive from the land of Judah. He and three friends had prayed for help, and that night God had shown Daniel the same dream.
+Daniel was a captive from the land of Judah. When he was about twenty-one, King Nebuchadnezzar forgot a dream that had troubled him. Daniel and three friends prayed for help, and that night God showed Daniel the dream.

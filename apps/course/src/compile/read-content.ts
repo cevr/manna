@@ -29,3 +29,18 @@ export const readContent = (chapters: (file: string) => boolean = () => true): C
         return [];
       }),
   );
+
+/** Where the reader's own pages are written. */
+const PAGES = join(import.meta.dirname, '..');
+
+/** The source of each page in these folders of `src/`, by its path there, for the law that reads its words. */
+export const readPages = (folders: ReadonlyArray<string>): ReadonlyMap<string, string> =>
+  new Map(
+    folders.flatMap((folder) =>
+      readdirSync(join(PAGES, folder))
+        .filter((name) => name.endsWith('.tsx'))
+        .map(
+          (name) => [`${folder}/${name}`, readFileSync(join(PAGES, folder, name), 'utf8')] as const,
+        ),
+    ),
+  );

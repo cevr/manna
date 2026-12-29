@@ -426,7 +426,7 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
       await answer.getByRole('button', { name: 'Daniel 2:37, 38' }).click();
       await page.locator('.opened .o-v').waitFor();
       await show.nth(2).click();
-      await page.getByText('History shows that Rome conquered Greece').waitFor();
+      await page.getByText('We know from history that Rome conquered Greece').waitFor();
       const left = await viewOf(page);
       await page.reload({ waitUntil: 'networkidle' });
       expect(await viewOf(page)).toEqual(left);

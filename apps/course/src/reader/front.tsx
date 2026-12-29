@@ -12,14 +12,14 @@ export const FrontPage = (props: { readonly front: Front }) => {
   const parts = () => props.front.stages.reduce((sum, stage) => sum + stage.parts.length, 0);
   return (
     <div class="page">
-      <h1 class="display">From nothing to the whole of prophecy</h1>
+      <h1 class="display">Learn prophecy from the beginning</h1>
       <p class="lead">
-        How does someone go from no understanding of prophecy to the whole of it? In six stages.
-        Each stage is a place where he can stop and already have something whole.
+        You can begin with no understanding of prophecy and learn the whole of it here, in six
+        stages. You can stop after any stage and still have learned something complete.
       </p>
       <p>
-        Nothing is assumed: not where Daniel is, not what B.C. means. Begin with a Bible in your
-        hand and no other book. The first lesson is{' '}
+        You do not need to know where to find Daniel, or what B.C. means. Begin with a Bible and no
+        other book. The first lesson is{' '}
         <Link href={to.lesson(1)}>
           <em>What the Bible is</em>
         </Link>
@@ -47,8 +47,9 @@ export const FrontPage = (props: { readonly front: Front }) => {
       <section id="path" aria-labelledby="path-h">
         <h2 id="path-h">The path</h2>
         <p class="under">
-          {props.front.last} lessons in {parts()} parts. Learn one thing; lay it beside the last
-          thing; say it back. A green line marks a lesson that is written; the others open as plans.
+          {props.front.last} lessons in {parts()} parts. Learn one thing, lay it beside the last
+          thing, and say it back. The lessons with a green line are written. You can read the plan
+          of each of the others.
         </p>
         <For each={props.front.stages}>
           {(stage) => (
@@ -93,9 +94,10 @@ export const FrontPage = (props: { readonly front: Front }) => {
       <section id="books" aria-labelledby="books-h">
         <h2 id="books-h">Books to read and answer</h2>
         <p class="under">
-          The old books themselves, chapter by chapter, each verse they cite opened beside its line.
-          The first chapter of The Cross and Its Shadow has{' '}
-          <Link href={to.chapter('cis', 1)}>its questions beside the page</Link>.
+          You can read the old books here, chapter by chapter, and open each verse they cite beside
+          its line. At the end of{' '}
+          <Link href={to.chapter('cis', 1)}>the first chapter of The Cross and Its Shadow</Link> you
+          will find questions to answer from memory.
         </p>
         <ul class="books">
           <For each={props.front.books}>
@@ -115,13 +117,15 @@ export const FrontPage = (props: { readonly front: Front }) => {
 
       <section id="years" aria-labelledby="years-h">
         <h2 id="years-h">The years, drawn to scale</h2>
-        <p class="under">Each bar is as long as its years. It opens the lesson that teaches it.</p>
+        <p class="under">
+          The longer the bar, the more years it stands for. Press a bar to open its lesson.
+        </p>
         <YearsDrawn years={props.front.years} />
       </section>
 
       <section id="index" aria-labelledby="index-h">
         <h2 id="index-h">Index</h2>
-        <p class="under">Numbers are lessons.</p>
+        <p class="under">The numbers are lesson numbers.</p>
         <div class="index">
           <For each={props.front.index}>
             {(list) => (

@@ -169,7 +169,7 @@ describe.each([390, 1280])('the built workshop at %d px', (width) => {
       await page.getByRole('link', { name: 'Outline study' }).click();
       await page.getByRole('heading', { name: 'The Four Kingdoms in Order' }).waitFor();
       const extra = lesson.locator('.extra');
-      expect(await extra.textContent()).toContain('Supplementary');
+      expect(await extra.textContent()).toContain('You can teach the lesson without them.');
       await extra.getByRole('link', { name: 'Slides' }).click();
       await page.getByRole('heading', { name: 'Slides 33. Gold, Silver, Brass, Iron' }).waitFor();
       expect(await drawn()).toEqual([true, true, true]);

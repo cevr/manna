@@ -22,8 +22,8 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden`, `test:notes`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
-dark, in `node_modules/.cache/reader-shots/`.
+`test:garden`, `test:notes`, `test:copy`, `test:books` and `test:reader`. The browser check keeps a
+picture of each reader's page, light and dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
 
@@ -76,6 +76,17 @@ a count its state denies is refused.
 The tests hold the totals (191 lessons, 11 parts, 163 visuals, 21 decisions, 15 research files, the
 questions of each chapter against the counts their sources give). When the course itself changes
 size, change the number there with it.
+
+## The copy
+
+Our own sentences follow "How we write" in section 2 of `course.md`. `src/compile/copy.ts` holds what
+a script can: it reads every file of `garden/`, every written lesson but its `sources.md`, and the
+lines of the plan that stand on a page, and the build is refused with the file, the line and the mark
+at a stock word, a signpost, a label that announces, a thing made to do what a person does, "not only
+X, but Y", a dash in the middle of a sentence, or a third paragraph running that opens with "So",
+"Yet" or "But". Words between quotation marks and verses set apart are not read. `copy.test.ts` holds
+the words written in the reader's own pages to the same. `REACH` in `copy.ts` lists all that the law
+reads; the study guides in `content/guides/` are not in it.
 
 ## Links, notes and chapters
 

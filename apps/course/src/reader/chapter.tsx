@@ -19,9 +19,10 @@ const Invitation = (props: { readonly chapter: ReadChapter }) => {
   const tally = () => tallyOf(ids, marks());
   return (
     <section class="end invite">
-      <h2>How much of it can you remember?</h2>
+      <h2>How much of this chapter can you remember?</h2>
       <p>
-        Read a passage again, cover it, and answer from memory. Then uncover it and see.{' '}
+        Read a passage again, cover it, and answer from memory. Then uncover it and see if you were
+        right.{' '}
         <Show
           when={tally().left < ids.length}
           fallback={`There are ${String(ids.length)} questions.`}
@@ -61,7 +62,7 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
       </h1>
       <Show when={chapter.supplied}>
         <p class="fine">
-          The library’s copy has lost the heading of this chapter. Its title here is from the book’s
+          The heading of this chapter is missing from our copy. We took its title from the book’s
           own list of questions.
         </p>
       </Show>

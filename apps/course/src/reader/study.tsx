@@ -270,12 +270,10 @@ export const StudyPage = (props: { readonly chapter: ReadChapter }) => {
       <h1>
         <Name runs={chapter.heading} />
       </h1>
-      <Show
-        when={ids.length > 0}
-        fallback={<p>There are no questions on this chapter that can be studied yet.</p>}
-      >
+      <Show when={ids.length > 0} fallback={<p>We have no study for this chapter yet.</p>}>
         <p class="lead">
-          Read a passage. Cover it, and answer aloud or in your head. Then uncover it and see.
+          Read a passage. Cover it, and answer aloud or in your head. Then uncover it and see if you
+          were right.
         </p>
         <div class="tally">
           <p role="status">
@@ -314,9 +312,9 @@ export const StudyPage = (props: { readonly chapter: ReadChapter }) => {
         <section class="end">
           <h2 class="label">Your tally</h2>
           <p>
-            You have found {tally().found} of {ids.length} answers. {tally().notYet} not yet.
+            So far you have found {tally().found} of {ids.length} answers.
           </p>
-          <p class="fine">It stays in this browser. Nothing is sent.</p>
+          <p class="fine">Your tally is kept only in this browser. We do not send it anywhere.</p>
           <p>
             <button type="button" class="quiet" onClick={() => setMarks({})}>
               Clear my tally
