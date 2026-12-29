@@ -791,6 +791,14 @@ test('a close at 390 px, at the foot of a long note, brings its line into the wi
   });
 });
 
+const RETURNS = {
+  Back: async (page: Page) => {
+    await step(page, 'last');
+    await page.goBack();
+  },
+  'a reload': (page: Page) => page.reload({ waitUntil: 'networkidle' }),
+};
+
 /** The links are numbered from 0, by their places in the text. */
 describe('a close at 1280 px', () => {
   test.each([
@@ -800,30 +808,20 @@ describe('a close at 1280 px', () => {
     ['/books/cis/33', 'Jeremiah 4:23, 27', [10, 11, 12]],
     ['/books/dar/17', 'Genesis 49:9–10', [0, 2, 1]],
     ['/books/cis/14', 'Matthew 5:17–18', [6, 8, 7]],
-  ] as const)(
-    'on %s leaves %s and all in sight where they stood, and Back and a reload keep them',
-    async (path, name, links) => {
-      await visit({ width: 1280, height: 844 }, path, async (page) => {
-        await pressEach(page, links);
-        const before = await boxesOf(page);
-        await page.keyboard.press('Escape');
-        const after = await boxesOf(page);
-        expect(after.length).toBe(before.length - 1);
-        const stayed = before.filter(
-          ({ id, top, bottom }) =>
-            top < 844 && bottom > 0 && after.some((other) => other.id === id),
-        );
-        expect(stayed.some((box) => box.name.includes(name))).toBe(true);
-        expect(after).toEqual(expect.arrayContaining(stayed));
-        const left = await viewOf(page);
-        await step(page, 'last');
-        await page.goBack();
-        expect(await viewOf(page)).toEqual(left);
-        await page.reload({ waitUntil: 'networkidle' });
-        expect(await viewOf(page)).toEqual(left);
-      });
-    },
-  );
+  ] as const)('on %s leaves %s and all in sight where they stood', async (path, name, links) => {
+    await visit({ width: 1280, height: 844 }, path, async (page) => {
+      await pressEach(page, links);
+      const before = await boxesOf(page);
+      await page.keyboard.press('Escape');
+      const after = await boxesOf(page);
+      expect(after.length).toBe(before.length - 1);
+      const stayed = before.filter(
+        ({ id, top, bottom }) => top < 844 && bottom > 0 && after.some((other) => other.id === id),
+      );
+      expect(stayed.some((box) => box.name.includes(name))).toBe(true);
+      expect(after).toEqual(expect.arrayContaining(stayed));
+    });
+  });
 
   test.each([
     ['/books/sdp/8', 'Close', [0, 1, 2], 'foot'],
@@ -850,15 +848,43 @@ describe('a close at 1280 px', () => {
         expect(stayed.length).toBeGreaterThan(0);
         expect(await boxesOf(page)).toEqual(expect.arrayContaining(stayed));
         expect(await isFocused(line)).toBe(true);
-        const left = await viewOf(page);
-        await step(page, 'last');
-        await page.goBack();
-        expect(await viewOf(page)).toEqual(left);
-        await page.reload({ waitUntil: 'networkidle' });
-        expect(await viewOf(page)).toEqual(left);
       });
     },
   );
+
+  describe.each(['Back', 'a reload'] as const)('is kept by %s', (back) => {
+    test.each([
+      ['/books/gc/18', [10, 11, 12]],
+      ['/books/cis/33', [3, 4, 5]],
+      ['/books/cis/33', [6, 8, 7]],
+      ['/books/cis/33', [10, 11, 12]],
+      ['/books/dar/17', [0, 2, 1]],
+      ['/books/cis/14', [6, 8, 7]],
+    ] as const)('on %s, links %j', async (path, links) => {
+      await visit({ width: 1280, height: 844 }, path, async (page) => {
+        await pressEach(page, links);
+        await page.keyboard.press('Escape');
+        const left = await viewOf(page);
+        await RETURNS[back](page);
+        expect(await viewOf(page)).toEqual(left);
+      });
+    });
+
+    test.each([
+      ['/books/sdp/8', 'Close', [0, 1, 2], 'foot'],
+      ['/books/gc/18', 'Escape', [1, 2, 3], 'line'],
+    ] as const)('on %s by %s, the line above the window', async (path, how, links, place) => {
+      await visit({ width: 1280, height: 844 }, path, async (page) => {
+        await pressEach(page, links);
+        const { line, box } = await newestOf(page);
+        await scrollPast(page, line, box, place);
+        await closeBy(page, box, how);
+        const left = await viewOf(page);
+        await RETURNS[back](page);
+        expect(await viewOf(page)).toEqual(left);
+      });
+    });
+  });
 
   test('and a reload keeps them where a letter comes late and the boxes change their heights', async () => {
     await visit({ width: 1280, height: 844 }, '/books/ssp/12', async (page) => {
