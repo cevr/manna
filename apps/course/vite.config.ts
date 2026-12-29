@@ -7,7 +7,8 @@ import { Effect, Schema } from 'effect';
 import { type Connect, defineConfig, type Plugin } from 'vite';
 import solid from 'vite-plugin-solid';
 
-import { CONTENT, readContent } from './src/compile/read-content.ts';
+import { plainSite, REACH } from './src/compile/copy.ts';
+import { CONTENT, readContent, readPages } from './src/compile/read-content.ts';
 import { compileGarden } from './src/compile/garden.ts';
 import { compileSite } from './src/compile/site.ts';
 import { Front } from './src/content/schema.ts';
@@ -22,6 +23,7 @@ const DIAGRAM = 'sdp-questions/p307.png';
 
 const compile = () => {
   const content = readContent();
+  Effect.runSync(plainSite(readPages(REACH.site)));
   const { home, files: worked, pictures: shown } = Effect.runSync(compileSite(content));
   const garden = Effect.runSync(compileGarden(content));
   const files = new Map([...worked, ...garden.texts()]);

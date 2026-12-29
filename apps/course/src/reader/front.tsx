@@ -47,9 +47,9 @@ export const FrontPage = (props: { readonly front: Front }) => {
       <section id="path" aria-labelledby="path-h">
         <h2 id="path-h">The path</h2>
         <p class="under">
-          {props.front.last} lessons in {parts()} parts. Learn one thing, lay it beside the last
-          thing, and say it back. The lessons with a green line are written. You can read the plan
-          of each of the others.
+          {props.front.last} lessons in {parts()} parts. In each lesson you learn one thing and
+          compare it with what you know already, and at the end you say it back from memory. The
+          lessons with a green line are written. You can read the plan of each of the others.
         </p>
         <For each={props.front.stages}>
           {(stage) => (

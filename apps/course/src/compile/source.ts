@@ -1,13 +1,16 @@
 import { Array as Arr, Effect, Option, Schema } from 'effect';
 
-/** A content file that no longer reads as the page needs it, named by its place. */
+/** A file that no longer reads as the page needs it, named by its place: its path is from `content/`. */
 export class SourceProblem extends Schema.TaggedError<SourceProblem>()('SourceProblem', {
   file: Schema.String,
   line: Schema.Int,
   reason: Schema.String,
 }) {
   override get message() {
-    return `content/${this.file}:${String(this.line)}: ${this.reason}`;
+    return `content/${this.file}:${String(this.line)}: ${this.reason}`.replace(
+      /^content\/\.\.\//,
+      '',
+    );
   }
 }
 
@@ -84,7 +87,8 @@ export interface Row {
   readonly cells: ReadonlyArray<string>;
 }
 
-const cellsOf = (text: string) =>
+/** The cells of a table's row. */
+export const cellsOf = (text: string) =>
   text
     .trim()
     .replace(/^\||\|$/g, '')
