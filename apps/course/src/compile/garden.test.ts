@@ -4,11 +4,12 @@ import { Effect, Option } from 'effect';
 import { RecordBlock, recordFile } from '../content/record.ts';
 import type { Block, Run, SiteFile, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { CHAPTERS, content, textOf } from './fixtures.ts';
+import { CHAPTERS, content, refusalOf as guideRefusal, textOf } from './fixtures.ts';
 import { compileGarden } from './garden.ts';
 import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
-import { decodeJsonl } from './source.ts';
+import { retold } from './once.ts';
+import { decodeJsonl, linesOf } from './source.ts';
 import { placeOf } from './years.ts';
 
 const FIRST = recordFile.chapter('cis', 1);
@@ -308,6 +309,61 @@ describe('the margin’s marks', () => {
     expect(
       refusalOf(LESSON, (text) => text.replace('^ Brass:', '^ Brass: a metal\n^ Brass:')),
     ).toMatch(/chapter\.md:\d+: the note on "Brass" explains a word that has a note already$/);
+  });
+});
+
+describe('a word the margin explains', () => {
+  const CHAPTER = 'lessons/033/chapter.md';
+  const again = (sentence: string) =>
+    retold(linesOf(CHAPTER, `${textOf(CHAPTER)}\n${sentence}`)).map(({ term }) => term);
+
+  test('is explained in no sentence of a written lesson', () => {
+    const told = [...content]
+      .filter(([file]) => /^lessons\/.+\/(?:chapter|guide)\.md$/.test(file))
+      .flatMap(([file, text]) => retold(linesOf(file, text)))
+      .map(({ line, term, sentence }) => `${line.file}:${String(line.line)} ${term}: ${sentence}`);
+    expect(told).toEqual([]);
+  });
+
+  test.each([
+    ['Image', 'An *image* here is a statue, shaped like a man.'],
+    ['Terrible', '"Terrible" means fearful to look at.'],
+    ['Terrible', '"Terrible" means frightening.'],
+    ['Brass', 'Brass is a hard metal.'],
+    ['Thou, thee, thine', 'Daniel says "thou", an old word for "you", to the king.'],
+    ['Fowls of the heaven', 'The "fowls of the heaven" are the birds.'],
+    ['Inferior', '*Inferior* means lower, or worth less.'],
+    ['Forasmuch as', 'And "forasmuch as" means because.'],
+    ['Medes and Persians', 'The Medes and the Persians were two peoples who had joined together.'],
+    ['Ram', 'Daniel saw a ram, which is a male sheep, with two horns.'],
+    ['Ram', 'A ram (a male sheep) stood there.'],
+    ['Grecia', '"Grecia" is [[note:greece|Greece]].'],
+    ['Decree', 'A *decree* is an order from a ruler.'],
+    ['Taxed', '"Taxed" here means written on a list, so that taxes could be paid.'],
+    ['Caesar Augustus', 'Caesar Augustus was the emperor, the chief ruler, of Rome.'],
+    ['Empires', 'An *empire* is one power that rules many peoples.'],
+  ])('is refused explained again: %s, in %s', (term, sentence) => {
+    expect(again(sentence)).toEqual([term]);
+  });
+
+  test.each([
+    'The brass is the third kingdom.',
+    'The image is an outline of history.',
+    'The ram was thrown down by the goat, and no sheep could stand before him.',
+    'The decree was obeyed in Galilee.',
+    'A *captive* is a person carried off in a war.',
+  ])('may be used, and another word explained: %s', (sentence) => {
+    expect(again(sentence)).toEqual([]);
+  });
+
+  test('is refused with its lesson, its line and the sentence, in the chapter and in the guide', () => {
+    const sentence = 'Brass is a hard yellow metal made from copper.';
+    const after = (file: string) => String(textOf(file).split('\n').length + 1);
+    const added = (text: string) => `${text}\n${sentence}`;
+    const said = `"Brass" is explained in the margin and again in the sentence: ${sentence}`;
+    expect(refusalOf(CHAPTER, added)).toBe(`content/${CHAPTER}:${after(CHAPTER)}: ${said}`);
+    const GUIDE = 'lessons/033/guide.md';
+    expect(guideRefusal(GUIDE, added)).toBe(`content/${GUIDE}:${after(GUIDE)}: ${said}`);
   });
 });
 
