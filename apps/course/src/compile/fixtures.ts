@@ -66,7 +66,8 @@ const cellsOf = (record: Exclude<RecordBlock, { readonly _tag: 'Heading' }>) => 
 /**
  * The Study law on one chapter: what of its study breaks it. Every question has a passage, whose
  * blocks are the chapter's own and follow one another; every answer's words are there, as the
- * chapter's record is stored in `from`, and are marked in the text.
+ * chapter's record is stored in `from`, and are marked in a block of that passage. A block marked for
+ * a question outside its passage, or with none of its answer's words, is a fault.
  */
 export const studyFaults = (from: Content, { book, n, text, passages }: ReadChapter) => {
   const file = recordFile.chapter(book.id, n);
@@ -82,15 +83,35 @@ export const studyFaults = (from: Content, { book, n, text, passages }: ReadChap
   );
   const ids = text.map((block) => ('ref' in block && 'id' in block && block.id) || '');
   const lettersOf = (words: string) => words.replace(/[^\p{L}\d]/gu, '');
-  const litBy = (id: string) =>
-    lettersOf(
-      text
-        .flatMap((block) => passagesOf(block).flat())
-        .filter((run) => run.answers?.includes(id) === true)
-        .map((run) => `${run.before ?? ''}${run.text}${run.after ?? ''}`)
-        .join(''),
+  const marks = text.flatMap((block, at) => {
+    const runs = passagesOf(block).flat();
+    return [...new Set(runs.flatMap((run) => run.answers ?? []))].map((id) => ({
+      id,
+      block: ids[at] ?? '',
+      lit: lettersOf(
+        runs
+          .filter((run) => run.answers?.includes(id) === true)
+          .map((run) => `${run.before ?? ''}${run.text}${run.after ?? ''}`)
+          .join(''),
+      ),
+    }));
+  });
+  const strays = marks
+    .filter(
+      ({ id, block, lit }) =>
+        !passages.some(
+          ({ blocks, asks }) =>
+            blocks.includes(block) &&
+            asks.some(
+              (ask) => ask.id === id && ask.words.some((each) => lit.includes(lettersOf(each))),
+            ),
+        ),
+    )
+    .map(
+      ({ id, block, lit }) =>
+        `${book.id} ${String(n)} ${id}: marked where its answer is not, at ${block}: ${lit}`,
     );
-  return passages.flatMap(({ blocks, asks }) => {
+  const faults = passages.flatMap(({ blocks, asks }) => {
     const first = ids.indexOf(blocks[0] ?? '-');
     const isWhole =
       first >= 0 && blocks.every((id, at) => stored.has(id) && ids[first + at] === id);
@@ -101,10 +122,12 @@ export const studyFaults = (from: Content, { book, n, text, passages }: ReadChap
         words
           .filter(
             (each) =>
-              !says.some((said) => said.includes(each)) || !litBy(id).includes(lettersOf(each)),
+              !says.some((said) => said.includes(each)) ||
+              !marks.some((mark) => mark.id === id && mark.lit.includes(lettersOf(each))),
           )
           .map((each) => `${book.id} ${String(n)} ${id}: ${each}`),
       ),
     ];
   });
+  return [...faults, ...strays];
 };
