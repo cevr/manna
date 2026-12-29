@@ -5,7 +5,6 @@ import * as KeyValueStore from 'effect/persistence/KeyValueStore';
 import type * as Atom from 'effect/reactivity/Atom';
 
 import { Seats } from './margin.ts';
-import type { Section } from './url.ts';
 
 /**
  * How far down a page he stood, and which of the parts it folds away were open, in the order he
@@ -53,7 +52,8 @@ export const standOn = (entry: string): Option.Option<Stand> =>
 export type Goal = Data.TaggedEnum<{
   readonly Stay: {};
   readonly Top: {};
-  readonly At: { readonly section: Section };
+  /** A section of the front page, or a paragraph of a chapter, by its id. */
+  readonly At: { readonly section: string };
   readonly Again: { readonly stand: Stand };
 }>;
 export const Goal = Data.taggedEnum<Goal>();
@@ -91,7 +91,7 @@ export const landingOf = (arrival: {
   readonly page: string;
   /** The page of the entry before, if there was one. */
   readonly before: Option.Option<string>;
-  readonly section: Option.Option<Section>;
+  readonly section: Option.Option<string>;
   readonly left: Option.Option<Stand>;
 }): Landing => {
   const { navigation, page, before, section, left } = arrival;

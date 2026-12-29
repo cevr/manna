@@ -12,7 +12,7 @@ export const NotePage = (props: { readonly note: Note }) => (
     <For each={props.note.text}>
       {(block, at) => <Piece block={block} opens={props.note.opens} lead={at() === 0} />}
     </For>
-    <h2>Verses</h2>
+    <h2 class="label">Verses</h2>
     <For each={props.note.verses}>
       {(verse) => (
         <blockquote class="verse">
@@ -23,7 +23,7 @@ export const NotePage = (props: { readonly note: Note }) => (
     </For>
     <Ties title="Linked from" ties={props.note.linkedFrom} />
     <Show when={props.note.neighbours.length > 0}>
-      <h2>Neighbours</h2>
+      <h2 class="label">Neighbours</h2>
       <For each={props.note.neighbours}>
         {(block) => <Piece block={block} opens={props.note.opens} />}
       </For>

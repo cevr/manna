@@ -34,7 +34,8 @@ const chunksOf = (lines: ReadonlyArray<Line>) =>
     ];
   });
 
-const slugOf = (text: string) =>
+/** The name a heading or a printed reference goes by in an address. */
+export const slugOf = (text: string) =>
   text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

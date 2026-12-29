@@ -606,7 +606,7 @@ Stories in time order. Each one leaves behind one picture that a later prophecy 
 - **Needs first:** 11, 28
 - **Scripture:** 2 Kings 24-25 (picked); Jeremiah 25:11-12; Daniel 1:1-2
 - **Sources:** PK 407-476; SDP 14-19
-- **History:** 606 B.C., Daniel [[note:babylon|carried away]]; Jeremiah's seventy years
+- **History:** [[year:babylon-takes-judah|606 B.C.]], Daniel [[note:babylon|carried away]]; Jeremiah's seventy years
 - **Types:** none
 - **Visuals:** V28 Kings and captivities of Israel and Judah (to draw); V30 Babylon and its neighbours, about 600 B.C. (found map)
 - **Questions from:** PK 34-38; SDP I
@@ -723,7 +723,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 35, 37
 - **Scripture:** Daniel 5; Isaiah 44:27-45:1
 - **Sources:** SDP 68-76; PK 522-538; DAR 94-105
-- **History:** 538 B.C., Cyrus takes [[note:babylon|the city]]
+- **History:** [[year:babylon-falls|538 B.C.]], Cyrus takes [[note:babylon|the city]]
 - **Types:** Babylon's fall and the river: read again at Revelation 16:12
 - **Visuals:** V39 The hand on the wall (found)
 - **Questions from:** SDP VI; PK 43
@@ -762,7 +762,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 39
 - **Scripture:** Daniel 2:39; 8:21-22
 - **Sources:** SDP 104-109, 179-189; DAR 129-131
-- **History:** 331 B.C., Arbela; 323, Alexander dies; four generals
+- **History:** [[year:greece-rises|331 B.C.]], Arbela; 323, Alexander dies; four generals
 - **Types:** none
 - **Visuals:** V42 Alexander at Babylon (found); V43 Alexander's empire and its four parts (found map)
 - **Questions from:** SDP XIV
@@ -775,7 +775,7 @@ The great image first, because it is the simplest whole prophecy and every later
 - **Needs first:** 41
 - **Scripture:** Daniel 2:40; Luke 2:1; John 19:15
 - **Sources:** SDP 200-217; DAR 60-66
-- **History:** 161 B.C., league with the Jews; 63, Pompey; 31, Actium; Augustus
+- **History:** [[year:rome-rises|161 B.C.]], league with the Jews; 63, Pompey; 31, Actium; Augustus
 - **Types:** none
 - **Visuals:** V44 Rome's provinces (found map)
 - **Questions from:** SDP XV
@@ -817,7 +817,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Needs first:** 44
 - **Scripture:** Daniel 7:7, 19, 23-24
 - **Sources:** SDP 93.2; DAR 117, 126-131; SSP 192.1; BHB 120.5, 120.8
-- **History:** Rome divided, A.D. 351-476
+- **History:** Rome divided, A.D. 351 to [[year:rome-divided|A.D. 476]]
 - **Types:** none
 - **Visuals:** V47 The ten kingdoms on the map (to draw)
 - **Questions from:** SDP VIII; DAR 7
@@ -882,7 +882,7 @@ The same ground as Daniel 2, with the church added. Church history is taught ins
 - **Needs first:** 12, 37, 49
 - **Scripture:** Daniel 7:25; Revelation 12:6; 13:5
 - **Sources:** DAR 141.1, 262.2-262.3; SDP 97.1; GC 266.3, 439.2
-- **History:** 533, Justinian's letter; 538 to 1798
+- **History:** 533, Justinian's letter; [[year:papal-years-begin|A.D. 538]] to [[year:papal-years-end|1798]]
 - **Types:** none
 - **Visuals:** V52 1260, 1290 and 1335 (to draw)
 - **Questions from:** SDP VIII; DAR 7
@@ -1027,7 +1027,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Needs first:** 60
 - **Scripture:** Ezra 6:14; 7:7-9, 11-26; Nehemiah 2:1-8
 - **Sources:** PK 607-645; SDP 126, 176.3; DAR 197.2-206.2; GC 326.3-327.1
-- **History:** 457 B.C.; Nehemiah, 444
+- **History:** [[year:decree-of-artaxerxes|457 B.C.]]; Nehemiah, 444
 - **Types:** none
 - **Visuals:** V62 Artaxerxes gives the decree; the walls rise (found); V60 Three decrees on one line (to draw)
 - **Questions from:** PK 50, 52; DAR 9
@@ -1104,7 +1104,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Needs first:** 66
 - **Scripture:** Acts 7:54-60; 8:4; 13:46
 - **Sources:** AA 97-122; DAR 204.3; GC 328.1
-- **History:** A.D. 34; then A.D. 70
+- **History:** [[year:seventy-weeks-end|A.D. 34]]; then A.D. 70
 - **Types:** none
 - **Visuals:** V67 Stephen looks up (to paint); V64 The seventieth week enlarged (to draw)
 - **Questions from:** AA 10, 12
@@ -1117,7 +1117,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **Needs first:** 67
 - **Scripture:** Daniel 8:14; 9:24-27
 - **Sources:** DAR 206.3-207.3; GC 328.2, 410.1; SDP 131-133; CIS 187-197
-- **History:** 457 B.C. to autumn 1844
+- **History:** 457 B.C. to autumn [[year:days-end|1844]]
 - **Types:** none
 - **Visuals:** V68 The 2300 years (to draw); V69 The 2300 years, blank (to draw)
 - **Questions from:** SDP X; DAR 8-9; CIS 27

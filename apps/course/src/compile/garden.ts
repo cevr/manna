@@ -10,6 +10,7 @@ import { fileName } from '../content/names.ts';
 import {
   type Block,
   BookId,
+  type Deeper,
   type Front,
   LinkKind,
   type Opens,
@@ -20,7 +21,7 @@ import {
   Verse,
 } from '../content/schema.ts';
 import { tieAsks } from './asks.ts';
-import { blocksOf, passagesOf, recordOf, typed } from './blocks.ts';
+import { blocksOf, passagesOf, recordOf, slugOf, typed } from './blocks.ts';
 import { BOOKS } from './books.ts';
 import { readCourse } from './course.ts';
 import {
@@ -34,14 +35,17 @@ import {
   targetOf,
   versesOf,
 } from './library.ts';
+import { annotated, lettered } from './letters.ts';
 import { joined, set, targetsOf, withoutMarks, wordsOf } from './links.ts';
 import type { Content } from './site.ts';
 import { decodeJson, type Line, linesOf, refuse, sectionsOf } from './source.ts';
+import { readYears } from './years.ts';
 
 const GARDEN = 'garden/';
 const VERSES = `${GARDEN}verses.json`;
 const CHAPTERS = `${GARDEN}chapters.md`;
 const INDEX = `${GARDEN}index.md`;
+const YEARS = `${GARDEN}years.md`;
 
 const LessonRecord = Schema.Struct({
   picture: Schema.Struct({
@@ -92,7 +96,7 @@ const linksWritten = (content: Content): ReadonlyArray<Written> =>
       linesOf(file, text).flatMap((at) => [
         ...[...at.text.matchAll(/\[\[([^:\]|]*):?([^\]|]*)/g)]
           .map(([, kind = '', id = '']) => ({ at, kind, id }))
-          .filter(({ kind }) => kind !== 'page'),
+          .filter(({ kind }) => !['page', 'year'].includes(kind)),
         ...(/^verses: (.+)$/.exec(at.text)?.[1]?.split(', ') ?? []).map((id) => ({
           at,
           kind: 'verse',
@@ -230,7 +234,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
   const notes = yield* Effect.forEach(files('notes'), (file) =>
     Effect.gen(function* () {
       const record = yield* recordOf(file, yield* read(file));
-      const blocks = blocksOf(record.body).map(citing);
+      const blocks = (yield* annotated(record.body, blocksOf(record.body))).map(citing);
       const at = blocks.findIndex((block) => block._tag === 'Heading' && block.id === 'neighbours');
       const cut = [at, blocks.length].find((each) => each >= 0) ?? blocks.length;
       return {
@@ -289,6 +293,52 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
     return `/course/${name}`;
   };
 
+  /** The sources of a written lesson, each once: those its record quotes, then the others the plan names. */
+  const deeperOf = Effect.fn('garden.deeper')(function* (
+    file: string,
+    n: number,
+    quotes: (typeof LessonRecord.Type)['deeper'],
+  ) {
+    const quoted = yield* Effect.forEach(quotes, ({ book, where, text, ref }) => {
+      const [cited] = chaptersCited(library, ref);
+      if (cited?.book !== book)
+        return refuse({ file, line: 1 }, `${ref} is not in a chapter of "${titleIn(book)}"`);
+      return Effect.succeed({
+        title: titleIn(book),
+        where: `${authorOf(book)?.author ?? ''}. ${where}`,
+        to: targetOf(cited),
+        excerpt: { text, ref, at: slugOf(ref) },
+      });
+    });
+    const named = quoted.map(({ to }) => to.id);
+    const twice = quoted.find(({ to }, at) => named.indexOf(to.id) !== at);
+    if (twice !== undefined)
+      return yield* refuse(
+        { file, line: 1 },
+        `${twice.excerpt.ref} quotes a chapter quoted before it`,
+      );
+    const others = (lessonOf(n)?.sources ?? []).flatMap(
+      ({ code, book, ref }): ReadonlyArray<Deeper> => {
+        const chapters = chaptersCited(library, `${code} ${ref}`);
+        if (chapters.length === 0)
+          return [{ title: set(book || code), where: set(`${code} ${ref}`) }];
+        return chapters.map((cited) => ({
+          title: titleIn(cited.book),
+          where: `${authorOf(cited.book)?.author ?? ''}, ${nameOf(library, cited)}, ${set(cited.ref)}`,
+          to: targetOf(cited),
+        }));
+      },
+    );
+    const keyOf = ({ to, where }: Deeper) => to?.id ?? where;
+    const keys = others.map(keyOf);
+    return [
+      ...quoted,
+      ...others.filter(
+        (each, at) => !named.includes(keyOf(each)) && keys.indexOf(keyOf(each)) === at,
+      ),
+    ];
+  });
+
   const written = yield* Effect.forEach(files('lessons'), (file) =>
     Effect.gen(function* () {
       const number = file.slice(`${GARDEN}lessons/`.length, -'.json'.length);
@@ -300,7 +350,8 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       );
       const chapter = `lessons/${number}/chapter.md`;
       const record = yield* recordOf(chapter, yield* read(chapter));
-      const [lead, ...text] = blocksOf(record.body.filter((line) => !line.text.startsWith('# ')));
+      const lines = record.body.filter((line) => !line.text.startsWith('# '));
+      const [lead, ...text] = yield* annotated(lines, blocksOf(lines));
       if (lead === undefined || lead._tag !== 'Words')
         return yield* refuse(
           { file: chapter, line: 1 },
@@ -341,15 +392,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
           caption: picture.caption,
         },
         blocks,
-        deeper: deeper.map(({ book, where, text: quoted, ref }) => ({
-          title: titleIn(book),
-          where: `${authorOf(book)?.author ?? ''}. ${where}`,
-          text: quoted,
-          ref,
-          ...chaptersCited(library, ref)
-            .slice(0, 1)
-            .map((cited) => ({ cites: targetOf(cited) }))[0],
-        })),
+        deeper: yield* deeperOf(file, n, deeper),
       };
     }),
   );
@@ -454,7 +497,8 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       } = yield* chapterOf(content, library, verseOf, cited);
       const { book, n } = cited;
       const key = [asked].filter(() => book === ASKS.book && n === ASKS.n).join('');
-      const { asks, text } = yield* tieAsks(key, n, printed);
+      const { asks, text: tied } = yield* tieAsks(key, n, printed);
+      const text = lettered(tied);
       const self = targetOf(cited);
       const near = (at: number) => Option.map(library.chapter(book, at), refOf);
       return {
@@ -473,6 +517,16 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       } as const;
     }),
   );
+  for (const { n, deeper } of written)
+    for (const { to, excerpt } of deeper) {
+      const read = chapters.find(({ book, n: at }) => to?.id === `${book.id}-${String(at)}`);
+      if (read === undefined || excerpt === undefined) continue;
+      if (!read.text.some((block) => 'id' in block && block.id === excerpt.at))
+        return yield* refuse(
+          { file: `${GARDEN}lessons/${String(n).padStart(3, '0')}.json`, line: 1 },
+          `${excerpt.ref} is no paragraph of its chapter`,
+        );
+    }
   const contents = BOOKS.map(
     ({ id, title, author }) =>
       ({
@@ -515,7 +569,6 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       text,
       plan,
       deeper: own?.deeper ?? [],
-      books: booksOf(n),
       needs: lesson.needs.map((each) => tieTo(each.n, canOf(each.n))),
       linkedFrom: [
         ...unlocks.map((each) => tieTo(each, `Needs this lesson first. ${canOf(each)}`)),
@@ -585,6 +638,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       author: book.author,
       chapters: library.book(book.id).chapters.length,
     })),
+    years: yield* readYears(planText, YEARS, yield* read(YEARS)),
     index,
     notes: noteIds,
     last: course.lessons.length,

@@ -7,7 +7,10 @@ import { hrefOf, routeOf, to, WORKSHOP } from './url.ts';
 
 const front: Pick<Front, 'last' | 'books' | 'notes'> = {
   last: 191,
-  books: [{ id: 'cis', title: '', author: '', chapters: 50 }],
+  books: [
+    { id: 'cis', title: '', author: '', chapters: 50 },
+    { id: 'dar', title: '', author: '', chapters: 34 },
+  ],
   notes: ['babylon'],
 };
 const read = (href: string) => routeOf(front, href);
@@ -18,8 +21,24 @@ describe('the reader’s addresses', () => {
     expect(read(to.front('books'))).toEqual({ _tag: 'Front', at: 'books' });
     expect(read(to.lesson(33))).toEqual({ _tag: 'Lesson', lesson: 33 });
     expect(read(to.book('cis'))).toEqual({ _tag: 'Book', book: 'cis' });
-    expect(read(to.chapter('cis', 50))).toEqual({ _tag: 'Chapter', book: 'cis', chapter: 50 });
-    expect(read(to.chapter('cis', 1))).toEqual({ _tag: 'Chapter', book: 'cis', chapter: 1 });
+    expect(read(to.chapter('cis', 50))).toEqual({
+      _tag: 'Chapter',
+      book: 'cis',
+      chapter: 50,
+      at: '',
+    });
+    expect(read(to.chapter('cis', 1))).toEqual({
+      _tag: 'Chapter',
+      book: 'cis',
+      chapter: 1,
+      at: '',
+    });
+    expect(read(to.chapter('dar', 2, 'dar-56-3'))).toEqual({
+      _tag: 'Chapter',
+      book: 'dar',
+      chapter: 2,
+      at: 'dar-56-3',
+    });
     expect(read(to.note('babylon'))).toEqual({ _tag: 'Note', note: 'babylon' });
   });
 
