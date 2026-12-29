@@ -13,7 +13,8 @@
  * Each stop is drawn by its distance from the notch, as v2 draws it: the
  * stop at the notch 1.3 times its neighbours' size, the stops fading toward
  * the row's ends, faintest `FADE` detents away; a wrapping row's stops
- * stand on a ring (`ringOf`, `slotOf`). The notch stretches to 2.2 and
+ * stand on a ring (`ringOf`, `slotOf`). An `even` dial's stops, words to
+ * choose among, all stand at one size and strength. The notch stretches to 2.2 and
  * back over `NOTCH` ms on each detent the row reaches, but not with Reduce
  * Motion on. Each detent the finger or the glide passes is told as a
  * `detent` cue, in order, and `onTurn` once with the latest (`turnOf`).
@@ -75,8 +76,10 @@ export interface DialProps<A> {
   readonly dial: DialName;
   /** What VoiceOver names the dial by, and a test finds it by. */
   readonly label: string;
-  /** The small word at the row's left; a drum (`axis` `column`) draws none. */
-  readonly title: string;
+  /** The small word at the row's left; without one the stops have the row's whole width, and a drum (`axis` `column`) draws none. */
+  readonly title?: string;
+  /** Whether every stop stands at one size and strength, for stops that are words to choose among (`stopPose`). */
+  readonly even?: boolean;
   /** `row` (the default), a sideways dial with its name; `column`, a drum. */
   readonly axis?: Axis;
   readonly stops: ReadonlyArray<A>;
@@ -164,6 +167,7 @@ function Dial<A>(props: DialProps<A>) {
     drawStop,
     testID,
     resets = 0,
+    even = false,
     axis = 'row',
   } = props;
   const drum = axis === 'column';
@@ -344,7 +348,10 @@ function Dial<A>(props: DialProps<A>) {
         touchAction: pick(drum, 'pan-x', 'pan-y'),
       }}
     >
-      {!drum && <RowName title={title} />}
+      {!drum &&
+        Option.toArray(Option.fromUndefinedOr(title)).map((name) => (
+          <RowName key={name} title={name} />
+        ))}
       <div
         ref={windowRef}
         style={{
@@ -373,6 +380,7 @@ function Dial<A>(props: DialProps<A>) {
               place={place}
               ring={ring}
               axis={axis}
+              even={even}
               testID={testID}
             >
               {Option.match(stop, {
@@ -482,6 +490,7 @@ function Stop({
   place,
   ring,
   axis,
+  even,
   testID,
   children,
 }: {
@@ -490,10 +499,14 @@ function Stop({
   readonly place: Value<number>;
   readonly ring: number;
   readonly axis: Axis;
+  readonly even: boolean;
   readonly testID: string;
   readonly children: ReactNode;
 }) {
-  const pose = useDeriveFields(() => stopPose(slotOf(n, place.get(), ring)), [n, place, ring]);
+  const pose = useDeriveFields(
+    () => stopPose(slotOf(n, place.get(), ring), even),
+    [n, place, ring, even],
+  );
   const drum = axis === 'column';
   return (
     <div
@@ -543,6 +556,7 @@ const same = <A,>(a: DialProps<A>, b: DialProps<A>) =>
   a.dial === b.dial &&
   a.label === b.label &&
   a.title === b.title &&
+  a.even === b.even &&
   a.stops === b.stops &&
   a.index === b.index &&
   a.wrap === b.wrap &&

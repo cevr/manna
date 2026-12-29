@@ -277,7 +277,7 @@ interface Marking {
   readonly any: boolean;
 }
 
-function Line({
+export function Line({
   index,
   words,
   text,

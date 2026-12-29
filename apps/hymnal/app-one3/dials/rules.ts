@@ -72,8 +72,9 @@ export const followOf = (heard: Heard, index: number, resets: number): Meet => {
 /** How far a stop is drawn from the notch, in detents, before it is at its faintest. */
 export const FADE = 3.6;
 
-/** Where a stop drawn `x` points from the notch stands, as v2 draws it: its shift, its size (1.3 at the notch) and how seen (faintest `FADE` detents away). */
-export const stopPose = (x: number) => {
+/** Where a stop drawn `x` points from the notch stands, as v2 draws it: its shift, its size (1.3 at the notch) and how seen (faintest `FADE` detents away); an `even` stop only shifts. */
+export const stopPose = (x: number, even = false) => {
+  if (even) return { translateX: x, scale: 1, opacity: 1 };
   const d = Math.abs(x / DETENT);
   return {
     translateX: x,

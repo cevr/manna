@@ -4,7 +4,8 @@
  * `Appearance` (System, Light, Dark), which every screen follows at once;
  * `Chords`, its switch felt as the player's (`chordsCue`), and while
  * chords are on `Chord style` and, under its own heading, `Chord
- * placement`; `Sounds and haptics`, felt at once when turned on and
+ * placement`, a line of the page under the sheet (or a sample) showing the
+ * chosen one (`PlacementExample`); `Sounds and haptics`, felt at once when turned on and
  * silent when turned off; with chords on, where the device has the tuner's
  * ear, `Tuner`, opening the tuner; `Downloads` (`offline/Downloads.tsx`);
  * then `About`. A card opened while the sheet is up takes its place
@@ -12,6 +13,7 @@
  */
 
 import { useAtom, useAtomValue } from '@effect/atom-react';
+import { Option } from 'effect';
 import { useRouter } from 'one';
 import { Scroll } from 'one/ui';
 
@@ -22,8 +24,10 @@ import type { Appearance } from '~/settings';
 
 import { available } from '~/tuner/native';
 
+import { PlacementExample } from '../dials/PlacementExample';
 import { Downloads } from '../offline/Downloads';
 import { useGivesWay } from '../player/givesWay';
+import { shownPage } from '../player/page';
 import { PressArea } from '../ui/Press';
 import { settings } from '../state/store';
 import { About } from './About';
@@ -51,6 +55,7 @@ export function Settings() {
             <Choices label="Chord style" value={settings.chordStyle} choices={chordStyles} />
             <Heading top={16}>Chord placement</Heading>
             <Choices label="Chord placement" value={settings.placement} choices={placements} />
+            <GlobalExample />
           </>
         )}
         <FeelSwitch />
@@ -60,6 +65,12 @@ export function Settings() {
       </div>
     </Scroll>
   );
+}
+
+/** What the global placement does, on a line it changes. */
+function GlobalExample() {
+  const open = Option.map(useAtomValue(shownPage), (page) => page.number);
+  return <PlacementExample open={open} placement={useAtomValue(settings.placement)} differing />;
 }
 
 /** `Tuner`: opens the guitar tuner over Settings; its `›` hidden from VoiceOver. */

@@ -1,14 +1,19 @@
 /**
- * One hymn's chord placement in the player sheet, as v2's
- * (`src/player/PlacementDial.tsx`): a level-2 heading `Chord placement`, a
- * stopping dial titled `PLACE` over the placements (`Beat`, `Simpler`,
- * `File`, `~/chord-choices`), its stops hidden from assistive technology
- * and its value the placement's long name; a turn sets the hymn's own
- * placement. `Use global` (named `Use global chord placement`, showing the
- * global placement, ticked while the hymn follows it) returns the hymn to
- * the global placement with the `reset` cue, as a double tap on the dial
- * does, and the dial is drawn again at the global stop. A hymn with no
- * chords draws nothing.
+ * One hymn's chord placement in the player sheet: a level-2 heading `Chord
+ * placement`; on one panel, a stopping dial over the placements (`Beat`,
+ * `Simpler`, `File`, `~/chord-choices`) and under it a line of the hymn as
+ * the chosen one lays its chords (`PlacementExample`); then the switch `Use
+ * global`. The dial's names stand at one size and weight, the chosen one in
+ * the chord colour, hidden from assistive technology, its value the
+ * placement's long name; it draws no title, since the heading names it and
+ * the three names need the width. A turn sets the hymn's own placement and
+ * so turns `Use global` off. The switch (named `Use global chord
+ * placement`) is on for a hymn with no placement of its own, the default,
+ * and the line under it says what all hymns use and, while off, what this
+ * one does (`standingOf`): turned on it returns the hymn to the global
+ * placement with the `reset` cue, as a double tap on the dial does, and the
+ * dial is drawn again at the global stop; turned off it keeps the placement
+ * showing as the hymn's own. A hymn with no chords draws nothing.
  */
 
 import { useAtom, useAtomValue } from '@effect/atom-react';
@@ -16,17 +21,19 @@ import { Option } from 'effect';
 import { memo, useRef, useState } from 'react';
 
 import { placements } from '~/chord-choices';
-import { useCue } from '~/feel/cue';
+import { plain, useCue } from '~/feel/cue';
 import { hasChords } from '~/hymns/chords';
-import { DETENT } from '~/player/dial';
 
+import { pick } from '../player/pick';
 import { MOST_SCALE } from '../player/scale';
+import { Switch } from '../player/Switch';
 import { useCappedTextSize } from '../ui/textSize';
 import { DialView } from './Dial';
+import { nameOf, standingOf } from './example';
 import { DialPanel } from './Panel';
+import { PlacementExample } from './PlacementExample';
 import { reader } from './reader';
 import { resetCue } from './rules';
-import { GlobalButton } from './GlobalButton';
 
 const marks = placements.map((choice) => choice.mark);
 
@@ -38,17 +45,6 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
     0,
     placements.findIndex((choice) => choice.value === effective),
   );
-  const said = Option.getOrElse(
-    Option.map(Option.fromUndefinedOr(placements[index]), (choice) => choice.label),
-    () => '',
-  );
-  const globalLabel = Option.getOrElse(
-    Option.map(
-      Option.fromUndefinedOr(placements.find((choice) => choice.value === global)),
-      (choice) => choice.label,
-    ),
-    () => '',
-  );
   const cue = useCue();
   const generation = useRef(0);
   const [resets, reset] = useState(0);
@@ -58,6 +54,10 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
     reset(generation.current);
     setOwn('inherit');
     cue(resetCue);
+  };
+  const keep = () => {
+    setOwn(effective);
+    cue(plain('switch-off'));
   };
   const heading = useCappedTextSize(13, MOST_SCALE);
   if (!Option.exists(reader.book.of(number), hasChords)) return <></>;
@@ -81,11 +81,11 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
           dial="placement"
           testID="dial-placement"
           label="Chord placement"
-          title="PLACE"
+          even
           stops={marks}
           index={index}
           wrap={false}
-          said={said}
+          said={nameOf(effective)}
           drawStop={(mark, current) => <PlaceMark mark={mark} current={current} />}
           onTurn={(to) => {
             if (epoch !== generation.current) return;
@@ -96,26 +96,39 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
           }}
           onReset={inherit}
         />
+        <PlacementExample open={Option.some(number)} placement={effective} />
       </DialPanel>
-      <GlobalButton following={following} global={globalLabel} onPress={inherit} />
+      <div className="switch-row" data-testid="placement-global">
+        <div style={{ display: 'flex', flexDirection: 'column', flexShrink: 1, gap: 2 }}>
+          <span aria-hidden style={{ fontSize: 17, color: 'var(--ink)' }}>
+            Use global
+          </span>
+          <span style={{ fontSize: 13, color: 'var(--muted)' }}>
+            {standingOf(following, effective, global)}
+          </span>
+        </div>
+        <Switch
+          label="Use global chord placement"
+          checked={following}
+          onChange={(on) => pick(on, inherit, keep)()}
+        />
+      </div>
     </div>
   );
 });
 
-/** The most a mark's size may be and stay on one line inside its detent, as v2's `adjustsFontSizeToFit` shrinks it: a letter about 0.6 of the size wide. */
-const fitOf = (mark: string) => (DETENT - 6) / (0.6 * mark.length);
-
-/** A placement's mark on the dial, hidden from assistive technology, the one at the notch in the chord colour. */
+/** A placement's name on the dial, hidden from assistive technology: every one at one size and weight, the one at the notch in the chord colour. */
 function PlaceMark({ mark, current }: { readonly mark: string; readonly current: boolean }) {
-  const size = Math.min(useCappedTextSize(12, MOST_SCALE), fitOf(mark));
+  const fontSize = useCappedTextSize(13, MOST_SCALE);
   return (
     <span
       aria-hidden
       style={{
-        fontSize: size,
+        fontSize,
         textSizeAdjust: 'none',
+        fontWeight: 500,
         whiteSpace: 'nowrap',
-        color: (current && 'var(--chord)') || 'var(--muted)',
+        color: pick(current, 'var(--chord)', 'var(--ink)'),
       }}
     >
       {mark}

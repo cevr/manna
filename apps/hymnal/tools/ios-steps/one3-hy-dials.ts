@@ -11,7 +11,8 @@
  * dials shut; the dials' panel casting its shadow in light and dark; in the
  * sheet, the tempo dial (its read-out, `Tap`, a turn, `Reset tempo`), the
  * chip's 44-point box, and the placement dial (its level-2 heading, a turn
- * to `As the file plays`, `Use global` selected while followed). Each
+ * to each choice shown on a line of the hymn with its sentence, the switch
+ * `Use global` on while followed, each part in place at every text size). Each
  * check prints one line, `ok` or `FAIL`, named `dials: …`.
  */
 
@@ -413,36 +414,117 @@ async function tempoTurn(d: IosDrive, r: ReturnType<typeof reader>) {
   );
 }
 
-/** The placement dial and Use global, further down the sheet. */
+/** The placement section's parts as VoiceOver reads them: the dial, the picture of its line, the sentence under it, and Use global with what it stands on. */
+const placed = (ns: Node[]) => {
+  const at = (is: (label: string, n: Node) => boolean) => ns.find((n) => is(n.label ?? '', n));
+  return {
+    dial: at((l, n) => l === 'Chord placement' && n.type === 'Slider'),
+    picture: at((l) => l.startsWith('Example: ')),
+    says: at((l) => /^(Chords change|Fewer changes)/.test(l)),
+    global: at((l, n) => l === 'Use global chord placement' && n.type === 'Switch'),
+    stands: at((l) => /All hymns: /.test(l)),
+  };
+};
+
+/** The placement dial, the line that shows its choice, and Use global, further down the sheet. */
 async function placement(d: IosDrive, r: ReturnType<typeof reader>) {
   const { report, drive } = d;
   await drive(['scroll', 'down']);
   await Bun.sleep(1000);
-  let ns = await r.all();
-  const heading = r.find(ns, 'Chord placement', 'Other');
-  const place = r.find(ns, 'Chord placement', 'Slider');
-  const selected = async () =>
-    r.find(await r.all(), 'Use global chord placement', 'Button')?.selected === true;
-  const followed = await selected();
-  await r.turn(place, 2);
-  ns = await r.all();
-  const own = r.find(ns, 'Chord placement', 'Slider')?.value;
-  const unfollowed = await selected();
-  await r.press(r.find(ns, 'Use global chord placement', 'Button')?.rect);
-  await Bun.sleep(900);
-  ns = await r.all();
-  const back = r.find(ns, 'Chord placement', 'Slider')?.value;
-  const refollowed = await selected();
+  const heading = r.find(await r.all(), 'Chord placement', 'Other');
+  const read = async () => {
+    const seen = placed(await r.all());
+    return {
+      dial: seen.dial?.value,
+      picture: seen.picture?.label,
+      says: seen.says?.label,
+      state: `${seen.global?.value} ${seen.stands?.label}`,
+    };
+  };
+  const press = async () => {
+    await r.press(placed(await r.all()).global?.rect);
+    await Bun.sleep(900);
+  };
+  const first = await read();
+  await r.turn(placed(await r.all()).dial, 1);
+  const simpler = await read();
+  await r.turn(placed(await r.all()).dial, 1);
+  const file = await read();
+  await press();
+  const back = await read();
+  await press();
+  const kept = await read();
+  await press();
+  const again = await read();
   report(
-    "dials: the placement dial under its level-2 heading turns the hymn's own placement, and Use global brings the global one back, selected",
+    'dials: under its level-2 heading the placement dial shows a line of the hymn with its chords as each choice lays them, and one sentence for it',
     heading?.value === '2' &&
-      place?.value === 'On the beat' &&
-      followed &&
-      own === 'As the file plays' &&
-      !unfollowed &&
-      back === 'On the beat' &&
-      refollowed,
-    `heading level=${heading?.value} placement "${place?.value}" → "${own}" → "${back}"; Use global selected ${followed} → ${unfollowed} → ${refollowed}`,
+      first.dial === 'On the beat' &&
+      simpler.dial === 'Simpler' &&
+      file.dial === 'As the file plays' &&
+      first.picture !== undefined &&
+      simpler.picture !== undefined &&
+      simpler.picture !== first.picture &&
+      new Set([first.says, simpler.says, file.says]).size === 3 &&
+      back.picture === first.picture,
+    [first, simpler, file].map((s) => `${s.dial}: ${s.says} [${s.picture}]`).join(' | '),
+  );
+  report(
+    'dials: Use global is on until the hymn has a placement of its own, says what all hymns use and what this one does, and turns both ways',
+    first.state === '1 All hymns: On the beat' &&
+      simpler.state === '0 This hymn: Simpler. All hymns: On the beat' &&
+      file.state === '0 This hymn: As the file plays. All hymns: On the beat' &&
+      back.state === first.state &&
+      back.dial === 'On the beat' &&
+      kept.state === '0 This hymn: On the beat. All hymns: On the beat' &&
+      again.state === first.state,
+    [first, simpler, file, back, kept, again].map((s) => s.state).join(' | '),
+  );
+  await placementSizes(d, r);
+}
+
+/** The placement section at the least, the default and the largest text size, light and dark: each part inside the sheet, none over the next. */
+async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
+  const sizes = ['extra-small', 'large', 'accessibility-extra-extra-extra-large'] as const;
+  const seen: string[] = [];
+  let whole = true;
+  for (const size of sizes) {
+    await contentSize(d.udid, size);
+    await Bun.sleep(1200);
+    for (let tries = 0; tries < 4; tries++) {
+      const foot = placed(await r.all()).stands?.rect;
+      const top = placed(await r.all()).dial?.rect;
+      if (foot && top && top.y > 80 && foot.y + foot.height < 840) break;
+      const by = top && top.y <= 80 ? 200 : -200;
+      await d.drive(['swipe', '12', '500', '12', String(500 + by)]);
+      await Bun.sleep(900);
+    }
+    const now = placed(await r.all());
+    const rects = [now.dial, now.picture, now.says, now.stands].map((n) => n?.rect);
+    const fits = rects.every(
+      (rect, k) =>
+        rect !== undefined &&
+        rect.x >= 0 &&
+        rect.x + rect.width <= 402 &&
+        rect.y >= (rects[k - 1]?.y ?? 0) + (rects[k - 1]?.height ?? 0) - 1,
+    );
+    whole &&= fits;
+    seen.push(
+      `${size}: ${rects.map((rect) => (rect ? `${Math.round(rect.y)}+${Math.round(rect.height)}` : 'none')).join(' ')}`,
+    );
+    for (const scheme of ['light', 'dark'] as const) {
+      await appearance(d.udid, scheme);
+      await Bun.sleep(700);
+      await d.screenshot(`placement-${size}-${scheme}`, 402);
+    }
+    await appearance(d.udid, 'light');
+  }
+  await contentSize(d.udid, 'large');
+  await Bun.sleep(900);
+  d.report(
+    'dials: the placement dial, its line, its sentence and Use global stand one under another inside the sheet at every text size',
+    whole,
+    seen.join(' | '),
   );
 }
 

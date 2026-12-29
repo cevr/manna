@@ -6,7 +6,8 @@
  * fresh again: the home title row's gear opening Settings as a half-height
  * sheet; its headings, radios (`radio button, checked`) and switches as v2
  * names them, the Chords heading standing apart; chords on showing Chord
- * style and Chord placement and off hiding them; Sounds and haptics turning
+ * style and Chord placement and off hiding them; the placement chosen shown
+ * on a sample line; Sounds and haptics turning
  * off and on; About's credits and links, and the Gemma Terms shown in place
  * and hidden; Appearance chosen in Settings redrawing a hymn page and its
  * bar at once; a hymn page's head line a button `About this hymn` whose
@@ -187,6 +188,7 @@ export async function settingsChecks(d: IosDrive) {
   await d.open();
   await gearCheck(k);
   await chordsChecks(k);
+  await placementSample(k);
   await aboutAppCheck(k);
   await appearanceCheck(k);
   await aboutSheetChecks(k);
@@ -233,6 +235,36 @@ async function gearCheck(k: Kit) {
       find(ns, 'Chord style') === undefined,
     `${appearance} | Chords ${chords} | Sounds and haptics ${feel} | headings ${heads.join(', ')}`,
   );
+}
+
+/** The placement chosen in Settings over home shown on the sample line, light and dark; the sheet opened again before and after, chords off as found. */
+async function placementSample(k: Kit) {
+  await k.close();
+  await k.settingsSheet();
+  await k.tap(find(await k.all(), 'Chords', 'Switch'));
+  const shown: string[] = [];
+  for (const choice of ['On the beat', 'Simpler', 'As the file plays', 'On the beat']) {
+    await k.reach(choice);
+    await k.row(choice);
+    shown.push(
+      (await k.all()).find((n) => (n.label ?? '').startsWith('Example: '))?.label ?? 'none',
+    );
+    if (choice === 'Simpler')
+      for (const scheme of ['light', 'dark'] as const) {
+        await appearance(k.d.udid, scheme);
+        await Bun.sleep(700);
+        await k.d.screenshot(`placement-settings-${scheme}`, 402);
+      }
+    await appearance(k.d.udid, 'light');
+  }
+  k.d.report(
+    'settings: with no hymn open, the placement chosen shows on a sample line, its chords laid each way',
+    new Set(shown.slice(0, 3)).size === 3 && shown[3] === shown[0] && !shown.includes('none'),
+    shown.join(' | '),
+  );
+  await k.close();
+  await k.settingsSheet();
+  await k.tap(find(await k.all(), 'Chords', 'Switch'));
 }
 
 /** Chords on and off with what it shows, the switch and the stored setting agreeing after each press; the Chords heading apart; Sounds and haptics turned, stored with it. */

@@ -72,6 +72,10 @@ describe('a stop drawn by its distance from the notch (I5)', () => {
     expect(stopPose(-DETENT).scale).toBe(1);
     expect(stopPose(-1.8 * DETENT).opacity).toBeCloseTo(0.6);
   });
+  test('the placements, words to choose among, all stand at one size and strength', () => {
+    const poses = [-DETENT, 0, DETENT, 2 * DETENT].map((x) => stopPose(x, true));
+    expect(poses.map((pose) => [pose.scale, pose.opacity])).toEqual(poses.map(() => [1, 1]));
+  });
 });
 
 describe("the dials' popover in motion (I1, I18, Q3, Q5)", () => {
