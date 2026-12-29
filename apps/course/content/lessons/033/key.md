@@ -7,7 +7,7 @@ form: key
 
 # Teacher's key 33. Gold, Silver, Brass, Iron
 
-For the teacher only. Each answer gives the source's own words, then the reference. SDP is Haskell's *Story of Daniel the Prophet*; DAR is Uriah Smith's *Daniel and the Revelation* (1897); PK is Ellen White's *Prophets and Kings*; BHB is Haskell's *Bible Handbook*; BRHC89 is *Bible Readings for the Home Circle* (1889).
+For the teacher only. With each answer you will find the words of the book it is taken from, then the reference. SDP is Haskell's *Story of Daniel the Prophet*; DAR is Uriah Smith's *Daniel and the Revelation* (1897); PK is Ellen White's *Prophets and Kings*; BHB is Haskell's *Bible Handbook*; BRHC89 is *Bible Readings for the Home Circle* (1889).
 
 **Aim.** The learner names the four kingdoms in order and shows from the Bible how he knows.
 
@@ -32,22 +32,22 @@ Numbers in brackets after 1 to 6 are Haskell's item numbers in chapter II.
 7. **God.** "the God of heaven, since he is the one who has given him his kingdom" (DAR 43.1)
 8. **His kingdom.** "the kingdom, not the person of the king, was meant" (DAR 52.1)
 9. **Riches and splendour, not power.** "it was inferior in wealth, luxury, and magnificence" (DAR 52.2)
-   The chapter says only "worth less", so take "it was worth less" as right and add this.
+   In the chapter we say only "worth less", so take "it was worth less" as right and add this.
 10. **Greece.** "Grecia now comes into the field of vision" (DAR 54.2); "the rough goat is the king of Grecia" (Daniel 8:21)
 11. **Rome.** "One kingdom did this, and one only, and that was Rome. It conquered Grecia" (DAR 56.3)
 12. **It conquered and crushed the others.** "it subdued all things; like iron, it broke in pieces and bruised" (DAR 56.3)
 
 ## The three plain questions
 
-Take any answer that holds the point.
+Accept any answer that has the main point.
 
 13. God was showing the king what would come after him. Babylon would not last; others would follow, and God knew them all. Ellen White: "The dream of the great image, opening before Nebuchadnezzar events reaching to the close of time, had been given that he might understand the part he was to act in the world’s history" (PK 503.1)
-14. Babylon (Daniel 1:1; 2:38), Medo-Persia (Daniel 5:28; 8:20) and Greece (Daniel 8:21). Daniel does not name the fourth. History shows that Rome conquered Greece, and Luke 2:1 shows Rome's emperor giving orders to "all the world".
+14. Babylon (Daniel 1:1; 2:38), Medo-Persia (Daniel 5:28; 8:20) and Greece (Daniel 8:21). Daniel does not name the fourth. We know from history that Rome conquered Greece, and in Luke 2:1 Rome's emperor gives orders to "all the world".
 15. The learner's own words. A text to give: "he removeth kings, and setteth up kings" (Daniel 2:21).
 
 ## The filled diagram
 
-Gold: Babylon, Daniel 2:38. Silver: Medo-Persia, Daniel 5:28 or 8:20. Brass: Greece, Daniel 8:21. Iron: Rome, Luke 2:1 (shown, not named, in Daniel 2:40). The answer copy is `image-labelled.svg`.
+Gold: Babylon, Daniel 2:38. Silver: Medo-Persia, Daniel 5:28 or 8:20. Brass: Greece, Daniel 8:21. Iron: Rome, Luke 2:1 (Daniel speaks of this kingdom in 2:40 but does not name it). The answer copy is `image-labelled.svg`.
 
 ---
 
@@ -61,17 +61,17 @@ Gold: Babylon, Daniel 2:38. Silver: Medo-Persia, Daniel 5:28 or 8:20. Brass: Gre
 | Matched with history | The fourth kingdom is Rome |
 | Still to come | Nothing in this lesson. The stone is lesson 34 |
 
-Daniel 2:38 does not use the word "Babylon". It says "Thou", and Daniel 1:1 calls him "Nebuchadnezzar king of Babylon". Haskell argues for Rome in the same way as the chapter: "The names of three kingdoms were given in the Old Testament; hence, Rome must be the fourth." (BHB 115.16)
+The word "Babylon" is not in Daniel 2:38. Daniel says "Thou" to the king, and in Daniel 1:1 he is called "Nebuchadnezzar king of Babylon". Haskell argues for Rome as we do in the chapter: "The names of three kingdoms were given in the Old Testament; hence, Rome must be the fourth." (BHB 115.16)
 
 ### Where the writers differ
 
-- **"Inferior" (2:39).** Smith limits it to riches: "Not in power; for it was its conqueror. Not in extent" (DAR 52.2). Haskell makes it a general decline: "all following kingdoms deteriorated from Babylon" (SDP 35.3). Ellen White speaks of moral worth: "these sank lower and still lower in the scale of moral worth" (PK 501.3). These can stand together. The chapter says only "worth less".
-- **Who took Babylon.** Daniel 5:31 names Darius the Mede; Smith has Cyrus take the city and give his uncle Darius the first place (DAR 53.1). Lesson 39 treats it. Here say only "the Medes and Persians".
+- **"Inferior" (2:39).** Smith limits it to riches: "Not in power; for it was its conqueror. Not in extent" (DAR 52.2). Haskell makes it a general decline: "all following kingdoms deteriorated from Babylon" (SDP 35.3). Ellen White speaks of moral worth: "these sank lower and still lower in the scale of moral worth" (PK 501.3). All three can be true. In the chapter we say only "worth less".
+- **Who took Babylon.** In Daniel 5:31 it is Darius the Mede. Smith says that Cyrus took the city and gave his uncle Darius the first place (DAR 53.1). We come to this in lesson 39. Here say only "the Medes and Persians".
 - **What each metal stands for in us.** Haskell gives each kingdom a sin: pride, cruelty, reason set above God's word, and God's law changed (BHB 118.3). It is a good thought for an older class. It is his application, not Daniel's words.
 
 ### The gloss of years
 
-The learner's page gives no dates in this lesson, because the plan asks for the names only. If someone asks, give the first column.
+We give the learner no dates in this lesson, because we are teaching only the names here. If someone asks, give the first column.
 
 | Event | Taught | Other years, and who holds them | How they fit |
 |---|---|---|---|
@@ -85,11 +85,11 @@ The other histories' years come from the course plan, section 6, and its researc
 ### Questions likely to come
 
 - **"Did Babylon really rule the whole earth?"** Smith: "all provinces or countries against which Babylon did move in the hight of its power, were subdued by its arms" (DAR 45.2, continued on page 46). God had said, "all nations shall serve him" (Jeremiah 27:7).
-- **"Luke says all the world. Did Rome rule China?"** The words mean the world Rome ruled and counted. Ellen White: "The decree of imperial Rome for the enrollment of the peoples of her vast dominion" (DA 44.2).
+- **"Luke says all the world. Did Rome rule China?"** Luke means the world that Rome ruled and counted. Ellen White: "The decree of imperial Rome for the enrollment of the peoples of her vast dominion" (DA 44.2).
 - **"Why not a fifth kingdom?"** That is lesson 34. Daniel 2:41 says, "the kingdom shall be divided".
 - **"Why did God tell a heathen king?"** To show him that "He has power over the kingdoms of the world" (PK 497.4), and for the sake of God's own people (Daniel 2:30).
 
 ### Slips in the old books
 
-- SDP 35.5, in the margin, prints Daniel 8:21, 22 for the words of 8:20, 21, and "Luke 1:2, 3" for Luke 2:1-3.
-- Haskell's question 4 (item 20) goes on to Rome's division, and question 5 (item 21) to the iron and clay. Those parts are kept for lesson 34.
+- In the margin of SDP 35.5, Daniel 8:21, 22 is printed for the words of 8:20, 21, and "Luke 1:2, 3" for Luke 2:1-3.
+- In question 4 (item 20) Haskell goes on to Rome's division, and in question 5 (item 21) to the iron and clay. We keep those parts for lesson 34.

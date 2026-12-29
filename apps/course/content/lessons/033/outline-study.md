@@ -16,7 +16,7 @@ Ellen White wrote: "Prophecy has traced the rise and progress of the world’s g
 - Daniel 2:37, 38. The head of gold, Babylon. Prophets and Kings, 498, 504.
 - Jeremiah 27:6, 7. God gave Babylon the nations, until its own time should come.
 - Daniel 2:39. A second kingdom, inferior to Babylon. Prophets and Kings, 501.
-- Daniel 5:28. Its name: the Medes and Persians. Prophets and Kings, 531.
+- Daniel 5:28. It was the kingdom of the Medes and Persians. Prophets and Kings, 531.
 - Isaiah 45:1. Cyrus, who took Babylon, was called by name before his birth. Prophets and Kings, 551.
 - Daniel 8:20. The ram with two horns, Media and Persia.
 - Daniel 2:39, last part. A third kingdom, of brass, to rule over all the earth.
