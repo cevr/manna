@@ -1,6 +1,7 @@
 ---
 title: Greece
 kind: Kingdom
+form: short
 verses: daniel-8-21
 ---
 

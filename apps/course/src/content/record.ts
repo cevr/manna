@@ -70,3 +70,18 @@ export const recordFile = {
   verses: 'books/verses.jsonl',
   chapter: (book: BookId, n: number) => `books/${book}/${String(n).padStart(3, '0')}.jsonl`,
 } as const;
+
+/**
+ * A type and its antitype as a line of `garden/types/<note>.jsonl`. A verse is named as it is read,
+ * `Jeremiah 51:7`; `said` is `the Bible` or the writer who calls it a type, `sources` are paragraphs
+ * such as `SSP 304.2`, and `quote` is the sentence of one of them that says it.
+ */
+export const TypeRecord = Schema.Struct({
+  type: Schema.String,
+  antitype: Schema.String,
+  typeVerses: Schema.Array(Schema.String),
+  antitypeVerses: Schema.Array(Schema.String),
+  said: Schema.String,
+  sources: Schema.Array(Schema.String),
+  quote: Schema.optionalKey(Schema.String),
+});
