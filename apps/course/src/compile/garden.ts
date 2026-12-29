@@ -144,21 +144,27 @@ const linksOf = (blocks: ReadonlyArray<Block>, say: (sentence: string) => string
     }),
   ]);
 
-/** The page a record has: where a link to `to` stands in `sources`, one line for each record. */
-const linkedFrom = (sources: ReadonlyArray<Source>, to: Target): ReadonlyArray<Tie> =>
-  sources
-    .filter(({ self }) => Option.isNone(self) || !isSame(self.value, to))
-    .flatMap(({ self, title, links }) =>
-      links
-        .filter((link) => isSame(link.to, to))
-        .slice(0, 1)
-        .map(({ why }) =>
-          Option.match(self, {
-            onNone: () => ({ title, why }),
-            onSome: (own) => ({ to: own, title, why }),
+/** Answers for any page which of `sources` link to it, one line for each record. */
+const tiesOf = (sources: ReadonlyArray<Source>) => {
+  const keyOf = ({ kind, id }: Target) => `${kind}:${id}`;
+  const ties = Map.groupBy(
+    sources.flatMap(({ self, title, links }) => {
+      const own = Option.map(self, keyOf);
+      const first = new Map(links.toReversed().map(({ to, why }) => [keyOf(to), why]));
+      return [...first]
+        .filter(([key]) => !Option.contains(own, key))
+        .map(([key, why]) => ({
+          key,
+          tie: Option.match(self, {
+            onNone: (): Tie => ({ title, why }),
+            onSome: (to): Tie => ({ to, title, why }),
           }),
-        ),
-    );
+        }));
+    }),
+    ({ key }) => key,
+  );
+  return (to: Target): ReadonlyArray<Tie> => (ties.get(keyOf(to)) ?? []).map(({ tie }) => tie);
+};
 
 const readable = (html: string) =>
   set(
@@ -396,18 +402,25 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
     }),
   );
 
+  /** What the plan takes each lesson from, by its number, with the chapters each source cites. */
+  const taken = new Map(
+    course.lessons.map(({ n, sources }) => [
+      n,
+      sources.map((source) => ({
+        ...source,
+        chapters: chaptersCited(library, `${source.code} ${source.ref}`),
+      })),
+    ]),
+  );
   /** The books a lesson is taken from, each chapter of them that is here linked. */
   const sourcesOf = (n: number): ReadonlyArray<Run> =>
-    (lessonOf(n)?.sources ?? []).flatMap(({ code, book, ref }, at) => {
-      const chapters = chaptersCited(library, `${code} ${ref}`);
-      return [
-        { text: `${['', '; '][Number(at > 0)] ?? ''}${set(`${book || code} ${ref}`)}` },
-        ...chapters.flatMap((cited, order): ReadonlyArray<Run> => [
-          { text: [': ', ', '][Number(order > 0)] ?? '' },
-          { text: nameOf(library, cited), link: targetOf(cited) },
-        ]),
-      ];
-    });
+    (taken.get(n) ?? []).flatMap(({ code, book, ref, chapters }, at) => [
+      { text: `${['', '; '][Number(at > 0)] ?? ''}${set(`${book || code} ${ref}`)}` },
+      ...chapters.flatMap((cited, order): ReadonlyArray<Run> => [
+        { text: [': ', ', '][Number(order > 0)] ?? '' },
+        { text: nameOf(library, cited), link: targetOf(cited) },
+      ]),
+    ]);
   const booksOf = (n: number): Extract<Block, { readonly _tag: 'Named' }> => ({
     _tag: 'Named',
     rows: [{ name: 'Books', runs: joined(sourcesOf(n)) }].filter((row) => row.runs.length > 0),
@@ -441,8 +454,8 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       written.find((each) => each.n === n)?.blocks ?? [],
       (sentence) => `“${sentence}”`,
     );
-    const inBooks = (lessonOf(n)?.sources ?? []).flatMap(({ code, ref }) =>
-      chaptersCited(library, `${code} ${ref}`).map((cited) => ({
+    const inBooks = (taken.get(n) ?? []).flatMap(({ chapters }) =>
+      chapters.map((cited) => ({
         to: targetOf(cited),
         why: `Taken from ${set(cited.ref)}.`,
       })),
@@ -481,7 +494,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       ['A note.', ...[sentence].filter((said) => said !== '').map((said) => `“${said}”`)].join(' '),
     ),
   }));
-  const sources = [...lessonSources, ...chapterSources, ...noteSources];
+  const linkedFrom = tiesOf([...lessonSources, ...chapterSources, ...noteSources]);
 
   const every = BOOKS.flatMap(({ id }) =>
     library.book(id).chapters.map(({ n }): Cited => ({ book: id, n })),
@@ -505,7 +518,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
         section: indexed.section ?? '',
         supplied: indexed.supplied === true,
         heading: titles.find((each) => isSame(each.self, self))?.runs ?? [{ text: indexed.title }],
-        linkedFrom: linkedFrom(sources, self),
+        linkedFrom: linkedFrom(self),
         before: near(n - 1),
         after: near(n + 1),
         text,
@@ -572,7 +585,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
         ...sharing
           .filter(({ n: at }, order) => sharing.findIndex((each) => each.n === at) === order)
           .map(({ n: at, why }) => tieTo(at, why)),
-        ...linkedFrom(sources, { kind: 'lesson', id: String(n) }),
+        ...linkedFrom({ kind: 'lesson', id: String(n) }),
       ],
       before: near(n - 1),
       after: near(n + 1),
@@ -586,7 +599,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
         _tag: 'Note',
         ...note,
         verses: note.verses.flatMap((id) => verses[id] ?? []),
-        linkedFrom: linkedFrom(sources, { kind: 'note', id: note.id }),
+        linkedFrom: linkedFrom({ kind: 'note', id: note.id }),
         opens: opensOf([...note.text, ...note.neighbours]),
       }) as const,
   );

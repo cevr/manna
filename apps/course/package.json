@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
     "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/course.test.ts ./src/compile/decisions.test.ts ./src/compile/progress.test.ts ./scripts",
-    "test:guides": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/questions.test.ts",
+    "test:guides": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/questions.test.ts ./src/compile/study.test.ts",
     "test:site": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/site.test.ts ./src/compile/written.test.ts",
     "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/workshop ./src/parts",
     "test:garden": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/garden.test.ts",

@@ -95,9 +95,8 @@ export const FrontPage = (props: { readonly front: Front }) => {
         <h2 id="books-h">Books to read and answer</h2>
         <p class="under">
           You can read the old books here, chapter by chapter, and open each verse they cite beside
-          its line. At the end of{' '}
-          <Link href={to.chapter('cis', 1)}>the first chapter of The Cross and Its Shadow</Link> you
-          will find questions to answer from memory.
+          its line. At the end of the first chapter of The Cross and Its Shadow you will find{' '}
+          <Link href={to.chapter('cis', 1)}>questions to answer from memory</Link>.
         </p>
         <ul class="books">
           <For each={props.front.books}>
