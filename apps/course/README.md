@@ -21,7 +21,7 @@ bunx vite preview --host 0.0.0.0 --port 8268 --strictPort   # serves dist/ to th
 bun run test:slow  # typecheck, every unit test, the build, and the browser check at 390 and 1280 px
 ```
 
-The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
+The unit tests are cut into `test:law`, `test:guides`, `test:questions`, `test:site`, `test:page`,
 `test:garden`, `test:notes`, `test:copy`, `test:books` and `test:reader`. The browser check keeps a
 picture of each reader's page, light and dark, in `node_modules/.cache/reader-shots/`.
 
@@ -45,6 +45,7 @@ no longer reads fails the build and the tests with its name and line:
 | `sdp-questions/`                | Haskell's 642 questions on Daniel, the chapters' titles, the Outline Study and its diagram    |
 | `ssp-questions/questions.jsonl` | Haskell's 797 questions on Revelation, taken from the local corpus by `bun run ssp-questions` |
 | `cis-questions/`                | the 824 questions and 215 exercises written for The Cross and Its Shadow, with their key      |
+| `<book>-questions/`             | the questions of each new guide, a file a chapter, and `book.json`: see below                 |
 | `garden/`                       | what the reader's site alone has: notes, verses, chapters to read, the index                  |
 
 **An answer** is one entry of `decisions-answers.json`:
@@ -81,13 +82,66 @@ size, change the number there with it.
 
 Our own sentences follow "How we write" in section 2 of `course.md`. `src/compile/copy.ts` holds what
 a script can: it reads every file of `garden/`, every written lesson but its `sources.md`, the lines of
-the plan that stand on a page and every cell of its tables, the questions of `cis-questions/cis-key.jsonl`,
-and the words in `index.html`, in the reader's own pages and in `src/compile/garden.ts`. The build is
+the plan that stand on a page and every cell of its tables, the questions we wrote
+and their answers in every `<book>-questions/` folder, and the words in `index.html`, in the reader's own pages and in `src/compile/garden.ts`. The build is
 refused with the file, the line and the mark at a stock word, a signpost, a label that announces, a
 thing made to do what a person does, "not only X, but Y", a dash in the middle of a sentence, or a
 third paragraph running that opens with "So", "Yet" or "But". Words between quotation marks and verses
 set apart are not read. `REACH` in `copy.ts` lists all that the law reads; the study guides in
 `content/guides/` are not in it.
+
+## The questions of a guide
+
+A folder `content/<book>-questions/` with a `book.json` is a book that asks questions. The compile,
+"Study this chapter", the workshop's guides and the laws all take their books from there, so a new
+folder needs no change to the code. `src/content/questions.ts` is the shape of both files.
+
+- **`book.json`** says whose the questions are: `printed` by the author with no answers, or `written`
+  by us. A guide written chapter by chapter has a `scope`: its chapters under the classes of
+  `course.md` (`core`, `supporting`, `background`) and those that are `written` whole, which alone are
+  asked on the site.
+- **`NNN.jsonl`** holds one chapter, an item a line:
+
+```json
+{
+  "chapter": 3,
+  "n": 1,
+  "parts": [
+    {
+      "question": "Who foretold the great apostasy?",
+      "reply": "The apostle Paul foretold it.",
+      "refcode": "GC 49.1",
+      "answer": [
+        "The apostle Paul, in his second letter to the Thessalonians, foretold the great apostasy"
+      ]
+    }
+  ]
+}
+```
+
+`reply` is the answer in our words. `refcode` is the paragraph that answers, by its reference, with
+`; ` between two. `answer` is the words that answer, just as they stand there. `verses` are places of
+the Bible that the paragraph cites. An item has a second part only where that question cannot be read
+without the first. `content/gc-questions/003.jsonl` is a chapter whole.
+
+`bun run questions <book> [chapter]` holds a book to its laws in under a second and says where each
+chapter stands. A chapter named is held as if it were marked. The **Written law**
+(`src/compile/questions-law.ts`, in `test:questions` and in the build) refuses, with file and line:
+
+- a chapter marked written whose questions are more than a quarter off the number its class asks for:
+  one for every 75 words in core, 120 in supporting, 200 in background, and 100 in Smith. The rates
+  are read from `course.md`. The quarter is the bound its rule for questions sets
+  (`research/01-ssp-questions.md`, section 9);
+- an answer whose words are not in each paragraph it cites, or a paragraph of another chapter;
+- a question out of the chapter's order, asked twice, or with no `reply`;
+- a chapter whose class is not the plan's.
+
+A chapter declared and not marked is "to write", which is no fault. No law can tell that the words
+answer the question: read each beside its paragraph.
+
+A good question is short, is answered from its paragraph alone, and asks one fact. It keeps the
+Bible's words where the book quotes them, and does not give its answer away. Never add what the book
+does not say there, and never alter a quotation.
 
 ## Links, notes and chapters
 
