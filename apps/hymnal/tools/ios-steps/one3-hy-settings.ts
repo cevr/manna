@@ -16,14 +16,18 @@
  * the sheet was; an irregular metre grouping no hymns; a topic closing onto
  * home's Topics tab at it; a passage searching home for itself with the
  * keyboard down; the player sheet's Reading group; its dial held to v2's
- * cap of 1.3 at the largest text size; and every setting chosen through
+ * cap of 1.3 at the largest text size; at that size every label pressed in
+ * Settings read whole in the picture, the Gemma Terms button standing two
+ * lines tall; and every setting chosen through
  * the screens coming back after a relaunch. Each check prints one line.
  */
 
 import { pressBeside } from '../ios-beside';
 import { inHymnal } from '../ios-front';
+import { shots } from '../ios-shapes';
 import { openLink, contentSize, appearance, installed, uninstalled } from '../ios-sim';
 import { app, screen } from '../ios-touch';
+import { wordReader } from '../ios-words';
 import { stored as storeValue } from '../ios-store';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
@@ -189,6 +193,7 @@ export async function settingsChecks(d: IosDrive) {
   await aboutMoves(k);
   await readingChecks(k);
   await readingCap(k);
+  await largestLabels(k);
   await persistCheck(k);
   await contentSize(d.udid, 'large');
   await k.fresh();
@@ -549,6 +554,117 @@ async function readingCap(k: Kit) {
     "reading: at the largest text size the size dial's A grows only to v2's cap of 1.3",
     large > 0 && big / large > 1.15 && big / large <= 1.4,
     `A ink ${large.toFixed(1)} -> ${big.toFixed(1)} pt (${(big / Math.max(large, 1)).toFixed(2)})`,
+  );
+}
+
+/** The least height of the Gemma Terms button at the largest text size, in points: two of the 53-point lines iOS draws its 15-point words in there. */
+const TERMS_TWO_LINES = 2 * 53;
+
+/** A label or Vision's reading of it as the letters alone, those Vision takes for one another told as one. */
+const letters = (text: string) =>
+  text
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]/g, '')
+    .replaceAll(/[l1]/g, 'i')
+    .replaceAll('0', 'o');
+
+/** The rows a control's words stand in: its frame's, and for a switch, whose frame is its knob's alone, the two lines beside it. */
+const rowOf = (type: string, { y, height }: Rect) => {
+  const beside = type === 'Switch' ? 40 : 0;
+  return { top: y - beside, bottom: y + height + beside };
+};
+
+/** What a finger presses on the shown sheet, by name: buttons, switches, links and radios, those of the screen under the sheet (told before its grabber) left out. */
+const pressables = (ns: Node[]) =>
+  ns
+    .slice(ns.findIndex((n) => n.label === 'Sheet Grabber') + 1)
+    .flatMap(({ label, type = '', value = '', rect }) =>
+      label && rect && (['Button', 'Switch', 'Link'].includes(type) || [RADIO, OFF].includes(value))
+        ? [{ key: `${type} ${label}`, label, rect, ...rowOf(type, rect) }]
+        : [],
+    );
+
+/** Whether `words`, read from a picture, hold every letter of `label` in order, one letter misread at most (`Tuner` as `luner`); a label cut short holds too few letters. */
+const readsWhole = (words: string, label: string) => {
+  const read = letters(words);
+  const want = letters(label);
+  return Array.from({ length: Math.max(0, read.length - want.length + 1) }, (_, at) => at).some(
+    (at) => [...want].filter((letter, k) => letter !== read[at + k]).length <= 1,
+  );
+};
+
+/**
+ * Each pressable of the shown sheet, scrolled to its end: its height and
+ * the words Vision reads in the rows its frame spans, taken once that frame
+ * stands wholly on the screen; `unread` those that never stood so.
+ */
+async function labelsDrawn(k: Kit, name: string) {
+  const { drive, screenshot } = k.d;
+  const words = await wordReader();
+  const drawn = new Map<string, { label: string; height: number; words: string }>();
+  const met = new Set<string>();
+  let before = '';
+  for (let page = 0; page < 30; page++) {
+    const shown = pressables(await k.all());
+    const place = JSON.stringify(shown);
+    if (place === before) break;
+    before = place;
+    for (const { key } of shown) met.add(key);
+    const whole = shown.filter(
+      ({ key, rect, top, bottom }) =>
+        !drawn.has(key) && rect.height > 0 && top >= 70 && bottom <= screen.height,
+    );
+    if (whole.length > 0) {
+      const shot = await screenshot(`${name}-${page}`, screen.width);
+      const lines = (await words(`${shots}/${name}-${page}.png`))
+        .toString()
+        .split('\n')
+        .filter(Boolean)
+        .map((l) => {
+          const [box = '', text = ''] = l.split('\t');
+          const [x = 0, y = 0, , h = 0] = box.split(' ').map((v) => Number(v) / shot.scale);
+          return { x, middle: y + h / 2, text };
+        })
+        .toSorted((a, b) => (Math.abs(a.middle - b.middle) < 12 ? a.x - b.x : a.middle - b.middle));
+      for (const { key, label, rect, top, bottom } of whole)
+        drawn.set(key, {
+          label,
+          height: rect.height,
+          words: lines
+            .filter((l) => l.middle >= top && l.middle <= bottom)
+            .map((l) => l.text)
+            .join(' '),
+        });
+    }
+    await drive(['swipe', '200', '620', '200', '420']);
+    await Bun.sleep(1200);
+  }
+  const cut = [...drawn.values()].filter((d) => !readsWhole(d.words, d.label));
+  return { drawn, cut, unread: [...met].filter((key) => !drawn.has(key)) };
+}
+
+/** At the largest text size, with every row of Settings shown: no pressed label cut in the picture (the tree tells its whole name either way), and the Gemma Terms button as tall as its words' two lines. */
+async function largestLabels(k: Kit) {
+  const { udid, report } = k.d;
+  await k.relaunch();
+  await k.settingsSheet();
+  await k.tap(find(await k.all(), 'Chords', 'Switch'));
+  await contentSize(udid, 'accessibility-extra-extra-extra-large');
+  await k.relaunch();
+  await k.settingsSheet();
+  const { drawn, cut, unread } = await labelsDrawn(k, 'settings-largest');
+  await contentSize(udid, 'large');
+  await k.fresh();
+  const terms = drawn.get('Button Gemma Terms of Use');
+  report(
+    'settings: at the largest text size the Gemma Terms button stands as tall as the two lines its words take',
+    (terms?.height ?? 0) >= TERMS_TWO_LINES,
+    `${Math.round(terms?.height ?? 0)} pt, two lines ${TERMS_TWO_LINES} pt; read "${terms?.words ?? 'none'}"`,
+  );
+  report(
+    "settings: at the largest text size every pressed label's words are drawn whole",
+    drawn.size > 0 && cut.length === 0 && unread.length === 0,
+    `${drawn.size} read: ${[...drawn.values()].map((d) => `${d.label} ${Math.round(d.height)}`).join(' | ')}; cut ${cut.map((c) => `"${c.label}" as "${c.words}"`).join(', ') || 'none'}; never whole on the screen ${unread.join(', ') || 'none'}`,
   );
 }
 

@@ -74,7 +74,7 @@ Waits on the owner's call: does the One 3 hymnal ship on Android? (P4b, Android'
 - Rows: A22, H18, P4b
 - Writes: `app-one3/player/*.android.tsx`, `app-one3/config/*`
 - Simulator: no: an Android device or emulator
-- Done: ruled out, the rows are dropped with the ruling's words; ruled in, a hymn plays through the `One.Audio` One 3.23.0's Android host ships, and Back and the position bar are read on an emulator, where a cue is felt and makes no sound.
+- Done: ruled out, the rows are dropped with the ruling's words; ruled in, a hymn plays through the `One.Audio` One 3.26.4's Android host ships by its source (never built or run here), and Back and the position bar are read on an emulator, where a cue is felt and makes no sound.
 
 ## 10. `one3-hy-cutover`
 
