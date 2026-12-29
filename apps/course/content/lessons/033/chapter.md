@@ -108,9 +108,9 @@ We know from history too that Rome conquered the Greeks and then many other land
 
 | Metal | Kingdom | How we know |
 |---|---|---|
-| Gold | Babylon | The Bible says so: [[verse:daniel-1-1|Daniel 1:1]]; [[verse:daniel-2-38|2:38]] |
-| Silver | Medo-Persia | The Bible says so: [[verse:daniel-5-28|Daniel 5:28]]; [[verse:daniel-8-20|8:20]] |
-| Brass | Greece | The Bible says so: [[verse:daniel-8-21|Daniel 8:21]] |
+| Gold | Babylon | We read it in the Bible: [[verse:daniel-1-1|Daniel 1:1]]; [[verse:daniel-2-38|2:38]] |
+| Silver | Medo-Persia | We read it in the Bible: [[verse:daniel-5-28|Daniel 5:28]]; [[verse:daniel-8-20|8:20]] |
+| Brass | Greece | We read it in the Bible: [[verse:daniel-8-21|Daniel 8:21]] |
 | Iron | Rome | We learn it from history and from [[verse:luke-2-1|Luke 2:1]] |
 
 We find three of the names in the book of Daniel. We find the fourth by laying the Bible beside history.
