@@ -88,8 +88,11 @@ export const REACH = {
 export const isRead = (file: string) =>
   Object.values(REACH.content).some((files) => files.test(file));
 
-/** Our own words in a record kept as JSON: what a picture shows, a row of types, a question. The rest of it is quoted. */
-const KEPT = /"(?:alt|caption|type|antitype|question)": ?"((?:[^"\\]|\\.)*)"/g;
+/** What stands before the words of a picture's label in its record: how far down the picture it is. */
+const LABELLED = /("at": [\d.]+,\s*)"text"/g;
+
+/** Our own words in a record kept as JSON: what a picture shows and its labels, a row of types, a question. The rest of it is quoted. */
+const KEPT = /"(?:alt|caption|label|where|type|antitype|question)": ?"((?:[^"\\]|\\.)*)"/g;
 
 /** A row of a table cut into its cells, or a line that is none. */
 const inCells = (line: Line): ReadonlyArray<Line> => {
@@ -99,7 +102,7 @@ const inCells = (line: Line): ReadonlyArray<Line> => {
 
 /** The lines of a file that stand on a page, a table's by its cells. */
 const linesRead = (file: string, text: string): ReadonlyArray<Line> => {
-  const lines = linesOf(file, text);
+  const lines = linesOf(file, text.replace(LABELLED, '$1"label"'));
   if (file === 'course.md') return lines.filter((line) => PLANNED.test(line.text)).flatMap(inCells);
   if (file.endsWith('.md')) return lines.flatMap(inCells);
   return lines.flatMap((line) =>

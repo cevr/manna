@@ -73,6 +73,7 @@ describe('the copy', () => {
     ],
     ['course.md', '| Babylon | **History shows it.** |', LABEL],
     ['course.md', '- **Sources:** SDP 50, a pivotal chapter', WORD],
+    ['garden/lessons/033.json', '"at": 11.2, "text": "A vibrant head of gold"', WORD],
     ['cis-questions/cis-key.jsonl', '{"question": "What does Psalm 56:8 show?"}', THING],
   ])('of %s is refused at its line for "%s"', (file, planted, name) => {
     const text = content.get(file) ?? '';
