@@ -27,7 +27,7 @@ The reader is anyone. Clear writing serves the child and the scholar alike, so t
 
 - **Sentences** are short, about 12 words on average and seldom over 20.
 - **One idea to a paragraph,** two to four sentences long.
-- **Every hard word and every name is explained where it is first met,** in the same sentence or the next. "Pagan: a worshipper of idols." It then goes in the word list at the back.
+- **Every hard word and every name is explained once, where it is first met:** in the margin note on the site and in the margin or at the foot of the printed page, never again in a sentence. "Pagan: a worshipper of idols." The sentences go on with what the page teaches. It then goes in the word list at the back.
 - **A story before an argument.** Tell what happened, then ask what it means.
 - **One main picture to a lesson.** Other pictures serve the slides.
 - **Small steps.** Depth comes from the number of steps, not from hard steps. A sum is worked one line at a time.
@@ -50,7 +50,7 @@ A sitting: review questions (3 minutes); the story (5); the passage read aloud (
 One guide for each source book. It follows the book chapter by chapter. For every chapter it holds, in this order:
 
 1. **The chapter in three sentences,** and its pages.
-2. **Words explained:** each hard word, person and place, one line each.
+2. **Words explained:** each hard word, person and place, one line each, and explained nowhere else in the guide.
 3. **Verses at hand.** Each key verse printed in full from the King James Bible, with a one-line gloss in the form of Haskell's *Bible Handbook*: a reference, then one plain statement of what the verse proves, then the Spirit of Prophecy reference where there is one. Five to ten verses.
 4. **The questions.** Haskell's own where he wrote them. Elsewhere new ones in his manner, by the rule set in research 01, section 9, and marked as new.
 5. **Three plain questions of the course's own** (what does it mean, how do you know, so what), under their own heading. Haskell's questions ask only for what the page says; a beginner also needs to ask what it means.
@@ -2717,9 +2717,9 @@ Every lesson is made in four forms from one source page, so they never disagree.
 
 | Form | Spec | What the repo has | What must be built |
 |---|---|---|---|
-| **Textbook chapter** (`chapter.md`) | 900-1,200 words of prose. Opens with a story; key verses printed in full; one main picture; words explained as met; ends with the one thing to say back, then "Look back" with three review questions. Can be read alone | Lesson files in Markdown; `manna export`; the printed handout in `packages/cli/outputs/decks/what-is-truth/handout/` | A tool that sets many chapters into one printed book with pictures and page numbers. None exists, and no typesetter is installed (research 09) |
+| **Textbook chapter** (`chapter.md`) | 900-1,200 words of prose. Opens with a story; key verses printed in full; one main picture; each hard word explained once, where it is met, in the margin note on the site and in the margin or at the foot of the printed page, never again in a sentence; ends with the one thing to say back, then "Look back" with three review questions. Can be read alone | Lesson files in Markdown; `manna export`; the printed handout in `packages/cli/outputs/decks/what-is-truth/handout/` | A tool that sets many chapters into one printed book with pictures and page numbers. None exists, and no typesetter is installed (research 09) |
 | **Presentation** (`prophecy-<NN>-<slug>/`) | 10-12 slides: title; four verses, each a full-screen painting and then a split slide with the King James text; one or two diagrams on black. Every verse is painted. No outline and no Ellen White on a slide; those are spoken from the teacher's page | The deck grammar (`decks.md`), `sync_deck.ts`, seven finished decks | The verse paintings (section 10) and the diagrams |
-| **Study guide** (`guide.md`, `key.md`) | A numbered map with Ellen White on the page, named as a writer. Learner's sheet, two pages: verses at hand with glosses, words explained, 12-15 questions, a blank or covered diagram. Teacher's key apart, each answer with its refcode | The `nasa-handbook` one-page sheet pattern; the finished CIS key as a model | A sheet template |
+| **Study guide** (`guide.md`, `key.md`) | A numbered map with Ellen White on the page, named as a writer. Learner's sheet, two pages: verses at hand with glosses, each hard word explained once in the line of words under its verse, 12-15 questions, a blank or covered diagram. Teacher's key apart, each answer with its refcode | The `nasa-handbook` one-page sheet pattern; the finished CIS key as a model | A sheet template |
 | **Outline study** (`handbook/`) | Haskell's Bible Handbook form: a plain heading, one opening sentence quoted from Ellen White, named as a writer, then 12-25 lines, each a reference, one short statement, and a Spirit of Prophecy reference where there is one; the last text turned to the hearer | `manna handbook save`; Haskell's own studies in BHB | The 47 below |
 
 **The slides are separate, supplementary material** (the owner, 27 Dec): a lesson is complete and teachable without its deck. The chapter, guide, key, outline study and teacher's page never refer to a slide or depend on one; each deck stands by itself, with its own title and verses, so it can be shown on other occasions. Decks are made after a part's lessons, not with them.

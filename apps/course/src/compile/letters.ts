@@ -8,6 +8,7 @@ import { Effect, Option, Predicate } from 'effect';
 
 import type { Block, Run } from '../content/schema.ts';
 import { glossOf, set } from './links.ts';
+import { explainedOnce } from './once.ts';
 import { type Line, refuse } from './source.ts';
 
 type Glossed = Extract<Block, { readonly _tag: 'Words' | 'Quote' }>;
@@ -129,7 +130,8 @@ export const lettered = (blocks: ReadonlyArray<Block>): ReadonlyArray<Block> => 
 
 /**
  * The blocks read from `lines`, each word their margins explain marked with the letter of its note.
- * A note whose word its paragraph does not hold, or that stands under no paragraph, is refused.
+ * A note whose word its paragraph does not hold, or that stands under no paragraph, is refused, and
+ * so is a sentence that explains a word the margin explains.
  */
 export const annotated = Effect.fn('letters.annotated')(function* (
   lines: ReadonlyArray<Line>,
@@ -144,6 +146,7 @@ export const annotated = Effect.fn('letters.annotated')(function* (
   const stray = written.find(({ term }, at) => held[at] !== term);
   if (stray !== undefined)
     return yield* refuse(stray.line, `the note on "${stray.term}" stands under no paragraph`);
+  yield* explainedOnce(lines);
   const [first = { file: '', line: 1, text: '' }] = lines;
   const lineOf = (term: string) => written.find((each) => each.term === term)?.line ?? first;
   return lettered(yield* Effect.forEach(blocks, (block) => marked(block, lineOf)));
