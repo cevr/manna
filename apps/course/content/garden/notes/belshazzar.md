@@ -1,6 +1,7 @@
 ---
 title: Belshazzar
 kind: Person
+form: short
 verses: daniel-5-28
 ---
 

@@ -12,13 +12,18 @@ export const recordOf = Effect.fn('garden.record')(function* (file: string, text
   if (lines[0]?.text !== '---' || end < 0)
     return yield* refuse({ file, line: 1 }, 'the record should open with its fields between "---"');
   const head = lines.slice(1, end);
-  const field = Effect.fn('garden.field')(function* (name: string) {
-    const line = head.find((each) => each.text.startsWith(`${name}: `));
-    if (line === undefined)
-      return yield* refuse({ file, line: 1 }, `the record does not say its ${name}`);
-    return line.text.slice(name.length + 2).trim();
-  });
-  return { field, body: lines.slice(end + 1) };
+  /** A field the record may go without. */
+  const maybe = (name: string) =>
+    Option.map(
+      Option.fromUndefinedOr(head.find((each) => each.text.startsWith(`${name}: `))),
+      (line) => line.text.slice(name.length + 2).trim(),
+    );
+  const field = (name: string) =>
+    Option.match(maybe(name), {
+      onNone: () => refuse({ file, line: 1 }, `the record does not say its ${name}`),
+      onSome: (said) => Effect.succeed(said),
+    });
+  return { field, maybe, body: lines.slice(end + 1) };
 });
 
 /** The lines between blank ones, together. */
@@ -138,5 +143,14 @@ export const passagesOf = (block: Block): ReadonlyArray<ReadonlyArray<Run>> => {
   if (block._tag === 'GreatImage') return block.labels.map((label) => label.refs);
   if (block._tag === 'Heading') return [];
   if (block._tag === 'Picture') return [];
+  if (block._tag === 'Slot') return [];
+  if (block._tag === 'Types')
+    return block.rows.flatMap((row) => [
+      row.type,
+      row.typeVerses,
+      row.antitype,
+      row.antitypeVerses,
+      row.sources,
+    ]);
   return [block.runs];
 };

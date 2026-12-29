@@ -37,6 +37,7 @@ import {
 } from './library.ts';
 import { annotated, lettered } from './letters.ts';
 import { joined, set, targetsOf, withoutMarks, wordsOf } from './links.ts';
+import { readNotes } from './notes.ts';
 import type { Content } from './site.ts';
 import { decodeJson, type Line, linesOf, refuse, sectionsOf } from './source.ts';
 import { readYears } from './years.ts';
@@ -129,7 +130,9 @@ const linksOf = (blocks: ReadonlyArray<Block>, say: (sentence: string) => string
     ...passagesOf(block).flatMap((runs) =>
       runs.flatMap((run, at) => {
         if (run.link === undefined) return [];
-        const sentence = [sentenceAt(runs, at)].filter(() => block._tag !== 'Named').join('');
+        const sentence = [sentenceAt(runs, at)]
+          .filter(() => block._tag !== 'Named' && block._tag !== 'Types')
+          .join('');
         return [{ to: run.link, why: say(sentence) }];
       }),
     ),
@@ -222,32 +225,27 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
     return { ...block, cites: targetOf(cited) };
   };
   const plans = plansOf(planText);
-  const verses = yield* decodeJson(
-    VERSES,
-    yield* read(VERSES),
-    Schema.Record(Schema.String, Verse),
-  );
+  const kept = yield* decodeJson(VERSES, yield* read(VERSES), Schema.Record(Schema.String, Verse));
   const lessonOf = (n: number) => course.lessons[n - 1];
   const titleOf = (n: number) => set(lessonOf(n)?.title ?? '');
   const canOf = (n: number) => `After it you can ${readable(lessonOf(n)?.can ?? '')}`;
 
-  const notes = yield* Effect.forEach(files('notes'), (file) =>
-    Effect.gen(function* () {
-      const record = yield* recordOf(file, yield* read(file));
-      const blocks = (yield* annotated(record.body, blocksOf(record.body))).map(citing);
-      const at = blocks.findIndex((block) => block._tag === 'Heading' && block.id === 'neighbours');
-      const cut = [at, blocks.length].find((each) => each >= 0) ?? blocks.length;
-      return {
-        id: file.slice(`${GARDEN}notes/`.length, -'.md'.length),
-        title: yield* record.field('title'),
-        kind: yield* record.field('kind'),
-        verses: (yield* record.field('verses')).split(', '),
-        text: blocks.slice(0, cut),
-        neighbours: blocks.slice(cut + 1),
-      };
-    }),
-  );
+  const verse = (id: string) => {
+    if (Object.hasOwn(kept, id)) return Effect.succeed(Option.fromUndefinedOr(kept[id]));
+    return verseOf(id);
+  };
+  const notes = yield* readNotes(content, library, verse, citing);
   const noteIds = notes.map((note) => note.id);
+
+  const links = linksWritten(content);
+  const named = [
+    ...links,
+    ...notes.flatMap(({ text }) => text.flatMap(passagesOf).flatMap(targetsOf)),
+  ].filter(({ kind }) => kind === 'verse');
+  const opened = yield* Effect.forEach(named, ({ id }) =>
+    Effect.map(verse(id), (found) => Option.toArray(found).map((each) => [id, each] as const)),
+  );
+  const verses = { ...kept, ...Object.fromEntries(opened.flat()) };
 
   const holds = {
     verse: (id: string) => Object.hasOwn(verses, id),
@@ -258,7 +256,6 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       return Schema.is(BookId)(book) && Option.isSome(library.chapter(book, Number(n)));
     },
   } satisfies Record<LinkKind, (id: string) => boolean>;
-  const links = linksWritten(content);
   for (const { at, kind, id } of links) {
     if (!isKind(kind)) return yield* refuse(at, `a link names "${kind}", a kind there is none of`);
     if (!holds[kind](id))

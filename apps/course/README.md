@@ -21,7 +21,7 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
+`test:garden`, `test:notes`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
 dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
@@ -95,7 +95,17 @@ out and written nowhere**: a note lists the lessons, chapter titles (`garden/cha
 that link to it, each with the words the link stands in. The workshop reads the same files with
 these marks taken out.
 
-- **A note** is `garden/notes/<id>.md`: its title, kind and verses between `---` lines, then its text.
+- **A note** is `garden/notes/<id>.md`: its title, kind, form and verses between `---` lines, then
+  its text. A `short` note is a few sentences. A `full` one (`babylon.md` is the pattern) has the
+  sections "What it was", "What the name means", "What it stands for", "Type and antitype" and
+  "Where it is taught", and marks where it wants a picture with `![map: what it shows](slot)`, which
+  no page draws. It may link to any verse of `books/verses.jsonl`. Every quotation stands word for
+  word in a verse its paragraph links to or the paragraph of an old book it ends with
+  (`{Uriah Smith, DAR 607.2}`), or the build is refused.
+- **Types** are `garden/types/<note id>.jsonl`, a row a line, drawn as a table in any note that has a
+  section "Type and antitype": `type`, `antitype`, `typeVerses`, `antitypeVerses`, `sources` and
+  `said`, which is `the Bible` or the writer who calls it a type. `quote` is his sentence, held to
+  his page. The note's field `types: Babylon of old | Babylon of Revelation` heads the two columns.
 - **A written lesson** is on the reader's site once `garden/lessons/NNN.json` names its painting, the
   drawings the page makes itself, and the quotes of "Go deeper".
 - **A chapter to read** is a record of `books/`, below. The questions of The Cross and Its Shadow,
