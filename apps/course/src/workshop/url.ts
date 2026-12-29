@@ -161,7 +161,7 @@ export const routeOf = (
       Option.map(
         Option.filter(
           Place.decode(places.sheet, href),
-          ({ path }) => path.chapter <= (sheets(path.book)?.chapters ?? 0),
+          ({ path }) => sheets(path.book)?.chapters.includes(path.chapter) ?? false,
         ),
         ({ path, query }) => ({ _tag: 'Sheet', ...path, ...query }),
       ),

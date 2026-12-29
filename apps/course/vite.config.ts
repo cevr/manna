@@ -10,6 +10,7 @@ import solid from 'vite-plugin-solid';
 import { plainSite, REACH } from './src/compile/copy.ts';
 import { CONTENT, readContent, readPages } from './src/compile/read-content.ts';
 import { compileGarden } from './src/compile/garden.ts';
+import { heldQuestions } from './src/compile/questions-law.ts';
 import { compileSite } from './src/compile/site.ts';
 import { Front } from './src/content/schema.ts';
 
@@ -24,6 +25,7 @@ const DIAGRAM = 'sdp-questions/p307.png';
 const compile = () => {
   const content = readContent();
   Effect.runSync(plainSite(readPages(REACH.site)));
+  Effect.runSync(heldQuestions(content));
   const { home, files: worked, pictures: shown } = Effect.runSync(compileSite(content));
   const garden = Effect.runSync(compileGarden(content));
   const files = new Map([...worked, ...garden.texts()]);

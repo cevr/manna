@@ -20,16 +20,17 @@ export const GuideHead = Schema.Struct({
 });
 export type GuideHead = typeof GuideHead.Type;
 
-/** The seven parts of a learner's sheet, in their order (`course.md`, section 3). */
-export const GUIDE_PARTS = [
-  'The chapter in three sentences',
-  'Words explained',
-  'Verses at hand',
-  "Haskell's questions",
-  'Three plain questions',
-  'The picture',
-  'Where it goes',
-] as const;
+/** The seven parts of a learner's sheet, in their order (`course.md`, section 3), its questions by the name the book's guide gives them. */
+export const guideParts = (questions: string) =>
+  [
+    'The chapter in three sentences',
+    'Words explained',
+    'Verses at hand',
+    questions,
+    'Three plain questions',
+    'The picture',
+    'Where it goes',
+  ] as const;
 
 /** Where a chapter's guide or key is, under `content/`. */
 export const guideFile = (book: BookId, chapter: number, form: GuideForm) =>

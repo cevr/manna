@@ -1,3 +1,4 @@
+import { Show } from '@solidjs/web';
 import { For } from 'solid-js';
 
 import type { Front } from '../content/schema.ts';
@@ -6,10 +7,25 @@ import { Name, Runs } from './row.tsx';
 import { to } from './url.ts';
 import { YearsDrawn } from './years.tsx';
 
+/** Some books by their titles in a sentence: "a", "a and b", "a, b and c". */
+const titlesOf = (books: Front['books']) =>
+  [
+    books
+      .slice(0, -1)
+      .map(({ title }) => title)
+      .join(', '),
+    ...books.slice(-1).map(({ title }) => title),
+  ]
+    .filter((each) => each !== '')
+    .join(' and ');
+
 /** The front page: what the site is for, the lesson to open first, the path, the books, the years and the index. */
 export const FrontPage = (props: { readonly front: Front }) => {
   const isWritten = (n: number) => props.front.written.includes(n);
   const parts = () => props.front.stages.reduce((sum, stage) => sum + stage.parts.length, 0);
+  const whole = () => props.front.books.filter(({ chapters, studied }) => studied === chapters);
+  const begun = () =>
+    props.front.books.filter(({ chapters, studied }) => studied > 0 && studied < chapters);
   return (
     <div class="page">
       <h1 class="display">Learn prophecy from the beginning</h1>
@@ -95,9 +111,12 @@ export const FrontPage = (props: { readonly front: Front }) => {
         <h2 id="books-h">Books to read and answer</h2>
         <p class="under">
           You can read the old books here, chapter by chapter, and open each verse they cite beside
-          its line. At the end of each chapter of The Cross and Its Shadow and The Story of Daniel
-          the Prophet you will find{' '}
+          its line. At the end of each chapter of {titlesOf(whole())} you will find{' '}
           <Link href={to.chapter('cis', 1)}>questions to answer from memory</Link>.
+          <Show when={begun().length > 0}>
+            {' '}
+            Some chapters of {titlesOf(begun())} have them too.
+          </Show>
         </p>
         <ul class="books">
           <For each={props.front.books}>

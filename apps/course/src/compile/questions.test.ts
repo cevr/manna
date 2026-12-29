@@ -1,17 +1,25 @@
 import { describe, expect, test } from 'bun:test';
-import { Effect } from 'effect';
+import { Effect, Option } from 'effect';
 
-import { textOf } from './fixtures.ts';
-import { readCross, readDaniel, readPatmos, titleCase } from './questions.ts';
+import type { BookId } from '../content/schema.ts';
+import { askedBook, askedBooks } from './asked.ts';
+import { content, textOf } from './fixtures.ts';
+import { readSheets, titleCase } from './questions.ts';
 import { linesOf, sectionNamed, sectionsOf, tableOf } from './source.ts';
 
 const DANIEL = textOf('sdp-questions/questions.jsonl');
-const TITLES = textOf('sdp-questions/chapters.json');
 const NOTES = textOf('cis-questions/cis-teachers-notes.md');
 
-const daniel = Effect.runSync(readDaniel(DANIEL, TITLES));
-const patmos = Effect.runSync(readPatmos(textOf('ssp-questions/questions.jsonl')));
-const cross = Effect.runSync(readCross(textOf('cis-questions/cis-key.jsonl'), NOTES));
+/** A book's questions as they are committed, or as they would be with other words for its file of them. */
+const sheetsOf = (book: BookId, words?: string) =>
+  Effect.gen(function* () {
+    const asked = Option.getOrThrow(askedBook(yield* askedBooks(content), book));
+    const [file = ''] = asked.files;
+    return yield* readSheets(new Map([...content, [file, words ?? textOf(file)]]), asked, () => '');
+  });
+const daniel = Effect.runSync(sheetsOf('sdp'));
+const patmos = Effect.runSync(sheetsOf('ssp'));
+const cross = Effect.runSync(sheetsOf('cis'));
 
 /** The counts by chapter a Markdown table of the sources gives: its first column's label and its items. */
 const counts = (file: string, title: RegExp, header: ReadonlyArray<string>, column: number) => {
@@ -84,7 +92,7 @@ describe('the questions', () => {
     const lines = DANIEL.split('\n');
     const refusal = (words: ReadonlyArray<string>) =>
       Effect.runSync(
-        readDaniel(words.join('\n'), TITLES).pipe(
+        sheetsOf('sdp', words.join('\n')).pipe(
           Effect.match({ onFailure: (problem) => problem.message, onSuccess: () => '' }),
         ),
       );

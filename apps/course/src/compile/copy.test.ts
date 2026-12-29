@@ -5,7 +5,7 @@ import { isRead, pagesRead, plainCopy, plainSite, REACH, siteRead, tellsIn } fro
 import { readContent, readPages } from './read-content.ts';
 import { linesOf } from './source.ts';
 
-const content = readContent(() => false);
+const content = readContent(isRead);
 const pages = pagesRead(content);
 
 const site = readPages(REACH.site);
@@ -32,8 +32,10 @@ describe('the copy', () => {
       .filter(isRead)
       .map((file) => file.replace(/^(garden|lessons)\/[^/]+\.md$/, '$1/*.md'))
       .map((file) => file.replace(/^((?:garden|lessons)\/[^/]+)\/.+$/, '$1/'))
-      .map((file) => file.replace(/^lessons\/\d+\/$/, 'lessons/<number>/'));
+      .map((file) => file.replace(/^lessons\/\d+\/$/, 'lessons/<number>/'))
+      .map((file) => file.replace(/^\w+(-questions\/)\d+/, '<book>$1<chapter>'));
     expect([...new Set(places)].toSorted()).toEqual([
+      '<book>-questions/<chapter>.jsonl',
       'cis-questions/cis-key.jsonl',
       'course.md',
       'garden/*.md',
@@ -75,10 +77,11 @@ describe('the copy', () => {
     ['course.md', '- **Sources:** SDP 50, a pivotal chapter', WORD],
     ['garden/lessons/033.json', '"at": 11.2, "text": "A vibrant head of gold"', WORD],
     ['cis-questions/cis-key.jsonl', '{"question": "What does Psalm 56:8 show?"}', THING],
+    ['gc-questions/003.jsonl', '{"reply": "It played a pivotal role."}', WORD],
   ])('of %s is refused at its line for "%s"', (file, planted, name) => {
     const text = content.get(file) ?? '';
     const line = String(text.split('\n').length + 1);
-    const said = saidOf(plainCopy(new Map([...content, [file, `${text}\n${planted}`]])));
+    const said = saidOf(plainCopy(new Map([[file, `${text}\n${planted}`]])));
     expect(said).toStartWith(`content/${file}:${line}: ${name}: `);
   });
 
@@ -100,7 +103,7 @@ describe('the copy', () => {
       '../src/compile/garden.ts',
       'Take it after this lesson.',
       'This lesson paves the way.',
-      'src/compile/garden.ts:584',
+      'src/compile/garden.ts:589',
     ],
   ])('of %s is refused at its line where "%s" is "%s"', (file, words, planted, place) => {
     const source = site.get(file) ?? '';

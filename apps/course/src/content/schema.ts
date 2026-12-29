@@ -62,7 +62,12 @@ export const Home = Schema.Struct({
   work: Schema.Array(Deliverable),
   parts: Schema.Array(Schema.Struct({ n: Schema.Int, first: Schema.Int, last: Schema.Int })),
   sheets: Schema.Array(
-    Schema.Struct({ book: BookId, chapters: Schema.Int, documents: Schema.Array(Schema.String) }),
+    Schema.Struct({
+      book: BookId,
+      /** The chapters whose questions are here, in order. */
+      chapters: Schema.Array(Schema.Int),
+      documents: Schema.Array(Schema.String),
+    }),
   ),
   research: Schema.Array(Schema.String),
   /** How many decisions there are. */
@@ -184,6 +189,8 @@ const Item = Schema.Struct({
   answers: Schema.Array(
     Schema.Struct({
       question: Schema.String,
+      /** The answer in our own words, empty where the key has the book's alone. */
+      reply: Schema.String,
       ref: Schema.String,
       words: Schema.Array(Schema.String),
     }),
@@ -438,6 +445,10 @@ const Ask = Schema.Struct({
   /** The question this one follows from, empty for the first of its number. */
   lead: Schema.String,
   question: Schema.String,
+  /** The answer in our own words, empty where the key has the book's alone. */
+  reply: Schema.String,
+  /** The places of the Bible the passage gives for it. */
+  verses: Schema.Array(Schema.String),
   words: Schema.Array(Schema.String),
 });
 export type Ask = typeof Ask.Type;
@@ -540,6 +551,8 @@ export const Front = Schema.Struct({
       title: Schema.String,
       author: Schema.String,
       chapters: Schema.Int,
+      /** How many of its chapters have questions to answer from memory. */
+      studied: Schema.Int,
     }),
   ),
   years: Years,

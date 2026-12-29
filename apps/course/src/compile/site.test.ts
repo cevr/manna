@@ -8,6 +8,8 @@ import { compileSite } from './site.ts';
 const site = Effect.runSync(compileSite(content));
 const decode = Schema.decodeSync(Schema.fromJsonString(SiteFile));
 
+const upTo = (last: number) => Array.from({ length: last }, (_, at) => at + 1);
+
 describe('the compiled site', () => {
   test('serves the fifteen research files, each opening on its findings', () => {
     expect(site.home.research).toEqual(
@@ -19,13 +21,17 @@ describe('the compiled site', () => {
     }
   });
 
-  test('serves a sheet for every chapter of the three books that have questions', () => {
+  test('serves a sheet for every chapter that has questions, whose book the workshop says is under way', () => {
     expect(site.home.sheets.map(({ book, chapters }) => [book, chapters])).toEqual([
-      ['sdp', 18],
-      ['ssp', 24],
-      ['cis', 50],
+      ['sdp', upTo(18)],
+      ['ssp', upTo(24)],
+      ['cis', upTo(50)],
+      ['gc', [3]],
     ]);
-    expect([...site.files.keys()].filter((name) => name.startsWith('sheet-')).length).toBe(92);
+    const guides = decode(site.files.get('guides') ?? '');
+    const gc = guides._tag === 'Guides' && guides.guides.find(({ id }) => id === 'gc');
+    expect(gc && [gc.state, gc.items === gc.sheets[0]?.questions]).toEqual(['under way', true]);
+    expect([...site.files.keys()].filter((name) => name.startsWith('sheet-')).length).toBe(93);
   });
 
   test('shows no path of the machine it was written on, no address and no raw markup', () => {

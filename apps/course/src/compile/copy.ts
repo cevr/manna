@@ -79,7 +79,7 @@ export const REACH = {
     lessons: /^lessons\/.+\/(?!sources\.md)[^/]+\.md$/,
     garden: /^garden\/.+\.(?:md|jsonl?)$/,
     plan: /^course\.md$/,
-    questions: /^cis-questions\/cis-key\.jsonl$/,
+    questions: /^\w+-questions\/(?:\w+-key|\d{3})\.jsonl$/,
   },
   site: ['index.html', 'src/reader', 'src/parts', 'src/compile/garden.ts'],
 } as const;
@@ -91,8 +91,8 @@ export const isRead = (file: string) =>
 /** What stands before the words of a picture's label in its record: how far down the picture it is. */
 const LABELLED = /("at": [\d.]+,\s*)"text"/g;
 
-/** Our own words in a record kept as JSON: what a picture shows and its labels, a row of types, a question. The rest of it is quoted. */
-const KEPT = /"(?:alt|caption|label|where|type|antitype|question)": ?"((?:[^"\\]|\\.)*)"/g;
+/** Our own words in a record kept as JSON: what a picture shows and its labels, a row of types, a question and its answer. The rest of it is quoted. */
+const KEPT = /"(?:alt|caption|label|where|type|antitype|question|reply)": ?"((?:[^"\\]|\\.)*)"/g;
 
 /** A row of a table cut into its cells, or a line that is none. */
 const inCells = (line: Line): ReadonlyArray<Line> => {

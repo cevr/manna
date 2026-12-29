@@ -16,7 +16,7 @@ const planted = (file: string, from: string, to: string, chapter = 1) => {
   expect(text).toContain(from);
   return guideFaults(
     new Map([...content, [file, text.replace(from, () => to)]]),
-    Option.some(chapter),
+    Option.some({ book: 'sdp', n: chapter }),
   );
 };
 
@@ -66,11 +66,11 @@ describe('the study guides of The Story of Daniel the Prophet', () => {
   test('are refused where a question is altered or left out', () => {
     expect(planted(guide, 'How long ago did Daniel live?', 'When did Daniel live?')).toEqual([
       fault(guide, 'lacks or alters 1. How long ago'),
-      fault(guide, 'has, not of Haskell, 1. When did'),
+      fault(guide, 'has, not of the book, 1. When did'),
     ]);
     expect(planted(key, '**How long was it sealed?**', '**How long?**')).toEqual([
       fault(key, 'lacks or alters 2. '),
-      fault(key, 'has, not of Haskell, 2. '),
+      fault(key, 'has, not of the book, 2. '),
     ]);
   });
 

@@ -188,6 +188,12 @@ const Studied = (props: {
                 </Show>
                 <p class="a-q">{now().question}</p>
                 <Show when={isAt('Uncovered')}>
+                  <Show when={now().reply !== ''}>
+                    <p class="a-r">{now().reply}</p>
+                  </Show>
+                  <Show when={now().verses.length > 0}>
+                    <p class="fine">In the Bible: {now().verses.join('; ')}</p>
+                  </Show>
                   <p class="fine">
                     <Show
                       when={now().words.length > 0}

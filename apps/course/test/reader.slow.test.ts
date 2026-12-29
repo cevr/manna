@@ -24,6 +24,7 @@ const PAGES = {
   books: '/#books',
   contents: '/books/cis',
   study: '/books/cis/1/study',
+  written: '/books/gc/3',
 } as const;
 /** A chapter of each of the nine books: pages many screens long, pictured only where they open. */
 const CHAPTERS = {
@@ -328,6 +329,7 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
   test.each([
     ['CIS', PAGES.chapter, ANSWERS, true],
     ['SDP', '/books/sdp/5', 20, false],
+    ['GC', PAGES.written, 60, true],
   ] as const)(
     'covers a passage of %s, uncovers it, and keeps what he says of his answer',
     async (_, chapter, questions, isMarked) => {
@@ -399,6 +401,20 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
       await passage.getByText('3 of 3 found').waitFor();
       expect(await passage.locator('.words').isVisible()).toBe(true);
       expect(await cover.evaluate((button) => button === document.activeElement)).toBe(true);
+    });
+  });
+
+  test('gives the answer in our words, and its verse, once the passage is uncovered', async () => {
+    await visit(look, `${PAGES.written}/study`, async (page) => {
+      const passage = page.locator('.passage').first();
+      await passage.getByRole('button', { name: 'Cover it and answer' }).click();
+      await passage.getByText('Who foretold the great apostasy?').waitFor();
+      expect(await passage.getByText('The apostle Paul foretold it.').count()).toBe(0);
+      await passage.getByRole('button', { name: 'Uncover' }).click();
+      await passage.getByText('The apostle Paul foretold it.').waitFor();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
     });
   });
 

@@ -179,20 +179,19 @@ export const roman = (numeral: string) => {
   }, 0);
 };
 
-const SHEETS: ReadonlyMap<string, BookId> = new Map([
-  ['SDP', 'sdp'],
-  ['SSP', 'ssp'],
-  ['CIS', 'cis'],
-]);
+/** Whether a chapter's questions are here to lead to. */
+type IsAsked = (book: BookId, chapter: number) => boolean;
 
 /**
  * A "Questions from" entry in pieces: each chapter it names of a book whose questions are here with
  * its sheet, and what stands between them.
  */
-const piecesOf = (text: string) => {
+const piecesOf = (text: string, isAsked: IsAsked) => {
   const [, code = '', chapters = ''] = /^([A-Z]+) ([IVXL\d, -]+)$/.exec(text) ?? [];
-  const book = SHEETS.get(code);
-  if (book === undefined) return [{ text: plain(text), sheet: Option.none() }];
+  const book = BOOKS.find((each) => each.code === code)?.id;
+  const named = [...chapters.matchAll(/[IVXL]+|\d+/g)].map(([n]) => Number(n) || roman(n));
+  if (book === undefined || !named.some((n) => isAsked(book, n)))
+    return [{ text: plain(text), sheet: Option.none() }];
   return chapters.split(/([IVXL]+|\d+)/).flatMap((piece, at) => {
     if (piece === '') return [];
     if (at % 2 === 0) return [{ text: piece, sheet: Option.none() }];
@@ -200,7 +199,9 @@ const piecesOf = (text: string) => {
     return [
       {
         text: [code, piece].slice(Number(at > 1)).join(' '),
-        sheet: Option.some({ book, chapter }),
+        sheet: Option.filter(Option.some({ book, chapter }), (each) =>
+          isAsked(each.book, each.chapter),
+        ),
       },
     ];
   });
@@ -226,6 +227,7 @@ const lessonOf = Effect.fn('course.lesson')(function* (
     readonly visuals: ReadonlyMap<string, Visual>;
     readonly studies: ReadonlyMap<string, string>;
     readonly needs: ReadonlyMap<number, ReadonlyArray<LessonRef>>;
+    readonly isAsked: IsAsked;
   },
 ) {
   const text = (head: (typeof FIELDS)[number]) => fieldOf(block, head).text;
@@ -256,7 +258,7 @@ const lessonOf = Effect.fn('course.lesson')(function* (
     history: inline(text('History')),
     types: inline(text('Types')),
     visuals,
-    questions: listed(text('Questions from')).map(piecesOf),
+    questions: listed(text('Questions from')).map((each) => piecesOf(each, shared.isAsked)),
     handbook: inline(
       text('Handbook study').replace(/new study (\d+)/gi, (words, n: string) =>
         [words, shared.studies.get(n)].filter((each) => each !== undefined).join(': '),
@@ -314,8 +316,11 @@ const planOf = Effect.fn('course.plan')(function* (guides: Section) {
 
 const noLessons: ReadonlyArray<LessonRef> = [];
 
-/** The plan read whole: its ladder, parts, lessons, visuals and the size of each guide. */
-export const readCourse = Effect.fn('course.read')(function* (text: string) {
+/** The plan read whole: its ladder, parts, lessons, visuals and the size of each guide. A lesson leads to the questions of the chapters that are asked. */
+export const readCourse = Effect.fn('course.read')(function* (
+  text: string,
+  isAsked: IsAsked = () => false,
+) {
   const lines = linesOf(FILE, text);
   const { sections } = sectionsOf(lines, [2]);
   const named = (matches: RegExp) => sectionNamed(FILE, sections, matches);
@@ -374,6 +379,7 @@ export const readCourse = Effect.fn('course.read')(function* (text: string) {
     titles,
     studies,
     needs,
+    isAsked,
     visuals: new Map(visuals.map((visual) => [visual.id, visual])),
   };
   const lessons = yield* Effect.forEach(blocks, (block) => lessonOf(block, shared));
