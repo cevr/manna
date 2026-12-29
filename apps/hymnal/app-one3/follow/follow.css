@@ -1,0 +1,22 @@
+.resume-follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 20px;
+  margin: 0;
+  border-width: 0;
+  border-radius: 22px;
+  background-color: var(--button);
+  color: var(--onButton);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.resume-follow:active {
+  background-color: var(--pressed);
+  color: var(--onPressed);
+}

@@ -9,7 +9,9 @@
  * is told selected (named `<words>, selected`) and no other line is. Hymn 100 follows its
  * sung line down the page; a drag holds the follow and shows `Resume
  * follow`, whose press scrolls back to the sung line. With Sound on its
- * intro is a progress element `Introduction` before the first line. The
+ * intro is a progress element `Introduction` before the first line, and a
+ * press on `Resume follow` during it brings the first line back and follows
+ * from there; the pill is a 44-point target clear of the find bar. The
  * count-in's newly lit mark pulses (grows to 1.6 times and back in 150 ms),
  * filmed; under Reduce Motion it lights with no pulse. With chords on, a
  * chord pressed on playing hymn 100 opens its sheet over the page, which
@@ -213,6 +215,55 @@ const introduced = async (k: Kit) => {
   await k.pause(100);
 };
 
+/** The first two lines of hymn 2, which sounds an introduction of over ten seconds. */
+const lines2 = ['All creatures of our God and King,', 'Lift up your voice with us and sing:'];
+
+/** Hymn 2 with Sound on, scrolled by hand while its introduction plays: `Resume follow` is a pill clear of the find bar, its press brings the first line back where the page opened with it while the introduction still plays, and the page follows on from there. */
+const resumedInIntro = async (k: Kit, d: IosDrive) => {
+  for (const scheme of ['dark', 'light'] as const) {
+    await appearance(k.udid, scheme);
+    const top = (await k.hymn(2, true)).find((n) => n.label === lines2[0])?.rect?.y ?? 0;
+    const lineAt = (ns: Node[]) =>
+      ns.find((n) => n.label === lines2[0] || n.label === `${lines2[0]}, selected`)?.rect?.y ??
+      -1000;
+    await k.play(2);
+    await k.until(has('Introduction'), 10000);
+    await k.drive(['gesture', 'pan', '200', '560', '0', '-320', '400']);
+    const held = await k.until(has('Resume follow', 'Button'), 3000);
+    const pill = held.find((n) => n.label === 'Resume follow')?.rect;
+    const find = held.find((n) => n.identifier === 'find-capsule')?.rect;
+    const away = lineAt(held);
+    await d.screenshot(`follow-resume-${scheme}`, 402);
+    k.report(
+      `follow: Resume follow is a pill at least 44 points tall, clear of the find bar, ${scheme}`,
+      pill !== undefined &&
+        find !== undefined &&
+        pill.height >= 44 &&
+        pill.width >= 130 &&
+        (pill.x + pill.width <= find.x - 8 || pill.y + pill.height <= find.y),
+      `pill ${JSON.stringify(pill)} find ${JSON.stringify(find)}`,
+    );
+    await k.drive(['press', 'label="Resume follow"']);
+    await Bun.sleep(900);
+    const back = await k.all();
+    const intro = has('Introduction')(back);
+    const shown = has('Resume follow', 'Button')(back);
+    k.report(
+      `follow: Resume follow pressed while the introduction plays brings the first line back, ${scheme}`,
+      top > 0 && away < top - 100 && intro && !shown && Math.abs(lineAt(back) - top) < 2,
+      `first line at ${Math.round(top)}, scrolled by hand to ${Math.round(away)}, after the press ${Math.round(lineAt(back))}; introduction ${intro ? 'playing' : 'over'}, Resume follow ${shown ? 'shown' : 'none'}`,
+    );
+    const on = await k.until((ns) => lineAt(ns) < top - 60 && sungShown(ns) === 1, 60000);
+    k.report(
+      `follow: the page follows the sung line on after that press, ${scheme}`,
+      lineAt(on) < top - 60 && sungShown(on) === 1,
+      `first line at ${Math.round(lineAt(on))}, sung lines on screen ${sungShown(on)}`,
+    );
+    await k.pause(2);
+  }
+  await appearance(k.udid, 'light');
+};
+
 /** The count-in filmed with Reduce Motion `reduced`, each film judged by its marks' resting and widest widths. */
 const pulse = async (k: Kit, reduced: boolean) => {
   await reduceMotion(k.udid, reduced);
@@ -330,6 +381,7 @@ export async function followChecks(d: IosDrive) {
   await counted(k);
   await followed(k);
   await introduced(k);
+  await resumedInIntro(k, d);
   await chordLinked(k);
   await pulse(k, false);
   await pulse(k, true);

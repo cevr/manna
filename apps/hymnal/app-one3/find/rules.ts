@@ -1,8 +1,8 @@
 /**
  * The find's rules One 3 adds to v2's (`src/player/bar.ts`,
  * `src/home/find-rules.ts`, `src/player/drums.ts`), pure so the tests hold
- * them: where the home list goes for the dialled hymn, and how a search
- * opens and whether its box takes the keyboard.
+ * them: where the home list goes for the dialled hymn, how a search
+ * opens and whether its box takes the keyboard, and when it closes.
  */
 
 import { Option } from 'effect';
@@ -36,12 +36,24 @@ export const dialledPlace = <Hymn extends { readonly number: number }>(
   });
 
 /**
+ * Whether the open search (`open`) closes as the route goes from the path
+ * `before` to `now`: whenever its screen is left, by a hymn pushed from its
+ * results or dialled over it, the player's bar or a link, so Back lands on
+ * the screen as it was before the search (owner, 29 Dec 2026: "if we open
+ * something, going back should not bring us back to this cancel, to this
+ * search"). v2 keeps it open beneath. A search opened on a screen on its way
+ * in (`About this hymn`'s, on the home list) stays.
+ */
+export const searchLeft = (open: Option.Option<Searching>, before: string, now: string): boolean =>
+  before !== now && Option.exists(open, (searching) => searching.path === before);
+
+/**
  * Whether the find bar's box takes the keyboard as search opens: only when
  * the open search (`open`) is the one this bar's Search press asked for
  * (`asked`, a search opened in `field` mode). A search `About this hymn`
  * opens on the home list (`about` mode) shows its results with the
  * keyboard down and the box unfocused, the results being what the reader
- * came for; so does a search the reader comes back to.
+ * came for.
  */
 export const focusesBox = (
   asked: Option.Option<Searching>,

@@ -11,8 +11,9 @@
  * are open) puts the keyboard away and opens or closes the drums
  * (`pressFind`). `Open` pushes the hymn dialled, or on a hymn page puts it
  * in the page's place, and on the page's own hymn moves nothing
- * (`openingAt`); either closes a search open on that page, as a search's
- * result does. The drums close on a move to another screen or where the `#`
+ * (`openingAt`). A search closes as its screen is left (`searchLeft`), so
+ * Back lands on the screen as it was before the search, and closes as a
+ * hymn page's own hymn is opened. The drums close on a move to another screen or where the `#`
  * leaves (`findMoved`), and on a tap outside them: while they are open a
  * layer (`find-outside`, unseen by assistive technology) lies over the
  * screens and the bar, under the drums and the `#`, and takes that tap, so
@@ -59,6 +60,7 @@ import { Drums } from './Drums';
 import './find.css';
 import { FindBar, useCancelSearch } from './FindBar';
 import { Searched } from './Results';
+import { searchLeft } from './rules';
 
 /** Whether the book holds the hymn a route's number segment names: the hymn route draws its page and bar. */
 const holds = (segment: string): boolean => Option.isSome(hymnAt(segment));
@@ -101,6 +103,8 @@ function Placed({
   const at = findPlace({ path, holds, shown, state, raised: useAtomValue(raised) > 0 });
   const inset = Math.max(useSafeAreaInsets().bottom, 0);
   const [, setFind] = useAtom(find);
+  const searching = useAtomValue(searchOpen);
+  const cancelSearch = useCancelSearch();
   const stands = hashStands(at);
   const place: FindPlace = { path, at };
   const was = useRef(place);
@@ -108,6 +112,7 @@ function Placed({
     const before = was.current;
     was.current = place;
     setFind((now) => findMoved(now, before, place));
+    if (searchLeft(searching, before.path, path)) cancelSearch();
   }, [path, stands]);
   const number = (bottom: number) => (
     <FindNumber player={player} path={path} at={at} bottom={bottom} />

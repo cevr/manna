@@ -2,6 +2,8 @@ import { expect, mock, test } from 'bun:test';
 
 import { BACKDROP, REDUCED } from '~/player/wheelmotion';
 
+import { MOST_SCALE } from '../player/scale';
+
 for (const name of [
   'virtual:hymnal',
   'virtual:hymnal-chords',
@@ -14,6 +16,7 @@ for (const name of [
 const motion = await import('./motion');
 const {
   BOX_FADE,
+  BOX_HINT,
   capsuleWidthAt,
   dimOf,
   FOLDED,
@@ -25,6 +28,7 @@ const {
   openWidthOf,
   REDUCED_FADE,
   springOf,
+  wordsRoomOf,
 } = motion;
 
 test("the find bar's springs settle as v2's: critically damped, 300 ms for the growth and 350 ms for the glide", () => {
@@ -38,15 +42,24 @@ test("the find bar's springs settle as v2's: critically damped, 300 ms for the g
   expect([MARK_FADE.duration, BOX_FADE.duration, REDUCED_FADE.duration]).toEqual([150, 120, 150]);
 });
 
-test('the capsule grows from its two buttons to the row less Cancel and its gap, and the chosen mark rides to its leading end', () => {
+test('the capsule grows from its two buttons to the row less the Cancel disk and its gap, and the chosen mark rides to its leading end', () => {
   expect(FOLDED).toBe(88);
-  expect(openWidthOf(370, 60)).toBe(298);
-  expect(openWidthOf(100, 60)).toBe(FOLDED);
+  expect(openWidthOf(370)).toBe(314);
+  expect(openWidthOf(100)).toBe(FOLDED);
   expect(capsuleWidthAt(298, 0)).toBe(FOLDED);
   expect(capsuleWidthAt(298, 1)).toBe(298);
   expect(markAcross(298, 1, 1)).toBe(-(298 - 44));
   expect(markAcross(298, 1, 0)).toBe(-0);
   expect(markAcross(298, 0, 1)).toBe(-44);
+});
+
+test("the box's placeholder fits between the magnifier's disk and the # on every phone 320 to 430 points wide, at the usual text size and at the cap", () => {
+  const emOfFindAHymn = 5.45;
+  for (let phone = 320; phone <= 430; phone++) {
+    const room = wordsRoomOf(openWidthOf(phone - 32));
+    expect(BOX_HINT).toBe('Find a hymn');
+    for (const size of [17, 17 * MOST_SCALE]) expect(room).toBeGreaterThan(emOfFindAHymn * size);
+  }
 });
 
 test('the bar rides 8 points over the keyboard, and never below its place', () => {

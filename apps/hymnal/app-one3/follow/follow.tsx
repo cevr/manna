@@ -50,6 +50,7 @@ import { centerOffset } from '~/reader/seek-rules';
 
 import { settings } from '../state/store';
 import { paintOf } from './paint';
+import { lineToResume } from './resume';
 
 export { OFF, WHOLE };
 export type { Paint } from './paint';
@@ -259,6 +260,12 @@ export const useFollow = (number: number) => {
   const epoch = useRef(0);
   const previewing = useRef(false);
 
+  /** Scrolls the page so line `line` sits a third of the way down it, or at the page's top when that is nearer. */
+  const bringIn = (line: number, animated: boolean) =>
+    Option.map(Option.all([placeOfLine(line), scroll.current]), ([at, page]) =>
+      page.scrollTo({ x: 0, y: Math.max(0, at.y - height.current / 3), animated }),
+    );
+
   const follower = useMemo(
     () =>
       Option.map(sung, (timeline) =>
@@ -270,9 +277,7 @@ export const useFollow = (number: number) => {
           },
           scrollTo: (line, animated) => {
             if (previewing.current) return;
-            Option.map(Option.all([placeOfLine(line), scroll.current]), ([at, page]) =>
-              page.scrollTo({ x: 0, y: Math.max(0, at.y - height.current / 3), animated }),
-            );
+            bringIn(line, animated);
           },
           log: () => {},
         }),
@@ -316,6 +321,20 @@ export const useFollow = (number: number) => {
       }),
     [follower, registry],
   );
+
+  /** The pill's press: the follower scrolls to the sung line and follows on; while no line is sung the page goes to the one it comes to next (`lineToResume`). */
+  const resume = () =>
+    Option.map(Option.all([follower, sung]), ([f, timeline]) => {
+      f.resume();
+      if (f.marks.line() >= 0) return;
+      const state = Option.match(player, {
+        onNone: () => Player.Idle(),
+        onSome: (it) => registry.get(it.state),
+      });
+      const report = reportOf(number, state, 1, counting);
+      if (report._tag === 'Away') return;
+      Option.map(lineToResume(timeline, report.at), (line) => bringIn(line, true));
+    });
 
   const follow = useMemo<Follow>(
     () =>
@@ -454,7 +473,7 @@ export const useFollow = (number: number) => {
     page: wordsRef,
     /** Whether a hand scroll holds the follow: the page shows `Resume follow`. */
     held,
-    resume: () => Option.map(follower, (f) => f.resume()),
+    resume,
     /** The scroll's events: a drag the reader begins holds the follow; every move keeps the offset. */
     onScroll: (event: ScrollEvent) => {
       offset.current = event.offset.y;
