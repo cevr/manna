@@ -305,6 +305,23 @@ const Label = Schema.Struct({
   refs: Schema.Array(Run),
 });
 
+/** How much a note holds: `full` has every section a note can have, `short` a few sentences. */
+export const NoteForm = Schema.Literals(['full', 'short']);
+
+/** What a picture that a note still wants would be. */
+export const SlotKind = Schema.Literals(['map', 'painting', 'photograph']);
+
+/** Something in the Bible that stands for a later one: each with its verses, and who says so. */
+const TypeRow = Schema.Struct({
+  type: Schema.Array(Run),
+  antitype: Schema.Array(Run),
+  typeVerses: Schema.Array(Run),
+  antitypeVerses: Schema.Array(Run),
+  /** The Bible itself, or the writer by name. */
+  said: Schema.String,
+  sources: Schema.Array(Run),
+});
+
 /** A piece of a page a reader reads. `id` is the piece's own, and empty where nothing names it. */
 export const Block = Schema.Union([
   Schema.TaggedStruct('Heading', { id: Schema.String, text: Schema.String }),
@@ -337,6 +354,12 @@ export const Block = Schema.Union([
   Schema.TaggedStruct('SayBack', { runs: Schema.Array(Run) }),
   Schema.TaggedStruct('Picture', { address: Schema.String, caption: Schema.String }),
   Schema.TaggedStruct('GreatImage', { caption: Schema.String, labels: Schema.Array(Label) }),
+  Schema.TaggedStruct('Types', {
+    head: Schema.Struct({ type: Schema.String, antitype: Schema.String }),
+    rows: Schema.Array(TypeRow),
+  }),
+  /** Where a note wants a picture it has not got: `brief` is for whoever finds it, and no page draws it. */
+  Schema.TaggedStruct('Slot', { kind: SlotKind, brief: Schema.String }),
 ]);
 export type Block = typeof Block.Type;
 

@@ -14,9 +14,10 @@
     "test:site": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/site.test.ts ./src/compile/written.test.ts",
     "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/workshop ./src/parts",
     "test:garden": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/garden.test.ts",
+    "test:notes": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/notes.test.ts",
     "test:books": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/library.test.ts",
     "test:reader": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/reader",
-    "test:slow": "bun run typecheck && bun run test:law && bun run test:guides && bun run test:site && bun run test:page && bun run test:garden && bun run test:books && bun run test:reader && bun run build && bun test .slow.test.",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:guides && bun run test:site && bun run test:page && bun run test:garden && bun run test:notes && bun run test:books && bun run test:reader && bun run build && bun test .slow.test.",
     "ssp-questions": "bun scripts/ssp-questions.ts",
     "export-books": "bun scripts/export-books.ts"
   },

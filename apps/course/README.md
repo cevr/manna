@@ -22,7 +22,7 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
+`test:garden`, `test:notes`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
 dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
@@ -58,10 +58,10 @@ repeats both; the page takes only its "What changed" lines from there, and a rec
 another choice or other words than the answer is refused.
 
 **A written lesson** is `chapter.md`, `guide.md`, `key.md`, `outline-study.md`, `deck.md` and
-`sources.md`, each headed with its lesson and form, and the pictures they name; `look-back.md` beside them
-answers the chapter's Look back questions, each with the place it comes from, and is refused where one
-has no answer. The compile refuses
-one with a file missing, a file that is none of these, a picture named and not there or there and
+`sources.md`, each headed with its lesson and form, and the pictures they name. Beside them
+`look-back.md` answers the chapter's Look back questions, each with the place it comes from. It is
+refused where a question has no answer, or where an answer explains a word the chapter's margin
+explains. The compile refuses one with a file missing, a file that is none of these, a picture named and not there or there and
 not named, or a number the course has no lesson for. The slides are supplementary, so it also
 refuses a chapter, guide, key or outline study that refers to them. A `slide-*.png` is a painted
 verse slide; a diagram is an SVG. The deck may name the bare painting (`slide-1.jpg`), which is not
@@ -98,7 +98,17 @@ out and written nowhere**: a note lists the lessons, chapter titles (`garden/cha
 that link to it, each with the words the link stands in. The workshop reads the same files with
 these marks taken out.
 
-- **A note** is `garden/notes/<id>.md`: its title, kind and verses between `---` lines, then its text.
+- **A note** is `garden/notes/<id>.md`: its title, kind, form and verses between `---` lines, then
+  its text. A `short` note is a few sentences. A `full` one (`babylon.md` is the pattern) has the
+  sections "What it was", "What the name means", "What it stands for", "Type and antitype" and
+  "Where it is taught", and marks where it wants a picture with `![map: what it shows](slot)`, which
+  no page draws. It may link to any verse of `books/verses.jsonl`. Every quotation stands word for
+  word in a verse its paragraph links to or the paragraph of an old book it ends with
+  (`{Uriah Smith, DAR 607.2}`), or the build is refused.
+- **Types** are `garden/types/<note id>.jsonl`, a row a line, drawn as a table in any note that has a
+  section "Type and antitype": `type`, `antitype`, `typeVerses`, `antitypeVerses`, `sources` and
+  `said`, which is `the Bible` or the writer who calls it a type. `quote` is his sentence, held to
+  his page. The note's field `types: Babylon of old | Babylon of Revelation` heads the two columns.
 - **A written lesson** is on the reader's site once `garden/lessons/NNN.json` names its painting, the
   drawings the page makes itself, and the quotes of "Go deeper".
 - **A chapter to read** is a record of `books/`, below. The questions of The Cross and Its Shadow,
@@ -139,7 +149,7 @@ same corpus gives the same bytes. `src/content/record.ts` is their schema:
 - Prefaces, introductions, appendices and indexes are not chapters, and are not here.
 - The build reads every record and refuses, by file and line, one that does not decode, a chapter
   missing or out of its place, a reference said twice or out of order, and a link to a verse that is
-  not here. The unit tests read the index and six chapters; `library.slow.test.ts` reads them all.
+  not here. The unit tests read the index and the chapters `src/compile/fixtures.ts` names; `library.slow.test.ts` reads them all.
 
 The reader marks his own answers in a chapter's study. The marks are his tally, kept in his browser,
 one entry of `localStorage` a chapter (`src/reader/marks.ts`); a mark whose question is gone is

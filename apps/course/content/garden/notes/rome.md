@@ -1,6 +1,7 @@
 ---
 title: Rome
 kind: Kingdom
+form: short
 verses: daniel-2-40, luke-2-1
 ---
 

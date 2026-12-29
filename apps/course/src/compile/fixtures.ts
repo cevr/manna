@@ -16,7 +16,22 @@ export const CHAPTERS = [
   { book: 'sdp', n: 3 },
   { book: 'ssp', n: 16 },
 ] as const;
-const chapterFiles = CHAPTERS.map(({ book, n }) => recordFile.chapter(book, n));
+/** The chapters the notes quote, which their quotations are held to. */
+const QUOTED = [
+  { book: 'sdp', n: 2 },
+  { book: 'sdp', n: 3 },
+  { book: 'sdp', n: 4 },
+  { book: 'ssp', n: 15 },
+  { book: 'ssp', n: 17 },
+  { book: 'ssp', n: 19 },
+  { book: 'pp', n: 10 },
+  { book: 'pk', n: 43 },
+  { book: 'gc', n: 21 },
+  { book: 'dar', n: 2 },
+  { book: 'dar', n: 26 },
+  { book: 'dar', n: 28 },
+] as const;
+const chapterFiles = [...CHAPTERS, ...QUOTED].map(({ book, n }) => recordFile.chapter(book, n));
 
 /** The committed content as it is, for the laws to hold. */
 export const content = readContent((file) => chapterFiles.includes(file));

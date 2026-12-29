@@ -288,6 +288,40 @@ describe.each([
         ).toBeGreaterThan(0);
       }),
   );
+
+  test('sets each type beside its antitype in the note on Babylon, and opens a verse of each', async () => {
+    await visit(look, PAGES.note, async (page) => {
+      const table = page.getByRole('table').filter({ hasText: 'Babylon of Revelation' });
+      const uneven = await table.locator('tbody > tr:first-child').evaluateAll((rows) =>
+        rows.flatMap((row) => {
+          const cells = [...row.children].map((cell) => ({
+            at: cell.getBoundingClientRect(),
+            isOver: cell.scrollWidth > cell.clientWidth,
+          }));
+          const isBeside = cells.every(
+            ({ at, isOver }, order) =>
+              !isOver &&
+              cells
+                .slice(0, order)
+                .every((left) => left.at.top === at.top && left.at.right <= at.left),
+          );
+          return [row.textContent].filter(() => !isBeside || cells.length !== 2);
+        }),
+      );
+      expect(uneven).toEqual([]);
+      const row = table.locator('tbody').nth(4);
+      const openIn = async (cell: Locator, words: string) => {
+        await cell.locator('button.ref').first().click();
+        await row.locator('.opened', { hasText: words }).waitFor();
+        await atRest(page);
+      };
+      await openIn(row.getByRole('rowheader'), 'Flee out of the midst of Babylon');
+      await openIn(row.getByRole('cell').first(), 'that ye receive not of her plagues');
+      await row.screenshot({
+        path: `${SHOTS}/types-${String(look.width)}-${String(look.colorScheme)}.png`,
+      });
+    });
+  });
 });
 
 describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (look) => {

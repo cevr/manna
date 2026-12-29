@@ -4,10 +4,12 @@ import { Effect, Option } from 'effect';
 import { recordFile } from '../content/record.ts';
 import type { Block, SiteFile, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { CHAPTERS, content, studyFaults, textOf } from './fixtures.ts';
+import { CHAPTERS, content, refusalOf as guideRefusal, studyFaults, textOf } from './fixtures.ts';
 import { compileGarden } from './garden.ts';
 import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
+import { retold } from './once.ts';
+import { linesOf } from './source.ts';
 import { placeOf } from './years.ts';
 
 const FIRST = recordFile.chapter('cis', 1);
@@ -309,6 +311,61 @@ describe('the margin’s marks', () => {
   });
 });
 
+describe('a word the margin explains', () => {
+  const CHAPTER = 'lessons/033/chapter.md';
+  const again = (sentence: string) =>
+    retold(linesOf(CHAPTER, `${textOf(CHAPTER)}\n${sentence}`)).map(({ term }) => term);
+
+  test('is explained in no sentence of a written lesson', () => {
+    const told = [...content]
+      .filter(([file]) => /^lessons\/.+\/(?:chapter|guide)\.md$/.test(file))
+      .flatMap(([file, text]) => retold(linesOf(file, text)))
+      .map(({ line, term, sentence }) => `${line.file}:${String(line.line)} ${term}: ${sentence}`);
+    expect(told).toEqual([]);
+  });
+
+  test.each([
+    ['Image', 'An *image* here is a statue, shaped like a man.'],
+    ['Terrible', '"Terrible" means fearful to look at.'],
+    ['Terrible', '"Terrible" means frightening.'],
+    ['Brass', 'Brass is a hard metal.'],
+    ['Thou, thee, thine', 'Daniel says "thou", an old word for "you", to the king.'],
+    ['Fowls of the heaven', 'The "fowls of the heaven" are the birds.'],
+    ['Inferior', '*Inferior* means lower, or worth less.'],
+    ['Forasmuch as', 'And "forasmuch as" means because.'],
+    ['Medes and Persians', 'The Medes and the Persians were two peoples who had joined together.'],
+    ['Ram', 'Daniel saw a ram, which is a male sheep, with two horns.'],
+    ['Ram', 'A ram (a male sheep) stood there.'],
+    ['Grecia', '"Grecia" is [[note:greece|Greece]].'],
+    ['Decree', 'A *decree* is an order from a ruler.'],
+    ['Taxed', '"Taxed" here means written on a list, so that taxes could be paid.'],
+    ['Caesar Augustus', 'Caesar Augustus was the emperor, the chief ruler, of Rome.'],
+    ['Empires', 'An *empire* is one power that rules many peoples.'],
+  ])('is refused explained again: %s, in %s', (term, sentence) => {
+    expect(again(sentence)).toEqual([term]);
+  });
+
+  test.each([
+    'The brass is the third kingdom.',
+    'The image is an outline of history.',
+    'The ram was thrown down by the goat, and no sheep could stand before him.',
+    'The decree was obeyed in Galilee.',
+    'A *captive* is a person carried off in a war.',
+  ])('may be used, and another word explained: %s', (sentence) => {
+    expect(again(sentence)).toEqual([]);
+  });
+
+  test('is refused with its lesson, its line and the sentence, in the chapter and in the guide', () => {
+    const sentence = 'Brass is a hard yellow metal made from copper.';
+    const after = (file: string) => String(textOf(file).split('\n').length + 1);
+    const added = (text: string) => `${text}\n${sentence}`;
+    const said = `"Brass" is explained in the margin and again in the sentence: ${sentence}`;
+    expect(refusalOf(CHAPTER, added)).toBe(`content/${CHAPTER}:${after(CHAPTER)}: ${said}`);
+    const GUIDE = 'lessons/033/guide.md';
+    expect(guideRefusal(GUIDE, added)).toBe(`content/${GUIDE}:${after(GUIDE)}: ${said}`);
+  });
+});
+
 describe('Go deeper', () => {
   const RECORD = 'garden/lessons/033.json';
   const written = lessons.filter((lesson) => lesson.text.length > 0);
@@ -529,7 +586,7 @@ describe('Look back', () => {
     expect(dead).toEqual([]);
   });
 
-  test('is refused with a question unanswered, an answer to none, or one that names no place', () => {
+  test('is refused with a question unanswered, an answer to none, one that names no place, or one that explains a word of the margin', () => {
     expect(refusalOf(file, (text) => text.replace(/^3\. .+\n/m, ''))).toBe(
       `content/${file}:1: Look back question 3 has no answer`,
     );
@@ -539,8 +596,15 @@ describe('Look back', () => {
     expect(refusalOf(file, (text) => text.replace(/^1\. .+$/m, '1. God did.'))).toBe(
       `content/${file}:8: the answer names no place`,
     );
-    expect(refusalOf(file, (text) => text.replace('verse:luke-2-1|', 'verse:luke-2-9|'))).toBe(
-      `content/${file}:10: a link leads to verse "luke-2-9", and there is none`,
+    expect(refusalOf(file, (text) => text.replace('verse:luke-2-1|', 'verse:luke-2-99|'))).toBe(
+      `content/${file}:10: a link leads to verse "luke-2-99", and there is none`,
+    );
+    expect(
+      refusalOf(file, (text) =>
+        text.replace('Rome conquered', 'brass is a hard metal, and Rome conquered'),
+      ),
+    ).toMatch(
+      /^content\/lessons\/033\/look-back\.md:10: "Brass" is explained in the margin and again/,
     );
   });
 });

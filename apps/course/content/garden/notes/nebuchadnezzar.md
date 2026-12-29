@@ -1,6 +1,7 @@
 ---
 title: Nebuchadnezzar
 kind: Person
+form: short
 verses: daniel-2-37-38
 ---
 

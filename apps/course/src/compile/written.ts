@@ -5,6 +5,7 @@ import { fileName, lookBackFile } from '../content/names.ts';
 import type { WrittenFile } from '../content/schema.ts';
 import type { Course } from './course.ts';
 import { html, plain } from './markdown.ts';
+import { explainedOnce } from './once.ts';
 import type { Content } from './site.ts';
 import { type Line, linesOf, refuse } from './source.ts';
 
@@ -84,6 +85,7 @@ const formOf = Effect.fn('course.form')(function* (
       slides,
       'the slides are supplementary: no form the lesson is taught from refers to them',
     );
+  yield* explainedOnce(body);
   let under = plain(title.text.slice(2));
   const words = yield* Effect.forEach(body, (line) => {
     const heading = /^#+ (?:\d+\. )?(.+)$/.exec(line.text);

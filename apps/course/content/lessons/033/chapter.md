@@ -24,8 +24,6 @@ Daniel took no praise for himself. He told [[note:nebuchadnezzar|King Nebuchadne
 ^ Terrible: fearful to look at
 ^ Brass: a hard yellow metal made from copper
 
-An *image* here is a statue, shaped like a man. "Terrible" means fearful to look at. Brass is a hard yellow metal made from copper.
-
 The dream held more: clay in the feet, and a stone that struck them. The next lesson is about those. Today we look at the four metals.
 
 ![The image, with its four metals and four kingdoms](image-labelled.svg)
@@ -41,7 +39,7 @@ What did the statue mean? Daniel went on to explain it.
 ^ Wheresoever: in every place where
 ^ Fowls of the heaven: birds
 
-The head of gold is [[note:babylon|Babylon]]. Daniel says "thou", an old word for "you", because he is speaking to the king. But he means the kingdom as well. The "fowls of the heaven" are the birds. His next words speak of "another kingdom".
+The head of gold is [[note:babylon|Babylon]]. Daniel says "thou" because he is speaking to the king. But he means the kingdom as well, for his next words speak of "another kingdom".
 
 Who gave Babylon its power? Daniel says, "the God of heaven hath given thee a kingdom". The strongest king on earth was holding a gift.
 
@@ -59,15 +57,13 @@ Who gave Babylon its power? Daniel says, "the God of heaven hath given thee a ki
 ^ Subdueth: conquers
 ^ Bruise: crush
 
-*Inferior* means lower, or worth less. "Subdueth" means conquers, "bruise" means crush, and "forasmuch as" means because.
-
 So the statue is an outline of the world's history, read from the top down. Babylon is first. After it come a second kingdom, a third and a fourth. Each metal is worth less than the one above it. But the last metal, iron, is the strongest, and it breaks the others.
 
 Daniel has named the first kingdom. Who are the other three? We can keep reading.
 
 ## Silver: the Medes and the Persians
 
-Babylon lasted only until the time of Nebuchadnezzar's grandson, [[note:belshazzar|King Belshazzar]]. One night Belshazzar gave a great feast. As he drank, a hand appeared and wrote on the palace wall. Daniel, now an old man, was brought in to read the words. One of them was "Peres", and this is what it meant:
+Babylon lasted only until the time of Nebuchadnezzar's grandson, [[note:belshazzar|King Belshazzar]]. One night Belshazzar gave a great feast. As he drank, a hand appeared and wrote on the palace wall. Daniel, now an old man, was brought in to read the words and to say what they meant:
 
 > "PERES; Thy kingdom is divided, and given to the Medes and Persians."
 > (Daniel 5:28)
@@ -75,22 +71,23 @@ Babylon lasted only until the time of Nebuchadnezzar's grandson, [[note:belshazz
 ^ Peres: one of the words written on the palace wall; the verse gives its meaning
 ^ Medes and Persians: two peoples who joined together
 
-The Medes and the Persians were two peoples who had joined together. That same night Belshazzar was killed, and they took his kingdom. So the Bible itself names the second kingdom. We call it [[note:medo-persia|Medo-Persia]], the two names put together. Lesson 38 tells the whole story.
+That same night Belshazzar was killed, and the Medes and the Persians took his kingdom. So the Bible itself names the second kingdom. We call it [[note:medo-persia|Medo-Persia]], the two names put together. Lesson 38 tells the whole story.
 
 ## Brass: Greece
 
-While Belshazzar was still king, God had shown Daniel something else. Daniel saw a ram, which is a male sheep, with two horns. A goat came running from the west, struck the ram and threw it down.
+While Belshazzar was still king, God had shown Daniel something else. Daniel saw a ram with two horns. A goat came running from the west, struck the ram and threw it down.
+
+^ Ram: a male sheep
 
 In lesson 10 we learned that an animal in prophecy can stand for a kingdom. Here an angel named Gabriel names these two:
 
 > "The ram which thou sawest having two horns are the kings of Media and Persia. And the rough goat is the king of Grecia: and the great horn that is between his eyes is the first king."
 > (Daniel 8:20-21)
 
-^ Ram: a male sheep
 ^ Rough: shaggy
 ^ Grecia: Greece
 
-"Rough" means shaggy. "Grecia" is [[note:greece|Greece]]. The goat beat the ram, so Greece came after the Medes and the Persians. The Bible has named the third kingdom. Its "first king" was Alexander.
+The goat beat the ram, so [[note:greece|Greece]] came after the Medes and the Persians. The Bible has named the third kingdom. Its "first king" was Alexander.
 
 ## Iron: Rome
 
@@ -103,7 +100,7 @@ The book of Daniel never names the fourth kingdom. It says only that it will be 
 ^ Caesar Augustus: the emperor, or chief ruler, of Rome
 ^ Taxed: written on a list, so that taxes could be paid
 
-A *decree* is an order from a ruler. "Taxed" here means written on a list, so that taxes could be paid. Caesar Augustus was the emperor, the chief ruler, of [[note:rome|Rome]]. He gave an order, and in far-off Galilee, Joseph and Mary had to obey it.
+So when Jesus was born, it was [[note:rome|Rome]] that ruled. Even in far-off Galilee, Joseph and Mary had to obey its decree.
 
 History agrees. Rome conquered the Greeks and then many other lands. Uriah Smith, an early Adventist writer, said of Rome: "It conquered Grecia; it subdued all things; like iron, it broke in pieces and bruised" (*Daniel and the Revelation*, page 56).
 
@@ -122,9 +119,9 @@ Three names come straight from the book of Daniel. The fourth comes from laying 
 
 When Daniel explained the dream, Babylon still ruled. Persia, Greece and Rome had not yet had their turn. God told of all four before three of them came to power.
 
-Ellen White, the early Adventist writer we met in lesson 1, put it this way: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome" (*Prophets and Kings*, page 535). An *empire* is one power that rules many peoples.
+Ellen White, the early Adventist writer we met in lesson 1, put it this way: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome" (*Prophets and Kings*, page 535).
 
-^ Empire: one power that rules many peoples
+^ Empires: powers that each rule many peoples
 
 Each of these kingdoms looked as if it would last for ever. Each one passed away. But the God who named them did not change, and He had not forgotten one captive far from home. He knows where we are, too.
 

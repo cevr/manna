@@ -43,7 +43,7 @@ version's own install (`~/.local/share/one3/<version>`), which
 any version.
 
 Its Swift (`native/tuner`, `native/feel`) is built with Xcode
-27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.23.0, the One the
+27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.26.4, the One the
 app runs, builds it with that Xcode too, and a newer Xcode is not tried. `build:app-one3:ios` and
 `build:app-one3:device` run under `scripts/one3-xcode.sh`, which sets
 `DEVELOPER_DIR` to `/Applications/Xcode-27.2.0.app` when that Xcode is
@@ -51,7 +51,7 @@ installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
 once 27.2 is the selected Xcode it changes nothing.
 
 On the web One 3's dev server (`cd app-one3 && sh ../scripts/one3-bin.sh dev`) renders
-with the workspace's React: One 3.23.0 gives its own code the React 19.3.0
+with the workspace's React: One 3.26.4 gives its own code the React 19.3.0
 inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's
 imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
@@ -80,9 +80,9 @@ A simulator build whose documents hold `hymnal-cue-log` writes each cue told
 there, with the haptic and the sound it gave it (`app-one3/feel/cueLog.ts`),
 and takes VoiceOver's step on a dial from `hymnal-voiceover-step`; a phone's
 build does neither. The steps that read them are `tools/ios-steps/one3-cues.ts` (`IOS_PILOT_STEPS=cues`).
-VoiceOver steps a One 3 dial, drum or bar through a clear SwiftUI slider laid
-over it (`app-one3/player/Adjustable.ios.tsx`): One 3.23's range input reads
-0 whatever its value, so its step up reads as a step down.
+VoiceOver steps a One 3 dial, drum or bar through a clear range input laid
+over it (`app-one3/player/Adjustable.ios.tsx`), a UISlider standing at the
+bar's own place.
 
 On One 3 the saved recordings are v2's cache (`src/offline/cache.ts`: the
 queue, ranged saves, retry ownership) over v2's storage on One's file
