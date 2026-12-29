@@ -342,8 +342,8 @@ if (import.meta.main)
     yield* buildApp;
     const out = path.join(root, 'dist', 'ios');
     yield* spawn(
-      one,
-      releaseArgs({ app: built, out, build, team, udid, profile }),
+      'sh',
+      [one, ...releaseArgs({ app: built, out, build, team, udid, profile })],
       root,
       'inherit',
     );
