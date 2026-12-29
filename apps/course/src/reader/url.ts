@@ -1,4 +1,4 @@
-/** The reader's addresses: the front page and where it opens, a lesson, a chapter of a book, a note. */
+/** The reader's addresses: the front page and where it opens, a lesson, a book, a chapter of it, a note. */
 import { Codec, Field, Place } from '@manna/url-state';
 import { Option, Schema } from 'effect';
 
@@ -18,6 +18,7 @@ export const places = {
     }),
   }),
   lesson: Place.make({ path: '/lessons/:lesson', params: { lesson: Whole } }),
+  book: Place.make({ path: '/books/:book', params: { book: BookId } }),
   chapter: Place.make({
     path: '/books/:book/:chapter',
     params: { book: BookId, chapter: Whole },
@@ -29,6 +30,7 @@ export const places = {
 export const to = {
   front: (at: Section = '') => Place.href(places.front, { path: {}, query: {}, hash: { at } }),
   lesson: (lesson: number) => Place.href(places.lesson, { path: { lesson }, query: {}, hash: {} }),
+  book: (book: BookId) => Place.href(places.book, { path: { book }, query: {}, hash: {} }),
   chapter: (book: BookId, chapter: number) =>
     Place.href(places.chapter, { path: { book, chapter }, query: {}, hash: {} }),
   note: (note: string) => Place.href(places.note, { path: { note }, query: {}, hash: {} }),
@@ -39,6 +41,12 @@ export const WORKSHOP = '/workshop';
 
 /** The page a link's target has; a verse opens beside its line and has none. */
 export const hrefOf = (target: Target): Option.Option<string> => {
+  if (target.kind === 'chapter') {
+    const [book, n] = target.id.split('-');
+    return Option.map(Schema.decodeUnknownOption(BookId)(book), (own) =>
+      to.chapter(own, Number(n)),
+    );
+  }
   if (target.kind === 'note') return Option.some(to.note(target.id));
   if (target.kind === 'lesson') return Option.some(to.lesson(Number(target.id)));
   return Option.none();
@@ -47,6 +55,7 @@ export const hrefOf = (target: Target): Option.Option<string> => {
 export type Route =
   | { readonly _tag: 'Front'; readonly at: Section }
   | { readonly _tag: 'Lesson'; readonly lesson: number }
+  | { readonly _tag: 'Book'; readonly book: BookId }
   | { readonly _tag: 'Chapter'; readonly book: BookId; readonly chapter: number }
   | { readonly _tag: 'Note'; readonly note: string }
   | { readonly _tag: 'Nowhere' };
@@ -54,13 +63,14 @@ export type Route =
 /** Where `href` leads: a lesson, chapter or note that is not here leads nowhere. */
 export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: string): Route => {
   const isHere = (book: BookId, chapter: number) =>
-    front.books.some((each) => each.id === book && each.here.some(({ n }) => n === chapter));
+    front.books.some((each) => each.id === book && chapter <= each.chapters);
   const readings: ReadonlyArray<Option.Option<Route>> = [
     Option.map(Place.decode(places.front, href), ({ hash }) => ({ _tag: 'Front', ...hash })),
     Option.map(
       Option.filter(Place.decode(places.lesson, href), ({ path }) => path.lesson <= front.last),
       ({ path }) => ({ _tag: 'Lesson', ...path }),
     ),
+    Option.map(Place.decode(places.book, href), ({ path }) => ({ _tag: 'Book', ...path })),
     Option.map(
       Option.filter(Place.decode(places.chapter, href), ({ path }) =>
         isHere(path.book, path.chapter),
@@ -73,4 +83,14 @@ export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: st
     ),
   ];
   return Option.getOrElse(Option.firstSomeOf(readings), (): Route => ({ _tag: 'Nowhere' }));
+};
+
+/** The one address of the page a route shows, however the reader's address wrote it. */
+export const pageOf = (route: Route): string => {
+  if (route._tag === 'Front') return to.front();
+  if (route._tag === 'Lesson') return to.lesson(route.lesson);
+  if (route._tag === 'Book') return to.book(route.book);
+  if (route._tag === 'Chapter') return to.chapter(route.book, route.chapter);
+  if (route._tag === 'Note') return to.note(route.note);
+  return '';
 };

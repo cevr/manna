@@ -16,5 +16,6 @@ export const fileName = {
   plan: 'plan',
   readLesson: (n: number) => `read-lesson-${String(n)}`,
   readChapter: (book: BookId, chapter: number) => `read-chapter-${book}-${String(chapter)}`,
+  book: (book: BookId) => `book-${book}`,
   note: (id: string) => `note-${id}`,
 } as const;

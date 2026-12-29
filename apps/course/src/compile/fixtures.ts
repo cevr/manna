@@ -1,10 +1,20 @@
 import { Effect, Schema } from 'effect';
 
+import { recordFile } from '../content/record.ts';
 import { readContent } from './read-content.ts';
 import { compileSite } from './site.ts';
 
+/** The chapters of the old books the unit tests read: the one with questions, and those whose titles name a note. */
+export const CHAPTERS = [
+  { book: 'cis', n: 1 },
+  { book: 'pk', n: 37 },
+  { book: 'pk', n: 39 },
+  { book: 'sdp', n: 5 },
+] as const;
+const chapterFiles = CHAPTERS.map(({ book, n }) => recordFile.chapter(book, n));
+
 /** The committed content as it is, for the laws to hold. */
-export const content = readContent();
+export const content = readContent((file) => chapterFiles.includes(file));
 
 export const textOf = (file: string) => content.get(file) ?? '';
 

@@ -4,8 +4,9 @@ A static site in two apps, compiled from the same records. Solid 2 and Vite; `@m
 holds every view's address, and an effect-machine the life of each file a page fetches.
 
 - **The reader's site** (`index.html`, `src/reader/`): the front page with the path of 191 lessons,
-  the books and the index; a lesson, or its plan where it is not written; a chapter of an old book
-  with questions beside the lines that answer them; a note, with everything that links to it.
+  the books and the index; a lesson, or its plan where it is not written; the nine old books, each
+  with its contents and every chapter of it, the first of The Cross and Its Shadow with questions
+  beside the lines that answer them; a note. Each lists everything that links to it.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
   follows the work, its ladder, lessons in all their forms, study guides, decisions, research and
   visuals. One link in the reader's foot leads there.
@@ -20,7 +21,7 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden` and `test:reader`. The browser check keeps a picture of each reader's page, light and
+`test:garden`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
 dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
@@ -96,15 +97,53 @@ these marks taken out.
 - **A note** is `garden/notes/<id>.md`: its title, kind and verses between `---` lines, then its text.
 - **A written lesson** is on the reader's site once `garden/lessons/NNN.json` names its painting, the
   drawings the page makes itself, and the quotes of "Go deeper".
-- **A chapter to read** is `garden/chapters/<book>-NNN.md`. Its questions come from
-  `cis-questions/cis-key.jsonl` alone, each beside the paragraph its reference names; an answer whose
-  words the paragraph does not hold is refused.
+- **A chapter to read** is a record of `books/`, below. The questions of The Cross and Its Shadow,
+  chapter 1, come from `cis-questions/cis-key.jsonl` alone, each beside the paragraph its reference
+  names; an answer whose words the paragraph does not hold is refused.
+- **A printed reference** (`SDP 37.2`, `DAR 32-60`), in a lesson's sources, in its quotes or at the
+  end of a paragraph, leads to the chapter it stands in, and that chapter lists the page.
+
+### The old books
+
+`books/` is written by `bun run export-books` from the EGW corpus of the machine it runs on
+(`~/.bible/egw-paragraphs.db`, opened to be read only), and committed; nothing else reads the corpus
+but `scripts/export-books.slow.test.ts`, which holds the records to it. Never edit them by hand. The
+same corpus gives the same bytes. `src/content/record.ts` is their schema:
+
+| File               | What it is                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `index.jsonl`      | a line a book: its edition, and its chapters with their titles and first and last references |
+| `<book>/NNN.jsonl` | a chapter: a line that names it, then a line for each heading, paragraph, poem and table     |
+| `verses.jsonl`     | a line for each chapter of the Bible the books cite, with the verses they cite (King James)  |
+
+- The words stand as the corpus has them, misprints with them. A heading set all in capitals, or all
+  without, is set as the book's other titles are.
+- Five headings are lost in the corpus. `scripts/book-chapters.ts` names each and what its text opens
+  under; the four whose title comes from the book's own questions say so on their page.
+- Prefaces, introductions, appendices and indexes are not chapters, and are not here.
+- The build reads every record and refuses, by file and line, one that does not decode, a chapter
+  missing or out of its place, a reference said twice or out of order, and a link to a verse that is
+  not here. The unit tests read the index and four chapters; `library.slow.test.ts` reads them all.
 
 The reader marks his own answers. The marks are kept in his browser, one entry of `localStorage` a
 chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it is read.
 
 Back, Forward and a reload bring the reader to where he stood, with the parts he opened open:
-`src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`.
+`src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`, and is the one
+model of what is done on arriving at an entry, however he came to it. Nothing is done until the page
+on the screen is the entry's own. What stands beside the text is seated by one rule,
+`arranged` in `src/reader/margin.ts`, and `src/reader/beside.ts` carries it out on the page:
+
+- An open sets the margin anew: the new box stands level with its line, and the rest make way.
+- A close moves neither the page nor anything beside the text that shows in the window. The link has
+  the focus again, though its line may be above the window. What is wholly out of the window goes back
+  up towards its own line as far as there is room, so that no card further on stays away from its line.
+  A box that stands in the text under its line, as all do on a narrow screen, draws the text up as
+  it closes; there the page goes back to the line if it is out of the window.
+- After either, each thing's seat, how far under its line it stands, is kept with the page. Back,
+  Forward and a reload set the seats again, so the margin stands as it was left.
+- Seats hold for the width they were taken at. At another width the margin stands as an open would
+  set it, around what was opened last of all that is open.
 
 Literata, the reader's typeface, is under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
 

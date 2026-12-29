@@ -286,7 +286,8 @@ section > h2 {
   padding: 0.55rem 0;
   line-height: 1.4;
 }
-.books span {
+.books span,
+.books a {
   display: block;
 }
 .b-t {
@@ -296,10 +297,22 @@ section > h2 {
   color: var(--soft);
   font-size: var(--t-s);
 }
-.books a {
+.contents {
+  margin: 1.5rem 0 0;
+  padding: 0 0 0 2rem;
+}
+.contents li {
+  line-height: 1.4;
+  padding: 0.4rem 0 0.4rem 0.35rem;
+}
+.contents li::marker {
+  color: var(--soft);
+  font-size: var(--t-s);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.contents a {
   display: inline-block;
-  padding: 0.3rem 0;
-  font-size: 1.0625rem;
+  padding: 0.2rem 0;
 }
 .index {
   display: grid;
@@ -356,6 +369,49 @@ section > h2 {
     left: calc(var(--col) + var(--gap));
     width: var(--side);
     margin: 0.2rem 0 0;
+  }
+}
+/* A float too wide for the rest of its line stands under that line, and the words of the line stay whole. */
+.opened {
+  float: left;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  text-indent: 0;
+  white-space: normal;
+  color: var(--ink);
+}
+.text :has(> .opened, > span > .opened):not(td) {
+  display: flow-root;
+}
+.text span:has(> .opened):not(.line) {
+  display: inline;
+}
+@media (max-width: 63.99rem) {
+  /* A box that opens in a paragraph ends `pretty`, and its lines would be set anew under the reader. */
+  .text p {
+    text-wrap: wrap;
+  }
+}
+.room:not(:has(.opened)) {
+  display: none;
+}
+.room > td {
+  border: 0;
+  padding: 0;
+}
+@media (min-width: 64rem) {
+  .opened {
+    position: absolute;
+    left: calc(var(--col) + var(--gap));
+    width: var(--side);
+  }
+  :is(.margin, .opened, .under-row) .opened {
+    position: static;
+    width: 100%;
   }
 }
 .verse {
@@ -421,10 +477,10 @@ section > h2 {
   outline-offset: 3px;
   border-radius: 2px;
 }
+.fn,
 .fn .ref {
   font-size: var(--t-s);
   color: var(--soft);
-  white-space: nowrap;
 }
 .pg {
   font-size: 0.75rem;
@@ -437,7 +493,12 @@ section > h2 {
 .opened {
   border-top: 2px solid var(--green);
   padding: 0.7rem 0 0.4rem;
-  margin-bottom: 1rem;
+  margin: 0.35rem 0 1rem;
+}
+@media (min-width: 64rem) {
+  .opened {
+    margin-top: 0.2rem;
+  }
 }
 .opened p {
   margin: 0 0 0.5rem;
@@ -448,6 +509,18 @@ section > h2 {
 .o-v {
   font-size: 1.0625rem;
   line-height: 1.55;
+}
+.o-v.long {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.poem {
+  padding-left: 1.75rem;
+}
+.line {
+  display: block;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
 }
 .vn {
   font-size: 0.7em;
@@ -727,6 +800,9 @@ thead th {
 .near a {
   margin-right: 1.25rem;
   padding: 0.35rem 0;
+}
+.near .nb a {
+  margin-right: 0;
 }
 .tally {
   position: sticky;

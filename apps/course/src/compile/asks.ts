@@ -3,7 +3,7 @@ import { Effect, Predicate, Schema } from 'effect';
 
 import type { Ask, Block, Run } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { joined, looseRunsOf } from './links.ts';
+import { joined } from './links.ts';
 import { decodeJsonl, type Line, refuse } from './source.ts';
 
 /** The key to The Cross and Its Shadow: every question with the words of the book that answer it. */
@@ -21,9 +21,6 @@ const Entry = Schema.Struct({
     }),
   ),
 });
-
-/** Reads a passage exactly as it stands: an old book's words are not ours to set. */
-export const asPrinted = looseRunsOf;
 
 const isAsked = Predicate.or(Predicate.isTagged('Words'), Predicate.isTagged('Table'));
 
@@ -90,11 +87,14 @@ const tieBlock = (block: Block, spans: ReadonlyArray<Span>): Block => {
     passagesOf(block).map((runs) => runs.reduce((sum, run) => sum + run.text.length, 0) + 1),
     0,
   );
-  const width = block.head.length;
+  const rowsBefore = startsOf(
+    block.rows.map((row) => row.length),
+    0,
+  );
   return {
     ...block,
     rows: block.rows.map((row, r) =>
-      row.map((runs, c) => joined(tied(runs, starts[r * width + c] ?? 0, spans))),
+      row.map((runs, c) => joined(tied(runs, starts[(rowsBefore[r] ?? 0) + c] ?? 0, spans))),
     ),
   };
 };

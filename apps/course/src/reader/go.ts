@@ -6,6 +6,7 @@ import { places } from './url.ts';
 export const go = through([
   entrance(places.front),
   entrance(places.lesson),
+  entrance(places.book),
   entrance(places.chapter),
   entrance(places.note),
 ]);

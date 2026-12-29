@@ -1,21 +1,31 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
 import { useAtomSet, useAtomValue } from '@manna/atom-solid';
 import { Show } from '@solidjs/web';
-import { Effect } from 'effect';
+import { Effect, Option } from 'effect';
 import { Machine } from 'effect-machine';
 import * as ActorAtom from 'effect-machine/atom';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
 import { createEffect, createMemo, createSignal, For, untrack } from 'solid-js';
 
-import type { Ask, Block, ReadChapter } from '../content/schema.ts';
+import type { Ask, Block, ChapterRef, ReadChapter } from '../content/schema.ts';
 import { AskEvent, askMachine, AskState } from './ask-machine.ts';
 import { keyOf, type Mark, type Marks, marksAtom, tallyOf } from './marks.ts';
-import { Article, Piece } from './text.tsx';
+import { Link } from './go.ts';
+import { Name, nextTurn } from './row.tsx';
+import { Article, Piece, Step, Ties } from './text.tsx';
+import { to } from './url.ts';
 
 const MARKED: Readonly<Record<Mark, string>> = { right: ', right', again: ', to look at again' };
 
-/** The questions that stand beside one block, one at a time. `light` is told whose answer is shown, or none. */
+/** Told to a card of questions, to show the answer of the question it names, or to hide it if it is shown. */
+export const TURN_CARD = 'turncard';
+
+/**
+ * The questions that stand beside one block, one at a time. While it shows an answer, the card says
+ * whose, and its turn among what is opened: it says so as it is pressed, before it is drawn again.
+ * `light` is told whose answer is shown, or none.
+ */
 const Asks = (props: {
   readonly asks: ReadonlyArray<Ask>;
   readonly marks: Marks;
@@ -71,21 +81,45 @@ const Asks = (props: {
       props.light(id);
     },
   );
+  const show = (asked: number) => {
+    card?.setAttribute('data-shown', String(asked));
+    card?.setAttribute('data-turn', nextTurn());
+    return AskEvent.Show({ at: asked });
+  };
+  const hide = (then: AskEvent) => {
+    card?.removeAttribute('data-shown');
+    card?.removeAttribute('data-turn');
+    return then;
+  };
   createEffect(
     () => Object.keys(props.marks).length === 0,
     (isClear, before) => {
-      if (isClear && before === false) send(AskEvent.Cleared);
+      if (!isClear || before !== false) return;
+      send(hide(AskEvent.Cleared));
     },
   );
+  const turned = (event: Event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const asked = Number(event.detail);
+    if (card?.dataset['shown'] === String(asked)) send(hide(AskEvent.Hide));
+    else send(show(asked));
+  };
   const said = (mark: Mark) => {
     const now = ask();
     if (now !== undefined) props.mark(now.id, mark);
-    act(AskEvent.Marked);
+    act(hide(AskEvent.Marked));
   };
   return (
     <Show when={ask()}>
       {(now) => (
-        <div class="ask" ref={(element) => (card = element)}>
+        <div
+          class="ask"
+          data-asks={asks.length}
+          ref={(element) => {
+            card = element;
+            element.addEventListener(TURN_CARD, turned);
+          }}
+        >
           <p class="a-n">
             Question {at() + 1} of {asks.length}
             {props.marks[now().id] === undefined ? '' : MARKED[props.marks[now().id] ?? 'again']}
@@ -98,7 +132,7 @@ const Asks = (props: {
             when={isShown()}
             fallback={
               <div class="bar">
-                <button type="button" class="main" onClick={() => act(AskEvent.Show)}>
+                <button type="button" class="main" onClick={() => act(show(at()))}>
                   Show the answer
                 </button>
                 <Show when={at() > 0}>
@@ -158,7 +192,7 @@ const AskedPiece = (props: {
   );
 };
 
-/** A chapter of an old book, its questions beside the lines that answer them, and how the reader stands. */
+/** A chapter of an old book, its questions beside the lines that answer them if it has any, and how the reader stands. */
 export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
   const chapter = untrack(() => props.chapter);
   const ids = chapter.asks.map((ask) => ask.id);
@@ -167,21 +201,42 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
   const setMarks = useAtomSet(() => kept);
   const tally = createMemo(() => tallyOf(ids, marks()));
   const done = () => tally().right + tally().again;
+  const isAsked = ids.length > 0;
+  const step = (says: string, at: Option.Option<ChapterRef>) => (
+    <Step
+      says={says}
+      to={Option.map(at, ({ n, printed, title }) => ({
+        href: to.chapter(chapter.book.id, n),
+        text: `${String(printed)}. ${title}`,
+      }))}
+    />
+  );
   return (
-    <Article class="study">
+    <Article class={['', 'study'][Number(isAsked)]}>
       <p class="kicker">
-        {chapter.book.title}, by {chapter.book.author} · Chapter {chapter.n}
+        <Link href={to.book(chapter.book.id)}>{chapter.book.title}</Link>, by {chapter.book.author}
+        <Show when={chapter.section !== ''}> · {chapter.section}</Show> · Chapter {chapter.printed}
       </p>
-      <h1>{chapter.title}</h1>
-      <p class="lead">
-        Read the page. The questions stand beside the lines that answer them. Think of your answer,
-        then look.
-      </p>
-      <div class="tally" role="status" aria-live="polite">
-        <Show when={done() > 0} fallback={`${String(ids.length)} questions in this chapter`}>
-          {tally().right} right, {tally().again} to look at again, {tally().left} still to answer
-        </Show>
-      </div>
+      <h1>
+        <Name runs={chapter.heading} />
+      </h1>
+      <Show when={chapter.supplied}>
+        <p class="fine">
+          The library’s copy has lost the heading of this chapter. Its title here is from the book’s
+          own list of questions.
+        </p>
+      </Show>
+      <Show when={isAsked}>
+        <p class="lead">
+          Read the page. The questions stand beside the lines that answer them. Think of your
+          answer, then look.
+        </p>
+        <div class="tally" role="status" aria-live="polite">
+          <Show when={done() > 0} fallback={`${String(ids.length)} questions in this chapter`}>
+            {tally().right} right, {tally().again} to look at again, {tally().left} still to answer
+          </Show>
+        </div>
+      </Show>
       <For each={chapter.text}>
         {(block) => (
           <AskedPiece
@@ -192,20 +247,27 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
           />
         )}
       </For>
-      <section class="end">
-        <h2>Your marks</h2>
-        <p>
-          <Show when={done() > 0} fallback="You have not marked an answer yet.">
-            You have answered {done()} of {ids.length}. You had {tally().right} of them.
-          </Show>
-        </p>
-        <p>
-          <button type="button" class="quiet" onClick={() => setMarks({})}>
-            Clear my marks
-          </button>
-        </p>
-        <p class="fine">Your marks stay in this browser. Nothing is sent.</p>
-      </section>
+      <Show when={isAsked}>
+        <section class="end">
+          <h2>Your marks</h2>
+          <p>
+            <Show when={done() > 0} fallback="You have not marked an answer yet.">
+              You have answered {done()} of {ids.length}. You had {tally().right} of them.
+            </Show>
+          </p>
+          <p>
+            <button type="button" class="quiet" onClick={() => setMarks({})}>
+              Clear my marks
+            </button>
+          </p>
+          <p class="fine">Your marks stay in this browser. Nothing is sent.</p>
+        </section>
+      </Show>
+      <Ties title="Linked from" ties={chapter.linkedFrom} />
+      <nav class="step" aria-label="Chapters">
+        {step('Before this', chapter.before)}
+        {step('After this', chapter.after)}
+      </nav>
     </Article>
   );
 };

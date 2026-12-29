@@ -20,7 +20,7 @@ const MODULES = {
 } as const;
 const DIAGRAM = 'sdp-questions/p307.png';
 
-const compiled = () => {
+const compile = () => {
   const content = readContent();
   const { home, files: worked, pictures: shown } = Effect.runSync(compileSite(content));
   const garden = Effect.runSync(compileGarden(content));
@@ -38,6 +38,19 @@ const compiled = () => {
     mark,
   };
 };
+
+type Compiled = ReturnType<typeof compile>;
+
+/** What `content/` compiles to, compiled once and again after `forget`: every module and every address asks for it. */
+const compiled = (() => {
+  let kept: Compiled | undefined;
+  return {
+    now: () => (kept ??= compile()),
+    forget: () => {
+      kept = undefined;
+    },
+  };
+})();
 
 /** A module that exports what `json` says as `name`. */
 const exported = (name: string, json: string) =>
@@ -63,7 +76,7 @@ const course = (building: boolean): Plugin => ({
   load(id) {
     const name = Object.values(MODULES).find((each) => id === `\0${each}`);
     if (name === undefined) return null;
-    const { home, front, files, pictures, mark } = compiled();
+    const { home, front, files, pictures, mark } = compiled.now();
     if (name === MODULES.site) return exported('home', JSON.stringify(home));
     if (name === MODULES.front) return exported('front', JSON.stringify(front));
     if (building) {
@@ -91,6 +104,7 @@ const course = (building: boolean): Plugin => ({
     server.watcher.add(CONTENT);
     server.watcher.on('change', (path) => {
       if (!path.startsWith(CONTENT)) return;
+      compiled.forget();
       for (const id of Object.values(MODULES)) {
         const module = server.moduleGraph.getModuleById(`\0${id}`);
         if (module !== undefined) server.moduleGraph.invalidateModule(module);
@@ -98,7 +112,7 @@ const course = (building: boolean): Plugin => ({
       server.ws.send({ type: 'full-reload' });
     });
     server.middlewares.use('/course/', (request, response, next) => {
-      const picture = compiled().pictures.get((request.url ?? '').slice(1));
+      const picture = compiled.now().pictures.get((request.url ?? '').slice(1));
       if (picture !== undefined) {
         if (picture.endsWith('.svg')) response.setHeader('content-type', 'image/svg+xml');
         return response.end(readFileSync(join(CONTENT, picture)));
@@ -107,7 +121,7 @@ const course = (building: boolean): Plugin => ({
       if (name === null) return next();
       if (name[2] === 'png') return response.end(readFileSync(join(CONTENT, DIAGRAM)));
       response.setHeader('content-type', 'application/json');
-      return response.end(compiled().files.get(name[1] ?? '') ?? '');
+      return response.end(compiled.now().files.get(name[1] ?? '') ?? '');
     });
   },
 });

@@ -253,19 +253,14 @@ const ResearchFile = Schema.TaggedStruct('Research', {
 /** Every visual the lessons call for. */
 const VisualsFile = Schema.TaggedStruct('Visuals', { visuals: Schema.Array(Visual) });
 
-/** What a link written in a record may lead to: a verse, a note, or a lesson. */
-export const LinkKind = Schema.Literals(['verse', 'note', 'lesson']);
+/** What a link may lead to: a verse, a note, a lesson, or a chapter of a book. */
+export const LinkKind = Schema.Literals(['verse', 'note', 'lesson', 'chapter']);
 export type LinkKind = typeof LinkKind.Type;
 
 const Target = Schema.Struct({ kind: LinkKind, id: Schema.String });
 export type Target = typeof Target.Type;
 
-/**
- * A stretch of text that is of one kind throughout: plain or stressed words, a link, or the mark
- * where a printed page begins, which has no words. `before` and `after` are the stops that touch a
- * link, kept on its line. `answers` are the questions whose answer these words are part of.
- */
-export const Run = Schema.Struct({
+const runFields = {
   text: Schema.String,
   stress: Schema.optionalKey(Schema.Literals(['em', 'strong'])),
   link: Schema.optionalKey(Target),
@@ -274,7 +269,24 @@ export const Run = Schema.Struct({
   after: Schema.optionalKey(Schema.String),
   page: Schema.optionalKey(Schema.Int),
   answers: Schema.optionalKey(Schema.Array(Schema.String)),
+  /** The line ends here as printed: a line of a poem, or of a printed note. */
+  turn: Schema.optionalKey(Schema.Literal(true)),
+} as const;
+
+/** A note the book prints in its margin or at the foot of the page, and the mark it goes by there. */
+const Aside = Schema.Struct({
+  mark: Schema.String,
+  runs: Schema.Array(Schema.Struct(runFields)),
 });
+export type Aside = typeof Aside.Type;
+
+/**
+ * A stretch of text that is of one kind throughout: plain or stressed words, a link, or a mark that
+ * has no words: where a printed page begins, where a line ends, where a printed note belongs.
+ * `before` and `after` are the stops that touch a link, kept on its line. `answers` are the
+ * questions whose answer these words are part of.
+ */
+export const Run = Schema.Struct({ ...runFields, aside: Schema.optionalKey(Aside) });
 export type Run = typeof Run.Type;
 
 /** Hard words or years with what each means, which stand beside a paragraph. */
@@ -297,11 +309,16 @@ export const Block = Schema.Union([
     ref: Schema.String,
     runs: Schema.Array(Run),
     gloss: Gloss,
+    /** Set as lines of verse. */
+    poem: Schema.optionalKey(Schema.Literal(true)),
+    /** The chapter `ref` cites, where it stands in one that is here. */
+    cites: Schema.optionalKey(Target),
   }),
   Schema.TaggedStruct('Quote', { runs: Schema.Array(Run), ref: Schema.String, gloss: Gloss }),
   Schema.TaggedStruct('Table', {
     id: Schema.String,
     ref: Schema.String,
+    /** Empty for a table the book prints without a head. */
     head: Schema.Array(Schema.String),
     rows: Schema.Array(Schema.Array(Schema.Array(Run))),
   }),
@@ -317,7 +334,14 @@ export type Block = typeof Block.Type;
 
 export const Verse = Schema.Struct({
   ref: Schema.String,
-  verses: Schema.Array(Schema.Struct({ n: Schema.Int, text: Schema.String })),
+  verses: Schema.Array(
+    Schema.Struct({
+      n: Schema.Int,
+      text: Schema.String,
+      /** The chapter, on the first verse from one after the first named. */
+      chapter: Schema.optionalKey(Schema.Int),
+    }),
+  ),
 });
 export type Verse = typeof Verse.Type;
 
@@ -362,8 +386,11 @@ const ReadLessonFile = Schema.TaggedStruct('ReadLesson', {
       where: Schema.String,
       text: Schema.String,
       ref: Schema.String,
+      cites: Schema.optionalKey(Target),
     }),
   ),
+  /** The chapters the lesson is taken from, by book. */
+  books: Block,
   needs: Schema.Array(Tie),
   linkedFrom: Schema.Array(Tie),
   before: Schema.OptionFromOptionalKey(LessonRef),
@@ -383,16 +410,40 @@ const Ask = Schema.Struct({
 });
 export type Ask = typeof Ask.Type;
 
-/** A chapter of an old book, whole, with its questions. */
+/** A chapter named from elsewhere, by its place in the book and its number as printed. */
+const ChapterRef = Schema.Struct({ n: Schema.Int, printed: Schema.Int, title: Schema.String });
+export type ChapterRef = typeof ChapterRef.Type;
+
+const BookRef = Schema.Struct({ id: BookId, title: Schema.String, author: Schema.String });
+
+/** A chapter of an old book, whole, with its questions if it has any and everything that links to it. */
 const ReadChapterFile = Schema.TaggedStruct('ReadChapter', {
-  book: Schema.Struct({ id: BookId, title: Schema.String, author: Schema.String }),
-  n: Schema.Int,
-  title: Schema.String,
+  ...ChapterRef.fields,
+  book: BookRef,
+  /** The part of the book it stands in, empty where the book has none. */
+  section: Schema.String,
+  /** Whether the corpus lost the chapter's own heading, its title taken from the book's list of questions. */
+  supplied: Schema.Boolean,
+  /** The title as the page's head sets it, with the links written in it. */
+  heading: Schema.Array(Run),
+  linkedFrom: Schema.Array(Tie),
+  before: Schema.OptionFromOptionalKey(ChapterRef),
+  after: Schema.OptionFromOptionalKey(ChapterRef),
   text: Schema.Array(Block),
   asks: Schema.Array(Ask),
   opens: Opens,
 });
 export type ReadChapter = typeof ReadChapterFile.Type;
+
+/** A book's contents: its chapters in order, under its sections where it has them. */
+const BookFile = Schema.TaggedStruct('Book', {
+  ...BookRef.fields,
+  edition: Schema.String,
+  sections: Schema.Array(
+    Schema.Struct({ title: Schema.String, chapters: Schema.Array(ChapterRef) }),
+  ),
+});
+export type BookFile = typeof BookFile.Type;
 
 /** A note on a person, a kingdom or a thing, and everything that links to it. */
 const NoteFile = Schema.TaggedStruct('Note', {
@@ -430,7 +481,6 @@ export const Front = Schema.Struct({
       title: Schema.String,
       author: Schema.String,
       chapters: Schema.Int,
-      here: Schema.Array(Schema.Struct({ n: Schema.Int, title: Schema.String })),
     }),
   ),
   index: Schema.Array(
@@ -461,6 +511,7 @@ export const SiteFile = Schema.Union([
   VisualsFile,
   ReadLessonFile,
   ReadChapterFile,
+  BookFile,
   NoteFile,
 ]);
 export type SiteFile = typeof SiteFile.Type;

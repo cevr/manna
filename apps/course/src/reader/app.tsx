@@ -3,19 +3,39 @@ import { useAtomValue, useRegistry } from '@manna/atom-solid';
 import * as UrlAtom from '@manna/url-state/atom';
 import { type JSX, Match, Switch } from '@solidjs/web';
 import { Option } from 'effect';
-import { createContext, createEffect, createMemo, For, onCleanup, useContext } from 'solid-js';
+import {
+  createContext,
+  createEffect,
+  createMemo,
+  flush,
+  For,
+  onCleanup,
+  useContext,
+} from 'solid-js';
 
 import { fileName } from '../content/names.ts';
 import type { Front } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
 import { isPlain } from '../parts/link.tsx';
-import { ChapterPage } from './chapter.tsx';
+import { BookPage } from './book.tsx';
+import { ChapterPage, TURN_CARD } from './chapter.tsx';
+import { seatAgain, seatsOf } from './beside.ts';
 import { FrontPage } from './front.tsx';
 import { go, Link } from './go.ts';
 import { LessonPage } from './lesson.tsx';
+import { NO_SEATS } from './margin.ts';
 import { NotePage } from './note.tsx';
-import { keepStand, Landing, landingOf, type Stand, standOn } from './stand.ts';
-import { type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
+import {
+  Goal,
+  keepStand,
+  type Landing,
+  landingOf,
+  leftOf,
+  type Screen,
+  standOn,
+  stepOf,
+} from './stand.ts';
+import { pageOf, type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
 
 const NAME = 'Prophecy and History';
 
@@ -30,8 +50,6 @@ const isAt = <K extends Route['_tag']>(
   tag: K,
 ): route is Extract<Route, { readonly _tag: K }> => route._tag === tag;
 
-const pathOf = (href: string) => href.replace(/[?#].*$/, '');
-
 /** The title each page of the reader's says, once it is on the screen. */
 const titled = (heading: string | undefined) => {
   if (heading === undefined || heading === '') return NAME;
@@ -40,40 +58,51 @@ const titled = (heading: string | undefined) => {
 
 const jump = (at: Section) => document.getElementById(at)?.scrollIntoView({ block: 'start' });
 
-/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line. */
-const foldsOf = (page: HTMLElement) => [
-  ...page.querySelectorAll<HTMLElement>('details, [aria-expanded]'),
-];
+/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line, an answer. */
+interface FoldAt {
+  readonly at: string;
+  readonly isOpen: boolean;
+  /** When it was opened, against the others that open beside their lines. */
+  readonly turn: number;
+  /** Opens it if it is closed, and closes it if it is open. */
+  readonly press: () => void;
+}
 
 const isOpen = (fold: HTMLElement) => {
   if (fold instanceof HTMLDetailsElement) return fold.open;
   return fold.getAttribute('aria-expanded') === 'true';
 };
 
-const open = (fold: HTMLElement) => {
-  if (isOpen(fold)) return;
-  if (fold instanceof HTMLDetailsElement) fold.open = true;
+const press = (fold: HTMLElement) => {
+  if (fold instanceof HTMLDetailsElement) fold.open = !fold.open;
   else fold.click();
 };
 
-const standOf = (page: HTMLElement): Stand => ({
-  top: window.scrollY,
-  open: foldsOf(page).flatMap((fold, at) => [at].filter(() => isOpen(fold))),
-});
+const turnOf = (thing: HTMLElement | null) => Number(thing?.dataset['turn'] ?? 0);
 
-/**
- * Opens what was open on a page, then stands where the reader stood on it. It answers what is still
- * to do: a part that is not on the screen yet is still to open, and one that is opened is not
- * opened twice, for a second click would close it.
- */
-const standAgain = (page: HTMLElement, stand: Stand): Stand => {
-  const folds = foldsOf(page);
-  const scroll = () => window.scrollTo({ top: stand.top, behavior: 'instant' });
-  const here = stand.open.filter((at) => at < folds.length);
-  for (const at of here) for (const fold of folds.slice(at, at + 1)) open(fold);
-  scroll();
-  if (here.length > 0) requestAnimationFrame(scroll);
-  return { top: stand.top, open: stand.open.filter((at) => at >= folds.length) };
+/** The answers a card of questions shows, one at a time: each by the card's place and then its own. */
+const answersOf = (card: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
+  Array.from({ length: Number(card.dataset['asks'] ?? 0) }, (_, asked) => ({
+    at: `q${String(n)}/${String(asked)}`,
+    isOpen: card.dataset['shown'] === String(asked),
+    turn: turnOf(card),
+    press: () => void card.dispatchEvent(new CustomEvent(TURN_CARD, { detail: asked })),
+  }));
+
+/** Everything `page` folds away, each by its place: see `Stand`. */
+const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
+  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')];
+  const cards = [...page.querySelectorAll<HTMLElement>('.ask')];
+  const inside = (box: Element | null, before: string): ReadonlyArray<FoldAt> =>
+    all
+      .filter((fold) => fold.closest('.opened') === box)
+      .flatMap((fold, n) => {
+        const at = `${before}${String(n)}`;
+        const own = document.getElementById(fold.getAttribute('aria-controls') ?? '');
+        const here = { at, isOpen: isOpen(fold), turn: turnOf(own), press: () => press(fold) };
+        return [here, ...(own === null ? [] : inside(own, `${at}/`))];
+      });
+  return [...inside(null, ''), ...cards.flatMap(answersOf)].toSorted((a, b) => a.turn - b.turn);
 };
 
 /**
@@ -83,7 +112,7 @@ const standAgain = (page: HTMLElement, stand: Stand): Stand => {
 const LEAVINGS = ['click', 'popstate', 'pagehide'];
 
 /** What moves a page by the reader's own hand: from then on, it is not put back where it was. */
-const MOVES = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+const MOVES = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'];
 
 /** Listens on the window for each of `events`; what it answers stops it. */
 const heard = (events: ReadonlyArray<string>, hear: (event: Event) => void) => {
@@ -94,17 +123,21 @@ const heard = (events: ReadonlyArray<string>, hear: (event: Event) => void) => {
   };
 };
 
-/** Told by each page when it is on the screen, which may be some time after its address is. */
-const Arrival = createContext<() => void>(() => undefined);
+/** Told by each page that it is on the screen, and by its cleanup that it is not. */
+const Shown = createContext<(page: string) => () => void>(() => () => undefined);
 
-/** A page of the reader's, its title the browser's too. */
-const Titled = (props: { readonly title: string; readonly children: JSX.Element }) => {
-  const arrived = useContext(Arrival);
+/** The reader's page at the address `page`, its title the browser's too. */
+const Titled = (props: {
+  readonly page: string;
+  readonly title: string;
+  readonly children: JSX.Element;
+}) => {
+  const shown = useContext(Shown);
   createEffect(
-    () => props.title,
-    (title) => {
+    () => [props.page, props.title] as const,
+    ([page, title]) => {
       document.title = titled(title);
-      arrived();
+      return shown(page);
     },
   );
   return props.children;
@@ -114,18 +147,81 @@ const Titled = (props: { readonly title: string; readonly children: JSX.Element 
 export const App = (props: { readonly front: Front }) => {
   const registry = useRegistry();
   let main: HTMLElement | undefined;
-  let landing: Landing = Landing.Stay();
+  let onScreen = Option.none<string>();
+  let landing: Landing = { page: '', goal: Goal.Stay() };
+  const screenOf = (folds: ReadonlyArray<FoldAt>): Screen => ({
+    page: onScreen,
+    top: window.scrollY,
+    seats: Option.getOrElse(Option.map(Option.fromUndefinedOr(main), seatsOf), () => NO_SEATS),
+    folds: folds.map(({ at, isOpen: open }) => ({ at, isOpen: open })),
+  });
   const leave = (event: Event) => {
     if (main === undefined || !event.isTrusted) return;
-    keepStand(registry.get(UrlAtom.entry).key, standOf(main));
+    const { key } = registry.get(UrlAtom.entry);
+    Option.map(leftOf(landing, screenOf(foldsOf(main))), (left) => keepStand(key, left));
   };
-  const land = () => {
-    if (main === undefined || landing._tag !== 'Again') return;
-    landing = Landing.Again({ stand: standAgain(main, landing.stand) });
+  const move = (goal: Goal) =>
+    Goal.$match(goal, {
+      Stay: () => undefined,
+      Again: ({ stand }) => {
+        if (main !== undefined) seatAgain(main, stand.seats);
+        window.scrollTo({ top: stand.top, behavior: 'instant' });
+      },
+      At: ({ section }) => jump(section),
+      Top: () => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        main?.focus({ preventScroll: true });
+      },
+    });
+  /** Does what the landing asks of what is on the screen, and answers whether it pressed anything. */
+  const land = (depth = 0): boolean => {
+    if (main === undefined) return false;
+    const folds = foldsOf(main);
+    const step = stepOf(landing, screenOf(folds));
+    landing = step.next;
+    const pressed = step.press.flatMap((at) => folds.filter((each) => each.at === at));
+    for (const each of pressed) {
+      each.press();
+      flush();
+    }
+    const { goal } = landing;
+    const most = goal._tag === 'Again' ? goal.stand.open.length : 0;
+    if (pressed.length > 0 && depth <= most) {
+      land(depth + 1);
+      return true;
+    }
+    move(step.move);
+    return false;
   };
-  const letGo = () => (landing = Landing.Stay());
+  /**
+   * Lands on what has just been drawn. A return presses links, which cannot be done while a page is
+   * being drawn, so it waits for the frame; it lands again once the margin has set what that opened.
+   */
+  const landDrawn = () => {
+    if (landing.goal._tag !== 'Again') return void land();
+    requestAnimationFrame(() => {
+      if (land()) requestAnimationFrame(() => land());
+    });
+  };
+  const shown = (page: string) => {
+    const own = Option.some(page);
+    onScreen = own;
+    landDrawn();
+    return () => {
+      if (onScreen === own) onScreen = Option.none();
+    };
+  };
+  const letGo = (event: Event) => {
+    if (event.isTrusted) landing = { page: landing.page, goal: Goal.Stay() };
+  };
   onCleanup(heard(LEAVINGS, leave));
   onCleanup(heard(MOVES, letGo));
+  /** The letters of a page may come after it is drawn, and move its lines: a return lands again. */
+  const landLettered = () => {
+    if (landing.goal._tag === 'Again') landDrawn();
+  };
+  document.fonts.addEventListener('loadingdone', landLettered);
+  onCleanup(() => document.fonts.removeEventListener('loadingdone', landLettered));
   const entry = useAtomValue(() => UrlAtom.entry);
   const href = useAtomValue(() => UrlAtom.href);
   const route = createMemo(() => routeOf(props.front, href()));
@@ -136,25 +232,17 @@ export const App = (props: { readonly front: Front }) => {
   createEffect(
     () => entry(),
     ({ href: here, key, navigation }, before) => {
-      const now = route();
+      const now = routeOf(props.front, here);
       landing = landingOf({
         navigation,
-        isNewPage: before === undefined || pathOf(before.href) !== pathOf(here),
+        page: pageOf(now),
+        before: Option.map(Option.fromUndefinedOr(before), (each) =>
+          pageOf(routeOf(props.front, each.href)),
+        ),
         section: Option.liftPredicate(now._tag === 'Front' ? now.at : '', (at) => at !== ''),
         left: standOn(key),
       });
-      Landing.$match(landing, {
-        Stay: () => undefined,
-        Again: () => {
-          land();
-          void document.fonts.ready.then(land);
-        },
-        At: ({ section }) => jump(section),
-        Top: () => {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          main?.focus({ preventScroll: true });
-        },
-      });
+      landDrawn();
     },
   );
   return (
@@ -190,11 +278,11 @@ export const App = (props: { readonly front: Front }) => {
           </For>
         </nav>
       </header>
-      <Arrival value={land}>
+      <Shown value={shown}>
         <main id="main" tabindex="-1" ref={(element) => (main = element)}>
           <Switch
             fallback={
-              <Titled title="No such page">
+              <Titled page="" title="No such page">
                 <div class="page">
                   <h1>There is no such page</h1>
                   <p>
@@ -205,7 +293,7 @@ export const App = (props: { readonly front: Front }) => {
             }
           >
             <Match when={at('Front')}>
-              <Titled title="">
+              <Titled page={to.front()} title="">
                 <FrontPage front={props.front} />
               </Titled>
             </Match>
@@ -213,8 +301,19 @@ export const App = (props: { readonly front: Front }) => {
               {(now) => (
                 <File name={fileName.readLesson(now().lesson)} kind="ReadLesson">
                   {(lesson) => (
-                    <Titled title={lesson.title}>
+                    <Titled page={to.lesson(lesson.n)} title={lesson.title}>
                       <LessonPage lesson={lesson} />
+                    </Titled>
+                  )}
+                </File>
+              )}
+            </Match>
+            <Match when={at('Book')}>
+              {(now) => (
+                <File name={fileName.book(now().book)} kind="Book">
+                  {(book) => (
+                    <Titled page={to.book(book.id)} title={book.title}>
+                      <BookPage book={book} />
                     </Titled>
                   )}
                 </File>
@@ -224,7 +323,7 @@ export const App = (props: { readonly front: Front }) => {
               {(now) => (
                 <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
                   {(chapter) => (
-                    <Titled title={chapter.title}>
+                    <Titled page={to.chapter(chapter.book.id, chapter.n)} title={chapter.title}>
                       <ChapterPage chapter={chapter} />
                     </Titled>
                   )}
@@ -235,7 +334,7 @@ export const App = (props: { readonly front: Front }) => {
               {(now) => (
                 <File name={fileName.note(now().note)} kind="Note">
                   {(note) => (
-                    <Titled title={note.title}>
+                    <Titled page={to.note(note.id)} title={note.title}>
                       <NotePage note={note} />
                     </Titled>
                   )}
@@ -244,7 +343,7 @@ export const App = (props: { readonly front: Front }) => {
             </Match>
           </Switch>
         </main>
-      </Arrival>
+      </Shown>
       <footer class="foot">
         <p>
           <a href={WORKSHOP}>Workshop</a>
