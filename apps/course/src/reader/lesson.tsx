@@ -2,16 +2,55 @@ import { Match, Show, Switch } from '@solidjs/web';
 import { Option } from 'effect';
 import { For } from 'solid-js';
 
-import type { Block, LessonRef, ReadLesson } from '../content/schema.ts';
+import type { Deeper, LessonRef, ReadLesson } from '../content/schema.ts';
 import { Name } from './row.tsx';
-import { Article, Code, Piece, Step, Ties } from './text.tsx';
-import { to } from './url.ts';
+import { Link } from './go.ts';
+import { Article, Piece, Step, Ties } from './text.tsx';
+import { hrefOf, to } from './url.ts';
 
 const placeOf = (lesson: Option.Option<LessonRef>) =>
   Option.map(lesson, ({ n, title }) => ({ href: to.lesson(n), text: `${String(n)}. ${title}` }));
 
-/** Whether a block of named rows has any. */
-const hasRows = (block: Block) => block._tag === 'Named' && block.rows.length > 0;
+/** A source of the lesson by name, its title led to its chapter where nothing of it is quoted here. */
+const Source = (props: { readonly source: Deeper }) => {
+  const href = () => Option.flatMap(Option.fromUndefinedOr(props.source.to), hrefOf);
+  return (
+    <>
+      <span class="d-b">
+        <Show when={Option.getOrUndefined(href())} fallback={props.source.title}>
+          {(at) => <Link href={at()}>{props.source.title}</Link>}
+        </Show>
+      </span>
+      <span class="d-c">{props.source.where}</span>
+    </>
+  );
+};
+
+/** A source with words of it folded away, and the way on from them into their chapter. */
+const Quoted = (props: {
+  readonly source: Deeper;
+  readonly excerpt: NonNullable<Deeper['excerpt']>;
+}) => {
+  const href = () =>
+    Option.flatMap(Option.fromUndefinedOr(props.source.to), (chapter) =>
+      hrefOf(chapter, props.excerpt.at),
+    );
+  return (
+    <details class="deep">
+      <summary>
+        <span class="d-b">{props.source.title}</span>
+        <span class="d-c">{props.source.where}</span>
+      </summary>
+      <blockquote class="old">
+        <p>{props.excerpt.text}</p>
+        <footer>{props.excerpt.ref}</footer>
+        <Link class="on" href={Option.getOrElse(href(), () => '')}>
+          Read on in the chapter
+        </Link>
+      </blockquote>
+    </details>
+  );
+};
 
 /** A lesson: its written text, or its plan alone, then what it needs and everything that links to it. */
 export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
@@ -50,31 +89,23 @@ export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
         </section>
       </Match>
     </Switch>
-    <Show
-      when={
-        props.lesson.text.length > 0 &&
-        (props.lesson.deeper.length > 0 || hasRows(props.lesson.books))
-      }
-    >
+    <Show when={props.lesson.deeper.length > 0}>
       <section class="end">
-        <h2>Go deeper</h2>
+        <h2 class="label">Go deeper</h2>
         <For each={props.lesson.deeper}>
-          {(book) => (
-            <details class="deep">
-              <summary>
-                <span class="d-b">{book.title}</span>
-                <span class="d-c">{book.where}</span>
-              </summary>
-              <blockquote class="old">
-                <p>{book.text}</p>
-                <footer>
-                  <Code text={book.ref} cites={book.cites} />
-                </footer>
-              </blockquote>
-            </details>
+          {(source) => (
+            <Show
+              when={source.excerpt}
+              fallback={
+                <div class="deep">
+                  <Source source={source} />
+                </div>
+              }
+            >
+              {(excerpt) => <Quoted source={source} excerpt={excerpt()} />}
+            </Show>
           )}
         </For>
-        <Piece block={props.lesson.books} opens={props.lesson.opens} />
       </section>
     </Show>
     <Ties title="Needs first" ties={props.lesson.needs} />

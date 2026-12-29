@@ -18,7 +18,7 @@ import { Link } from './go.ts';
 import { hrefOf, to } from './url.ts';
 
 /** What a line opens beside it: what a link leads to, or a note the book prints. */
-type Opening = Target | { readonly kind: 'aside'; readonly aside: Aside };
+type Opening = Target | { readonly kind: 'aside'; readonly aside: Aside; readonly letter: string };
 
 /** What the links of a text open, by what they lead to. */
 export const OpensOf = createContext<Opens>({ verses: {}, notes: {} });
@@ -129,20 +129,27 @@ const Beside = (props: { readonly run: Run; readonly target: Target }) => (
   </Openable>
 );
 
+/** The small letter a word of the text and its note in the margin share. */
+export const Letter = (props: { readonly letter: string }) => (
+  <sup class="mk" aria-hidden="true">
+    {props.letter}
+  </sup>
+);
+
 /** The mark of a note the book prints, which opens it beside the line. */
-const Mark = (props: { readonly aside: Aside }) => (
-  <Openable opening={{ kind: 'aside', aside: props.aside }}>
+const Mark = (props: { readonly aside: Aside; readonly letter: string }) => (
+  <Openable opening={{ kind: 'aside', aside: props.aside, letter: props.letter }}>
     {(link) => (
-      <span class="fn">
+      <span>
         <button
           type="button"
-          class="ref"
-          aria-label={`The printed note, ${props.aside.mark}`}
+          class="ref lettered"
+          aria-label={`The printed note, ${props.letter}`}
           aria-expanded={link.id === undefined ? 'false' : 'true'}
           aria-controls={link.id}
           onClick={(event) => link.toggle(event.currentTarget)}
         >
-          {props.aside.mark.toLowerCase()}
+          <Letter letter={props.letter} />
         </button>
       </span>
     )}
@@ -169,7 +176,10 @@ const Piece = (props: { readonly run: Run; readonly lit: string }) => (
     <Match when={props.run.turn === true}>
       <br />
     </Match>
-    <Match when={props.run.aside}>{(aside) => <Mark aside={aside()} />}</Match>
+    <Match when={props.run.aside}>
+      {(aside) => <Mark aside={aside()} letter={props.run.letter ?? ''} />}
+    </Match>
+    <Match when={props.run.letter}>{(letter) => <Letter letter={letter()} />}</Match>
   </Switch>
 );
 
@@ -247,7 +257,7 @@ const Opened = (props: {
   const verse = () => (opening.kind === 'verse' ? opens.verses[opening.id] : undefined);
   const noteId = opening.kind === 'note' ? opening.id : '';
   const note = () => opens.notes[noteId];
-  const aside = () => (opening.kind === 'aside' ? opening.aside : undefined);
+  const printed = () => (opening.kind === 'aside' ? opening : undefined);
   return (
     <div
       class="opened"
@@ -300,11 +310,12 @@ const Opened = (props: {
           </>
         )}
       </Show>
-      <Show when={aside()}>
+      <Show when={printed()}>
         {(open) => (
           <p>
             <Room value={Option.none()}>
-              <Runs runs={open().runs} />
+              <Letter letter={open().letter} />
+              <Runs runs={open().aside.runs} />
             </Room>
           </p>
         )}

@@ -12,21 +12,6 @@
 - Daniel 10 to 12, the last vision: [[lesson:155]]–[[lesson:170]]
 - Signs, sealing and home: [[lesson:171]]–[[lesson:191]]
 
-## By year
-
-- 606 B.C., Daniel is taken to Babylon: [[lesson:29]]
-- 538 B.C., Babylon falls: [[lesson:38]]
-- 457 B.C., the decree of Artaxerxes: [[lesson:61]]
-- 331 B.C., Greece beats Persia at Arbela: [[lesson:41]]
-- 161 B.C., Rome comes in: [[lesson:42]]
-- A.D. 27, the baptism of Jesus: [[lesson:65]]
-- A.D. 31, the cross: [[lesson:66]]
-- A.D. 34, the seventy weeks end: [[lesson:67]]
-- A.D. 476, Rome is in ten parts: [[lesson:45]]
-- A.D. 538, the 1260 years begin: [[lesson:50]]
-- 1798, the 1260 years end: [[lesson:54]]
-- 1844, the 2300 years end: [[lesson:68]]
-
 ## By topic
 
 - [[note:babylon|Babylon]]: [[lesson:35]]

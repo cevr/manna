@@ -20,6 +20,7 @@ import { isPlain } from '../parts/link.tsx';
 import { BookPage } from './book.tsx';
 import { ChapterPage, TURN_CARD } from './chapter.tsx';
 import { seatAgain, seatsOf } from './beside.ts';
+import { FaceChoice } from './face.tsx';
 import { FrontPage } from './front.tsx';
 import { go, Link } from './go.ts';
 import { LessonPage } from './lesson.tsx';
@@ -35,7 +36,7 @@ import {
   standOn,
   stepOf,
 } from './stand.ts';
-import { pageOf, type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
+import { pageOf, partOf, type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
 
 const NAME = 'Prophecy and History';
 
@@ -56,7 +57,16 @@ const titled = (heading: string | undefined) => {
   return `${heading} · ${NAME}`;
 };
 
-const jump = (at: Section) => document.getElementById(at)?.scrollIntoView({ block: 'start' });
+const jump = (at: string) => document.getElementById(at)?.scrollIntoView({ block: 'start' });
+
+/** Brings a page just opened to the part its address names: at once, and with the focus, in a text to be read on from there. */
+const arrive = (at: string) => {
+  const part = document.getElementById(at);
+  if (part?.closest('.text') == null) return jump(at);
+  part.tabIndex = -1;
+  part.scrollIntoView({ block: 'start', behavior: 'instant' });
+  part.focus({ preventScroll: true });
+};
 
 /** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line, an answer. */
 interface FoldAt {
@@ -167,7 +177,7 @@ export const App = (props: { readonly front: Front }) => {
         if (main !== undefined) seatAgain(main, stand.seats);
         window.scrollTo({ top: stand.top, behavior: 'instant' });
       },
-      At: ({ section }) => jump(section),
+      At: ({ section }) => arrive(section),
       Top: () => {
         window.scrollTo({ top: 0, behavior: 'instant' });
         main?.focus({ preventScroll: true });
@@ -239,7 +249,7 @@ export const App = (props: { readonly front: Front }) => {
         before: Option.map(Option.fromUndefinedOr(before), (each) =>
           pageOf(routeOf(props.front, each.href)),
         ),
-        section: Option.liftPredicate(now._tag === 'Front' ? now.at : '', (at) => at !== ''),
+        section: partOf(now),
         left: standOn(key),
       });
       landDrawn();
@@ -277,6 +287,7 @@ export const App = (props: { readonly front: Front }) => {
             )}
           </For>
         </nav>
+        <FaceChoice />
       </header>
       <Shown value={shown}>
         <main id="main" tabindex="-1" ref={(element) => (main = element)}>

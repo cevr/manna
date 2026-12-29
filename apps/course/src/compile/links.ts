@@ -5,9 +5,11 @@
  * - `[[note:babylon|Babylon]]` links the words after the bar to a note, a verse or a lesson, and
  *   `[[lesson:29]]` shows the lesson's number for want of words. A `^` before a link to a verse sets
  *   it as a footnote.
+ * - `[[year:babylon-falls|538 B.C.]]` names a date, so that `garden/years.md` can draw what runs
+ *   from it or to it; the words stand as they are.
  * - `[[page:20]]` is where that page of the printed book begins; the space after it is the
  *   mark's, so the words on either side read on.
- * - A line `^ Brass: a hard yellow metal` after a paragraph explains a word beside it.
+ * - A line `^ Brass: a hard yellow metal` after a paragraph explains a word of it, in the margin.
  */
 import { Option, Schema } from 'effect';
 
@@ -29,6 +31,7 @@ export const glossOf = (line: string) =>
   Option.map(Option.fromNullishOr(GLOSS.exec(line)), ([, term = '', means = '']) => ({
     term,
     means,
+    letter: '',
   }));
 
 const isLinkKind = Schema.is(LinkKind);
@@ -38,15 +41,19 @@ const runOf = (match: RegExpMatchArray): Run => {
   if (strong !== '') return { text: strong, stress: 'strong' };
   if (em !== '') return { text: em, stress: 'em' };
   if (kind === 'page') return { text: '', page: Number(id) };
+  if (kind === 'year') return { text: words };
   if (!isLinkKind(kind)) return { text: whole };
   const link: Run = { text: words, link: { kind, id } };
   if (footnote === '') return link;
   return { ...link, footnote: true };
 };
 
-/** Whether a run is a mark that has no words: a page, a line's end, a printed note. */
+/** Whether a run is a mark that has no words: a page, a line's end, the letter of a note. */
 const isMark = (run: Run) =>
-  run.page !== undefined || run.turn !== undefined || run.aside !== undefined;
+  run.page !== undefined ||
+  run.turn !== undefined ||
+  run.aside !== undefined ||
+  run.letter !== undefined;
 
 const OPENING = /[(“‘]+$/;
 const CLOSING = /^[.,;:?!)”’]+/;

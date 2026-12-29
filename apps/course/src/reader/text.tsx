@@ -7,7 +7,7 @@ import { GreatImage } from './great-image.tsx';
 import { Link } from './go.ts';
 import { placeMargin, topOf } from './beside.ts';
 import { moveToShow } from './margin.ts';
-import { OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
+import { Letter, OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
 import { hrefOf } from './url.ts';
 import { Option } from 'effect';
 
@@ -50,7 +50,10 @@ const Gloss = (props: { readonly gloss: Extract<Block, { readonly _tag: 'Words' 
       <For each={props.gloss}>
         {(each) => (
           <div>
-            <dt>{each.term}</dt>
+            <dt>
+              <Letter letter={each.letter} />
+              {each.term}
+            </dt>
             <dd>{each.means}</dd>
           </div>
         )}
@@ -60,7 +63,7 @@ const Gloss = (props: { readonly gloss: Extract<Block, { readonly _tag: 'Words' 
 );
 
 /** A printed reference, leading to the chapter it cites where that is here. */
-export const Code = (props: { readonly text: string; readonly cites?: Target | undefined }) => (
+const Code = (props: { readonly text: string; readonly cites?: Target | undefined }) => (
   <Show when={props.text !== ''}>
     {' '}
     <span class="code">
@@ -103,6 +106,9 @@ const linesOf = (runs: ReadonlyArray<Run>) => {
   return lines;
 };
 
+/** A lesson's own questions: an aid to study, and not a section of what it says. */
+const LOOK_BACK = 'look-back';
+
 const isBlock = <K extends Block['_tag']>(
   block: Block,
   tag: K,
@@ -123,7 +129,13 @@ export const Piece = (props: {
   return (
     <OpensOf value={props.opens}>
       <Switch>
-        <Match when={as('Heading')}>{(block) => <h2 id={block().id}>{block().text}</h2>}</Match>
+        <Match when={as('Heading')}>
+          {(block) => (
+            <h2 id={block().id} class={{ label: block().id === LOOK_BACK }}>
+              {block().text}
+            </h2>
+          )}
+        </Match>
         <Match when={as('Words')}>
           {(block) => (
             <Row
@@ -252,7 +264,7 @@ export const Piece = (props: {
         <Match when={as('SayBack')}>
           {(block) => (
             <aside class="say">
-              <h2>Say it back</h2>
+              <h2 class="label">Say it back</h2>
               <p>
                 <Runs runs={block().runs} />
               </p>
@@ -290,7 +302,7 @@ export const Piece = (props: {
 export const Ties = (props: { readonly title: string; readonly ties: ReadonlyArray<Tie> }) => (
   <Show when={props.ties.length > 0}>
     <section class="end">
-      <h2>{props.title}</h2>
+      <h2 class="label">{props.title}</h2>
       <ul class="links">
         <For each={props.ties}>
           {(tie) => {

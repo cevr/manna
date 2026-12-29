@@ -22,6 +22,10 @@ export const places = {
   chapter: Place.make({
     path: '/books/:book/:chapter',
     params: { book: BookId, chapter: Whole },
+    /** The paragraph it opens at, empty for its top. */
+    hash: Field.struct({
+      at: Field.key(Codec.Text, { default: '', history: 'push' }),
+    }),
   }),
   note: Place.make({ path: '/notes/:note', params: { note: Codec.Segment } }),
 } as const;
@@ -31,20 +35,20 @@ export const to = {
   front: (at: Section = '') => Place.href(places.front, { path: {}, query: {}, hash: { at } }),
   lesson: (lesson: number) => Place.href(places.lesson, { path: { lesson }, query: {}, hash: {} }),
   book: (book: BookId) => Place.href(places.book, { path: { book }, query: {}, hash: {} }),
-  chapter: (book: BookId, chapter: number) =>
-    Place.href(places.chapter, { path: { book, chapter }, query: {}, hash: {} }),
+  chapter: (book: BookId, chapter: number, at = '') =>
+    Place.href(places.chapter, { path: { book, chapter }, query: {}, hash: { at } }),
   note: (note: string) => Place.href(places.note, { path: { note }, query: {}, hash: {} }),
 } as const;
 
 /** The one way out of the reader's pages to the ones that follow the work. */
 export const WORKSHOP = '/workshop';
 
-/** The page a link's target has; a verse opens beside its line and has none. */
-export const hrefOf = (target: Target): Option.Option<string> => {
+/** The page a link's target has, opened at the paragraph `at` of a chapter; a verse opens beside its line and has none. */
+export const hrefOf = (target: Target, at = ''): Option.Option<string> => {
   if (target.kind === 'chapter') {
     const [book, n] = target.id.split('-');
     return Option.map(Schema.decodeUnknownOption(BookId)(book), (own) =>
-      to.chapter(own, Number(n)),
+      to.chapter(own, Number(n), at),
     );
   }
   if (target.kind === 'note') return Option.some(to.note(target.id));
@@ -56,7 +60,12 @@ export type Route =
   | { readonly _tag: 'Front'; readonly at: Section }
   | { readonly _tag: 'Lesson'; readonly lesson: number }
   | { readonly _tag: 'Book'; readonly book: BookId }
-  | { readonly _tag: 'Chapter'; readonly book: BookId; readonly chapter: number }
+  | {
+      readonly _tag: 'Chapter';
+      readonly book: BookId;
+      readonly chapter: number;
+      readonly at: string;
+    }
   | { readonly _tag: 'Note'; readonly note: string }
   | { readonly _tag: 'Nowhere' };
 
@@ -75,7 +84,7 @@ export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: st
       Option.filter(Place.decode(places.chapter, href), ({ path }) =>
         isHere(path.book, path.chapter),
       ),
-      ({ path }) => ({ _tag: 'Chapter', ...path }),
+      ({ path, hash }) => ({ _tag: 'Chapter', ...path, ...hash }),
     ),
     Option.map(
       Option.filter(Place.decode(places.note, href), ({ path }) => front.notes.includes(path.note)),
@@ -83,6 +92,12 @@ export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: st
     ),
   ];
   return Option.getOrElse(Option.firstSomeOf(readings), (): Route => ({ _tag: 'Nowhere' }));
+};
+
+/** The part of its page a route opens at: a section of the front page, or a paragraph of a chapter. */
+export const partOf = (route: Route): Option.Option<string> => {
+  if (route._tag !== 'Front' && route._tag !== 'Chapter') return Option.none();
+  return Option.liftPredicate(route.at, (at) => at !== '');
 };
 
 /** The one address of the page a route shows, however the reader's address wrote it. */

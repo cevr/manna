@@ -17,7 +17,7 @@ import {
   recordFile,
 } from '../content/record.ts';
 import type { Block, BookId, ChapterRef, Target, Verse } from '../content/schema.ts';
-import { passagesOf } from './blocks.ts';
+import { passagesOf, slugOf } from './blocks.ts';
 import { BOOKS } from './books.ts';
 import { set, targetsOf } from './links.ts';
 import type { Content } from './site.ts';
@@ -177,12 +177,6 @@ export const versesOf = (content: Content) => {
     return Option.some<Verse>({ ref: said.join(''), verses: found });
   });
 };
-
-const slugOf = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 /** A record's blocks as the page's own, each heading with a name of its own. */
 const blocksOf = (records: ReadonlyArray<RecordBlock>): ReadonlyArray<Block> => {
