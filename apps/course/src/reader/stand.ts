@@ -4,15 +4,20 @@ import { Data, Effect, Option, Schema } from 'effect';
 import * as KeyValueStore from 'effect/persistence/KeyValueStore';
 import type * as Atom from 'effect/reactivity/Atom';
 
+import { Seats } from './margin.ts';
 import type { Section } from './url.ts';
 
 /**
  * How far down a page he stood, and which of the parts it folds away were open, in the order he
  * opened them. A part goes by its place among the page's own, and one inside an opened box by the
  * box's place and then its own there: `3/0`. An answer goes by its card's place and its question's: `q2/0`. So no part's name changes when
- * another opens.
+ * another opens. `seats` is how what stood beside the text was set.
  */
-const Stand = Schema.Struct({ top: Schema.Finite, open: Schema.Array(Schema.String) });
+export const Stand = Schema.Struct({
+  top: Schema.Finite,
+  open: Schema.Array(Schema.String),
+  seats: Seats,
+});
 export type Stand = typeof Stand.Type;
 
 const stands = KeyValueStore.KeyValueStore.pipe(
@@ -72,6 +77,7 @@ export interface Fold {
 export interface Screen {
   readonly page: Option.Option<string>;
   readonly top: number;
+  readonly seats: Seats;
   readonly folds: ReadonlyArray<Fold>;
 }
 
@@ -145,7 +151,7 @@ export const stepOf = (landing: Landing, screen: Screen): Step => {
 export const leftOf = (landing: Landing, screen: Screen): Option.Option<Stand> => {
   if (!Option.contains(screen.page, landing.page)) return Option.none();
   const open = screen.folds.filter(({ isOpen }) => isOpen).map(({ at }) => at);
-  const now = { top: screen.top, open };
+  const now = { top: screen.top, open, seats: screen.seats };
   return Option.some(
     Goal.$match(landing.goal, {
       Stay: () => now,

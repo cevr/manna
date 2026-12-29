@@ -71,14 +71,15 @@ afterAll(async () => {
 
 interface Look {
   readonly width: number;
+  readonly height?: number;
   readonly reducedMotion?: 'reduce' | 'no-preference';
   readonly colorScheme?: 'light' | 'dark';
 }
 
 /** Reads the page at `path` with `read`, and holds it to say no error and to need no scrolling sideways. */
 const visit = async <A>(look: Look, path: string, read: (page: Page) => Promise<A>) => {
-  const { width, colorScheme = 'light', reducedMotion = 'no-preference' } = look;
-  const viewport = { width, height: 900 };
+  const { width, height = 900, colorScheme = 'light', reducedMotion = 'no-preference' } = look;
+  const viewport = { width, height };
   const context = await browser.newContext({ viewport, colorScheme, reducedMotion });
   const page = await context.newPage();
   const errors: Array<string> = [];
@@ -727,6 +728,78 @@ describe.each([
       await page.locator('a.note', { hasText: 'Babylon' }).first().click();
       await thereAndBack(page, page.getByRole('link', { name: 'Open this note' }), PAGES.note);
       await thereAndBack(page, page.getByRole('link', { name: 'Workshop' }), '/workshop');
+    });
+  });
+});
+
+/** Where each open box stands in the window, by what it is called and the link that opened it. */
+const boxesOf = async (page: Page) => {
+  await atRest(page);
+  return page.locator('.opened').evaluateAll((all) =>
+    all.map((box) => {
+      const { top, bottom } = box.getBoundingClientRect();
+      return {
+        id: box.id,
+        name: box.getAttribute('aria-label') ?? '',
+        top: Math.round(top),
+        bottom: Math.round(bottom),
+      };
+    }),
+  );
+};
+
+/** The links are numbered from 0, by their places in the text. */
+describe('a close at 1280 px', () => {
+  test.each([
+    ['/books/gc/18', '1 Corinthians 15:50', [10, 11, 12]],
+    ['/books/cis/33', 'Leviticus 25:1–7', [3, 4, 5]],
+    ['/books/cis/33', '2 Chronicles 36:18–21', [6, 8, 7]],
+    ['/books/cis/33', 'Jeremiah 4:23, 27', [10, 11, 12]],
+    ['/books/dar/17', 'Genesis 49:9–10', [0, 2, 1]],
+    ['/books/cis/14', 'Matthew 5:17–18', [6, 8, 7]],
+  ] as const)(
+    'on %s leaves %s and all in sight where they stood, and Back and a reload keep them',
+    async (path, name, links) => {
+      await visit({ width: 1280, height: 844 }, path, async (page) => {
+        await pressEach(page, links);
+        const before = await boxesOf(page);
+        await page.keyboard.press('Escape');
+        const after = await boxesOf(page);
+        expect(after.length).toBe(before.length - 1);
+        const stayed = before.filter(
+          ({ id, top, bottom }) =>
+            top < 844 && bottom > 0 && after.some((other) => other.id === id),
+        );
+        expect(stayed.some((box) => box.name.includes(name))).toBe(true);
+        expect(after).toEqual(expect.arrayContaining(stayed));
+        const left = await viewOf(page);
+        await step(page, 'last');
+        await page.goBack();
+        expect(await viewOf(page)).toEqual(left);
+        await page.reload({ waitUntil: 'networkidle' });
+        expect(await viewOf(page)).toEqual(left);
+      });
+    },
+  );
+
+  test('and a reload keeps them where a letter comes late and the boxes change their heights', async () => {
+    await visit({ width: 1280, height: 844 }, '/books/ssp/12', async (page) => {
+      await pressEach(page, [13, 15, 17, 16]);
+      await page.keyboard.press('Escape');
+      const left = await viewOf(page);
+      const landed = Promise.withResolvers<void>();
+      await page.route(/literata-italic/, async (route) => {
+        await landed.promise;
+        await route.continue();
+      });
+      const letters = page.waitForResponse(/literata-italic/);
+      await page.reload({ waitUntil: 'commit' });
+      await page.locator('.opened').nth(2).waitFor();
+      await atRest(page);
+      landed.resolve();
+      await letters;
+      await page.evaluate(() => document.fonts.ready);
+      expect(await viewOf(page)).toEqual(left);
     });
   });
 });

@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
+import { NO_SEATS } from './margin.ts';
 import { Goal, type Landing, landingOf, leftOf, type Screen, type Stand, stepOf } from './stand.ts';
 
 const EIGHT = '/books/sdp/8';
 const NINE = '/books/sdp/9';
-const stand: Stand = { top: 1664, open: ['3', '1', '3/0'] };
+const seats = { width: 1024, under: { '1': 40, '3': 0 } };
+const stand: Stand = { top: 1664, open: ['3', '1', '3/0'], seats };
 const again: Landing = { page: EIGHT, goal: Goal.Again({ stand }) };
 const top: Landing = { page: NINE, goal: Goal.Top() };
 const done = (page: string): Landing => ({ page, goal: Goal.Stay() });
@@ -15,9 +17,10 @@ type Folds = ReadonlyArray<readonly [at: string, isOpen: boolean]>;
 const screen = (page: string, folds: Folds, at = 0): Screen => ({
   page: Option.some(page),
   top: at,
+  seats,
   folds: folds.map(([fold, isOpen]) => ({ at: fold, isOpen })),
 });
-const blank: Screen = { page: Option.none(), top: 0, folds: [] };
+const blank: Screen = { page: Option.none(), top: 0, seats: NO_SEATS, folds: [] };
 const shut: Folds = [
   ['a', false],
   ['1', false],
@@ -107,7 +110,10 @@ describe('what is done on the screen', () => {
   });
 
   test('has what was opened after a part inside a box wait for that part', () => {
-    const landing = { ...again, goal: Goal.Again({ stand: { top: 0, open: ['3', '3/0', '1'] } }) };
+    const landing = {
+      ...again,
+      goal: Goal.Again({ stand: { ...stand, open: ['3', '3/0', '1'] } }),
+    };
     expect(stepOf(landing, screen(EIGHT, shut)).press).toEqual(['3']);
     const opened: Folds = [
       ['1', false],
@@ -118,7 +124,10 @@ describe('what is done on the screen', () => {
   });
 
   test('passes over a part the page no longer has', () => {
-    const landing = { ...again, goal: Goal.Again({ stand: { top: 0, open: ['9', '9/0', '1'] } }) };
+    const landing = {
+      ...again,
+      goal: Goal.Again({ stand: { ...stand, open: ['9', '9/0', '1'] } }),
+    };
     expect(stepOf(landing, screen(EIGHT, shut)).press).toEqual(['1']);
   });
 
@@ -137,10 +146,10 @@ describe('what is kept of a page that is left', () => {
     ['a', false],
   ];
 
-  test('how it stands, the parts in the order they were opened', () => {
+  test('how it stands, the parts in the order they were opened, and their seats', () => {
     for (const landing of [done(EIGHT), again])
       expect(leftOf(landing, screen(EIGHT, whole, 900))).toEqual(
-        Option.some({ top: 900, open: ['3', '1', '3/0'] }),
+        Option.some({ top: 900, open: ['3', '1', '3/0'], seats }),
       );
   });
 

@@ -19,9 +19,11 @@ import { File } from '../parts/file.tsx';
 import { isPlain } from '../parts/link.tsx';
 import { BookPage } from './book.tsx';
 import { ChapterPage, TURN_CARD } from './chapter.tsx';
+import { seatAgain, seatsOf } from './beside.ts';
 import { FrontPage } from './front.tsx';
 import { go, Link } from './go.ts';
 import { LessonPage } from './lesson.tsx';
+import { NO_SEATS } from './margin.ts';
 import { NotePage } from './note.tsx';
 import {
   Goal,
@@ -150,6 +152,7 @@ export const App = (props: { readonly front: Front }) => {
   const screenOf = (folds: ReadonlyArray<FoldAt>): Screen => ({
     page: onScreen,
     top: window.scrollY,
+    seats: Option.getOrElse(Option.map(Option.fromUndefinedOr(main), seatsOf), () => NO_SEATS),
     folds: folds.map(({ at, isOpen: open }) => ({ at, isOpen: open })),
   });
   const leave = (event: Event) => {
@@ -160,7 +163,10 @@ export const App = (props: { readonly front: Front }) => {
   const move = (goal: Goal) =>
     Goal.$match(goal, {
       Stay: () => undefined,
-      Again: ({ stand }) => window.scrollTo({ top: stand.top, behavior: 'instant' }),
+      Again: ({ stand }) => {
+        if (main !== undefined) seatAgain(main, stand.seats);
+        window.scrollTo({ top: stand.top, behavior: 'instant' });
+      },
       At: ({ section }) => jump(section),
       Top: () => {
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -210,6 +216,12 @@ export const App = (props: { readonly front: Front }) => {
   };
   onCleanup(heard(LEAVINGS, leave));
   onCleanup(heard(MOVES, letGo));
+  /** The letters of a page may come after it is drawn, and move its lines: a return lands again. */
+  const landLettered = () => {
+    if (landing.goal._tag === 'Again') landDrawn();
+  };
+  document.fonts.addEventListener('loadingdone', landLettered);
+  onCleanup(() => document.fonts.removeEventListener('loadingdone', landLettered));
   const entry = useAtomValue(() => UrlAtom.entry);
   const href = useAtomValue(() => UrlAtom.href);
   const route = createMemo(() => routeOf(props.front, href()));
@@ -231,7 +243,6 @@ export const App = (props: { readonly front: Front }) => {
         left: standOn(key),
       });
       landDrawn();
-      if (landing.goal._tag === 'Again') void document.fonts.ready.then(landDrawn);
     },
   );
   return (

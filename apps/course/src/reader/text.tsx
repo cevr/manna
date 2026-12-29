@@ -5,86 +5,17 @@ import { createEffect, For, onCleanup } from 'solid-js';
 import type { Block, Opens, Run, Target, Tie } from '../content/schema.ts';
 import { GreatImage } from './great-image.tsx';
 import { Link } from './go.ts';
-import { moveToShow, placed } from './margin.ts';
+import { placeMargin, topOf } from './beside.ts';
+import { moveToShow } from './margin.ts';
 import { OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
 import { hrefOf } from './url.ts';
 import { Option } from 'effect';
 
-const WIDE = '(min-width: 64rem)';
-/** What stands beside the text: what a row keeps there, and what its links open. */
-const things = (article: HTMLElement) =>
-  [...article.querySelectorAll<HTMLElement>('.margin, .opened')].filter(
-    (thing) =>
-      thing.offsetHeight > 0 && !thing.parentElement?.closest('.margin, .opened, .under-row'),
-  );
-
-const topOf = (element: Element) => element.getClientRects()[0]?.top ?? 0;
-
-/** The top of the line a thing stands beside: the link that opened it, or the row it is kept by. */
-const lineOf = (thing: HTMLElement) =>
-  topOf(document.querySelector(`[aria-controls="${thing.id}"]`) ?? thing.parentElement ?? thing);
-
-/** The turn of what was opened last in a thing, itself or a part of it. */
-const turnOf = (thing: HTMLElement) =>
-  Math.max(
-    0,
-    ...[thing, ...thing.querySelectorAll<HTMLElement>('[data-turn]')].map(({ dataset }) =>
-      Number(dataset['turn'] ?? 0),
-    ),
-  );
-
-/** Where a thing was set, and the level of its line then, each from the top of the article. */
-interface Stood {
-  readonly top: number;
-  readonly level: number;
-}
-
-/**
- * On a wide screen, sets each thing beside its line and never on top of another. Where that moves
- * the one the reader is in, though its line has not moved, the page goes with it, so it stays where
- * it was in the window.
- */
-const placeMargins = (article: HTMLElement, stood: WeakMap<HTMLElement, Stood>) => {
-  if (!window.matchMedia(WIDE).matches) {
-    for (const thing of article.querySelectorAll<HTMLElement>('.margin, .opened')) {
-      thing.style.top = '';
-      stood.delete(thing);
-    }
-    article.style.minHeight = '';
-    return;
-  }
-  const from = topOf(article);
-  const all = things(article)
-    .map((thing) => ({
-      thing,
-      level: lineOf(thing) - from,
-      height: thing.offsetHeight,
-      turn: turnOf(thing),
-    }))
-    .toSorted((a, b) => a.level - b.level);
-  const tops = placed(all);
-  let end = 0;
-  let moved = 0;
-  all.forEach(({ thing, height, level }, each) => {
-    const top = tops[each] ?? 0;
-    const within = topOf(thing.offsetParent ?? article) - from;
-    thing.style.top = `${String(top - within)}px`;
-    end = Math.max(end, top + height);
-    const was = stood.get(thing);
-    const isSameLine = was !== undefined && Math.abs(was.level - level) < 1;
-    if (isSameLine && thing.contains(document.activeElement)) moved = top - was.top;
-    stood.set(thing, { top, level });
-  });
-  article.style.minHeight = `${String(end)}px`;
-  if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' });
-};
-
 /** A page's one column of text, with the margin beside it kept in order as anything opens or closes. */
 export const Article = (props: { readonly class?: string; readonly children: JSX.Element }) => {
   let article: HTMLElement | undefined;
-  const stood = new WeakMap<HTMLElement, Stood>();
   const place = () => {
-    if (article !== undefined) placeMargins(article, stood);
+    if (article !== undefined) placeMargin(article);
   };
   const observer = new ResizeObserver(place);
   onCleanup(() => observer.disconnect());
