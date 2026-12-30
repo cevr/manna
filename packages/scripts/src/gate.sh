@@ -1,5 +1,5 @@
 #!/bin/sh
-# `bun run gate`: did a change break something plain? Four legs, side by side:
+# `bun run gate`: did a change break something plain? Five legs, side by side:
 #
 # 1. The lint (`lint-gate.ts`): every deterministic rule. The native rules run
 #    over every file; the JS plugins' rules only over the files whose content
@@ -25,6 +25,9 @@
 #    Imports resolve as bun resolves them (relative, the nearest tsconfig's
 #    `paths`, a workspace package's `exports`); one a test loads that names
 #    nothing fails the leg, since the check cannot see what it reads.
+# 5. The quiet simulators (`sim-quiet.ts`): every file that starts a simulator,
+#    or something in one, does it through a door that first holds its sound
+#    off the Mac's speakers, read every run for the reason the ledger is.
 #
 # The typecheck and the format run in pre-commit (`lefthook.yml`), on what a
 # commit touches. Builds, browser checks, the slow tests, the full lint and
@@ -43,6 +46,8 @@ bun packages/scripts/src/lessons/check.ts &
 ledger_pid=$!
 bun packages/scripts/src/env-pass.ts &
 envpass_pid=$!
+bun packages/scripts/src/sim-quiet.ts &
+quiet_pid=$!
 bun packages/scripts/src/gate-tests.ts
 tests=$?
 wait "$lint_pid"
@@ -51,6 +56,8 @@ wait "$ledger_pid"
 ledger=$?
 wait "$envpass_pid"
 envpass=$?
+wait "$quiet_pid"
+quiet=$?
 
-echo "gate: lint exited $lint, ledger $ledger, env-pass $envpass, tests $tests, $(($(now) - started)) ms"
-[ "$lint" -eq 0 ] && [ "$ledger" -eq 0 ] && [ "$envpass" -eq 0 ] && [ "$tests" -eq 0 ]
+echo "gate: lint exited $lint, ledger $ledger, env-pass $envpass, sim-quiet $quiet, tests $tests, $(($(now) - started)) ms"
+[ "$lint" -eq 0 ] && [ "$ledger" -eq 0 ] && [ "$envpass" -eq 0 ] && [ "$quiet" -eq 0 ] && [ "$tests" -eq 0 ]
