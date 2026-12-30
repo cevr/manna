@@ -53,27 +53,63 @@ interface Start {
 const throughPilot = ({ before, pilot }: Found) =>
   Option.exists(Option.fromNullishOr(CALLEE.exec(before)?.[1]), (name) => pilot.includes(name));
 
+/** Between two words of a command line: spaces, or a line carried on. */
+const SPACE = /(?:\s|\\\n)+/.source;
+/** The same within one line, which a program's name may end. */
+const SAME_LINE = /(?:[^\S\n]|\\\n)+/.source;
+/** Between two words of a command: a command line's space, or the end of one item of a list and the start of the next. */
+const GAP = `(?:${SPACE}|['"\\x60]\\s*,\\s*['"\\x60])`;
+/** Options before the word looked for, each with its value or none: `--set testing `. */
+const OPTIONS = `(?:${SPACE}--?[\\w-]+(?:=[^\\s'"]+)?(?:${SPACE}(?:"[^"\\n]*"|[^\\s'",-][^\\s'",]*))?)*`;
+/** The programs that drive an app in a simulator. */
+const DRIVERS = '(?:agent-device|argent|idb)';
+/** Where a program may lie, or whose package it is, and the version asked for. */
+const PLACE = /(?:[^\s'"\x60=;|&()]*\/)?/.source;
+const VERSION = /(?:@[\w.^~-]+)?/.source;
+/** The words that make an `argent` a program and not the colour. */
+const ARGENT = /(?:run|e2e|server|lens|mcp|tools|link|--?[a-z]|["']?\$)/.source;
+/** The commands that start nothing and reach no app. */
+const STILL = /(?:list-targets|devices|help|version|--help|--version)(?![\w-])/.source;
+/**
+ * The words a sentence goes on with after a program's name (`idb read no
+ * screen`). Any other word is a command, so a program's new command is one too.
+ */
+const SAID =
+  /(?:is(?!\s+(?:visible|hidden|exists|editable|enabled|selected|focused|checked|text)\b)|was|are|has|had|can|cannot|could|did|does|will|would|must|should|may|not|never|read|said|gave|failed|answered|and|or|in|on|for|to|from|with|at)\b/
+    .source;
+
 const STARTS: ReadonlyArray<Start> = [
   {
     what: 'simctl',
-    found: /(?<![=!]==?\s*)(['"`])simctl\1/g,
+    found: new RegExp(`(?<![=!]==?\\s*)(['"\\x60])${PLACE}simctl\\1`, 'g'),
     held: throughPilot,
   },
   {
     what: 'a simctl command line that starts a simulator or something in it',
-    found:
-      /(?<!['"`])\bsimctl(?:\s+["']?(?:boot|bootstatus|launch|spawn|openurl|push)\b|\s+["']?\$|[^\S\n]*(?:['"`)]|\\?$))/gm,
+    found: new RegExp(
+      `(?<!['"\\x60])\\bsimctl[^\\S\\n]*(?:['"\\x60)]|\\\\?$)|\\bsimctl${OPTIONS}${SPACE}["']?(?:(?:boot|bootstatus|launch|spawn|openurl|push)\\b|\\$)`,
+      'gm',
+    ),
     held: ({ line }) => heldInLine(line),
   },
   {
     what: "a driver of a simulator's app",
-    found:
-      /(?<![=!]==?\s*)(['"`])(?:agent-device|argent|idb)\1|(?:^|[;|(]|&&|\$`|:\s*")[^\S\n]*(?:agent-device|argent|idb)[^\S\n]+[\w"'$-]/gm,
+    found: new RegExp(
+      [
+        `(?<![=!]==?\\s*)(['"\\x60])${PLACE}${DRIVERS}${VERSION}\\1`,
+        `(?<![\\w-])(?:argent${VERSION}${SAME_LINE}(?=${ARGENT})|(?:agent-device|idb)${VERSION}${SAME_LINE})(?!${SAID}|${STILL})(?:--?)?["']?[\\w$]`,
+        `=(?:["']?\\$\\([^)\\n]*[\\s/]|${PLACE})${DRIVERS}(?=\\)|\\s*(?:$|[;&]))`,
+      ].join('|'),
+      'gm',
+    ),
     held: (at) => at.file === NAMES || throughPilot(at) || heldInLine(at.line),
   },
   {
     what: "a build tool's run on a simulator",
-    found: /\b(?:one|expo)\s+run:ios\b|\brun-ios\b/g,
+    found: new RegExp(
+      `(?<![=!]==?\\s*)(['"\\x60])run[:-]ios\\1(?!\\s*:)|(?<!['"\\x60])\\brun[:-]ios\\b|\\brun[:-]ios\\b(?=\\s+\\S)|\\bexpo${GAP}start\\b[^\\n;&|\\]]*?(?:--ios|\\s-i|['"]-i)\\b`,
+      'g',
+    ),
     held: ({ line }) => heldInLine(line),
   },
   {
@@ -84,23 +120,50 @@ const STARTS: ReadonlyArray<Start> = [
   },
   {
     what: 'the Simulator app',
-    found:
-      /\bopen(?:['"]\s*,\s*['"]|\s+)(?:-\w+\s+)*-\w*[ab](?:['"]\s*,\s*['"]|\s+)['"]?(?:Simulator|com\.apple\.iphonesimulator)\b/g,
+    found: new RegExp(
+      [
+        `\\bopen(?:${GAP}-\\w+)*?${GAP}-\\w*[ab]${GAP}['"]?(?:Simulator|com\\.apple\\.iphonesimulator)\\b`,
+        `\\bopen${GAP}[^\\n;|&]*?\\bSimulator\\.app\\b`,
+        `\\bSimulator\\.app/Contents/MacOS/Simulator\\b`,
+        `\\bapp(?:lication)?(?:\\s+id)?\\s*\\(?\\s*\\\\?["'](?:Simulator|com\\.apple\\.iphonesimulator)\\b`,
+      ].join('|'),
+      'gi',
+    ),
     held: ({ line }) => heldInLine(line),
   },
 ];
+
+/** A test, or a file of one's fixtures, in a language that holds a command as a string. */
+const TEST = /(?:\.test|\/fixtures\/.*)\.[cm]?[jt]sx?$/;
+/** A call that starts a process, its list of words not yet closed. */
+const SPAWNER =
+  /(?:\bBun\.spawn(?:Sync)?|\b(?:spawnSync|execSync|execFile(?:Sync)?|execa\w*)|(?<![\w.$])(?:exec|spawn)|\bChildProcess\.make)\s*\([^()]*$|(?<![\w\\])\$`[^`]*$/;
+/** A string that ends on its line. */
+const STRING = /(['"`])(?:\\.|(?!\1)[^\\\n])*\1/g;
+
+/** Whether what follows is handed to a process, by a call that is not itself inside a string. */
+const spawned = (before: string) =>
+  Option.exists(Option.fromNullishOr(SPAWNER.exec(before)), ({ index }) => {
+    const line = before.slice(before.lastIndexOf('\n', index) + 1, index);
+    return !/['"`]/.test(line.replaceAll(STRING, ''));
+  });
 
 const COMMENT = /^[^\S\n]*(?:\/\/|\/\*|\*|#).*$/gm;
 
 /** The text with its comment lines blanked, each line where it was. */
 const codeOf = (text: string) => text.replaceAll(COMMENT, '');
 
-/** Each start in `file` outside a door, as `<file>:<line> <what>`. */
+/**
+ * Each start in `file` outside a door, as `<file>:<line> <what>`. A test's
+ * strings are its cases, so there a command counts only when a call that
+ * starts a process is handed it.
+ */
 export const unmuted = (file: string, text: string): ReadonlyArray<string> => {
   if (DOORS.includes(file)) return [];
   const code = codeOf(text);
   const lines = code.split('\n');
   const pilot = pilotCalls(file, code);
+  const test = TEST.test(file);
   return STARTS.flatMap(({ what, found, held }) =>
     [...code.matchAll(found)].flatMap((match) => {
       const before = code.slice(0, match.index);
@@ -112,7 +175,12 @@ export const unmuted = (file: string, text: string): ReadonlyArray<string> => {
         line: lines[at - 1] ?? '',
         pilot,
       };
-      return Option.toArray(Option.liftPredicate(`${file}:${at} ${what}`, () => !held(start)));
+      return Option.toArray(
+        Option.liftPredicate(
+          `${file}:${at} ${what}`,
+          () => !held(start) && (!test || spawned(before)),
+        ),
+      );
     }),
   );
 };
@@ -130,17 +198,17 @@ export const WORDS = [
   'run-ios',
 ];
 
-/** The files the search leaves out: text and data, tests, their fixtures and this file's own patterns. */
+/** The files the search leaves out: text and data, and by name this file's own patterns. */
 export const LEFT_OUT = [
   ...['md', 'txt', 'jsonl', 'svg', 'html'].map((ending) => `:!*.${ending}`),
   ':(exclude,glob)**/[!p]*.json',
-  ':!*.test.*',
-  ':!**/fixtures/**',
   ':!packages/scripts/src/sim-quiet/scan.ts',
 ];
 
 const CODE = new Set(
-  'ts tsx mts cts js jsx mjs cjs sh bash zsh fish command py rb swift yml yaml'.split(' '),
+  'ts tsx mts cts js jsx mjs cjs sh bash zsh fish ksh command applescript py rb pl php lua swift yml yaml'.split(
+    ' ',
+  ),
 );
 /** Text and data, which no one runs, whatever its first line. */
 const DATA = new Set('md mdx json jsonl txt svg html css tsv csv lock toml'.split(' '));
