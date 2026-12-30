@@ -483,20 +483,31 @@ async function placement(d: IosDrive, r: ReturnType<typeof reader>) {
   await placementSizes(d, r);
 }
 
-/** The placement section at the least, the default and the largest text size, light and dark: each part inside the sheet, none over the next. */
+/** The dark points of a light shot in the card's right margin, 4 to 11 points in from its edge at 377, beside the line: a word run out of the card. */
+const inkedMargin = (
+  shot: Awaited<ReturnType<IosDrive['screenshot']>>,
+  line: Rect | undefined,
+): number => {
+  let inked = 0;
+  for (let y = line?.y ?? 0; y < (line?.y ?? 0) + (line?.height ?? 0); y += 1)
+    for (let x = 366; x <= 373; x += 1)
+      if (sum(shot.at(x * shot.scale, y * shot.scale)) < 600) inked += 1;
+  return inked;
+};
+
+/** The placement section at the least, the default and the largest text size, light and dark, the app opened anew at each since it reads the size as it comes to the front: the dial, its line and its sentence on the screen at once with Use global under them, none over the next, and no word of the line in the card's right margin. */
 async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
   const sizes = ['extra-small', 'large', 'accessibility-extra-extra-extra-large'] as const;
   const seen: string[] = [];
   let whole = true;
   for (const size of sizes) {
     await contentSize(d.udid, size);
-    await Bun.sleep(1200);
-    for (let tries = 0; tries < 4; tries++) {
-      const foot = placed(await r.all()).stands?.rect;
-      const top = placed(await r.all()).dial?.rect;
-      if (foot && top && top.y > 80 && foot.y + foot.height < 840) break;
-      const by = top && top.y <= 80 ? 200 : -200;
-      await d.drive(['swipe', '12', '500', '12', String(500 + by)]);
+    await sheetSizes(r);
+    for (let tries = 0; tries < 10; tries++) {
+      const top = placed(await r.all()).dial?.rect?.y ?? 9999;
+      if (Math.abs(top - 120) < 30) break;
+      const by = Math.max(-300, Math.min(300, 120 - top));
+      await d.drive(['gesture', 'pan', '12', String(450 - by / 2), '0', String(by), '900']);
       await Bun.sleep(900);
     }
     const now = placed(await r.all());
@@ -506,6 +517,7 @@ async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
         rect !== undefined &&
         rect.x >= 0 &&
         rect.x + rect.width <= 402 &&
+        (k === 3 || (rect.y >= 62 && rect.y + rect.height <= 874)) &&
         rect.y >= (rects[k - 1]?.y ?? 0) + (rects[k - 1]?.height ?? 0) - 1,
     );
     whole &&= fits;
@@ -515,14 +527,19 @@ async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
     for (const scheme of ['light', 'dark'] as const) {
       await appearance(d.udid, scheme);
       await Bun.sleep(700);
-      await d.screenshot(`placement-${size}-${scheme}`, 402);
+      const shot = await d.screenshot(`placement-${size}-${scheme}`, 402);
+      if (scheme === 'light') {
+        const inked = inkedMargin(shot, now.picture?.rect);
+        whole &&= inked === 0;
+        seen.push(`ink in the card's right margin: ${inked}`);
+      }
     }
     await appearance(d.udid, 'light');
   }
   await contentSize(d.udid, 'large');
   await Bun.sleep(900);
   d.report(
-    'dials: the placement dial, its line, its sentence and Use global stand one under another inside the sheet at every text size',
+    'dials: the placement dial, its line, its sentence and Use global stand one under another at every text size, the line inside its card',
     whole,
     seen.join(' | '),
   );
