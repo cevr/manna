@@ -5,9 +5,23 @@ import { Option } from 'effect';
 
 import type { HymnChords } from '~/hymns/chords';
 import type { HymnText } from '~/hymns/hymns';
+import { chordBook } from '~/hymns/chords';
+import { styled } from '~/hymns/simple';
 import { defaultReading } from '~/reader/reading';
 
-import { alikeNote, exampleOf, pictureOf, pictureStyle, standingOf } from './example';
+import { readChords } from '../../vite/chords';
+import { readWords } from '../../vite/words';
+import {
+  alikeNote,
+  type Example,
+  exampleOf,
+  pictureOf,
+  pictureStyle,
+  SAMPLE,
+  shownOf,
+  spotsOf,
+  standingOf,
+} from './example';
 
 const C: Chord.Chord = { root: 0, quality: '' };
 const G: Chord.Chord = { root: 7, quality: '' };
@@ -53,6 +67,12 @@ const chords = ([sing = [], fore = [], ev = [], er = []]: Changes): HymnChords =
 const laid = (by: Record<Placement, Changes>) =>
   Option.getOrThrow(exampleOf(hymn, (placement) => Option.some(chords(by[placement]))));
 
+/** Whose line is drawn for an open hymn with this example. */
+const shown = (example: Example) =>
+  Option.getOrThrow(
+    shownOf(Option.some({ from: 'own', example }), () => Option.some({ from: 'sample', example })),
+  ).from;
+
 const threeWays = { beat: [[C], [], [G], [C]], simpler: [[C], [], [G]], file: [[C], [G], [], [C]] };
 
 describe('the line that shows what a chord placement does', () => {
@@ -63,21 +83,43 @@ describe('the line that shows what a chord placement does', () => {
     expect(said('simpler')).toBe('Example: Sing for ever Chords: C on Sing, G on ev');
     expect(said('file')).toBe('Example: Sing for ever Chords: C on Sing, G on for, C on er');
     expect(example.ways).toBe(3);
-    expect(alikeNote(example.alike('beat'))).toEqual(Option.none());
+    expect(shown(example)).toBe('own');
+    expect(alikeNote(example, 'beat')).toEqual(Option.none());
   });
   test('a hymn two placements lay alike says so for those two alone', () => {
     const example = laid({ ...threeWays, simpler: threeWays.beat });
-    expect(alikeNote(example.alike('simpler'))).toEqual(
-      Option.some('Same in this hymn: On the beat.'),
-    );
-    expect(alikeNote(example.alike('file'))).toEqual(Option.none());
+    expect(alikeNote(example, 'simpler')).toEqual(Option.some('Same in this hymn: On the beat.'));
+    expect(alikeNote(example, 'file')).toEqual(Option.none());
+    expect(shown(example)).toBe('own');
   });
-  test('a hymn every placement lays alike shows a line with chords and says so', () => {
+  test('where two lay the line shown alike but not the hymn, it says so for the line', () => {
+    const example: Example = {
+      ...laid({ ...threeWays, simpler: threeWays.beat }),
+      alike: () => [],
+    };
+    expect(alikeNote(example, 'simpler')).toEqual(Option.some('Same on this line: On the beat.'));
+    expect(alikeNote(example, 'file')).toEqual(Option.none());
+  });
+  test('the fixed sample lays two chords or more each way, each way on other syllables, in both chord styles', () => {
+    const text = Option.fromUndefinedOr(readWords().find((one) => one.number === SAMPLE));
+    const book = chordBook(readChords());
+    for (const style of ['simple', 'advanced'] as const) {
+      const { lines } = Option.getOrThrow(
+        Option.flatMap(text, (of) =>
+          exampleOf(of, (placement) =>
+            Option.map(book.of(SAMPLE, placement), (laidOut) => styled(laidOut, style)),
+          ),
+        ),
+      );
+      const spots = [lines.beat, lines.simpler, lines.file].map(spotsOf);
+      expect(new Set(spots.map((at) => at.join(' '))).size).toBe(3);
+      expect(Math.min(...spots.map((at) => at.length))).toBeGreaterThanOrEqual(2);
+    }
+  });
+  test('a hymn every placement lays alike gives way to the sample and says so', () => {
     const example = laid({ beat: [], simpler: [], file: [] });
-    expect(pictureOf(example.lines.file, example.key)).toBe(
-      'Example: Praise to God Chords: C on Praise',
-    );
-    expect(alikeNote(example.alike('file'))).toEqual(
+    expect(shown(example)).toBe('sample');
+    expect(alikeNote(example, 'file')).toEqual(
       Option.some('Same in this hymn: On the beat, Simpler.'),
     );
   });

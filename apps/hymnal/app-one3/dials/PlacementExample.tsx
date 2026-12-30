@@ -2,12 +2,11 @@
  * What the chosen chord placement does, drawn under its choices: one line
  * of the open hymn with its chords where the placement lays them, the hymn
  * page's own `Line` in the reader's words, chord style, key and capo, then
- * one plain sentence. The line is the hymn's that tells the placements
- * apart best (`exampleOf`); with no hymn open it is `SAMPLE`'s, as it is
- * where `differing` asks for a line the placements lay differently and the
- * hymn has none. It is a picture: its chords take no press, and VoiceOver
+ * one plain sentence. The line is the hymn's first that tells the
+ * placements apart (`exampleOf`); with no hymn open, or where the hymn has
+ * none, it is `SAMPLE`'s (`shownOf`). It is a picture: its chords take no press, and VoiceOver
  * reads it as one image, its words and chords. The sentence is told as it
- * changes, and one more says which other placements lay this hymn alike.
+ * changes, and one more says which other placements lay this hymn, or this line, alike.
  */
 
 import type { Placement } from '@manna/hymnal/placement';
@@ -32,6 +31,7 @@ import {
   pictureOf,
   pictureStyle,
   SAMPLE,
+  shownOf,
 } from './example';
 import { reader } from './reader';
 import './dials.css';
@@ -49,23 +49,17 @@ const lineOf = (number: number, style: ChordStyle) =>
 export function PlacementExample({
   open,
   placement,
-  differing = false,
 }: {
   /** The open hymn, if one is. */
   readonly open: Option.Option<number>;
   readonly placement: Placement;
-  readonly differing?: boolean;
 }) {
   const style = useAtomValue(settings.chordStyle);
-  const number = Option.getOrElse(open, () => SAMPLE);
-  const shown = useMemo(
-    () =>
-      lineOf(number, style).pipe(
-        Option.filter(({ example }) => !differing || example.ways > 1),
-        Option.orElse(() => lineOf(SAMPLE, style)),
-      ),
-    [number, style, differing],
-  );
+  const number = Option.getOrUndefined(open);
+  const { own, shown } = useMemo(() => {
+    const mine = Option.flatMap(Option.fromUndefinedOr(number), (at) => lineOf(at, style));
+    return { own: mine, shown: shownOf(mine, () => lineOf(SAMPLE, style)) };
+  }, [number, style]);
   return (
     <div className="placement-example">
       {Option.match(shown, {
@@ -76,7 +70,7 @@ export function PlacementExample({
         {describes[placement]}
       </p>
       {Option.match(
-        Option.flatMap(shown, ({ example }) => alikeNote(example.alike(placement))),
+        Option.flatMap(own, ({ example }) => alikeNote(example, placement)),
         {
           onNone: () => <></>,
           onSome: (note) => <p className="placement-alike">{note}</p>,

@@ -1,7 +1,8 @@
 /**
- * What a chord placement does, shown on one line of a hymn: the line whose
- * chords the placements lay most differently, cut as the hymn page cuts it
- * (`reader/lines.ts`), so the page's own `Line` draws it. With it, each
+ * What a chord placement does, shown on one line of a hymn: the first whose
+ * chords the placements lay differently, cut as the hymn page cuts it
+ * (`reader/lines.ts`), so the page's own `Line` draws it; the sample's
+ * where the open hymn has none (`shownOf`). With it, each
  * placement's plain description, the other placements that lay the whole
  * hymn alike, the picture's words for VoiceOver, and what a hymn's
  * placement stands on: the global one, or its own.
@@ -26,8 +27,8 @@ export const describes: Record<Placement, string> = {
   file: 'Chords change just as the tune plays them.',
 };
 
-/** The hymn whose line shows the placements where no open hymn's can: `Seeking the Lost`. */
-export const SAMPLE = 373;
+/** The hymn whose line shows the placements where no open hymn's can: `Joy to the World`, by its `And heaven and nature sing`. */
+export const SAMPLE = 125;
 
 type Line = ReadonlyArray<LineWord>;
 
@@ -35,15 +36,27 @@ type Line = ReadonlyArray<LineWord>;
 export interface Example {
   readonly key: Chord.Key;
   readonly lines: Record<Placement, Line>;
-  /** How many of the placements lay the line differently, 1 to 3. */
+  /** How many ways the placements lay the line's chords over its syllables, 1 to 3. */
   readonly ways: number;
   /** The other placements that lay every chord of the hymn as `placement` does. */
   readonly alike: (placement: Placement) => ReadonlyArray<Placement>;
+  /** The other placements that lay this line as `placement` does. */
+  readonly same: (placement: Placement) => ReadonlyArray<Placement>;
 }
 
 const boxesOf = (line: Line) => line.flatMap((word) => Option.getOrElse(word.boxes, () => []));
 
-const changes = (line: Line) => boxesOf(line).filter((box) => box.chords.length > 0).length;
+/** Where a line's chords stand: per box that has any, its first syllable's place in the line and how many it has. */
+export const spotsOf = (line: Line): ReadonlyArray<string> => {
+  const boxes = boxesOf(line);
+  return boxes
+    .map(({ chords }, k) => ({
+      at: boxes.slice(0, k).flatMap(({ syllables }) => syllables).length,
+      many: chords.length,
+    }))
+    .filter(({ many }) => many > 0)
+    .map(({ at, many }) => `${at}x${many}`);
+};
 
 /** A line's boxes as one string, the same for two lines only when both draw the same. */
 const print = (line: Line) =>
@@ -58,7 +71,13 @@ const print = (line: Line) =>
 
 const printAll = (lines: ReadonlyArray<Line>) => lines.map(print).join('\n');
 
-/** The line of `hymn` that tells its placements apart best, `of` its chords as the page shows them; none for a hymn with no chords. */
+/** For a placement, the others whose `drawing` is the same as its own. */
+const others = (drawing: (placement: Placement) => string) => (placement: Placement) =>
+  placements
+    .map((choice) => choice.value)
+    .filter((other) => other !== placement && drawing(other) === drawing(placement));
+
+/** The first line of `hymn` its placements lay the most ways, one where each draws two chords or more before one where some draws fewer, `of` its chords as the page shows them; none for a hymn with no chords. */
 export const exampleOf = (
   hymn: HymnText,
   of: (placement: Placement) => Option.Option<HymnChords>,
@@ -81,14 +100,16 @@ export const exampleOf = (
       const candidates = Arr.zipWith(
         Arr.zip(pages.beat, pages.simpler),
         pages.file,
-        ([beat, simpler], file) => ({
-          lines: { beat, simpler, file },
-          ways: new Set([print(beat), print(simpler), print(file)]).size,
-          fewer: Number(changes(simpler) < changes(beat)),
-          sung: Number(changes(beat) > 0),
-        }),
+        ([beat, simpler], file) => {
+          const spots = [beat, simpler, file].map(spotsOf);
+          return {
+            lines: { beat, simpler, file },
+            ways: new Set(spots.map((at) => at.join(' '))).size,
+            least: Math.min(2, ...spots.map((at) => at.length)),
+          };
+        },
       );
-      const worth = (of: (typeof candidates)[number]) => of.ways * 4 + of.fewer * 2 + of.sung;
+      const worth = (of: (typeof candidates)[number]) => of.ways * 3 + of.least;
       const most = Math.max(...candidates.map(worth));
       return Option.map(
         Arr.findFirst(candidates, (candidate) => worth(candidate) === most),
@@ -96,15 +117,23 @@ export const exampleOf = (
           key: chords.beat.key,
           lines,
           ways,
-          alike: (placement: Placement) =>
-            placements
-              .map((choice) => choice.value)
-              .filter((other) => other !== placement && drawn[other] === drawn[placement]),
+          alike: others((placement) => drawn[placement]),
+          same: others((placement) => print(lines[placement])),
         }),
       );
     }),
   );
 };
+
+/** The example to draw: the open hymn's own where its placements lay a line differently, else the sample's. */
+export const shownOf = <Of extends { readonly example: Example }>(
+  own: Option.Option<Of>,
+  sample: () => Option.Option<Of>,
+): Option.Option<Of> =>
+  Option.orElse(
+    Option.filter(own, ({ example }) => example.ways > 1),
+    sample,
+  );
 
 /** A placement's long name, as its choice reads. */
 export const nameOf = (placement: Placement): string =>
@@ -140,11 +169,19 @@ export const pictureStyle = (reading: Reading, scale: number): ReadingStyle => {
   return { ...style, words: hold(style.words), chords: hold(style.chords) };
 };
 
-/** What to say where other placements lay this hymn's chords the same way: none where none does. */
-export const alikeNote = (alike: ReadonlyArray<Placement>): Option.Option<string> =>
+const alikeOn = (where: string, alike: ReadonlyArray<Placement>): Option.Option<string> =>
   Option.map(
-    Option.liftPredicate(alike, (others) => others.length > 0),
-    (others) => `Same in this hymn: ${others.map(nameOf).join(', ')}.`,
+    Option.liftPredicate(alike, (some) => some.length > 0),
+    (some) => `Same ${where}: ${some.map(nameOf).join(', ')}.`,
+  );
+
+/** What to say where other placements draw as `placement` does: through all of the open hymn, else on the line shown if it is the hymn's own; none where none does. */
+export const alikeNote = (own: Example, placement: Placement): Option.Option<string> =>
+  Option.orElse(alikeOn('in this hymn', own.alike(placement)), () =>
+    Option.flatMap(
+      Option.liftPredicate(own, ({ ways }) => ways > 1),
+      ({ same }) => alikeOn('on this line', same(placement)),
+    ),
   );
 
 /** What the hymn's placement stands on, told under `Use global`. */

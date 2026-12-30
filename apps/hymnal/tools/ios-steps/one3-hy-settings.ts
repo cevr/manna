@@ -258,8 +258,11 @@ async function placementSample(k: Kit) {
     await appearance(k.d.udid, 'light');
   }
   k.d.report(
-    'settings: with no hymn open, the placement chosen shows on a sample line, its chords laid each way',
-    new Set(shown.slice(0, 3)).size === 3 && shown[3] === shown[0] && !shown.includes('none'),
+    'settings: with no hymn open, the placement chosen shows on a sample line, two chords or more laid each way',
+    shown.every((said) => said.split(' on ').length > 2) &&
+      new Set(shown.slice(0, 3)).size === 3 &&
+      shown[3] === shown[0] &&
+      !shown.includes('none'),
     shown.join(' | '),
   );
   await k.close();

@@ -70,7 +70,7 @@ export function Settings() {
 /** What the global placement does, on a line it changes. */
 function GlobalExample() {
   const open = Option.map(useAtomValue(shownPage), (page) => page.number);
-  return <PlacementExample open={open} placement={useAtomValue(settings.placement)} differing />;
+  return <PlacementExample open={open} placement={useAtomValue(settings.placement)} />;
 }
 
 /** `Tuner`: opens the guitar tuner over Settings; its `›` hidden from VoiceOver. */
