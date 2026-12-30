@@ -23,6 +23,7 @@ import {
 import { tieAsks } from './asks.ts';
 import { blocksOf, passagesOf, recordOf, slugOf, typed } from './blocks.ts';
 import { BOOKS } from './books.ts';
+import { plainCopy } from './copy.ts';
 import { readCourse } from './course.ts';
 import {
   chapterOf,
@@ -551,7 +552,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
     const sharing = lesson.visuals.flatMap((visual) =>
       visual.lessons
         .filter((each) => each.n !== n && !unlocks.includes(each.n))
-        .map((each) => ({ n: each.n, why: `Uses the same picture: ${readable(visual.what)}.` })),
+        .map((each) => ({ n: each.n, why: `It has the same picture: ${readable(visual.what)}.` })),
     );
     const near = (at: number) =>
       Option.map(Option.fromUndefinedOr(lessonOf(at)), () => ({ n: at, title: titleOf(at) }));
@@ -568,7 +569,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       deeper: own?.deeper ?? [],
       needs: lesson.needs.map((each) => tieTo(each.n, canOf(each.n))),
       linkedFrom: [
-        ...unlocks.map((each) => tieTo(each, `Needs this lesson first. ${canOf(each)}`)),
+        ...unlocks.map((each) => tieTo(each, `Take it after this lesson. ${canOf(each)}`)),
         ...sharing
           .filter(({ n: at }, order) => sharing.findIndex((each) => each.n === at) === order)
           .map(({ n: at, why }) => tieTo(at, why)),
@@ -641,6 +642,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
     last: course.lessons.length,
   };
 
+  yield* plainCopy(content);
   const all: ReadonlyArray<readonly [string, SiteFile]> = [
     ...lessons.map((each) => [fileName.readLesson(each.n), each] as const),
     ...contents.map((each) => [fileName.book(each.id), each] as const),

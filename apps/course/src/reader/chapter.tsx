@@ -222,14 +222,14 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
       </h1>
       <Show when={chapter.supplied}>
         <p class="fine">
-          The library’s copy has lost the heading of this chapter. Its title here is from the book’s
+          The heading of this chapter is missing from our copy. We took its title from the book’s
           own list of questions.
         </p>
       </Show>
       <Show when={isAsked}>
         <p class="lead">
-          Read the page. The questions stand beside the lines that answer them. Think of your
-          answer, then look.
+          Read the page. Each question is beside the lines where you will find its answer. Think of
+          your answer, then look.
         </p>
         <div class="tally" role="status" aria-live="polite">
           <Show when={done() > 0} fallback={`${String(ids.length)} questions in this chapter`}>
@@ -252,7 +252,7 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
           <h2 class="label">Your marks</h2>
           <p>
             <Show when={done() > 0} fallback="You have not marked an answer yet.">
-              You have answered {done()} of {ids.length}. You had {tally().right} of them.
+              You have answered {done()} of {ids.length}. You got {tally().right} right.
             </Show>
           </p>
           <p>
@@ -260,7 +260,9 @@ export const ChapterPage = (props: { readonly chapter: ReadChapter }) => {
               Clear my marks
             </button>
           </p>
-          <p class="fine">Your marks stay in this browser. Nothing is sent.</p>
+          <p class="fine">
+            Your marks are kept only in this browser. We do not send them anywhere.
+          </p>
         </section>
       </Show>
       <Ties title="Linked from" ties={chapter.linkedFrom} />

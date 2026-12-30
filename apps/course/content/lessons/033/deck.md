@@ -55,7 +55,7 @@ No older deck holds a painting for these four verses (searched every `outputs/de
 
 - **Words:** "PERES; Thy kingdom is divided, and given to the Medes and Persians." / Daniel 5:28
 - **Picture:** the same painting.
-- **Say:** The Bible names the second kingdom. Which metal is it?
+- **Say:** This is the second kingdom. Which metal is it?
 
 ## 7. Painting: Daniel 8:21
 

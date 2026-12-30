@@ -29,3 +29,19 @@ export const readContent = (chapters: (file: string) => boolean = () => true): C
         return [];
       }),
   );
+
+/** Where the site's own files are kept. */
+const APP = join(CONTENT, '..');
+
+/** The source of each file at `places`, a folder's by its scripts, by its path from `content/`, for the law that reads its words. */
+export const readPages = (places: ReadonlyArray<string>): ReadonlyMap<string, string> =>
+  new Map(
+    places
+      .flatMap((place) => {
+        if (/\.\w+$/.test(place)) return [place];
+        return readdirSync(join(APP, place))
+          .filter((name) => /\.tsx?$/.test(name) && !/\.(?:test|d)\.ts$/.test(name))
+          .map((name) => `${place}/${name}`);
+      })
+      .map((file) => [`../${file}`, readFileSync(join(APP, file), 'utf8')] as const),
+  );
