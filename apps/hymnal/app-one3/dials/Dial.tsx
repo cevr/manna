@@ -80,6 +80,8 @@ export interface DialProps<A> {
   readonly title?: string;
   /** Whether every stop stands at one size and strength, for stops that are words to choose among (`stopPose`). */
   readonly even?: boolean;
+  /** How far apart the stops are drawn, as a multiple of `DETENT` (1, the default): the finger moves the row by as much, a detent staying a stop. */
+  readonly spread?: number;
   /** `row` (the default), a sideways dial with its name; `column`, a drum. */
   readonly axis?: Axis;
   readonly stops: ReadonlyArray<A>;
@@ -168,6 +170,7 @@ function Dial<A>(props: DialProps<A>) {
     testID,
     resets = 0,
     even = false,
+    spread = 1,
     axis = 'row',
   } = props;
   const drum = axis === 'column';
@@ -280,13 +283,15 @@ function Dial<A>(props: DialProps<A>) {
         onChange: ({ translation }) => {
           const to = dragTo(
             live.current.detents,
-            hand.current.start - along(axis, translation.x, translation.y),
+            hand.current.start -
+              along(axis, translation.x, translation.y) / (live.current.props.spread ?? 1),
           );
           place.set(to.place);
           if (to.wall && !hand.current.walled) wall();
           hand.current.walled = to.wall;
         },
-        onEnd: ({ velocity }) => settle(-along(axis, velocity.x, velocity.y)),
+        onEnd: ({ velocity }) =>
+          settle(-along(axis, velocity.x, velocity.y) / (live.current.props.spread ?? 1)),
         onFinalize: (_, success) => {
           const h = hand.current;
           if (h.dragged) {
@@ -381,6 +386,7 @@ function Dial<A>(props: DialProps<A>) {
               ring={ring}
               axis={axis}
               even={even}
+              spread={spread}
               testID={testID}
             >
               {Option.match(stop, {
@@ -491,6 +497,7 @@ function Stop({
   ring,
   axis,
   even,
+  spread,
   testID,
   children,
 }: {
@@ -500,12 +507,13 @@ function Stop({
   readonly ring: number;
   readonly axis: Axis;
   readonly even: boolean;
+  readonly spread: number;
   readonly testID: string;
   readonly children: ReactNode;
 }) {
   const pose = useDeriveFields(
-    () => stopPose(slotOf(n, place.get(), ring), even),
-    [n, place, ring, even],
+    () => stopPose(slotOf(n, place.get(), ring) * spread, even),
+    [n, place, ring, even, spread],
   );
   const drum = axis === 'column';
   return (
@@ -557,6 +565,7 @@ const same = <A,>(a: DialProps<A>, b: DialProps<A>) =>
   a.label === b.label &&
   a.title === b.title &&
   a.even === b.even &&
+  a.spread === b.spread &&
   a.stops === b.stops &&
   a.index === b.index &&
   a.wrap === b.wrap &&

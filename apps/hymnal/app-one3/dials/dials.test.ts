@@ -16,7 +16,17 @@ import {
   ROW_STAGGER,
   rowFrames,
 } from './motion';
-import { eventOf, followOf, nudgeOf, pressCue, resetCue, stopPose, tapCue, turnOf } from './rules';
+import {
+  eventOf,
+  followOf,
+  namesOf,
+  nudgeOf,
+  pressCue,
+  resetCue,
+  stopPose,
+  tapCue,
+  turnOf,
+} from './rules';
 
 const keys = { name: 'key', count: 12, wrap: true } as const;
 const capo = { name: 'capo', count: 12, wrap: false } as const;
@@ -75,6 +85,22 @@ describe('a stop drawn by its distance from the notch (I5)', () => {
   test('the placements, words to choose among, all stand at one size and strength', () => {
     const poses = [-DETENT, 0, DETENT, 2 * DETENT].map((x) => stopPose(x, true));
     expect(poses.map((pose) => [pose.scale, pose.opacity])).toEqual(poses.map(() => [1, 1]));
+  });
+});
+
+describe('the placement names keep their room', () => {
+  test('the stops spread as the text grows, so the gap between the names grows with it', () => {
+    expect(namesOf(11, 336)).toEqual({ size: 11, spread: 1 });
+    expect(namesOf(13, 336)).toEqual({ size: 13, spread: 1 });
+    expect(namesOf(16.9, 336).size).toBe(16.9);
+    expect(namesOf(16.9, 336).spread).toBeCloseTo(1.3);
+  });
+  test('on the narrowest phone the text gives way before a name is cut or the gap closes', () => {
+    const { size, spread } = namesOf(16.9, 320 - 66);
+    expect(size).toBeGreaterThan(13);
+    expect(size).toBeLessThan(16.9);
+    expect(spread).toBeCloseTo(size / 13);
+    expect(2 * DETENT * spread + 1.2 * size).toBeLessThan((320 - 66) / 2);
   });
 });
 

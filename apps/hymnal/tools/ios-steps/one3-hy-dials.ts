@@ -495,11 +495,42 @@ const inkedMargin = (
   return inked;
 };
 
+/** The gaps between the placement dial's three names in a shot, in points: the two widest runs of columns with no ink between the first name and the last, over the band the names stand in, under their ticks. */
+const nameGaps = (
+  shot: Awaited<ReturnType<IosDrive['screenshot']>>,
+  dial: Rect | undefined,
+): readonly number[] => {
+  if (!dial) return [];
+  const { scale } = shot;
+  const left = Math.round((dial.x + 4) * scale);
+  const right = Math.round((dial.x + dial.width - 4) * scale);
+  const middle = dial.y + dial.height / 2;
+  const [top, bottom] = [Math.round((middle - 9) * scale), Math.round((middle + 13) * scale)];
+  const ground = shot.at(left, Math.round(middle * scale));
+  const inked: number[] = [];
+  for (let x = left; x <= right; x += 1)
+    for (let y = top; y <= bottom; y += 1)
+      if (!close(shot.at(x, y), ground, 40)) {
+        inked.push(x);
+        break;
+      }
+  return inked
+    .slice(1)
+    .map((x, k) => (x - (inked[k] ?? x) - 1) / scale)
+    .toSorted((a, b) => b - a)
+    .slice(0, 2);
+};
+
+/** The least gap between two of the placement dial's names, in points: near the default size's own, so they never read as one phrase. */
+const NAME_GAP = 12;
+
 /** The placement section at the least, the default and the largest text size, light and dark, the app opened anew at each since it reads the size as it comes to the front: the dial, its line and its sentence on the screen at once with Use global under them, none over the next, and no word of the line in the card's right margin. */
 async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
   const sizes = ['extra-small', 'large', 'accessibility-extra-extra-extra-large'] as const;
   const seen: string[] = [];
+  const gaps: string[] = [];
   let whole = true;
+  let apart = true;
   for (const size of sizes) {
     await contentSize(d.udid, size);
     await sheetSizes(r);
@@ -528,6 +559,9 @@ async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
       await appearance(d.udid, scheme);
       await Bun.sleep(700);
       const shot = await d.screenshot(`placement-${size}-${scheme}`, 402);
+      const between = nameGaps(shot, now.dial?.rect);
+      apart &&= between.length === 2 && between.every((gap) => gap >= NAME_GAP);
+      gaps.push(`${size} ${scheme}: ${between.map((gap) => gap.toFixed(1)).join(' ')}`);
       if (scheme === 'light') {
         const inked = inkedMargin(shot, now.picture?.rect);
         whole &&= inked === 0;
@@ -542,6 +576,11 @@ async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
     'dials: the placement dial, its line, its sentence and Use global stand one under another at every text size, the line inside its card',
     whole,
     seen.join(' | '),
+  );
+  d.report(
+    "dials: the placement dial's names stand 12 points apart or more at every text size",
+    apart,
+    gaps.join(' | '),
   );
 }
 

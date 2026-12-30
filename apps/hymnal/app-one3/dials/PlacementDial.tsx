@@ -3,8 +3,8 @@
  * placement`; on one panel, a stopping dial over the placements (`Beat`,
  * `Simpler`, `Tune`, `placements.ts`) and under it a line of the hymn as
  * the chosen one lays its chords (`PlacementExample`); then the switch `Use
- * global`. The dial's names stand at one size and weight, the chosen one in
- * the chord colour, hidden from assistive technology, its value the
+ * global`. The dial's names stand at one size and weight, spread
+ * as their text grows (`namesOf`), the chosen one in the chord colour, hidden from assistive technology, its value the
  * placement's long name; it draws no title, since the heading names it and
  * the three names need the width. A turn sets the hymn's own placement and
  * so turns `Use global` off. The switch (named `Use global chord
@@ -18,6 +18,7 @@
 
 import { useAtom, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
+import { useWindowSize } from 'one';
 import { memo, useRef, useState } from 'react';
 
 import { plain, useCue } from '~/feel/cue';
@@ -33,9 +34,12 @@ import { placements } from './placements';
 import { DialPanel } from './Panel';
 import { PlacementExample } from './PlacementExample';
 import { reader } from './reader';
-import { resetCue } from './rules';
+import { NAME_SIZE, namesOf, resetCue } from './rules';
 
 const marks = placements.map((choice) => choice.mark);
+
+/** How much narrower than the window the dial's row is: the sheet's margins, and the panel's edge and padding. */
+const AROUND = 66;
 
 export const PlacementDial = memo(function PlacementDial({ number }: { readonly number: number }) {
   const global = useAtomValue(reader.placement);
@@ -60,6 +64,7 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
     cue(plain('switch-off'));
   };
   const heading = useCappedTextSize(13, MOST_SCALE);
+  const names = namesOf(useCappedTextSize(NAME_SIZE, MOST_SCALE), useWindowSize().width - AROUND);
   if (!Option.exists(reader.book.of(number), hasChords)) return <></>;
   const following = own === 'inherit';
   return (
@@ -82,11 +87,14 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
           testID="dial-placement"
           label="Chord placement"
           even
+          spread={names.spread}
           stops={marks}
           index={index}
           wrap={false}
           said={nameOf(effective)}
-          drawStop={(mark, current) => <PlaceMark mark={mark} current={current} />}
+          drawStop={(mark, current) => (
+            <PlaceMark mark={mark} current={current} size={names.size} />
+          )}
           onTurn={(to) => {
             if (epoch !== generation.current) return;
             for (const choice of Option.toArray(
@@ -118,13 +126,20 @@ export const PlacementDial = memo(function PlacementDial({ number }: { readonly 
 });
 
 /** A placement's name on the dial, hidden from assistive technology: every one at one size and weight, the one at the notch in the chord colour. */
-function PlaceMark({ mark, current }: { readonly mark: string; readonly current: boolean }) {
-  const fontSize = useCappedTextSize(13, MOST_SCALE);
+function PlaceMark({
+  mark,
+  current,
+  size,
+}: {
+  readonly mark: string;
+  readonly current: boolean;
+  readonly size: number;
+}) {
   return (
     <span
       aria-hidden
       style={{
-        fontSize,
+        fontSize: size,
         textSizeAdjust: 'none',
         fontWeight: 500,
         whiteSpace: 'nowrap',

@@ -83,6 +83,18 @@ export const stopPose = (x: number, even = false) => {
   };
 };
 
+/** The placement names' text size at the default system size, the one their stops stand `DETENT` apart at. */
+export const NAME_SIZE = 13;
+
+/** The room the row needs either side of its notch to show all three names whole, in text sizes: two stops over and half the last name, with a little to spare. */
+const NAMES_REACH = 9.3;
+
+/** The placement names drawn at `size` points on a row `width` points wide: their stops spread as the text grows, so the gap between two names grows with it; where the row is too narrow for that, the text gives way and no name is cut. */
+export const namesOf = (size: number, width: number) => {
+  const fitted = Math.min(size, Math.max(NAME_SIZE, width / 2 / NAMES_REACH));
+  return { size: fitted, spread: Math.max(1, fitted / NAME_SIZE) };
+};
+
 /** The cue a step of the key button's press tells itself: a `choose` tick as the finger enters a wheel's item; a tap, a hold and a pick tell theirs through the key model. */
 export const pressCue = (out: Out): Option.Option<Cue> =>
   Option.liftPredicate(plain('choose'), () => Out.$is('Enter')(out));
