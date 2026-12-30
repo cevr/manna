@@ -67,13 +67,13 @@ import {
   shows,
 } from './screen.ts';
 import { acquire, release } from './holder.ts';
-import { hold as muted, Mute, type Quiet, simctl } from './mute.ts';
+import { agentDevice, hold as muted, Mute, type Quiet, simctl, simctlStill } from './mute.ts';
 import { nativeRefusals } from './native-source.ts';
 import { either, holds, type Identity, Os, stop } from './os.ts';
 import { fileAway, ownedBy, readRecord, recordFile, writeRecord } from './record.ts';
 import { type Platform, Session } from './result.ts';
 import { admit, contain, executing, type Reach } from './host.ts';
-import { attempt, DriverEnv, ready, removed, succeed, type Vars } from './tools.ts';
+import { attempt, DRIVER, DriverEnv, ready, removed, succeed, type Vars } from './tools.ts';
 
 const short = Duration.seconds(30);
 const build = Duration.minutes(45);
@@ -156,7 +156,7 @@ const decodeTool = <A>(schema: Schema.Codec<A, string>, tool: string, text: stri
 
 /** Every simulator device, from `simctl list`. */
 const devices = Effect.gen(function* () {
-  const text = yield* succeed('xcrun', ['simctl', 'list', 'devices', '-j'], short);
+  const text = yield* simctlStill('list', ['devices', '-j'], short);
   const list = yield* decodeTool(DeviceList, 'xcrun simctl list devices', text);
   return Object.values(list.devices).flat();
 });
@@ -166,7 +166,7 @@ const named = (name: string) =>
 
 /** The newest available iOS runtime. */
 const runtime = Effect.gen(function* () {
-  const text = yield* succeed('xcrun', ['simctl', 'list', 'runtimes', '-j'], short);
+  const text = yield* simctlStill('list', ['runtimes', '-j'], short);
   const list = yield* decodeTool(RuntimeList, 'xcrun simctl list runtimes', text);
   const ios = list.runtimes.filter(
     (entry) => entry.isAvailable && entry.identifier.includes('.iOS-'),
@@ -187,11 +187,7 @@ const simulator = Effect.fn('Sim.simulator')(function* (app: App) {
   const found = yield* named(app.simulator);
   if (Option.isSome(found)) return found.value.udid;
   const id = yield* runtime;
-  const udid = yield* succeed(
-    'xcrun',
-    ['simctl', 'create', app.simulator, app.deviceType, id],
-    short,
-  );
+  const udid = yield* simctlStill('create', [app.simulator, app.deviceType, id], short);
   return udid.trim();
 });
 
@@ -236,8 +232,7 @@ const unboot = Effect.fn('Sim.unboot')(function* (
 ) {
   const mute = yield* Mute;
   const device = yield* Ref.get(started);
-  if (Option.isSome(device))
-    yield* Effect.ignore(attempt('xcrun', ['simctl', 'shutdown', device.value], short));
+  if (Option.isSome(device)) yield* Effect.ignore(simctlStill('shutdown', [device.value], short));
   yield* mute.release(app.simulator);
 });
 
@@ -486,7 +481,7 @@ const webSelector = (target: Target) => {
 };
 
 const device = (app: App, args: ReadonlyArray<string>, limit = short) =>
-  succeed('agent-device', [...args, '--session', app.driverSession], limit);
+  agentDevice([...args, '--session', app.driverSession], limit);
 
 /** The driver's app session: the app comes forward, or launches. */
 const openApp = (app: App, udid: string, limit = short) =>
@@ -813,7 +808,7 @@ const install = Effect.fn('Sim.install')(function* (place: Place, options: Insta
     onNone: () => buildApp(place, session.out, options.prebuild),
   });
   const builtMs = (yield* Clock.currentTimeMillis) - started;
-  yield* succeed('xcrun', ['simctl', 'install', udid, made.app], Duration.minutes(2));
+  yield* simctlStill('install', [udid, made.app], Duration.minutes(2));
   yield* device(
     config,
     ['open', config.bundleId, '--platform', 'ios', '--udid', udid, '--relaunch'],
@@ -844,12 +839,14 @@ const linkFor = (scheme: string, platform: Platform, port: number, link: string)
 const confirmOpen = Effect.fn('Sim.confirmOpen')(function* (app: App, session: Session) {
   let answered = 0;
   while (answered < 3) {
-    const asked = yield* attempt(
-      'agent-device',
-      ['wait', app.openPrompt, '3000', '--session', app.driverSession],
-      short,
+    const asked = yield* device(app, ['wait', app.openPrompt, '3000']).pipe(
+      Effect.as(true),
+      Effect.catchIf(
+        (error) => error._tag === 'ToolFailed' && error.exitCode !== -1,
+        () => Effect.succeed(false),
+      ),
     );
-    if (asked.exitCode !== 0) return answered;
+    if (!asked) return answered;
     yield* present(app, session, 'label=Open', 5);
     yield* device(app, ['press', 'label="Open"', '--settle']);
     answered += 1;
@@ -881,7 +878,7 @@ const open = Effect.fn('Sim.open')(function* (
   if (session.platform === 'ios') {
     const udid = yield* booted(app, session);
     if (options.terminate === true)
-      yield* Effect.ignore(succeed('xcrun', ['simctl', 'terminate', udid, app.bundleId], short));
+      yield* Effect.ignore(simctlStill('terminate', [udid, app.bundleId], short));
     yield* openApp(app, udid, Duration.seconds(seconds));
     if (options.terminate === true) yield* present(app, session, app.readyTarget, seconds);
     yield* simctl('openurl', udid, [url], short);
@@ -975,7 +972,7 @@ const nodesNow = (app: App, udid: string) =>
     nodesOf(json).pipe(
       Effect.mapError(() =>
         ToolFailed.make({
-          tool: 'agent-device',
+          tool: DRIVER.ios,
           args: [...RAW],
           exitCode: 0,
           output: `not a snapshot: ${json.slice(0, 400)}`,
@@ -1178,7 +1175,7 @@ const shot = Effect.fn('Sim.shot')(function* (place: Place, name: Option.Option<
   const file = `${dir}/${Option.getOrElse(name, () => `shot-${taken.length + 1}`)}.png`;
   if (session.platform === 'ios') {
     const udid = yield* booted(place.config, session);
-    yield* succeed('xcrun', ['simctl', 'io', udid, 'screenshot', file], short);
+    yield* simctlStill('io', [udid, 'screenshot', file], short);
   } else yield* browser(place.config, ['screenshot', file]);
   return outcome(session.platform, { shot: file }, {});
 });
@@ -1327,16 +1324,14 @@ const closeDrivers = Effect.fn('Sim.closeDrivers')(
     if (Option.isSome(child)) yield* ensureHome(child.value.home);
     const closing = {
       ios: [
-        attempt('agent-device', ['close', '--session', app.driverSession], short),
-        attempt('xcrun', ['simctl', 'shutdown', session.udid], short),
+        agentDevice(['close', '--session', app.driverSession], short),
+        simctlStill('shutdown', [session.udid], short),
       ],
-      web: [attempt('agent-browser', ['--session', app.driverSession, 'close'], short)],
+      web: [succeed('agent-browser', ['--session', app.driverSession, 'close'], short)],
     } satisfies Record<Platform, ReadonlyArray<unknown>>;
     const steps = [
       ...closing[session.platform],
-      ...Option.toArray(
-        Option.map(child, () => attempt('agent-device', ['daemon', 'stop'], short)),
-      ),
+      ...Option.toArray(Option.map(child, () => agentDevice(['daemon', 'stop'], short))),
     ];
     const results = yield* Effect.forEach(steps, (step) =>
       Effect.result(
@@ -1523,7 +1518,7 @@ const relaunch = Effect.fn('Sim.relaunch')(function* (place: Place) {
   const session = yield* readSession(place);
   if (session.platform === 'ios') {
     const udid = yield* booted(app, session);
-    yield* Effect.ignore(succeed('xcrun', ['simctl', 'terminate', udid, app.bundleId], short));
+    yield* Effect.ignore(simctlStill('terminate', [udid, app.bundleId], short));
     yield* openApp(app, udid);
   } else yield* browser(app, ['reload']);
   return outcome(session.platform, {}, {});
@@ -1531,9 +1526,8 @@ const relaunch = Effect.fn('Sim.relaunch')(function* (place: Place) {
 
 /** The app's container on the simulator: its installed bundle (`app`) or its data (`data`). */
 const containerOf = (app: App, udid: string, kind: 'app' | 'data') =>
-  Effect.map(
-    succeed('xcrun', ['simctl', 'get_app_container', udid, app.bundleId, kind], short),
-    (text) => text.trim(),
+  Effect.map(simctlStill('get_app_container', [udid, app.bundleId, kind], short), (text) =>
+    text.trim(),
   );
 
 /**
@@ -1551,8 +1545,8 @@ const freshInstall = Effect.fn('Sim.freshInstall')(function* (place: Place, seco
   const installed = yield* containerOf(config, udid, 'app');
   yield* admit(installed);
   const made = yield* copyApp(config, installed, `${session.out}/fresh`);
-  yield* succeed('xcrun', ['simctl', 'uninstall', udid, config.bundleId], Duration.minutes(2));
-  yield* succeed('xcrun', ['simctl', 'install', udid, made.app], Duration.minutes(2));
+  yield* simctlStill('uninstall', [udid, config.bundleId], Duration.minutes(2));
+  yield* simctlStill('install', [udid, made.app], Duration.minutes(2));
   yield* device(
     config,
     ['open', config.bundleId, '--platform', 'ios', '--udid', udid, '--relaunch'],
@@ -1586,7 +1580,7 @@ const setStore = Effect.fn('Sim.setStore')(function* (
     });
   const store = kept.value;
   const udid = yield* booted(config, session);
-  yield* Effect.ignore(succeed('xcrun', ['simctl', 'terminate', udid, config.bundleId], short));
+  yield* Effect.ignore(simctlStill('terminate', [udid, config.bundleId], short));
   const data = yield* containerOf(config, udid, 'data');
   yield* admit(data);
   const file = `${data}/${store.file}`;
@@ -1677,9 +1671,6 @@ const descends = Effect.fn('Sim.descends')(function* (pid: number, ancestor: num
 
 /** Lines of the dev server's log that report a failed request or build. */
 const FAILURE = /\b(error|failed|5\d\d)\b/i;
-
-/** The driver every step on a platform runs through. */
-const DRIVER: Readonly<Record<Platform, string>> = { ios: 'agent-device', web: 'agent-browser' };
 
 /**
  * Read-only checks of the booted drive, in order; the first that fails is

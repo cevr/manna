@@ -10,12 +10,14 @@ import { describe, expect, it } from 'effect-bun-test';
 import {
   Console,
   Deferred,
+  Duration,
   Effect,
   Exit,
   Fiber,
   FileSystem,
   Layer,
   Path,
+  Runtime,
   Schema,
   Sink,
   Stream,
@@ -29,7 +31,8 @@ import { MuteRefused } from './errors.ts';
 import { hermesApp } from './fixtures/hermes-app.ts';
 import { decodeResult } from './fixtures/lines.ts';
 import { probeApp } from './fixtures/probe.ts';
-import { hold, Mute, MuteLive } from './mute.ts';
+import { agentDevice, hold, Mute, MuteLive } from './mute.ts';
+import { told } from './script.ts';
 
 const UDID = '9EB6603E-F956-4357-BB74-543644BC3E2C';
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.toType(Schema.Unknown)));
@@ -87,6 +90,7 @@ const hostWith = (held: Effect.Effect<void, MuteRefused>) =>
           events.push(`release ${simulator}`);
           return 'whole run peak=-9.0 dBFS';
         }),
+      held: Effect.succeed(true),
     });
     const services = Layer.mergeAll(
       Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, spawner),
@@ -164,6 +168,20 @@ const muteOnOldMac = Layer.provideMerge(
   ),
 );
 
+/** The live mute over a host that answers each command with its own words. */
+const muteOverEcho = Layer.provideMerge(
+  MuteLive,
+  Layer.merge(
+    BunServices.layer,
+    Layer.succeed(
+      ChildProcessSpawner.ChildProcessSpawner,
+      ChildProcessSpawner.make((command) =>
+        Effect.succeed(answered(`ran ${lineOf(command)}`, Effect.succeed(0))),
+      ),
+    ),
+  ),
+);
+
 describe('the mute', () => {
   it.scoped(
     'is held before any simctl call of a boot, and an interrupted boot shuts down and lets go',
@@ -231,5 +249,31 @@ describe('the mute', () => {
       const refused = yield* Effect.flip(hold('verify-probe'));
       expect(refused.reason).toBe('macOS 13.0 has no process taps; update it');
     }).pipe(Effect.provide(muteOnOldMac)),
+  );
+
+  it.effect('is held before a driver runs, and only then', () =>
+    Effect.gen(function* () {
+      const press = agentDevice(['press'], Duration.seconds(1));
+      expect((yield* Effect.flip(press))._tag).toBe('MuteRefused');
+      yield* hold('verify-probe');
+      expect(yield* press).toBe('ran agent-device press');
+    }).pipe(Effect.provide(muteOverEcho)),
+  );
+
+  it.effect("that refuses ends a script with one line and no runtime's stack", () =>
+    Effect.gen(function* () {
+      const printed: Array<string> = [];
+      const console: Console.Console = {
+        ...globalThis.console,
+        error: (...line: ReadonlyArray<unknown>) => void printed.push(line.join(' ')),
+      };
+      const failed = yield* Effect.flip(told(Effect.fail(refusal))).pipe(
+        Effect.provideService(Console.Console, console),
+      );
+      expect(printed).toEqual([
+        `${probeApp.simulator} cannot be muted, so nothing was started: no tap; update macOS`,
+      ]);
+      expect(Runtime.getErrorReported(failed)).toBe(false);
+    }),
   );
 });

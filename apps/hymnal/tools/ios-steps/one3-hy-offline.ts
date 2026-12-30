@@ -15,8 +15,8 @@
  * save is told as an alert; and `Delete downloads` asks first, `Keep
  * downloads` keeping them and `Confirm delete downloads` deleting them.
  * Every press of a Settings row drifts and lands off its centre
- * (`press.ts`). Each check prints one line. Play sounds, so the drive runs
- * under `sim-mute run --`.
+ * (`press.ts`). Each check prints one line. Play sounds, and the pilot holds
+ * it off the Mac's speakers (`ios-mute.ts`).
  */
 
 import { openLink, installed, uninstalled, container } from '../ios-sim';

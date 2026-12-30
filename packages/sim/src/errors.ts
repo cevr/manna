@@ -2,7 +2,7 @@
  * The ways a `sim.ts` command fails, each a tagged error the command prints
  * as its JSON result (`result.ts`) before it exits non-zero.
  */
-import { Schema } from 'effect';
+import { Runtime, Schema } from 'effect';
 import type { PlatformError } from 'effect/PlatformError';
 
 /** No `boot` ran, or `down` closed the drive: there is nothing to drive. */
@@ -223,6 +223,8 @@ export class MuteRefused extends Schema.TaggedError<MuteRefused>()('MuteRefused'
   /** What the mute's tool said: why, and what fixes it. */
   reason: Schema.String,
 }) {
+  /** The one line is all a script prints of it (`script.ts`), so no runtime adds a stack. */
+  override readonly [Runtime.errorReported] = false;
   override get message() {
     return `${this.simulator} cannot be muted, so nothing was started: ${this.reason}`;
   }

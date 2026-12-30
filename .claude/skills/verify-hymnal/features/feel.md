@@ -44,7 +44,7 @@ By hand: **Felt only.** With `Sound` unchecked (`sim snapshot sound`; `sim tap l
 
 ## Gotchas
 
-- The simulator never plays a sound (its system sounds would reach the Mac's speaker): `skipped=simulator` lines are the proof, and the sound itself is the owner's phone's (ring switch on ring and on silent, and with a hymn sounding).
+- The simulator never plays one of these sounds (the app skips them there): `skipped=simulator` lines are the proof, and the sound itself is the owner's phone's (ring switch on ring and on silent, and with a hymn sounding).
 - A haptic leaves no log line and the simulator plays none: the haptics are proved by the unit and slow tests, and by the owner's phone.
 - A dial's sound starts only once the last one's file has ended (the thock and the key tone are under a quarter second; `voice.ts`), and a tick's haptic no closer than 30 ms after the last. So a fling's lines are fewer than the detents it passed; turn the dials one detent at a time to count lines. On a Debug build the detents reach JavaScript about 160 ms apart after a fling (`chords-and-capo.md` Gotchas), so its lines tell nothing of the click rate: `feel.test.ts` and the candidates' `fling` takes do.
 - The sounds are the owner's pick (`tactile`, `tine`), byte for byte the takes he heard (`voice.test.ts` pins their hashes). `bun apps/hymnal/scripts/feel-candidates.ts --out <dir>` writes the candidates in `THOCKS` and `TONES` as WAV takes and a `README.txt`, for a later pick; never play one here.

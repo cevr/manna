@@ -105,6 +105,6 @@ home list the list scrolls to the dialled hymn's row, and `Open` opens it.
 - Topic, metre and book names hold no hymn words, but a row's label holds its title: match a row by its leading `<n>, ` and keep titles out of logs.
 - Android's Back does not close `All at once` (iOS is the target).
 - A drum's name is in the accessibility tree only; it draws no caption. A drawn caption would be hidden from the tree, so a snapshot cannot show whether one is drawn: `apps/hymnal/src/player/find.test.tsx` checks that the drums draw only digits. iOS lists a drum as `other`, not adjustable: name it `role=other label=Tens`.
-- A drum's detent is the only touch on the drums that sounds: turn a drum only with the player's `Sound` off, and never on a shared room's speakers.
+- A drum's detent is the only touch on the drums that sounds. The simulator plays none of the app's own sounds (feel.md), so its clicks are heard on a phone alone.
 - With Reduce Motion on, the Debug build raises a LogBox warning (Reanimated's notice that Reduce Motion is on) as a toast at the screen's foot, over the find bar: a tap on `Search` or the `#` meets the toast and does nothing. `sim tap label=Dismiss` (once the toast is opened, or from its own row) clears it before `browse-findbar-motion`; a Release build has no LogBox.
 - The `#` with no hymn held is on the home list only: on a hymn page it rides the page's own bar, and on `Settings` there is none. Read the home list for step 10.

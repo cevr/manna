@@ -29,14 +29,13 @@
  * pt, list top 62 pt, topic row 36 pt, hymn row 44 pt, the shown field 52 pt. The app is never played: no pass
  * presses Play.
  */
-import * as BunRuntime from '@effect/platform-bun/BunRuntime';
-import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Duration, Effect, FileSystem, Layer, Option, Path, Schema } from 'effect';
+import { Console, Duration, Effect, FileSystem, Option, Path, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
-import { ChildProcess, ChildProcessSpawner } from 'effect/process';
+import { ChildProcessSpawner } from 'effect/process';
 
-import { MuteLive, muting } from '@manna/sim/mute';
-import { attempt, succeed } from '@manna/sim/tools';
+import { agentDevice, muting, recorder, simctlStill } from '@manna/sim/mute';
+import { script } from '@manna/sim/script';
+import { succeed } from '@manna/sim/tools';
 import {
   coverIn,
   coversOf,
@@ -157,8 +156,7 @@ const shownIn = Effect.fn('Sticky.shownIn')(function* (
 
 const short = Duration.seconds(30);
 
-const device = (args: ReadonlyArray<string>) =>
-  succeed('agent-device', [...args, '--session', SESSION], short);
+const device = (args: ReadonlyArray<string>) => agentDevice([...args, '--session', SESSION], short);
 
 const pan = (x: number, y: number, dx: number, dy: number, ms: number) =>
   device(['gesture', 'pan', `${x}`, `${y}`, `${dx}`, `${dy}`, `${ms}`]);
@@ -167,7 +165,7 @@ const pause = (ms: number) => Effect.sleep(Duration.millis(ms));
 
 /** Relaunch the app on the home list, and scroll it so a topic row is pinned. */
 const launch = Effect.fn('Sticky.launch')(function* (udid: string, pass: Pass) {
-  yield* attempt('xcrun', ['simctl', 'terminate', udid, APP_ID], short);
+  yield* Effect.ignore(simctlStill('terminate', [udid, APP_ID], short));
   yield* device(['open', APP_ID, '--platform', 'ios', '--udid', udid, '--relaunch']);
   yield* pause(3000);
   if (pass === 'fast') {
@@ -210,17 +208,11 @@ const recording = <A, E, R>(udid: string, video: string, drive: Effect.Effect<A,
   Effect.scoped(
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-      const recorder = yield* spawner.spawn(
-        ChildProcess.make(
-          'xcrun',
-          ['simctl', 'io', udid, 'recordVideo', '--codec', 'h264', '--force', video],
-          { detached: false, forceKillAfter: '10 seconds' },
-        ),
-      );
+      const filming = yield* spawner.spawn(recorder(udid, video));
       yield* pause(1500);
       const result = yield* drive;
-      yield* recorder.kill({ killSignal: 'SIGINT', forceKillAfter: '10 seconds' });
-      yield* recorder.exitCode;
+      yield* filming.kill({ killSignal: 'SIGINT', forceKillAfter: '10 seconds' });
+      yield* filming.exitCode;
       return result;
     }),
   );
@@ -336,11 +328,7 @@ const sticky = Command.make(
         const fs = yield* FileSystem.FileSystem;
         yield* fs.makeDirectory(flags.out, { recursive: true });
         if (Option.isSome(flags.app))
-          yield* succeed(
-            'xcrun',
-            ['simctl', 'install', flags.udid, flags.app.value],
-            Duration.minutes(2),
-          );
+          yield* simctlStill('install', [flags.udid, flags.app.value], Duration.minutes(2));
         const layout: Layout = {
           scale: flags.scale,
           top: flags.top,
@@ -358,8 +346,4 @@ const sticky = Command.make(
     ),
 );
 
-const Host = Layer.provideMerge(MuteLive, BunServices.layer);
-
-Command.run(sticky, { version: '1.0.0' }).pipe(Effect.provide(Host), (program) =>
-  BunRuntime.runMain(program),
-);
+script(Command.run(sticky, { version: '1.0.0' }));

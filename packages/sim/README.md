@@ -43,6 +43,7 @@ verify-heartseed skill drives through them.
 | `src/errors.ts`, `src/result.ts` | The tagged errors and the JSON results                                  |
 | `src/mute.ts`                    | `@manna/sim/mute`: the mute, and the one door to `simctl`'s starts      |
 | `sim-mute/`                      | The tool that keeps the Simulator off the speakers, and its ear check   |
+| `src/script.ts`                  | A script's edge: the live mute, and a refusal in one line               |
 | `src/tools.ts`                   | Running a tool to its end, and the readiness wait                       |
 | `src/index.ts`                   | `launch`: an app's script in one call                                   |
 
@@ -59,11 +60,22 @@ shutdown and gives the peak the app played into it (`detail.mute`), and a
 its mute. A person or a brief never wraps a command, and no flag or variable
 turns it off.
 
-A script of an app reaches a simulator through the same door: `muting(simulator,
-work)` around work on one already booted, or `hold(simulator)`, which answers
-the `Quiet` device `simctl` takes, over `MuteLive`. The gate's `sim-quiet` leg
-fails on a `simctl` start, an `agent-device` call or a `run:ios` in any file
-that goes round it.
+A script of an app reaches a simulator through the same door, `src/mute.ts`,
+the one module here that runs `simctl`, `agent-device` or `argent`:
+`muting(simulator, work)` around work on one already booted, or
+`hold(simulator)`, which answers the `Quiet` device `simctl` takes.
+`agentDevice` and `argent` refuse until a hold has answered, and
+`simctlStill` runs the verbs that start nothing. `script` (`src/script.ts`)
+runs such a script over the live mute and tells a refusal in one line. The
+gate's `sim-quiet` leg fails on every other call of these programs, an
+`xcodebuild test` or a `run:ios`, whatever the file imports; what it cannot
+see is in `docs/lessons/simulator-heard-unmuted.md`.
+
+**Not covered:** a simulator booted by hand, and an app launched by hand,
+with no tool of this repository (`simctl` typed in a terminal, Xcode, the
+Simulator app). It plays through the Mac's speakers unless a hold is up. Hold
+one first with one command, from the repository's root; it lasts until that
+simulator is shut down: `packages/sim/sim-mute/sim-mute hold <simulator>`.
 
 ## Journeys in order
 

@@ -29,13 +29,16 @@ export const removed = (names: ReadonlyArray<string>): Vars =>
   Object.fromEntries(names.map((name) => [name, undefined]));
 
 /** Where a tool runs: its working folder, and variables over the caller's environment. */
-interface Launch {
+export interface Launch {
   readonly cwd?: string;
   readonly env?: Vars;
 }
 
+/** The driver every step on a platform runs through. */
+export const DRIVER = { ios: 'agent-device', web: 'agent-browser' } as const;
+
 /** The drivers, which keep their state under HOME: only they run in a drive's child environment. */
-const DRIVERS: ReadonlySet<string> = new Set(['agent-device', 'agent-browser']);
+const DRIVERS: ReadonlySet<string> = new Set(Object.values(DRIVER));
 
 /**
  * The environment the drivers run in for the running step (`drive.ts`

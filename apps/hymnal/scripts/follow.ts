@@ -26,8 +26,6 @@
  * with the verdict to `<out>/follow-<n>.json`, prints the verdict as one
  * JSON line, and exits 0 only when it holds.
  */
-import * as BunRuntime from '@effect/platform-bun/BunRuntime';
-import * as BunServices from '@effect/platform-bun/BunServices';
 import {
   Array as Arr,
   Clock,
@@ -35,14 +33,13 @@ import {
   Duration,
   Effect,
   FileSystem,
-  Layer,
   Option,
   Order,
   Path,
   Schema,
 } from 'effect';
 import { Command, Flag } from 'effect/cli';
-import { ChildProcess, ChildProcessSpawner } from 'effect/process';
+import { ChildProcessSpawner } from 'effect/process';
 
 import { type Timeline, timelineOf } from '../src/follow/timeline.ts';
 import { countInOf } from '../src/player/countin.ts';
@@ -50,8 +47,8 @@ import { Choice, cutOf, keptOf } from '../src/player/stanzas.ts';
 import { readTiming } from '../vite/timing.ts';
 import { readWords } from '../vite/words.ts';
 import { judge, type Sample, sampleOf, soundOff } from './follow/samples.ts';
-import { MuteLive, muting } from '@manna/sim/mute';
-import { succeed } from '@manna/sim/tools';
+import { agentDevice, muting, recorder } from '@manna/sim/mute';
+import { script } from '@manna/sim/script';
 
 const RectSchema = Schema.Struct({
   x: Schema.Finite,
@@ -138,8 +135,7 @@ const quoted = (value: string) => `"${value.replaceAll('"', '\\"')}"`;
  * lines by their order, so it needs every one.
  */
 const nodesNow = Effect.fn('Follow.nodesNow')(function* (session: string) {
-  const output = yield* succeed(
-    'agent-device',
+  const output = yield* agentDevice(
     ['snapshot', '--json', '--raw', '--observe-only', '--force-full', '--session', session],
     short,
   );
@@ -154,17 +150,11 @@ const recording = <A, E, R>(udid: string, video: string, drive: Effect.Effect<A,
   Effect.scoped(
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-      const recorder = yield* spawner.spawn(
-        ChildProcess.make(
-          'xcrun',
-          ['simctl', 'io', udid, 'recordVideo', '--codec', 'h264', '--force', video],
-          { detached: false, forceKillAfter: '10 seconds' },
-        ),
-      );
+      const filming = yield* spawner.spawn(recorder(udid, video));
       yield* Effect.sleep(Duration.millis(1500));
       const result = yield* drive;
-      yield* recorder.kill({ killSignal: 'SIGINT', forceKillAfter: '10 seconds' });
-      yield* recorder.exitCode;
+      yield* filming.kill({ killSignal: 'SIGINT', forceKillAfter: '10 seconds' });
+      yield* filming.exitCode;
       return result;
     }),
   );
@@ -230,8 +220,7 @@ const play = Effect.fn('Follow.play')(function* (
   every: number,
   limit: number,
 ) {
-  yield* succeed(
-    'agent-device',
+  yield* agentDevice(
     ['press', `label=${quoted(`Play hymn ${hymn}`)}`, '--session', session],
     short,
   );
@@ -322,9 +311,4 @@ const follow = Command.make(
     ),
 );
 
-const Host = Layer.provideMerge(MuteLive, BunServices.layer);
-
-if (import.meta.main)
-  Command.run(follow, { version: '1.0.0' }).pipe(Effect.provide(Host), (program) =>
-    BunRuntime.runMain(program),
-  );
+if (import.meta.main) script(Command.run(follow, { version: '1.0.0' }));

@@ -21,8 +21,8 @@
  * needle's and the picked circle's motion filmed against v2's times. The
  * microphone refused on the system's own prompt shows `Microphone is off for
  * Hymnal`, whose `Open Settings` opens Settings: the one check that leaves
- * the hymnal, held to Settings alone. The run plays a hymn, so it goes under
- * `tools/sim-mute`. The real microphone is not heard here: the feed stands
+ * the hymnal, held to Settings alone. The run plays a hymn, which the
+ * pilot holds off the Mac's speakers (`ios-mute.ts`). The real microphone is not heard here: the feed stands
  * for it. Each check prints one line.
  */
 

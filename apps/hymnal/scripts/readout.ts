@@ -19,19 +19,18 @@
  *
  * Run from `apps/hymnal` while a `sim boot` session drives `verify-hymnal`;
  * `--state` is that session's state folder, whose `home` agent-device runs
- * in. It reads, and `press` presses; it never plays a hymn by itself, so a
- * press of Play follows the silent rule like any other.
+ * in. Each holds the simulator muted first (`@manna/sim/mute`). It reads, and
+ * `press` presses; it never plays a hymn by itself, and a press of
+ * Play is not heard on the Mac.
  */
 import { loadavg } from 'node:os';
 
-import * as BunRuntime from '@effect/platform-bun/BunRuntime';
-import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Duration, Effect, Layer, Option, Schema } from 'effect';
+import { Console, Duration, Effect, Option, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 
-import { MuteLive, muting } from '@manna/sim/mute';
+import { agentDevice, argent, muting, simctlStill } from '@manna/sim/mute';
 import { nodesOf } from '@manna/sim/screen';
-import { succeed } from '@manna/sim/tools';
+import { script } from '@manna/sim/script';
 import { app } from './sim-app.ts';
 import { calm, type Ask, pressTarget, readout, SCREEN_WIDTH } from './readout/frames.ts';
 
@@ -39,7 +38,7 @@ const DRIVER_LIMIT = Duration.seconds(60);
 const UDID_LIMIT = Duration.seconds(30);
 
 const state = Flag.String('state').pipe(
-  Flag.withDescription("the drive's state folder (`sim --state`); agent-device runs in its home"),
+  Flag.withDescription("the drive's state folder (`sim --state`), whose home the driver runs in"),
 );
 const ids = Flag.String('id').pipe(Flag.atLeast(0), Flag.withDescription('a testID to read'));
 const labels = Flag.String('label').pipe(
@@ -48,7 +47,7 @@ const labels = Flag.String('label').pipe(
 );
 
 const device = (home: string, args: ReadonlyArray<string>) =>
-  succeed('agent-device', [...args, '--session', app.driverSession], DRIVER_LIMIT, {
+  agentDevice([...args, '--session', app.driverSession], DRIVER_LIMIT, {
     env: { HOME: `${home}/home` },
   });
 
@@ -64,10 +63,13 @@ const ask = (asked: { ids: ReadonlyArray<string>; labels: ReadonlyArray<string> 
 });
 
 const read = Command.make('read', { state, ids, labels }, (flags) =>
-  Effect.gen(function* () {
-    const nodes = yield* snapshot(flags.state);
-    yield* Console.log(encode(readout(nodes, ask(flags))));
-  }),
+  muting(
+    app.simulator,
+    Effect.gen(function* () {
+      const nodes = yield* snapshot(flags.state);
+      yield* Console.log(encode(readout(nodes, ask(flags))));
+    }),
+  ),
 );
 
 /** No shown node answers the press's target, or no simulator the name: nothing was done. */
@@ -144,39 +146,41 @@ const colours = Command.make(
     port: Flag.Int('port').pipe(Flag.withDescription("the app's dev server port (8270-8279)")),
   },
   (flags) =>
-    Effect.gen(function* () {
-      const listed = yield* decodeDevices(
-        yield* succeed('xcrun', ['simctl', 'list', 'devices', '-j'], UDID_LIMIT),
-      );
-      const found = Option.fromUndefinedOr(
-        Object.values(listed.devices)
-          .flat()
-          .find((device) => device.name === app.simulator),
-      );
-      if (Option.isNone(found)) return yield* NotFound.make({ target: app.simulator });
-      const id = found.value.udid;
-      const answer = yield* succeed(
-        'argent',
-        [
-          'run',
-          'debugger-evaluate',
-          '--port',
-          String(flags.port),
-          '--device_id',
-          id,
-          '--expression',
-          colourExpression(flags.ids),
-          '--json',
-        ],
-        DRIVER_LIMIT,
-        { env: { DO_NOT_TRACK: '1' } },
-      );
-      yield* Console.log(answer.trim());
-    }),
+    muting(
+      app.simulator,
+      Effect.gen(function* () {
+        const listed = yield* decodeDevices(
+          yield* simctlStill('list', ['devices', '-j'], UDID_LIMIT),
+        );
+        const found = Option.fromUndefinedOr(
+          Object.values(listed.devices)
+            .flat()
+            .find((device) => device.name === app.simulator),
+        );
+        if (Option.isNone(found)) return yield* NotFound.make({ target: app.simulator });
+        const id = found.value.udid;
+        const answer = yield* argent(
+          [
+            'run',
+            'debugger-evaluate',
+            '--port',
+            String(flags.port),
+            '--device_id',
+            id,
+            '--expression',
+            colourExpression(flags.ids),
+            '--json',
+          ],
+          DRIVER_LIMIT,
+          { env: { DO_NOT_TRACK: '1' } },
+        );
+        yield* Console.log(answer.trim());
+      }),
+    ),
 );
 
-const Host = Layer.provideMerge(MuteLive, BunServices.layer);
-
-Command.run(Command.make('readout').pipe(Command.withSubcommands([read, press, colours])), {
-  version: '1.0.0',
-}).pipe(Effect.provide(Host), (program) => BunRuntime.runMain(program));
+script(
+  Command.run(Command.make('readout').pipe(Command.withSubcommands([read, press, colours])), {
+    version: '1.0.0',
+  }),
+);

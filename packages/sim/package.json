@@ -12,6 +12,7 @@
     "./errors": "./src/errors.ts",
     "./mute": "./src/mute.ts",
     "./result": "./src/result.ts",
+    "./script": "./src/script.ts",
     "./screen": "./src/screen.ts",
     "./tools": "./src/tools.ts",
     "./journey": "./src/journey.ts",

@@ -28,9 +28,16 @@ The sound is muted by itself on both: every `sim` command, the pilot
 (`apps/hymnal/tools/ios-pilot.ts`) and the scripts below hold the simulator off
 the Mac's speakers before they start anything, for as long as it is booted, and
 fail as `MuteRefused` when they cannot. Wrap nothing by hand, and reach the
-simulator only through them, never by a `simctl boot` or `launch` of your own.
+simulator only through them.
 The first run on a Mac may bring macOS's one audio-recording question
 (`packages/sim/sim-mute/README.md`, which also has the owner's ear check).
+
+**Not covered:** a simulator booted by hand, and an app launched by hand, with
+no tool of this repository (`simctl`, `agent-device` or Argent typed in a
+terminal or called as an agent's tool, Xcode, the Simulator app). It plays
+through the Mac's speakers unless a hold is up. Hold one first with one
+command, from the repo root; it lasts until that simulator is shut down:
+`packages/sim/sim-mute/sim-mute hold <simulator>`.
 
 Never drive the owner's preview (ports 8191 and 8095) or the owner's
 iPhone, and never boot, erase or drive another unit's simulator.
@@ -242,7 +249,7 @@ What the drivers do that a step does not show:
 - **No screenshots.** The project flag in `.argent/flags.json` (`disable-auto-screenshot`) stops the screenshot argent takes after each action; read the accessibility tree it returns instead. Never call its `screenshot`, `screenshot-diff` or screen-recording tools on a hymn page.
 - **The tree holds hymn words.** `describe` and the component tree carry what the screen shows: match by hymn number, testID and accessibility handle, as `sim` does, and copy no text from them into evidence, logs or reports.
 - **Only the `verify-hymnal` simulator.** Take its udid from `list-devices` and pass it on every call. Never target an entry of kind `"device"` (the owner's iPhone is one over USB), and never boot, erase or drive another simulator.
-- **No sound.** `boot-device` boots muted unless asked; never pass `sound: true`, and never enable the `boot-sound` flag.
+- **No sound.** Never boot or launch with Argent (`boot-device`, `launch-app`): it holds no mute, and `sim boot` does. Never pass `sound: true`, and never enable the `boot-sound` flag.
 - **Read, never steer.** `debugger-evaluate` may read state for a measure; it never writes storage or calls the app's atoms to reach a state (Drive).
 - **Attach to One's dev server.** Pass `--port $PORT` (argent defaults to Metro's 8081) and the simulator's udid as `--device_id` to the `debugger-*` and profiler tools.
 - **No tap points on One.** `debugger-component-tree` names components but gives no tap points, and `onScreenOnly` filters nothing: argent reads the screen size through Metro's `__r`, which One's Rolldown bundle lacks. Tap by `sim` targets.
