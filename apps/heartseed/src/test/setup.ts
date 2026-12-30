@@ -20,14 +20,14 @@
 
 import { GlobalRegistrator } from '@happy-dom/global-registrator';
 import { plugin } from 'bun';
-import { afterEach, beforeEach } from 'bun:test';
+import { afterAll, afterEach, beforeEach } from 'bun:test';
 import { Clock } from 'effect';
 
 import { readChapters } from '../../vite/kjv';
 import { readLexicon } from '../../vite/lexicon';
 import { readLicence } from '../../vite/licence';
 import { readPassage } from '../../vite/passage';
-import { takeMissed } from './elapsed';
+import { claimWaits } from './elapsed';
 
 GlobalRegistrator.register({
   url: 'http://localhost/',
@@ -117,14 +117,22 @@ export const checkAsked = () => {
 /** Every case ends having asked Effect's default clock nothing. It runs after the zone's check, so a case that fails both still leaves the host in UTC. */
 afterEach(checkAsked);
 
-/** Throws when a wait of the running case ran out (`deadline`, past `PAUSE`), naming each limit: what it waited for never came, whether or not the case read its answer. */
-export const checkWaits = () => {
-  const limits = takeMissed();
-  if (limits.length === 0) return;
-  throw new Error(
-    `the case waited for what never came, out of time after ${limits.join(', ')} ms: assert what the wait is for, or wait for what the app does now`,
-  );
+const readWaits = claimWaits('src/test/setup.ts');
+
+/** Throws when a wait went wrong since the last check, naming each limit and the line that made it: one past `PAUSE` that ran out (what it waited for never came, whether or not its answer was read), or one still running with nothing awaiting it. */
+const checkWaits = () => {
+  const { missed, left } = readWaits();
+  const faults = [
+    missed.length > 0 &&
+      `waited for what never came, out of time after ${missed.join(', ')}: assert what the wait is for, or wait for what the app does now`,
+    left.length > 0 && `ended with a wait still running, ${left.join(', ')}: await it`,
+  ].filter((fault) => fault !== false);
+  if (faults.length === 0) return;
+  throw new Error(`the case ${faults.join('; and ')}`);
 };
 
 /** Every case ends with each of its waits met. */
 afterEach(checkWaits);
+
+/** So does each file's `afterAll`, which no case's end follows: bun fails the file, unnamed, and the message names the line. */
+afterAll(checkWaits);

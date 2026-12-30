@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, eslint/no-await-in-loop, effect/noTernary -- the field's screen rig: it mounts the root route in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work and the scripted recital run on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads nodes whose absent attributes are null and writes the device's records as JSON text. */
+/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, effect/noTernary -- the field's screen rig: it mounts the root route in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work and the scripted recital run on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads nodes whose absent attributes are null and writes the device's records as JSON text. */
 
 /**
  * The field as a reader and a screen reader meet it, for the field's screen
@@ -45,7 +45,7 @@ import { store } from '../store';
 import { theme } from '../theme';
 import { voiceSource } from '../voice/source';
 import { clockOf, START, toDue, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { AA, contrastOf } from './contrast';
 import { computed, KEPT_LOOKS, lookFaults, systemScheme } from './look';
 import { heldOn, homeFieldRule, type ModelPassage, type ModelPlantStage } from './field-model';
@@ -562,14 +562,8 @@ export const mount = async (
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const button = (label: string) =>
     [...host.querySelectorAll('[role="button"],[role="radio"]')].find(
       (node) => node.getAttribute('aria-label') === label,

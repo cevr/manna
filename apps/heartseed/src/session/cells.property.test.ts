@@ -38,7 +38,7 @@ import { sourceWords } from '../matcher/words';
 import { Haptics, type Recall } from '../sayit';
 import { MINUTES, type Minutes, type TextPiece } from '../session';
 import { clockOf } from '../test/clock';
-import { deadline } from '../test/elapsed';
+import { waitUntil } from '../test/elapsed';
 import { below, keyOf, pickOf, PREFIX, random } from '../test/garden-model';
 import {
   madeModel,
@@ -301,14 +301,7 @@ type Services = Layer.Success<ReturnType<typeof layerOf>>;
 const tick = () => new Promise((resolve) => setTimeout(resolve, 1));
 
 /** Whether `holds` comes true within `ms`, looked at each millisecond. */
-const until = async (holds: () => boolean, ms = 2000) => {
-  const late = deadline(ms);
-  while (!holds()) {
-    if (late()) return false;
-    await tick();
-  }
-  return true;
-};
+const until = (holds: () => boolean, ms = 2000) => waitUntil(holds, ms, tick);
 
 /** A round's draw: the ending, the moment, and the minutes chosen. */
 interface Aim {

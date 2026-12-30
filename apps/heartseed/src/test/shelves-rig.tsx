@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, eslint/no-await-in-loop, effect/noTernary -- the Add verses sheet's rig: it mounts the sheet in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work runs on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads the whole document, whose absent nodes and attributes are null. */
+/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, effect/noTernary -- the Add verses sheet's rig: it mounts the sheet in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work runs on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads the whole document, whose absent nodes and attributes are null. */
 
 /**
  * The Add verses sheet as a reader and a screen reader meet it, for the
@@ -43,7 +43,7 @@ import { store } from '../store';
 import type { Scheme } from '../theme';
 import { voiceSource } from '../voice/source';
 import { clockOf, START, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { scrolled } from './field-rig';
 import { shelvesModel } from './home-model';
 import { LISTS } from './handbook-model';
@@ -442,14 +442,8 @@ export const mountShelves = async (
     </RegistryProvider>
   );
   await act(async () => root.render(tree(null)));
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const activate = () => activateSheet(until);
   /** Gives the sheet `given` as its props in place of the stand-in's own (none: its own again). */
   const show = async (given: SheetProps | null) => {

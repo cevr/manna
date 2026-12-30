@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noAsyncFunction, effect/noNewPromise, effect/noGlobals, effect/noNullish, effect/noFixedWaitInTests, effect/noRuntimeTypeof, eslint/no-await-in-loop -- the case mounts the root route in happy-dom through React's promise-based `act`, under a registry whose subscriptions it holds (a proxy that binds the registry's own methods), and hands each turn over in `act` on the host's clock until the frame it waits on lands; the DOM answers an absent node or attribute as null or undefined. */
+/* oxlint-disable effect/noAsyncFunction, effect/noNewPromise, effect/noGlobals, effect/noNullish, effect/noFixedWaitInTests, effect/noRuntimeTypeof -- the case mounts the root route in happy-dom through React's promise-based `act`, under a registry whose subscriptions it holds (a proxy that binds the registry's own methods), and hands each turn over in `act` on the host's clock until the frame it waits on lands; the DOM answers an absent node or attribute as null or undefined. */
 
 /**
  * One view of Say it decides both whether `Your field` is offered and
@@ -26,7 +26,7 @@ import { Chime } from '../garden';
 import { Haptics, type Recall } from '../sayit';
 import { store } from '../store';
 import { clockOf, START } from '../test/clock';
-import { deadline } from '../test/elapsed';
+import { waitUntil } from '../test/elapsed';
 import { heldOn, recallOf } from '../test/field-model';
 import { record } from '../test/field-rig';
 import { device } from '../test/one';
@@ -110,14 +110,8 @@ describe('the way to the field', () => {
       );
     const headings = () =>
       [...host.querySelectorAll('[role="heading"]')].map((node) => node.textContent);
-    const until = async (holds: () => boolean, ms = 3000) => {
-      const late = deadline(ms);
-      while (!holds()) {
-        if (late()) return false;
-        await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-      }
-      return true;
-    };
+    const until = (holds: () => boolean, ms = 3000) =>
+      waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
     const click = (node: Element | undefined) =>
       node?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     expect(await until(() => button('Start') !== undefined)).toBe(true);

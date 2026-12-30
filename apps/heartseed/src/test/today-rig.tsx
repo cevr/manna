@@ -43,7 +43,7 @@ import { screenOf } from '../sayit/screen';
 import { theme } from '../theme';
 import { voiceSource } from '../voice/source';
 import { clockOf, START, toDue, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { AA, contrastOf } from './contrast';
 import { computed, systemScheme } from './look';
 import { END, endShown, watchRoot } from './root-rule';
@@ -464,16 +464,16 @@ export const mount = async (
     frame();
   };
   /** Waits until `holds`, at most `ms` on the monotonic deadline, holding each frame on the way to Today's rules. */
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    await settle();
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
-      await settle();
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(
+      holds,
+      ms,
+      async () => {
+        await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
+        await settle();
+      },
+      settle,
+    );
   const button = () =>
     all('[role="button"]').filter((node) =>
       ['Say it', 'Listening'].includes(node.getAttribute('aria-label') ?? ''),

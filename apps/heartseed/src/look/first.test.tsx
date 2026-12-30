@@ -29,7 +29,7 @@ import { Chime } from '../garden';
 import { Haptics } from '../sayit';
 import { store } from '../store';
 import { clockOf, START } from '../test/clock';
-import { deadline } from '../test/elapsed';
+import { waitUntil } from '../test/elapsed';
 import { lookFaults, setSystem, watchLook } from '../test/look';
 import { device } from '../test/one';
 import { introFaults, plantFaults } from '../test/plant-image-rule';
@@ -88,14 +88,8 @@ const mount = async (scheme: Scheme, held: boolean) => {
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const heading = () => host.querySelector('[role="heading"]')?.textContent ?? '';
   /** Home's Today card line, none before a plan. */
   const counts = () =>

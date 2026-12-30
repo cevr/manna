@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, eslint/no-await-in-loop, effect/noTernary -- the field bar's rig: it mounts the root route in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work runs on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads nodes whose absent attributes are null. */
+/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, effect/noTernary -- the field bar's rig: it mounts the root route in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work runs on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads nodes whose absent attributes are null. */
 
 /**
  * The field's bar and rows as a reader and a screen reader meet them, for
@@ -48,7 +48,7 @@ import { voiceSource } from '../voice/source';
 import type { FieldSeen, ListSeen } from './choose-model';
 import { faintIn, labelOf, plantFaults, text } from './chooser-rig';
 import { clockOf, START, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { homeFaults, scrolled } from './field-rig';
 import { KEPT_LOOKS, lookFaults } from './look';
 import { KEY } from './passages-model';
@@ -279,14 +279,8 @@ export const mountBar = async (
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const click = (node: Element) =>
     node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
   /** The `nth` control named `label` (from 0), if it shows. */

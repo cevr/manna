@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, eslint/no-await-in-loop, effect/noTernary -- the chooser's rig: it mounts the screen in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work runs on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads nodes whose absent attributes are null. */
+/* oxlint-disable effect/noGlobals, effect/noNullish, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, effect/noTernary -- the chooser's rig: it mounts the screen in happy-dom's document through React's promise-based `act`; the runtime's forked Effect work runs on the host's clock, so each turn is handed over in `act` until the frame a test waits on lands, at most 3 s; it reads nodes whose absent attributes are null. */
 
 /**
  * The chooser as a reader and a screen reader meet it, for the chooser's
@@ -35,7 +35,7 @@ import { store } from '../store';
 import { voiceSource } from '../voice/source';
 import { CAP, MOST, SHORT, type ChooserSeen } from './choose-model';
 import { clockOf, START, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { AA, contrastOf } from './contrast';
 import { scrolled } from './field-rig';
 import { KEPT_LOOKS, lookFaults } from './look';
@@ -281,14 +281,8 @@ export const mountChooser = async (time: Time = { now: START }) => {
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const click = (node: Element) =>
     node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
   /** The control named `label`, if one shows. */

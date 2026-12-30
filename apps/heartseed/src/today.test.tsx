@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNodeBuiltinImport, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests, eslint/no-await-in-loop -- the test mounts the route in happy-dom's document through React's promise-based `act`, hands each turn over until Today shows (at most 3 s), and reads the app's own source files from disk, synchronously, outside any Effect. */
+/* oxlint-disable effect/noGlobals, effect/noNodeBuiltinImport, effect/noAsyncFunction, effect/noNewPromise, effect/noFixedWaitInTests -- the test mounts the route in happy-dom's document through React's promise-based `act`, hands each turn over until Today shows (at most 3 s), and reads the app's own source files from disk, synchronously, outside any Effect. */
 
 /**
  * Today as its route renders it: the header, the reference and the KJV
@@ -22,7 +22,7 @@ import { createRoot } from 'react-dom/client';
 import Root from '../app/index';
 import { runtime } from './app';
 import { clockOf, START } from './test/clock';
-import { deadline } from './test/elapsed';
+import { waitUntil } from './test/elapsed';
 import { passageTextIn } from './test/passage-text';
 import { device } from './test/one';
 import { watchRoot } from './test/root-rule';
@@ -55,10 +55,8 @@ describe('Today', () => {
       (node) => node.getAttribute('aria-label') === 'Start' || node.textContent === 'Start',
     );
   /** Waits until `holds`, at most 3 s. */
-  const until = async (holds: () => boolean) => {
-    const late = deadline(3000);
-    while (!holds() && !late()) await act(() => new Promise((resolve) => setTimeout(resolve, 2)));
-  };
+  const until = (holds: () => boolean) =>
+    waitUntil(holds, 3000, () => act(() => new Promise((resolve) => setTimeout(resolve, 2))));
   const home = { headings: [''], begins: 0 };
 
   /** The launch: home once it shows `Start`, then `Start`, then Today once its heading shows. */
