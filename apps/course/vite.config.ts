@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { recordsCut } from '@manna/chart1844/records-cut';
 import { Effect, Schema } from 'effect';
 import { type Connect, defineConfig, type Plugin } from 'vite';
 import solid from 'vite-plugin-solid';
@@ -132,7 +133,7 @@ const course = (building: boolean): Plugin => ({
 
 export default defineConfig(({ command }) => ({
   base: '/',
-  plugins: [course(command === 'build'), solid()],
+  plugins: [course(command === 'build'), recordsCut(command === 'build'), solid()],
   server: { port: 5294 },
   preview: { allowedHosts: true },
   build: {

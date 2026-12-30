@@ -1,7 +1,7 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
 import { useAtomValue, useRegistry } from '@manna/atom-solid';
 import * as UrlAtom from '@manna/url-state/atom';
-import { type JSX, Match, Switch } from '@solidjs/web';
+import { type JSX, Match, Show, Switch } from '@solidjs/web';
 import { Option } from 'effect';
 import {
   createContext,
@@ -13,6 +13,7 @@ import {
   useContext,
 } from 'solid-js';
 
+import { ChartPage } from '../chart/chart.tsx';
 import { fileName } from '../content/names.ts';
 import type { Front } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
@@ -37,15 +38,33 @@ import {
   stepOf,
 } from './stand.ts';
 import { StudyPage, TURN_PASSAGE } from './study.tsx';
-import { pageOf, partOf, type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
+import {
+  CHART,
+  movedTo,
+  pageOf,
+  partOf,
+  type Route,
+  routeOf,
+  type Section,
+  to,
+  WORKSHOP,
+} from './url.ts';
 
 const NAME = 'Prophecy and History';
 
-const NAV: ReadonlyArray<{ readonly text: string; readonly at: Section }> = [
+/** The head's own entries: a section of the front page each, and the chart, which is a page. */
+const NAV: ReadonlyArray<{ readonly text: string; readonly at: Section | 'chart' }> = [
   { text: 'The path', at: 'path' },
+  { text: 'The chart', at: 'chart' },
   { text: 'Books', at: 'books' },
   { text: 'Index', at: 'index' },
 ];
+
+/** Puts an old address of the chart right before anything reads it, and leaves none of it to go Back to. */
+const putRight = () =>
+  Option.map(movedTo(window.location.href), (href) =>
+    window.history.replaceState(window.history.state, '', href),
+  );
 
 const isAt = <K extends Route['_tag']>(
   route: Route,
@@ -106,9 +125,11 @@ const standsOf = (passage: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
       }),
   );
 
-/** Everything `page` folds away, each by its place: see `Stand`. */
+/** Everything `page` folds away, each by its place: see `Stand`. What the chart opens, its address says. */
 const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
-  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')];
+  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')].filter(
+    (fold) => fold.closest('.chart1844') === null,
+  );
   const passages = [...page.querySelectorAll<HTMLElement>('.passage')];
   const inside = (box: Element | null, before: string): ReadonlyArray<FoldAt> =>
     all
@@ -162,6 +183,7 @@ const Titled = (props: {
 
 /** The reader's pages under one quiet head, the address choosing between them. */
 export const App = (props: { readonly front: Front }) => {
+  putRight();
   const registry = useRegistry();
   let main: HTMLElement | undefined;
   let onScreen = Option.none<string>();
@@ -280,24 +302,37 @@ export const App = (props: { readonly front: Front }) => {
         </Link>
         <nav aria-label="Site">
           <For each={NAV}>
-            {(each) => (
-              <a
-                href={to.front(each.at)}
-                onClick={(event) => {
-                  if (!isPlain(event) || !go(registry, to.front(each.at))) return;
-                  event.preventDefault();
-                  jump(each.at);
-                }}
-              >
-                {each.text}
-              </a>
-            )}
+            {({ text, at: part }) =>
+              part === 'chart' ? (
+                <Link href={to.chart()} current={route()._tag === 'Chart'}>
+                  {text}
+                </Link>
+              ) : (
+                <a
+                  href={to.front(part)}
+                  onClick={(event) => {
+                    if (!isPlain(event) || !go(registry, to.front(part))) return;
+                    event.preventDefault();
+                    jump(part);
+                  }}
+                >
+                  {text}
+                </a>
+              )
+            }
           </For>
         </nav>
-        <FaceChoice />
+        <Show when={at('Chart') === undefined}>
+          <FaceChoice />
+        </Show>
       </header>
       <Shown value={shown}>
-        <main id="main" tabindex="-1" ref={(element) => (main = element)}>
+        <main
+          id="main"
+          class={at('Chart') === undefined ? undefined : 'filled'}
+          tabindex="-1"
+          ref={(element) => (main = element)}
+        >
           <Switch
             fallback={
               <Titled page="" title="No such page">
@@ -314,6 +349,15 @@ export const App = (props: { readonly front: Front }) => {
               <Titled page={to.front()} title="">
                 <FrontPage front={props.front} />
               </Titled>
+            </Match>
+            <Match when={at('Chart')}>
+              <ChartPage>
+                {(chart) => (
+                  <Titled page={CHART} title="The chart">
+                    {chart}
+                  </Titled>
+                )}
+              </ChartPage>
             </Match>
             <Match when={at('Lesson')}>
               {(now) => (
@@ -376,11 +420,13 @@ export const App = (props: { readonly front: Front }) => {
           </Switch>
         </main>
       </Shown>
-      <footer class="foot">
-        <p>
-          <a href={WORKSHOP}>Workshop</a>
-        </p>
-      </footer>
+      <Show when={at('Chart') === undefined}>
+        <footer class="foot">
+          <p>
+            <a href={WORKSHOP}>Workshop</a>
+          </p>
+        </footer>
+      </Show>
     </>
   );
 };

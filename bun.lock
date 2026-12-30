@@ -67,6 +67,7 @@
       "dependencies": {
         "@effect/platform-bun": "catalog:",
         "@manna/atom-solid": "workspace:*",
+        "@manna/chart1844": "workspace:*",
         "@manna/ui": "workspace:*",
         "@manna/url-state": "workspace:*",
         "@solidjs/web": "catalog:",
