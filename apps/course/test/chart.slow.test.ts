@@ -21,6 +21,26 @@ const WORDS = 'Whole years from autumn 457 B.C.: 456 years and a part, then 1843
 /** The most the front page's scripts and sheets may weigh gzipped: 131,416 B before the chart stood in the site, and a twentieth more. */
 const FRONT_BUDGET = 137_986;
 
+/** What the chart's own page weighed before, its opening script and sheet gzipped: reaching the chart from the site may never cost more. */
+const STANDALONE = 190_791;
+
+/** The most the chart may add, gzipped, to the scripts and sheets the front page loaded: 87,447 B when this was set, and a twentieth more. */
+const ADDED_BUDGET = 91_819;
+
+/** The most the scripts and sheets of the chart may weigh gzipped for a reader who opens it first: 215,087 B when this was set, and a twentieth more. */
+const COLD_BUDGET = 225_841;
+
+/** A string each package that the site and the chart share holds once: twice in what a page loads, and the package is there twice. */
+const MARKERS = {
+  effect: '~effect/Cause/NoSuchElementError',
+  'effect-machine': 'effect-machine.actor.spawn`',
+  'solid-js': 'solid.component-binding',
+  '@solidjs/signals': '[REACTIVITY_HALTED]',
+  '@solidjs/web': 'annotation-xml',
+  '@manna/atom-solid': '@manna/atom-solid/unserved',
+  '@manna/url-state': '@manna/url-state/UrlState',
+};
+
 /** A box: its left edge, its top, its width and its height, in px. */
 type Box = readonly [left: number, top: number, width: number, height: number];
 
@@ -252,15 +272,59 @@ describe('what a page loads', () => {
     expect(lesson.filter((name) => own.includes(name) && !name.endsWith('.woff2'))).toEqual([]);
   });
 
-  test('the front page weighs no more than a twentieth over what it did', async () => {
-    const opening = (await asked('/')).filter((name) => /\.(?:js|css)$/.test(name));
-    expect(opening).not.toEqual([]);
+  /** What the scripts and sheets among `names` weigh gzipped, in bytes. */
+  const weightOf = async (names: ReadonlyArray<string>) => {
+    const built = names.filter((name) => /\.(?:js|css)$/.test(name));
+    expect(built).not.toEqual([]);
     const sizes = await Promise.all(
-      opening.map(async (name) => {
+      built.map(async (name) => {
         const answer = await fetch(urlOf(name));
         return Bun.gzipSync(await answer.arrayBuffer()).length;
       }),
     );
-    expect(sizes.reduce((all, size) => all + size, 0)).toBeLessThanOrEqual(FRONT_BUDGET);
+    return sizes.reduce((all, size) => all + size, 0);
+  };
+
+  test('the front page weighs no more than a twentieth over what it did', async () => {
+    expect(await weightOf(await asked('/'))).toBeLessThanOrEqual(FRONT_BUDGET);
+  });
+
+  test('the chart adds no more than a twentieth over what it did to what the front page loaded, and less than its own page weighed', async () => {
+    const [front, chart] = await Promise.all([asked('/'), asked(`/chart?${RECORD}`)]);
+    const added = await weightOf(chart.filter((name) => !front.includes(name)));
+    expect(added).toBeLessThanOrEqual(ADDED_BUDGET);
+    expect(added).toBeLessThan(STANDALONE);
+  });
+
+  test('the chart opened first weighs no more than a twentieth over what it did', async () => {
+    expect(await weightOf(await asked(`/chart?${RECORD}`))).toBeLessThanOrEqual(COLD_BUDGET);
+  });
+
+  test('each page asks for the view it draws and no other', async () => {
+    const views = await Promise.all(
+      ['/', LESSON, `/chart?${RECORD}`, `/?${RECORD}`].map(async (path) => {
+        const names = await asked(path);
+        return names.flatMap(
+          (name) => /^\/assets\/(front|reading|app)-.*\.js$/.exec(name)?.[1] ?? [],
+        );
+      }),
+    );
+    expect(views).toEqual([['front'], ['reading'], ['app'], ['app']]);
+  });
+
+  test('the chart and the site run on one copy of each package they share', async () => {
+    const names = (await asked(`/chart?${RECORD}`)).filter((name) => name.endsWith('.js'));
+    expect(names.toSorted()).toEqual([...new Set(names)].toSorted());
+    const code = await Promise.all(
+      names.map(async (name) => {
+        const answer = await fetch(urlOf(name));
+        return answer.text();
+      }),
+    );
+    const copies = Object.entries(MARKERS).map(([name, marker]) => [
+      name,
+      code.join('\n').split(marker).length - 1,
+    ]);
+    expect(copies).toEqual(Object.keys(MARKERS).map((name) => [name, 1]));
   });
 });

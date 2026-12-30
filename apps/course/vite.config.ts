@@ -131,14 +131,57 @@ const course = (building: boolean): Plugin => ({
   },
 });
 
+/** The views of the reader's site: the front page's, and those of every page that is read. */
+const VIEWS = [
+  { name: 'front', test: /\/course\/src\/reader\/(?:front|years)\.tsx$/ },
+  {
+    name: 'reading',
+    test: /\/course\/src\/reader\/(?:lesson|book|chapter|study|note|text|great-image)\.tsx$|\/course\/src\/reader\/(?:study-machine|marks)\.ts$/,
+  },
+];
+
+/** What the pages and the chart run on together, in one file and once: a second copy or a finer cut weighs more. */
+const SHARED = {
+  name: 'shared',
+  minShareCount: 2,
+  test: /\/node_modules\/|\/packages\/(?:atom-solid|url-state)\/|\/course\/src\/(?:content|parts)\//,
+};
+
+/** Asks for the view a page opens with beside its opening script, not after it: the front page's at `/`, none on the chart or at an old address of it. */
+const ahead = (files: Readonly<Record<string, ReadonlyArray<string>>>) =>
+  `{const{pathname:p,search:s}=location;for(const f of(${JSON.stringify(files)})[p==='/'?s?'':'front':/^\\/chart\\/?$/.test(p)?'':'reading']??[])document.head.append(Object.assign(document.createElement('link'),{rel:'modulepreload',href:'/'+f}))}`;
+
+const viewsAhead: Plugin = {
+  name: 'course-views-ahead',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle, path }) => {
+      if (path !== '/index.html') return [];
+      const names = VIEWS.map(({ name }) => name);
+      const files = Object.fromEntries(
+        Object.values(bundle ?? {}).flatMap((each) => {
+          if (each.type !== 'chunk' || !names.includes(each.name)) return [];
+          return [[each.name, [each.fileName, ...each.imports]]];
+        }),
+      );
+      return [{ tag: 'script', children: ahead(files), injectTo: 'head' }];
+    },
+  },
+};
+
 export default defineConfig(({ command }) => ({
   base: '/',
-  plugins: [course(command === 'build'), recordsCut(command === 'build'), solid()],
+  plugins: [course(command === 'build'), recordsCut(command === 'build'), solid(), viewsAhead],
   server: { port: 5294 },
   preview: { allowedHosts: true },
   build: {
     target: 'esnext',
     outDir: 'dist',
-    rolldownOptions: { input: ['index.html', 'workshop/index.html'] },
+    rolldownOptions: {
+      input: ['index.html', 'workshop/index.html'],
+      output: {
+        codeSplitting: { includeDependenciesRecursively: false, groups: [...VIEWS, SHARED] },
+      },
+    },
   },
 }));

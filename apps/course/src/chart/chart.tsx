@@ -1,35 +1,12 @@
-import { useAtomValue } from '@manna/atom-solid';
-import { type JSX, Show } from '@solidjs/web';
-import { Effect, Option } from 'effect';
-import * as AsyncResult from 'effect/reactivity/AsyncResult';
-import * as Atom from 'effect/reactivity/Atom';
+import type { JSX } from '@solidjs/web';
+import { Effect } from 'effect';
 
-/** The chart's view with its sheet and its records, which only a reader who opens the chart downloads: asked for when first read, and kept. */
-const view = Atom.keepAlive(
-  Atom.make(
-    Effect.tryPromise(() => import('@manna/chart1844/page')).pipe(Effect.map(({ App }) => App)),
-  ),
+import { Fetched, fetched } from './fetched.tsx';
+
+/** The chart's view with its sheet and its records, which only a reader who opens the chart downloads. */
+const view = fetched(Effect.tryPromise(() => import('@manna/chart1844/page')));
+
+/** The chart, within what `children` puts about it once it is here. */
+export const ChartPage = (props: { readonly children: (chart: JSX.Element) => JSX.Element }) => (
+  <Fetched code={view}>{({ App: Chart }) => props.children(<Chart />)}</Fetched>
 );
-
-/** The chart, within what `children` puts about it once it is here, with the wait and the failure told in its place. */
-export const ChartPage = (props: { readonly children: (chart: JSX.Element) => JSX.Element }) => {
-  const loaded = useAtomValue(() => view);
-  return (
-    <Show
-      when={Option.getOrUndefined(AsyncResult.value(loaded()))}
-      keyed
-      fallback={
-        <Show when={AsyncResult.isFailure(loaded())} fallback={<p role="status">Loading…</p>}>
-          <div role="alert" class="failed">
-            <p>The chart did not load. Check the connection, then try again.</p>
-            <button type="button" onClick={() => window.location.reload()}>
-              Try again
-            </button>
-          </div>
-        </Show>
-      }
-    >
-      {(Chart) => props.children(<Chart />)}
-    </Show>
-  );
-};

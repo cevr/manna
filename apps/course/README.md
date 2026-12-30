@@ -9,7 +9,9 @@ holds every view's address, and an effect-machine the life of each file a page f
   passages in it, which covers a passage and asks (`src/compile/asks.ts`: The Cross and Its Shadow and
   Daniel); a note. Each page but a study and the chart lists everything that links to it.
 - **The chart** (`/chart`, `src/chart/`): the 1844 chart of `@manna/chart1844` in the rest of the
-  screen under the head, its code and records loaded on that page alone. An old address of the chart,
+  screen under the head, its code and records loaded on that page alone. The front page's view and the
+  views of the pages that are read are files of the build apart too (`VIEWS` in `vite.config.ts`), so
+  no page loads a view it does not draw, and what they all run on is one file, `shared`. An old address of the chart,
   `/` with any of its keys, leads to `/chart` with the same keys (`movedTo` in `src/reader/url.ts`).
   Each of the two sheets is scoped to its own side of the element `.chart1844`.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
