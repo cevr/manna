@@ -237,6 +237,9 @@ async function gearCheck(k: Kit) {
   );
 }
 
+/** The picture of a line under the placements: one image to VoiceOver, its chords no buttons to a finger. */
+const pictured = (n: Node) => (n.label ?? '').startsWith('Example: ');
+
 /** The placement chosen in Settings over home shown on the sample line, light and dark; the sheet opened again before and after, chords off as found. */
 async function placementSample(k: Kit) {
   await k.close();
@@ -246,9 +249,7 @@ async function placementSample(k: Kit) {
   for (const choice of ['On the beat', 'Simpler', 'As the file plays', 'On the beat']) {
     await k.reach(choice);
     await k.row(choice);
-    shown.push(
-      (await k.all()).find((n) => (n.label ?? '').startsWith('Example: '))?.label ?? 'none',
-    );
+    shown.push((await k.all()).find(pictured)?.label ?? 'none');
     if (choice === 'Simpler')
       for (const scheme of ['light', 'dark'] as const) {
         await appearance(k.d.udid, scheme);
@@ -264,6 +265,16 @@ async function placementSample(k: Kit) {
       shown[3] === shown[0] &&
       !shown.includes('none'),
     shown.join(' | '),
+  );
+  const before = await k.all();
+  const chord = before.find((n) => n.type === 'Button' && inPicture(before, n.rect));
+  await k.tap(chord);
+  await Bun.sleep(1500);
+  const labels = (ns: Node[]) => ns.map((n) => n.label ?? '').join(' | ');
+  k.d.report(
+    "settings: a press on a chord of the sample line opens nothing, as it is the picture's",
+    chord !== undefined && labels(await k.all()) === labels(before),
+    `pressed ${chord?.label ?? 'none'} at ${chord?.rect ? centre(chord.rect).join(',') : 'none'}`,
   );
   await k.close();
   await k.settingsSheet();
@@ -609,12 +620,22 @@ const rowOf = (type: string, { y, height }: Rect) => {
   return { top: y - beside, bottom: y + height + beside };
 };
 
-/** What a finger presses on the shown sheet, by name: buttons, switches, links and radios, those of the screen under the sheet (told before its grabber) left out. */
+/** Whether `rect`'s middle lies in the placement's picture. */
+const inPicture = (ns: Node[], rect: Rect | undefined) => {
+  const picture = ns.find(pictured)?.rect;
+  const middle = (rect?.y ?? 0) + (rect?.height ?? 0) / 2;
+  return picture !== undefined && middle >= picture.y && middle <= picture.y + picture.height;
+};
+
+/** What a finger presses on the shown sheet, by name: buttons, switches, links and radios, those of the screen under the sheet (told before its grabber) and the chords of the placement's picture, which take no press, left out. */
 const pressables = (ns: Node[]) =>
   ns
     .slice(ns.findIndex((n) => n.label === 'Sheet Grabber') + 1)
     .flatMap(({ label, type = '', value = '', rect }) =>
-      label && rect && (['Button', 'Switch', 'Link'].includes(type) || [RADIO, OFF].includes(value))
+      label &&
+      rect &&
+      !inPicture(ns, rect) &&
+      (['Button', 'Switch', 'Link'].includes(type) || [RADIO, OFF].includes(value))
         ? [{ key: `${type} ${label}`, label, rect, ...rowOf(type, rect) }]
         : [],
     );
