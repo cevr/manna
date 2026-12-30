@@ -66,7 +66,7 @@ describe('the TypeScript files a shell file runs', () => {
   );
 
   it.effect(
-    "gate.sh's text runs the lint, the ledger's check, the env pass-through and the unit tests",
+    "gate.sh's text runs the lint, the ledger's check, the env pass-through, the embedded pioneer list's check and the unit tests",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -76,6 +76,7 @@ describe('the TypeScript files a shell file runs', () => {
           'packages/scripts/src/lint-gate.ts',
           'packages/scripts/src/lessons/check.ts',
           'packages/scripts/src/env-pass.ts',
+          'scripts/ergo-pioneers.ts',
           'packages/scripts/src/gate-tests.ts',
         ]);
       }).pipe(Effect.provide(BunServices.layer)),

@@ -1,5 +1,5 @@
 #!/bin/sh
-# `bun run gate`: did a change break something plain? Four legs, side by side:
+# `bun run gate`: did a change break something plain? Five legs, side by side:
 #
 # 1. The lint (`lint-gate.ts`): every deterministic rule. The native rules run
 #    over every file; the JS plugins' rules only over the files whose content
@@ -25,6 +25,10 @@
 #    Imports resolve as bun resolves them (relative, the nearest tsconfig's
 #    `paths`, a workspace package's `exports`); one a test loads that names
 #    nothing fails the leg, since the check cannot see what it reads.
+# 5. The pioneer list the Ergo port embeds (`scripts/ergo-pioneers.ts
+#    --check`): `ergo/pioneers/line.tsv` is what `books.json` and its reader
+#    give, read every run, since the script and the table lie in no workspace.
+#    When they differ, an index one binary builds reads as stale in the other.
 #
 # The typecheck and the format run in pre-commit (`lefthook.yml`), on what a
 # commit touches. Builds, browser checks, the slow tests, the full lint and
@@ -43,6 +47,8 @@ bun packages/scripts/src/lessons/check.ts &
 ledger_pid=$!
 bun packages/scripts/src/env-pass.ts &
 envpass_pid=$!
+bun scripts/ergo-pioneers.ts --check &
+pioneers_pid=$!
 bun packages/scripts/src/gate-tests.ts
 tests=$?
 wait "$lint_pid"
@@ -51,6 +57,8 @@ wait "$ledger_pid"
 ledger=$?
 wait "$envpass_pid"
 envpass=$?
+wait "$pioneers_pid"
+pioneers=$?
 
-echo "gate: lint exited $lint, ledger $ledger, env-pass $envpass, tests $tests, $(($(now) - started)) ms"
-[ "$lint" -eq 0 ] && [ "$ledger" -eq 0 ] && [ "$envpass" -eq 0 ] && [ "$tests" -eq 0 ]
+echo "gate: lint exited $lint, ledger $ledger, env-pass $envpass, pioneers $pioneers, tests $tests, $(($(now) - started)) ms"
+[ "$lint" -eq 0 ] && [ "$ledger" -eq 0 ] && [ "$envpass" -eq 0 ] && [ "$pioneers" -eq 0 ] && [ "$tests" -eq 0 ]
