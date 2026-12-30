@@ -113,6 +113,40 @@ describe('the committed pioneer list', () => {
       }),
   );
 
+  it.effect(
+    "keeps Jones's Consecrated Way by its lifetime year and Lessons on Faith by the owner's ruling on it alone",
+    () =>
+      Effect.sync(() => {
+        expect(ruled('CWCP')).toEqual([
+          "kept: a year an outside source states, in the author's lifetime",
+        ]);
+        expect(ruled('LOF_ATJ')).toEqual([
+          'kept: articles of the line, gathered later (owner, 2026-12-30)',
+        ]);
+        const books = pioneerLine().books;
+        expect(
+          books
+            .filter((book) => book.rule.startsWith('articles of the line, gathered later'))
+            .map((book) => book.code),
+        ).toEqual(['LOF_ATJ']);
+        expect(
+          books.filter((book) => book.citations === 'printed').map((book) => book.code),
+        ).toEqual(['LOF_ATJ']);
+        const shown = (code: string) =>
+          books.filter((book) => book.code === code).map((book) => shownYear(book, ''));
+        expect(shown('CWCP')).toEqual([Option.some('1905')]);
+        expect(shown('LOF_ATJ')).toEqual([Option.some('1889–1900')]);
+        const lessons = [
+          para(4, 'LOF_ATJ 4', 'Ellen White’s Support'),
+          para(5, 'LOF_ATJ 6.1', 'the compiler quotes her'),
+          para(6, 'LOF_ATJ 7.1', 'The just shall live by faith.'),
+        ].map((each) => ({ ...each, code: each.ref }));
+        expect(read('LOF_ATJ', lessons)).toEqual([
+          { kept: [6], left: { 4: 'apparatus', 5: 'apparatus' } },
+        ]);
+      }),
+  );
+
   it.effect("dates a kept undated book by its text only within its author's life", () =>
     Effect.sync(() => {
       const died = pioneerLine().lineAuthorsDied;

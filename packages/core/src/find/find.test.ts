@@ -219,6 +219,55 @@ describe('manna find', () => {
       }),
   );
 
+  it.effect(
+    'reads the citations a book only prints when its row says so, and changes no other book',
+    () =>
+      Effect.sync(() => {
+        const { egw, list } = fixture(3);
+        egw.run("INSERT INTO books VALUES (7, 'Uriah Smith', 'B7', 'Book 7')");
+        const insert = egw.prepare('INSERT INTO paragraphs VALUES (7, ?, ?, ?, ?, ?)');
+        [
+          'The just shall live by faith. Rom. 1:17. By faith, Heb. 11:5, 6, and Rom. 1:17 again.',
+          'No verse is named here.',
+          'The whole of Ps. 23 is his.',
+        ].forEach((text, at) => insert.run(`p${at}`, `B7 ${at}.1`, at, at, text));
+        const row: PioneerBook = {
+          id: 7,
+          code: 'B7',
+          title: 'Book 7',
+          author: 'Uriah Smith',
+          kind: 'book',
+          ruling: 'kept',
+          rule: 'lifetime edition',
+          yearFrom: 'fixture',
+          yearBasis: 'none',
+        };
+        const indexed = (last: PioneerBook) => {
+          const db = new Database(':memory:');
+          buildPioneer(egw, db, [...list, last]);
+          const cited = db
+            .query<{ readonly book: number; readonly ref: string; readonly verse: number }, []>(
+              'SELECT p.book, p.ref, r.verse FROM refs r JOIN paras p ON p.id = r.para ORDER BY 1, 2, 3',
+            )
+            .all();
+          return {
+            own: cited.filter((each) => each.book === 7).map((each) => [each.ref, each.verse]),
+            others: cited.filter((each) => each.book !== 7),
+          };
+        };
+        const linked = indexed(row);
+        const printed = indexed({ ...row, citations: 'printed' });
+        expect(linked.own).toEqual([]);
+        expect(printed.own).toEqual([
+          ['B7 0.1', verseKey(45, 1, 17)],
+          ['B7 0.1', verseKey(58, 11, 5)],
+          ['B7 0.1', verseKey(58, 11, 6)],
+        ]);
+        expect(linked.others.length).toBeGreaterThan(0);
+        expect(printed.others).toEqual(linked.others);
+      }),
+  );
+
   it.effect('builds once, then does no work; a changed source makes the index stale', () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;

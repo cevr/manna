@@ -1,5 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
+import { noBible } from '../bible/quoted.js';
+import { readCitations } from '../local-book/citations.js';
 import {
   apparatusSpans,
   type BookParagraph,
@@ -99,11 +101,34 @@ const paragraphsOfBook = (source: Database) => {
   return (book: number) => query.all(book);
 };
 
+/** Each verse one corpus book's paragraphs cite in print, once a paragraph, read from their text:
+ *  the citations of a book whose corpus copy links none (`citations: 'printed'`). */
+const printedRefs = (source: Database) => {
+  const query = source.prepare<
+    { readonly id: number; readonly order: number; readonly text: string },
+    [number]
+  >(
+    `SELECT rowid AS id, puborder AS "order", coalesce(content_text, '') AS text
+     FROM paragraphs WHERE book_id = ? ORDER BY puborder`,
+  );
+  return (bookId: number): readonly RefRow[] =>
+    query.all(bookId).flatMap(({ id, order, text }) => {
+      const cited = readCitations(text, Option.none(), [], noBible).citations.flatMap(
+        ({ book, verses }) => verses.map((verse) => ({ id, bookId, order, book, ...verse })),
+      );
+      return [
+        ...new Map(
+          cited.map((ref) => [verseKey(ref.book, ref.chapter, ref.verse), ref] as const),
+        ).values(),
+      ];
+    });
+};
+
 /** Copies every paragraph that cites a verse and that the pioneer line keeps (`readBook`: its
  *  book ruled kept, the paragraph not dated after its author's death, not a page another kept
  *  book holds, not in a later printing's apparatus, later notes cut) out of an
  *  egw-paragraphs.db into `target`: its text under a stemmed word index, its book and ref, and
- *  the verses it cites. Every corpus book's ruling and counts go into `books`, kept or not. */
+ *  the verses it cites, by the corpus's links or, where its row says so, as its text prints them. Every corpus book's ruling and counts go into `books`, kept or not. */
 export const buildPioneer = (
   source: Database,
   target: Database,
@@ -118,7 +143,10 @@ export const buildPioneer = (
   const keptIds = books
     .filter((book) => rowOf.get(book.id)?.ruling === 'kept')
     .map((book) => book.id);
-  const refs = source
+  const printed = new Set(
+    list.filter((book) => book.citations === 'printed').map((book) => book.id),
+  );
+  const linked = source
     .query<RefRow, []>(
       `SELECT p.rowid AS id, p.book_id AS bookId, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
        FROM paragraph_bible_refs r
@@ -126,6 +154,10 @@ export const buildPioneer = (
        WHERE r.bible_verse IS NOT NULL`,
     )
     .all();
+  const refs = [
+    ...linked.filter((ref) => !printed.has(ref.bookId)),
+    ...[...printed].flatMap(printedRefs(source)),
+  ];
   const kept = new Set(keptIds);
   const onLine = refs.filter((ref) => kept.has(ref.bookId));
   const citing = new Map<number, Set<number>>();

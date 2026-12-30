@@ -1,10 +1,10 @@
 # The pioneer line
 
-`books.json` lists every book of the paragraph corpus (`egw-paragraphs.db`, 1486 books, and one book added locally) and rules each one in or out of the owner's pioneer line. The line, in the owner's words: "Ellen White, U. Smith, Haskell, J. N. Andrews, James White, J. H. Waggoner, Loughborough, Bates, A. T. Jones, E. J. Waggoner, Prescott, William Miller, Samuel Snow and the other Millerite writers; every lifetime edition". Out: later compilations, and anything made after the author's death. His later answers add Cottrell, Cornell, Bourdeau, Butler, Stephenson, Annie R. Smith, Rebekah Smith and Magan as line authors; the Advent Review, the Review and Herald volumes, the General Conference Bulletins and Fundamental Principles 1872 as papers of the line (q227); Fundamental Principles 1889, Historical Sketches of the Foreign Missions (1886) and the 1901 Conference record EGWARGC as pioneer-era items (q228); the 1889 Bible Readings for the Home Circle (BRHC89) as a pioneer-era item, "In, by my ruling" (q267, 2026-12-23). Twentieth-century writers about the pioneers stay out ("Froom and anything later").
+`books.json` lists every book of the paragraph corpus (`egw-paragraphs.db`, 1486 books, and one book added locally) and rules each one in or out of the owner's pioneer line. The line, in the owner's words: "Ellen White, U. Smith, Haskell, J. N. Andrews, James White, J. H. Waggoner, Loughborough, Bates, A. T. Jones, E. J. Waggoner, Prescott, William Miller, Samuel Snow and the other Millerite writers; every lifetime edition". Out: later compilations, and anything made after the author's death. His later answers add Cottrell, Cornell, Bourdeau, Butler, Stephenson, Annie R. Smith, Rebekah Smith and Magan as line authors; the Advent Review, the Review and Herald volumes, the General Conference Bulletins and Fundamental Principles 1872 as papers of the line (q227); Fundamental Principles 1889, Historical Sketches of the Foreign Missions (1886) and the 1901 Conference record EGWARGC as pioneer-era items (q228); the 1889 Bible Readings for the Home Circle (BRHC89) as a pioneer-era item, "In, by my ruling" (q267, 2026-12-23); and Lessons on Faith (LOF_ATJ), articles by A. T. Jones and E. J. Waggoner gathered after their deaths, "yeah those should be searchable" (2026-12-30). Twentieth-century writers about the pioneers stay out ("Froom and anything later").
 
 It lives in `@manna/core` (`@manna/core/pioneer-line`) because both the ties eval (`packages/scripts/src/ties-eval`) and the `manna` find and ties commands read it. The eval refuses to build its index when a corpus book has no row, or a row names a book the corpus lacks, a `local` row aside (`listCoverage`): that run is the check against the real corpus. The gate's test checks the same function on a fixture.
 
-Counts: 782 kept, 540 out, 165 doubtful-out.
+Counts: 784 kept, 539 out, 164 doubtful-out.
 
 ## A row
 
@@ -20,6 +20,7 @@ Counts: 782 kept, 540 out, 165 doubtful-out.
 - `until`: for a book of dated items (periodicals, letters and manuscripts, papers), the last day an item may carry: the author's death, 16 July 1915 for Ellen White. `readBook` drops a paragraph dated later; a ref that names only a year is compared by its year.
 - `overlap`: pages another kept book holds. Historical Sketches of the Foreign Missions (HSFM) prints Ellen White's sections on pages 119–249 and 280–294; the corpus also holds them as her book HS, so `readBook` counts those pages under HS only.
 - `apparatus`: a later printing's added matter, set apart (a foreword, prologue, biographical sketch, appendix, notes set apart at the end, an index, a study-guide notice). Each range names its first and last paragraph by the corpus `ref_code` and what it is; `apparatusSpans` places it in corpus order (`puborder`), and the eval's index holds none of its paragraphs. The eval refuses to build when a range's ref code is not in the book. Any kept row may carry ranges: a later printing's publisher's preface whose words do not tie it to the lifetime edition, an editor's or CD-ROM editor's note standing as its own paragraph, a later imprint. A later note with no ref code can carry no citation and is never indexed.
+- `citations`: `printed` for a book whose corpus copy prints its verse citations as plain text with no link (Lessons on Faith). The index then reads them from its text with the reader local books are read by (`readCitations`), and reads no link rows for it; every other book is read by its links.
 - `local`: `true` for a book that is in a corpus only where someone added it (`manna egw add`), as BRHC89 is. A corpus without it still builds; every other book the corpus lacks stops the build.
 
 ## How the list is read
@@ -48,10 +49,11 @@ Added matter is ruled by where it stands (Amendment 5). A lifetime work whose la
 | doubtful-out | a revised edition: the reviser and its year not shown                         | 2     |
 | doubtful-out | authorship not shown in the front matter                                      | 1     |
 | doubtful-out | its front matter judges it printed after the author's death                   | 1     |
-| doubtful-out | lifetime first publication not shown                                          | 147   |
+| doubtful-out | lifetime first publication not shown                                          | 146   |
 | kept         | a Millerite paper, its issues dated                                           | 12    |
-| kept         | a year an outside source states, in the author's lifetime                     | 1     |
+| kept         | a year an outside source states, in the author's lifetime                     | 2     |
 | kept         | a year its own text states, in the author's lifetime; printing year not shown | 15    |
+| kept         | articles of the line, gathered later (owner, 2026-12-30)                      | 1     |
 | kept         | first publication stated in its text, in the author's lifetime                | 5     |
 | kept         | her letters and manuscripts, each dated                                       | 25    |
 | kept         | her periodical articles, each dated                                           | 78    |
@@ -67,7 +69,7 @@ Added matter is ruled by where it stands (Amendment 5). A lifetime work whose la
 | kept         | the author's own preface; no year shown                                       | 4     |
 | out          | a CD-ROM editor's summary, not a writing of the line                          | 1     |
 | out          | a compilation in the author's lifetime (front matter states it)               | 30    |
-| out          | a compilation made after the author's death                                   | 144   |
+| out          | a compilation made after the author's death                                   | 143   |
 | out          | a compilation, undated (a string of credited quotations)                      | 11    |
 | out          | a compilation: another hand frames her words in its text                      | 1     |
 | out          | a devotional re-arrangement made after her death                              | 15    |
@@ -94,6 +96,8 @@ Added matter is ruled by where it stands (Amendment 5). A lifetime work whose la
 - "a reprint of a book the list keeps": the book's body is another kept book's text (LELJB is AJB), so its citations count once.
 - "lifetime first publication not shown": no year in the front matter, the corpus or the text; the EGW Writings API's book record, which carries a publication year, could not be read here (its client credentials were refused).
 - "pioneer-era item (owner, q228)" and "pioneer-era item (owner, q267)": kept by the owner's ruling on the named book alone, not by a rule of the line. q267 (2026-12-23) is the 1889 Bible Readings for the Home Circle, by many contributors, edited by J. O. Corliss and published by the Review and Herald; it lets in no other compilation or collection.
+- "articles of the line, gathered later (owner, 2026-12-30)": kept by the owner's ruling on Lessons on Faith alone; it is a compilation made after the authors' deaths, and lets in no other. Its compiler's opening is set apart. Its articles also stand in the periodical volumes the list keeps, so a citation in one counts in both.
+- "a year an outside source states, in the author's lifetime": no year in the front matter, and a named outside source or a later editor's note gives one in the author's life (The Consecrated Way, 1905, from the book's EGW Writings details page; the corpus's Review prints chapters II to VIII in 1900 and 1901).
 - "a compilation in the author's lifetime (front matter states it)": the front matter says the book was gathered from other writings (Christian Education, Counsels to Teachers, Gospel Workers, Selections from the Testimonies); out until the owner rules on lifetime compilations.
 - "a compilation: another hand frames her words in its text": the front matter does not say so, but the text does: her letters and talks quoted and joined, with another hand's bracketed note and narration in the third person (PH116 12.4 "[She again connected with the work in 1911.]", 30.1 "“As the work advances,” she said June 6, 1914"); out by Amendment 5.
 - Ellen White's periodicals and letters and manuscripts are dated per item: a periodical item by the dateline in its ref code (`RH July 16, 1915, par. 3`), a letter or manuscript by its year (`Lt 12, 1915, par. 1`). Items after 16 July 1915 are dropped (the Review's 1939 and 1956–59 reprints, the Bible Training School to 1917). Paragraphs with no date in their ref code are each volume's own header paragraphs and stay; none of them cites a verse.

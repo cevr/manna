@@ -64,6 +64,9 @@ export const PioneerBook = Schema.Struct({
     }),
   ),
   apparatus: Schema.optionalKey(Schema.Array(LaterApparatus)),
+  /** The corpus's copy prints its verse citations as plain text, with no link to read them from, so
+   *  the index reads them from the text. */
+  citations: Schema.optionalKey(Schema.Literal('printed')),
   /** The book is in a corpus only where someone added it (`manna egw add`), so a corpus may lack it. */
   local: Schema.optionalKey(Schema.Literal(true)),
 });
