@@ -6,7 +6,7 @@
 
 Hold a new ask against this page: which outcome does it move, and which guard could it break? `NORTH_STAR.md` rules how the film lab is built; this page says what success is for the whole.
 
-**Reading the tables.** "Today" was measured on 30 December 2026 at `6696a0fd1`, unless it says _recorded_ (an earlier run's number, with its date) or _to measure_ (no number yet). `[C1]` is a command at the foot. **Good** is the owner's: _his to give_ is a threshold he has not set, and "inferred" is a reading of his words that he has not confirmed. **Guard** must not get worse.
+**Reading the tables.** "Today" was measured on 30 December 2026 at `6696a0fd1`, unless it says _recorded_ (an earlier run's number, with its date) or _to measure_ (no number yet). Every "Today" not marked so is printed by the command cited beside it; a share or a remainder is worked from the numbers it prints. `[C1]` is a command at the foot. **Good** is the owner's: _his to give_ is a threshold he has not set, and "inferred" is a reading of his words that he has not confirmed. **Guard** must not get worse.
 
 ## The project
 
@@ -67,7 +67,7 @@ No command judges doctrine: the frame rules of `skills/bible/SKILL.md` need a re
 
 | Outcome                                                        | Measure                               | Today                                                       | Good                                                                                              | Guard                                                                                                    |
 | -------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Someone with no understanding of prophecy can go the whole way | [C13] lessons begun, of 191 planned   | 1 (lesson 33, waiting for his read)                         | 191; inferred from "from zero understanding of prophecy to kind of a full understanding" (27 Dec) | 1                                                                                                        |
+| Someone with no understanding of prophecy can go the whole way | [C13] lessons begun, of 191 planned   | 1 (lesson 33)                                               | 191; inferred from "from zero understanding of prophecy to kind of a full understanding" (27 Dec) | 1                                                                                                        |
 | Each source book can be studied by questions                   | `bun run --cwd apps/course questions` | 354 of 354 chapters of the six new guides, 14,175 questions | About 13,078 questions: the rate he chose on 27 Dec                                               | "the questions keep their laws", same command                                                            |
 | The 1844 reckoning is told in words he stands behind           | [C9]                                  | 35 of 47 texts approved                                     | _His to give_                                                                                     | 35; the chart's first script under 190,193 bytes (181,408 _recorded 24 Dec_, `apps/chart1844/README.md`) |
 
@@ -104,25 +104,25 @@ No command judges doctrine: the frame rules of `skills/bible/SKILL.md` need a re
 
 ## Commands
 
-Run from the repository root. The corpus in `~/.bible` is only read. When a number here is measured again, change it with its date and commit.
+Run from the repository root. The corpus is only read. When a number here is measured again, change it with its date and commit.
 
 ```bash
-# C1 the corpus, by collection
-sqlite3 -readonly ~/.bible/egw-paragraphs.db "select section, count(*), sum(paragraph_count) from books group by 1"
-# C2 the pioneer line, with reasons
-sqlite3 -readonly ~/.bible/find-pioneer.db "select verdict, reason, count(*) from books group by 1, 2 order by 1, 3 desc"
-# C3 a paper's paragraphs by year (ARSH the Review, PTUK the British Present Truth, RH Ellen White's Review articles)
-sqlite3 -readonly ~/.bible/egw-paragraphs.db "select refcode_short from paragraphs join books using (book_id) where book_code='ARSH'" | perl -ne '$n{$1}++ if /,\s+(1[789]\d\d)\b/; END { print "$_ $n{$_}\n" for sort keys %n }'
+# C1 the corpus, by collection and whole
+sqlite3 -readonly ~/.bible/egw-paragraphs.db "select section, count(*), sum(paragraph_count) from books group by 1 union all select 'whole', count(*), sum(paragraph_count) from books"
+# C2 the pioneer line: its totals, then its reasons
+sqlite3 -readonly ~/.bible/find-pioneer.db "select verdict, count(*) from books group by 1; select verdict, reason, count(*) from books group by 1, 2 order by 1, 3 desc"
+# C3 paragraphs by year: ARSH the Review, PTUK the British Present Truth
+for p in ARSH PTUK; do echo $p; sqlite3 -readonly ~/.bible/egw-paragraphs.db "select refcode_short from paragraphs join books using (book_id) where book_code='$p'" | perl -ne '$n{$1}++ if /,\s+(1[789]\d\d)\b/; END { print "$_ $n{$_}\n" for sort keys %n }'; done
 # C4 the public sites
 for u in egw.cvr.im/health firsttheblade.com films.cvr.im; do curl -s -o /dev/null -w "%{http_code} $u\n" "https://$u"; done
 # C5 indexed paragraphs from outside the line, then all indexed paragraphs
 sqlite3 -readonly ~/.bible/find-pioneer.db "select sum(b.verdict<>'kept'), count(*) from paras p join books b on b.id=p.book"
-# C6 quotations checked, and problems (teachings; change the folder for sabbath-school, studies, messages)
-git ls-files -z packages/cli/outputs/teachings | grep -z '\.md$' | xargs -0 manna check --json | jq -sc '[([.[].files[].checked]|add), ([.[].files[].problems|length]|add)]'
-# C7 kept books with no linked citation
-sqlite3 -readonly ~/.bible/find-pioneer.db "select count(*) from books where verdict='kept' and refs=0"
+# C6 by folder: quotations checked, failed; files, with a failure, with none the check can read
+(cd packages/cli/outputs; for d in teachings sabbath-school studies messages; do echo $d; git ls-files -z $d | grep -z '\.md$' | xargs -0 manna check --json | jq -sc '[.[].files[]] | [(map(.checked) | add), (map(.problems | length) | add), length, (map(select(.problems != [])) | length), (map(select(.checked == 0)) | length)]'; done)
+# C7 kept books with no linked citation, their paragraphs, and the two largest
+sqlite3 -readonly ~/.bible/egw-paragraphs.db "attach '$HOME/.bible/find-pioneer.db' as find; create temp view unlinked as select e.book_title title, e.paragraph_count n from find.books f join main.books e on e.book_id=f.id where f.verdict='kept' and f.refs=0; select count(*), sum(n) from unlinked; select * from unlinked order by n desc limit 2"
 # C8 books that failed to sync
-sqlite3 -readonly ~/.bible/egw-paragraphs.db "select book_code from sync_status where status='failed'"
+sqlite3 -readonly ~/.bible/egw-paragraphs.db "select count(*), group_concat(book_code, ' ') from sync_status where status='failed'"
 # C9 the tour's texts, and those not approved
 bun -e 'import { documentOf } from "./apps/chart1844/src/data/stops/approval.ts"; console.log(documentOf().split("\n")[2])'
 # C10 paragraphs with a vector
@@ -131,8 +131,8 @@ od -An -tu4 -j8 -N4 ~/.bible/vectors.bvi
 bun -e 'import { HELD, LAW, LOST } from "./packages/hymnal/src/underlay-fixture.ts"; console.log(HELD.length, LAW.length, LOST.length)'
 # C12 Heartseed's parts by state
 perl -ne 'next unless /^\|\s*[A-Z]\d+[a-z]*\s*\|/; @c = split /(?<!\\)\|/; next unless @c >= 7; $n{$1}++ if $c[6] =~ /^\s*(\w+)/; END { print "$_ $n{$_}\n" for sort keys %n }' apps/heartseed/one3-ledger.md
-# C13 lessons begun
-ls -d apps/course/content/lessons/[0-9]* | wc -l
-# C14 films listed on First the Blade
-grep -c "youtubeId: '" apps/firsttheblade/src/content.ts
+# C13 lessons begun, by number, and lessons planned
+ls apps/course/content/lessons; grep -oE 'course of [0-9]+ lessons' apps/course/content/course.md
+# C14 films listed on First the Blade, and its series
+bun -e 'import { SERIES } from "./apps/firsttheblade/src/content.ts"; console.log(SERIES.flatMap((s) => s.episodes).length, SERIES.length)'
 ```

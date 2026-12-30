@@ -96,6 +96,8 @@
         "$TURBO_ROOT$/packages/hymnal/src/underlay-fixture.ts",
         "$TURBO_ROOT$/apps/firsttheblade/src/content.ts",
         "$TURBO_ROOT$/apps/course/content/lessons/**",
+        "$TURBO_ROOT$/apps/course/content/course.md",
+        "$TURBO_ROOT$/NORTH_STAR.md",
         "$TURBO_ROOT$/packages/cli/outputs/teachings/**",
         "!src/tools/**/*.test.*",
         "!src/lab/**/*.test.*"
