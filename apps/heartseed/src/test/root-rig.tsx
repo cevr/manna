@@ -37,7 +37,7 @@ import { TAUGHT } from '../promises';
 import { Haptics, type Recall } from '../sayit';
 import { VoiceSource, VoiceUnavailable } from '../voice';
 import { clockOf, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { keyOf } from './garden-model';
 import { KEPT_LOOKS, lookFaults } from './look';
 import { END, rootFaults } from './root-rule';
@@ -220,14 +220,8 @@ export const launchRoot = async (
     ),
   );
   frame();
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const controls = () => [...host.querySelectorAll(CONTROLS)];
   const named = (label: string, nth = 0) =>
     controls().filter((node) => nameOf(node) === label)[nth];

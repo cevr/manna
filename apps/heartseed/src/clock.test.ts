@@ -6,8 +6,8 @@ import { constVoid } from 'effect/Function';
 import * as TestClock from 'effect/testing/TestClock';
 
 import { clockOf, START, type Time } from './test/clock';
-import { deadline, PAUSE } from './test/elapsed';
-import { checkAsked, checkWaits, hostAsked } from './test/setup';
+import { deadline } from './test/elapsed';
+import { checkAsked, hostAsked } from './test/setup';
 import { below, random } from './test/garden-model';
 import { hostOffset, hostZone, offsetIn, restore, travel, ZONES } from './test/zone';
 
@@ -256,15 +256,40 @@ describe('the elapsed boundary', () => {
     await new Promise((resolve) => setTimeout(resolve, 3));
     expect([none(), long()]).toEqual([true, false]);
   });
+});
 
-  it('fails a case whose wait past a pause ran out, once, whether or not its answer was read, and never one for a pause or a wait still in time', async () => {
-    const waits = { pause: deadline(PAUSE), missed: deadline(PAUSE + 1), met: deadline(60_000) };
-    // oxlint-disable-next-line effect/noGlobals -- a real timer is the independent oracle for this elapsed-host-time boundary.
-    await new Promise((resolve) => setTimeout(resolve, PAUSE + 5));
-    expect([waits.pause(), waits.met()]).toEqual([true, false]);
-    expect(checkWaits).not.toThrow();
-    expect([waits.missed(), waits.missed()]).toEqual([true, true]);
-    expect(checkWaits).toThrow('out of time after 51 ms:');
-    expect(checkWaits).not.toThrow();
+/** Each case bun failed in `src/test/waits.planted.ts`, with its error, then its count of passes. The run starts as this file loads, beside the cases above, so its real waits cost the file little. */
+const planted = (async () => {
+  // oxlint-disable-next-line effect/noGlobals -- the check is read as bun reports it, so the planted cases run in a bun of their own.
+  const run = Bun.spawn(
+    ['bun', 'test', '--preload', './src/test/setup.ts', './src/test/waits.planted.ts'],
+    { cwd: `${import.meta.dir}/..`, stdout: 'ignore', stderr: 'pipe' },
+  );
+  const lines = (await new Response(run.stderr).text()).split('\n');
+  const faults = lines.flatMap((line, at) => {
+    const name = /^\(fail\) (.*) \[[\d.]+ms\]$/.exec(line)?.[1] ?? '';
+    if (name === '') return [];
+    const error = lines.slice(0, at).findLast((each) => each.startsWith('error: '));
+    return [`${name} | ${error?.slice('error: '.length).replaceAll(/:\d+\)/g, ')')}`];
+  });
+  return { faults, passes: lines.find((line) => / pass$/.test(line))?.trim() };
+})();
+
+describe('the wait check', () => {
+  const at = '(src/test/waits.planted.ts)';
+  const never = (...limits: number[]) =>
+    `waited for what never came, out of time after ${limits.map((ms) => `${ms} ms ${at}`).join(', ')}: assert what the wait is for, or wait for what the app does now`;
+
+  it('fails a case whose wait past a pause ran out, once, whether or not its answer was read, and never one for a pause or a wait still in time; one whose case would read the waits itself, one left without await and one in afterAll fail where they were made; the case after a wait that ran or was left beside another act or wait still draws, and the known misses pass', async () => {
+    expect(await planted).toEqual({
+      faults: [
+        `ran out, its answer read or not, the waits read by the case itself | the case ${never(51, 52, 53)}`,
+        `left without await | the case ended with a wait still running, 51 ms ${at}: await it`,
+        `left without await beside another act, code after it | the case ended with a wait still running, 1000 ms ${at}: await it`,
+        `left without await while another wait is met | the case ended with a wait still running, 1000 ms ${at}: await it`,
+        `(unnamed) | the case ${never(51)}`,
+      ],
+      passes: '6 pass',
+    });
   });
 });

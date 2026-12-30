@@ -2166,8 +2166,10 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   answers it, and every rig merges it into the app's layer
   (`Layer.provideMerge`), so the runtime's own reads take it too. A rig
   given no `time` runs at `START`. How long an `until` loop waits is
-  measured apart, by `deadline(ms)` (`src/test/elapsed.ts`) on the host's
-  monotonic clock, so a stalled wait still ends.
+  measured apart, by `waitUntil` and its `deadline(ms)`
+  (`src/test/elapsed.ts`) on the host's monotonic clock, so a stalled wait
+  still ends, and the preload's wait check (under `test:rest`) fails the
+  case it belongs to.
   The rigs of Today's run (`src/test/today-rig.tsx`, `stage-rig.tsx`,
   `session-rig.tsx`, `first-rig.tsx`, `phrase-rig.tsx`, `run-rig.tsx` and
   `wake-rig.tsx`) render `<Root />` as every other rig does, so a read
@@ -3459,6 +3461,24 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     calendar time (a `Clock.currentTimeMillis`, a `DateTime.now` or a log
     line's stamp run by a runtime given no clock), naming the host's clock
     and the count, and counts from zero again for the next case.
+    The wait check, `checkWaits` there, fails a case, or a file's
+    `afterAll`, in which a `deadline` or `waitUntil` past 50 ms ran out,
+    its answer read or not, and a case that ends with a `waitUntil` still
+    running because nothing awaited it, naming each limit and the line that
+    made it. The preload alone reads the waits (`claimWaits` throws for a
+    second reader), so no case can clear them. Waits that
+    overlap share one turn, as React's `act`s must not overlap, and a wait
+    left running has its open turn closed before its case is failed, so the
+    next case draws as usual. The check does not see:
+    - a part run without the preload;
+    - a limit of 50 ms or less (`PAUSE`), alone or in a loop: that is a
+      pause, meant to run out, and sound walks here pause for over 50 ms in
+      all in one case;
+    - a wait made with neither: a fixed `setTimeout`, or a loop that counts
+      its turns. A test or rig that reads a clock of its own for it is
+      refused by `test:clock-reads`.
+      A bare `deadline` nobody awaits is charged to the case it runs out in,
+      by the line that made it, so a wait is written with `waitUntil`.
   - `test:clock`: `src/clock.test.ts`, under the preload. The tests' clock
     as a model: 200 runs of 30 generated commands (set to an instant or an
     edge, advance, travel among the zones, relaunch, a real wait, a sleep
@@ -3467,8 +3487,12 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     preload's count of default-clock asks over generated reads, a clock
     made before the count began and a layer given the clock but not merged
     with it, and none under the test's clock, a `TestClock` or a logger on
-    the test's clock; and `deadline`, which expires on elapsed time while
-    the instant stands still and never because it jumps.
+    the test's clock; `deadline`, which expires on elapsed time while
+    the instant stands still and never because it jumps; and the wait
+    check, over `src/test/waits.planted.ts`, run in a bun of its own: one
+    planted case for each wait gone wrong, failed by its own name and line,
+    the case after it still drawing,
+    and the known misses (pauses in a loop, turns counted), which pass.
   - `test:list`: `src/list.property.test.ts`, `listStartOf`,
     `listLineOf` and `listCaptionOf` over the home model's generated
     devices and over the real lists the field shows (`Open` exactly when

@@ -45,7 +45,7 @@ import { Chime } from '../garden';
 import { Haptics } from '../sayit';
 import { VoiceSource, VoiceUnavailable } from '../voice';
 import { clockOf } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { END, homeLines, watchRoot } from './root-rule';
 
 /** The four radios' names, in the order the group shows them. */
@@ -393,14 +393,8 @@ export const launch = async (
   );
   frame();
   /** Waits until `holds`, at most `ms` on the monotonic deadline. */
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const tap = async (label: string) => {
     const node = buttonNamed(label);
     expect([label, node !== undefined]).toEqual([label, true]);

@@ -46,7 +46,7 @@ import { Haptics } from '../sayit';
 import type { TextPiece } from '../session';
 import { VoiceSource, VoiceUnavailable } from '../voice';
 import { clockOf } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { PREFIX } from './garden-model';
 import { END, watchRoot } from './root-rule';
 
@@ -355,14 +355,8 @@ export const launch = async (
   );
   frame();
   /** Waits until `holds`, at most `ms` on the monotonic deadline. */
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const named = (label: string, role = 'button') =>
     [...host.querySelectorAll(`[role="${role}"]`)].find((node) => nameOf(node) === label);
   /** Taps the control named `label`; false when none shows. */

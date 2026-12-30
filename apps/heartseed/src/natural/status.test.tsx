@@ -32,7 +32,7 @@ import { CHAIN } from '../dictation/attempt';
 import { Chime } from '../garden';
 import { Haptics, type Recall } from '../sayit';
 import { AA, contrastOf } from '../test/contrast';
-import { deadline } from '../test/elapsed';
+import { waitUntil } from '../test/elapsed';
 import { keyOf } from '../test/garden-model';
 import { systemScheme } from '../test/look';
 import { modalOf, openSettings, sheetFaults } from '../test/settings-rig';
@@ -193,14 +193,8 @@ const mount = async (disk: Map<string, string>, fake?: Fake) => {
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 2000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 2000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 5)));
   const gear = () =>
     [...host.querySelectorAll('[role="button"]')].some(

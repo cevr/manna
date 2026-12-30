@@ -93,7 +93,7 @@ import { store } from '../store';
 import { theme } from '../theme';
 import { recite, scriptedSource } from '../dictation/script';
 import { clockOf, START, type Time } from './clock';
-import { deadline } from './elapsed';
+import { waitUntil } from './elapsed';
 import { computed, paintOf, systemScheme } from './look';
 import { gestureOf } from './gesture';
 import { device } from './one';
@@ -926,14 +926,8 @@ const mount = async (
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const node = (label: string) =>
     [...host.querySelectorAll('[role="button"],[role="radio"]')].find(
       (each) => each.getAttribute('aria-label') === label,
@@ -3150,14 +3144,8 @@ export const screenLaunch = async (
       </RegistryProvider>,
     ),
   );
-  const until = async (holds: () => boolean, ms = 3000) => {
-    const late = deadline(ms);
-    while (!holds()) {
-      if (late()) return false;
-      await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    }
-    return true;
-  };
+  const until = (holds: () => boolean, ms = 3000) =>
+    waitUntil(holds, ms, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   const click = async (label: string) => {
     const node = [...host.querySelectorAll('[role="button"]')].find(
       (each) => each.getAttribute('aria-label') === label,

@@ -32,7 +32,7 @@ import { clockOf, START } from '../test/clock';
 import { heldOn, homeFieldRule, recallOf } from '../test/field-model';
 import { readField, record } from '../test/field-rig';
 import { DAY } from '../test/garden-model';
-import { deadline } from '../test/elapsed';
+import { waitUntil } from '../test/elapsed';
 import { device } from '../test/one';
 import { fieldPassagesModel } from '../test/promise-model';
 
@@ -71,11 +71,8 @@ const fieldShown = async (promises: readonly string[] | undefined) => {
   );
   const labels = () =>
     [...host.querySelectorAll('[role="button"]')].map((node) => node.getAttribute('aria-label'));
-  const until = async (holds: () => boolean) => {
-    const late = deadline(3000);
-    while (!holds() && !late()) await act(() => new Promise((resolve) => setTimeout(resolve, 1)));
-    return holds();
-  };
+  const until = (holds: () => boolean) =>
+    waitUntil(holds, 3000, () => act(() => new Promise((resolve) => setTimeout(resolve, 1))));
   expect(await until(() => host.querySelector('[data-testid="row"]') !== null)).toBe(true);
   const read = readField(host);
   const rows = read.rows.map((row) => ({
