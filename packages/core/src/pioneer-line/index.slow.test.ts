@@ -147,6 +147,42 @@ describe('the committed pioneer list', () => {
       }),
   );
 
+  it.effect(
+    "keeps a book by an outside source's year only with that year quoted, its publisher quoted or said to be missing, and the year before its author's death",
+    () =>
+      Effect.sync(() => {
+        const rule = "a year an outside source states, in the author's lifetime";
+        for (const code of ['COML', 'WWSJ', 'LCA']) expect(ruled(code)).toEqual([`kept: ${rule}`]);
+        const { books, lineAuthorsDied } = pioneerLine();
+        const rows = books.filter((book) => book.rule === rule);
+        expect(
+          rows.filter((book) => book.ruling !== 'kept' || book.yearBasis !== 'external'),
+        ).toEqual([]);
+        expect(
+          rows
+            .filter(
+              ({ year, yearFrom }) =>
+                !yearFrom.includes(`"Pub-Year ${year}"`) ||
+                !/, read \d{4}-\d{2}-\d{2}\)/u.test(yearFrom) ||
+                /"Publisher [^"]+"/u.test(yearFrom) ===
+                  yearFrom.includes('the page names no publisher'),
+            )
+            .map((book) => book.code),
+        ).toEqual([]);
+        expect(
+          rows
+            .filter(
+              ({ author, year }) =>
+                !((year ?? Infinity) < Number(lineAuthorsDied[author]?.date.slice(0, 4))),
+            )
+            .map((book) => book.code),
+        ).toEqual([]);
+        for (const code of ['TFC', 'PNR', 'OGSO', 'LIWE', 'MWV1', 'MIRP', 'PH168', 'PH129']) {
+          expect(ruled(code)).toEqual(['doubtful-out: lifetime first publication not shown']);
+        }
+      }),
+  );
+
   it.effect("dates a kept undated book by its text only within its author's life", () =>
     Effect.sync(() => {
       const died = pioneerLine().lineAuthorsDied;
