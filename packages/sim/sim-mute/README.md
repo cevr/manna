@@ -24,7 +24,7 @@ sim-mute probe                        # the processes it would tap, then 3 s of 
 sim-mute meter [s]                    # every process's stream to the default output, read before any mute
 ```
 
-`hold` starts a holder, a process of its own that no signal to the run reaches, and returns only once its tap exists. The mute then lasts as long as the simulator is booted, since the app plays on between commands and after a run that was killed. The holder ends at `release`, or by itself 5 s after its simulator went down, or after an hour in which it was never booted. `release` while the simulator is still booted says so and keeps the mute.
+`hold` starts a holder, a process of its own that no signal to the run reaches, and returns only once its tap exists. The mute then lasts as long as the simulator is booted, since the app plays on between commands and after a run that was killed. The holder ends at `release`, or by itself 30 s after its simulator went down, or after an hour in which it was never booted. `release` waits until the simulator has stayed down for 3 s, since a driver's daemon can boot it again to finish what a stopped run asked; if it is still booted, `release` says so, keeps the mute and exits 3.
 
 Holds are safe together. There is one holder for each simulator, and a second `hold` of it joins the first. Holders of two simulators, and a `run` around either, each have a tap of their own: every tap mutes every simulator, so the last to end is the one that lets sound out again, and by then its simulator is down.
 

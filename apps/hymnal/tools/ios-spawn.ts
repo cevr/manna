@@ -52,6 +52,8 @@ const spawned = ([program = '', ...args]: ReadonlyArray<string>) =>
   });
 
 const door = muteDoor(async (argv) => ({ exitCode: await spawned(argv).exited }));
+/** What a command of a stopped run answers: nothing, so no step goes on or fails while the run ends. */
+const stopped = new Promise<never>(() => {});
 const watching = { end: false };
 /** From the first hold on, a signal that stops the run ends its simulator and then its mute, and a run that ends any other way asks for the mute's end, which a simulator still booted keeps. */
 const watchEnd = () => {
@@ -85,6 +87,7 @@ export const start = ([program, ...args]: Argv) => {
 
 /** Runs `argv` to its end and answers what it printed and its exit code. */
 export const tried = async (argv: Argv) => {
+  if (door.ending()) await stopped;
   const started = start(argv);
   const [stdout, stderr, exitCode] = await Promise.all([
     new Response(started.stdout).text(),
@@ -92,6 +95,7 @@ export const tried = async (argv: Argv) => {
     started.exited,
   ]);
   door.ended(argv, exitCode);
+  if (door.ending()) await stopped;
   return { stdout, stderr, exitCode };
 };
 

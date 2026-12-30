@@ -474,9 +474,10 @@ func until(_ seconds: Double, _ done: () -> Bool) -> Bool {
 }
 
 /// How long a holder waits for its simulator's first boot (a build may come first), and how long the
-/// simulator must have been gone before the holder ends by itself (it may be starting again).
+/// simulator must have been gone before the holder ends by itself (it may be starting again, or a
+/// driver's daemon may boot it to finish what a killed run asked).
 let bootWait = 3600.0
-let goneWait = 5.0
+let goneWait = 30.0
 
 /// The holder: a process of its own that keeps the mute from before its simulator boots until it is
 /// down, whatever became of the run that asked. It answers that run on descriptor 3.
@@ -564,13 +565,23 @@ func hold(_ named: String) {
   fail("the holder of \(hold.simulator) (pid \(hold.pid())) does not answer; end that process, then start again")
 }
 
-/// Ends the simulator's holder once the simulator is down. While it is booted its app may still play,
-/// so the mute stays and ends by itself when the simulator does.
+/// How long a simulator must stay down before its mute is released: a driver's daemon may boot it
+/// again to finish what a stopped run asked.
+let downFor = 3.0
+
+/// Ends the simulator's holder once the simulator stays down. While it is booted its app may still
+/// play, so the mute stays, ends by itself when the simulator does, and this exits with 3.
 func release(_ named: String) {
   let hold = Hold(named)
   guard !hold.isFree() else { return log("\(hold.simulator) is not held") }
-  guard until(3, { !isBooted(hold.simulator) }) else {
-    return log("\(hold.simulator) is still booted: its mute stays until it is shut down (pid \(hold.pid()))")
+  var lastBooted = Date()
+  let down = until(downFor * 2) {
+    if isBooted(hold.simulator) { lastBooted = Date() }
+    return Date().timeIntervalSince(lastBooted) > downFor
+  }
+  guard down else {
+    log("\(hold.simulator) is still booted: its mute stays until it is shut down (pid \(hold.pid()))")
+    exit(3)
   }
   let pid = hold.pid()
   if pid > 1, !hold.isFree() { kill(pid, SIGTERM) }

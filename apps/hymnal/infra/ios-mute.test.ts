@@ -11,11 +11,11 @@ const udid = '00000000-0000-4000-8000-000000000000';
 const boot = ['xcrun', 'simctl', 'boot', udid];
 
 /** A door over a stand-in for the host, and what it ran. */
-const doorWith = () => {
+const doorWith = (codes: number[] = []) => {
   const ran: string[] = [];
   const door = muteDoor(async (argv) => {
     ran.push(argv.join(' '));
-    return { exitCode: 0 };
+    return { exitCode: Number(argv[1] === 'release' && (codes.shift() ?? 0)) };
   });
   return { door, ran };
 };
@@ -54,5 +54,18 @@ describe("the pilot's simulator is reached only while it is held muted", () => {
         expect(ran).toEqual([`xcrun simctl shutdown ${udid}`, `sim-mute release ${udid}`]);
         expect(() => door.admit(boot)).toThrow(/was stopped/);
       }),
+  );
+
+  it.effect('a stopped run whose driver boots the simulator again shuts it down again', () =>
+    Effect.promise(async () => {
+      const { door, ran } = doorWith([3]);
+      const session = ['--session', 'ios-pilot', '--udid', udid];
+      door.ended(['sim-mute', 'hold', udid], 0);
+      door.admit(['sim-mute', 'hold', udid]);
+      door.admit(['agent-device', 'press', '10', '10', ...session]);
+      await door.end();
+      const again = [`xcrun simctl shutdown ${udid}`, `sim-mute release ${udid}`];
+      expect(ran).toEqual([`agent-device close ${session.join(' ')}`, ...again, ...again]);
+    }),
   );
 });
