@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 import type { OneProjectOptions } from 'one';
 
+import { app as v2 } from '../../vite/app';
 import { jsExtensionBrowserSources } from './js-extension';
 
 /** The workspace sources the app reads whose imports carry a `.js` extension (`js-extension.ts`). */
@@ -34,9 +35,17 @@ const projectReact = Object.fromEntries(
   ['react', 'react-dom', 'react-dom/client', 'react-dom/server.edge'].map((name) => [name, name]),
 );
 
-/** The app's home-screen name and its bundle id, and the arguments of the `one` process that builds it. */
+/** A file v2's manifest (`vite/app.ts`) names from `apps/hymnal`, named from this app's folder, where One reads it. */
+const above = (file: string) => file.replace(/^\.\//, '../');
+
+/** A face of the icon or the launch screen, its picture named from this app's folder. */
+const face = <A extends { readonly source: string }>(of: A) => ({
+  ...of,
+  source: above(of.source),
+});
+
+/** The app's bundle id, and the arguments of the `one` process that builds it. */
 export interface AppBuild {
-  readonly name: string;
   readonly bundleId: string;
   readonly argv: ReadonlyArray<string>;
 }
@@ -51,12 +60,13 @@ const isDevServer = (argv: ReadonlyArray<string>) => argv[2] === 'dev';
 
 /**
  * Every option One builds the app with, for what `one.config.ts` reads from
- * its process. Building them reads no variable and no generated file, so a
+ * its process. The name, the icon and the launch screen are v2's
+ * (`vite/app.ts`), so the two apps wear one face. Building them reads no variable and no generated file, so a
  * test reads the options whole; One takes their paths from the app's folder.
  * Only the dev server gets the browser's `.js` resolver: given to `one build`
  * it makes a random crash of One's more frequent, and that build needs none.
  */
-export const oneOptions = ({ name, bundleId, argv }: AppBuild): OneProjectOptions => ({
+export const oneOptions = ({ bundleId, argv }: AppBuild): OneProjectOptions => ({
   routesDirectory: 'routes',
   web: { defaultRenderMode: 'ssg' },
   config: { tsConfigPaths: true },
@@ -65,11 +75,28 @@ export const oneOptions = ({ name, bundleId, argv }: AppBuild): OneProjectOption
     native: replaced,
   },
   ...(isDevServer(argv) && { bun: { plugins: [jsExtensionBrowserSources(jsExtensionDirs)] } }),
-  app: { name, scheme: 'hymnal' },
+  app: {
+    name: v2.name,
+    scheme: 'hymnal',
+    icon: {
+      ...face(v2.icon),
+      dark: face(v2.icon.dark),
+      tinted: face(v2.icon.tinted),
+    },
+  },
   native: {
     reactNative: false,
     app: {
+      splash: { ...face(v2.splash), dark: face(v2.splash.dark) },
       ios: { bundleId, deploymentTarget: '17.0' },
+      android: {
+        applicationId: bundleId,
+        adaptiveIcon: {
+          ...v2.android.adaptiveIcon,
+          foreground: above(v2.android.adaptiveIcon.foreground),
+          monochrome: above(v2.android.adaptiveIcon.monochrome),
+        },
+      },
       audio: {
         background: true,
         microphone: 'Hymnal listens to your guitar to tune it. Nothing is recorded or kept.',

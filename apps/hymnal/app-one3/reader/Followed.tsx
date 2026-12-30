@@ -19,7 +19,7 @@ import { SeekMarker } from './SeekMarker';
  * A hymn's page in its scroll, followed as the player plays it
  * (`follow/follow.tsx`): the scroll stands still while a held seek holds
  * it, which draws its marker over the page (`SeekMarker`); a hand scroll
- * during play shows `Resume follow` over the bar's rise. Only the page
+ * during play shows `Resume follow` on the find bar's row. Only the page
  * `shown` offers a held seek (a pager's neighbours do not), and it tells
  * `onHeld` as its hold takes and ends, so a pager stands still under it.
  */
@@ -66,7 +66,7 @@ export function Followed({
         </FollowProvider>
       </Scroll>
       {holding && <SeekMarker seek={seek} foot={foot} />}
-      {follow.held && <ResumeFollow foot={foot} onPress={follow.resume} />}
+      {follow.held && <ResumeFollow onPress={follow.resume} />}
     </div>
   );
 }

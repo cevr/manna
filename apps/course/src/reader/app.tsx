@@ -18,7 +18,7 @@ import type { Front } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
 import { isPlain } from '../parts/link.tsx';
 import { BookPage } from './book.tsx';
-import { ChapterPage, TURN_CARD } from './chapter.tsx';
+import { ChapterPage } from './chapter.tsx';
 import { seatAgain, seatsOf } from './beside.ts';
 import { FaceChoice } from './face.tsx';
 import { FrontPage } from './front.tsx';
@@ -36,6 +36,7 @@ import {
   standOn,
   stepOf,
 } from './stand.ts';
+import { StudyPage, TURN_PASSAGE } from './study.tsx';
 import { pageOf, partOf, type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
 
 const NAME = 'Prophecy and History';
@@ -68,7 +69,7 @@ const arrive = (at: string) => {
   part.focus({ preventScroll: true });
 };
 
-/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line, an answer. */
+/** What a page folds away: a part of the path, a passage of a book, a note or verse beside its line, a passage of the study covered or uncovered. */
 interface FoldAt {
   readonly at: string;
   readonly isOpen: boolean;
@@ -90,19 +91,25 @@ const press = (fold: HTMLElement) => {
 
 const turnOf = (thing: HTMLElement | null) => Number(thing?.dataset['turn'] ?? 0);
 
-/** The answers a card of questions shows, one at a time: each by the card's place and then its own. */
-const answersOf = (card: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
-  Array.from({ length: Number(card.dataset['asks'] ?? 0) }, (_, asked) => ({
-    at: `q${String(n)}/${String(asked)}`,
-    isOpen: card.dataset['shown'] === String(asked),
-    turn: turnOf(card),
-    press: () => void card.dispatchEvent(new CustomEvent(TURN_CARD, { detail: asked })),
-  }));
+/** The ways a passage of the study may stand, covered or uncovered at each of its questions, one at a time: each by the passage's place and then its own. */
+const standsOf = (passage: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
+  Array.from({ length: Number(passage.dataset['asks'] ?? 0) }, (_, asked) => asked).flatMap(
+    (asked) =>
+      ['c', 'u'].map((how) => {
+        const now = `${how}${String(asked)}`;
+        return {
+          at: `q${String(n)}/${now}`,
+          isOpen: passage.dataset['now'] === now,
+          turn: turnOf(passage),
+          press: () => void passage.dispatchEvent(new CustomEvent(TURN_PASSAGE, { detail: now })),
+        };
+      }),
+  );
 
 /** Everything `page` folds away, each by its place: see `Stand`. */
 const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
   const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')];
-  const cards = [...page.querySelectorAll<HTMLElement>('.ask')];
+  const passages = [...page.querySelectorAll<HTMLElement>('.passage')];
   const inside = (box: Element | null, before: string): ReadonlyArray<FoldAt> =>
     all
       .filter((fold) => fold.closest('.opened') === box)
@@ -112,7 +119,7 @@ const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
         const here = { at, isOpen: isOpen(fold), turn: turnOf(own), press: () => press(fold) };
         return [here, ...(own === null ? [] : inside(own, `${at}/`))];
       });
-  return [...inside(null, ''), ...cards.flatMap(answersOf)].toSorted((a, b) => a.turn - b.turn);
+  return [...inside(null, ''), ...passages.flatMap(standsOf)].toSorted((a, b) => a.turn - b.turn);
 };
 
 /**
@@ -336,6 +343,20 @@ export const App = (props: { readonly front: Front }) => {
                   {(chapter) => (
                     <Titled page={to.chapter(chapter.book.id, chapter.n)} title={chapter.title}>
                       <ChapterPage chapter={chapter} />
+                    </Titled>
+                  )}
+                </File>
+              )}
+            </Match>
+            <Match when={at('Study')}>
+              {(now) => (
+                <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
+                  {(chapter) => (
+                    <Titled
+                      page={to.study(chapter.book.id, chapter.n)}
+                      title={`Study: ${chapter.title}`}
+                    >
+                      <StudyPage chapter={chapter} />
                     </Titled>
                   )}
                 </File>

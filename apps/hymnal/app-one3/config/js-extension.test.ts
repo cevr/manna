@@ -12,7 +12,6 @@ import { oneOptions } from './options';
 /** The options for the process One starts for `one <line>`: Bun's name, the binary's path, then the line. */
 const optionsOf = (line: string) =>
   oneOptions({
-    name: 'Hymnal',
     bundleId: 'im.cvr.hymnal.one3',
     argv: ['bun', '/$bunfs/root/one-darwin-arm64', ...line.split(' ').filter(Boolean)],
   });

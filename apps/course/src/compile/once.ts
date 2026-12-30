@@ -50,11 +50,11 @@ const joinedTo = (word: string) => {
   return new RegExp(`(?<![\\p{L}\\d])${own}(?:e?s)?${JOIN}`, 'giu');
 };
 
-/** Whether `sentence` says of `word` what its note says: half of either's telling words are the other's. */
-const retells = (sentence: string, word: string, means: string) =>
-  [...sentence.matchAll(joinedTo(word))].some(({ index, 0: joined }) => {
-    if (/["”][*]*(?: here)? means? $/.test(joined)) return true;
-    const [said = ''] = sentence.slice(index + joined.length).split(/[,;:.?!()]/);
+/** Whether `sentence` says of a word, which `joined` matches, what its note says: half of either's telling words are the other's. */
+const retells = (sentence: string, joined: RegExp, means: string) =>
+  [...sentence.matchAll(joined)].some(({ index, 0: opening }) => {
+    if (/["”][*]*(?: here)? means? $/.test(opening)) return true;
+    const [said = ''] = sentence.slice(index + opening.length).split(/[,;:.?!()]/);
     const [told, note] = [senseOf(said), senseOf(means)];
     const shared = [...told].filter((each) => note.has(each)).length;
     return shared > 0 && shared * 2 >= Math.min(told.size, note.size);
@@ -62,7 +62,9 @@ const retells = (sentence: string, word: string, means: string) =>
 
 /** Every sentence of a page that explains a word its margin explains, with the word. */
 export const retold = (lines: ReadonlyArray<Line>) => {
-  const notes = lines.flatMap(notesIn);
+  const notes = lines
+    .flatMap(notesIn)
+    .map(({ term, means }) => ({ term, means, words: term.split(', ').map(joinedTo) }));
   return lines
     .filter(({ text }) => !text.startsWith('> ') && !text.startsWith(WORDS))
     .flatMap((line) =>
@@ -70,9 +72,7 @@ export const retold = (lines: ReadonlyArray<Line>) => {
         .split(STOP)
         .flatMap((sentence) =>
           notes
-            .filter(({ term, means }) =>
-              term.split(', ').some((word) => retells(sentence, word, means)),
-            )
+            .filter(({ means, words }) => words.some((word) => retells(sentence, word, means)))
             .map(({ term }) => ({ line, term, sentence })),
         ),
     );

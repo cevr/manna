@@ -84,7 +84,9 @@ export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
       <Match when={props.lesson.text.length === 0}>
         <section>
           <h2>The plan of this lesson</h2>
-          <p class="fine">It is not written yet. This is what it will teach from.</p>
+          <p class="fine">
+            This lesson is not written yet. We will write it from these verses and books.
+          </p>
           <Piece block={props.lesson.plan} opens={props.lesson.opens} />
         </section>
       </Match>
@@ -108,7 +110,7 @@ export const LessonPage = (props: { readonly lesson: ReadLesson }) => (
         </For>
       </section>
     </Show>
-    <Ties title="Needs first" ties={props.lesson.needs} />
+    <Ties title="Learn first" ties={props.lesson.needs} />
     <Ties title="Linked from" ties={props.lesson.linkedFrom} />
     <nav class="step" aria-label="Lessons">
       <Step says="Before this" to={placeOf(props.lesson.before)} />

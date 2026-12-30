@@ -5,8 +5,9 @@ holds every view's address, and an effect-machine the life of each file a page f
 
 - **The reader's site** (`index.html`, `src/reader/`): the front page with the path of 191 lessons,
   the books and the index; a lesson, or its plan where it is not written; the nine old books, each
-  with its contents and every chapter of it, the first of The Cross and Its Shadow with questions
-  beside the lines that answer them; a note. Each lists everything that links to it.
+  with its contents and every chapter of it; the study of a chapter whose questions all have their
+  passages in it, which covers a passage and asks (`src/compile/asks.ts`: The Cross and Its Shadow and
+  Daniel); a note. Each page but a study lists everything that links to it.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
   follows the work, its ladder, lessons in all their forms, study guides, decisions, research and
   visuals. One link in the reader's foot leads there.
@@ -21,8 +22,8 @@ bun run test:slow  # typecheck, every unit test, the build, and the browser chec
 ```
 
 The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden`, `test:notes`, `test:books` and `test:reader`. The browser check keeps a picture of each reader's page, light and
-dark, in `node_modules/.cache/reader-shots/`.
+`test:garden`, `test:notes`, `test:copy`, `test:books` and `test:reader`. The browser check keeps a
+picture of each reader's page, light and dark, in `node_modules/.cache/reader-shots/`.
 
 ## The content
 
@@ -44,6 +45,7 @@ no longer reads fails the build and the tests with its name and line:
 | `sdp-questions/`                | Haskell's 642 questions on Daniel, the chapters' titles, the Outline Study and its diagram    |
 | `ssp-questions/questions.jsonl` | Haskell's 797 questions on Revelation, taken from the local corpus by `bun run ssp-questions` |
 | `cis-questions/`                | the 824 questions and 215 exercises written for The Cross and Its Shadow, with their key      |
+| `<book>-questions/`             | the questions of each new guide, a file a chapter, and `book.json`: see below                 |
 | `garden/`                       | what the reader's site alone has: notes, verses, chapters to read, the index                  |
 
 **An answer** is one entry of `decisions-answers.json`:
@@ -57,12 +59,14 @@ repeats both; the page takes only its "What changed" lines from there, and a rec
 another choice or other words than the answer is refused.
 
 **A written lesson** is `chapter.md`, `guide.md`, `key.md`, `outline-study.md`, `deck.md` and
-`sources.md`, each headed with its lesson and form, and the pictures they name. The compile refuses
-one with a file missing, a file that is none of these, a picture named and not there or there and
-not named, or a number the course has no lesson for. The slides are supplementary, so it also
-refuses a chapter, guide, key or outline study that refers to them. A `slide-*.png` is a painted
-verse slide; a diagram is an SVG. The deck may name the bare painting (`slide-1.jpg`), which is not
-kept here.
+`sources.md`, each headed with its lesson and form, and the pictures they name. Beside them
+`look-back.md` answers the chapter's Look back questions, each with the place it comes from. It is
+refused where a question has no answer, or where an answer explains a word the chapter's margin
+explains. The compile refuses one with a file missing, a file that is none of these, a picture named
+and not there or there and not named, or a number the course has no lesson for. The slides are
+supplementary, so it also refuses a chapter, guide, key or outline study that refers to them. A
+`slide-*.png` is a painted verse slide; a diagram is an SVG. The deck may name the bare painting
+(`slide-1.jpg`), which is not kept here.
 
 **The work so far** is `progress.json`. Each deliverable has a `state` (`not started`, `under way`,
 `in review`, `waiting for the owner` or `done`) and a `note`, which may be empty; `visuals.drawn`
@@ -73,6 +77,71 @@ a count its state denies is refused.
 The tests hold the totals (191 lessons, 11 parts, 163 visuals, 21 decisions, 15 research files, the
 questions of each chapter against the counts their sources give). When the course itself changes
 size, change the number there with it.
+
+## The copy
+
+Our own sentences follow "How we write" in section 2 of `course.md`. `src/compile/copy.ts` holds what
+a script can: it reads every file of `garden/`, every written lesson but its `sources.md`, the lines of
+the plan that stand on a page and every cell of its tables, the questions we wrote
+and their answers in every `<book>-questions/` folder, and the words in `index.html`, in the reader's own pages and in `src/compile/garden.ts`. The build is
+refused with the file, the line and the mark at a stock word, a signpost, a label that announces, a
+thing made to do what a person does, "not only X, but Y", a dash in the middle of a sentence, or a
+third paragraph running that opens with "So", "Yet" or "But". Words between quotation marks and verses
+set apart are not read. `REACH` in `copy.ts` lists all that the law reads; the study guides in
+`content/guides/` are not in it.
+
+## The questions of a guide
+
+A folder `content/<book>-questions/` with a `book.json` is a book that asks questions. The compile,
+"Study this chapter", the workshop's guides and the laws all take their books from there, so a new
+folder needs no change to the code. `src/content/questions.ts` is the shape of both files.
+
+- **`book.json`** says whose the questions are: `printed` by the author with no answers, or `written`
+  by us. A guide written chapter by chapter has a `scope`: its chapters under the classes of
+  `course.md` (`core`, `supporting`, `background`) and those that are `written` whole, which alone are
+  asked on the site.
+- **`NNN.jsonl`** holds one chapter, an item a line:
+
+```json
+{
+  "chapter": 3,
+  "n": 1,
+  "parts": [
+    {
+      "question": "Who foretold the great apostasy?",
+      "reply": "The apostle Paul foretold it.",
+      "refcode": "GC 49.1",
+      "answer": [
+        "The apostle Paul, in his second letter to the Thessalonians, foretold the great apostasy"
+      ]
+    }
+  ]
+}
+```
+
+`reply` is the answer in our words. `refcode` is the paragraph that answers, by its reference, with
+`; ` between two. `answer` is the words that answer, just as they stand there. `verses` are places of
+the Bible that the paragraph cites. An item has a second part only where that question cannot be read
+without the first. `content/gc-questions/003.jsonl` is a chapter whole.
+
+`bun run questions <book> [chapter]` holds a book to its laws in under a second and says where each
+chapter stands. A chapter named is held as if it were marked. The **Written law**
+(`src/compile/questions-law.ts`, in `test:guides` and in the build) refuses, with file and line:
+
+- a chapter marked written whose questions are more than a quarter off the number its class asks for:
+  one for every 75 words in core, 120 in supporting, 200 in background, and 100 in Smith. The rates
+  are read from `course.md`. The quarter is the bound its rule for questions sets
+  (`research/01-ssp-questions.md`, section 9);
+- an answer whose words are not in each paragraph it cites, or a paragraph of another chapter;
+- a question out of the chapter's order, asked twice, or with no `reply`;
+- a chapter whose class is not the plan's.
+
+A chapter declared and not marked is "to write", which is no fault. No law can tell that the words
+answer the question: read each beside its paragraph.
+
+A good question is short, is answered from its paragraph alone, and asks one fact. It keeps the
+Bible's words where the book quotes them, and does not give its answer away. Never add what the book
+does not say there, and never alter a quotation.
 
 ## Links, notes and chapters
 
@@ -146,10 +215,11 @@ same corpus gives the same bytes. `src/content/record.ts` is their schema:
 - Prefaces, introductions, appendices and indexes are not chapters, and are not here.
 - The build reads every record and refuses, by file and line, one that does not decode, a chapter
   missing or out of its place, a reference said twice or out of order, and a link to a verse that is
-  not here. The unit tests read the index and four chapters; `library.slow.test.ts` reads them all.
+  not here. The unit tests read the index and the chapters `src/compile/fixtures.ts` names; `library.slow.test.ts` reads them all.
 
-The reader marks his own answers. The marks are kept in his browser, one entry of `localStorage` a
-chapter (`src/reader/marks.ts`); a mark whose question is gone is dropped as it is read.
+The reader marks his own answers in a chapter's study. The marks are his tally, kept in his browser,
+one entry of `localStorage` a chapter (`src/reader/marks.ts`); a mark whose question is gone is
+dropped as it is read.
 
 Back, Forward and a reload bring the reader to where he stood, with the parts he opened open:
 `src/reader/stand.ts` keeps that for each history entry in the tab's `sessionStorage`, and is the one

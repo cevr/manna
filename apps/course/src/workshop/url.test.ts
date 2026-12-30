@@ -7,7 +7,13 @@ const home = {
     { n: 1, first: 1, last: 13 },
     { n: 2, first: 14, last: 30 },
   ],
-  sheets: [{ book: 'cis' as const, chapters: 50, documents: ['notes'] }],
+  sheets: [
+    {
+      book: 'cis' as const,
+      chapters: Array.from({ length: 50 }, (_, at) => at + 1),
+      documents: ['notes'],
+    },
+  ],
   research: ['01'],
   decisions: 21,
 };

@@ -135,7 +135,9 @@ const Written = (props: {
         }))}
       />
       <div class="extra">
-        <p class="note">Supplementary, for other occasions. The lesson is whole without it.</p>
+        <p class="note">
+          These are extra, for other occasions. You can teach the lesson without them.
+        </p>
         <Filters
           label="Supplementary"
           choices={[

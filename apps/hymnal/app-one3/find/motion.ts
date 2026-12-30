@@ -42,7 +42,7 @@ export const REDUCED_FADE = { duration: 150 } as const;
 
 /** The folded capsule's width: its two buttons side by side. */
 export const FOLDED = 2 * HASH;
-/** The space between the open capsule and `Cancel`. */
+/** The space between the open capsule and Cancel's disk. */
 export const CANCEL_GAP = 12;
 
 /** The arithmetic One's `Values` has over a value the renderer reads each frame. */
@@ -68,9 +68,20 @@ export const liftOf = <V>(of: Arithmetic<V>, keyboard: V, bottom: V): V =>
     of.greaterThan(keyboard, 0),
   );
 
-/** The open capsule's width in a row `width` wide beside a `cancel`-wide Cancel, never narrower than folded. */
-export const openWidthOf = (width: number, cancel: number): number =>
-  Math.max(FOLDED, width - cancel - CANCEL_GAP);
+/**
+ * The open box's placeholder: short enough to stand whole on the narrowest
+ * phone at the text size's cap. What the box finds (`searchLabel`) is its
+ * name for assistive technology.
+ */
+export const BOX_HINT = 'Find a hymn';
+/** The room between the box's words and the control at either side of them: the magnifier's disk and the `#`. */
+export const WORDS_GAP = 8;
+
+/** The open capsule's width in a row `width` wide beside Cancel's disk, never narrower than folded. */
+export const openWidthOf = (width: number): number => Math.max(FOLDED, width - HASH - CANCEL_GAP);
+
+/** The box's words' width in an open capsule `open` wide, between the magnifier's disk and the `#`. */
+export const wordsRoomOf = (open: number): number => open - 2 * (HASH + WORDS_GAP);
 
 /** The capsule's width at open progress `progress` (0 folded, 1 open). */
 export const capsuleWidthAt = (open: number, progress: number): number =>

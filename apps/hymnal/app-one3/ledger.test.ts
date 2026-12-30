@@ -115,13 +115,13 @@ describe('what both apps are built from', () => {
       readFileSync(join(root, 'vite/app.ts'), 'utf8'),
     )?.[1];
     expect(reason).toBeDefined();
-    expect(oneOptions({ name: 'n', bundleId: 'b', argv: [] })).toMatchObject({
+    expect(oneOptions({ bundleId: 'b', argv: [] })).toMatchObject({
       native: { app: { audio: { microphone: reason } } },
     });
   });
 
   test("the One 3 app reads the four modules v2's scripts make, on the web and on the phone", () => {
-    const { alias } = oneOptions({ name: 'n', bundleId: 'b', argv: [] });
+    const { alias } = oneOptions({ bundleId: 'b', argv: [] });
     for (const platform of ['web', 'native'] as const)
       for (const [module, [, file]] of Object.entries(generated))
         expect(join(root, 'app-one3', String(alias?.[platform]?.[module]))).toBe(

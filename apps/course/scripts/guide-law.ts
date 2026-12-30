@@ -3,22 +3,21 @@
  *
  * - Quotation: every quoted verse is the King James text, and every quoted sentence of a book stands
  *   word for word at a reference on its own line.
- * - Shape: the learner's sheet has its seven parts in order, five to ten verses at hand, Haskell's
+ * - Shape: the learner's sheet has its seven parts in order, five to ten verses at hand, the book's
  *   questions whole and unchanged, three plain questions, no line of another form and no answer; the
  *   key answers each of those questions, and every answer names a place that exists.
  */
-import { Array as Arr, Option, Schema } from 'effect';
+import { Array as Arr, Effect, Option, Schema } from 'effect';
 
+import { askedBooks } from '../src/compile/asked.ts';
+import { BOOKS } from '../src/compile/books.ts';
+import { askedLines } from '../src/compile/questions.ts';
 import type { Content } from '../src/compile/site.ts';
-import { GUIDE_PARTS, GuideHead, guideFile, type GuideForm } from '../src/content/guide.ts';
+import { guideParts, GuideHead, guideFile, type GuideForm } from '../src/content/guide.ts';
 import { CitedChapter, IndexedBook, RecordBlock, recordFile } from '../src/content/record.ts';
+import type { Declaration } from '../src/content/questions.ts';
 import type { BookId } from '../src/content/schema.ts';
 import { givenAway, type Told } from './guide-answer.ts';
-
-const Question = Schema.Struct({ chapter: Schema.String, n: Schema.Int, text: Schema.String });
-
-/** The numbers Haskell gives his chapters, in order. */
-const ROMAN = 'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII'.split(' ');
 
 /** The two books of the Bible a sheet names by a short form, beside each verse in full. */
 const SHORT = new Map([
@@ -27,13 +26,7 @@ const SHORT = new Map([
 ]);
 
 /** The titles a gloss gives a page of, with the letters the records know them by. */
-const TITLES = new Map([
-  ['Prophets and Kings', 'PK'],
-  ['The Desire of Ages', 'DA'],
-  ['The Acts of the Apostles', 'AA'],
-  ['The Great Controversy', 'GC'],
-  ['Patriarchs and Prophets', 'PP'],
-]);
+const TITLES = new Map(BOOKS.map(({ code, title }) => [title, code]));
 
 /** Words with one kind of quotation mark and one space between them, all that a copy may change. */
 const flat = (text: string) =>
@@ -219,8 +212,11 @@ const cut = (text: string) => {
 interface Chapter {
   readonly book: BookId;
   readonly n: number;
+  readonly code: string;
   readonly title: string;
-  /** Haskell's own questions, each after its number. */
+  /** What the book's sheets say in words of their own. */
+  readonly says: NonNullable<Declaration['sheet']>;
+  /** The book's questions, each after its number. */
   readonly asked: ReadonlyArray<string>;
   /** The first and the last page it has in its book. */
   readonly pages: readonly [first: number, last: number];
@@ -239,22 +235,22 @@ const headFaults = (chapter: Chapter, form: GuideForm, head: Option.Option<Guide
 
 const questionFaults = (asked: ReadonlyArray<string>, found: ReadonlyArray<string>) => [
   ...asked.filter((one) => !found.includes(one)).map((one) => 'lacks or alters ' + one),
-  ...found.filter((one) => !asked.includes(one)).map((one) => 'has, not of Haskell, ' + one),
+  ...found.filter((one) => !asked.includes(one)).map((one) => 'has, not of the book, ' + one),
   ...faultIf(found.length !== asked.length, 'has a question twice'),
 ];
 
-const [THREE, WORDS, VERSES, HASKELL, PLAIN, PICTURE, LEADS] = GUIDE_PARTS;
+const [THREE, WORDS, VERSES, , PLAIN, PICTURE, LEADS] = guideParts('');
 
 /** The places that end a question's line, which no other word may join. */
 const SHOWN =
-  /^(.+) \((?:(?:SDP \d+\.\d+|(?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?)(?:, |(?=\))))+\)$/;
+  /^(.+) \((?:(?:[A-Z]{2,3} \d+\.\d+|(?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:-\d+)?)(?:, |(?=\))))+\)$/;
 const GLOSSED = /^- \*\*(.+?):\*\* (.+)$/;
 const CITED = /^Ellen White, [A-Z]+ \d+\.\d+: "[^"]+"(?: \*\(([^"]+)\)\*)?$/;
 
-/** What stands before Haskell's questions, and what it says of those that show no place. */
-const questionsHead = (lines: ReadonlyArray<string>) =>
+/** What stands before the book's questions, and what it says of those that show no place. */
+const questionsHead = (whose: string, lines: ReadonlyArray<string>) =>
   [
-    "These are Haskell's own, just as he printed them.",
+    whose,
     Arr.match(
       lines
         .filter((line) => NUMBERED.test(line) && !SHOWN.test(line))
@@ -289,16 +285,12 @@ const strayLines = (chapter: Chapter, plan: string, text: string) => {
     ...only(
       preface,
       exactly('# Study guide ' + String(chapter.n) + '. ' + chapter.title),
-      exactly(
-        'This sheet goes with chapter ' +
-          String(chapter.n) +
-          ' of *The Story of Daniel the Prophet*, by Stephen Haskell, an early Adventist teacher. SDP is short for that book. The Bible comes first here. After it comes Ellen White, a writer to whom God gave messages for His church.',
-      ),
+      exactly(chapter.says.opening.replace('{chapter}', String(chapter.n))),
     ),
     ...only(
       under(THREE),
       NUMBERED,
-      exactly('Read SDP pages ' + String(first) + ' to ' + String(last) + '.'),
+      exactly('Read ' + chapter.code + ' pages ' + String(first) + ' to ' + String(last) + '.'),
     ),
     ...only(under(WORDS), GLOSSED),
     ...only(
@@ -309,7 +301,11 @@ const strayLines = (chapter: Chapter, plan: string, text: string) => {
       /^- _[^_]+\._ "[^"]+" — ./,
       CITED,
     ),
-    ...only(under(HASKELL), NUMBERED, exactly(questionsHead(under(HASKELL)))),
+    ...only(
+      under(chapter.says.questions),
+      NUMBERED,
+      exactly(questionsHead(chapter.says.whose, under(chapter.says.questions))),
+    ),
     ...only(under(PLAIN), exactly('These three are new.'), /^\d+\. \*[^*]+\?\* .+\?$/),
     ...only(under(PICTURE), /^\*\*V\d+\.\*\* ./).concat(
       under(PICTURE).filter((line) => !plan.includes(/V\d+/.exec(line)?.[0] ?? line)),
@@ -329,7 +325,10 @@ const sheetFaults = (chapter: Chapter, text: string) => {
   return [
     ...headFaults(chapter, 'guide', head),
     ...faultIf(
-      parts.join() !== GUIDE_PARTS.map((name, at) => String(at + 1) + '. ' + name).join(),
+      parts.join() !==
+        guideParts(chapter.says.questions)
+          .map((name, at) => String(at + 1) + '. ' + name)
+          .join(),
       'has the parts ' + parts.join('; '),
     ),
     ...faultIf(count(THREE, NUMBERED) !== 3, 'does not tell the chapter in three sentences'),
@@ -338,7 +337,7 @@ const sheetFaults = (chapter: Chapter, text: string) => {
     ...faultIf(count(VERSES, NUMBERED) !== verses, 'has a map that is not of its verses'),
     ...questionFaults(
       chapter.asked,
-      under(HASKELL)
+      under(chapter.says.questions)
         .filter((line) => NUMBERED.test(line))
         .map((line) => bare(line.replace(SHOWN, '$1'))),
     ),
@@ -350,7 +349,7 @@ const sheetFaults = (chapter: Chapter, text: string) => {
 
 const keyFaults = (records: Records, chapter: Chapter, text: string) => {
   const { head, under } = cut(text);
-  const items = under(HASKELL)
+  const items = under(chapter.says.questions)
     .join('\n')
     .split(/^### /m)
     .slice(1)
@@ -374,7 +373,7 @@ const keyFaults = (records: Records, chapter: Chapter, text: string) => {
   ];
 };
 
-/** What a sheet says in its own words: all but its verses, Ellen White's words and Haskell's questions. */
+/** What a sheet says in its own words: all but its verses, Ellen White's words and the book's questions. */
 const toldBy = (guide: string): ReadonlyArray<Told> => {
   const { under } = cut(guide);
   const plain = (lines: ReadonlyArray<string>) => lines.map((said) => ({ word: '', said }));
@@ -398,9 +397,9 @@ const toldBy = (guide: string): ReadonlyArray<Told> => {
 };
 
 /** The questions the sheet itself answers, and the key's long quotations that stand on it. */
-const answersGiven = (guide: string, key: string) => {
+const answersGiven = (questions: string, guide: string, key: string) => {
   const keyed = cut(key);
-  const answers = [...keyed.under(HASKELL), ...keyed.under(PLAIN)]
+  const answers = [...keyed.under(questions), ...keyed.under(PLAIN)]
     .filter((line) => LABEL.test(line))
     .map((line) => ({
       question: bare(line.replace(/^(?:- |\d+\. )(\*\*.+?\*\*) .*$/, '$1')),
@@ -420,40 +419,53 @@ const answersGiven = (guide: string, key: string) => {
 };
 
 /**
- * Everything the guides of The Story of Daniel the Prophet break of the two laws, each named by its
- * file: of every chapter, or of the one asked for.
+ * Everything the study guides break of the two laws, each named by its file: of every chapter of
+ * every book that has sheets, or of the one asked for.
  */
-export const guideFaults = (content: Content, only: Option.Option<number> = Option.none()) => {
-  const book = 'sdp';
+export const guideFaults = (
+  content: Content,
+  only: Option.Option<{ readonly book: BookId; readonly n: number }> = Option.none(),
+) => {
   const records = recordsOf(content);
   const plan = content.get('course.md') ?? '';
-  const questions = rows(Question, content.get('sdp-questions/questions.jsonl') ?? '');
-  return records
-    .chaptersOf(book)
-    .filter(({ n }) => Option.getOrElse(only, () => n) === n)
-    .flatMap(({ n, title, first, last }) => {
-      const chapter = {
-        book,
-        n,
-        title,
-        pages: [Math.trunc(Number(first)), Math.trunc(Number(last))],
-        asked: questions
-          .filter((question) => question.chapter === ROMAN[n - 1])
-          .map((question) => bare(String(question.n) + '. ' + question.text)),
-      } as const;
-      const files = [guideFile(book, n, 'guide'), guideFile(book, n, 'key')] as const;
-      const missing = files.filter((file) => !content.has(file));
-      if (missing.length > 0) return missing.map((file) => file + ' is not written');
-      const [guide, key] = [content.get(files[0]) ?? '', content.get(files[1]) ?? ''];
-      return [
-        ...quotationFaults(records, files[0], guide),
-        ...quotationFaults(records, files[1], key),
-        ...[
-          ...sheetFaults(chapter, guide),
-          ...strayLines(chapter, plan, guide),
-          ...answersGiven(guide, key),
-        ].map((fault) => files[0] + ' ' + fault),
-        ...keyFaults(records, chapter, key).map((fault) => files[1] + ' ' + fault),
-      ];
+  const declared = Effect.runSync(askedBooks(content));
+  return BOOKS.filter(({ id }) => Option.getOrElse(only, () => ({ book: id })).book === id)
+    .filter(({ id }) => [...content.keys()].some((file) => file.startsWith(`guides/${id}/`)))
+    .flatMap(({ code, id: book }) => {
+      const [asked] = declared.filter((each) => each.book === book);
+      const [says] = [asked?.sheet ?? []].flat();
+      if (!asked || !says)
+        return ['guides/' + book + ' has sheets, and nothing says what they open with'];
+      const questions = Effect.runSync(askedLines(content, asked));
+      return records
+        .chaptersOf(book)
+        .filter(({ n }) => Option.getOrElse(only, () => ({ n })).n === n)
+        .flatMap(({ n, title, first, last }) => {
+          const chapter: Chapter = {
+            book,
+            n,
+            code,
+            title,
+            says,
+            pages: [Math.trunc(Number(first)), Math.trunc(Number(last))],
+            asked: questions
+              .filter(({ chapter: of }) => of === n)
+              .map((question) => bare(String(question.n) + '. ' + question.text)),
+          };
+          const files = [guideFile(book, n, 'guide'), guideFile(book, n, 'key')] as const;
+          const missing = files.filter((file) => !content.has(file));
+          if (missing.length > 0) return missing.map((file) => file + ' is not written');
+          const [guide, key] = [content.get(files[0]) ?? '', content.get(files[1]) ?? ''];
+          return [
+            ...quotationFaults(records, files[0], guide),
+            ...quotationFaults(records, files[1], key),
+            ...[
+              ...sheetFaults(chapter, guide),
+              ...strayLines(chapter, plan, guide),
+              ...answersGiven(says.questions, guide, key),
+            ].map((fault) => files[0] + ' ' + fault),
+            ...keyFaults(records, chapter, key).map((fault) => files[1] + ' ' + fault),
+          ];
+        });
     });
 };

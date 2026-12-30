@@ -2,7 +2,7 @@
  * A hymn's page on One 3: its section and first passage as a quiet line,
  * its number and title across the page's width (the `Favourite` button
  * stands in the title bar, `TitleFavourite`), a notice while chords are on
- * and the hymn has none, then each stanza under its number (`stanzaLook`)
+ * and the hymn has none, then each stanza under its number (`stanzaNumberLook`)
  * and the refrain, marked and set in, each
  * time it is sung. Each sung line is its words, a muted hyphen between the
  * syllables of a word, and with chords on, each chord over the syllable it
@@ -44,6 +44,7 @@ import { KeepAwake } from './KeepAwake';
 import { type Box, type LineWord, pageOf, type PageSection } from './lines';
 import { SeekArea } from './SeekArea';
 import { useSeekTreatment, type WordSeek } from './seek';
+import { stanzaNumberLook } from './stanzaNumber';
 import { firstLines } from '~/reader/sung-lines';
 
 const book = chordBook(bundled);
@@ -159,21 +160,9 @@ export function HymnPage({
 /** The label over a refrain: `Refrain`, small and muted, as v2's is. */
 const refrainLabel = { margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--muted)' } as const;
 
-/**
- * The label over a stanza, its number: v2's 13-point semibold `1` read
- * as an `i` on the phone (owner, 14 Dec 2026), so the number is set
- * larger and bold in lining, tabular figures, still muted.
- */
-const stanzaLook = {
-  ...refrainLabel,
-  fontSize: 17,
-  fontWeight: 700,
-  fontVariantNumeric: 'lining-nums tabular-nums',
-} as const;
-
-const labelLook = (kind: PageSection['kind']) => {
+const labelLook = (kind: PageSection['kind'], text: ReadingStyle) => {
   if (kind === 'refrain') return refrainLabel;
-  return stanzaLook;
+  return stanzaNumberLook(text.words);
 };
 
 /** A section's indent and slant: a refrain set in and in italics, as v2's is. */
@@ -200,7 +189,7 @@ function SectionView({
       aria-label={section.name}
       style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
     >
-      <h2 aria-label={section.name} style={labelLook(section.kind)}>
+      <h2 aria-label={section.name} style={labelLook(section.kind, text)}>
         {section.label}
       </h2>
       <div style={{ display: 'flex', flexDirection: 'column', ...sectionLook(section.kind) }}>

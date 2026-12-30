@@ -18,7 +18,7 @@
  * and leaves that simulator shut down at its default text size and light
  * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
- * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`, `cues`) runs only those
+ * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`, `cues`, `brand`) runs only those
  * checks.
  */
 
@@ -41,6 +41,7 @@ import { driveOf } from './ios-drive';
 import { theme } from '../src/theme';
 import { shots } from './ios-shapes';
 import { app } from './ios-touch';
+import { brandChecks } from './ios-steps/one3-brand';
 import { barTitleChecks } from './ios-steps/one3-hy-bar-title';
 import { chordRowsChecks } from './ios-steps/one3-hy-chord-rows';
 import { chordsChecks } from './ios-steps/one3-hy-chords';
@@ -390,6 +391,7 @@ try {
     ['chord-rows', () => chordRowsChecks(d)],
     ['switch', () => switchChecks(d)],
     ['cues', () => cuesChecks(d)],
+    ['brand', () => brandChecks(d)],
   ];
   for (const [name, step] of after)
     if (runs(name)) {

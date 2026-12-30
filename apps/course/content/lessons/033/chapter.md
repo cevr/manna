@@ -24,13 +24,13 @@ Daniel took no praise for himself. He told [[note:nebuchadnezzar|King Nebuchadne
 ^ Terrible: fearful to look at
 ^ Brass: a hard yellow metal made from copper
 
-The dream held more: clay in the feet, and a stone that struck them. The next lesson is about those. Today we look at the four metals.
+The king had also seen clay in the feet, and a stone that struck them. We will come to those in the next lesson. Today we will look at the four metals.
 
 ![The image, with its four metals and four kingdoms](image-labelled.svg)
 
 ## The head of gold
 
-What did the statue mean? Daniel went on to explain it.
+Then Daniel told the king what the statue meant.
 
 > "Thou, O king, art a king of kings: for the God of heaven hath given thee a kingdom, power, and strength, and glory. And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou art this head of gold."
 > (Daniel 2:37-38)
@@ -39,9 +39,9 @@ What did the statue mean? Daniel went on to explain it.
 ^ Wheresoever: in every place where
 ^ Fowls of the heaven: birds
 
-The head of gold is [[note:babylon|Babylon]]. Daniel says "thou" because he is speaking to the king. But he means the kingdom as well, for his next words speak of "another kingdom".
+The head of gold is [[note:babylon|Babylon]]. Daniel says "thou" because he is speaking to the king. But he means the kingdom as well, for he goes on to speak of "another kingdom".
 
-Who gave Babylon its power? Daniel says, "the God of heaven hath given thee a kingdom". The strongest king on earth was holding a gift.
+Daniel also told the king who had given him his power: "the God of heaven hath given thee a kingdom". Even the strongest king on earth had only what God gave him.
 
 ## Three more kingdoms
 
@@ -57,9 +57,9 @@ Who gave Babylon its power? Daniel says, "the God of heaven hath given thee a ki
 ^ Subdueth: conquers
 ^ Bruise: crush
 
-So the statue is an outline of the world's history, read from the top down. Babylon is first. After it come a second kingdom, a third and a fourth. Each metal is worth less than the one above it. But the last metal, iron, is the strongest, and it breaks the others.
+So the statue is an outline of the world's history. We read it from the top down. Babylon is first. After it come a second kingdom, a third and a fourth. Each metal is worth less than the one above it. But the last metal, iron, is the strongest, and it breaks the others.
 
-Daniel has named the first kingdom. Who are the other three? We can keep reading.
+Daniel has told us which kingdom is first. To find the other three, we must read further.
 
 ## Silver: the Medes and the Persians
 
@@ -68,10 +68,10 @@ Babylon lasted only until the time of Nebuchadnezzar's grandson, [[note:belshazz
 > "PERES; Thy kingdom is divided, and given to the Medes and Persians."
 > (Daniel 5:28)
 
-^ Peres: one of the words written on the palace wall; the verse gives its meaning
+^ Peres: one of the words written on the palace wall; you can read its meaning in the verse
 ^ Medes and Persians: two peoples who joined together
 
-That same night Belshazzar was killed, and the Medes and the Persians took his kingdom. So the Bible itself names the second kingdom. We call it [[note:medo-persia|Medo-Persia]], the two names put together. Lesson 38 tells the whole story.
+That same night Belshazzar was killed, and the Medes and the Persians took his kingdom. So we learn from the Bible itself which kingdom was second. We call it [[note:medo-persia|Medo-Persia]], the two names put together. You will read the whole story in lesson 38.
 
 ## Brass: Greece
 
@@ -79,7 +79,7 @@ While Belshazzar was still king, God had shown Daniel something else. Daniel saw
 
 ^ Ram: a male sheep
 
-In lesson 10 we learned that an animal in prophecy can stand for a kingdom. Here an angel named Gabriel names these two:
+In lesson 10 we learned that an animal in prophecy can stand for a kingdom. The angel Gabriel told Daniel which kingdoms these two were:
 
 > "The ram which thou sawest having two horns are the kings of Media and Persia. And the rough goat is the king of Grecia: and the great horn that is between his eyes is the first king."
 > (Daniel 8:20-21)
@@ -87,11 +87,11 @@ In lesson 10 we learned that an animal in prophecy can stand for a kingdom. Here
 ^ Rough: shaggy
 ^ Grecia: Greece
 
-The goat beat the ram, so [[note:greece|Greece]] came after the Medes and the Persians. The Bible has named the third kingdom. Its "first king" was Alexander.
+The goat beat the ram, so [[note:greece|Greece]] came after the Medes and the Persians. It was the third kingdom, and again we have the name from the Bible itself. Its "first king" was Alexander.
 
 ## Iron: Rome
 
-The book of Daniel never names the fourth kingdom. It says only that it will be strong as iron, and that it will come after the third. So we ask who ruled next, and we turn to the time when Jesus was born.
+Daniel never gives the name of the fourth kingdom. He says only that it will be strong as iron, and that it will come after the third. So we must find out who ruled next. Luke wrote about the time when Jesus was born:
 
 > "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed."
 > (Luke 2:1)
@@ -100,35 +100,35 @@ The book of Daniel never names the fourth kingdom. It says only that it will be 
 ^ Caesar Augustus: the emperor, or chief ruler, of Rome
 ^ Taxed: written on a list, so that taxes could be paid
 
-So when Jesus was born, it was [[note:rome|Rome]] that ruled. Even in far-off Galilee, Joseph and Mary had to obey its decree.
+So [[note:rome|Rome]] ruled when Jesus was born. Even in far-off Galilee, Joseph and Mary had to obey the emperor's decree.
 
-History agrees. Rome conquered the Greeks and then many other lands. Uriah Smith, an early Adventist writer, said of Rome: "It conquered Grecia; it subdued all things; like iron, it broke in pieces and bruised" (*Daniel and the Revelation*, page 56).
+We know from history too that Rome conquered the Greeks and then many other lands. Uriah Smith, an early Adventist writer, said of Rome: "It conquered Grecia; it subdued all things; like iron, it broke in pieces and bruised" (*Daniel and the Revelation*, page 56).
 
 ## How do we know?
 
 | Metal | Kingdom | How we know |
 |---|---|---|
-| Gold | Babylon | The Bible names it: [[verse:daniel-1-1|Daniel 1:1]]; [[verse:daniel-2-38|2:38]] |
-| Silver | Medo-Persia | The Bible names it: [[verse:daniel-5-28|Daniel 5:28]]; [[verse:daniel-8-20|8:20]] |
-| Brass | Greece | The Bible names it: [[verse:daniel-8-21|Daniel 8:21]] |
-| Iron | Rome | History shows it, and [[verse:luke-2-1|Luke 2:1]] agrees |
+| Gold | Babylon | We read it in the Bible: [[verse:daniel-1-1|Daniel 1:1]]; [[verse:daniel-2-38|2:38]] |
+| Silver | Medo-Persia | We read it in the Bible: [[verse:daniel-5-28|Daniel 5:28]]; [[verse:daniel-8-20|8:20]] |
+| Brass | Greece | We read it in the Bible: [[verse:daniel-8-21|Daniel 8:21]] |
+| Iron | Rome | We learn it from history and from [[verse:luke-2-1|Luke 2:1]] |
 
-Three names come straight from the book of Daniel. The fourth comes from laying the Bible beside history.
+We find three of the names in the book of Daniel. We find the fourth by laying the Bible beside history.
 
 ## What it means for us
 
 When Daniel explained the dream, Babylon still ruled. Persia, Greece and Rome had not yet had their turn. God told of all four before three of them came to power.
 
-Ellen White, the early Adventist writer we met in lesson 1, put it this way: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome" (*Prophets and Kings*, page 535).
+Ellen White, the early Adventist writer we met in lesson 1, wrote: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome" (*Prophets and Kings*, page 535).
 
 ^ Empires: powers that each rule many peoples
 
-Each of these kingdoms looked as if it would last for ever. Each one passed away. But the God who named them did not change, and He had not forgotten one captive far from home. He knows where we are, too.
+Each of these kingdoms looked as if it would last for ever, and each one passed away. But God did not change, and He had not forgotten Daniel, a captive far from home. He knows where we are, too.
 
 **Say it back:** Gold is Babylon, silver is Medo-Persia, brass is Greece and iron is Rome. God told of them in order before it happened.
 
 ## Look back
 
 1. Who gave Nebuchadnezzar his kingdom?
-2. Which two kingdoms come after Babylon, and which verses name them?
+2. Which two kingdoms come after Babylon, and in which verses do we read their names?
 3. How do we know that the fourth kingdom is Rome?

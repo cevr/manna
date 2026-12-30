@@ -1,4 +1,4 @@
-/** The find bar's marks beyond iOS: its search mark and its box's clear mark. */
+/** The find bar's marks beyond iOS: its search mark, its box's clear mark and its Cancel's cross. */
 
 import type { Roles } from '~/theme';
 
@@ -40,6 +40,15 @@ export function ClearMark({ tint }: { readonly tint: keyof Roles }) {
   return (
     <span aria-hidden style={{ fontSize: 15, lineHeight: '18px', color: `var(--${tint})` }}>
       ⊗
+    </span>
+  );
+}
+
+/** Cancel's cross beyond iOS, in the role `tint`, hidden from assistive technology. */
+export function CancelMark({ tint }: { readonly tint: keyof Roles }) {
+  return (
+    <span aria-hidden style={{ fontSize: 17, lineHeight: '20px', color: `var(--${tint})` }}>
+      ✕
     </span>
   );
 }

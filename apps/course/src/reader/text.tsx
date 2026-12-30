@@ -2,12 +2,13 @@
 import { type JSX, Match, Show, Switch } from '@solidjs/web';
 import { createEffect, For, onCleanup } from 'solid-js';
 
+import { LOOK_BACK_ID } from '../content/names.ts';
 import type { Block, Opens, Run, Target, Tie } from '../content/schema.ts';
 import { GreatImage } from './great-image.tsx';
 import { Link } from './go.ts';
 import { placeMargin, topOf } from './beside.ts';
 import { moveToShow } from './margin.ts';
-import { Letter, OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
+import { Answer, Letter, OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
 import { hrefOf } from './url.ts';
 import { Option } from 'effect';
 
@@ -106,21 +107,17 @@ const linesOf = (runs: ReadonlyArray<Run>) => {
   return lines;
 };
 
-/** A lesson's own questions: an aid to study, and not a section of what it says. */
-const LOOK_BACK = 'look-back';
-
 const isBlock = <K extends Block['_tag']>(
   block: Block,
   tag: K,
 ): block is Extract<Block, { readonly _tag: K }> => block._tag === tag;
 
-/** One block of a text. `beside` stands in its margin, and `lit` names the answer whose words are lit. */
+/** One block of a text. `lit` names the answer whose words are lit. */
 export const Piece = (props: {
   readonly block: Block;
   readonly opens: Opens;
   readonly lead?: boolean;
   readonly lit?: string;
-  readonly beside?: JSX.Element;
 }) => {
   const as = <K extends Block['_tag']>(tag: K) => {
     const { block } = props;
@@ -131,21 +128,14 @@ export const Piece = (props: {
       <Switch>
         <Match when={as('Heading')}>
           {(block) => (
-            <h2 id={block().id} class={{ label: block().id === LOOK_BACK }}>
+            <h2 id={block().id} class={{ label: block().id === LOOK_BACK_ID }}>
               {block().text}
             </h2>
           )}
         </Match>
         <Match when={as('Words')}>
           {(block) => (
-            <Row
-              beside={
-                <>
-                  <Gloss gloss={block().gloss} />
-                  {props.beside}
-                </>
-              }
-            >
+            <Row beside={<Gloss gloss={block().gloss} />}>
               <p
                 id={block().id === '' ? undefined : block().id}
                 class={{ lead: props.lead === true, poem: block().poem === true }}
@@ -181,7 +171,7 @@ export const Piece = (props: {
         </Match>
         <Match when={as('Table')}>
           {(block) => (
-            <Row beside={props.beside}>
+            <Row>
               <div class="tablewrap" id={block().id === '' ? undefined : block().id}>
                 <table>
                   <Show when={block().head.length > 0}>
@@ -237,6 +227,19 @@ export const Piece = (props: {
                 {(item) => (
                   <li>
                     <Runs runs={item} />
+                  </li>
+                )}
+              </For>
+            </ol>
+          )}
+        </Match>
+        <Match when={as('LookBack')}>
+          {(block) => (
+            <ol class="look">
+              <For each={block().items}>
+                {(item) => (
+                  <li>
+                    <Runs runs={item.asks} /> <Answer runs={item.answer} />
                   </li>
                 )}
               </For>

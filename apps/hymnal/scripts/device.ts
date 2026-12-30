@@ -2,9 +2,8 @@
  * `bun run build:app-one3:device`: builds the One 3 hymnal (`app-one3`) in
  * Release, its JS bundled in the app, signs it for the owner's iPhone and
  * installs it there beside the v2 hymnal, under its own bundle id
- * (`im.cvr.hymnal.one3`) and home-screen name (`Hymnal 3`), which this
- * build alone passes to `app-one3/one.config.ts` through `sideBySideEnv`:
- * every other build of the app, the simulator's included, is `Hymnal.app`.
+ * (`im.cvr.hymnal.one3`) and the hymnal's own name (`Hymnal`), as every
+ * build of the app is.
  * `one build --target ios` (which also writes the types the release's check
  * reads) writes `.one/native/ios`, apart from the simulator's
  * `.one/native/ios-simulator`, so neither build reads the other's app; then
@@ -44,14 +43,10 @@ import {
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-/** The side-by-side build's bundle id, beside the v2 hymnal's `im.cvr.hymnal`. */
+import { app as v2 } from '../vite/app';
+
+/** The One 3 app's bundle id, beside the v2 hymnal's `im.cvr.hymnal`. */
 export const BUNDLE_ID = 'im.cvr.hymnal.one3';
-
-/** The side-by-side build's home-screen name, beside the v2 hymnal's `Hymnal`. */
-export const APP_NAME = 'Hymnal 3';
-
-/** The environment `app-one3/one.config.ts` reads the side-by-side build's name and bundle id from. */
-export const sideBySideEnv = { HYMNAL_APP_NAME: APP_NAME, HYMNAL_BUNDLE_ID: BUNDLE_ID };
 
 /** A step of the phone build that could not go on, and what to do about it. */
 class DeviceFailed extends Schema.TaggedError<DeviceFailed>()('DeviceFailed', {
@@ -144,7 +139,6 @@ const spawn = (
   args: ReadonlyArray<string>,
   cwd: string,
   stdout: 'pipe' | 'inherit',
-  env: Record<string, string> = {},
 ) =>
   Effect.scoped(
     Effect.gen(function* () {
@@ -154,7 +148,6 @@ const spawn = (
           cwd,
           stdout,
           stderr: 'inherit',
-          env,
           extendEnv: true,
           forceKillAfter: '3 seconds',
         }),
@@ -230,10 +223,10 @@ if (import.meta.main)
 
     const root = path.join(app, 'app-one3');
     const one = path.join(app, 'scripts/one3-bin.sh');
-    const built = path.join(root, '.one', 'native', 'ios', `${APP_NAME}.app`);
+    const built = path.join(root, '.one', 'native', 'ios', `${v2.name}.app`);
     const buildApp = Effect.gen(function* () {
       yield* spawn('bun', ['vite/hymnal-gen.ts'], app, 'inherit');
-      yield* spawn('sh', [one, 'build', '--target', 'ios'], root, 'inherit', sideBySideEnv);
+      yield* spawn('sh', [one, 'build', '--target', 'ios'], root, 'inherit');
       if (!(yield* fs.exists(built)))
         return yield* DeviceFailed.make({ message: `one build wrote no ${built}` });
     });

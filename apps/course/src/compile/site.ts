@@ -1,13 +1,16 @@
-import { Effect, Schema } from 'effect';
+import { Effect, Option, Schema } from 'effect';
 
 import { fileName } from '../content/names.ts';
+import { questionsOf } from '../content/questions.ts';
 import { type BookId, type Guide, type Home, SiteFile, type SheetFile } from '../content/schema.ts';
+import { askedBook, askedBooks, isWritten, scopeOf } from './asked.ts';
 import { readCourse } from './course.ts';
 import { readDecisions } from './decisions.ts';
 import { questionFile, readDocument, readPlan, readQuestion, readResearch } from './documents.ts';
+import { libraryOf } from './library.ts';
 import { withoutMarks } from './links.ts';
 import { readProgress } from './progress.ts';
-import { readCross, readDaniel, readPatmos } from './questions.ts';
+import { readSheets } from './questions.ts';
 import { refuse } from './source.ts';
 import { readWritten } from './written.ts';
 
@@ -68,7 +71,15 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
       .map(([file, text]) => [file, withoutMarks(text)]),
   );
   const read = (file: string) => textOf(content, file);
-  const course = yield* readCourse(yield* read('course.md'));
+  const asked = yield* askedBooks(content);
+  const course = yield* readCourse(yield* read('course.md'), (book, chapter) =>
+    Option.exists(
+      askedBook(asked, book),
+      (each) =>
+        isWritten(each, chapter) &&
+        (Option.isNone(scopeOf(each)) || content.has(questionsOf.chapter(book, chapter))),
+    ),
+  );
   const written = yield* readWritten(content, course);
   const decisions = yield* readDecisions(
     yield* read('decisions-questions.md'),
@@ -83,15 +94,15 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
       (document) => ({ _tag: 'Question', decision, document }) as const,
     ),
   );
-  const daniel = yield* readDaniel(
-    yield* read('sdp-questions/questions.jsonl'),
-    yield* read('sdp-questions/chapters.json'),
-  );
-  const patmos = yield* readPatmos(yield* read('ssp-questions/questions.jsonl'));
-  const cross = yield* readCross(
-    yield* read('cis-questions/cis-key.jsonl'),
-    yield* read('cis-questions/cis-teachers-notes.md'),
-  );
+  const library = yield* libraryOf(content);
+  const sheets = (yield* Effect.forEach(asked, (each) =>
+    readSheets(content, each, (n) =>
+      Option.match(library.chapter(each.book, n), {
+        onNone: () => '',
+        onSome: ({ title }) => title,
+      }),
+    ),
+  )).flat();
   const names = [...content.keys()].filter((file) => file.startsWith('research/')).toSorted();
   const research = yield* Effect.forEach(names, (file) =>
     Effect.flatMap(read(file), (text) => readResearch(file.slice('research/'.length), text)),
@@ -103,7 +114,6 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
     ),
   );
 
-  const sheets = [...daniel, ...patmos, ...cross];
   for (const lesson of course.lessons)
     for (const { sheet, text } of lesson.questions.flat())
       if (
@@ -115,13 +125,21 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
           `lesson ${String(lesson.n)} takes its questions from "${text}", a chapter there is none of`,
         );
 
+  const sheetsIn = (book: BookId) => sheets.filter((sheet) => sheet.book === book);
   const itemsOf = (some: ReadonlyArray<SheetFile>, kind: 'questions' | 'exercises') =>
     some.reduce((sum, sheet) => sum + sheet[kind].length, 0);
   const progress = yield* readProgress(yield* read('progress.json'), {
     course,
     research: research.length,
-    items: { sdp: itemsOf(daniel, 'questions'), ssp: itemsOf(patmos, 'questions') },
-    cross: { questions: itemsOf(cross, 'questions'), exercises: itemsOf(cross, 'exercises') },
+    items: {
+      sdp: itemsOf(sheetsIn('sdp'), 'questions'),
+      ssp: itemsOf(sheetsIn('ssp'), 'questions'),
+    },
+    cross: {
+      questions: itemsOf(sheetsIn('cis'), 'questions'),
+      exercises: itemsOf(sheetsIn('cis'), 'exercises'),
+    },
+    begun: asked.filter(({ scope }) => (scope?.written.length ?? 0) > 0).map(({ book }) => book),
     decisions: {
       asked: decisions.length,
       answered: decisions.filter((each) => each.answer._tag === 'Some').length,
@@ -131,7 +149,13 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
   });
 
   const guides = course.guides.map((book): Guide => {
-    const own = sheets.filter((sheet) => sheet.book === book.id);
+    const own = sheetsIn(book.id);
+    const isByChapter = Option.isSome(Option.flatMap(askedBook(asked, book.id), scopeOf));
+    /** What the page counts of a sheet: its numbered items, or each question where the guide is measured by them. */
+    const countOf = ({ questions }: SheetFile) => {
+      if (!isByChapter) return questions.length;
+      return questions.reduce((sum, { answers }) => sum + answers.length, 0);
+    };
     return {
       id: book.id,
       code: book.code,
@@ -142,13 +166,13 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
       planned: book.planned,
       whose: book.whose,
       weights: book.weights,
-      items: itemsOf(own, 'questions') + itemsOf(own, 'exercises'),
-      sheets: own.map(({ n, label, title, questions, exercises }) => ({
-        n,
-        label,
-        title,
-        questions: questions.length,
-        exercises: exercises.length,
+      items: own.reduce((sum, sheet) => sum + countOf(sheet), itemsOf(own, 'exercises')),
+      sheets: own.map((sheet) => ({
+        n: sheet.n,
+        label: sheet.label,
+        title: sheet.title,
+        questions: countOf(sheet),
+        exercises: sheet.exercises.length,
       })),
       documents: DOCUMENTS.filter((each) => each.book === book.id).map(({ id, title }) => ({
         id,
@@ -157,7 +181,10 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
     };
   });
   for (const guide of guides)
-    if (guide.sheets.length > 0 && guide.sheets.length !== guide.chapters)
+    if (
+      Option.exists(askedBook(asked, guide.id), (each) => Option.isNone(scopeOf(each))) &&
+      guide.sheets.length !== guide.chapters
+    )
       return yield* refuse(
         { file: 'course.md', line: 1 },
         `${guide.code} has ${String(guide.chapters)} chapters in the plan and ${String(guide.sheets.length)} in its questions`,
@@ -173,7 +200,7 @@ export const compileSite = Effect.fn('course.compile')(function* (records: Conte
       .filter((guide) => guide.sheets.length > 0)
       .map(({ id, documents: own }) => ({
         book: id,
-        chapters: sheets.filter((sheet) => sheet.book === id).length,
+        chapters: sheetsIn(id).map(({ n }) => n),
         documents: own.map((each) => each.id),
       })),
     research: research.map((each) => each.id),

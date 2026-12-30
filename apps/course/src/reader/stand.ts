@@ -9,8 +9,8 @@ import { Seats } from './margin.ts';
 /**
  * How far down a page he stood, and which of the parts it folds away were open, in the order he
  * opened them. A part goes by its place among the page's own, and one inside an opened box by the
- * box's place and then its own there: `3/0`. An answer goes by its card's place and its question's: `q2/0`. So no part's name changes when
- * another opens. `seats` is how what stood beside the text was set.
+ * box's place and then its own there: `3/0`. A passage of the study goes by its place, how it stands and at which
+ * question: `q2/c0` covered, `q2/u0` uncovered. So no part's name changes when another opens. `seats` is how what stood beside the text was set.
  */
 export const Stand = Schema.Struct({
   top: Schema.Finite,

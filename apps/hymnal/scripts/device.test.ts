@@ -6,16 +6,7 @@ import { join } from 'node:path';
 
 import { Option } from 'effect';
 
-import {
-  APP_NAME,
-  BUNDLE_ID,
-  type Devices,
-  fits,
-  phoneOf,
-  releaseArgs,
-  sideBySideEnv,
-  teamOf,
-} from './device.ts';
+import { BUNDLE_ID, type Devices, fits, phoneOf, releaseArgs, teamOf } from './device.ts';
 
 const device = (udid: string, deviceType: string, reality: string, pairingState: string) => ({
   hardwareProperties: { udid, deviceType, reality },
@@ -24,12 +15,10 @@ const device = (udid: string, deviceType: string, reality: string, pairingState:
 const listed = (...devices: Devices['result']['devices']): Devices => ({ result: { devices } });
 
 describe('the phone build', () => {
-  it('passes its own name and bundle id, beside the v2 hymnal, where every other build is Hymnal', () => {
+  it("signs the config's own bundle id, beside the v2 hymnal, and takes no name of its own", () => {
     const config = readFileSync(join(import.meta.dir, '../app-one3/one.config.ts'), 'utf8');
-    expect(config).toContain("process.env['HYMNAL_APP_NAME'] ?? 'Hymnal'");
-    expect(config).toContain("process.env['HYMNAL_BUNDLE_ID'] ?? ");
-    expect(sideBySideEnv).toEqual({ HYMNAL_APP_NAME: 'Hymnal 3', HYMNAL_BUNDLE_ID: BUNDLE_ID });
-    expect(APP_NAME).not.toBe('Hymnal');
+    expect(config).toContain(`bundleId: '${BUNDLE_ID}'`);
+    expect(config).not.toContain('process.env');
     expect(BUNDLE_ID).not.toBe('im.cvr.hymnal');
   });
 

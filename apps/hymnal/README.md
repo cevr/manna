@@ -24,16 +24,18 @@ stays included so its CommonJS default export is available.
 `bun run build:app-one3:device` (`scripts/device.ts`) builds the One 3 app
 (`app-one3`) for iOS with its JS bundled, no dev server, and installs it on
 the paired iPhone beside the v2 hymnal: its own bundle id
-`im.cvr.hymnal.one3` and home-screen name `Hymnal 3`, which the script alone
-passes to `app-one3/one.config.ts` (`HYMNAL_APP_NAME`, `HYMNAL_BUNDLE_ID`),
-so v2's `im.cvr.hymnal` stays as it is; every other build, the simulator's
-`Hymnal.app` included, is named `Hymnal`. Its build writes `.one/native/ios`,
-apart from the simulator's `.one/native/ios-simulator`; `--no-install` stops
-after the build. It signs with `one release ios
---device-app --install-device` and reads the phone, the team and the
-development profile at the run (`HYMNAL_DEVICE`, `HYMNAL_TEAM_ID`,
-`HYMNAL_PROFILE` override each); the build number is the commit count. The
-phone must be unlocked for the install.
+`im.cvr.hymnal.one3`, so v2's `im.cvr.hymnal` stays as it is. Its name, its
+icons and its launch screen are v2's, read from `vite/app.ts` by
+`app-one3/config/options.ts`, so the home screen then holds two apps named
+`Hymnal` under one icon, told apart by the bundle id alone. The simulator step
+`brand` (`tools/ios-steps/one3-brand.ts`) reads the name and the icon off the
+home screen and films a cold launch in light and dark. The phone's build
+writes `.one/native/ios`, apart from the simulator's
+`.one/native/ios-simulator`; `--no-install` stops after the build. It signs
+with `one release ios --device-app --install-device` and reads the phone, the
+team and the development profile at the run (`HYMNAL_DEVICE`,
+`HYMNAL_TEAM_ID`, `HYMNAL_PROFILE` override each); the build number is the
+commit count. The phone must be unlocked for the install.
 
 The One 3 it runs is the version `scripts/one3-version` names, from that
 version's own install (`~/.local/share/one3/<version>`), which
@@ -862,7 +864,7 @@ Every face's mark stands at 4.5:1 or more on its ground (the icon test); the
 light icon's gold on the ink is 4.58:1, so a deeper gold falls under it.
 
 `vite/app.ts` holds the native app's name, icons and launch screen; `vite.config.ts` passes
-it to One. A native build reads new icons only after
+it to One, and `app-one3/config/options.ts` hands the same to One 3. A native build reads new icons only after
 `bun run prebuild:native`. `scripts/icon.test.ts` goes red when a drawn file
 no longer matches the script, so an edit to `wheat.svg` needs `bun run icon`.
 

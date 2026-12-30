@@ -8,13 +8,16 @@
  * box with `Cancel`, the bar over the keyboard, the box's clear button, the
  * results (a found line under its title, `Hymns about this` and `More
  * matches` with no hymn twice, a verse's hymns), the results out of reach
- * under a hymn pushed from them and back with the keyboard down, `Cancel`
+ * under a hymn pushed from them, `Cancel`
  * folding it; the `#` putting the keyboard away and opening the drums
  * (adjustable, named, a turn of the hundreds setting the rest to 0, the
  * list following the number, `Open`, a swipe down and a tap outside closing
  * them, reaching nothing behind), chosen while they are open; on a hymn page
  * the bar over the player's bar, a result or `Open` putting the hymn in
  * the page's place, Back going home, the `#` giving way to the key dials;
+ * Back from any hymn opened with the find landing with the find closed and no
+ * keyboard up; the open bar's words clear of its controls at the usual text
+ * size and the largest;
  * the bar's glide between home and a hymn page and the capsule's growth,
  * filmed, and with Reduce Motion a fade at once; the `#` alone while All at
  * once is open; the box taking the words as typed; the bar on every frame of
@@ -355,17 +358,20 @@ async function results(d: IosDrive, k: Kit) {
   );
 }
 
-/** A hymn pushed from the results, and Back to them; the tap that must stay on the page lands where a result stood under none of the page's own buttons or links (its About this hymn line, its Favourite). */
+/** A hymn pushed from the results; the tap that must stay on the page lands where a result stood under none of the page's own buttons or links (its About this hymn line, its Favourite). */
 async function pushed(d: IosDrive, k: Kit) {
   const { report, drive } = d;
   let ns = await k.all();
   const listed = k.rows(ns);
   const first = listed[0];
   await k.pressRow(first?.rect);
-  ns = await k.until(k.opened, 5000);
+  await k.until(k.opened, 5000);
+  await Bun.sleep(1200);
+  ns = await k.all();
   const page = k.playing(ns);
   const labels = new Set(listed.map((n) => n.label));
-  const under = ns.filter((n) => labels.has(n.label)).length;
+  const seenUnder = ns.filter((n) => labels.has(n.label));
+  const under = seenUnder.length;
   const controls = ns
     .filter((n) => n.type === 'Button' || n.type === 'Link')
     .map((n) => n.rect ?? none);
@@ -377,29 +383,159 @@ async function pushed(d: IosDrive, k: Kit) {
   await Bun.sleep(1200);
   ns = await k.all();
   report(
-    'find: a hymn pushed from the results leaves them under it, unread and out of reach: a tap where a result stood stays on the page',
+    'find: a hymn pushed from the results leaves none of them read or in reach: a tap where a result stood stays on the page',
     second !== undefined &&
       page !== 'none' &&
       k.onPage(ns) &&
       under === 0 &&
       k.playing(ns) === page,
-    `results ${listed.length}, page ${page}, results read under it ${under}, page after a tap on ${second?.label ?? 'none'}'s place ${k.playing(ns)}`,
+    `results ${listed.length}, page ${page}, results read under it ${under} (${seenUnder.map((n) => `${n.type} ${n.label} ${JSON.stringify(n.rect)}`).join('; ')}), page after a tap on ${second?.label ?? 'none'}'s place ${k.playing(ns)}`,
   );
   await drive(['back']);
-  ns = await k.until((all) => !k.onPage(all) && k.rows(all).length > 0, 5000);
-  const back = k.byId(ns, 'find-box');
-  report(
-    'find: Back finds the results as left, the query kept and the keyboard down',
-    k.rows(ns)[0]?.label === first?.label && back?.value === 'John 3:16' && back.focused !== true,
-    `first=${k.rows(ns)[0]?.label ?? 'none'} value="${back?.value ?? 'none'}" focused=${back?.focused}`,
+  await k.until((all) => !k.onPage(all) && k.rows(all).length > 0, 5000);
+}
+
+/** The find after Back, read once the page has gone and the list has come to rest: closed (the capsule folded, no box and no Cancel) with no keyboard up, and the list's top row. */
+const afterBack = async (d: IosDrive, k: Kit) => {
+  await d.drive(['back']);
+  await k.until((all) => !k.onPage(all) && k.rows(all).length > 0, 5000);
+  await Bun.sleep(1200);
+  const ns = await k.all();
+  const box = k.byId(ns, 'find-box') !== undefined;
+  const cancel = k.byId(ns, 'find-cancel') !== undefined;
+  const keyboard = ns.some((n) => n.type === 'Keyboard');
+  const search = k.byId(ns, 'find-search') !== undefined;
+  const page = k.onPage(ns);
+  return {
+    closed: !box && !cancel && !keyboard && search && !page,
+    top: topRow(k, ns),
+    seen: `page=${page} box=${box} cancel=${cancel} keyboard=${keyboard} Search=${search}`,
+  };
+};
+
+/** Back from a hymn opened with the find lands where the reader was, the find closed: from the list by a result and by the `#` pressed over the open search (the owner's way, 29 Dec 2026), and from a hymn page, whose place the hymn takes, on the list. */
+async function backCloses(d: IosDrive, k: Kit) {
+  const searchFor = async (query: string) => {
+    await k.pressId('find-search');
+    await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+    await d.drive(['type', query]);
+    return k.until((all) => k.rows(all).some((n) => n.label?.startsWith('300, ')), 4000);
+  };
+  const rock = (ns: Node[]) => k.rows(ns).find((n) => n.label?.startsWith('300, '))?.rect;
+  await k.home();
+  await d.drive(['gesture', 'pan', '200', '600', '0', '-300', '800']);
+  await Bun.sleep(1500);
+  const stood = topRow(k, await k.all());
+  await k.pressRow(rock(await searchFor('Rock of Ages')));
+  const result = k.playing(await k.until(k.opened, 5000));
+  const byResult = await afterBack(d, k);
+  await d.screenshot('find-back', 402);
+  d.report(
+    'find: Back from a result opened on the list lands on the list where it stood, the find closed and no keyboard up',
+    result === '300' && byResult.closed && byResult.top === stood,
+    `page ${result}, then ${byResult.seen}, top row ${stood} before, ${byResult.top} after`,
   );
+  await k.home();
+  await k.pressId('find-search');
+  await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+  await openDrums(k);
+  await k.pressId('find-open');
+  const dialled = k.playing(await k.until(k.opened, 5000));
+  const byDrums = await afterBack(d, k);
+  d.report(
+    'find: Back from a hymn dialled over the open search lands on the list, the find closed and no keyboard up',
+    dialled !== 'none' && byDrums.closed,
+    `page ${dialled}, then ${byDrums.seen}`,
+  );
+  await k.hymn(100);
+  await k.pressRow(rock(await searchFor('Rock of Ages')));
+  const taken = k.playing(await k.until((all) => k.playing(all) === '300', 5000));
+  const fromPage = await afterBack(d, k);
+  d.report(
+    'find: Back from a result opened on a hymn page lands on the list, the find closed and no keyboard up',
+    taken === '300' && fromPage.closed,
+    `page ${taken}, then ${fromPage.seen}`,
+  );
+}
+
+/** The room the open bar keeps between its words and a control beside them, in points. */
+const WORDS_GAP = 8;
+
+/** The open bar at the usual text size and the largest, in light and dark: the box's words start clear of the magnifier's disk and end clear of the `#`, and the `#` and Cancel are each a whole 44-point target, Cancel 12 points off the capsule. */
+async function openBar(d: IosDrive, k: Kit) {
+  for (const size of ['large', 'accessibility-extra-extra-extra-large'] as const) {
+    await contentSize(d.udid, size);
+    for (const scheme of ['light', 'dark'] as const) {
+      await appearance(d.udid, scheme);
+      await k.home();
+      await k.pressId('find-search');
+      await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+      await Bun.sleep(900);
+      const ns = await k.all();
+      const at = (id: string) => k.byId(ns, id)?.rect ?? none;
+      const [capsule, mark, box, hash, cancel] = [
+        at('find-capsule'),
+        at('find-chosen'),
+        at('find-box'),
+        at('find-number'),
+        at('find-cancel'),
+      ];
+      const shot = await d.screenshot(`find-open-${size}-${scheme}`, 402);
+      const glass = glassOver(scheme);
+      const inkIn = (disk: Rect, ground: readonly [number, number, number]) => {
+        let [x0, x1, y0, y1] = [HASH, 0, HASH, 0];
+        for (let x = 2; x < HASH - 2; x += 0.5)
+          for (let y = 2; y < HASH - 2; y += 0.5) {
+            if (Math.hypot(x - HASH / 2, y - HASH / 2) > HASH / 2 - 2) continue;
+            if (near(shot.at((disk.x + x) * shot.scale, (disk.y + y) * shot.scale), ground, 24))
+              continue;
+            [x0, x1, y0, y1] = [Math.min(x0, x), Math.max(x1, x), Math.min(y0, y), Math.max(y1, y)];
+          }
+        return Math.max(x1 - x0, y1 - y0);
+      };
+      const cross = inkIn(cancel, glass);
+      const lens = inkIn(
+        mark,
+        shot.at((mark.x + 4) * shot.scale, (mark.y + HASH / 2) * shot.scale),
+      );
+      d.report(
+        `find: the open bar's cross and magnifier stand inside their disks, each 10 to 28 points across, ${size} text, ${scheme}`,
+        cross >= 10 && cross <= 28 && lens >= 10 && lens <= 28,
+        `cross ${cross}, magnifier ${lens}`,
+      );
+      let ends = box.x;
+      for (let x = Math.round(box.x * shot.scale); x < hash.x * shot.scale; x++)
+        for (let y = box.y + 8; y < box.y + box.height - 8; y += 0.5)
+          if (!near(shot.at(x, y * shot.scale), glass, 24)) ends = x / shot.scale;
+      d.report(
+        `find: the open bar's words stand clear of its controls, each a 44-point target, ${size} text, ${scheme}`,
+        box.width > 0 &&
+          box.x - (mark.x + mark.width) >= WORDS_GAP - 0.5 &&
+          ends > box.x + 40 &&
+          hash.x - ends >= WORDS_GAP - 0.5 &&
+          Math.abs(hash.width - HASH) < 1 &&
+          Math.abs(cancel.width - HASH) < 1 &&
+          Math.abs(cancel.height - HASH) < 1 &&
+          Math.abs(cancel.x - (capsule.x + capsule.width) - 12) < 1,
+        `disk ends ${Math.round(mark.x + mark.width)}, words ${Math.round(box.x)}..${ends.toFixed(1)}, # at ${Math.round(hash.x)} ${Math.round(hash.width)} wide, capsule ends ${Math.round(capsule.x + capsule.width)}, Cancel at ${Math.round(cancel.x)} ${Math.round(cancel.width)}x${Math.round(cancel.height)}`,
+      );
+      await k.pressId('find-cancel');
+    }
+  }
+  await contentSize(d.udid, 'large');
+  await appearance(d.udid, 'light');
 }
 
 /** Cancel folds the box and clears the query. */
 async function cancelled(d: IosDrive, k: Kit) {
   const { report } = d;
+  await k.pressId('find-search');
+  await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+  await d.drive(['type', 'grace']);
   await k.pressId('find-cancel');
-  const ns = await k.until((all) => k.byId(all, 'find-box') === undefined, 3000);
+  await k.until((all) => k.byId(all, 'find-box') === undefined, 3000);
+  await Bun.sleep(1200);
+  const ns = await k.all();
   const folded = k.byId(ns, 'find-capsule')?.rect ?? none;
   await k.pressId('find-search');
   const reopened = await k.until((all) => k.byId(all, 'find-box') !== undefined, 3000);
@@ -702,35 +838,6 @@ const topRow = (k: Kit, ns: Node[]) => {
   return `${row?.label?.split(',')[0] ?? 'none'}@${Math.round(row?.rect?.y ?? 0)}`;
 };
 
-/** Results flicked up while the keyboard is up (the drag puts it down), a hymn opened from them, and Back: the results stand where the reader left them, the same top row at the same height, as v2 keeps them. */
-async function keptPlace(d: IosDrive, k: Kit) {
-  await k.home();
-  await k.pressId('find-search');
-  await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
-  await d.drive(['type', 'amazing']);
-  await k.until((all) => all.some((n) => n.label === 'Hymns about this'), 4000);
-  await Bun.sleep(1500);
-  await d.drive(['gesture', 'pan', '200', '420', '0', '-170', '1400']);
-  await Bun.sleep(2500);
-  let ns = await k.all();
-  const left = topRow(k, ns);
-  const keyboard = ns.some((n) => n.type === 'Keyboard');
-  await k.pressRow(k.rows(ns).find((n) => n.label?.startsWith('163,'))?.rect);
-  await k.until(k.opened, 5000);
-  await Bun.sleep(1500);
-  await d.drive(['back']);
-  await k.until((all) => !k.onPage(all) && k.rows(all).length > 0, 5000);
-  await Bun.sleep(1500);
-  ns = await k.all();
-  const back = topRow(k, ns);
-  d.report(
-    'find: results flicked with the keyboard up, then a hymn opened from them and Back, stand where the reader left them, the same top row at the same height',
-    !keyboard && left !== 'none@0' && back === left,
-    `left ${left} back ${back} keyboard after the flick ${keyboard}`,
-  );
-  await k.pressId('find-cancel');
-}
-
 /** The find bar as `All at once` opens over the home list and closes: the `#` alone while it is open, standing where it stood, and Search beside it again once it closes. */
 async function tilesBar(d: IosDrive, k: Kit) {
   const barOf = (ns: Node[]) => {
@@ -891,15 +998,15 @@ async function heldResults(d: IosDrive, k: Kit) {
   const about = (ns: Node[]) => ns.some((n) => n.label === 'Hymns about this');
   await d.drive(['longpress', '200', '84', '2000']);
   const after = await k.until(k.opened, 3000);
-  await Bun.file(seam).delete();
   const page = k.playing(after);
-  await d.drive(['back']);
-  const back = await k.until(about, 4000);
-  const first = k.rows(back)[0]?.label?.split(',')[0] ?? 'none';
+  await typed(0);
+  const again = await k.until(about, 4000);
+  await Bun.file(seam).delete();
+  const first = k.rows(again)[0]?.label?.split(',')[0] ?? 'none';
   d.report(
     'find: a row held as the hymns about the query come in opens its hymn as the finger leaves it',
-    k.onPage(after) && page === first && about(back),
-    `page ${page}, the first result ${first}, the hymns about it in ${about(back)}`,
+    k.onPage(after) && page === first && about(again),
+    `page ${page}, the first result ${first}, the hymns about it in ${about(again)}`,
   );
 }
 
@@ -907,7 +1014,8 @@ const findSteps: ReadonlyArray<readonly [string, (d: IosDrive, k: Kit) => Promis
   ['folded', folded],
   ['searching', searching],
   ['unbroken', unbroken],
-  ['keptPlace', keptPlace],
+  ['backCloses', backCloses],
+  ['openBar', openBar],
   ['drums', drums],
   ['onHymn', onHymn],
   ['motion', motion],

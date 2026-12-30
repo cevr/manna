@@ -12,8 +12,9 @@
  * out. A press on `Search` opens search on the screen at the bar's `path`
  * (`searchOpen`, keyed by the path): the capsule grows leftward across the
  * screen into a focused search box, the chosen mark fades in behind the
- * box's magnifier, the `#` keeps the capsule's trailing end, and `Cancel`
- * stands at the bar's right. The results show over the screen
+ * box's magnifier, the `#` keeps the capsule's trailing end, and Cancel, a
+ * disk of the capsule's glass and height with a cross on it, stands
+ * `CANCEL_GAP` past the capsule at the bar's right. The results show over the screen
  * (`Results.tsx`). `Cancel` folds it back, and the mark fades out; between
  * two chosen controls the mark slides. With Reduce Motion on the growth is a
  * cross-fade alone and the mark jumps. While the keyboard is up the bar
@@ -23,7 +24,10 @@
  * The box is the pilot's phone field (`ui/SearchField.tsx`): no capitals or
  * autocorrect, a Search return key, its text grown with the text size to
  * v2's cap of 1.3; while it has focus and text a clear button (`Clear
- * text`, as the system's) empties it. VoiceOver's focus moves to the box
+ * text`, as the system's) takes the `#`'s place and empties it, so the
+ * capsule never holds more than one control past the words. The words keep
+ * `WORDS_GAP` from the control at either side, and the placeholder
+ * (`BOX_HINT`) fits between them on every phone. VoiceOver's focus moves to the box
  * as it opens from Search, and back to Search as it folds.
  *
  * The whole bar glides between its places (`glideOf`, `GLIDE`), over the
@@ -41,7 +45,7 @@ import { useAtom, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import { One, useKeyboardValues, useWindowSize, useReducedMotion } from 'one';
 import { useDerive, useValue, Values } from 'one/values';
-import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { plain, useCue } from '~/feel/cue';
 import {
@@ -64,9 +68,10 @@ import { MOST_SCALE } from '../player/scale';
 import { searchLabel } from '../ui/SearchField';
 import { useCappedTextSize } from '../ui/textSize';
 import './find.css';
-import { ClearMark, Magnifier } from './Marks';
+import { CancelMark, ClearMark, Magnifier } from './Marks';
 import {
   BOX_FADE,
+  BOX_HINT,
   capsuleWidthAt,
   CANCEL_GAP,
   dimOf,
@@ -78,6 +83,7 @@ import {
   markAcross,
   openWidthOf,
   REDUCED_FADE,
+  WORDS_GAP,
 } from './motion';
 import { focusesBox } from './rules';
 
@@ -132,17 +138,10 @@ export function FindBar({
   const box = useRef<HTMLInputElement | null>(null);
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const searchButton = useRef<HTMLButtonElement | null>(null);
-  // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
-  const cancelSide = useRef<HTMLDivElement | null>(null);
   const [editing, setEditing] = useState(false);
   const keyboard = useKeyboardValues().height;
   const width = Math.max(0, useWindowSize().width - 32);
-  const [cancelWidth, setCancelWidth] = useState(0);
-  useLayoutEffect(() => {
-    const measured = cancelSide.current?.clientWidth || 0;
-    if (measured !== cancelWidth) setCancelWidth(measured);
-  });
-  const open = openWidthOf(width, cancelWidth);
+  const open = openWidthOf(width);
   const chosen = chosenOf(row, drumsOpen);
 
   const progress = useValue(Number(row === 'open'));
@@ -227,6 +226,7 @@ export function FindBar({
     setSearching(opened);
   };
   const controls = drawn(row);
+  const clears = controls.includes('box') && editing && query !== '';
   const touch = touchOf(!wheel);
   /** A control in reach: only the `#` while the drums are open, and none while the wheel is. */
   const reached = (control: Control) => inReach(control, drumsOpen) && !wheel;
@@ -360,7 +360,7 @@ export function FindBar({
                   data-testid="find-box"
                   className="find-box"
                   aria-label={searchLabel}
-                  placeholder={searchLabel}
+                  placeholder={BOX_HINT}
                   value={query}
                   autoCapitalize="none"
                   autoCorrect="off"
@@ -373,6 +373,8 @@ export function FindBar({
                     minWidth: 0,
                     height: HASH,
                     margin: 0,
+                    marginLeft: WORDS_GAP,
+                    marginRight: WORDS_GAP,
                     padding: 0,
                     borderWidth: 0,
                     outline: 'none',
@@ -382,7 +384,7 @@ export function FindBar({
                     backgroundColor: 'transparent',
                   }}
                 />
-                {editing && query !== '' && (
+                {clears && (
                   <button
                     type="button"
                     data-testid="find-clear"
@@ -393,7 +395,7 @@ export function FindBar({
                       box.current?.focus();
                     }}
                     style={{
-                      width: 32,
+                      width: HASH,
                       height: HASH,
                       padding: 0,
                       borderWidth: 0,
@@ -409,14 +411,15 @@ export function FindBar({
                 )}
               </div>
             )}
-            <div style={{ position: 'relative', pointerEvents: touch }}>
-              {hash(hashLookOf(row, chosen))}
-            </div>
+            {!clears && (
+              <div style={{ position: 'relative', pointerEvents: touch }}>
+                {hash(hashLookOf(row, chosen))}
+              </div>
+            )}
           </div>
         )}
         {controls.includes('cancel') && (
           <div
-            ref={cancelSide}
             motion={{ opacity: fade }}
             aria-hidden={!inReach('cancel', drumsOpen)}
             style={{
@@ -430,23 +433,18 @@ export function FindBar({
               className="find-press"
               onClick={cancelSearch}
               style={{
-                minHeight: HASH,
+                width: HASH,
+                height: HASH,
                 padding: 0,
                 borderWidth: 0,
+                borderRadius: HASH / 2,
                 display: 'flex',
                 alignItems: 'center',
-                backgroundColor: 'transparent',
+                justifyContent: 'center',
+                backgroundColor: 'var(--glass)',
               }}
             >
-              <span
-                style={{
-                  fontSize,
-                  textSizeAdjust: 'none',
-                  color: 'var(--accent)',
-                }}
-              >
-                Cancel
-              </span>
+              <CancelMark tint="onGlass" />
             </button>
           </div>
         )}

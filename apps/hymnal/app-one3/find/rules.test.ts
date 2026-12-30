@@ -15,9 +15,9 @@ for (const name of [
   // oxlint-disable-next-line effect/noModuleMocks -- test:one3 runs with no bundler, so the hymnal's bundled data modules the bar's rules reach through the player's types are given empty, as no rule here reads them
   mock.module(name, () => ({ default: [] }));
 // oxlint-disable-next-line effect/noAsyncFunction -- the rules are imported once the bundled modules are in place
-const { dialledPlace, focusesBox } = await import('./rules');
+const { dialledPlace, focusesBox, searchLeft } = await import('./rules');
 
-test("the box takes the keyboard only for the search its own Search press opened: not for About's, nor one come back to", () => {
+test("the box takes the keyboard only for the search its own Search press opened: not for About's, nor one it did not ask for", () => {
   const pressed = searchAt('/', 'field');
   expect(focusesBox(pressed, pressed)).toBe(true);
   const about = searchAt('/', 'about');
@@ -25,6 +25,15 @@ test("the box takes the keyboard only for the search its own Search press opened
   expect(focusesBox(about, about)).toBe(false);
   expect(focusesBox(pressed, searchAt('/', 'field'))).toBe(false);
   expect(focusesBox(Option.none(), pressed)).toBe(false);
+});
+
+test('an open search closes as its screen is left, by a push or a replace, and not as its own screen comes in', () => {
+  const home = searchAt('/', 'field');
+  expect(searchLeft(home, '/', '/hymns/2')).toBe(true);
+  expect(searchLeft(searchAt('/hymns/2', 'field'), '/hymns/2', '/hymns/300')).toBe(true);
+  expect(searchLeft(home, '/', '/')).toBe(false);
+  expect(searchLeft(searchAt('/', 'about'), '/about', '/')).toBe(false);
+  expect(searchLeft(Option.none(), '/', '/hymns/2')).toBe(false);
 });
 
 test("the home list goes to the dialled hymn's row under its pinned topic, its topic's row for a topic's first hymn, and nowhere for a hymn it lacks", () => {
