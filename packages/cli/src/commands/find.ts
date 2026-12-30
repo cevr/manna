@@ -1,6 +1,6 @@
 import { BunServices } from '@effect/platform-bun';
 import { getBibleBookByName } from '@manna/core/bible';
-import { Find, keyVerse, type FindResult } from '@manna/core/find';
+import { Find, keyVerse, type FindResult, type Printing } from '@manna/core/find';
 import { findPaths, layerBunFind } from '@manna/core/find/bun';
 import { Console, Effect, Layer, Option, Schema } from 'effect';
 import { Argument, Command, Flag } from 'effect/cli';
@@ -35,12 +35,17 @@ const build = Flag.Boolean('build').pipe(
   Flag.withDefault(false),
 );
 
-const PioneerJson = Schema.Struct({
+const PrintingJson = {
   ref: Schema.String,
   code: Schema.String,
   title: Schema.String,
   author: Schema.String,
   year: Schema.OptionFromNullOr(Schema.String),
+};
+
+const PioneerJson = Schema.Struct({
+  ...PrintingJson,
+  reprints: Schema.Array(Schema.Struct(PrintingJson)),
 });
 
 /** `manna find --json`'s output. */
@@ -76,6 +81,13 @@ const resultJson = (result: FindResult) => {
   };
 };
 
+/** One printing: its ref, who wrote it, its book and its year. */
+const printingText = (printing: Printing): string =>
+  `${printing.ref}, ${printing.author}, ${printing.title}${Option.match(printing.year, {
+    onNone: () => '',
+    onSome: (year) => `, ${year}`,
+  })}`;
+
 /** One result as a block of plain lines: the reference and score, the verse, then why. */
 const resultLines = (result: FindResult): readonly string[] => [
   `${result.reference}  (score ${result.score.toFixed(4)})`,
@@ -85,22 +97,23 @@ const resultLines = (result: FindResult): readonly string[] => [
       Option.map((words) => `  words: ${words.join(', ')}`),
     ),
   ),
-  ...result.pioneers.map(
-    (pioneer) =>
-      `  pioneer: ${pioneer.ref}, ${pioneer.author}, ${pioneer.title}${Option.match(pioneer.year, {
-        onNone: () => '',
-        onSome: (year) => `, ${year}`,
-      })}`,
-  ),
+  ...result.pioneers.flatMap((pioneer) => [
+    `  pioneer: ${printingText(pioneer)}`,
+    ...Option.toArray(
+      Option.liftPredicate(pioneer.reprints, (reprints) => reprints.length > 0).pipe(
+        Option.map((reprints) => `    also printed: ${reprints.map(printingText).join('; ')}`),
+      ),
+    ),
+  ]),
 ];
 
 const HELP = `Find verses from an idea or half-remembered wording: loose words (BM25), the verse vectors and pioneer co-citation, fused.
 
-Each result shows why: the query words it matched, and up to three pioneer paragraphs that use the query's words beside it (ref, author, book, year).
+Each result shows why: the query words it matched, and up to three pioneer paragraphs that use the query's words beside it (ref, author, book, year). A paragraph printed more than once is one of the three, shown as its earliest printing that cites the verse, the others named under it.
 
 Run \`manna find --build\` once (and after the corpora or the pioneer list change) before searching.
 
---json prints {"query": string, "results": [{"reference": "John 3:16", "book": 43, "chapter": 3, "verse": 16, "text": string, "score": number, "words": [string], "pioneers": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null}]}]}, best first.`;
+--json prints {"query": string, "results": [{"reference": "John 3:16", "book": 43, "chapter": 3, "verse": 16, "text": string, "score": number, "words": [string], "pioneers": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null, "reprints": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null}]}]}]}, best first.`;
 
 const failWith = (message: string) =>
   Effect.gen(function* () {

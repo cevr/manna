@@ -143,13 +143,36 @@ const citedIn = (text: string): readonly number[] => {
 };
 
 const texts = Array.from({ length: 700 }, () => ({ text: paragraphText(), ref: reference() }));
-/** A page filed under two authors' books is there twice, one text and reference. */
-const paragraphs = [...texts, ...texts.slice(0, 90)].map((each, at) => ({
+/** A page filed under two authors' books is there twice, one text and reference, a group of two. */
+const single = [...texts, ...texts.slice(0, 90)].map((each, at) => ({
   id: at + 1,
   book: bookId(),
   ...each,
   verses: citedIn(each.text),
+  writer: '',
+  witness: (at % texts.length) + 1,
+  place: Math.floor(at / texts.length),
 }));
+
+/** Paragraphs of the made index printed again: each group's first is one of `single`, its others
+ *  stand under other references and books, a few with a word cut and a verse the first lacks, a few
+ *  under a writer of their own. */
+const reprinted = single.slice(100, 220).flatMap((first) =>
+  Arr.range(1, 1 + (g.next() % 3)).map((place) => ({
+    ...first,
+    book: bookId(),
+    ref: reference(),
+    text: `${first.text}${g.pick('', '', ' Amen.')}`,
+    verses: g.pick(first.verses, first.verses, citedIn(first.text)),
+    writer: g.pick('', '', 'Ellet Joseph Waggoner', 'É. J. Waggoner'),
+    witness: first.id,
+    place,
+  })),
+);
+const paragraphs = [
+  ...single,
+  ...reprinted.map((each, at) => ({ ...each, id: single.length + at + 1 })),
+];
 
 const sql = (text: string) => `'${text.replaceAll("'", "''")}'`;
 const rows = (table: string, values: readonly string[]) =>
@@ -183,12 +206,15 @@ INSERT INTO vectors VALUES (256, X'${verses.map(({ key }) => vectorOf(key)).join
 
 /** A pioneer index of made paragraphs. */
 export const PIONEER_SQL = `
-CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL, book INTEGER NOT NULL, ref TEXT NOT NULL);
+CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL, book INTEGER NOT NULL, ref TEXT NOT NULL, writer TEXT NOT NULL, witness INTEGER NOT NULL, place INTEGER NOT NULL);
 CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL);
 CREATE VIRTUAL TABLE paras_fts USING fts5(text, content=paras, content_rowid=id, tokenize='porter unicode61 remove_diacritics 1');
 ${rows(
   'paras',
-  paragraphs.map(({ id, book: of, ref, text }) => `${id}, ${sql(text)}, ${of}, ${sql(ref)}`),
+  paragraphs.map(
+    ({ id, book: of, ref, text, writer, witness, place }) =>
+      `${id}, ${sql(text)}, ${of}, ${sql(ref)}, ${sql(writer)}, ${witness}, ${place}`,
+  ),
 )}
 ${rows(
   'refs',
@@ -197,6 +223,7 @@ ${rows(
 INSERT INTO paras_fts(paras_fts) VALUES ('rebuild');
 CREATE INDEX refs_para ON refs (para);
 CREATE INDEX refs_verse ON refs (verse);
+CREATE INDEX paras_witness ON paras (witness, place);
 `;
 
 /** The stamped tables of a store of the writings of before local books. */

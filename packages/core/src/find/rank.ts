@@ -11,7 +11,7 @@ const FIND_POOL = 50;
 /** How many pioneer paragraphs the word search returns for co-citation. */
 const FIND_PARAGRAPHS = 200;
 
-/** How many of those paragraphs co-citation reads (tuned on dev). */
+/** How many of the texts those paragraphs print co-citation reads (tuned on dev). */
 const FIND_DEPTH = 25;
 
 /** The width of the verse vectors: the current model's first 256 dimensions as int8. */
@@ -21,7 +21,7 @@ export const FIND_WIDTH = 256;
  *  (tuned on dev by the ties eval). */
 export const FIND_WEIGHTS = { loose: 1, vectors: 3, cocite: 3 } as const;
 
-/** How many pioneer paragraphs a result shows. */
+/** How many pioneer texts a result shows. */
 const FIND_SHOWN = 3;
 
 /** A verse as one number: book, chapter and verse packed so the order is canonical. */
@@ -106,9 +106,9 @@ export const nearest = (input: {
   return best.map((entry) => entry.row);
 };
 
-/** A pioneer paragraph a result shows: its ref, its book's code, title and author, and the year
- *  `shownYear` gives for it (none when the book shows no year). */
-interface FindPioneer {
+/** A pioneer paragraph as printed in one place: its ref, its book's code and title, who wrote it,
+ *  and the year `shownYear` gives for it (none when the book shows no year). */
+export interface Printing {
   readonly ref: string;
   readonly code: string;
   readonly title: string;
@@ -116,8 +116,47 @@ interface FindPioneer {
   readonly year: Option.Option<string>;
 }
 
+/** A pioneer text a result shows, in its earliest printing that cites the verse, with its other
+ *  printings, the earliest first. */
+interface FindPioneer extends Printing {
+  readonly reprints: readonly Printing[];
+}
+
+/** A pioneer paragraph as the index holds it: its ref, its book, and who wrote it where the book's
+ *  row names another than its author. */
+export interface IndexedParagraph {
+  readonly ref: string;
+  readonly book: number;
+  readonly writer: Option.Option<string>;
+}
+
+/** An indexed paragraph as a printing to show, none when its book has no row. */
+export const printingOf = (
+  paragraph: IndexedParagraph,
+  bookOf: (id: number) => Option.Option<PioneerBook>,
+): Option.Option<Printing> =>
+  Option.map(bookOf(paragraph.book), (row) => ({
+    ref: paragraph.ref,
+    code: row.code,
+    title: row.title,
+    author: Option.getOrElse(paragraph.writer, () => row.author),
+    year: shownYear(row, paragraph.ref),
+  }));
+
+/** The printings beside a shown one, each ref and author once: a page filed under two authors' books
+ *  is named under each. */
+const reprintsOf = (shown: Printing, printings: readonly Printing[]): readonly Printing[] => {
+  const nameOf = ({ ref, author }: Printing) => `${ref}\t${author}`;
+  const named = new Set([nameOf(shown)]);
+  return printings.filter((one) => {
+    const isNew = !named.has(nameOf(one));
+    named.add(nameOf(one));
+    return isNew;
+  });
+};
+
 /** One verse `manna find` returns, with why: the query words the loose leg matched in it, and
- *  the pioneer paragraphs that use the query's words beside it. */
+ *  the pioneer texts that use the query's words beside it. */
 export interface FindResult {
   readonly key: number;
   readonly reference: string;
@@ -137,11 +176,10 @@ export interface FindReader {
   ) => readonly number[];
   readonly paragraphs: (query: string, limit: number) => readonly number[];
   readonly refsOf: (paragraph: number) => readonly number[];
+  readonly printingsOf: (paragraph: number) => readonly number[];
   readonly matches: (word: string, key: number) => boolean;
   readonly verseText: (key: number) => string;
-  readonly paragraph: (
-    id: number,
-  ) => Option.Option<{ readonly ref: string; readonly book: number }>;
+  readonly paragraph: (id: number) => Option.Option<IndexedParagraph>;
 }
 
 /** What one search asks. */
@@ -162,9 +200,30 @@ export const referenceOf = (key: number): string => {
   return `${name} ${chapter}:${verse}`;
 };
 
+/** One pioneer text the word search found: each printing of it, the earliest first, with the verses
+ *  it cites. */
+interface PioneerText {
+  readonly printings: readonly { readonly id: number; readonly verses: readonly number[] }[];
+}
+
+/** The first `FIND_DEPTH` texts that found paragraphs print, best first. */
+const textsOf = (reader: FindReader, found: readonly number[]): readonly PioneerText[] => {
+  const seen = new Set<number>();
+  const texts: PioneerText[] = [];
+  for (const id of found) {
+    if (texts.length === FIND_DEPTH) break;
+    if (seen.has(id)) continue;
+    const printings = reader.printingsOf(id);
+    for (const one of printings) seen.add(one);
+    texts.push({ printings: printings.map((one) => ({ id: one, verses: reader.refsOf(one) })) });
+  }
+  return texts;
+};
+
 /** The three legs fused, best first, each verse with why. The loose and vector legs hand their
- *  first `FIND_POOL` verses; co-citation counts the verses the first `FIND_DEPTH` pioneer
- *  paragraphs cite, weighed by rank; `bookOf` gives a paragraph's book row. */
+ *  first `FIND_POOL` verses; co-citation counts the verses the first `FIND_DEPTH` pioneer texts cite,
+ *  weighed by rank, a text printed more than once standing once, at its best printing's place, for
+ *  every verse a printing of it cites; `bookOf` gives a paragraph's book row. */
 export const findIn = (
   reader: FindReader,
   ask: FindQuery,
@@ -173,9 +232,10 @@ export const findIn = (
   const loose = reader.loose(ask.query, FIND_POOL, ask.book);
   const vectors = reader.nearest(ask.vector, FIND_POOL, ask.book);
   const found = reader.paragraphs(ask.query, FIND_PARAGRAPHS);
+  const read = textsOf(reader, found);
   const cocite = citedVerses({
-    paragraphs: found,
-    refsOf: reader.refsOf,
+    paragraphs: read,
+    refsOf: ({ printings }) => printings.flatMap(({ verses }) => verses),
     depth: FIND_DEPTH,
     weighing: 'rank',
   })
@@ -188,15 +248,17 @@ export const findIn = (
   const looseSet = new Set(loose);
   const citeSet = new Set(cocite);
   const words = contentWords(ask.query);
-  const read = found.slice(0, FIND_DEPTH);
-  const pioneerOf = (id: number): Option.Option<FindPioneer> =>
-    Option.flatMap(reader.paragraph(id), (paragraph) =>
-      Option.map(bookOf(paragraph.book), (row) => ({
-        ref: paragraph.ref,
-        code: row.code,
-        title: row.title,
-        author: row.author,
-        year: shownYear(row, paragraph.ref),
+  const shown = (id: number) =>
+    Option.flatMap(reader.paragraph(id), (paragraph) => printingOf(paragraph, bookOf));
+  const pioneerOf = (text: PioneerText, key: number): Option.Option<FindPioneer> =>
+    Option.fromUndefinedOr(text.printings.find(({ verses }) => verses.includes(key))).pipe(
+      Option.flatMap(({ id }) => shown(id)),
+      Option.map((first) => ({
+        ...first,
+        reprints: reprintsOf(
+          first,
+          text.printings.flatMap(({ id }) => Option.toArray(shown(id))),
+        ),
       })),
     );
   return fused.map(({ key, score }) => {
@@ -204,10 +266,7 @@ export const findIn = (
     if (looseSet.has(key)) matched = words.filter((word) => reader.matches(word, key));
     let pioneers: readonly FindPioneer[] = [];
     if (citeSet.has(key)) {
-      pioneers = read
-        .filter((id) => reader.refsOf(id).includes(key))
-        .flatMap((id) => Option.toArray(pioneerOf(id)))
-        .slice(0, FIND_SHOWN);
+      pioneers = read.flatMap((text) => Option.toArray(pioneerOf(text, key))).slice(0, FIND_SHOWN);
     }
     return {
       key,

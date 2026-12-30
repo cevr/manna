@@ -616,7 +616,10 @@ describe('manna ties', () => {
                 ref: one.ref,
                 text: one.text,
                 verses: [dan13, dan14],
+                writer: Option.none(),
+                printing: { witness: at + 1, place: 0 },
               })),
+            printings: () => [],
             verseText: () => 'verse',
           };
           const [tie] = tiesIn(reader, { verses: [dan14], limit: 1, author: Option.none() }, (id) =>
@@ -704,7 +707,10 @@ describe('manna ties', () => {
                 ref: one.ref,
                 text: one.text,
                 verses: one.verses ?? [dan13, dan14],
+                writer: Option.none(),
+                printing: { witness: at + 1, place: 0 },
               })),
+            printings: () => [],
             verseText: () => 'verse',
           };
           return (limit: number, author: Option.Option<string> = Option.none()) =>

@@ -17527,7 +17527,12 @@
       "yearFrom": "the credit lines that close its articles, LOF_ATJ 68.1: \"Bible Echo, August 1, 1890\" to LOF_ATJ 135.7: \"Advent Review and Sabbath Herald , Oct. 2, 1900\"; chapter 1 has none and is SITI March 25,  1889, page 167.62",
       "yearBasis": "series",
       "yearRange": [1889, 1900],
-      "attribution": "Ellet Joseph Waggoner: chapters 1, 3 and 5 to 8, which his own volumes in the corpus print; the book names no writer for them and the corpus gives the whole book to Jones",
+      "attribution": "Ellet Joseph Waggoner: chapters 1, 3 and 5 to 8, which his own volumes in the corpus print and no volume of Jones's does: chapter 1 in SITI March 25,  1889, page 167.62; 3 in SITI October 13,  1890, page 506.11 to 514.4, signed \"E. J. W.\"; 5 in SITI May 12,  1890, page 155.63 to 155.70, signed \"E. J. W.\"; 6 in SITI April 8,  1886, page 215.10; 7 in PTUK August 25,  1892, page 264.1; 8 in PTUK June 11,  1896, page 369.5, unsigned, so by that volume's writer alone; the book names no writer for them and the corpus gives the whole book to Jones",
+      "writers": [
+        { "from": "LOF_ATJ 7", "to": "LOF_ATJ 12.3", "author": "Ellet Joseph Waggoner" },
+        { "from": "LOF_ATJ 45", "to": "LOF_ATJ 48.2", "author": "Ellet Joseph Waggoner" },
+        { "from": "LOF_ATJ 65", "to": "LOF_ATJ 77.2", "author": "Ellet Joseph Waggoner" }
+      ],
       "citations": "printed",
       "apparatus": [
         {

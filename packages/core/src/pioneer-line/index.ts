@@ -23,6 +23,14 @@ const LaterApparatus = Schema.Struct({
 });
 type LaterApparatus = typeof LaterApparatus.Type;
 
+/** A run of a book that another than its author wrote (a chapter, or several), from the paragraph
+ *  with corpus ref code `from` to the one with `to` in corpus order. */
+const WrittenBy = Schema.Struct({
+  from: Schema.String,
+  to: Schema.String,
+  author: Schema.String,
+});
+
 /** Where a row's year comes from: the book's own imprint (title page, copyright line, its own
  *  dateline), its text dating itself by one of the four rules of `YearRule`, only the latest year
  *  its text carries (a floor: the work is of that year or later), only a bound from the series it
@@ -64,6 +72,8 @@ export const PioneerBook = Schema.Struct({
     }),
   ),
   apparatus: Schema.optionalKey(Schema.Array(LaterApparatus)),
+  /** The runs of the book another than `author` wrote, each under its writer's name. */
+  writers: Schema.optionalKey(Schema.Array(WrittenBy)),
   /** The corpus's copy prints its verse citations as plain text, with no link to read them from, so
    *  the index reads them from the text. */
   citations: Schema.optionalKey(Schema.Literal('printed')),
@@ -231,11 +241,12 @@ export interface CorpusParagraph {
   readonly order: number;
 }
 
-/** The places of a book's later apparatus, each range from its `from` paragraph to its `to` in
- *  corpus order, and the ref codes the book's paragraphs lack. */
-export const apparatusSpans = (book: PioneerBook, paragraphs: readonly CorpusParagraph[]) => {
+/** The places of ranges of ref codes in a book, and the codes its paragraphs lack. */
+export const spansOf = (
+  ranges: readonly { readonly from: string; readonly to: string }[],
+  paragraphs: readonly CorpusParagraph[],
+) => {
   const orderOf = new Map(paragraphs.map((paragraph) => [paragraph.code, paragraph.order]));
-  const ranges = book.apparatus ?? [];
   return {
     spans: ranges.flatMap((range) =>
       Option.toArray(
@@ -246,6 +257,30 @@ export const apparatusSpans = (book: PioneerBook, paragraphs: readonly CorpusPar
       ),
     ),
     missing: ranges.flatMap((range) => [range.from, range.to]).filter((code) => !orderOf.has(code)),
+  };
+};
+
+/** The places of a book's later apparatus, each range from its `from` paragraph to its `to` in
+ *  corpus order, and the ref codes the book's paragraphs lack. */
+export const apparatusSpans = (book: PioneerBook, paragraphs: readonly CorpusParagraph[]) =>
+  spansOf(book.apparatus ?? [], paragraphs);
+
+/** Who wrote each paragraph of a book that its row gives another writer than its author, by the
+ *  paragraph's place, and the ref codes the book's paragraphs lack. */
+export const writersOf = (book: PioneerBook, paragraphs: readonly CorpusParagraph[]) => {
+  const runs = (book.writers ?? []).map(({ author, ...range }) => ({
+    author,
+    ...spansOf([range], paragraphs),
+  }));
+  return {
+    writers: new Map(
+      runs.flatMap(({ author, spans }) =>
+        paragraphs
+          .filter(({ order }) => inApparatus(spans, order))
+          .map(({ order }) => [order, author] as const),
+      ),
+    ),
+    missing: runs.flatMap((run) => run.missing),
   };
 };
 

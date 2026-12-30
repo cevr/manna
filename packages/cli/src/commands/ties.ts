@@ -32,13 +32,18 @@ const json = Flag.Boolean('json').pipe(
   Flag.withDefault(false),
 );
 
-const SourceJson = Schema.Struct({
+const PrintingJson = {
   ref: Schema.String,
   filed: Schema.Array(
     Schema.Struct({ code: Schema.String, title: Schema.String, author: Schema.String }),
   ),
   year: Schema.OptionFromNullOr(Schema.String),
+};
+
+const SourceJson = Schema.Struct({
+  ...PrintingJson,
   excerpt: Schema.String,
+  reprints: Schema.Array(Schema.Struct(PrintingJson)),
 });
 
 const VerseJson = { book: Schema.Int, chapter: Schema.Int, verse: Schema.Int };
@@ -84,14 +89,18 @@ const plural = (count: number, one: string) => {
   return `${count} ${one}s`;
 };
 
-/** A source as plain lines: its ref code, each book it is filed under with its author, its year,
- *  then its words. */
+/** A printing: its ref code, each book it is filed under with its author, and its year. */
+const printingText = ({ ref, filed, year }: Pick<TieSource, 'ref' | 'filed' | 'year'>): string =>
+  `${ref}: ${filed.map((row) => `${row.author}, ${row.title} (${row.code})`).join('; ')}${Option.match(
+    year,
+    { onNone: () => '', onSome: (shown) => `, ${shown}` },
+  )}`;
+
+/** A source as plain lines: its printing, its words, then each other printing of its text. */
 const sourceLines = (source: TieSource): readonly string[] => [
-  `   - ${source.ref}: ${source.filed.map((row) => `${row.author}, ${row.title} (${row.code})`).join('; ')}${Option.match(
-    source.year,
-    { onNone: () => '', onSome: (year) => `, ${year}` },
-  )}`,
+  `   - ${printingText(source)}`,
   `     "${source.excerpt}"`,
+  ...source.reprints.map((reprint) => `     also printed: ${printingText(reprint)}`),
 ];
 
 const passageMark = (tie: Tie) => {
@@ -111,11 +120,11 @@ const HELP = `The verses the pioneers cite beside a verse: two verses cited in o
 
 The order: ties many pioneers agree on first, those more distinct authors make before fewer, and among equals the larger vote. A paragraph's vote is one over how many verses it cites, and a quarter of that when it names the pair only inside one citation such as "14:6-12". Ties in the asked verse's own passage (its chapter, at most 9 verses away) come after the others and are marked "same passage"; ties one author or one paragraph makes come last. Each counts within --limit.
 
-A range ("Hebrews 8:1-2") is read as its verses: a paragraph citing any of them counts once, and no tie points inside the range. Each tie shows how many paragraphs and distinct authors make it, and up to three sources, best first (a source that is more than a citation list before one that is only that): the ref code, the book and its author, the year, and the sentences that hold the two citations. A periodical page filed under two authors' books is one source.
+A range ("Hebrews 8:1-2") is read as its verses: a paragraph citing any of them counts once, and no tie points inside the range. Each tie shows how many paragraphs and distinct authors make it, and up to three sources, best first (a source that is more than a citation list before one that is only that): the ref code, the book and its author, the year, and the sentences that hold the two citations. A periodical page filed under two authors' books is one source. A paragraph printed more than once counts once, as its earliest printing that makes the tie, the others named under it.
 
 It reads the pioneer index \`manna find --build\` builds and never builds it.
 
---json prints {"reference": "Daniel 8:14", "verses": [{"book": 27, "chapter": 8, "verse": 14}], "ties": [{"reference": "Revelation 14:12", "book": 66, "chapter": 14, "verse": 12, "text": string, "kind": "together", "passage": boolean, "paragraphs": number, "authors": [string], "sources": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null, "excerpt": string}]}]}, best first.`;
+--json prints {"reference": "Daniel 8:14", "verses": [{"book": 27, "chapter": 8, "verse": 14}], "ties": [{"reference": "Revelation 14:12", "book": 66, "chapter": 14, "verse": 12, "text": string, "kind": "together", "passage": boolean, "paragraphs": number, "authors": [string], "sources": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null, "excerpt": string, "reprints": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null}]}]}]}, best first.`;
 
 const failWith = (message: string) =>
   Effect.gen(function* () {
