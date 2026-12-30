@@ -32,6 +32,47 @@ describe("the pilot's simulator is reached only while it is held muted", () => {
     }),
   );
 
+  it.effect('no other way through the door starts a simulator before the mute is held', () =>
+    Effect.sync(() => {
+      const { door } = doorWith();
+      const starts = [
+        ['idb', 'boot', udid],
+        ['idb', 'launch', 'im.cvr.hymnal'],
+        ['idb', 'ui', 'tap', '1', '2'],
+        ['xcrun', 'simctl', '--set', 'testing', 'boot', udid],
+        ['xcrun', 'xcodebuild', 'test'],
+        ['xcrun', '--sdk', 'iphonesimulator', 'simctl', 'boot', udid],
+        ['bun', 'x', 'agent-device', 'open', 'im.cvr.hymnal'],
+        ['bun', 'run', 'ios'],
+      ];
+      for (const argv of starts) expect(() => door.admit(argv)).toThrow(/is not held muted/);
+      door.ended(['sim-mute', 'hold', udid], 0);
+      for (const argv of starts) expect(() => door.admit(argv)).not.toThrow();
+    }),
+  );
+
+  it.effect('what starts nothing on a simulator needs no mute', () =>
+    Effect.sync(() => {
+      const { door } = doorWith();
+      for (const argv of [
+        ['idb', 'list-targets'],
+        ['xcrun', 'simctl', 'shutdown', udid],
+        ['xcrun', 'swiftc', '-O', 'words.swift', '-o', 'words'],
+        ['bun', 'run', 'build:app-one3:ios'],
+        ['plutil', '-p', 'Info.plist'],
+      ])
+        expect(() => door.admit(argv)).not.toThrow();
+    }),
+  );
+
+  it.effect('the spawner knows no other program that starts a simulator', () =>
+    Effect.sync(() => {
+      for (const program of ['argent', 'xcodebuild', 'open', 'osascript', 'sh', 'bunx', 'npx'])
+        // @ts-expect-error -- none of these is one of its tools
+        expect(() => start([program, '--version'])).toThrow(/no such tool/);
+    }),
+  );
+
   it.effect('a hold that failed opens nothing; one that held does, until it is released', () =>
     Effect.sync(() => {
       const { door } = doorWith();

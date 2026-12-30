@@ -14,9 +14,21 @@ interface Run {
   session: ReadonlyArray<string>;
 }
 
-/** The tools that reach a simulator, whose app may play. */
-const reaches = ([program, tool, verb]: ReadonlyArray<string>) =>
-  program === 'agent-device' || (program === 'xcrun' && tool === 'simctl' && verb !== 'shutdown');
+/** Whether a command may start a simulator or reach the app in one, which may play: every command of a program that can, but those that start nothing. */
+const reaches = ([program, tool, verb]: ReadonlyArray<string>) => {
+  switch (program) {
+    case 'agent-device':
+      return true;
+    case 'idb':
+      return tool !== 'list-targets';
+    case 'xcrun':
+      return tool !== 'swiftc' && !(tool === 'simctl' && verb === 'shutdown');
+    case 'bun':
+      return !(tool === 'run' && verb === 'build:app-one3:ios');
+    default:
+      return false;
+  }
+};
 
 /**
  * What stands between the steps and the simulator, so no hymn reaches the
