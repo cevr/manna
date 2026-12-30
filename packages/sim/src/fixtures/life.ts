@@ -55,6 +55,7 @@ import { ChildProcessSpawner } from 'effect/process';
 
 import { runSim } from '../command.ts';
 import { DriveLive, type Place } from '../drive.ts';
+import { MuteStandIn } from './mute.ts';
 import { ToolFailed } from '../errors.ts';
 import { Os } from '../os.ts';
 import { APP } from './contain.ts';
@@ -794,7 +795,7 @@ export const run = (w: World, cmd: Cmd, plan: Plan = {}): Promise<Ended> => {
   );
   const program = runSim(place, argsOf(w, cmd)).pipe(
     Effect.provideService(Os, os),
-    Effect.provide(Layer.provideMerge(DriveLive, services)),
+    Effect.provide(Layer.provideMerge(DriveLive, Layer.merge(MuteStandIn, services))),
     Effect.provideService(Console.Console, quiet),
     Effect.provide(BunServices.layer),
     fast,

@@ -217,6 +217,17 @@ export const hostError = (error: PlatformError): Escaped | HostFailed => {
   return HostFailed.make({ reason: error.message });
 };
 
+/** The simulator's sound could not be kept off the Mac's speakers, so nothing was started in it. */
+export class MuteRefused extends Schema.TaggedError<MuteRefused>()('MuteRefused', {
+  simulator: Schema.String,
+  /** What the mute's tool said: why, and what fixes it. */
+  reason: Schema.String,
+}) {
+  override get message() {
+    return `${this.simulator} cannot be muted, so nothing was started: ${this.reason}`;
+  }
+}
+
 /** Any failure a command reports. */
 export const SimError = Schema.Union([
   WarmCheckout,
@@ -237,5 +248,6 @@ export const SimError = Schema.Union([
   Unhealthy,
   BootRefused,
   StateBusy,
+  MuteRefused,
 ]);
 export type SimError = typeof SimError.Type;

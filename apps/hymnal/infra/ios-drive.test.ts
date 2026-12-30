@@ -66,8 +66,10 @@ const starters = new Map<string, Starter>(
       commands: ['sqlite3 -safe * *', 'sqlite3 -safe -readonly * *'],
     },
     'ios-sim.ts': {
-      runs: "The simulator's settings: simctl to boot it, install the app, open the app's own links, and set text size, appearance and preferences.",
+      runs: "The simulator's settings: sim-mute to hold it off the Mac's speakers, simctl to boot it, install the app, open the app's own links, and set text size, appearance and preferences.",
       commands: [
+        'sim-mute hold *',
+        'sim-mute release *',
         'xcrun simctl list devices --json',
         'xcrun simctl boot *',
         'xcrun simctl bootstatus * -b',

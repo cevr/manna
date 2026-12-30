@@ -37,6 +37,10 @@ The owner's rules:
   shot or a video. Heartseed is a quiet app (`quiet` in `sim-app.ts`): a
   journey takes no video, and one with a step whose receipt is `both` or
   `shot` is refused as `BadJourney`.
+- The simulator is muted by itself: every `sim` command holds it off the Mac's
+  speakers for as long as it is booted, and fails as `MuteRefused`, saying why
+  and what fixes it, when it cannot. Wrap nothing by hand
+  (`packages/sim/sim-mute/README.md`).
 - The microphone stays revoked.
 
 Run every command from the repo root of a worktree of the commit under
@@ -499,7 +503,8 @@ one.
 bun run --cwd apps/heartseed sim down
 ```
 
-`sim down` closes the driver session, shuts down `verify-heartseed` (kept
+`sim down` closes the driver session, shuts down `verify-heartseed` and ends
+its mute (`verify-heartseed` is kept
 for the next drive, never erased), asks agent-device to stop its daemon in
 the drive's own HOME (the state folder's `home`), stops the dev server by
 its recorded pid and start time (never by name or port), and only then

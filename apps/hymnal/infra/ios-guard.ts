@@ -107,8 +107,11 @@ const scan = (source: string, starter: Starter | undefined): Scan => {
     const property = propertyOf(m);
     if (makers.has(property)) findings.add(`reads .${property}`);
     const of = m.object.type === 'Identifier' ? m.object.name : '';
-    const which = starter?.spawns === true && of === 'Bun' && property === 'which';
-    if (!m.computed && (which || members.get(of)?.has(property))) read.add(m.object);
+    const spawners =
+      starter?.spawns === true &&
+      ((of === 'Bun' && (property === 'which' || property === 'spawnSync')) ||
+        (of === 'process' && property === 'on'));
+    if (!m.computed && (spawners || members.get(of)?.has(property))) read.add(m.object);
     if (m.object.type === 'MetaProperty' && !m.computed && ['url', 'dir'].includes(property))
       read.add(m.object);
   };

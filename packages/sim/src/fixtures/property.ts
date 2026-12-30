@@ -36,6 +36,7 @@ import { ChildProcessSpawner } from 'effect/process';
 import { App, defineApp } from '../app.ts';
 import { runSim } from '../command.ts';
 import { Drive, type DriveMembers, DriveLive, type Outcome, type Place } from '../drive.ts';
+import { MuteStandIn } from './mute.ts';
 import type { Platform } from '../result.ts';
 
 /** The start's two shell scripts stand in a plan by these names (`scriptless`). */
@@ -374,7 +375,10 @@ const standInHost = () => {
       );
     }),
   );
-  const live = Layer.provideMerge(DriveLive, Layer.mergeAll(spawner, files, server, Path.layer));
+  const live = Layer.provideMerge(
+    DriveLive,
+    Layer.merge(MuteStandIn, Layer.mergeAll(spawner, files, server, Path.layer)),
+  );
   return { host, live };
 };
 

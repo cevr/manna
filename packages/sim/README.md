@@ -41,8 +41,29 @@ verify-heartseed skill drives through them.
 | `src/screen.ts`                  | The iOS screen as numbers: `sim read`'s readout, the view a scroll pans |
 | `src/ledger.ts`                  | `@manna/sim/ledger`: a One 3 conversion ledger held to an app's sources |
 | `src/errors.ts`, `src/result.ts` | The tagged errors and the JSON results                                  |
+| `src/mute.ts`                    | `@manna/sim/mute`: the mute, and the one door to `simctl`'s starts      |
+| `sim-mute/`                      | The tool that keeps the Simulator off the speakers, and its ear check   |
 | `src/tools.ts`                   | Running a tool to its end, and the readiness wait                       |
 | `src/index.ts`                   | `launch`: an app's script in one call                                   |
+
+## The mute
+
+No simulator this driver starts plays through the Mac's speakers. `boot`
+holds the app's simulator muted (`sim-mute/README.md`) before its first
+`simctl` call, and every later iOS step holds it again before it touches the
+app, so a mute that died is made anew. When it cannot be held the step fails
+as `MuteRefused`, its message why and what fixes it, and nothing was started.
+The mute lasts while the simulator is booted: `down` ends it after the
+shutdown and gives the peak the app played into it (`detail.mute`), and a
+`boot` that fails or is stopped shuts down the simulator it started and ends
+its mute. A person or a brief never wraps a command, and no flag or variable
+turns it off.
+
+A script of an app reaches a simulator through the same door: `muting(simulator,
+work)` around work on one already booted, or `hold(simulator)`, which answers
+the `Quiet` device `simctl` takes, over `MuteLive`. The gate's `sim-quiet` leg
+fails on a `simctl` start, an `agent-device` call or a `run:ios` in any file
+that goes round it.
 
 ## Journeys in order
 

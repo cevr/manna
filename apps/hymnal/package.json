@@ -124,7 +124,7 @@
   "scripts": {
     "postinstall": "one patch || true",
     "dev": "one dev",
-    "ios": "one run:ios",
+    "ios": "../../packages/sim/sim-mute/sim-mute hold any && one run:ios",
     "android": "one run:android",
     "build": "one build",
     "build:one3": "bun vite/hymnal-gen.ts && sh scripts/one3-bin.sh build --outdir .one/web",

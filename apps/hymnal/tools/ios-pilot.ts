@@ -16,7 +16,9 @@
  * (`bun run build:app-one3:ios`) unless `--no-build`, installs it on the
  * simulator named `verify-hymnal-one3` (`IOS_PILOT_SIMULATOR` names another),
  * and leaves that simulator shut down at its default text size and light
- * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
+ * appearance. It holds the simulator muted by itself for the whole run
+ * (`tools/ios-mute.ts`), refuses to start when it cannot, and prints the peak
+ * the app played into the mute last. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
  * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`, `cues`, `brand`) runs only those
  * checks.
@@ -229,8 +231,10 @@ const inkHeight = (
 await folder(shots);
 if (!Bun.argv.includes('--no-build')) {
   const built = await appBuilt();
-  if (built.exitCode !== 0)
+  if (built.exitCode !== 0) {
+    await shutDown(udid);
     throw new Error(`the pilot's iOS build failed: ${built.stderr.slice(-600)}`);
+  }
 }
 /** The built app installed afresh, its store empty, and the simulator's display settings at their defaults, whatever a step or a run before left: a step that throws leaves its Reduce Motion, text size and appearance on. */
 const afresh = async () => {

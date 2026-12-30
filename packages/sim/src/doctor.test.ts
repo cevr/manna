@@ -13,6 +13,7 @@ import { type ChildProcess, ChildProcessSpawner } from 'effect/process';
 
 import { runSim } from './command.ts';
 import { DriveLive, type Place } from './drive.ts';
+import { MuteStandIn } from './fixtures/mute.ts';
 import { decodeResult } from './fixtures/lines.ts';
 import { probeApp } from './fixtures/probe.ts';
 import type { Session } from './result.ts';
@@ -93,7 +94,14 @@ const doctorOn = (platform: Session['platform']) => {
       ),
     );
     return { exit, lines: host.lines, printed: printed.map((line) => decodeResult(line)) };
-  }).pipe(Effect.provide(Layer.provideMerge(DriveLive, Layer.mergeAll(host.layer, Unreachable))));
+  }).pipe(
+    Effect.provide(
+      Layer.provideMerge(
+        DriveLive,
+        Layer.merge(MuteStandIn, Layer.mergeAll(host.layer, Unreachable)),
+      ),
+    ),
+  );
 };
 
 describe('sim doctor', () => {

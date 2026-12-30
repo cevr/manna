@@ -33,6 +33,7 @@ import { type ChildProcess, ChildProcessSpawner } from 'effect/process';
 import type { App } from '../app.ts';
 import { runSim } from '../command.ts';
 import { DriveLive, type Place } from '../drive.ts';
+import { MuteStandIn } from './mute.ts';
 import { Escaped } from '../errors.ts';
 import { fast } from './fast-clock.ts';
 import { land, LOOP, treeEscapes } from './oracle.ts';
@@ -727,7 +728,7 @@ const runCase = async (
     Layer.succeed(HttpClient.HttpClient, standInHttp(run)),
   );
   const program = runSim(layout.place, command.args(layout)).pipe(
-    Effect.provide(Layer.provideMerge(DriveLive, host)),
+    Effect.provide(Layer.provideMerge(DriveLive, Layer.merge(MuteStandIn, host))),
     Effect.provideService(Console.Console, capture(run)),
     Effect.provide(BunServices.layer),
   );

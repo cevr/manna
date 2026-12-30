@@ -6,27 +6,13 @@
  * it touches lies in the place; `clean` refuses an escape before it
  * deletes; and every kind of value is covered at least once.
  */
-import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, it } from 'effect-bun-test';
-import { Console, Effect, FileSystem, Path, Schema } from 'effect';
+import { Console, Effect, Schema } from 'effect';
 
+import { hermesApp } from './hermes-app.ts';
 import { type Case, checkParsing, checkSteps, coverage } from './property.ts';
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.toType(Schema.Unknown)));
-
-/** An app folder whose react-native resolves a `hermes-compiler`, so an iOS boot parses. */
-const hermesApp = Effect.gen(function* () {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const app = yield* fs.makeTempDirectoryScoped();
-  const native = path.join(app, 'node_modules', 'react-native');
-  const compiler = path.join(native, 'node_modules', 'hermes-compiler');
-  yield* fs.makeDirectory(path.join(compiler, 'hermesc', 'osx-bin'), { recursive: true });
-  yield* fs.writeFileString(path.join(native, 'package.json'), '{"name":"react-native"}');
-  yield* fs.writeFileString(path.join(compiler, 'package.json'), '{"name":"hermes-compiler"}');
-  yield* fs.writeFileString(path.join(compiler, 'hermesc', 'osx-bin', 'hermesc'), '');
-  return app;
-}).pipe(Effect.provide(BunServices.layer));
 
 /** The property's coverage test: `cases` hold every kind of value at least once. */
 export const appCoverage = (title: string, cases: ReadonlyArray<Case>) =>

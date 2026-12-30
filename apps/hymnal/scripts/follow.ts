@@ -35,6 +35,7 @@ import {
   Duration,
   Effect,
   FileSystem,
+  Layer,
   Option,
   Order,
   Path,
@@ -49,6 +50,7 @@ import { Choice, cutOf, keptOf } from '../src/player/stanzas.ts';
 import { readTiming } from '../vite/timing.ts';
 import { readWords } from '../vite/words.ts';
 import { judge, type Sample, sampleOf, soundOff } from './follow/samples.ts';
+import { MuteLive, muting } from '@manna/sim/mute';
 import { succeed } from '@manna/sim/tools';
 
 const RectSchema = Schema.Struct({
@@ -281,41 +283,48 @@ const follow = Command.make(
     ),
   },
   (flags) =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      yield* fs.makeDirectory(flags.out, { recursive: true });
-      const full = yield* Arr.findFirst(readTiming(), ([number]) => number === flags.hymn).pipe(
-        Option.flatMap(([, encoded]) => timelineOf(encoded)),
-        Effect.fromOption,
-        Effect.mapError(() => FollowFailed.make({ reason: `hymn ${flags.hymn} has no timeline` })),
-      );
-      const timeline = {
-        ...(yield* sungOf(flags.hymn, full, flags.stanzas)),
-        countIn: countInMsOf(full, !flags.noCountIn),
-      };
-      const before = yield* nodesNow(flags.session);
-      if (!before.some((node) => node.label === `Play hymn ${flags.hymn}`))
-        return yield* FollowFailed.make({ reason: `the page shows no Play hymn ${flags.hymn}` });
-      if (!soundOff(before))
-        return yield* FollowFailed.make({ reason: 'sound is not off: Play is not pressed' });
-      const limit = timeline.countIn + timeline.end - timeline.first + Duration.toMillis(OVER);
-      const drive = play(flags.session, flags.hymn, flags.every, limit);
-      const samples = yield* Option.match(videoOf(flags.out, flags.hymn, flags.noVideo), {
-        onNone: () => drive,
-        onSome: (video) => recording(flags.udid, video, drive),
-      });
-      const verdict = judge(flags.hymn, timeline, samples, 1);
-      yield* fs.writeFileString(
-        path.join(flags.out, `follow-${flags.hymn}.json`),
-        encodeRecord({ verdict, samples }),
-      );
-      yield* Console.log(encodeVerdict(verdict));
-      if (!verdict.holds) return yield* FollowFailed.make({ reason: 'the follow did not hold' });
-    }),
+    muting(
+      flags.udid,
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        yield* fs.makeDirectory(flags.out, { recursive: true });
+        const full = yield* Arr.findFirst(readTiming(), ([number]) => number === flags.hymn).pipe(
+          Option.flatMap(([, encoded]) => timelineOf(encoded)),
+          Effect.fromOption,
+          Effect.mapError(() =>
+            FollowFailed.make({ reason: `hymn ${flags.hymn} has no timeline` }),
+          ),
+        );
+        const timeline = {
+          ...(yield* sungOf(flags.hymn, full, flags.stanzas)),
+          countIn: countInMsOf(full, !flags.noCountIn),
+        };
+        const before = yield* nodesNow(flags.session);
+        if (!before.some((node) => node.label === `Play hymn ${flags.hymn}`))
+          return yield* FollowFailed.make({ reason: `the page shows no Play hymn ${flags.hymn}` });
+        if (!soundOff(before))
+          return yield* FollowFailed.make({ reason: 'sound is not off: Play is not pressed' });
+        const limit = timeline.countIn + timeline.end - timeline.first + Duration.toMillis(OVER);
+        const drive = play(flags.session, flags.hymn, flags.every, limit);
+        const samples = yield* Option.match(videoOf(flags.out, flags.hymn, flags.noVideo), {
+          onNone: () => drive,
+          onSome: (video) => recording(flags.udid, video, drive),
+        });
+        const verdict = judge(flags.hymn, timeline, samples, 1);
+        yield* fs.writeFileString(
+          path.join(flags.out, `follow-${flags.hymn}.json`),
+          encodeRecord({ verdict, samples }),
+        );
+        yield* Console.log(encodeVerdict(verdict));
+        if (!verdict.holds) return yield* FollowFailed.make({ reason: 'the follow did not hold' });
+      }),
+    ),
 );
 
+const Host = Layer.provideMerge(MuteLive, BunServices.layer);
+
 if (import.meta.main)
-  Command.run(follow, { version: '1.0.0' }).pipe(Effect.provide(BunServices.layer), (program) =>
+  Command.run(follow, { version: '1.0.0' }).pipe(Effect.provide(Host), (program) =>
     BunRuntime.runMain(program),
   );

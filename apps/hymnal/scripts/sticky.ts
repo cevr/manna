@@ -31,10 +31,11 @@
  */
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Duration, Effect, FileSystem, Option, Path, Schema } from 'effect';
+import { Console, Duration, Effect, FileSystem, Layer, Option, Path, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
+import { MuteLive, muting } from '@manna/sim/mute';
 import { attempt, succeed } from '@manna/sim/tools';
 import {
   coverIn,
@@ -329,31 +330,36 @@ const sticky = Command.make(
     ),
   },
   (flags) =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      yield* fs.makeDirectory(flags.out, { recursive: true });
-      if (Option.isSome(flags.app))
-        yield* succeed(
-          'xcrun',
-          ['simctl', 'install', flags.udid, flags.app.value],
-          Duration.minutes(2),
-        );
-      const layout: Layout = {
-        scale: flags.scale,
-        top: flags.top,
-        topic: flags.topic,
-        hymn: flags.hymn,
-        field: flags.field,
-      };
-      const passes = PASSES.filter((pass) => flags.pass === 'all' || flags.pass === pass);
-      let held = true;
-      for (let run = 1; run <= flags.runs; run++)
-        for (const pass of passes)
-          held = (yield* check(flags.udid, pass, run, flags.out, layout)) && held;
-      if (!held) return yield* StickyFailed.make({});
-    }).pipe(Effect.ensuring(Effect.ignore(device(['close'])))),
+    muting(
+      flags.udid,
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        yield* fs.makeDirectory(flags.out, { recursive: true });
+        if (Option.isSome(flags.app))
+          yield* succeed(
+            'xcrun',
+            ['simctl', 'install', flags.udid, flags.app.value],
+            Duration.minutes(2),
+          );
+        const layout: Layout = {
+          scale: flags.scale,
+          top: flags.top,
+          topic: flags.topic,
+          hymn: flags.hymn,
+          field: flags.field,
+        };
+        const passes = PASSES.filter((pass) => flags.pass === 'all' || flags.pass === pass);
+        let held = true;
+        for (let run = 1; run <= flags.runs; run++)
+          for (const pass of passes)
+            held = (yield* check(flags.udid, pass, run, flags.out, layout)) && held;
+        if (!held) return yield* StickyFailed.make({});
+      }).pipe(Effect.ensuring(Effect.ignore(device(['close'])))),
+    ),
 );
 
-Command.run(sticky, { version: '1.0.0' }).pipe(Effect.provide(BunServices.layer), (program) =>
+const Host = Layer.provideMerge(MuteLive, BunServices.layer);
+
+Command.run(sticky, { version: '1.0.0' }).pipe(Effect.provide(Host), (program) =>
   BunRuntime.runMain(program),
 );

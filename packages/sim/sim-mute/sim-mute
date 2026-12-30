@@ -1,0 +1,29 @@
+#!/bin/sh
+# sim-mute <command>: builds sim-mute.swift when no build of this very source is
+# kept, then runs it (README.md). A build is kept by its source's hash in the
+# user's own cache folder, which every checkout shares and no variable moves.
+set -u
+here=$(cd "$(/usr/bin/dirname "$0")" && pwd)
+refuse() {
+  echo "sim-mute: $1" >&2
+  exit 1
+}
+version=$(/usr/bin/sw_vers -productVersion 2>/dev/null) || refuse "the Simulator's sound can be muted on macOS alone"
+major=${version%%.*}
+rest=${version#*.}
+minor=${rest%%.*}
+if [ "$major" -lt 14 ] || { [ "$major" -eq 14 ] && [ "$minor" -lt 2 ]; }; then
+  refuse "macOS $version has no process taps; update this Mac to macOS 14.2 or later"
+fi
+cache="$(/usr/bin/getconf DARWIN_USER_CACHE_DIR)manna-sim-mute"
+sum=$(/usr/bin/shasum -a 256 "$here/sim-mute.swift" | /usr/bin/cut -c1-16)
+binary="$cache/sim-mute-$sum"
+if [ ! -x "$binary" ]; then
+  /bin/mkdir -p "$cache"
+  made="$binary.$$"
+  if ! said=$(/usr/bin/xcrun --sdk macosx swiftc -O "$here/sim-mute.swift" -o "$made" 2>&1); then
+    refuse "cannot build sim-mute.swift ($(echo "$said" | /usr/bin/grep -m1 error)); install Xcode and accept its licence (sudo xcodebuild -license), then start again"
+  fi
+  /bin/mv -f "$made" "$binary"
+fi
+exec "$binary" "$@"

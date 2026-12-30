@@ -24,6 +24,14 @@ hymnal's values, `apps/hymnal/scripts/sim-app.ts`:
 - **Web**: the same dev server, driven in a muted headless browser through
   `agent-browser`.
 
+The sound is muted by itself on both: every `sim` command, the pilot
+(`apps/hymnal/tools/ios-pilot.ts`) and the scripts below hold the simulator off
+the Mac's speakers before they start anything, for as long as it is booted, and
+fail as `MuteRefused` when they cannot. Wrap nothing by hand, and reach the
+simulator only through them, never by a `simctl boot` or `launch` of your own.
+The first run on a Mac may bring macOS's one audio-recording question
+(`packages/sim/sim-mute/README.md`, which also has the owner's ear check).
+
 Never drive the owner's preview (ports 8191 and 8095) or the owner's
 iPhone, and never boot, erase or drive another unit's simulator.
 
@@ -272,7 +280,8 @@ All of it goes under `$EVIDENCE`, outside the checkout's tracked files:
 bun run --cwd apps/hymnal sim down --clean
 ```
 
-`sim down` closes the driver session, shuts down `verify-hymnal` (iOS),
+`sim down` closes the driver session, shuts down `verify-hymnal` (iOS) and
+ends its mute (`detail.mute` is the peak the app played into it),
 asks agent-device to stop its daemon in the drive's own HOME, stops the dev
 server by its recorded pid and start time (never by name, and never a pid
 whose start time no longer matches), and only then moves the session file
@@ -315,7 +324,8 @@ panned, a sheet the pan closed, and a `shows` expect then did not show),
 contained host refused a path that leads out of its roots), `Unhealthy`,
 `BootRefused` (`boot` started nothing: the state holds a live, legacy or
 undecodable session, or the browser's socket path would not fit),
-`StateBusy` (another `boot` or `down` holds the state; it names that
+`MuteRefused` (the simulator cannot be muted; the message says why and what
+fixes it, and nothing was started), `StateBusy` (another `boot` or `down` holds the state; it names that
 command's pid), `BadArguments` (an unknown command or flag; the help goes
 to stderr). agent-device and agent-browser run with `HOME` the drive's own
 folder, `<state>/home` (mode 0700; `paths.home` in `boot`'s line), and

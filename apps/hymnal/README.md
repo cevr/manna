@@ -95,7 +95,7 @@ v2's own Foundation call (`src/offline/backup.ios.ts`).
 The recordings come from `hymns.cvr.im` unless the app's documents hold
 `hymnal-recordings-origin` (`offline/origin.ios.ts`), a server address only
 the simulator drive writes (`tools/ios-steps/one3-hy-offline.ts`,
-`IOS_PILOT_STEPS=offline`, run under `tools/sim-mute` since it plays): it
+`IOS_PILOT_STEPS=offline`): it
 serves the recordings from the Mac and stops the server to take the
 network away.
 
@@ -105,6 +105,13 @@ The simulator drive is `tools/ios-pilot.ts` with its steps in
 (`tools/ios-drive.ts`): both wait out a busy runner, and throw on a touch
 the driver refuses, one the drive cannot read, or one that starts or ends
 off the screen (`tools/ios-touch.ts`), which the driver answers `Tapped`.
+The drive mutes the simulator by itself: `tools/ios-spawn.ts` starts nothing
+on a simulator until `sim-mute hold` has answered (`tools/ios-mute.ts`), and a
+run that cannot hold it ends before it starts anything, saying why. The mute
+ends when the drive shuts the simulator down, at its end or on SIGINT, SIGTERM
+or SIGHUP, and the drive's last line gives the peak the app played
+(`packages/sim/sim-mute/README.md`).
+
 A step, and every module it imports, starts no process: only the
 `tools/ios-*.ts` modules listed in `infra/ios-drive.test.ts` (test:infra)
 do, each only the commands the list writes out, and `infra/ios-guard.ts`

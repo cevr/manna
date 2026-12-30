@@ -12,6 +12,10 @@
  * `boot` and `down` hold the state (`holder.ts`) while they read, write or
  * signal for it. The drivers run with a HOME under the state folder, so
  * their daemons and sessions belong to the drive.
+ *
+ * Every step on a simulator holds it muted first (`mute.ts`): `boot` before
+ * it asks simctl anything, each later step before it touches the app. The
+ * mute lasts while the simulator is booted, and `down` ends it.
  */
 import {
   Array as Arr,
@@ -25,6 +29,7 @@ import {
   Option,
   Path,
   Predicate,
+  Ref,
   Result,
   Schema,
   Stream,
@@ -62,6 +67,7 @@ import {
   shows,
 } from './screen.ts';
 import { acquire, release } from './holder.ts';
+import { hold as muted, Mute, type Quiet, simctl } from './mute.ts';
 import { nativeRefusals } from './native-source.ts';
 import { either, holds, type Identity, Os, stop } from './os.ts';
 import { fileAway, ownedBy, readRecord, recordFile, writeRecord } from './record.ts';
@@ -189,40 +195,50 @@ const simulator = Effect.fn('Sim.simulator')(function* (app: App) {
   return udid.trim();
 });
 
-/** The drive's simulator is booted, or the step fails as `SimulatorDown`. */
+/** The drive's simulator is booted and held muted, or the step fails as `SimulatorDown` or `MuteRefused`. */
 const booted = Effect.fn('Sim.booted')(function* (app: App, session: Session) {
   const all = yield* devices;
   const device = all.find((entry) => entry.udid === session.udid);
   const state = device?.state ?? 'missing';
   if (state !== 'Booted') return yield* SimulatorDown.make({ name: app.simulator, state });
-  return session.udid;
+  const quiet = yield* muted(app.simulator);
+  return quiet(session.udid);
 });
 
+/** Boot the app's simulator, muted before anything is asked of it. A device this starts is told to `started` first, so a boot that fails later can shut it down (`unboot`). */
 const bootSimulator = Effect.fn('Sim.bootSimulator')(function* (
   app: App,
-  port: number,
-  seconds: number,
+  options: BootOptions,
+  started: Ref.Ref<Option.Option<Quiet>>,
 ) {
-  const udid = yield* simulator(app);
+  const quiet = yield* muted(app.simulator);
+  const udid = quiet(yield* simulator(app));
   const all = yield* devices;
   const state = all.find((entry) => entry.udid === udid)?.state ?? 'missing';
-  if (state !== 'Booted') yield* succeed('xcrun', ['simctl', 'boot', udid], short);
-  yield* succeed('xcrun', ['simctl', 'bootstatus', udid, '-b'], Duration.seconds(seconds));
-  yield* succeed(
-    'xcrun',
-    [
-      'simctl',
-      'spawn',
-      udid,
-      'defaults',
-      'write',
-      app.bundleId,
-      'RCT_jsLocation',
-      `127.0.0.1:${port}`,
-    ],
+  if (state !== 'Booted') {
+    yield* Ref.set(started, Option.some(udid));
+    yield* simctl('boot', udid, [], short);
+  }
+  yield* simctl('bootstatus', udid, ['-b'], Duration.seconds(options.seconds));
+  yield* simctl(
+    'spawn',
+    udid,
+    ['defaults', 'write', app.bundleId, 'RCT_jsLocation', `127.0.0.1:${options.port}`],
     short,
   );
   return udid;
+});
+
+/** What a failed or interrupted boot leaves: the simulator it started shut down and its mute ended; one that was booted before stays, muted. */
+const unboot = Effect.fn('Sim.unboot')(function* (
+  app: App,
+  started: Ref.Ref<Option.Option<Quiet>>,
+) {
+  const mute = yield* Mute;
+  const device = yield* Ref.get(started);
+  if (Option.isSome(device))
+    yield* Effect.ignore(attempt('xcrun', ['simctl', 'shutdown', device.value], short));
+  yield* mute.release(app.simulator);
 });
 
 const answers = (port: number) =>
@@ -554,6 +570,8 @@ const stamp = Effect.map(DateTime.now, (now) => DateTime.formatIso(now));
  * (`stopUnrecorded`), and any failure or interruption after the record
  * stops the server by the stop rule and, once it is gone, files its record
  * away; a server that will not stop keeps its record for the next `down`.
+ * A boot that fails or is interrupted once it has asked for its simulator
+ * leaves neither that simulator running nor its mute (`unboot`).
  */
 const boot = Effect.fn('Sim.boot')(function* (place: Place, options: BootOptions) {
   const path = yield* Path.Path;
@@ -588,63 +606,79 @@ const boot = Effect.fn('Sim.boot')(function* (place: Place, options: BootOptions
           );
         yield* fileAway(place.state, session.value.out);
       }
-      const udid = yield* bootSimulatorFor(place.config, options);
-      yield* portFree(place, options.port);
-      yield* ensureHome(drivers.home);
-      return yield* Effect.uninterruptibleMask((restore) =>
-        Effect.gen(function* () {
-          const owned = yield* startServer(place, options.port, out, options.hermesc);
-          const session: Session = {
-            platform: options.platform,
-            out,
-            port: options.port,
-            serverPid: owned.pid,
-            udid,
-            bootedAt,
-            serverStarted: owned.started,
-            home: drivers.home,
-          };
-          yield* writeRecord(place.state, session).pipe(
-            Effect.onError(() => stopUnrecorded(owned)),
-          );
-          const up = Effect.gen(function* () {
-            yield* ready(
-              `the dev server on port ${options.port}`,
-              options.seconds,
-              answers(options.port),
-            );
-            if (options.platform === 'web')
-              yield* browser(
-                place.config,
-                ['--args', MUTED, 'open', `http://127.0.0.1:${options.port}/`],
-                Duration.seconds(options.seconds),
-              );
-          });
-          yield* restore(up.pipe(Effect.provideService(DriverEnv, Option.some(drivers.vars)))).pipe(
-            Effect.onError(() =>
-              Effect.ignore(Effect.andThen(stop(owned), fileAway(place.state, out))),
-            ),
-          );
-          return outcome(
-            options.platform,
-            { session: sessionFile(place), out, server: `${out}/server.log`, home: drivers.home },
-            {
-              udid,
+      const started = yield* Ref.make(Option.none<Quiet>());
+      const begin = Effect.gen(function* () {
+        const udid = yield* bootSimulatorFor(place.config, options, started);
+        yield* portFree(place, options.port);
+        yield* ensureHome(drivers.home);
+        return yield* Effect.uninterruptibleMask((restore) =>
+          Effect.gen(function* () {
+            const owned = yield* startServer(place, options.port, out, options.hermesc);
+            const session: Session = {
+              platform: options.platform,
+              out,
               port: options.port,
               serverPid: owned.pid,
+              udid,
+              bootedAt,
               serverStarted: owned.started,
-              hermesc: Option.getOrElse(options.hermesc, () => ''),
-            },
-          );
-        }),
-      );
+              home: drivers.home,
+            };
+            yield* writeRecord(place.state, session).pipe(
+              Effect.onError(() => stopUnrecorded(owned)),
+            );
+            const up = Effect.gen(function* () {
+              yield* ready(
+                `the dev server on port ${options.port}`,
+                options.seconds,
+                answers(options.port),
+              );
+              if (options.platform === 'web')
+                yield* browser(
+                  place.config,
+                  ['--args', MUTED, 'open', `http://127.0.0.1:${options.port}/`],
+                  Duration.seconds(options.seconds),
+                );
+            });
+            yield* restore(
+              up.pipe(Effect.provideService(DriverEnv, Option.some(drivers.vars))),
+            ).pipe(
+              Effect.onError(() =>
+                Effect.ignore(Effect.andThen(stop(owned), fileAway(place.state, out))),
+              ),
+            );
+            return outcome(
+              options.platform,
+              { session: sessionFile(place), out, server: `${out}/server.log`, home: drivers.home },
+              {
+                udid,
+                port: options.port,
+                serverPid: owned.pid,
+                serverStarted: owned.started,
+                hermesc: Option.getOrElse(options.hermesc, () => ''),
+              },
+            );
+          }),
+        );
+      });
+      return yield* begin.pipe(Effect.onError(() => unbootFor(place.config, options, started)));
     }),
   );
 });
 
-const bootSimulatorFor = (app: App, options: BootOptions) => {
+const bootSimulatorFor = (
+  app: App,
+  options: BootOptions,
+  started: Ref.Ref<Option.Option<Quiet>>,
+) => {
   if (options.platform === 'web') return Effect.succeed('');
-  return bootSimulator(app, options.port, options.seconds);
+  return bootSimulator(app, options, started);
+};
+
+/** `unboot` for the platform that has a simulator. */
+const unbootFor = (app: App, options: BootOptions, started: Ref.Ref<Option.Option<Quiet>>) => {
+  if (options.platform === 'web') return Effect.void;
+  return unboot(app, started);
 };
 
 /** The plist `install` edits so the app answers its URL scheme's links. */
@@ -850,7 +884,7 @@ const open = Effect.fn('Sim.open')(function* (
       yield* Effect.ignore(succeed('xcrun', ['simctl', 'terminate', udid, app.bundleId], short));
     yield* openApp(app, udid, Duration.seconds(seconds));
     if (options.terminate === true) yield* present(app, session, app.readyTarget, seconds);
-    yield* succeed('xcrun', ['simctl', 'openurl', udid, url], short);
+    yield* simctl('openurl', udid, [url], short);
     prompts = yield* confirmOpen(app, session);
   } else yield* browser(app, ['open', url], Duration.seconds(seconds));
   if (Option.isSome(expect)) yield* present(app, session, expect.value, seconds);
@@ -1261,12 +1295,10 @@ const deviceLog = Effect.fn('Sim.deviceLog')(function* (
   const now = yield* DateTime.now;
   const start = DateTime.makeUnsafe(session.bootedAt);
   const since = Math.max(1, Math.ceil(Duration.toSeconds(DateTime.distance(start, now))));
-  return yield* succeed(
-    'xcrun',
+  return yield* simctl(
+    'spawn',
+    udid,
     [
-      'simctl',
-      'spawn',
-      udid,
       'log',
       'show',
       '--style',
@@ -1325,9 +1357,16 @@ const closeDrivers = Effect.fn('Sim.closeDrivers')(
     ),
 );
 
+/** End the mute of a simulator shut down, with what the app played into it; one still booted stays muted. */
+const unmute = Effect.fn('Sim.unmute')(function* (app: App, session: Session) {
+  if (session.platform === 'web') return Option.none<string>();
+  const mute = yield* Mute;
+  return Option.some(yield* mute.release(app.simulator));
+});
+
 /**
- * Shut the drive down, holding the state: close its drivers, stop its
- * server by the stop rule when the record names it by identity (a legacy or
+ * Shut the drive down, holding the state: close its drivers, end its
+ * simulator's mute, stop its server by the stop rule when the record names it by identity (a legacy or
  * stale one is not signalled), and only once it is gone file the record
  * away. The record stays in the state through every step before, so a
  * failure, an interruption or an abrupt exit leaves it where the next
@@ -1348,6 +1387,7 @@ const down = Effect.fn('Sim.down')(function* (place: Place) {
       const owned = ownedBy(booted);
       const child = Option.map(owned, () => driversOf(path, place));
       const closed = yield* Effect.result(closeDrivers(place, booted, child));
+      const mute = yield* unmute(place.config, booted);
       const stopped = yield* Option.match(owned, {
         onNone: () => Effect.succeed(false),
         onSome: stop,
@@ -1357,7 +1397,12 @@ const down = Effect.fn('Sim.down')(function* (place: Place) {
       return outcome(
         booted.platform,
         { session: kept },
-        { serverPid: booted.serverPid, port: booted.port, serverStopped: stopped },
+        {
+          serverPid: booted.serverPid,
+          port: booted.port,
+          serverStopped: stopped,
+          ...Object.fromEntries(Option.toArray(mute).map((line) => ['mute', line])),
+        },
       );
     }),
   );
@@ -1752,6 +1797,7 @@ type Host =
   | FileSystem.FileSystem
   | Path.Path
   | HttpClient.HttpClient
+  | Mute
   | Reach;
 
 /** A step with its host requirements already met, and its drivers' environment chosen (`driverEnv`). */

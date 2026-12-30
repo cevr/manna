@@ -40,6 +40,7 @@ import { ChildProcessSpawner } from 'effect/process';
 
 import { runSim } from '../command.ts';
 import { DriveLive, type Place } from '../drive.ts';
+import { MuteStandIn } from './mute.ts';
 import { APP } from './contain.ts';
 import { fast } from './fast-clock.ts';
 import { dispose, scratch, world } from './life.ts';
@@ -335,7 +336,7 @@ export const bootThenDown = (fault: Option.Option<Fault>) =>
         );
         const command = (args: ReadonlyArray<string>) =>
           runSim(place, [...args, '--state', place.state]).pipe(
-            Effect.provide(Layer.provideMerge(DriveLive, services)),
+            Effect.provide(Layer.provideMerge(DriveLive, Layer.merge(MuteStandIn, services))),
             Effect.provideService(Console.Console, quiet),
             fast,
           );

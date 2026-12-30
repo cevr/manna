@@ -13,8 +13,28 @@ const schemes = ['light', 'dark'] as const;
 type Scheme = (typeof schemes)[number];
 const preference = (key: string) => matching("a preference's name", /^[A-Za-z]\w*$/, key);
 
-/** The id of the simulator named `name`; throws when there is none. */
+/** What the mute's tool said, without the mark before each line. */
+const said = (text: string) =>
+  text
+    .split('\n')
+    .map((line) => line.replace(/^\[?sim-mute[\]:] /, '').trim())
+    .filter((line) => line !== '');
+
+/** Holds the simulator's sound off the Mac's speakers, for as long as it is booted; answers why it could not, or nothing. */
+const muted = async (named: string) => {
+  const held = await tried(['sim-mute', 'hold', named]);
+  for (const line of said(held.stdout).filter((l) => l.includes('stale')))
+    console.log(`sim-mute: ${line}`);
+  return held.exitCode === 0 ? undefined : (said(held.stderr).at(-1) ?? `exited ${held.exitCode}`);
+};
+
+/** The id of the simulator named `name`, held muted before anything is asked of it; the run ends here when it cannot be, and throws when there is none. */
 export const simulatorId = async (name: string) => {
+  const refused = await muted(matching("a simulator's name", /^[\w-]+$/, name));
+  if (refused !== undefined) {
+    console.error(`${name} cannot be muted, so nothing was started: ${refused}`);
+    process.exit(1);
+  }
   const devices: { devices: Record<string, { name: string; udid: string }[]> } = JSON.parse(
     (await run(['xcrun', 'simctl', 'list', 'devices', '--json'])).stdout,
   );
@@ -25,12 +45,23 @@ export const simulatorId = async (name: string) => {
   return found;
 };
 
+/** The simulator booted, held muted from before it boots and seen to be held once it has. */
 export const booted = async (udid: string) => {
+  const held = async () => {
+    const refused = await muted(simulator(udid));
+    if (refused !== undefined) throw new Error(`the simulator cannot be muted: ${refused}`);
+  };
+  await held();
   await tried(['xcrun', 'simctl', 'boot', simulator(udid)]);
   await run(['xcrun', 'simctl', 'bootstatus', simulator(udid), '-b']);
+  await held();
 };
-export const shutDown = async (udid: string) =>
-  tried(['xcrun', 'simctl', 'shutdown', simulator(udid)]);
+/** The simulator shut down and its mute ended, with the peak the app played into it printed. */
+export const shutDown = async (udid: string) => {
+  await tried(['xcrun', 'simctl', 'shutdown', simulator(udid)]);
+  const ended = await tried(['sim-mute', 'release', simulator(udid)]);
+  console.log(`sim-mute: ${said(ended.stdout + ended.stderr).at(-1) ?? 'said nothing'}`);
+};
 
 /** One of the app's own links opened on the simulator; any other address throws, so no step can open a page outside the app. */
 export const openLink = async (udid: string, url: string) =>

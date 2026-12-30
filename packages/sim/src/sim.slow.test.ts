@@ -27,6 +27,7 @@ import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
 import { runSim } from './command.ts';
 import { DriveLive, type Place } from './drive.ts';
+import { MuteStandIn } from './fixtures/mute.ts';
 import { fast } from './fixtures/fast-clock.ts';
 import { decodeResult } from './fixtures/lines.ts';
 import { probeApp } from './fixtures/probe.ts';
@@ -188,7 +189,14 @@ const sim = (
       ),
     );
     return { exit, printed: printed.map((line) => decodeResult(line)) };
-  }).pipe(Effect.provide(Layer.provideMerge(DriveLive, Layer.mergeAll(answers.layer, server))));
+  }).pipe(
+    Effect.provide(
+      Layer.provideMerge(
+        DriveLive,
+        Layer.merge(MuteStandIn, Layer.mergeAll(answers.layer, server)),
+      ),
+    ),
+  );
 
 const Host = BunServices.layer;
 

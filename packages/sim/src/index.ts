@@ -1,7 +1,7 @@
 /**
  * An app's sim script in one call: `launch(place)` reads the process's
  * arguments, runs `sim <args>` (`command.ts`) at the place over the live
- * drive (`DriveLive` on Bun, with fetch for the dev server's answers), and
+ * drive (`DriveLive` on Bun, with fetch for the dev server's answers, and the live mute, `mute.ts`), and
  * exits non-zero when the command fails. A defect is printed to stderr; a
  * failure has already printed its JSON result.
  */
@@ -12,8 +12,9 @@ import { FetchHttpClient } from 'effect/http';
 
 import { runSim } from './command.ts';
 import { DriveLive, type Place } from './drive.ts';
+import { MuteLive } from './mute.ts';
 
-const Host = Layer.merge(BunServices.layer, FetchHttpClient.layer);
+const Host = Layer.provideMerge(MuteLive, Layer.merge(BunServices.layer, FetchHttpClient.layer));
 
 /** Run the process's `sim` command at the place `where` makes, and exit with its result. */
 export const launch = <E>(where: Effect.Effect<Place, E, Path.Path>) =>

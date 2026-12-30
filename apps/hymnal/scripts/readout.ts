@@ -26,9 +26,10 @@ import { loadavg } from 'node:os';
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Duration, Effect, Option, Schema } from 'effect';
+import { Console, Duration, Effect, Layer, Option, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 
+import { MuteLive, muting } from '@manna/sim/mute';
 import { nodesOf } from '@manna/sim/screen';
 import { succeed } from '@manna/sim/tools';
 import { app } from './sim-app.ts';
@@ -83,28 +84,31 @@ const press = Command.make(
     load: Flag.Finite('load').pipe(Flag.withDefault(12)),
   },
   (flags) =>
-    Effect.gen(function* () {
-      const load = yield* calm(
-        Effect.sync(() => loadavg()[0] ?? 0),
-        flags.load,
-        Duration.seconds(10),
-        Duration.minutes(10),
-      );
-      const before = yield* snapshot(flags.state);
-      const node = pressTarget(before, flags.target, SCREEN_WIDTH);
-      if (Option.isNone(node)) return yield* NotFound.make({ target: flags.target });
-      yield* device(flags.state, ['press', `@${node.value.ref ?? ''}`]);
-      yield* Effect.sleep(Duration.millis(flags.settle));
-      const after = yield* snapshot(flags.state);
-      yield* Console.log(
-        encode({
-          pressed: flags.target,
-          load,
-          settle: flags.settle,
-          ...readout(after, ask(flags)),
-        }),
-      );
-    }),
+    muting(
+      app.simulator,
+      Effect.gen(function* () {
+        const load = yield* calm(
+          Effect.sync(() => loadavg()[0] ?? 0),
+          flags.load,
+          Duration.seconds(10),
+          Duration.minutes(10),
+        );
+        const before = yield* snapshot(flags.state);
+        const node = pressTarget(before, flags.target, SCREEN_WIDTH);
+        if (Option.isNone(node)) return yield* NotFound.make({ target: flags.target });
+        yield* device(flags.state, ['press', `@${node.value.ref ?? ''}`]);
+        yield* Effect.sleep(Duration.millis(flags.settle));
+        const after = yield* snapshot(flags.state);
+        yield* Console.log(
+          encode({
+            pressed: flags.target,
+            load,
+            settle: flags.settle,
+            ...readout(after, ask(flags)),
+          }),
+        );
+      }),
+    ),
 );
 
 /**
@@ -171,6 +175,8 @@ const colours = Command.make(
     }),
 );
 
+const Host = Layer.provideMerge(MuteLive, BunServices.layer);
+
 Command.run(Command.make('readout').pipe(Command.withSubcommands([read, press, colours])), {
   version: '1.0.0',
-}).pipe(Effect.provide(BunServices.layer), (program) => BunRuntime.runMain(program));
+}).pipe(Effect.provide(Host), (program) => BunRuntime.runMain(program));
