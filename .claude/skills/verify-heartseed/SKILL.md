@@ -41,6 +41,7 @@ The owner's rules:
   speakers for as long as it is booted, and fails as `MuteRefused`, saying why
   and what fixes it, when it cannot. Wrap nothing by hand
   (`packages/sim/sim-mute/README.md`).
+- Start a simulator, or an app in one, only through `packages/sim`'s driver (`packages/sim/src/mute.ts`) or the hymnal's `apps/hymnal/tools/ios-spawn.ts`: no check catches a new script that starts one any other way, and it plays aloud.
 - The microphone stays revoked.
 
 Run every command from the repo root of a worktree of the commit under

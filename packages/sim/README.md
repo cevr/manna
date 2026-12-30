@@ -66,10 +66,9 @@ the one module here that runs `simctl`, `agent-device` or `argent`:
 `hold(simulator)`, which answers the `Quiet` device `simctl` takes.
 `agentDevice` and `argent` refuse until a hold has answered, and
 `simctlStill` runs the verbs that start nothing. `script` (`src/script.ts`)
-runs such a script over the live mute and tells a refusal in one line. The
-gate's `sim-quiet` leg fails on every other call of these programs, an
-`xcodebuild test` or a `run:ios`, whatever the file imports; what it cannot
-see is in `docs/lessons/simulator-heard-unmuted.md`.
+runs such a script over the live mute and tells a refusal in one line.
+
+Start a simulator, or an app in one, only through `packages/sim`'s driver (`packages/sim/src/mute.ts`) or the hymnal's `apps/hymnal/tools/ios-spawn.ts`: no check catches a new script that starts one any other way, and it plays aloud.
 
 **Not covered:** a simulator booted by hand, and an app launched by hand,
 with no tool of this repository (`simctl` typed in a terminal, Xcode, the

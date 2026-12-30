@@ -29,6 +29,9 @@ The sound is muted by itself on both: every `sim` command, the pilot
 the Mac's speakers before they start anything, for as long as it is booted, and
 fail as `MuteRefused` when they cannot. Wrap nothing by hand, and reach the
 simulator only through them.
+
+Start a simulator, or an app in one, only through `packages/sim`'s driver (`packages/sim/src/mute.ts`) or the hymnal's `apps/hymnal/tools/ios-spawn.ts`: no check catches a new script that starts one any other way, and it plays aloud.
+
 The first run on a Mac may bring macOS's one audio-recording question
 (`packages/sim/sim-mute/README.md`, which also has the owner's ear check).
 

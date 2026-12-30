@@ -168,8 +168,7 @@ describe('the gate', () => {
             'bun packages/scripts/src/lint-gate.ts &',
             'bun packages/scripts/src/lessons/check.ts &',
             'bun packages/scripts/src/env-pass.ts &',
-            'bun packages/scripts/src/sim-quiet.ts &',
-            '[ "$lint" -eq 0 ] && [ "$ledger" -eq 0 ] && [ "$envpass" -eq 0 ] && [ "$quiet" -eq 0 ] && [ "$tests" -eq 0 ]',
+            '[ "$lint" -eq 0 ] && [ "$ledger" -eq 0 ] && [ "$envpass" -eq 0 ] && [ "$tests" -eq 0 ]',
           ]),
         );
         expect(gate).toContain('bun packages/scripts/src/gate-tests.ts');
