@@ -7,8 +7,8 @@ import { Option } from 'effect';
 
 /** The driver's door: `simctl` over a device only `hold` answers. */
 const DRIVER = 'packages/sim/src/mute.ts';
-/** The pilot's door: it refuses a simulator not yet held muted. */
-const PILOT = 'apps/hymnal/tools/ios-spawn.ts';
+/** The pilot's door and its rule: it refuses a simulator not yet held muted. */
+const PILOT = ['apps/hymnal/tools/ios-spawn.ts', 'apps/hymnal/tools/ios-mute.ts'];
 /** The one unmuted path, by name: the control run of the owner's ear check. */
 const EAR_CHECK = 'packages/sim/sim-mute/ear-check.sh';
 /** The list of the drivers' names, which starts nothing. */
@@ -18,7 +18,7 @@ const importsFrom = (text: string, module: RegExp) =>
   [...text.matchAll(/\bfrom\s+['"]([^'"]+)['"]/g)].some((found) => module.test(found[1] ?? ''));
 
 const throughPilot = (file: string, text: string) =>
-  file === PILOT ||
+  PILOT.includes(file) ||
   (file.startsWith('apps/hymnal/tools/') && importsFrom(text, /^\.{1,2}\/ios-spawn(\.ts)?$/));
 const throughDriver = (text: string) => importsFrom(text, /^(@manna\/sim\/mute|\.\/mute\.ts)$/);
 /** A command line that holds the mute itself, before what it starts. */
