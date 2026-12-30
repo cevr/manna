@@ -187,7 +187,7 @@ const opened = async (setting: Setting, from: Browser = browser) => {
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  await page.goto(`${server.url.href}?view=${setting.view}&draw=${setting.draw}`);
+  await page.goto(`${server.url.href}chart?view=${setting.view}&draw=${setting.draw}`);
   await page.waitForFunction(
     () => 'still' in ((window as unknown as { __chart1844?: object }).__chart1844 ?? {}),
   );
@@ -388,7 +388,7 @@ test('a test that runs out of time leaves both browsers to the tests after it', 
   for (const pid of children) process.kill(pid, 'SIGTERM');
   for (const each of [browser, silent]) {
     const page = await each.newPage();
-    await page.goto(`${server.url.href}?view=scroll&draw=2d`);
+    await page.goto(`${server.url.href}chart?view=scroll&draw=2d`);
     await page.locator('.chart').waitFor({ timeout: 3000 });
     await page.close();
   }
@@ -427,7 +427,7 @@ describe.each([
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=${size.view}&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
     const missed: string[] = [];
@@ -547,7 +547,7 @@ describe.each([
     });
     page = await context.newPage();
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=${size.view}&draw=webgl2`);
     await settled(page);
   });
 
@@ -618,7 +618,7 @@ describe.each([
     const at = journey.stations.findIndex(
       (station) => station.ids.includes('2300-miller') && station.kind === 'begins',
     );
-    await page.goto(`${server.url.href}?step=${String(at)}&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?step=${String(at)}&draw=webgl2`);
     await page
       .locator(`.journey .scene[data-station="${journey.stations[at]?.id ?? ''}"]`)
       .waitFor({ timeout: 5000 });
@@ -632,7 +632,7 @@ describe.each([
   });
 
   const pastTheRule = async (query = '') => {
-    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=webgl2${query}`);
+    await page.goto(`${server.url.href}chart?step=${String(LAST)}&draw=webgl2${query}`);
     await page.locator('.procession').waitFor({ state: 'attached', timeout: 3000 });
   };
   const eventButton = (id: string) => page.locator(`.procession .station-btn[data-id="${id}"]`);
@@ -769,7 +769,7 @@ describe.each([
       asked.push(new URL(request.url()).pathname.split('/').at(-1) ?? '');
     });
     const maps = () => asked.filter((name) => name.startsWith('places-')).length;
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}chart?draw=webgl2`);
     await page.locator('.story').waitFor({ timeout: 3000 });
     expect(maps()).toBe(0);
     await pastTheRule();
@@ -886,7 +886,7 @@ describe.each([
         reducedMotion: 'reduce',
       });
       const page = await context.newPage();
-      await page.goto(`${server.url.href}?step=${String(LAST)}&draw=2d`);
+      await page.goto(`${server.url.href}chart?step=${String(LAST)}&draw=2d`);
       await page.locator('.procession .braid').waitFor({ state: 'visible', timeout: 3000 });
       const station = page.locator(`.station-btn[data-id="${id}"]`);
       await station.scrollIntoViewIfNeeded();
@@ -912,7 +912,7 @@ describe.each([
   test('names every event with a place that stands whole in view, wherever the braid is scrolled to', async () => {
     const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=2d`);
+    await page.goto(`${server.url.href}chart?step=${String(LAST)}&draw=2d`);
     await page.locator('.corner-map .map-says').first().waitFor({ timeout: 3000 });
     const placed = toCome.filter((event) => (event.places ?? []).length > 0).map(({ id }) => id);
     const seen = await page.locator('.braid').evaluate(async (el, ids) => {
@@ -946,7 +946,7 @@ describe.each([
   test('goes back to the event that opened it, so Enter opens it again', async () => {
     const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=2d`);
+    await page.goto(`${server.url.href}chart?step=${String(LAST)}&draw=2d`);
     const event = page.locator('.station-btn[data-id="sunday-law"]');
     await event.focus();
     await page.keyboard.press('Enter');
@@ -1019,7 +1019,7 @@ describe.each([
   test.each(onAxis.map((station, index) => [index, station.id] as const))(
     'station %i, %s, hides nothing',
     async (step, id) => {
-      await page.goto(`${server.url.href}?view=${size.view}&step=${String(step)}&draw=webgl2`);
+      await page.goto(`${server.url.href}chart?view=${size.view}&step=${String(step)}&draw=webgl2`);
       if (step === 0) await page.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
       await page.waitForFunction((named) => {
         const body = document.querySelector(
@@ -1045,7 +1045,7 @@ describe.each([
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?view=${size.from}&step=${String(END_STEP)}`);
+    await page.goto(`${server.url.href}chart?view=${size.from}&step=${String(END_STEP)}`);
     const margin = page.locator('.end-margin');
     await margin.waitFor({ state: 'visible', timeout: 3000 });
     await turnTo(page, size.to);
@@ -1179,14 +1179,14 @@ describe.each([
   });
 
   test('in the last scene', async () => {
-    await page.goto(`${server.url.href}?view=${size.view}&step=${String(END_STEP)}`);
+    await page.goto(`${server.url.href}chart?view=${size.view}&step=${String(END_STEP)}`);
     await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 3000 });
     await settled(page);
     expect(await inkUnderLabels(page, size.view)).toEqual([]);
   });
 
   test('after a box on the chart is tapped', async () => {
-    await page.goto(`${server.url.href}?view=chart`);
+    await page.goto(`${server.url.href}chart?view=chart`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
     await page.locator('.hotspot[data-id="ten-kingdoms"]').first().tap();
@@ -1253,7 +1253,7 @@ describe.each([
       reducedMotion: 'reduce',
     });
     page = await context.newPage();
-    await page.goto(`${server.url.href}?view=chart&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=chart&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
   });
@@ -1304,7 +1304,7 @@ describe('a scan that cannot be had', () => {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(`${server.url.href}?view=scroll&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=scroll&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
     await settled(page);
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
@@ -1404,7 +1404,7 @@ describe.each(BURSTS)(
     let arrived = 0;
 
     beforeEach(async () => {
-      await page.goto(`${server.url.href}?view=scroll&step=${String(END_STEP)}`);
+      await page.goto(`${server.url.href}chart?view=scroll&step=${String(END_STEP)}`);
       await page.locator('.end-margin').waitFor({ state: 'visible' });
       arrived = await page.evaluate(() => performance.now());
     });
@@ -1455,7 +1455,9 @@ describe.each(ENDINGS)('the epilogue in the $view view at $width by $height', (s
   });
 
   const atTheEnd = async () => {
-    await page.goto(`${server.url.href}?view=${size.view}&step=${String(END_STEP)}&draw=webgl2`);
+    await page.goto(
+      `${server.url.href}chart?view=${size.view}&step=${String(END_STEP)}&draw=webgl2`,
+    );
     await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 3000 });
     await page.evaluate(() => document.fonts.ready);
     const box = await page.locator('.end-margin').boundingBox();
@@ -1552,7 +1554,7 @@ describe.each([
       reducedMotion: 'reduce',
     });
     page = await context.newPage();
-    await page.goto(`${server.url.href}?view=chart&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=chart&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
   });
@@ -1679,7 +1681,7 @@ describe.each([
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}chart?draw=webgl2`);
     await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
     await settled(page);
     seen.push(await storyAt(page));
@@ -1723,7 +1725,7 @@ describe.each([
   });
 
   test('a link opens its chapter, the year marked and only its lines lit; Back walks the chapters back', async () => {
-    await page.goto(`${server.url.href}?chapter=decree-457&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?chapter=decree-457&draw=webgl2`);
     await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 3000 });
     await settled(page);
     await page.locator('.story-mark[data-shown="yes"]').waitFor({ timeout: 2000 });
@@ -1745,7 +1747,7 @@ describe.each([
 
   test('no word of a chapter lies on a name on the chart', async () => {
     for (const id of ['creation', 'decree-457', 'seventh-month-1844']) {
-      await page.goto(`${server.url.href}?chapter=${id}&draw=webgl2`);
+      await page.goto(`${server.url.href}chart?chapter=${id}&draw=webgl2`);
       await page.locator(`.story[data-station="${id}"]`).waitFor({ timeout: 3000 });
       await settled(page);
       const hits = await page.evaluate(() => {
@@ -1777,7 +1779,7 @@ describe.each([
   });
 
   test('every sentence, quotation and Scripture is in its chapter, and nothing else but the page words', async () => {
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}chart?draw=webgl2`);
     await page.locator('.story').waitFor({ timeout: 3000 });
     const held = [
       ...story.flatMap((chapter) => [
@@ -1827,7 +1829,7 @@ describe.each([
   });
 
   test('a proof opens with one tap and shows its words', async () => {
-    await page.goto(`${server.url.href}?chapter=decree-457&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?chapter=decree-457&draw=webgl2`);
     await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 3000 });
     const tap = page.locator('.chapter[data-station="decree-457"] .proof-tap').first();
     await tap.tap();
@@ -1837,7 +1839,7 @@ describe.each([
   });
 
   test('the reading measure is 45 to 75 letters a line, and nothing moves under reduced motion', async () => {
-    await page.goto(`${server.url.href}?chapter=creation&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?chapter=creation&draw=webgl2`);
     await page.locator('.story[data-station="creation"]').waitFor({ timeout: 3000 });
     await page.keyboard.press('ArrowDown');
     await page.locator('.story[data-station="fall-and-promise"]').waitFor({ timeout: 2000 });
@@ -1866,7 +1868,7 @@ describe.each([
   });
 
   test('the contents list every chapter with its years, those before the earth marked, and go to one', async () => {
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}chart?draw=webgl2`);
     await page.locator('.story').waitFor({ timeout: 3000 });
     await page.locator('.story-head .ctl', { hasText: 'Contents' }).tap();
     const items = page.locator('.contents .index-item');
@@ -1885,7 +1887,7 @@ describe.each([
   });
 
   test('Explore the chart opens the free chart with the chapter lit, and Story returns to the same chapter', async () => {
-    await page.goto(`${server.url.href}?chapter=seven-times&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?chapter=seven-times&draw=webgl2`);
     await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
     await page.locator('.story-explore').tap();
     await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
@@ -1967,7 +1969,7 @@ describe.each([
       isMobile: true,
     });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}chart?draw=webgl2`);
     await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
     const cdp = await context.newCDPSession(page);
     const steps: string[] = [];
@@ -2005,7 +2007,7 @@ describe.each([
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     await watchWheel(page);
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}chart?draw=webgl2`);
     await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
     await page.mouse.move(where.x, 500);
     const steps: string[] = [];
@@ -2033,7 +2035,7 @@ test('a chapter taller than the phone reads through by the wheel before the next
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await watchWheel(page);
-  await page.goto(`${server.url.href}?draw=webgl2`);
+  await page.goto(`${server.url.href}chart?draw=webgl2`);
   await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
   const tall = await page.evaluate(() => {
     const el = document.querySelector<HTMLElement>('.story-text');
@@ -2043,7 +2045,7 @@ test('a chapter taller than the phone reads through by the wheel before the next
     return section?.getAttribute('data-station') ?? '';
   });
   expect(tall).not.toBe('');
-  await page.goto(`${server.url.href}?chapter=${tall}&draw=webgl2`);
+  await page.goto(`${server.url.href}chart?chapter=${tall}&draw=webgl2`);
   await page.locator(`.story[data-station="${tall}"]`).waitFor({ timeout: 3000 });
   const box = await page.locator('.story-text').boundingBox();
   await page.mouse.move((box?.x ?? 0) + 100, (box?.y ?? 0) + 100);
@@ -2135,7 +2137,7 @@ describe.each([360, 390, 768, 1024, 1440])('the masthead at %p wide', (width) =>
     'shows the way back to the story and every control whole, %p',
     async (query) => {
       const page = await browser.newPage({ viewport: { width, height: 800 } });
-      await page.goto(`${server.url.href}${query}&draw=2d`);
+      await page.goto(`${server.url.href}chart${query}&draw=2d`);
       await page.locator('.masthead .story-back').waitFor({ timeout: 3000 });
       await page.evaluate(() => document.fonts.ready);
       const mast = await mastheadOf(page);
@@ -2229,7 +2231,7 @@ describe.each([
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?view=${view}&draw=2d`);
+    await page.goto(`${server.url.href}chart?view=${view}&draw=2d`);
     await page.locator('.chart').waitFor({ timeout: 3000 });
     await settled(page);
     const { placed, clash } = await groundClash(page);
@@ -2249,7 +2251,7 @@ describe.each([
       reducedMotion: 'no-preference',
     });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?step=8&draw=${size.draw}`);
+    await page.goto(`${server.url.href}chart?step=8&draw=${size.draw}`);
     await page.waitForFunction(() => (document.querySelector('.scroller')?.scrollTop ?? 0) > 0);
     const to = journey.stations[5];
     expect(to).toBeDefined();
@@ -2276,7 +2278,7 @@ describe('the ground on the tour at 390 by 844', () => {
         reducedMotion: 'reduce',
       });
       const page = await context.newPage();
-      await page.goto(`${server.url.href}?step=${String(step)}&draw=2d`);
+      await page.goto(`${server.url.href}chart?step=${String(step)}&draw=2d`);
       await page.locator('.chart').waitFor({ timeout: 3000 });
       await settled(page);
       expect((await groundClash(page)).clash).toEqual([]);
@@ -2364,7 +2366,7 @@ describe.each([
         reducedMotion: 'reduce',
       });
       const page = await context.newPage();
-      await page.goto(`${server.url.href}?view=${view}&draw=2d`);
+      await page.goto(`${server.url.href}chart?view=${view}&draw=2d`);
       await page.locator('.chart').waitFor({ timeout: 3000 });
       await settled(page);
       const starts = Object.fromEntries(
@@ -2434,7 +2436,7 @@ describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
     return { page, asked, ofWork: () => asked.filter((n) => n.startsWith(`${SHARED.work}-`)) };
   };
   const address = (depth: string) =>
-    `${server.url.href}?view=scroll&draw=2d&at=${SHARED.first}&depth=${depth}`;
+    `${server.url.href}chart?view=scroll&draw=2d&at=${SHARED.first}&depth=${depth}`;
 
   test('is fetched when first shown, its quotation standing meanwhile, and its work only once', async () => {
     const { page, asked, ofWork } = await arrive();
@@ -2649,7 +2651,7 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     return { page, asked, sent };
   };
 
-  const at = (query: string) => `${server.url.href}?draw=2d&${query}`;
+  const at = (query: string) => `${server.url.href}chart?draw=2d&${query}`;
 
   /** Holds the open record to its name alone until its file is sent, then to its own line. */
   const waitsThenReads = async (page: Page, id: string, sent: PromiseWithResolvers<void>) => {

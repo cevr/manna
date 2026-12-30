@@ -1,3 +1,6 @@
+/* oxlint-disable typescript/triple-slash-reference -- a package's view brings the names its build plugin gives with it: they are ambient, so there is nothing to import. */
+/// <reference path="./vite-env.d.ts" />
+/// <reference path="../records/files.d.ts" />
 import { useAtomSet, useAtomValue, useRegistry } from '@manna/atom-solid';
 import * as UrlAtom from '@manna/url-state/atom';
 import { Toggle } from '@manna/ui/toggle';
@@ -50,6 +53,7 @@ import { Procession } from './to-come.tsx';
 import { lightsOf, NAV } from './story.ts';
 import { Story } from './story-view.tsx';
 import { Chart, opensStory, SHEETS, START, stopAt, type ChartState } from './url.ts';
+import './styles.css';
 
 const place = UrlAtom.place(Chart);
 const runtime = Atom.runtime(Layer.empty);
@@ -140,7 +144,7 @@ const leaderOf = (step: DrawnStep): string => {
 /** A part of the page that stands at rest with words that are on their way: the page does not stand still until they are here. */
 const ARRIVING = ':is(.scene, .end-margin, .awaiting-1850)[aria-busy="true"]';
 
-/** The page: the story unless a link asks for the chart, a record or a step of the tour. */
+/** The page: the story unless a link asks for the chart, a record or a step of the tour. Its root is what its sheet is scoped to, and all but a stop fill the height they are given. */
 export const App = () => {
   const url = useAtomValue(() => place);
   const setUrl = useAtomSet(() => place);
@@ -159,17 +163,19 @@ export const App = () => {
     ),
   );
   return (
-    <Show
-      when={stop()}
-      keyed
-      fallback={
-        <Show when={opensStory(query())} fallback={<ChartPage />}>
-          <Story query={query} write={write} />
-        </Show>
-      }
-    >
-      {(id) => <StopOpening stop={id} />}
-    </Show>
+    <div class="chart1844" data-fills={yesNo(!stop())}>
+      <Show
+        when={stop()}
+        keyed
+        fallback={
+          <Show when={opensStory(query())} fallback={<ChartPage />}>
+            <Story query={query} write={write} />
+          </Show>
+        }
+      >
+        {(id) => <StopOpening stop={id} />}
+      </Show>
+    </div>
   );
 };
 
@@ -230,6 +236,13 @@ const Page = (props: { readonly actor: ViewActor }) => {
   let threadLayer = Option.none<SVGSVGElement>();
   let leaders = Option.none<Leaders>();
   let card = Option.none<HTMLElement>();
+  /** Gives the drawn threads the window's own measures, wherever in it the chart stands. */
+  const layLayers = () => {
+    for (const layer of [leaderLayer, threadLayer].flatMap((each) => Option.toArray(each))) {
+      const { left, top, width, height: tall } = layer.getBoundingClientRect();
+      if (width > 0 && tall > 0) layer.setAttribute('viewBox', [left, top, width, tall].join(' '));
+    }
+  };
   const bodies = new ResizeObserver(() => requestAnimationFrame(insets));
   let dragged = () => false;
   const scrollTop = () => Option.match(scroller, { onNone: () => 0, onSome: (el) => el.scrollTop });
@@ -381,6 +394,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
       for (const el of Option.toArray(scroller)) el.scrollTop += event.deltaX;
     };
     const measure = new ResizeObserver(() => {
+      layLayers();
       height = Option.match(scroller, { onNone: () => 1, onSome: (el) => el.clientHeight });
       tourScroll();
       requestAnimationFrame(insets);

@@ -19,9 +19,9 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((match) => ({
   body: match[2] ?? '',
 }));
 
-/** The custom properties a `:root` rule sets, the first in light, the one under the dark scheme in dark. */
+/** The custom properties the chart's root is given, the first in light, the one under the dark scheme in dark. */
 const themes = rules
-  .filter((rule) => rule.selector === ':root')
+  .filter((rule) => rule.selector === ':scope')
   .map((rule) =>
     Object.fromEntries(
       [...rule.body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [
