@@ -8,6 +8,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import type { Browser, Page } from '@playwright/test';
+import { Schema } from 'effect';
 
 import { serveDist } from '../scripts/serve.ts';
 import { launch } from './chromium.ts';
@@ -30,16 +31,25 @@ const ADDED_BUDGET = 91_819;
 /** The most the scripts and sheets of the chart may weigh gzipped for a reader who opens it first: 215,087 B when this was set, and a twentieth more. */
 const COLD_BUDGET = 225_841;
 
-/** A string each package that the site and the chart share holds once: twice in what a page loads, and the package is there twice. */
-const MARKERS = {
-  effect: '~effect/Cause/NoSuchElementError',
-  'effect-machine': 'effect-machine.actor.spawn`',
-  'solid-js': 'solid.component-binding',
-  '@solidjs/signals': '[REACTIVITY_HALTED]',
-  '@solidjs/web': 'annotation-xml',
-  '@manna/atom-solid': '@manna/atom-solid/unserved',
-  '@manna/url-state': '@manna/url-state/UrlState',
-};
+/** The packages the site and the chart both run on. */
+const SHARED = [
+  'effect',
+  'effect-machine',
+  'solid-js',
+  '@solidjs/signals',
+  '@solidjs/web',
+  '@manna/atom-solid',
+  '@manna/url-state',
+];
+
+/** What `packagesHeld` in `vite.config.ts` writes of the build: by script, by package, the folders its code was read from. */
+const Held = Schema.Record(
+  Schema.String,
+  Schema.Record(Schema.String, Schema.Array(Schema.String)),
+);
+
+/** The colour of the site's name and of its entries in the head before the chart had one. */
+const INK = 'rgb(31, 38, 34)';
 
 /** A box: its left edge, its top, its width and its height, in px. */
 type Box = readonly [left: number, top: number, width: number, height: number];
@@ -47,11 +57,19 @@ type Box = readonly [left: number, top: number, width: number, height: number];
 /**
  * Where three boxes of each page stood before the two were one site, at a window `HEIGHT` tall. The
  * names `stage`, `index` and `verse` are in both sheets. The chart's are measured from its own top, in
- * the height the head leaves it.
+ * the height the head leaves it. The head's own were measured with no entry for the chart.
  */
 const BEFORE = [
   {
     width: 390,
+    head: {
+      '.top': [20, 0, 350, 115.6],
+      '.top .name': [20, 12, 161.4, 43.2],
+      '.top nav a:nth-of-type(1)': [20, 60.4, 58.3, 43.2],
+      '.top nav a:nth-of-type(2)': [102.3, 60.4, 40.2, 43.2],
+      '.top nav a:nth-of-type(3)': [166.5, 60.4, 37.9, 43.2],
+      '.top select': [242, 12.4, 128, 44],
+    },
     front: { '.stage': [20, 1302.4, 350, 241.8], '.index': [20, 4637.2, 350, 937] },
     lesson: { '.verse': [20, 1290.7, 350, 310.6] },
     chart: {
@@ -62,6 +80,14 @@ const BEFORE = [
   },
   {
     width: 1280,
+    head: {
+      '.top': [162, 0, 956, 92.4],
+      '.top .name': [162, 24, 161.4, 43.2],
+      '.top nav a:nth-of-type(1)': [564.5, 25, 58.3, 43.2],
+      '.top nav a:nth-of-type(2)': [646.8, 25, 40.2, 43.2],
+      '.top nav a:nth-of-type(3)': [711, 25, 37.9, 43.2],
+      '.top select': [990, 24.4, 128, 44],
+    },
     front: { '.stage': [162, 1627.3, 956, 189], '.index': [162, 4042.9, 956, 456.5] },
     lesson: { '.verse': [162, 1500, 624, 206.3] },
     chart: {
@@ -72,6 +98,7 @@ const BEFORE = [
   },
 ] satisfies ReadonlyArray<{
   readonly width: number;
+  readonly head: Record<string, Box>;
   readonly front: Record<string, Box>;
   readonly lesson: Record<string, Box>;
   readonly chart: Record<string, Box>;
@@ -138,7 +165,7 @@ const followed = (page: Page, name: string) =>
 const headOf = (page: Page) =>
   page.locator('.top').evaluate((head) => head.getBoundingClientRect().bottom);
 
-describe.each(BEFORE)('at $width', ({ width, front, lesson, chart }) => {
+describe.each(BEFORE)('at $width', ({ width, head, front, lesson, chart }) => {
   test.each([`/chart?${RECORD}`, `/?${RECORD}`])('%s opens the record under the head', (path) =>
     visit(width, path, async (page) => {
       const panel = page.locator('.reader-panel');
@@ -192,6 +219,30 @@ describe.each(BEFORE)('at $width', ({ width, front, lesson, chart }) => {
       await page.locator('.verse').first().waitFor();
       expect(page.url()).toBe(urlOf(LESSON));
     }));
+
+  test.each([
+    { path: '/', current: [] },
+    { path: LESSON, current: [] },
+    { path: '/chart', current: ['The chart'] },
+  ])('the head of $path is as it was, but for its new entry', ({ path, current }) =>
+    visit(width, path, async (page) => {
+      const colours = await page
+        .locator('.top a')
+        .evaluateAll((all) => all.map((each) => [each.textContent, getComputedStyle(each).color]));
+      const now = page.getByRole('navigation', { name: 'Site' }).locator('[aria-current="page"]');
+      expect(await now.allInnerTexts()).toEqual([...current]);
+      expect(colours.filter(([name]) => name !== 'The chart')).toEqual(
+        ['Prophecy and History', 'The path', 'Books', 'Index'].map((name) => [name, INK]),
+      );
+      expect(colours.filter(([, colour]) => colour !== INK).map(([name]) => name)).toEqual([
+        ...current,
+      ]);
+      await page
+        .locator('.top nav a', { hasText: 'The chart' })
+        .evaluate((entry) => entry.remove());
+      if (path !== '/chart') await stands(page, head);
+    }),
+  );
 
   test('the chart’s sheet moves no box of the site’s, once it is loaded', () =>
     visit(width, `/chart?${RECORD}`, async (page) => {
@@ -315,16 +366,14 @@ describe('what a page loads', () => {
   test('the chart and the site run on one copy of each package they share', async () => {
     const names = (await asked(`/chart?${RECORD}`)).filter((name) => name.endsWith('.js'));
     expect(names.toSorted()).toEqual([...new Set(names)].toSorted());
-    const code = await Promise.all(
-      names.map(async (name) => {
-        const answer = await fetch(urlOf(name));
-        return answer.text();
-      }),
-    );
-    const copies = Object.entries(MARKERS).map(([name, marker]) => [
+    const answer = await fetch(urlOf('/.vite/packages.json'));
+    const held = Schema.decodeUnknownSync(Held)(await answer.json());
+    const scripts = names.map((name) => held[name.slice(1)]);
+    expect(names.filter((name) => !(name.slice(1) in held))).toEqual([]);
+    const copies = SHARED.map((name) => ({
       name,
-      code.join('\n').split(marker).length - 1,
-    ]);
-    expect(copies).toEqual(Object.keys(MARKERS).map((name) => [name, 1]));
+      folders: [...new Set(scripts.flatMap((each) => each?.[name] ?? []))],
+    }));
+    expect(copies.filter(({ folders }) => folders.length !== 1)).toEqual([]);
   });
 });

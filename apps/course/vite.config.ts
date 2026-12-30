@@ -1,10 +1,10 @@
 /* oxlint-disable effect/noNodeBuiltinImport, effect/noNullish, effect/noGlobals -- the build's host adapter: Vite's hooks read the content from disk, answer null for every id they leave alone, and hand back module source text. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 
 import { recordsCut } from '@manna/chart1844/records-cut';
-import { Effect, Schema } from 'effect';
+import { Effect, Option, Schema } from 'effect';
 import { type Connect, defineConfig, type Plugin } from 'vite';
 import solid from 'vite-plugin-solid';
 
@@ -169,9 +169,58 @@ const viewsAhead: Plugin = {
   },
 };
 
+const Named = Schema.fromJsonString(Schema.Struct({ name: Schema.String }));
+
+/** The package a module's file lies in, by the nearest `package.json` over it that says a name: that name, and its folder. */
+const packageOf = (
+  file: string,
+): Option.Option<{ readonly name: string; readonly folder: string }> => {
+  const folder = dirname(file);
+  if (folder === dirname(folder)) return Option.none();
+  const json = join(folder, 'package.json');
+  if (!existsSync(json)) return packageOf(folder);
+  return Schema.decodeOption(Named)(readFileSync(json, 'utf8')).pipe(
+    Option.map(({ name }) => ({ name, folder: relative(import.meta.dirname, folder) })),
+    Option.orElse(() => packageOf(folder)),
+  );
+};
+
+/**
+ * Writes `.vite/packages.json`: for each script of the build, every package with code left in it and
+ * the folders that code was read from. A second copy of a package is a second folder.
+ */
+const packagesHeld: Plugin = {
+  name: 'course-packages-held',
+  generateBundle(_options, bundle) {
+    const scripts = Object.values(bundle).flatMap((each) => {
+      if (each.type !== 'chunk') return [];
+      const held: Record<string, Array<string>> = {};
+      for (const [id, { renderedLength }] of Object.entries(each.modules)) {
+        if (renderedLength === 0) continue;
+        for (const { name, folder } of Option.toArray(packageOf(id.replace(/\?.*$/, '')))) {
+          const folders = (held[name] ??= []);
+          if (!folders.includes(folder)) folders.push(folder);
+        }
+      }
+      return [[each.fileName, held]];
+    });
+    this.emitFile({
+      type: 'asset',
+      fileName: '.vite/packages.json',
+      source: JSON.stringify(Object.fromEntries(scripts)),
+    });
+  },
+};
+
 export default defineConfig(({ command }) => ({
   base: '/',
-  plugins: [course(command === 'build'), recordsCut(command === 'build'), solid(), viewsAhead],
+  plugins: [
+    course(command === 'build'),
+    recordsCut(command === 'build'),
+    solid(),
+    viewsAhead,
+    packagesHeld,
+  ],
   server: { port: 5294 },
   preview: { allowedHosts: true },
   build: {

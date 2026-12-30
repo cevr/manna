@@ -1228,7 +1228,7 @@ body {
   section[id] {
     scroll-margin-top: 1.5rem;
   }
-  .top [aria-current='page'] {
+  .top nav [aria-current='page'] {
     color: var(--green);
   }
 }

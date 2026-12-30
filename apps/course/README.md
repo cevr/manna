@@ -11,7 +11,9 @@ holds every view's address, and an effect-machine the life of each file a page f
 - **The chart** (`/chart`, `src/chart/`): the 1844 chart of `@manna/chart1844` in the rest of the
   screen under the head, its code and records loaded on that page alone. The front page's view and the
   views of the pages that are read are files of the build apart too (`VIEWS` in `vite.config.ts`), so
-  no page loads a view it does not draw, and what they all run on is one file, `shared`. An old address of the chart,
+  no page loads a view it does not draw, and what they all run on is one file, `shared`.
+  The build writes which folder each script's packages were read from (`dist/.vite/packages.json`,
+  `packagesHeld` in `vite.config.ts`), and the chart's check allows each shared package one. An old address of the chart,
   `/` with any of its keys, leads to `/chart` with the same keys (`movedTo` in `src/reader/url.ts`).
   Each of the two sheets is scoped to its own side of the element `.chart1844`.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
