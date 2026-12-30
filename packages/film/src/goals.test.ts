@@ -110,6 +110,9 @@ const goalsProblems = (text: string, repo: Repo): ReadonlyArray<string> => {
       .map(firstGroup)
       .filter((id) => !commands.has(id))
       .map((id) => `no command ${id}`),
+    ...[...commands.keys()]
+      .filter((id) => !text.includes(`[${id}]`))
+      .map((id) => `nothing cites ${id}`),
     ...matches(text, PATHS)
       .map(firstGroup)
       .flatMap((path) => [
