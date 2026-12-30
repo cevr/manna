@@ -12,14 +12,26 @@ type Store { files sqlite.Store } implements ties.Index
 func Over(files sqlite.Store) Store { Store{files: files} }
 
 func Citing(s Store, key int) []ties.Paragraph fails find.Unavailable {
-	let rows = s.files.Pioneer.Query("SELECT id, book, ref, text FROM paras WHERE id IN (SELECT para FROM refs WHERE verse = ?) ORDER BY id", []sql.Value{sql.Int{N: int64(key)}}) catch {
+	let rows = s.files.Pioneer.Query("SELECT id, book, ref, text, writer, witness, place FROM paras WHERE id IN (SELECT para FROM refs WHERE verse = ?) ORDER BY id", []sql.Value{sql.Int{N: int64(key)}}) catch {
 	case store.Unavailable as e:
 		return find.Unavailable{Reason: e.Reason}
 	}
 	let mut out = []ties.Paragraph{}
 	for row in rows {
 		let id = store.Integer(row, 0)
-		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Verses: try s.files.Refs(id)})
+		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Writer: store.Text(row, 4), Witness: store.Integer(row, 5), Place: store.Integer(row, 6), Verses: try s.files.Refs(id)})
+	}
+	out
+}
+
+func PrintingsOf(s Store, witness int) []find.Cited fails find.Unavailable {
+	let mut out = []find.Cited{}
+	for id in try s.files.Printings(witness) {
+		match try s.files.Paragraph(id) {
+		case Some as cited:
+			out = out.Append(cited.Value)
+		case None:
+		}
 	}
 	out
 }

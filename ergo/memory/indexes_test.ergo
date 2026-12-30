@@ -5,7 +5,7 @@ import strings
 
 let line = pioneers.Read("1\tA1\tFirst\tUriah Smith\tkept\tr\timprint\t1890\t0\t0\n2\tB1\tSecond\tJ. N. Andrews\tkept\tr\timprint\t1860\t0\t0\n3\tC1\tThird\tUriah Smith\tkept\tr\timprint\t1870\t0\t0\n4\tD1\tLate\tA Compiler\tout\tr\timprint\t1990\t0\t0\n")
 
-func paragraph(id int, book int, text string, verses []int) ties.Paragraph { ties.Paragraph{ID: id, Book: book, Ref: "R " + find.ReferenceOf(id), Text: text, Verses: verses} }
+func paragraph(id int, book int, text string, verses []int) ties.Paragraph { ties.Paragraph{ID: id, Book: book, Ref: "R " + find.ReferenceOf(id), Text: text, Writer: "", Witness: id, Place: 0, Verses: verses} }
 
 let asked = 27008014
 let near = 27008011
@@ -108,4 +108,73 @@ test ASearchKeepsToItsBookAndLimit {
 test NothingFoundIsSaid {
 	assert find.ResultsText("x", []find.Result{}) == "No verses found for \"x\".\n"
 	assert ties.TiesText([]int{asked}, []ties.Tie{}) == "No pioneer ties for Daniel 8:14: no kept paragraph cites it beside another verse.\n"
+}
+
+// printedAs is a paragraph as one printing of a text: the text's earliest
+// printing, how many are before this one, and who wrote it.
+func printedAs(one ties.Paragraph, witness int, place int, writer string) ties.Paragraph {
+	let mut out = one
+	out.Witness = witness
+	out.Place = place
+	out.Writer = writer
+	out
+}
+
+let sarai = 1016002
+let hagar = 1016001
+
+// lessons is what the word search finds of Genesis 16:2 in order: a chapter as
+// a later book prints it, the paper that printed it first, and two that only
+// quote the same verse.
+let lessons = Indexes{
+	Verses: []Verse{Verse{Key: sarai, Text: "And Sarai said unto Abram", Vector: []int8{1, 0}}, Verse{Key: hagar, Text: "Sarai bare him no children", Vector: []int8{0, 0}}},
+	Cited:  []ties.Paragraph{
+		printedAs(paragraph(1, 1, "Sarai put her expectation in a device, Genesis 16:1, 2.", []int{sarai, hagar}), 2, 1, "E. J. Waggoner"),
+		printedAs(paragraph(2, 2, "Sarai put her expectation in a device, Genesis 16:1, 2.", []int{sarai, hagar}), 2, 0, ""),
+		paragraph(3, 2, "Sarai said, I pray thee, go in unto my maid; and time passed. Genesis 16:1, 2.", []int{sarai, hagar}),
+		paragraph(4, 3, "Sarai said, I pray thee, go in unto my maid; and so unbelief works. Genesis 16:1, 2.", []int{sarai, hagar}),
+	},
+}
+
+func besideSarai() []find.Pioneer {
+	let found = with context { find.Index: lessons } {
+		find.Search(find.Ask{Query: "sarai expectation", Vector: []int8{1, 0}, Limit: 5, Book: None}, line) catch {
+		case find.Unavailable:
+			return []find.Pioneer{}
+		}
+	}
+	for each in found { if each.Key == sarai { return each.Pioneers } }
+	[]find.Pioneer{}
+}
+
+// AReprintIsOneOfTheThree: a text printed twice takes one place, as its earliest
+// printing, the other named under it with its writer; two paragraphs that quote
+// one verse are two.
+test AReprintIsOneOfTheThree {
+	let shown = besideSarai()
+	assert len(shown) == 3
+	assert shown[0].Printing.Ref == "R "+find.ReferenceOf(2) && shown[0].Printing.Book.Code == "B1"
+	assert len(shown[0].Reprints) == 1 && shown[0].Reprints[0].Book.Code == "A1" && shown[0].Reprints[0].Book.Author == "E. J. Waggoner"
+	assert len(shown[1].Reprints) == 0 && len(shown[2].Reprints) == 0
+}
+
+func besideHagar(author Option[string]) []ties.Tie {
+	with context { ties.Index: lessons } {
+		ties.Of(ties.Ask{Verses: []int{hagar}, Limit: 5, Author: author}, line) catch {
+		case find.Unavailable, ties.NoVerse:
+			return []ties.Tie{}
+		}
+	}
+}
+
+// AReprintCountsOnce: of the four paragraphs that make the tie two are one text,
+// so three make it; asked for the reprint's writer, it is the one that does.
+test AReprintCountsOnce {
+	let all = besideHagar(None)
+	assert all[0].Paragraphs == 3
+	assert all[0].Authors == []string{"J. N. Andrews", "Uriah Smith"}
+	let his = besideHagar(Some[string]{Value: "waggoner"})
+	assert len(his) == 1 && his[0].Paragraphs == 1 && his[0].Authors == []string{"E. J. Waggoner"}
+	assert his[0].Sources[0].Filed[0].Code == "A1" && his[0].Sources[0].Reprints[0].Filed[0].Code == "B1"
+	assert strings.Contains(ties.TiesText([]int{hagar}, his), "\n     also printed: R ")
 }

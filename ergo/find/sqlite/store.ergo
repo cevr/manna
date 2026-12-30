@@ -66,6 +66,8 @@ func Nearest(s Store, vector []int8, limit int, book Option[int]) []int fails fi
 
 func Refs(s Store, paragraph int) []int fails find.Unavailable { try integers(s.Pioneer, "SELECT verse FROM refs WHERE para = ? ORDER BY verse", []sql.Value{sql.Int{N: int64(paragraph)}}) }
 
+func Printings(s Store, paragraph int) []int fails find.Unavailable { try integers(s.Pioneer, "SELECT id FROM paras WHERE witness = (SELECT witness FROM paras WHERE id = ?) ORDER BY place", []sql.Value{sql.Int{N: int64(paragraph)}}) }
+
 func Holds(s Store, key int, word string) bool fails find.Unavailable { len(try query(s.Verses, "SELECT rowid FROM verses_fts WHERE verses_fts MATCH ? AND rowid = ?", []sql.Value{sql.Text{S: find.AnyOf([]string{word})}, sql.Int{N: int64(key)}})) > 0 }
 
 func Text(s Store, key int) string fails find.Unavailable {
@@ -74,6 +76,6 @@ func Text(s Store, key int) string fails find.Unavailable {
 }
 
 func Paragraph(s Store, id int) Option[find.Cited] fails find.Unavailable {
-	let rows = try query(s.Pioneer, "SELECT ref, book FROM paras WHERE id = ?", []sql.Value{sql.Int{N: int64(id)}})
-	if len(rows) == 0 { None } else { Some[find.Cited]{Value: find.Cited{Ref: store.Text(rows[0], 0), Book: store.Integer(rows[0], 1)}} }
+	let rows = try query(s.Pioneer, "SELECT ref, book, writer FROM paras WHERE id = ?", []sql.Value{sql.Int{N: int64(id)}})
+	if len(rows) == 0 { None } else { Some[find.Cited]{Value: find.Cited{Ref: store.Text(rows[0], 0), Book: store.Integer(rows[0], 1), Writer: store.Text(rows[0], 2)}} }
 }

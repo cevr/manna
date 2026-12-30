@@ -1,6 +1,8 @@
 import json
 import manna/find
 import manna/javascript
+import manna/pioneers
+import slices
 import strconv
 import strings
 
@@ -22,20 +24,26 @@ func TiesText(verses []int, ties []Tie) string {
 			"   " + tie.Text,
 		}
 		for source in tie.Sources {
-			let mut filed = []string{}
-			for book in source.Filed { filed = filed.Append(book.Author + ", " + book.Title + " (" + book.Code + ")") }
-			let year = match source.Year {
-			case Some as shown:
-				", " + shown.Value
-			case None:
-				""
-			}
-			lines = lines.Append("   - " + source.Ref + ": " + strings.Join(filed, "; ") + year)
+			lines = lines.Append("   - " + printingText(source.Ref, source.Filed, source.Year))
 			lines = lines.Append("     \"" + source.Excerpt + "\"")
+			for one in source.Reprints { lines = lines.Append("     also printed: " + printingText(one.Ref, one.Filed, one.Year)) }
 		}
 		blocks = blocks.Append(strings.Join(lines, "\n"))
 	}
 	strings.Join(blocks, "\n\n") + "\n"
+}
+
+// printingText is a printing: its reference, the books it is filed under, its
+// year.
+func printingText(ref string, books []pioneers.Book, year Option[string]) string {
+	let filed = slices.Transform(books, func(book pioneers.Book) string { book.Author + ", " + book.Title + " (" + book.Code + ")" })
+	let shown = match year {
+	case Some as one:
+		", " + one.Value
+	case None:
+		""
+	}
+	ref + ": " + strings.Join(filed, "; ") + shown
 }
 
 func counted(count int, one string) string { strconv.Itoa(count) + " " + one + (if count == 1 { "" } else { "s" }) }
@@ -43,8 +51,11 @@ func counted(count int, one string) string { strconv.Itoa(count) + " " + one + (
 type tiesOut { Reference string, Verses []verseOut, Ties []tieOut }
 type verseOut { Book int, Chapter int, Verse int }
 type tieOut { Reference string, Book int, Chapter int, Verse int, Text string, Kind string, Passage bool, Paragraphs int, Authors []string, Sources []sourceOut }
-type sourceOut { Ref string, Filed []filedOut, Year json.Nullable[string], Excerpt string }
+type sourceOut { Ref string, Filed []filedOut, Year json.Nullable[string], Excerpt string, Reprints []reprintOut }
+type reprintOut { Ref string, Filed []filedOut, Year json.Nullable[string] }
 type filedOut { Code string, Title string, Author string }
+
+func filedJSON(books []pioneers.Book) []filedOut { slices.Transform(books, func(book pioneers.Book) filedOut { filedOut{Code: book.Code, Title: book.Title, Author: book.Author} }) }
 
 // TiesJSON is the ties of the verses as `manna ties --json` prints them.
 func TiesJSON(verses []int, ties []Tie) string {
@@ -58,9 +69,13 @@ func TiesJSON(verses []int, ties []Tie) string {
 		let at = find.VerseOf(tie.Key)
 		let mut sources = []sourceOut{}
 		for source in tie.Sources {
-			let mut filed = []filedOut{}
-			for book in source.Filed { filed = filed.Append(filedOut{Code: book.Code, Title: book.Title, Author: book.Author}) }
-			sources = sources.Append(sourceOut{Ref: source.Ref, Filed: filed, Year: find.YearOut(source.Year), Excerpt: source.Excerpt})
+			sources = sources.Append(sourceOut{
+				Ref:      source.Ref,
+				Filed:    filedJSON(source.Filed),
+				Year:     find.YearOut(source.Year),
+				Excerpt:  source.Excerpt,
+				Reprints: slices.Transform(source.Reprints, func(one Reprint) reprintOut { reprintOut{Ref: one.Ref, Filed: filedJSON(one.Filed), Year: find.YearOut(one.Year)} }),
+			})
 		}
 		out = out.Append(tieOut{
 			Reference:  find.ReferenceOf(tie.Key),

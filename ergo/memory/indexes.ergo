@@ -73,6 +73,25 @@ func Refs(s Indexes, paragraph int) []int fails find.Unavailable {
 	[]int{}
 }
 
+func citedAs(each ties.Paragraph) find.Cited { find.Cited{Ref: each.Ref, Book: each.Book, Writer: each.Writer} }
+
+// printings is the paragraphs that print a witness's text, the earliest first,
+// each id once.
+func printings(s Indexes, witness int) []ties.Paragraph {
+	let mut out = []ties.Paragraph{}
+	for each in slices.SortStableFunc(s.Cited, func(a ties.Paragraph, b ties.Paragraph) int { a.Place - b.Place }) {
+		if each.Witness == witness && !slices.Any(out, func(known ties.Paragraph) bool { known.ID == each.ID }) { out = out.Append(each) }
+	}
+	out
+}
+
+func Printings(s Indexes, paragraph int) []int fails find.Unavailable {
+	for each in s.Cited { if each.ID == paragraph { return slices.Transform(s.printings(each.Witness), func(one ties.Paragraph) int { one.ID }) } }
+	[]int{}
+}
+
+func PrintingsOf(s Indexes, witness int) []find.Cited fails find.Unavailable { slices.Transform(s.printings(witness), citedAs) }
+
 func Holds(s Indexes, key int, word string) bool fails find.Unavailable { count(try s.Text(key), []string{strings.ToLower(word)}) > 0 }
 
 func Text(s Indexes, key int) string fails find.Unavailable {
@@ -85,7 +104,7 @@ func Text(s Indexes, key int) string fails find.Unavailable {
 }
 
 func Paragraph(s Indexes, id int) Option[find.Cited] fails find.Unavailable {
-	for each in s.Cited { if each.ID == id { return Some[find.Cited]{Value: find.Cited{Ref: each.Ref, Book: each.Book}} } }
+	for each in s.Cited { if each.ID == id { return Some[find.Cited]{Value: citedAs(each)} } }
 	None
 }
 

@@ -17,9 +17,10 @@ type Paths { Dir string, Shown string }
 // of it.
 type Unready { Reason string }
 
-// format is the layout of the indexes; vectorsStamp names the model, the prompt
+// versesFormat and pioneerFormat are the layouts of the indexes; vectorsStamp names the model, the prompt
 // and the numbers of the vectors.
-let format = "1"
+let versesFormat = "1"
+let pioneerFormat = "2"
 let vectorsStamp = "onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8"
 
 let buildCommand = "manna find --build"
@@ -29,15 +30,23 @@ let buildCommand = "manna find --build"
 type part { key string, name string, now string }
 
 // Open opens the two indexes. It refuses one that is not there and one that is
-// built from something that has changed since: the verses' first.
+// built from something that has changed since: the verses' first, so the bible.db
+// they were built from is the one the pioneers' must be built from too.
 func Open(paths Paths, line pioneers.Line) Store fails Unready needs go.Foreign | os.Ambient {
 	let verses = try checked(paths, "find-verses.db", "bible.db", func(file store.Store) []part fails store.Unavailable {
-		[]part{part{key: "format", name: "the index format", now: format}, part{key: "bible", name: "bible.db", now: try stamp(file, "SELECT key || char(9) || coalesce(value, '') FROM meta ORDER BY key")}, part{key: "vectors", name: "the model or width", now: vectorsStamp}}
+		[]part{part{key: "format", name: "the index format", now: versesFormat}, part{key: "bible", name: "bible.db", now: try stamp(file, "SELECT key || char(9) || coalesce(value, '') FROM meta ORDER BY key")}, part{key: "vectors", name: "the model or width", now: vectorsStamp}}
 	})
 	let pioneer = try checked(paths, "find-pioneer.db", "egw-paragraphs.db", func(file store.Store) []part fails store.Unavailable {
-		[]part{part{key: "format", name: "the index format", now: format}, part{key: "list", name: "books.json", now: line.List}, part{key: "reader", name: "the pioneer reader", now: line.Reader}, part{key: "writings", name: "egw-paragraphs.db", now: try writingsStamp(file)}}
+		[]part{part{key: "format", name: "the index format", now: pioneerFormat}, part{key: "list", name: "books.json", now: line.List}, part{key: "reader", name: "the pioneer reader", now: line.Reader}, part{key: "writings", name: "egw-paragraphs.db", now: try writingsStamp(file)}, part{key: "bible", name: "bible.db", now: try builtFrom(verses, "bible")}}
 	})
 	Store{Verses: verses, Pioneer: pioneer}
+}
+
+// builtFrom is what an index says one part of it was when it was built, "" when
+// it says nothing of it.
+func builtFrom(index store.Store, key string) string fails store.Unavailable {
+	let rows = try index.Query("SELECT value FROM built_from WHERE key = ?", []sql.Value{sql.Text{S: key}})
+	if len(rows) == 0 { "" } else { store.Text(rows[0], 0) }
 }
 
 func checked(paths Paths, name string, source string, wanted func(file store.Store) []part fails store.Unavailable) store.Store fails Unready needs go.Foreign | os.Ambient {

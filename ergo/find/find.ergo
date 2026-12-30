@@ -11,8 +11,9 @@ import slices
 // the user.
 type Unavailable { Reason string }
 
-// Cited is a pioneer paragraph: the reference it is cited by and its book.
-type Cited { Ref string, Book int }
+// Cited is a pioneer paragraph: the reference it is cited by, its book, and who
+// wrote it when that is not the book's author ("" when it is).
+type Cited { Ref string, Book int, Writer string }
 
 // Index is the verses and the pioneer paragraphs that `manna find --build`
 // indexed. Verses go by their keys (KeyOf), paragraphs by their ids. A word
@@ -28,6 +29,9 @@ type Index {
 	Paragraphs(words []string, limit int) []int fails Unavailable,
 	// Refs is the verses that a paragraph cites, in canon order.
 	Refs(paragraph int) []int fails Unavailable,
+	// Printings is every printing of a paragraph's text, the earliest first, the
+	// paragraph itself among them.
+	Printings(paragraph int) []int fails Unavailable,
 	// Holds is whether a verse holds a word.
 	Holds(key int, word string) bool fails Unavailable,
 	Text(key int) string fails Unavailable,
@@ -88,9 +92,9 @@ type Index {
 	},
 }
 
-// Pool is how many verses each ranking gives. Of the reach paragraphs that
-// match, the best depth are read for the verses they cite; a verse shows up to
-// shown of them.
+// Pool is how many verses each ranking gives. Of the texts that the reach
+// paragraphs that match print, the best depth are read for the verses they cite;
+// a verse shows up to shown of them.
 let pool = 50
 let reach = 200
 let depth = 25
@@ -107,9 +111,18 @@ type Ask { Query string, Vector []int8, Limit int, Book Option[int] }
 // pioneer paragraphs that cite it and hold some.
 type Result { Key int, Text string, Score float64, Words []string, Pioneers []Pioneer }
 
-type Pioneer { Ref string, Book pioneers.Book }
+// Pioneer is a pioneer text in its earliest printing that cites the verse, and
+// its other printings, the earliest first.
+type Pioneer { Printing Printing, Reprints []Printing }
 
-type reading { id int, refs []int }
+// Printing is a pioneer paragraph as printed in one place, its book under the
+// name of who wrote the paragraph.
+type Printing { Ref string, Book pioneers.Book }
+
+// reading is one pioneer text that was read: its printings, the earliest first,
+// each with the verses it cites.
+type reading { printings []printed }
+type printed { id int, refs []int }
 
 // Search is the best verses for a query and its vector, the best first.
 func Search(ask Ask, line pioneers.Line) []Result fails Unavailable needs Index {
@@ -117,9 +130,16 @@ func Search(ask Ask, line pioneers.Line) []Result fails Unavailable needs Index 
 	let loose = try Index.Loose(words, pool, ask.Book)
 	let near = try Index.Nearest(ask.Vector, pool, ask.Book)
 	let mut read = []reading{}
+	let mut seen = Map[int, bool]{}
 	for id in try Index.Paragraphs(words, reach) {
 		if len(read) == depth { break }
-		read = read.Append(reading{id: id, refs: try Index.Refs(id)})
+		if seen.Get(id) != None { continue }
+		let mut printings = []printed{}
+		for one in try Index.Printings(id) {
+			seen[one] = true
+			printings = printings.Append(printed{id: one, refs: try Index.Refs(one)})
+		}
+		read = read.Append(reading{printings: printings})
 	}
 	let cited = citedVerses(read, ask.Book)
 	let fused = fusion.Fuse([]fusion.Ranked[int]{
@@ -145,38 +165,76 @@ func Search(ask Ask, line pioneers.Line) []Result fails Unavailable needs Index 
 	out
 }
 
-// beside is the first paragraphs that cite a verse.
+// beside is the first texts that cite a verse, each in its first printing that
+// does.
 func beside(key int, read []reading, line pioneers.Line) []Pioneer fails Unavailable needs Index {
 	let mut out = []Pioneer{}
 	for each in read {
 		if len(out) == shown { break }
-		if !slices.Contains(each.refs, key) { continue }
-		match try Index.Paragraph(each.id) {
-		case Some as cited:
-			match line.BookOf(cited.Value.Book) {
-			case Some as book:
-				out = out.Append(Pioneer{Ref: cited.Value.Ref, Book: book.Value})
-			case None:
+		let citing = slices.Filter(each.printings, func(one printed) bool { slices.Contains(one.refs, key) })
+		if len(citing) == 0 { continue }
+		match try printing(citing[0].id, line) {
+		case Some as first:
+			let mut all = []Printing{}
+			for one in each.printings {
+				match try printing(one.id, line) {
+				case Some as found:
+					all = all.Append(found.Value)
+				case None:
+				}
 			}
+			out = out.Append(Pioneer{Printing: first.Value, Reprints: reprints(first.Value, all)})
 		case None:
 		}
 	}
 	out
 }
 
+// printing is an indexed paragraph as printed, none when its book has no row.
+func printing(id int, line pioneers.Line) Option[Printing] fails Unavailable needs Index {
+	match try Index.Paragraph(id) {
+	case Some as cited:
+		PrintingOf(cited.Value, line)
+	case None:
+		None
+	}
+}
+
+// PrintingOf is a paragraph as printed, none when its book has no row.
+func PrintingOf(cited Cited, line pioneers.Line) Option[Printing] {
+	match line.BookOf(cited.Book) {
+	case Some as book:
+		Some[Printing]{Value: Printing{Ref: cited.Ref, Book: pioneers.WrittenBy(book.Value, cited.Writer)}}
+	case None:
+		None
+	}
+}
+
+// reprints is the printings beside a shown one, each reference and author once: a
+// page filed under two authors' books is named under each.
+func reprints(first Printing, all []Printing) []Printing {
+	let mut out = []Printing{}
+	for one in all {
+		if sameName(one, first) || slices.Any(out, func(known Printing) bool { sameName(known, one) }) { continue }
+		out = out.Append(one)
+	}
+	out
+}
+
+func sameName(a Printing, b Printing) bool { a.Ref == b.Ref && a.Book.Author == b.Book.Author }
+
 type vote { key int, score float64 }
 
-// citedVerses is the verses that paragraphs cite, up to pool of them: a
-// paragraph gives each one over 60 and its place, and of two alike the one
+// citedVerses is the verses that texts cite, in any printing, up to pool of
+// them: a text gives each one over 60 and its place, and of two alike the one
 // first in the canon is first.
 func citedVerses(read []reading, book Option[int]) []int {
 	let mut votes = []vote{}
 	let mut at = Map[int, int]{}
 	for i, each in read {
-		let mut last = -1
-		for key in each.refs {
-			if key == last { continue }
-			last = key
+		let mut cited = []int{}
+		for one in each.printings { for key in one.refs { cited = slices.AppendUnique(cited, key) } }
+		for key in cited {
 			let known = at.Get(key).GetOr(len(votes))
 			if known == len(votes) {
 				at[key] = known
