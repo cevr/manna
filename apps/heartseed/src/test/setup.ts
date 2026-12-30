@@ -120,16 +120,16 @@ afterEach(checkAsked);
 const readWaits = claimWaits('src/test/setup.ts');
 
 /** Throws when a wait went wrong since the last check, naming each limit and the line that made it: one past `PAUSE` that ran out (what it waited for never came, whether or not its answer was read), or one still running with nothing awaiting it. */
-const checkWaits = () => {
-  const { missed, left } = readWaits();
-  const faults = [
-    missed.length > 0 &&
-      `waited for what never came, out of time after ${missed.join(', ')}: assert what the wait is for, or wait for what the app does now`,
-    left.length > 0 && `ended with a wait still running, ${left.join(', ')}: await it`,
-  ].filter((fault) => fault !== false);
-  if (faults.length === 0) return;
-  throw new Error(`the case ${faults.join('; and ')}`);
-};
+const checkWaits = () =>
+  readWaits().then(({ missed, left }) => {
+    const faults = [
+      missed.length > 0 &&
+        `waited for what never came, out of time after ${missed.join(', ')}: assert what the wait is for, or wait for what the app does now`,
+      left.length > 0 && `ended with a wait still running, ${left.join(', ')}: await it`,
+    ].filter((fault) => fault !== false);
+    if (faults.length === 0) return;
+    throw new Error(`the case ${faults.join('; and ')}`);
+  });
 
 /** Every case ends with each of its waits met. */
 afterEach(checkWaits);

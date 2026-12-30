@@ -280,15 +280,16 @@ describe('the wait check', () => {
   const never = (...limits: number[]) =>
     `waited for what never came, out of time after ${limits.map((ms) => `${ms} ms ${at}`).join(', ')}: assert what the wait is for, or wait for what the app does now`;
 
-  it('fails a case whose wait past a pause ran out, once, whether or not its answer was read, and never one for a pause or a wait still in time; a wait left without await, one whose case would read the waits itself and one in afterAll fail where they were made, and the known misses pass', async () => {
+  it('fails a case whose wait past a pause ran out, once, whether or not its answer was read, and never one for a pause or a wait still in time; one whose case would read the waits itself, one left without await and one in afterAll fail where they were made; the case after a wait that ran or was left beside another act or wait still draws, and the known misses pass', async () => {
     expect(await planted).toEqual({
       faults: [
-        `ran out, its answer read or not | the case ${never(51, 52, 53)}`,
+        `ran out, its answer read or not, the waits read by the case itself | the case ${never(51, 52, 53)}`,
         `left without await | the case ended with a wait still running, 51 ms ${at}: await it`,
-        `reads the waits itself | the case ${never(51)}`,
+        `left without await beside another act, code after it | the case ended with a wait still running, 1000 ms ${at}: await it`,
+        `left without await while another wait is met | the case ended with a wait still running, 1000 ms ${at}: await it`,
         `(unnamed) | the case ${never(51)}`,
       ],
-      passes: '2 pass',
+      passes: '6 pass',
     });
   });
 });

@@ -3466,7 +3466,10 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     its answer read or not, and a case that ends with a `waitUntil` still
     running because nothing awaited it, naming each limit and the line that
     made it. The preload alone reads the waits (`claimWaits` throws for a
-    second reader), so no case can clear them. The check does not see:
+    second reader), so no case can clear them. Waits that
+    overlap share one turn, as React's `act`s must not overlap, and a wait
+    left running has its open turn closed before its case is failed, so the
+    next case draws as usual. The check does not see:
     - a part run without the preload;
     - a limit of 50 ms or less (`PAUSE`), alone or in a loop: that is a
       pause, meant to run out, and sound walks here pause for over 50 ms in
@@ -3488,6 +3491,7 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     the instant stands still and never because it jumps; and the wait
     check, over `src/test/waits.planted.ts`, run in a bun of its own: one
     planted case for each wait gone wrong, failed by its own name and line,
+    the case after it still drawing,
     and the known misses (pauses in a loop, turns counted), which pass.
   - `test:list`: `src/list.property.test.ts`, `listStartOf`,
     `listLineOf` and `listCaptionOf` over the home model's generated
