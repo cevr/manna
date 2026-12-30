@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { type Frame, midFade, readFilm, type Rgb, seenOf, shareOf, spanOf } from './film';
+import { type Frame, midFade, readFilm, type Rgb, seenOf, shareOf, solidOf, spanOf } from './film';
 
 const GROUND: Rgb = [241, 240, 230];
 const TEXT: Rgb = [30, 30, 30];
@@ -66,6 +66,24 @@ describe("the dials' panel read from its film", () => {
       at: (x, y) => (x >= 70 && x < 80 && mix(GROUND, PANEL, 0.3)) || frame(20, 69, 1).at(x, y),
     };
     expect(readFilm([both], shut, shown, 5)[0]?.share).toBe(1);
+  });
+  test('two names on one fading panel are equally solid in every frame, one over the page’s dark words and one over bare ground', () => {
+    const NAME: Rgb = [90, 103, 97];
+    const film = (solid: number): Frame => ({
+      ...shut,
+      at: (x, y) => mix(shut.at(x, y), NAME, solid),
+    });
+    const overWords = [12, 20, 38].map((x) => [x, 5] as const);
+    const overGround = [50, 60, 70].map((x) => [x, 5] as const);
+    for (const solid of [0, 0.11, 0.25, 0.5, 0.75, 0.86, 1])
+      for (const pixels of [overWords, overGround])
+        expect(solidOf(film(solid), shut, film(1), pixels)).toBeCloseTo(solid, 1);
+  });
+  test('a name late on a solid panel reads unseen there', () => {
+    const name = [50, 60, 70].map((x) => [x, 5] as const);
+    const late: Frame = { ...shut, at: () => GROUND };
+    const named: Frame = { ...shut, at: () => TEXT };
+    expect(solidOf(late, shut, named, name)).toBe(0);
   });
   test('a close that fades counts its frames mid-fade; one that shrinks solid counts none', () => {
     const fading = [0.85, 0.7, 0.5, 0.35, 0.2].map((s, k) => frame(20 + 2 * k, 80 - 2 * k, s));

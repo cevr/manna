@@ -25,7 +25,7 @@ import { Option } from 'effect';
 
 import { ITEM, itemsOf, ORIGIN_X, overOf, slotOf } from '../../src/player/wheel';
 import { theme } from '../../src/theme';
-import { midFade, readFilm, seenOf } from '../../app-one3/dials/film';
+import { midFade, readFilm, seenOf, solidOf } from '../../app-one3/dials/film';
 import type { IosDrive } from './one3-hy-player';
 
 /** The dials' stop, in points: `src/player/dial.ts`'s `DETENT`, which the tools' typecheck cannot import (its `~` paths are the app's). A drift shows as a drag that lands off its stop. */
@@ -588,21 +588,40 @@ async function placementSizes(d: IosDrive, r: ReturnType<typeof reader>) {
 const share = (v: number, from: number, to: number) =>
   Math.min(1, Math.max(0, (v - from) / (to - from || 1)));
 
+/** How a row's name (`KEY`, `CAPO`) is read through an open: in each frame, 0 to 1. */
+type NameReading = (
+  frames: Bitmap[],
+  scale: number,
+  middle: number,
+  colour: Rgb,
+) => ReadonlyArray<number>;
+
+/** A name's own ink: the pixels the open frame draws in the name's colour in its column, 20 points either side of the row's middle. */
+const nameInk = (open: Bitmap, scale: number, middle: number, colour: Rgb) => {
+  const ink: Array<readonly [number, number]> = [];
+  for (let y = (middle - 20) * scale; y < (middle + 20) * scale; y++)
+    for (let x = 10 * scale; x < 100 * scale; x++)
+      if (close(open.at(x, y), colour, 20)) ink.push([x, y]);
+  return ink;
+};
+
+/** A name on the panel fading where it stands: how solid its own ink is (`solidOf`), the same for two names that fade together whatever page lies under each. */
+const nameSolid: NameReading = (frames, scale, middle, colour) => {
+  const [shut, open] = [frames[0], frames.at(-1)];
+  if (!shut || !open) return [];
+  const ink = nameInk(open, scale, middle, colour);
+  return frames.map((f) => solidOf(f, shut, open, ink));
+};
+
 /**
- * A row's name (`KEY`, `CAPO`) through an open: in each frame, of the
- * pixels the open frame draws in the name's colour in its column, 20 points
- * either side of the row's middle (the name's own ink), those drawn in that
+ * A name on the springing panel: of its own ink, the pixels drawn in its
  * colour, past those the closed frame has there, as a share of the open
  * frame's. The page's words seen through the fading panel lie outside the
  * name's ink, so they are not counted.
  */
-const nameShares = (frames: Bitmap[], scale: number, middle: number, colour: Rgb) => {
+const nameShares: NameReading = (frames, scale, middle, colour) => {
   const open = frames.at(-1);
-  const ink: Array<readonly [number, number]> = [];
-  if (open)
-    for (let y = (middle - 20) * scale; y < (middle + 20) * scale; y++)
-      for (let x = 10 * scale; x < 100 * scale; x++)
-        if (close(open.at(x, y), colour, 20)) ink.push([x, y]);
+  const ink = (open && nameInk(open, scale, middle, colour)) ?? [];
   const count = (f: Bitmap) => ink.filter(([x, y]) => close(f.at(x, y), colour, 20)).length;
   const counts = frames.map(count);
   const before = counts[0] ?? 0;
@@ -652,7 +671,12 @@ const withoutSpecks = (frame: Bitmap, shut: Bitmap, scale: number): Bitmap => {
 };
 
 /** The panel's open and close, filmed with Reduce Motion as it stands, read by `app-one3/dials/film.ts`: its width on the frames it is seen in (half solid where drawn), its fade (the frames between 5 and 95 % solid), its rows' stagger (the frames between each row's name a quarter seen). */
-async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
+async function filmPanel(
+  d: IosDrive,
+  r: ReturnType<typeof reader>,
+  name: string,
+  names: NameReading,
+) {
   const ns = await r.all();
   const capo = r.find(ns, 'Capo', 'Slider')?.rect ?? { x: 0, y: 600, width: 0, height: 31 };
   const key = r.find(ns, 'Key', 'Slider')?.rect ?? { x: 0, y: 660, width: 0, height: 31 };
@@ -679,9 +703,9 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   const seen = seenOf(opening);
   const widths = seen.map((f) => f.width);
   const muted = hex(theme.light.muted);
-  const lit = (shares: number[]) => shares.findIndex((s) => s >= 0.25);
-  const keyRow = lit(nameShares(openFrames, scale, key.y + key.height / 2 - top, muted));
-  const capoRow = lit(nameShares(openFrames, scale, capo.y + capo.height / 2 - top, muted));
+  const lit = (shares: ReadonlyArray<number>) => shares.findIndex((s) => s >= 0.25);
+  const keyRow = lit(names(openFrames, scale, key.y + key.height / 2 - top, muted));
+  const capoRow = lit(names(openFrames, scale, capo.y + capo.height / 2 - top, muted));
   return {
     least: Math.min(...widths),
     most: Math.max(...widths),
@@ -701,11 +725,12 @@ const filmsOfPanel = (
   d: IosDrive,
   r: ReturnType<typeof reader>,
   name: string,
+  names: NameReading,
   right: (film: Panel) => boolean,
 ) =>
   everyTake(async (n) => {
     await r.openDials();
-    const f = await filmPanel(d, r, `${name}-${n}`);
+    const f = await filmPanel(d, r, `${name}-${n}`, names);
     const first = f.first.map((s) => `${s.width.toFixed(2)}@${s.share.toFixed(2)}`).join(' ');
     return {
       frames: f.filmed,
@@ -723,6 +748,7 @@ async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
     d,
     r,
     'dials-panel',
+    nameShares,
     (f) => f.least < 0.8 && f.most < 1.06 && f.closeFade >= 6 && f.stagger >= 1,
   );
   report(
@@ -736,6 +762,7 @@ async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
     d,
     r,
     'dials-panel-reduced',
+    nameSolid,
     (f) =>
       f.least > 0.98 &&
       f.most < 1.02 &&
