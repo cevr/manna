@@ -4,7 +4,7 @@
 
 It lives in `@manna/core` (`@manna/core/pioneer-line`) because both the ties eval (`packages/scripts/src/ties-eval`) and the `manna` find and ties commands read it. The eval refuses to build its index when a corpus book has no row, or a row names a book the corpus lacks, a `local` row aside (`listCoverage`): that run is the check against the real corpus. The gate's test checks the same function on a fixture.
 
-Counts: 784 kept, 539 out, 164 doubtful-out.
+Counts: 878 kept, 539 out, 70 doubtful-out.
 
 ## A row
 

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "goal": {
     "on": "2026-12-27",
     "words": [
@@ -29,28 +29,28 @@
       "note": "New questions, written and read, with a teacher's key."
     },
     "pp": {
-      "state": "not started",
-      "note": ""
+      "state": "under way",
+      "note": "New questions, written for every chapter."
     },
     "pk": {
-      "state": "not started",
-      "note": ""
+      "state": "under way",
+      "note": "New questions, written for every chapter."
     },
     "da": {
-      "state": "not started",
-      "note": ""
+      "state": "under way",
+      "note": "New questions, written for every chapter."
     },
     "aa": {
-      "state": "not started",
-      "note": ""
+      "state": "under way",
+      "note": "New questions, written for every chapter."
     },
     "gc": {
-      "state": "not started",
-      "note": ""
+      "state": "under way",
+      "note": "New questions, written for every chapter."
     },
     "dar": {
-      "state": "not started",
-      "note": ""
+      "state": "under way",
+      "note": "New questions, written for every chapter."
     }
   },
   "lessons": {

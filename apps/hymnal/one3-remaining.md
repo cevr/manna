@@ -1,6 +1,6 @@
 # One 3 hymnal: what is left
 
-The 61 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of units 1 to 7 may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
+The 57 rows of `one3-ledger.md` that are not verified, each in one unit, riskiest first. No two units write the same product, step or test file, so any of units 1 to 7 may run at once. Three things they all touch: their own rows and the Totals line of the ledger, their own entry here, and for a new steps file its import and call in `tools/ios-pilot.ts` or `tools/web-parity.ts`; the later to land takes the earlier's lines. Heavy simulator runs queue on `/tmp/manna-ios-build.lock`.
 
 A unit is done when its Done line holds, each of its rows is `verified` with its check named, its check was seen red, and `app-one3/ledger.test.ts` is green. Its entry here then goes.
 
@@ -80,7 +80,7 @@ Waits on the owner's call: does the One 3 hymnal ship on Android? (P4b, Android'
 
 Last: the One 3 app takes v2's name, id and icons. It starts when every other row is verified or dropped.
 
-- Rows: A12, A18, A19, A20, A21, A26, A32, A33, A35, R2
+- Rows: A12, A18, A21, A32, A33, R2
 - Writes: `app-one3/one.config.ts`, `app-one3/config/options.ts`, `app-one3/ui/Shell.tsx`, `app-one3/routes/_layout*.tsx`, `app-one3/public/*`, `scripts/sim*.ts`, `infra/*`, `package.json`
 - Simulator: yes
 - Done: the built app's Info.plist reads `Hymnal`, `im.cvr.hymnal` and scheme `hymnal`; the icons and a cold launch match v2's in light, dark and tinted; the web build's icons, manifest and each route's title equal v2's; v2's stored settings and recordings are still there after the app is installed over it; the verify-hymnal journeys pass on it; `/probe/scrub` is dropped by a ruling, or converted.
