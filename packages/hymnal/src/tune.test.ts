@@ -73,6 +73,23 @@ const amen = (over: Partial<Tune.PageAmen> = {}): Tune.PageAmen => ({
   ...over,
 });
 
+/** The score with C3 and E3 under each verse's first beat. */
+const voices: Score = {
+  ...score,
+  harmony: [1536, 3072].flatMap((start) =>
+    [48, 52].map((key): Note => ({ start, end: start + 384, key, channel: 0 })),
+  ),
+};
+
+/** Each verse's C3 a B flat held two beats on the page. */
+const voicesRecord = (over: Partial<Tune.PageVoices> = {}): Tune.PageVoices => ({
+  hymn: 1,
+  plays: [['C3', 0, 96]],
+  prints: [['Bb2', 0, 192]],
+  page: '001.png',
+  ...over,
+});
+
 const reasonOf = <A>(effect: Effect.Effect<A, Tune.TuneError>) =>
   effect.pipe(
     Effect.flip,
@@ -143,6 +160,39 @@ describe('Tune.correct', () => {
       for (const reads of wrong)
         expect(yield* reasonOf(Tune.correct(score, [record({ reads })]))).toBe(
           'the reader does not give these notes',
+        );
+    }),
+  );
+
+  it.effect("puts the page's voices under the tune in the stanzas a record names", () =>
+    Effect.gen(function* () {
+      const out = yield* Tune.correct(voices, [voicesRecord({ stanzas: [2] })]);
+      expect(keysOf(out.harmony)).toEqual([
+        [48, 1536, 1920],
+        [52, 1536, 1920],
+        [52, 3072, 3456],
+        [46, 3072, 3840],
+      ]);
+      expect({ ...out, harmony: [] }).toEqual({ ...voices, harmony: [] });
+      const every = yield* Tune.correct(voices, [voicesRecord()]);
+      expect(every.harmony.map(({ key }) => key)).toEqual([52, 46, 52, 46]);
+    }),
+  );
+
+  it.effect('refuses voices the file does not play, a note named twice too', () =>
+    Effect.gen(function* () {
+      const wrong: ReadonlyArray<Tune.PageVoices['plays']> = [
+        [['D3', 0, 96]],
+        [['C3', 0, 90]],
+        [['C3', 2, 96]],
+        [
+          ['C3', 0, 96],
+          ['C3', 0, 96],
+        ],
+      ];
+      for (const plays of wrong)
+        expect(yield* reasonOf(Tune.correct(voices, [voicesRecord({ plays })]))).toBe(
+          'the file does not play these notes',
         );
     }),
   );
@@ -258,6 +308,19 @@ describe('Tune.check', () => {
     }),
   );
 
+  it.effect("holds the voices' records apart from the tune's, and to notes that last", () =>
+    Effect.gen(function* () {
+      const over = { plays: record({}).reads };
+      yield* Tune.check([record({}), voicesRecord(over)], 2, ['001.png'], ['Bless us all.']);
+      expect(yield* refused(voicesRecord(), voicesRecord({ stanzas: [2] }))).toBe(
+        'another record corrects the same notes',
+      );
+      expect(yield* refused(voicesRecord({ prints: [['Bb2', 0, 0]] }))).toBe(
+        'a printed note with no length',
+      );
+    }),
+  );
+
   it.effect("refuses an Amen on another hymn's page, or on notes another record holds", () =>
     Effect.gen(function* () {
       expect(yield* refused(amen({ page: '002.png' }))).toBe('a page not listed for its hymn');
@@ -324,14 +387,16 @@ describe('the last word before a closing Amen', () => {
 
 describe('data/fixes/tunes.json', () => {
   it.effect(
-    'corrects nine places in six hymns, and ends three before the Amen, as their pages were read',
+    'corrects the tune at nine places in six hymns and the voices at eight in four, and ends three before the Amen, as their pages were read',
     () =>
       Effect.sync(() =>
         expect([...Tune.PAGE_TUNES].map(([hymn, places]) => [hymn, places.length])).toEqual([
+          [72, 1],
           [73, 3],
-          [174, 1],
+          [116, 1],
+          [174, 5],
           [189, 1],
-          [191, 1],
+          [191, 3],
           [255, 2],
           [311, 1],
           [424, 1],

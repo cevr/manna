@@ -193,8 +193,9 @@ none is named), the notes the reader gives there, the notes the page prints
 there, and the page. The compile lays the words on the page's notes, after the
 file's own notes have split the verses. It refuses a record when the reader's
 notes are not the ones named, the page is not the hymn's, or two records meet
-(`src/tune.ts`). The harmony stays as the file plays it, and so do the
-recordings, which are rendered from the file. An Amen's record names the last
+(`src/tune.ts`). The harmony stays as the file plays it but where a record
+names its voices (below), and the recordings, which are rendered from the file,
+stay so throughout. An Amen's record names the last
 notes the reader gives after the last stanza, and the stanza ends where they
 start, so its last word keeps its own note and chord. It is refused when those
 are not the reader's last notes, or for its page or a meeting record as above.
@@ -229,9 +230,27 @@ Read and right: 351 line 8, Lord. The page holds one A, a whole note tied to a
 dotted half. The F#-E under its fourth beat has stems of its own and fills that
 beat again, so it is the lower voice.
 
-Still open: 174 line 4, the first word's beat (the bar's third). The page's four
-voices there are C#-E over one A, an A chord. The file's are B then C# over
-E-G#-E, so the guitar shows E.
+### The page's voices under the tune
+
+At eight places in four hymns the file's voices are not the page's, in every
+stanza, and the chord they made was not the page's. Each record names the notes
+the file plays (`plays`) and the notes the page prints for them; the chord is
+named from the page's by the same rules as any other
+(`src/page-notes.test.ts`).
+
+- 174 line 4 (174.png, bars 12 to 15), four beats: How is A (C#-E over one A;
+  the file has B then C# over E-G#-E), come E7/D (B-E over D-G#; the file has
+  F#-B over D-F#-G#), the second note of to E/B, and -ful E (the page's alto is
+  E in both; the file's is D).
+- 191 lines 4 and 8, beat 2 (191.png, bars 7 and 15, the same music): B flat
+  minor (Db-F over Bb-Bb). The file repeats beat 1's Db and Ab in the bass and
+  tenor.
+- 116 line 1, the last word (p113.jpg): E flat (Eb over G-Eb). The file plays
+  Ab-F under it, F minor 7. The guitar carries it into line 2, which opens on E
+  flat too.
+- 72, the Amen's last beat, stanza 3 alone (p069.jpg): G minor. The page's alto
+  holds its B flat to the end, tied. The file lets it go as the bass falls to G,
+  which left a bare fifth, named G.
 
 ## Losses of the cut at sounded vowel pairs
 

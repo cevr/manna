@@ -70,8 +70,10 @@ voices sound, named and placed on the melody note where it changes.
   unless `data/fixes/page-slurs.json` records the notes the page prints for
   the syllable: it is laid on exactly those (`src/page-slur.ts`). Where the
   file's tune is not the page's, `data/fixes/tunes.json` gives the page's
-  notes, and the words are laid on them (`src/tune.ts`); the harmony and the
-  recordings stay as the file plays them. The same table names an Amen the
+  notes, and the words are laid on them (`src/tune.ts`). Where the voices under
+  the tune are not the page's, a record there gives the page's notes and the
+  chords are named from them (`src/page-notes.test.ts`); the recordings stay
+  as the file plays them. The same table names an Amen the
   words do not sing, and the last stanza ends before it, chords and all.
   An Amen the page prints is words: `data/fixes/amens.json` surveys every
   hymn's page, and where it prints one after the last stanza, "Amen." is that

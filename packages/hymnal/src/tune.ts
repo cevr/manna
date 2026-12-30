@@ -6,8 +6,10 @@
  * it names. The compile lays the words on the page's notes. A file can also
  * play an Amen after the last stanza that the hymn's words do not sing: a
  * record of its notes ends that verse where they start, refused when the words
- * sing the Amen or the tune does not end there. The harmony's notes,
- * and the recordings rendered from the file, stay as the file plays them.
+ * sing the Amen or the tune does not end there. Where the file's voices under
+ * the tune are not the page's, a record names the notes the file plays and the
+ * notes the page prints, and the chords are named from the page's. The
+ * recordings rendered from the file stay as it plays them.
  */
 import { Effect, Schema } from 'effect';
 
@@ -44,7 +46,17 @@ const PageAmen = Schema.Struct({
 });
 export type PageAmen = typeof PageAmen.Type;
 
-const Record = Schema.Union([PageTune, PageAmen]);
+/** One place the page's voices were read at: the stanzas it corrects (every one when none is named), the notes the file plays there that the page does not print, the notes the page prints in their place, and the page. Notes both give are left out. */
+const PageVoices = Schema.Struct({
+  hymn: Schema.Int,
+  stanzas: Schema.optional(Schema.NonEmptyArray(Schema.Int)),
+  plays: Schema.NonEmptyArray(TuneNote),
+  prints: Schema.NonEmptyArray(TuneNote),
+  page: Schema.String,
+});
+export type PageVoices = typeof PageVoices.Type;
+
+const Record = Schema.Union([PageTune, PageAmen, PageVoices]);
 export type Record = typeof Record.Type;
 
 /** The page tunes file: how it was read, then its records. */
@@ -63,6 +75,8 @@ const TuneReason = Schema.Literals([
   'printed notes that do not follow one another',
   'another record corrects the same notes',
   'the reader does not give these notes',
+  'a printed note with no length',
+  'the file does not play these notes',
   'the words sing the Amen',
   'the Amen does not start where the tune ends',
 ]);
@@ -80,9 +94,13 @@ const keyOf = (pitch: TuneNote[0]): number => {
   return 12 * (Number(pitch.slice(-1)) + 1) + Chord.pitchClass(pitch.charAt(0)) + shift;
 };
 
-/** The stretch of a verse a record corrects: from its first note to the end of its last, read or printed. */
+/** The notes a record names that the file gives. */
+const namedIn = (record: Record): ReadonlyArray<TuneNote> =>
+  'amen' in record ? record.amen : 'plays' in record ? record.plays : record.reads;
+
+/** The stretch of a verse a record corrects: from its first note to the end of its last, given or printed. */
 const stretchOf = (record: Record): Span => {
-  const notes = 'amen' in record ? record.amen : [...record.reads, ...record.prints];
+  const notes = [...namedIn(record), ...('amen' in record ? [] : record.prints)];
   return {
     start: Math.min(...notes.map(([, at]) => at)),
     end: Math.max(...notes.map(([, at, length]) => at + length)),
@@ -100,8 +118,9 @@ const follows = (notes: ReadonlyArray<TuneNote>): boolean =>
     return length > 0 && at >= before + held;
   });
 
-/** Whether two records correct a stretch of one stanza both hold. */
+/** Whether two records correct a stretch of one stanza both hold: the tune's, or the voices' under it. */
 const meets = (a: Record, b: Record, stanzas: number): boolean => {
+  if ('plays' in a !== 'plays' in b) return false;
   const [one, other] = [stretchOf(a), stretchOf(b)];
   const shared = Array.from({ length: stanzas }, (_, i) => i + 1).some(
     (n) => corrects(a, n, stanzas) && corrects(b, n, stanzas),
@@ -131,7 +150,11 @@ export const check = (
       } else {
         if (record.stanzas?.some((stanza) => stanza < 1 || stanza > stanzas) === true)
           return refuse('a stanza the hymn does not have');
-        if (!follows(record.prints)) return refuse('printed notes that do not follow one another');
+        if ('plays' in record) {
+          if (record.prints.some(([, , length]) => length <= 0))
+            return refuse('a printed note with no length');
+        } else if (!follows(record.prints))
+          return refuse('printed notes that do not follow one another');
       }
       return records.slice(0, i).some((other) => meets(other, record, stanzas))
         ? refuse('another record corrects the same notes')
@@ -159,25 +182,95 @@ const tuneEnds = ({ melody, verses }: Score, at: number): boolean => {
   });
 };
 
+/** Whether a note of a verse that starts at tick `from` is the one a record names. */
+const isNamed = (
+  score: Score,
+  note: Note,
+  [pitch, at, length]: TuneNote,
+  from: number,
+): boolean => {
+  const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
+  return (
+    note.key === keyOf(pitch) &&
+    units(note.start - from) === at &&
+    units(note.end - note.start) === length
+  );
+};
+
+/** A record's printed notes in the verse that starts at tick `from`. */
+const printedAt = (
+  score: Score,
+  prints: ReadonlyArray<TuneNote>,
+  from: number,
+  channel: number,
+): ReadonlyArray<Note> => {
+  const ticks = (unit: number) => (unit * score.ticksPerBeat) / PER_BEAT;
+  return prints.map(([pitch, at, length]) => ({
+    start: from + ticks(at),
+    end: from + ticks(at + length),
+    key: keyOf(pitch),
+    channel,
+  }));
+};
+
+/** The harmony with the page's voices where a record corrects the verse that starts at tick `from`, or none when the file does not play the notes it names. */
+const voiced = (
+  score: Score,
+  harmony: ReadonlyArray<Note>,
+  record: PageVoices,
+  from: number,
+): ReadonlyArray<Note> | undefined => {
+  const kept = [...harmony];
+  let channel = 0;
+  for (const named of record.plays) {
+    const i = kept.findIndex((note) => isNamed(score, note, named, from));
+    const [played] = i < 0 ? [] : kept.splice(i, 1);
+    if (played === undefined) return undefined;
+    channel = played.channel;
+  }
+  return [...kept, ...printedAt(score, record.prints, from, channel)].sort(
+    (a, b) => a.start - b.start,
+  );
+};
+
+/** The score's harmony with the page's voices: each such record's notes, in every verse it names. */
+const harmonyOf = (
+  score: Score,
+  records: ReadonlyArray<Record>,
+): Effect.Effect<ReadonlyArray<Note>, TuneError> =>
+  Effect.gen(function* () {
+    const { spans } = score.verses;
+    let harmony: ReadonlyArray<Note> = score.harmony;
+    for (const record of records) {
+      if (!('plays' in record)) continue;
+      for (const [n, span] of spans.entries()) {
+        if (!corrects(record, n + 1, spans.length)) continue;
+        const page = voiced(score, harmony, record, span.start);
+        if (page === undefined)
+          return yield* TuneError.make({
+            hymn: record.hymn,
+            at: stretchOf(record).start,
+            reason: 'the file does not play these notes',
+          });
+        harmony = page;
+      }
+    }
+    return harmony;
+  });
+
 /** Why the notes `given` where a record corrects the verse that starts at tick `from` are not what it names, if they are not. */
 const faultOf = (
   score: Score,
-  record: Record,
+  record: PageTune | PageAmen,
   given: ReadonlyArray<Note>,
   from: number,
 ): typeof TuneReason.Type | undefined => {
-  const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
-  const named = 'amen' in record ? record.amen : record.reads;
+  const named = namedIn(record);
   const same =
     given.length === named.length &&
-    named.every(([pitch, at, length], i) => {
+    named.every((name, i) => {
       const note = given[i];
-      return (
-        note !== undefined &&
-        note.key === keyOf(pitch) &&
-        units(note.start - from) === at &&
-        units(note.end - note.start) === length
-      );
+      return note !== undefined && isNamed(score, note, name, from);
     });
   if (!same) return 'the reader does not give these notes';
   const amen = 'amen' in record ? given[0]?.start : undefined;
@@ -187,13 +280,14 @@ const faultOf = (
 };
 
 /**
- * The score with the page's notes in its melody: each record's, in every verse
- * it names. Its verses are already split, so a record for some stanzas leaves
+ * The score with the page's notes in its melody and its harmony: each record's,
+ * in every verse it names. Its verses are already split, so a record for some stanzas leaves
  * the split as the file's own notes give it. An Amen's record ends the last
  * verse where the Amen starts, so neither its notes nor its chords reach the
  * words. A record fails when the notes the reader gives in its stretch, or an
  * Amen's to the verse's end, are not the ones it names, or when an Amen does
- * not start where the tune ends (`tuneEnds`).
+ * not start where the tune ends (`tuneEnds`), or when the file does not play a
+ * note the voices' record names.
  */
 export const correct = (
   score: Score,
@@ -203,8 +297,10 @@ export const correct = (
     const ticks = (unit: number) => (unit * score.ticksPerBeat) / PER_BEAT;
     const count = score.verses.spans.length;
     let melody = score.melody;
+    const harmony = yield* harmonyOf(score, records);
     let spans = score.verses.spans;
     for (const record of records) {
+      if ('plays' in record) continue;
       const stretch = stretchOf(record);
       for (const [n, span] of score.verses.spans.entries()) {
         if (!corrects(record, n + 1, count)) continue;
@@ -220,16 +316,13 @@ export const correct = (
           continue;
         }
         const channel = given[0]?.channel ?? 0;
-        const printed = record.prints.map(([pitch, at, length]): Note => ({
-          start: span.start + ticks(at),
-          end: span.start + ticks(at + length),
-          key: keyOf(pitch),
-          channel,
-        }));
+        const printed = printedAt(score, record.prints, span.start, channel);
         melody = [...melody.filter((note) => !inside(note)), ...printed].sort(
           (a, b) => a.start - b.start,
         );
       }
     }
-    return records.length === 0 ? score : { ...score, melody, verses: { ...score.verses, spans } };
+    return records.length === 0
+      ? score
+      : { ...score, melody, harmony, verses: { ...score.verses, spans } };
   });

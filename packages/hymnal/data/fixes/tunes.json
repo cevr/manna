@@ -1,6 +1,13 @@
 {
-  "print": "Each place read by eye at the page named, where the notes the reader gives (`reads`) are not the melody the page prints (`prints`): a note is its pitch (C4 the middle C), its start from the verse's first note and its length, in 96ths of the tune file's beat. 189's is the sung line, which leaves the held top note for the echo's own notes under it, \"(to me;)\". 73 line 2 is one D in stanzas 1 to 3; stanza 4 sings two words over it, \"praise Thy\". An `amen` names the last notes the reader gives after the last stanza, which the hymn's words do not sing: the stanza ends where they start. The pages of 191, 694 and 695 print none (data/fixes/amens.json). Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), a photo of the book in data/photos/sdah-1985, or a page of hymnary.org's scan of the book (pNNN.jpg, data/pages.json).",
+  "print": "Each place read by eye at the page named, where the notes the reader gives (`reads`) are not the melody the page prints (`prints`): a note is its pitch (C4 the middle C), its start from the verse's first note and its length, in 96ths of the tune file's beat. 189's is the sung line, which leaves the held top note for the echo's own notes under it, \"(to me;)\". 73 line 2 is one D in stanzas 1 to 3; stanza 4 sings two words over it, \"praise Thy\". An `amen` names the last notes the reader gives after the last stanza, which the hymn's words do not sing: the stanza ends where they start. The pages of 191, 694 and 695 print none (data/fixes/amens.json). A record of `plays` corrects the voices under the tune: the notes the file plays that the page does not print, and the notes the page prints in their place, for the chords alone; notes both give are not named. 191's bars 7 and 15 are the same music with the same wrong bass; 174's fourth line has four chords wrong; 116's file plays F minor 7 under the first line's last word; 72's file lets the alto's held B flat go before the Amen's last bass note. Pages are the SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), a photo of the book in data/photos/sdah-1985, or a page of hymnary.org's scan of the book (pNNN.jpg, data/pages.json).",
   "places": [
+    {
+      "hymn": 72,
+      "stanzas": [3],
+      "plays": [["Bb3", 3456, 431]],
+      "prints": [["Bb3", 3456, 672]],
+      "page": "p069.jpg"
+    },
     {
       "hymn": 73,
       "reads": [
@@ -30,12 +37,63 @@
       "page": "073.png"
     },
     {
+      "hymn": 116,
+      "plays": [
+        ["F3", 384, 94],
+        ["Ab3", 384, 94]
+      ],
+      "prints": [
+        ["Eb3", 384, 96],
+        ["G3", 384, 96]
+      ],
+      "page": "p113.jpg"
+    },
+    {
       "hymn": 174,
       "reads": [
         ["B4", 3456, 48],
         ["C#5", 3504, 48]
       ],
       "prints": [["C#5", 3456, 96]],
+      "page": "174.png"
+    },
+    {
+      "hymn": 174,
+      "plays": [
+        ["E3", 3456, 96],
+        ["G#3", 3456, 96],
+        ["B4", 3456, 48],
+        ["C#5", 3504, 48]
+      ],
+      "prints": [
+        ["A3", 3456, 96],
+        ["C#5", 3456, 96]
+      ],
+      "page": "174.png"
+    },
+    {
+      "hymn": 174,
+      "plays": [
+        ["F#4", 3744, 96],
+        ["F#3", 3744, 48],
+        ["G#3", 3792, 48]
+      ],
+      "prints": [
+        ["E4", 3744, 96],
+        ["G#3", 3744, 96]
+      ],
+      "page": "174.png"
+    },
+    {
+      "hymn": 174,
+      "plays": [["D4", 3936, 96]],
+      "prints": [["E4", 3936, 96]],
+      "page": "174.png"
+    },
+    {
+      "hymn": 174,
+      "plays": [["D4", 4320, 96]],
+      "prints": [["E4", 4320, 96]],
       "page": "174.png"
     },
     {
@@ -47,6 +105,30 @@
         ["Eb4", 4416, 96]
       ],
       "page": "189.png"
+    },
+    {
+      "hymn": 191,
+      "plays": [
+        ["Db3", 2400, 96],
+        ["Ab3", 2400, 96]
+      ],
+      "prints": [
+        ["Bb2", 2400, 96],
+        ["Bb3", 2400, 96]
+      ],
+      "page": "191.png"
+    },
+    {
+      "hymn": 191,
+      "plays": [
+        ["Db3", 5472, 96],
+        ["Ab3", 5472, 96]
+      ],
+      "prints": [
+        ["Bb2", 5472, 96],
+        ["Bb3", 5472, 96]
+      ],
+      "page": "191.png"
     },
     {
       "hymn": 191,
