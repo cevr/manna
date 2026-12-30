@@ -1,4 +1,3 @@
-/* oxlint-disable effect/noNullish, effect/noTernary, effect/noGlobals -- JSX: `Show` narrows by undefined; asking again opens the page anew, which only the window can. */
 import { useAtomValue } from '@manna/atom-solid';
 import { type JSX, Show } from '@solidjs/web';
 import { Effect, Option } from 'effect';
