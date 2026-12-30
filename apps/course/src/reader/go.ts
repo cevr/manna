@@ -8,6 +8,7 @@ export const go = through([
   entrance(places.lesson),
   entrance(places.book),
   entrance(places.chapter),
+  entrance(places.study),
   entrance(places.note),
 ]);
 

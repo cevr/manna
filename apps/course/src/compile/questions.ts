@@ -6,15 +6,15 @@ import { roman } from './course.ts';
 import { html, inline } from './markdown.ts';
 import { decodeJson, decodeJsonl, linesOf, refuse, type Line, sectionsOf } from './source.ts';
 
-const DANIEL = 'sdp-questions/questions.jsonl';
+export const DANIEL = 'sdp-questions/questions.jsonl';
 const TITLES = 'sdp-questions/chapters.json';
-const CROSS = 'cis-questions/cis-key.jsonl';
+export const CROSS = 'cis-questions/cis-key.jsonl';
 const NOTES = 'cis-questions/cis-teachers-notes.md';
-const PATMOS = 'ssp-questions/questions.jsonl';
+export const PATMOS = 'ssp-questions/questions.jsonl';
 
 const Text = Schema.NonEmptyString;
 
-const DanielItem = Schema.Struct({
+export const DanielItem = Schema.Struct({
   chapter: Text,
   n: Schema.Int,
   text: Text,
@@ -25,7 +25,7 @@ const DanielItem = Schema.Struct({
   note: Schema.optionalKey(Text),
 });
 
-const PatmosItem = Schema.Struct({
+export const PatmosItem = Schema.Struct({
   chapter: Text,
   title: Text,
   section: Schema.optionalKey(Text),
@@ -35,7 +35,7 @@ const PatmosItem = Schema.Struct({
   page: Schema.Int,
 });
 
-const CrossItem = Schema.Struct({
+export const CrossItem = Schema.Struct({
   chapter: Schema.Int,
   chapter_title: Text,
   n: Schema.Int,

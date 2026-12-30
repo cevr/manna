@@ -1,45 +1,18 @@
 import { describe, expect, test } from 'bun:test';
-import { Effect, Option } from 'effect';
+import { Option } from 'effect';
 
-import { RecordBlock, recordFile } from '../content/record.ts';
-import type { Block, Run, SiteFile, Target, Tie } from '../content/schema.ts';
+import type { Block, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { CHAPTERS, content, refusalOf as guideRefusal, textOf } from './fixtures.ts';
-import { compileGarden } from './garden.ts';
+import { content, refusalOf as guideRefusal, textOf } from './fixtures.ts';
+import { chapters, compiledWith, lessons, ofTag, refusalOf, site } from './garden-fixtures.ts';
 import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
 import { retold } from './once.ts';
-import { decodeJsonl, linesOf } from './source.ts';
+import { linesOf } from './source.ts';
 import { placeOf } from './years.ts';
 
-const FIRST = recordFile.chapter('cis', 1);
-const site = Effect.runSync(compileGarden(content, CHAPTERS));
-const files = [...site.files.values()];
-
-const ofTag = <K extends SiteFile['_tag']>(tag: K) =>
-  files.filter((file): file is Extract<SiteFile, { readonly _tag: K }> => file._tag === tag);
 const notes = ofTag('Note');
-const lessons = ofTag('ReadLesson');
-const chapters = ofTag('ReadChapter');
 const books = ofTag('Book');
-const [chapter] = chapters;
-
-/** What the site compiles to with one record's words changed: what it refuses with, or its files. */
-const compiledWith = (file: string, change: (text: string) => string) =>
-  Effect.runSync(
-    compileGarden(new Map([...content, [file, change(textOf(file))]]), CHAPTERS).pipe(
-      Effect.match({
-        onFailure: (problem) => ({ refusal: problem.message, files: [], years: [] }),
-        onSuccess: (garden) => ({
-          refusal: '',
-          files: [...garden.files.values()],
-          years: [garden.front.years],
-        }),
-      }),
-    ),
-  );
-const refusalOf = (file: string, change: (text: string) => string) =>
-  compiledWith(file, change).refusal;
 
 const runsOf = (blocks: ReadonlyArray<Block>) =>
   blocks.flatMap((block) => passagesOf(block).flat());
@@ -508,52 +481,5 @@ describe('a lesson', () => {
     expect(steps[0]).toEqual([0, 2]);
     expect(steps[32]).toEqual([32, 34]);
     expect(steps[190]).toEqual([190, 0]);
-  });
-});
-
-describe('the first chapter of The Cross and Its Shadow', () => {
-  /** The words of the record as it is stored, a line for each block and for each row of a table. */
-  const printed = Effect.runSync(
-    decodeJsonl(FIRST, textOf(FIRST).slice(textOf(FIRST).indexOf('\n') + 1), RecordBlock),
-  )
-    .flatMap(({ record }) => {
-      const wordsIn = (runs: ReadonlyArray<Run>) => runs.map((run) => run.text).join('');
-      if (record._tag === 'Heading') return [record.text];
-      if (record._tag === 'Words') return [wordsIn(record.runs)];
-      return record.rows.map((row) => row.map(wordsIn).join(' | '));
-    })
-    .join('\n');
-
-  test('asks its 76 questions, the words of every answer in the text as it is stored', () => {
-    expect(chapter?.asks.length).toBe(76);
-    const words = (chapter?.asks ?? []).flatMap((ask) => ask.words.map((each) => ({ ask, each })));
-    const strange = words.filter(({ each }) => {
-      if (printed.includes(each)) return false;
-      return !printed.replace(/ \| /g, '\n').includes(each);
-    });
-    expect(strange.map(({ ask }) => ask.id)).toEqual([]);
-  });
-
-  test('marks each answer’s words where they stand, beside the block that holds them', () => {
-    for (const ask of chapter?.asks ?? []) {
-      const holding = (chapter?.text ?? []).filter((block) =>
-        runsOf([block]).some((run) => run.answers?.includes(ask.id) === true),
-      );
-      expect(holding.map((block) => 'id' in block && block.id)).toEqual([ask.block]);
-      const lit = runsOf(holding)
-        .filter((run) => run.answers?.includes(ask.id) === true)
-        .map((run) => `${run.before ?? ''}${run.text}${run.after ?? ''}`)
-        .join('');
-      const letters = (text: string) => text.replace(/[^a-z0-9]/gi, '');
-      for (const words of ask.words) expect(letters(lit)).toContain(letters(words));
-    }
-  });
-
-  test('is refused when its text no longer holds an answer', () => {
-    expect(
-      refusalOf(FIRST, (text) =>
-        text.replace('the Lord has given a compass', 'the Lord gave a compass'),
-      ),
-    ).toMatch(/cis-key\.jsonl:1: the answer to q1a is not in CIS 15\.1/);
   });
 });

@@ -17,8 +17,11 @@ import { isBeside } from './beside.ts';
 import { Link } from './go.ts';
 import { hrefOf, to } from './url.ts';
 
-/** What a line opens beside it: what a link leads to, or a note the book prints. */
-type Opening = Target | { readonly kind: 'aside'; readonly aside: Aside; readonly letter: string };
+/** What a line opens beside it: what a link leads to, a note the book prints, or the answer to a question. */
+type Opening =
+  | Target
+  | { readonly kind: 'aside'; readonly aside: Aside; readonly letter: string }
+  | { readonly kind: 'answer'; readonly runs: ReadonlyArray<Run> };
 
 /** What the links of a text open, by what they lead to. */
 export const OpensOf = createContext<Opens>({ verses: {}, notes: {} });
@@ -156,6 +159,25 @@ const Mark = (props: { readonly aside: Aside; readonly letter: string }) => (
   </Openable>
 );
 
+/** The answer to a question of a lesson, opened beside it as a verse is, with the place it comes from. */
+export const Answer = (props: { readonly runs: ReadonlyArray<Run> }) => (
+  <Openable opening={{ kind: 'answer', runs: props.runs }}>
+    {(link) => (
+      <span class="nb">
+        <button
+          type="button"
+          class="ref reveal"
+          aria-expanded={link.id === undefined ? 'false' : 'true'}
+          aria-controls={link.id}
+          onClick={(event) => link.toggle(event.currentTarget)}
+        >
+          Show the answer
+        </button>
+      </span>
+    )}
+  </Openable>
+);
+
 /** The words of a run as they are printed: plain, slanted or heavy. */
 const Stressed = (props: { readonly run: Run }) => (
   <Show when={props.run.stress} fallback={props.run.text}>
@@ -258,6 +280,11 @@ const Opened = (props: {
   const noteId = opening.kind === 'note' ? opening.id : '';
   const note = () => opens.notes[noteId];
   const printed = () => (opening.kind === 'aside' ? opening : undefined);
+  const answer = () => (opening.kind === 'answer' ? opening : undefined);
+  const name = () => {
+    if (answer() !== undefined) return 'The answer';
+    return verse()?.ref ?? note()?.title ?? 'The printed note';
+  };
   return (
     <div
       class="opened"
@@ -265,7 +292,7 @@ const Opened = (props: {
       id={props.id}
       tabindex="-1"
       role="group"
-      aria-label={verse()?.ref ?? note()?.title ?? 'The printed note'}
+      aria-label={name()}
       ref={(element) => (box = element)}
       onKeyDown={(event) => {
         if (event.key !== 'Escape') return;
@@ -316,6 +343,15 @@ const Opened = (props: {
             <Room value={Option.none()}>
               <Letter letter={open().letter} />
               <Runs runs={open().aside.runs} />
+            </Room>
+          </p>
+        )}
+      </Show>
+      <Show when={answer()}>
+        {(open) => (
+          <p>
+            <Room value={Option.none()}>
+              <Runs runs={open().runs} />
             </Room>
           </p>
         )}

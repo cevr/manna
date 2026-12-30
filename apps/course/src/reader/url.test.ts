@@ -39,6 +39,7 @@ describe('the reader’s addresses', () => {
       chapter: 2,
       at: 'dar-56-3',
     });
+    expect(read(to.study('cis', 1))).toEqual({ _tag: 'Study', book: 'cis', chapter: 1 });
     expect(read(to.note('babylon'))).toEqual({ _tag: 'Note', note: 'babylon' });
   });
 
@@ -49,6 +50,8 @@ describe('the reader’s addresses', () => {
       '/lessons',
       '/books/cis/51',
       '/books/cis/0',
+      '/books/cis/51/study',
+      '/books/cis/1/studies',
       '/books/xx',
       '/books/xx/1',
       '/notes/tyre',

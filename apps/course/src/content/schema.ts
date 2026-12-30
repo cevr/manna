@@ -344,6 +344,10 @@ export const Block = Schema.Union([
     rows: Schema.Array(Schema.Array(Schema.Array(Run))),
   }),
   Schema.TaggedStruct('Numbered', { items: Schema.Array(Schema.Array(Run)) }),
+  /** A lesson's own questions, each with its answer and the place that gives it. */
+  Schema.TaggedStruct('LookBack', {
+    items: Schema.Array(Schema.Struct({ asks: Schema.Array(Run), answer: Schema.Array(Run) })),
+  }),
   Schema.TaggedStruct('Named', {
     rows: Schema.Array(Schema.Struct({ name: Schema.String, runs: Schema.Array(Run) })),
   }),
@@ -428,10 +432,9 @@ const ReadLessonFile = Schema.TaggedStruct('ReadLesson', {
 });
 export type ReadLesson = typeof ReadLessonFile.Type;
 
-/** One question of a chapter with the book's own words that answer it, beside the block they stand in. */
+/** One question of a chapter. `words` are the book's own that answer it, none where no key names them. */
 const Ask = Schema.Struct({
   id: Schema.String,
-  block: Schema.String,
   /** The question this one follows from, empty for the first of its number. */
   lead: Schema.String,
   question: Schema.String,
@@ -439,13 +442,17 @@ const Ask = Schema.Struct({
 });
 export type Ask = typeof Ask.Type;
 
+/** A piece of a chapter to be covered at once: blocks that follow one another, by their ids, and the questions they answer. */
+const Passage = Schema.Struct({ blocks: Schema.Array(Schema.String), asks: Schema.Array(Ask) });
+export type Passage = typeof Passage.Type;
+
 /** A chapter named from elsewhere, by its place in the book and its number as printed. */
 const ChapterRef = Schema.Struct({ n: Schema.Int, printed: Schema.Int, title: Schema.String });
 export type ChapterRef = typeof ChapterRef.Type;
 
 const BookRef = Schema.Struct({ id: BookId, title: Schema.String, author: Schema.String });
 
-/** A chapter of an old book, whole, with its questions if it has any and everything that links to it. */
+/** A chapter of an old book, whole, with the passages its questions ask about and everything that links to it. */
 const ReadChapterFile = Schema.TaggedStruct('ReadChapter', {
   ...ChapterRef.fields,
   book: BookRef,
@@ -459,7 +466,8 @@ const ReadChapterFile = Schema.TaggedStruct('ReadChapter', {
   before: Schema.OptionFromOptionalKey(ChapterRef),
   after: Schema.OptionFromOptionalKey(ChapterRef),
   text: Schema.Array(Block),
-  asks: Schema.Array(Ask),
+  /** In the order of the text, and none for a chapter that cannot be studied. */
+  passages: Schema.Array(Passage),
   opens: Opens,
 });
 export type ReadChapter = typeof ReadChapterFile.Type;
