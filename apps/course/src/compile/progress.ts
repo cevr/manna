@@ -1,6 +1,6 @@
-import { Effect, Schema } from 'effect';
+import { Effect, Record, Schema } from 'effect';
 
-import { type Home, WorkState } from '../content/schema.ts';
+import { type BookId, type Home, WorkState } from '../content/schema.ts';
 import type { Course } from './course.ts';
 import { Day, dayInWords } from './day.ts';
 import { decodeJson, refuse } from './source.ts';
@@ -38,6 +38,8 @@ interface Counted {
   readonly research: number;
   readonly items: { readonly sdp: number; readonly ssp: number };
   readonly cross: { readonly questions: number; readonly exercises: number };
+  /** The books whose guides have chapters written, whatever the hand-edited file still says of them. */
+  readonly begun: ReadonlyArray<BookId>;
   readonly decisions: { readonly asked: number; readonly answered: number };
   /** The lessons written, and the verse slides painted for them. */
   readonly written: number;
@@ -73,7 +75,7 @@ export const readProgress = Effect.fn('course.progress')(function* (
   counted: Counted,
 ) {
   const progress = yield* decodeJson(FILE, text, Progress);
-  const { course, cross, decisions, items, slides, written } = counted;
+  const { begun, course, cross, decisions, items, slides, written } = counted;
   const kinds = (...named: ReadonlyArray<string>) =>
     course.visuals.filter((visual) => named.includes(visual.kind)).length;
   const lessons = course.lessons.length;
@@ -93,8 +95,13 @@ export const readProgress = Effect.fn('course.progress')(function* (
       'visuals: more drawn or painted than are to be made',
     );
 
-  const guide = (id: keyof typeof items | 'cis') => progress.guides[id];
-  const { sdp: _sdp, ssp: _ssp, cis: _cis, ...others } = progress.guides;
+  const started = { state: 'under way', note: 'New questions, chapter by chapter.' } as const;
+  const guides = Record.map(progress.guides, (each, id) => {
+    if (each.state === 'not started' && begun.includes(id)) return started;
+    return each;
+  });
+  const guide = (id: keyof typeof items | 'cis') => guides[id];
+  const { sdp: _sdp, ssp: _ssp, cis: _cis, ...others } = guides;
   const waiting = Object.values(others).filter((each) => each.state === 'not started');
   const work: Home['work'] = [
     {
@@ -156,7 +163,7 @@ export const readProgress = Effect.fn('course.progress')(function* (
   return {
     updated: dayInWords(progress.updated),
     goal: { on: dayInWords(progress.goal.on), words: progress.goal.words },
-    guides: progress.guides,
+    guides,
     work: work.map(({ title, to, state, figures, note }) => ({ title, to, state, figures, note })),
   };
 });

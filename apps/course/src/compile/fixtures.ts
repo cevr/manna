@@ -1,5 +1,6 @@
 import { Effect, Schema } from 'effect';
 
+import { questionsOf } from '../content/questions.ts';
 import { RecordBlock, recordFile } from '../content/record.ts';
 import type { ReadChapter } from '../content/schema.ts';
 import { passagesOf, slugOf } from './blocks.ts';
@@ -10,6 +11,7 @@ import { decodeJsonl } from './source.ts';
 /** The chapters of the old books the unit tests read: some with questions that have their places, one whose questions have none, and those whose titles name a note. */
 export const CHAPTERS = [
   { book: 'cis', n: 1 },
+  { book: 'gc', n: 3 },
   { book: 'pk', n: 37 },
   { book: 'pk', n: 39 },
   { book: 'sdp', n: 5 },
@@ -31,9 +33,12 @@ const QUOTED = [
   { book: 'dar', n: 26 },
   { book: 'dar', n: 28 },
 ] as const;
-const chapterFiles = [...CHAPTERS, ...QUOTED].map(({ book, n }) => recordFile.chapter(book, n));
+const chapterFiles: ReadonlyArray<string> = [
+  ...[...CHAPTERS, ...QUOTED].map(({ book, n }) => recordFile.chapter(book, n)),
+  questionsOf.chapter('gc', 3),
+];
 
-/** The committed content as it is, for the laws to hold. */
+/** The committed content as it is, for the laws to hold: of the questions written by chapters, those on one. */
 export const content = readContent((file) => chapterFiles.includes(file));
 
 export const textOf = (file: string) => content.get(file) ?? '';

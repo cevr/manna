@@ -5,7 +5,7 @@ import { readCourse } from './course.ts';
 import { textOf } from './fixtures.ts';
 
 const text = textOf('course.md');
-const course = Effect.runSync(readCourse(text));
+const course = Effect.runSync(readCourse(text, (book) => book === 'sdp'));
 
 /** What the plan's reader says of the plan changed so. */
 const refusal = (from: string, by: string) => {

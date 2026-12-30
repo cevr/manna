@@ -8,8 +8,8 @@ import { hrefOf, routeOf, to, WORKSHOP } from './url.ts';
 const front: Pick<Front, 'last' | 'books' | 'notes'> = {
   last: 191,
   books: [
-    { id: 'cis', title: '', author: '', chapters: 50 },
-    { id: 'dar', title: '', author: '', chapters: 34 },
+    { id: 'cis', title: '', author: '', chapters: 50, studied: 50 },
+    { id: 'dar', title: '', author: '', chapters: 34, studied: 0 },
   ],
   notes: ['babylon'],
 };

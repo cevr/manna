@@ -1,52 +1,66 @@
 /* oxlint-disable effect/noNullish -- a lookup answers undefined where nothing matches, and each is turned to a refusal or a default on the spot. */
-import { Effect, Predicate, type Schema } from 'effect';
+import { Effect, Option, Predicate, type Schema } from 'effect';
 
+import { PrintedItem, questionsOf, WrittenItem } from '../content/questions.ts';
 import type { Ask, Block, Passage, Run } from '../content/schema.ts';
+import { type AskedBook, askedBook, isWritten } from './asked.ts';
 import { passagesOf } from './blocks.ts';
 import { roman } from './course.ts';
 import type { Cited } from './library.ts';
 import { joined, set } from './links.ts';
-import { CROSS, CrossItem, DANIEL, DanielItem, PATMOS, PatmosItem } from './questions.ts';
+import { recordsIn } from './questions.ts';
 import type { Content } from './site.ts';
-import { decodeJsonl, type Line, refuse } from './source.ts';
+import { type Line, refuse } from './source.ts';
 
-/** A question as its book's record has it: the places it asks about, and the words there that answer it, none where no key gives them. */
+/** A question as its book's record has it: the answer in our words, the places it asks about, and the words there that answer it, none where no key gives them. */
 interface Asked {
   readonly at: Line;
   readonly id: string;
   readonly lead: string;
   readonly question: string;
+  readonly reply: string;
+  readonly verses: ReadonlyArray<string>;
   readonly refs: ReadonlyArray<string>;
   readonly answer: ReadonlyArray<string>;
 }
 
-/** The records of one chapter in a file of questions, its other lines passed over. */
+/** The records of one chapter among a book's questions, the lines of the others passed over. */
 const recordsOf = <A, I>(
   content: Content,
-  file: string,
+  files: ReadonlyArray<string>,
   schema: Schema.Codec<A, I>,
   isOwn: (chapter: string) => boolean,
 ) =>
-  decodeJsonl(
-    file,
-    (content.get(file) ?? '')
-      .split('\n')
-      .map((line) =>
-        [line].filter(() => isOwn(/^\{"chapter":"?(\w+)/.exec(line)?.[1] ?? '')).join(''),
-      )
-      .join('\n'),
+  recordsIn(
+    new Map(
+      files.map((file) => [
+        file,
+        (content.get(file) ?? '')
+          .split('\n')
+          .map((line) =>
+            [line].filter(() => isOwn(/^\{"chapter": ?"?(\w+)/.exec(line)?.[1] ?? '')).join(''),
+          )
+          .join('\n'),
+      ]),
+    ),
+    files,
     schema,
   );
 
 /**
- * The questions written for The Cross and Its Shadow, one for each single answer. A question that
- * speaks of "it" follows from the one before it that says what "it" is.
+ * The questions we wrote, one for each single answer. An exercise that speaks of "it" follows from
+ * the one before it that says what "it" is.
  */
-const crossAsks = Effect.fn('garden.crossAsks')(function* (content: Content, n: number) {
-  const items = yield* recordsOf(content, CROSS, CrossItem, (chapter) => chapter === String(n));
+const ourAsks = Effect.fn('garden.ourAsks')(function* (
+  content: Content,
+  files: ReadonlyArray<string>,
+  n: number,
+) {
+  const items = yield* recordsOf(content, files, WrittenItem, (chapter) => chapter === String(n));
   const onTable = items.filter(({ record }) => record.kind === 'table');
   const isOfIt = (question: string) => / it\b(?! to\b)/.test(question);
   return items.flatMap(({ at, record }) => {
+    const { kind = 'question' } = record;
     const [first] = record.parts;
     const before = onTable
       .slice(
@@ -60,20 +74,28 @@ const crossAsks = Effect.fn('garden.crossAsks')(function* (content: Content, n: 
     const opening = [before?.record.parts[0].question ?? '']
       .filter(() => isOfIt(first.question))
       .join('');
-    return record.parts.map(({ question, refcode, answer }, order): Asked => ({
-      at,
-      id: `${record.kind.charAt(0)}${String(record.n)}${String.fromCharCode(97 + order)}`,
-      lead: [opening, first.question][Number(order > 0)] ?? '',
-      question,
-      refs: refcode.split('; '),
-      answer,
-    }));
+    return record.parts.map(
+      ({ question, reply = '', verses = [], refcode, answer }, order): Asked => ({
+        at,
+        id: `${kind.charAt(0)}${String(record.n)}${String.fromCharCode(97 + order)}`,
+        lead: [opening, first.question][Number(order > 0)] ?? '',
+        question,
+        reply,
+        verses,
+        refs: refcode.split('; '),
+        answer,
+      }),
+    );
   });
 });
 
-/** Haskell's own questions on Daniel. An item on words our copy of the book lacks names no place, and is not asked. */
-const danielAsks = Effect.fn('garden.danielAsks')(function* (content: Content, n: number) {
-  const items = yield* recordsOf(content, DANIEL, DanielItem, (chapter) => roman(chapter) === n);
+/** The author's own questions. An item on words our copy of the book lacks names no place, and is not asked. */
+const printedAsks = Effect.fn('garden.printedAsks')(function* (
+  content: Content,
+  files: ReadonlyArray<string>,
+  n: number,
+) {
+  const items = yield* recordsOf(content, files, PrintedItem, (chapter) => roman(chapter) === n);
   return items
     .filter(({ record }) => record.refcode !== null)
     .map(({ at, record }): Asked => ({
@@ -81,31 +103,28 @@ const danielAsks = Effect.fn('garden.danielAsks')(function* (content: Content, n
       id: `h${String(record.n)}`,
       lead: '',
       question: set(record.text.replaceAll('*', '')),
+      reply: '',
+      verses: [],
       refs: [record.refcode ?? [], record.also ?? []].flat(),
       answer: [],
     }));
 });
 
-/** Haskell's own questions on Revelation, each known only by its own line at the back of the book. */
-const patmosAsks = Effect.fn('garden.patmosAsks')(function* (content: Content, n: number) {
-  const items = yield* recordsOf(content, PATMOS, PatmosItem, (chapter) => roman(chapter) === n);
-  return items.map(({ at, record }): Asked => ({
-    at,
-    id: `h${String(record.n)}`,
-    lead: '',
-    question: set(record.text),
-    refs: [record.refcode],
-    answer: [],
-  }));
-});
+const none: ReadonlyArray<Asked> = [];
 
-/** Every question the records ask on a chapter. */
-export const asksOf = (content: Content, { book, n }: Cited) => {
-  if (book === 'cis') return crossAsks(content, n);
-  if (book === 'sdp') return danielAsks(content, n);
-  if (book === 'ssp') return patmosAsks(content, n);
-  return Effect.succeed<ReadonlyArray<Asked>>([]);
-};
+/** Every question the records ask on a chapter, by the books that ask any. */
+export const asksOf = Effect.fn('garden.asks')(function* (
+  content: Content,
+  books: ReadonlyArray<AskedBook>,
+  { book, n }: Cited,
+) {
+  const asked = Option.getOrUndefined(askedBook(books, book));
+  if (asked === undefined || !isWritten(asked, n)) return none;
+  if (asked.asked === 'printed') return yield* printedAsks(content, asked.files, n);
+  const own = questionsOf.chapter(book, n);
+  const files = [asked.files, [own]][Number(asked.files.includes(own))] ?? [];
+  return yield* ourAsks(content, files, n);
+});
 
 const isAsked = Predicate.or(Predicate.isTagged('Words'), Predicate.isTagged('Table'));
 
@@ -247,7 +266,7 @@ export const studyOf = Effect.fn('garden.study')(function* (
     return { passages: [], text: blocks };
   const placed = yield* Effect.forEach(
     asked,
-    Effect.fn('garden.ask')(function* ({ at, id, lead, question, refs, answer }) {
+    Effect.fn('garden.ask')(function* ({ at, id, lead, question, reply, verses, refs, answer }) {
       const places = refs.map(placeOf);
       const from = places[0] ?? 0;
       const apart = places.findIndex((place, order) => place !== from + order);
@@ -293,7 +312,7 @@ export const studyOf = Effect.fn('garden.study')(function* (
       return {
         from,
         to: own.at(-1) ?? from,
-        ask: { id, lead, question, words },
+        ask: { id, lead, question, reply, verses, words },
         spans,
       } satisfies Placed;
     }),

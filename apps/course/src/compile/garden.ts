@@ -20,6 +20,7 @@ import {
   type Tie,
   Verse,
 } from '../content/schema.ts';
+import { askedBooks } from './asked.ts';
 import { asksOf, studyOf } from './asks.ts';
 import { blocksOf, passagesOf, recordOf, slugOf, typed } from './blocks.ts';
 import { BOOKS } from './books.ts';
@@ -220,6 +221,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
 
   const planText = yield* read('course.md');
   const course = yield* readCourse(withoutMarks(planText));
+  const asked = yield* askedBooks(content);
   const library = yield* libraryOf(content);
   const verseOf = versesOf(content);
   /** A paragraph of ours with the chapter its reference cites, if that is one of the nine books'. */
@@ -507,7 +509,10 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
         verses: cites,
       } = yield* chapterOf(content, library, verseOf, cited);
       const { book, n } = cited;
-      const { passages, text: tied } = yield* studyOf(yield* asksOf(content, cited), printed);
+      const { passages, text: tied } = yield* studyOf(
+        yield* asksOf(content, asked, cited),
+        printed,
+      );
       const text = lettered(tied);
       const self = targetOf(cited);
       const near = (at: number) => Option.map(library.chapter(book, at), refOf);
@@ -647,6 +652,8 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
       title: book.title,
       author: book.author,
       chapters: library.book(book.id).chapters.length,
+      studied: chapters.filter((each) => each.book.id === book.id && each.passages.length > 0)
+        .length,
     })),
     years: yield* readYears(planText, YEARS, yield* read(YEARS)),
     index,

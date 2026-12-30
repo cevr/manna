@@ -16,6 +16,7 @@ const itemsOf = (guide: Guide) => {
   if (guide.items === 0) return `${guide.planned} questions planned`;
   const exercises = guide.sheets.reduce((sum, sheet) => sum + sheet.exercises, 0);
   const questions = counted(guide.items - exercises, 'question', 'questions');
+  if (guide.sheets.length < guide.chapters) return `${questions} of ${guide.planned} written`;
   if (exercises === 0) return questions;
   return `${questions} and ${counted(exercises, 'exercise', 'exercises')}`;
 };
@@ -106,7 +107,10 @@ export const BookPage = (props: { readonly book: BookId }) => (
                 </For>
               </ul>
             </Show>
-            <Show when={guide.sheets.length > 0} fallback={<Weights guide={guide} />}>
+            <Show when={guide.sheets.length < guide.chapters}>
+              <Weights guide={guide} />
+            </Show>
+            <Show when={guide.sheets.length > 0}>
               <h2>Questions by chapter</h2>
               <ul class="lessons">
                 <For each={guide.sheets}>
@@ -147,6 +151,9 @@ const Answers = (props: { readonly item: Item }) => (
           <Show when={props.item.answers.length > 1}>
             <p class="asked">{answer.question}</p>
           </Show>
+          <Show when={answer.reply !== ''}>
+            <p>{answer.reply}</p>
+          </Show>
           <For each={answer.words}>{(words) => <p class="words">{words}</p>}</For>
           <p class="ref">{answer.ref}</p>
         </div>
@@ -186,7 +193,9 @@ const Sheet = (props: { readonly sheet: SheetFile; readonly teacher: boolean }) 
       teacher={props.teacher}
       href={(teacher) => to.sheet(props.sheet.book, props.sheet.n, teacher)}
     />
-    <Show when={props.teacher && props.sheet.book !== 'cis'}>
+    <Show
+      when={props.teacher && props.sheet.questions.every(({ answers }) => answers.length === 0)}
+    >
       <p class="aside">
         Haskell printed no answers.
         {props.sheet.book === 'sdp'
@@ -213,20 +222,18 @@ export const SheetPage = (props: {
   readonly chapter: number;
   readonly teacher: boolean;
 }) => {
-  const chapters = () => props.home.sheets.find((each) => each.book === props.book)?.chapters ?? 0;
+  const chapters = () => props.home.sheets.find((each) => each.book === props.book)?.chapters ?? [];
+  const leadTo = (chapter: number | undefined) => {
+    if (chapter === undefined) return undefined;
+    return to.sheet(props.book, chapter, props.teacher);
+  };
   return (
     <>
       <Turn
         label="Chapters"
-        back={
-          props.chapter > 1 ? to.sheet(props.book, props.chapter - 1, props.teacher) : undefined
-        }
+        back={leadTo(chapters().findLast((n) => n < props.chapter))}
         up={{ text: 'All chapters', href: to.book(props.book) }}
-        on={
-          props.chapter < chapters()
-            ? to.sheet(props.book, props.chapter + 1, props.teacher)
-            : undefined
-        }
+        on={leadTo(chapters().find((n) => n > props.chapter))}
       />
       <File name={fileName.sheet(props.book, props.chapter)} kind="Sheet">
         {(sheet) => <Sheet sheet={sheet} teacher={props.teacher} />}

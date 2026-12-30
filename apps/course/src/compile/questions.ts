@@ -1,50 +1,13 @@
 /* oxlint-disable effect/noNullish -- a reader of text: `RegExp.exec` answers null and a lookup undefined where nothing matches, and each is turned to a refusal or a default on the spot. */
 import { Effect, Schema } from 'effect';
 
+import { PrintedItem, WrittenItem } from '../content/questions.ts';
 import type { BookId, Item, SheetFile } from '../content/schema.ts';
+import { type AskedBook, isWritten } from './asked.ts';
 import { roman } from './course.ts';
 import { html, inline } from './markdown.ts';
+import type { Content } from './site.ts';
 import { decodeJson, decodeJsonl, linesOf, refuse, type Line, sectionsOf } from './source.ts';
-
-export const DANIEL = 'sdp-questions/questions.jsonl';
-const TITLES = 'sdp-questions/chapters.json';
-export const CROSS = 'cis-questions/cis-key.jsonl';
-const NOTES = 'cis-questions/cis-teachers-notes.md';
-export const PATMOS = 'ssp-questions/questions.jsonl';
-
-const Text = Schema.NonEmptyString;
-
-export const DanielItem = Schema.Struct({
-  chapter: Text,
-  n: Schema.Int,
-  text: Text,
-  refcode: Schema.NullOr(Text),
-  page: Schema.Int,
-  doubtful: Schema.Boolean,
-  also: Schema.optionalKey(Schema.Union([Text, Schema.Array(Text)])),
-  note: Schema.optionalKey(Text),
-});
-
-export const PatmosItem = Schema.Struct({
-  chapter: Text,
-  title: Text,
-  section: Schema.optionalKey(Text),
-  n: Schema.Int,
-  text: Text,
-  refcode: Text,
-  page: Schema.Int,
-});
-
-export const CrossItem = Schema.Struct({
-  chapter: Schema.Int,
-  chapter_title: Text,
-  n: Schema.Int,
-  kind: Schema.Literals(['question', 'table']),
-  text: Text,
-  parts: Schema.NonEmptyArray(
-    Schema.Struct({ question: Text, refcode: Text, answer: Schema.NonEmptyArray(Text) }),
-  ),
-});
 
 const SMALL = new Set(['a', 'and', 'be', 'for', 'from', 'in', 'is', 'of', 'the', 'to', 'who']);
 
@@ -68,17 +31,18 @@ interface Placed {
   readonly exercise: boolean;
 }
 
-/** Items gathered into their chapters, each chapter and each item numbered from 1 with none left out. */
+/** Items gathered into their chapters, each item numbered from 1 with none left out, and each chapter too where the book has them all. */
 const sheetsOf = Effect.fn('course.sheets')(function* (
   book: BookId,
   placed: ReadonlyArray<Placed>,
   notes: ReadonlyMap<number, string>,
+  isWhole: boolean,
 ) {
   const chapters = [...Map.groupBy(placed, (each) => each.chapter)];
   return yield* Effect.forEach(chapters, ([n, items], order) =>
     Effect.gen(function* () {
       const [first] = items;
-      if (first !== undefined && n !== order + 1)
+      if (isWhole && first !== undefined && n !== order + 1)
         return yield* refuse(
           first.at,
           `expected chapter ${String(order + 1)}, found ${first.label}`,
@@ -106,9 +70,9 @@ const sheetsOf = Effect.fn('course.sheets')(function* (
   );
 });
 
-/** The teacher's notes of the Cross, by the chapter each stands under. */
-const notesOf = Effect.fn('course.notes')(function* (text: string) {
-  const { sections } = sectionsOf(linesOf(NOTES, text), [2]);
+/** The notes a book's questions have for the teacher, by the chapter each stands under. */
+const notesOf = Effect.fn('course.notes')(function* (file: string, text: string) {
+  const { sections } = sectionsOf(linesOf(file, text), [2]);
   const entries = yield* Effect.forEach(sections, (section) =>
     Effect.gen(function* () {
       const chapter = /^Chapter (\d+)-/.exec(section.title);
@@ -121,17 +85,29 @@ const notesOf = Effect.fn('course.notes')(function* (text: string) {
   return new Map(entries);
 });
 
-const noNotes: ReadonlyMap<number, string> = new Map();
+const Titles = Schema.Record(Schema.String, Schema.NonEmptyString);
 
-/** Haskell's own questions on Daniel, from the 1908 printing. */
-export const readDaniel = Effect.fn('course.daniel')(function* (text: string, titles: string) {
-  const named = yield* decodeJson(TITLES, titles, Schema.Record(Schema.String, Text));
-  const items = yield* decodeJsonl(DANIEL, text, DanielItem);
+/** The records of some files of questions, in order. */
+export const recordsIn = <A, I>(
+  content: Content,
+  files: ReadonlyArray<string>,
+  schema: Schema.Codec<A, I>,
+) =>
+  Effect.map(
+    Effect.forEach(files, (file) => decodeJsonl(file, content.get(file) ?? '', schema)),
+    (read) => read.flat(),
+  );
+
+/** The questions the author printed, whose chapters' titles stand with them or in a list of their own. */
+const readPrinted = Effect.fn('course.printed')(function* (content: Content, asked: AskedBook) {
+  const list = `${asked.book}-questions/chapters.json`;
+  const named = yield* decodeJson(list, content.get(list) ?? '{}', Titles);
+  const items = yield* recordsIn(content, asked.files, PrintedItem);
   const placed = yield* Effect.forEach(items, ({ at, record }) =>
     Effect.gen(function* () {
-      const title = named[record.chapter];
-      if (title === undefined)
-        return yield* refuse(at, `${TITLES} has no title for chapter ${record.chapter}`);
+      const title = named[record.chapter] ?? titleCase(record.title ?? '');
+      if (title === '')
+        return yield* refuse(at, `${list} has no title for chapter ${record.chapter}`);
       return {
         at,
         chapter: roman(record.chapter),
@@ -146,63 +122,80 @@ export const readDaniel = Effect.fn('course.daniel')(function* (text: string, ti
             ...[record.also ?? []].flat(),
           ].join('; '),
           note: record.note ?? '',
-          section: '',
+          section: titleCase(record.section ?? ''),
           answers: [],
         },
       } satisfies Placed;
     }),
   );
-  return yield* sheetsOf('sdp', placed, noNotes);
+  return yield* sheetsOf(asked.book, placed, new Map(), true);
 });
 
-/** Haskell's own questions on Revelation, from the back of the Seer of Patmos. */
-export const readPatmos = Effect.fn('course.patmos')(function* (text: string) {
-  const items = yield* decodeJsonl(PATMOS, text, PatmosItem);
+/** An item's questions as they are read, one after another. */
+const textOf = ({ parts, text }: WrittenItem) =>
+  text ?? parts.map(({ question }) => question).join(' ');
+
+/** The questions we wrote, each part with the book's words that answer it: of every chapter, or of those that are written. */
+const readOurs = Effect.fn('course.ours')(function* (
+  content: Content,
+  asked: AskedBook,
+  titleOf: (chapter: number) => string,
+) {
+  const items = yield* recordsIn(content, asked.files, WrittenItem);
+  const notes = `${asked.book}-questions/${asked.book}-teachers-notes.md`;
   return yield* sheetsOf(
-    'ssp',
-    items.map(({ at, record }) => ({
-      at,
+    asked.book,
+    items
+      .filter(({ record }) => isWritten(asked, record.chapter))
+      .map(({ at, record }) => ({
+        at,
+        chapter: record.chapter,
+        label: String(record.chapter),
+        title: record.chapter_title ?? titleOf(record.chapter),
+        exercise: record.kind === 'table',
+        item: {
+          n: record.n,
+          text: inline(textOf(record)),
+          ref: '',
+          note: '',
+          section: '',
+          answers: record.parts.map(({ question, refcode, reply = '', answer }) => ({
+            question,
+            reply,
+            ref: refcode,
+            words: answer,
+          })),
+        },
+      })),
+    yield* notesOf(notes, content.get(notes) ?? ''),
+    asked.scope === undefined,
+  );
+});
+
+/** A book's items as they are written, each with its chapter's place in the book. */
+export const askedLines = Effect.fn('course.askedLines')(function* (
+  content: Content,
+  asked: AskedBook,
+) {
+  if (asked.asked === 'printed')
+    return (yield* recordsIn(content, asked.files, PrintedItem)).map(({ record }) => ({
       chapter: roman(record.chapter),
-      label: record.chapter,
-      title: titleCase(record.title),
-      exercise: false,
-      item: {
-        n: record.n,
-        text: inline(record.text),
-        ref: record.refcode,
-        note: '',
-        section: titleCase(record.section ?? ''),
-        answers: [],
-      },
-    })),
-    noNotes,
-  );
+      n: record.n,
+      text: record.text,
+    }));
+  return (yield* recordsIn(content, asked.files, WrittenItem)).map(({ record }) => ({
+    chapter: record.chapter,
+    n: record.n,
+    text: textOf(record),
+  }));
 });
 
-/** The questions written for the Cross, each part with the book's words that answer it. */
-export const readCross = Effect.fn('course.cross')(function* (text: string, notes: string) {
-  const items = yield* decodeJsonl(CROSS, text, CrossItem);
-  return yield* sheetsOf(
-    'cis',
-    items.map(({ at, record }) => ({
-      at,
-      chapter: record.chapter,
-      label: String(record.chapter),
-      title: record.chapter_title,
-      exercise: record.kind === 'table',
-      item: {
-        n: record.n,
-        text: inline(record.text),
-        ref: '',
-        note: '',
-        section: '',
-        answers: record.parts.map(({ question, refcode, answer }) => ({
-          question,
-          ref: refcode,
-          words: answer,
-        })),
-      },
-    })),
-    yield* notesOf(notes),
-  );
-});
+/** A book's questions by chapter, whoever wrote them. */
+export const readSheets = (
+  content: Content,
+  asked: AskedBook,
+  titleOf: (chapter: number) => string,
+) => {
+  if (asked.asked === 'printed') return readPrinted(content, asked);
+  return readOurs(content, asked, titleOf);
+};

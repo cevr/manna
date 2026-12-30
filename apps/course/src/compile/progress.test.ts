@@ -9,6 +9,7 @@ const counted = {
   course: Effect.runSync(readCourse(textOf('course.md'))),
   research: 15,
   items: { sdp: 642, ssp: 797 },
+  begun: [],
   cross: { questions: 824, exercises: 215 },
   decisions: { asked: 21, answered: 21 },
   written: 1,
