@@ -183,6 +183,19 @@ describe('the committed pioneer list', () => {
       }),
   );
 
+  it.effect(
+    "holds out the leaflets strung together from excerpts of Ellen White's writings, whatever year their page gives",
+    () =>
+      Effect.sync(() => {
+        const rule = 'doubtful-out: lifetime first publication not shown';
+        expect(['PH022', 'PH037', 'PH029'].map((code) => [code, ruled(code)])).toEqual([
+          ['PH022', [rule]],
+          ['PH037', [rule]],
+          ['PH029', [rule]],
+        ]);
+      }),
+  );
+
   it.effect("dates a kept undated book by its text only within its author's life", () =>
     Effect.sync(() => {
       const died = pioneerLine().lineAuthorsDied;

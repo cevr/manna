@@ -2448,12 +2448,11 @@
       "title": "Hillcrest School Farm",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "a year an outside source states, in the author's lifetime",
-      "year": 1909,
-      "yearFrom": "none in the book; the EGW Writings details page of the book (m.egwwritings.org/en/book/265/info, read 2026-12-30): \"Publisher Southern Publishing Association\", \"Pub-Year 1909\"",
-      "yearBasis": "external",
-      "evidence": "PH037 7: \"Hillcrest School Farm\"; signed \"Ellen G. White\"; page 7 to 31.1 is her words in quotation marks with no other hand's words between; from PH037 33.1 it is her signed article; the front matter states no later hand"
+      "ruling": "doubtful-out",
+      "rule": "lifetime first publication not shown",
+      "yearFrom": "none in the book",
+      "yearBasis": "none",
+      "evidence": "its text carries no dateline; a compilation: pages 7, 8 and 31 are 12 excerpts in quotation marks, five of them cut with \"...\", from writings of 1902 to 1907 (7.2 is Ms 63, 1902; 7.3 Ms 128, 1902; 7.4 Ms 67, 1902; 8.1 Ms 2, 1905; 8.2 Ms 47, 1907); her signature closes only the article on pages 33 to 36 (Ms 25, 1909); the corpus lacks pages 9 to 30"
     },
     {
       "id": 266,
@@ -2461,12 +2460,11 @@
       "title": "The Enlargement of Our Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "a year an outside source states, in the author's lifetime",
-      "year": 1893,
-      "yearFrom": "none in the book; the EGW Writings details page of the book (m.egwwritings.org/en/book/266/info, read 2026-12-30): \"Pub-Year 1893\"; the page names no publisher",
-      "yearBasis": "external",
-      "evidence": "PH029 12: \"The Enlargement of Our Work\"; the corpus holds only her words of the leaflet, each paragraph in quotation marks, with no other hand's words between; the front matter states no later hand"
+      "ruling": "doubtful-out",
+      "rule": "lifetime first publication not shown",
+      "yearFrom": "none in the book",
+      "yearBasis": "none",
+      "evidence": "its text carries no dateline; a compilation: all 8 paragraphs are excerpts in quotation marks, unsigned (12.1 and 12.2 stand in the General Conference Bulletin of 28 February 1893, 12.3 in Lt 77, 1893, 20.1 to 21.3 in part in Lt 93, 1892); the corpus lacks pages 14 to 19"
     },
     {
       "id": 267,
