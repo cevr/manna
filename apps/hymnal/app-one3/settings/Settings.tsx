@@ -17,7 +17,7 @@ import { Option } from 'effect';
 import { useRouter } from 'one';
 import { Scroll } from 'one/ui';
 
-import { chordStyles, placements } from '~/chord-choices';
+import { chordStyles } from '~/chord-choices';
 import { plain, useCue } from '~/feel/cue';
 import { chordsCue } from '~/player/thumb';
 import type { Appearance } from '~/settings';
@@ -25,6 +25,7 @@ import type { Appearance } from '~/settings';
 import { available } from '~/tuner/native';
 
 import { PlacementExample } from '../dials/PlacementExample';
+import { placements } from '../dials/placements';
 import { Downloads } from '../offline/Downloads';
 import { useGivesWay } from '../player/givesWay';
 import { shownPage } from '../player/page';

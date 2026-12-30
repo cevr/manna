@@ -12,13 +12,13 @@ import * as Chord from '@manna/hymnal/chord';
 import type { Placement } from '@manna/hymnal/placement';
 import { Array as Arr, Option } from 'effect';
 
-import { placements } from '~/chord-choices';
 import { hasChords, type HymnChords } from '~/hymns/chords';
 import type { HymnText } from '~/hymns/hymns';
 
 import { type Reading, type ReadingStyle, readingStyle, SIZES } from '~/reader/reading';
 
 import { type LineWord, pageOf } from '../reader/lines';
+import { placements } from './placements';
 
 /** Each placement in a few plain words: where its chords change. */
 export const describes: Record<Placement, string> = {

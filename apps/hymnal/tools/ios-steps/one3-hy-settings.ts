@@ -246,7 +246,7 @@ async function placementSample(k: Kit) {
   await k.settingsSheet();
   await k.tap(find(await k.all(), 'Chords', 'Switch'));
   const shown: string[] = [];
-  for (const choice of ['On the beat', 'Simpler', 'As the file plays', 'On the beat']) {
+  for (const choice of ['On the beat', 'Simpler', 'As the tune plays', 'On the beat']) {
     await k.reach(choice);
     await k.row(choice);
     shown.push((await k.all()).find(pictured)?.label ?? 'none');
@@ -288,7 +288,7 @@ async function chordsChecks(k: Kit) {
   const ns = await k.all();
   const onSeen = `switch ${find(ns, 'Chords', 'Switch')?.value ?? 'none'} stored ${await k.stored('chords')}`;
   const style = radios(ns, ['Simple', 'Advanced']);
-  const placement = radios(ns, ['On the beat', 'Simpler', 'As the file plays']);
+  const placement = radios(ns, ['On the beat', 'Simpler', 'As the tune plays']);
   const last = find(ns, 'Dark')?.rect;
   const head = ns.find((n) => n.label === 'Chords' && n.value === '2')?.rect;
   const apart = last && head ? head.y - (last.y + last.height) : -1;
@@ -300,7 +300,7 @@ async function chordsChecks(k: Kit) {
     onSeen === 'switch 1 stored true' &&
       offSeen === 'switch 0 stored false' &&
       style === `Simple:${RADIO} Advanced:${OFF}` &&
-      placement === `On the beat:${RADIO} Simpler:${OFF} As the file plays:${OFF}` &&
+      placement === `On the beat:${RADIO} Simpler:${OFF} As the tune plays:${OFF}` &&
       heading(ns, 'Chord placement', '2') &&
       find(off, 'Chord style') === undefined &&
       find(off, 'Simpler') === undefined,

@@ -461,7 +461,7 @@ async function placement(d: IosDrive, r: ReturnType<typeof reader>) {
     heading?.value === '2' &&
       first.dial === 'On the beat' &&
       simpler.dial === 'Simpler' &&
-      file.dial === 'As the file plays' &&
+      file.dial === 'As the tune plays' &&
       first.picture !== undefined &&
       simpler.picture !== undefined &&
       simpler.picture !== first.picture &&
@@ -473,7 +473,7 @@ async function placement(d: IosDrive, r: ReturnType<typeof reader>) {
     'dials: Use global is on until the hymn has a placement of its own, says what all hymns use and what this one does, and turns both ways',
     first.state === '1 All hymns: On the beat' &&
       simpler.state === '0 This hymn: Simpler. All hymns: On the beat' &&
-      file.state === '0 This hymn: As the file plays. All hymns: On the beat' &&
+      file.state === '0 This hymn: As the tune plays. All hymns: On the beat' &&
       back.state === first.state &&
       back.dial === 'On the beat' &&
       kept.state === '0 This hymn: On the beat. All hymns: On the beat' &&

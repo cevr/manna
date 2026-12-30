@@ -1,7 +1,7 @@
 /**
  * One hymn's chord placement in the player sheet: a level-2 heading `Chord
  * placement`; on one panel, a stopping dial over the placements (`Beat`,
- * `Simpler`, `File`, `~/chord-choices`) and under it a line of the hymn as
+ * `Simpler`, `Tune`, `placements.ts`) and under it a line of the hymn as
  * the chosen one lays its chords (`PlacementExample`); then the switch `Use
  * global`. The dial's names stand at one size and weight, the chosen one in
  * the chord colour, hidden from assistive technology, its value the
@@ -20,7 +20,6 @@ import { useAtom, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import { memo, useRef, useState } from 'react';
 
-import { placements } from '~/chord-choices';
 import { plain, useCue } from '~/feel/cue';
 import { hasChords } from '~/hymns/chords';
 
@@ -30,6 +29,7 @@ import { Switch } from '../player/Switch';
 import { useCappedTextSize } from '../ui/textSize';
 import { DialView } from './Dial';
 import { nameOf, standingOf } from './example';
+import { placements } from './placements';
 import { DialPanel } from './Panel';
 import { PlacementExample } from './PlacementExample';
 import { reader } from './reader';

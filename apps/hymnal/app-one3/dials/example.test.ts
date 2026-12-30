@@ -13,8 +13,10 @@ import { readChords } from '../../vite/chords';
 import { readWords } from '../../vite/words';
 import {
   alikeNote,
+  describes,
   type Example,
   exampleOf,
+  nameOf,
   pictureOf,
   pictureStyle,
   SAMPLE,
@@ -22,6 +24,7 @@ import {
   spotsOf,
   standingOf,
 } from './example';
+import { placements } from './placements';
 
 const C: Chord.Chord = { root: 0, quality: '' };
 const G: Chord.Chord = { root: 7, quality: '' };
@@ -136,6 +139,30 @@ describe('the size the line is drawn at', () => {
     expect(drawn(2, 1.5)).toBe(25.5);
     expect(drawn(2, 3.1)).toBeCloseTo(32);
     expect(drawn(7, 3.1)).toBeCloseTo(32);
+  });
+});
+
+describe('the words a reader meets', () => {
+  test('no name, mark or sentence of a placement says file; the kept value stays', () => {
+    const each = placements.map(({ value }) => value);
+    const alike: Example = { ...laid(threeWays), alike: () => each, same: () => each };
+    const line: Example = { ...alike, alike: () => [] };
+    const said = placements.flatMap(({ value, label, mark }) => [
+      label,
+      mark,
+      nameOf(value),
+      describes[value],
+      standingOf(true, value, value),
+      standingOf(false, value, value),
+      ...[alike, line].flatMap((example) => Option.toArray(alikeNote(example, value))),
+    ]);
+    expect(said.filter((words) => /file/i.test(words))).toEqual([]);
+    expect(said).toContain('Same in this hymn: On the beat, Simpler, As the tune plays.');
+    expect(placements.map(({ value, mark }) => `${value}: ${mark}`)).toEqual([
+      'beat: Beat',
+      'simpler: Simpler',
+      'file: Tune',
+    ]);
   });
 });
 
