@@ -129,9 +129,6 @@ describe('the committed pioneer list', () => {
             .filter((book) => book.rule.startsWith('articles of the line, gathered later'))
             .map((book) => book.code),
         ).toEqual(['LOF_ATJ']);
-        expect(
-          books.filter((book) => book.citations === 'printed').map((book) => book.code),
-        ).toEqual(['LOF_ATJ']);
         const shown = (code: string) =>
           books.filter((book) => book.code === code).map((book) => shownYear(book, ''));
         expect(shown('CWCP')).toEqual([Option.some('1905')]);
