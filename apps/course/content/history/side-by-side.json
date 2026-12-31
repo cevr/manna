@@ -1,0 +1,105 @@
+{
+  "columns": [2, 7, 8, 11],
+  "rows": [
+    {
+      "metal": "gold",
+      "names": [
+        {
+          "lesson": 44,
+          "said": "Babylon"
+        }
+      ],
+      "cells": [
+        {
+          "chapter": 2,
+          "lesson": 44,
+          "figure": "head",
+          "said": "Head of gold",
+          "verse": "2:38"
+        },
+        {
+          "chapter": 7,
+          "lesson": 44,
+          "figure": "lion",
+          "said": "Lion",
+          "verse": "7:4"
+        }
+      ]
+    },
+    {
+      "metal": "silver",
+      "names": [
+        {
+          "lesson": 44,
+          "said": "Medo-Persia"
+        }
+      ],
+      "cells": [
+        {
+          "chapter": 2,
+          "lesson": 44,
+          "figure": "arms",
+          "said": "Breast and arms of silver",
+          "verse": "2:39"
+        },
+        {
+          "chapter": 7,
+          "lesson": 44,
+          "figure": "bear",
+          "said": "Bear",
+          "verse": "7:5"
+        }
+      ]
+    },
+    {
+      "metal": "brass",
+      "names": [
+        {
+          "lesson": 44,
+          "said": "Greece"
+        }
+      ],
+      "cells": [
+        {
+          "chapter": 2,
+          "lesson": 44,
+          "figure": "thighs",
+          "said": "Belly and thighs of brass",
+          "verse": "2:39"
+        },
+        {
+          "chapter": 7,
+          "lesson": 44,
+          "figure": "leopard",
+          "said": "Leopard",
+          "verse": "7:6"
+        }
+      ]
+    },
+    {
+      "metal": "iron",
+      "names": [
+        {
+          "lesson": 44,
+          "said": "The fourth kingdom"
+        }
+      ],
+      "cells": [
+        {
+          "chapter": 2,
+          "lesson": 44,
+          "figure": "legs",
+          "said": "Legs of iron",
+          "verse": "2:40"
+        },
+        {
+          "chapter": 7,
+          "lesson": 44,
+          "figure": "fourth",
+          "said": "Fourth beast",
+          "verse": "7:7, 23"
+        }
+      ]
+    }
+  ]
+}
