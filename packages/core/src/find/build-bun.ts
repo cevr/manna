@@ -1,7 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
 import { noBible } from '../bible/quoted.js';
-import { readCitations } from '../local-book/citations.js';
+import { CITATION_RULE, readCitations } from '../local-book/citations.js';
 import {
   apparatusSpans,
   type BookParagraph,
@@ -34,6 +34,7 @@ import { FIND_WIDTH, verseKey } from './rank.js';
 import { REPRINT_RULE, reprintGroups } from './reprints.js';
 import { FindBuildFailed, type FindBuilt } from './service.js';
 import { versesOf } from './reader-bun.js';
+import { WORDED_RULE, wordedVerses } from './worded.js';
 
 /** The tokenizer every find word index uses: Porter stemming over unicode61. */
 export const TOKENIZER = 'porter unicode61 remove_diacritics 1';
@@ -104,8 +105,7 @@ const paragraphsOfBook = (source: Database) => {
   return (book: number) => query.all(book);
 };
 
-/** Each verse one corpus book's paragraphs cite in print, once a paragraph, read from their text:
- *  the citations of a book whose corpus copy links none (`citations: 'printed'`). */
+/** Each verse one corpus book's paragraphs cite in print, once a paragraph, read from their text. */
 const printedRefs = (source: Database) => {
   const query = source.prepare<
     { readonly id: number; readonly order: number; readonly text: string },
@@ -116,15 +116,33 @@ const printedRefs = (source: Database) => {
   );
   return (bookId: number): readonly RefRow[] =>
     query.all(bookId).flatMap(({ id, order, text }) => {
-      const cited = readCitations(text, Option.none(), [], noBible).citations.flatMap(
-        ({ book, verses }) => verses.map((verse) => ({ id, bookId, order, book, ...verse })),
-      );
+      const cited = [
+        ...readCitations(text, Option.none(), [], noBible).citations.flatMap(({ book, verses }) =>
+          verses.map((verse) => ({ book, ...verse })),
+        ),
+        ...wordedVerses(text),
+      ].map((verse) => ({ id, bookId, order, ...verse }));
       return [
         ...new Map(
           cited.map((ref) => [verseKey(ref.book, ref.chapter, ref.verse), ref] as const),
         ).values(),
       ];
     });
+};
+
+/** Each verse a corpus's paragraphs cite: by its links, and by the print of each `kept` book none
+ *  of whose paragraphs has a linked verse. */
+const citedRefs = (source: Database, kept: readonly number[]): readonly RefRow[] => {
+  const linked = source
+    .query<RefRow, []>(
+      `SELECT p.rowid AS id, p.book_id AS bookId, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
+       FROM paragraph_bible_refs r
+       JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
+       WHERE r.bible_verse IS NOT NULL`,
+    )
+    .all();
+  const withLinks = new Set(linked.map((ref) => ref.bookId));
+  return [...linked, ...kept.filter((book) => !withLinks.has(book)).flatMap(printedRefs(source))];
 };
 
 /** When a paragraph was printed, to put its group's printings in order: its item's date when its book
@@ -140,7 +158,7 @@ const printedOn = (book: PioneerBook, ref: string): string =>
  *  book ruled kept, the paragraph not dated after its author's death, not a page another kept
  *  book holds, not in a later printing's apparatus, later notes cut) out of an
  *  egw-paragraphs.db into `target`: its text under a stemmed word index, its book and ref, and
- *  the verses it cites, by the corpus's links or, where its row says so, as its text prints them.
+ *  the verses it cites, by the corpus's links or, in a book with no linked verse, as its text prints them.
  *  Paragraphs that are one text reprinted (`reprintGroups`, `scripture` the verses' texts) carry one
  *  `witness`, the group's earliest printing, and their `place` in it from the earliest on; another
  *  is its own witness. `writer` is who wrote the paragraph where the book's row names another than
@@ -160,21 +178,7 @@ export const buildPioneer = (
   const keptIds = books
     .filter((book) => rowOf.get(book.id)?.ruling === 'kept')
     .map((book) => book.id);
-  const printed = new Set(
-    list.filter((book) => book.citations === 'printed').map((book) => book.id),
-  );
-  const linked = source
-    .query<RefRow, []>(
-      `SELECT p.rowid AS id, p.book_id AS bookId, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
-       FROM paragraph_bible_refs r
-       JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
-       WHERE r.bible_verse IS NOT NULL`,
-    )
-    .all();
-  const refs = [
-    ...linked.filter((ref) => !printed.has(ref.bookId)),
-    ...[...printed].flatMap(printedRefs(source)),
-  ];
+  const refs = citedRefs(source, keptIds);
   const kept = new Set(keptIds);
   const onLine = refs.filter((ref) => kept.has(ref.bookId));
   const citing = new Map<number, Set<number>>();
@@ -389,7 +393,7 @@ declare global {
 }
 
 /** A hash of the pioneer reader as Bun's transpiler prints it from source: the source of every
- *  function and pattern `readBook` and `shownYear` read a book by, and of what groups its reprints. The bundler prints the same
+ *  function and pattern `readBook` and `shownYear` read a book by, of what finds the verses it cites, and of what groups its reprints. The bundler prints the same
  *  functions differently, so a compiled binary carries this value as computed from source at its
  *  build, and an index built by either reads current in the other. */
 export const sourceReaderStamp = (): string =>
@@ -409,6 +413,10 @@ export const sourceReaderStamp = (): string =>
       PREDICTION,
       ...YEAR_PATTERNS,
       printedOn,
+      citedRefs,
+      printedRefs,
+      ...CITATION_RULE,
+      ...WORDED_RULE,
       ...REPRINT_RULE,
     ]
       .map(String)

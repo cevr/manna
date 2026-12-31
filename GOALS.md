@@ -20,7 +20,7 @@ Hold a new ask against this page: which outcome does it move, and which guard co
 
 "Make what we hold searchable first, then fill gaps" (the owner, 30 December 2026).
 
-1. **Every kept book findable by verse and by meaning.** By verse: 203 kept books (23,309 paragraphs) have no linked citation, so `manna find` and `manna ties` never show them; the largest are _Present Truth_ vol. 14 (6,178) and _Testimonies_ vol. 5 (2,201) [C7]. By meaning: 961,253 of the corpus's 3,018,806 paragraphs (32%) have a vector [C10].
+1. **Every kept book findable by verse and by meaning.** By verse: 199 kept books (16,917 paragraphs) have no verse citation, linked or printed, so `manna find` and `manna ties` never show them; the largest are _Testimonies_ vol. 5 (2,201) and _Testimony_ No. 33 (793) [C7]. By meaning: 961,253 of the corpus's 3,018,806 paragraphs (32%) have a vector [C10].
 2. **Then the missing sources.** The _Review_ volumes hold nothing dated for 1867-78, and little but articles from 1879 on; the British _Present Truth_ has nothing for 1889 [C3]. 52 of the 70 doubtful books wait only on proof of a first publication in the author's lifetime [C2]. 18 books failed to download, none a pioneer work [C8].
 
 ### Outcome 3: before something goes out
@@ -119,7 +119,7 @@ for u in egw.cvr.im/health firsttheblade.com films.cvr.im; do curl -s -o /dev/nu
 sqlite3 -readonly ~/.bible/find-pioneer.db "select sum(b.verdict<>'kept'), count(*) from paras p join books b on b.id=p.book"
 # C6 by folder: quotations checked, failed; files, with a failure, with none the check can read
 (cd packages/cli/outputs; for d in teachings sabbath-school studies messages; do echo $d; git ls-files -z $d | grep -z '\.md$' | xargs -0 manna check --json | jq -sc '[.[].files[]] | [(map(.checked) | add), (map(.problems | length) | add), length, (map(select(.problems != [])) | length), (map(select(.checked == 0)) | length)]'; done)
-# C7 kept books with no linked citation, their paragraphs, and the two largest
+# C7 kept books with no verse citation, linked or printed, their paragraphs, and the two largest
 sqlite3 -readonly ~/.bible/egw-paragraphs.db "attach '$HOME/.bible/find-pioneer.db' as find; create temp view unlinked as select e.book_title title, e.paragraph_count n from find.books f join main.books e on e.book_id=f.id where f.verdict='kept' and f.refs=0; select count(*), sum(n) from unlinked; select * from unlinked order by n desc limit 2"
 # C8 books that failed to sync
 sqlite3 -readonly ~/.bible/egw-paragraphs.db "select count(*), group_concat(book_code, ' ') from sync_status where status='failed'"

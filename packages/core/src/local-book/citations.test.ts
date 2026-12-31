@@ -273,6 +273,22 @@ describe('readCitations', () => {
     expect(verses('Eze. 23:2-4, 43 Jer. 3:1').map((cited) => cited.verses.length)).toEqual([4, 1]);
   });
 
+  it('keeps the last verse of a list or range its quotation follows after a colon', () => {
+    const read = (text: string) => verses(text).flatMap((citation) => citation.verses);
+    expect(read('Isa. xiv. 12-14: “How art thou fallen')).toEqual(['14:12', '14:13', '14:14']);
+    expect(read('Ps. 50:10, 11: Every beast')).toEqual(['50:10', '50:11']);
+    expect(read('Jude 14, 15: Behold')).toEqual(['1:14', '1:15']);
+    expect(read('Rom. 1:17, 18, 3:4; 5:1')).toEqual(['1:17', '1:18', '3:4', '5:1']);
+    expect(read('Rom. 1:17, 3 : 4')).toEqual(['1:17', '3:4']);
+  });
+
+  it('reads a Roman chapter a comma parts from its verse', () => {
+    const read = (text: string) => verses(text).flatMap((citation) => citation.verses);
+    expect(read('The application of Rev. iii, 7, 8, to the Sanctuary')).toEqual(['3:7', '3:8']);
+    expect(read('John i, 1; Acts ii, 4')).toEqual(['1:1', '2:4']);
+    expect(read('Dan. ii, vii and viii')).toEqual([]);
+  });
+
   it('leaves a number before the next book to that book', () => {
     expect(verses('Rom. 6:23, 2 Peter 1:21; 3:9').map((cited) => cited.verses)).toEqual([
       ['6:23'],
