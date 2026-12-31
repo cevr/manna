@@ -388,6 +388,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
     }
     const onScroll = () => tourScroll();
     window.addEventListener('keydown', onTravelKey);
+    window.addEventListener('keydown', onEscape);
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       for (const el of Option.toArray(scroller)) el.scrollTop += event.deltaX;
@@ -412,6 +413,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
     return () => {
       gone = true;
       window.removeEventListener('keydown', onTravelKey);
+      window.removeEventListener('keydown', onEscape);
       measure.disconnect();
       for (const el of Option.toArray(scroller)) {
         el.removeEventListener('scroll', onScroll);
@@ -695,12 +697,15 @@ const Page = (props: { readonly actor: ViewActor }) => {
     });
   };
 
-  const onKey = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      if (untrack(indexOpen)) setIndexOpen(false);
-      else if (untrack(skipOpen)) setSkipOpen(false);
-      else if (Option.isSome(untrack(open))) write({ at: '', depth: 'line' });
-    }
+  /**
+   * Closes what lies uppermost over the chart. The window hears the key: a record opened by its
+   * address, from the index, or from a line a phone's panel then hides leaves the focus on the body.
+   */
+  const onEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape') return;
+    if (untrack(indexOpen)) setIndexOpen(false);
+    else if (untrack(skipOpen)) setSkipOpen(false);
+    else if (Option.isSome(untrack(open))) write({ at: '', depth: 'line' });
   };
 
   const onTravelKey = (event: KeyboardEvent) => {
@@ -735,7 +740,6 @@ const Page = (props: { readonly actor: ViewActor }) => {
       data-hush={yesNo(hushed())}
       data-station={stationOf(scene()).kind}
       data-at={stationOf(arrived()).id}
-      onKeyDown={onKey}
     >
       <header class="masthead">
         <h1 class="title">

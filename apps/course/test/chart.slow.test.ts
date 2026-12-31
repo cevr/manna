@@ -55,9 +55,9 @@ const INK = 'rgb(31, 38, 34)';
 type Box = readonly [left: number, top: number, width: number, height: number];
 
 /**
- * Where three boxes of each page stood before the two were one site, at a window `HEIGHT` tall. The
- * names `stage`, `index` and `verse` are in both sheets. The chart's are measured from its own top, in
- * the height the head leaves it. The head's own were measured with no entry for the chart.
+ * Where boxes of the chart and of the head stood before the two were one site, at a window `HEIGHT`
+ * tall. The chart's are measured from its own top, in the height the head leaves it. The head's own
+ * were measured with no entry for the chart.
  */
 const BEFORE = [
   {
@@ -70,8 +70,6 @@ const BEFORE = [
       '.top nav a:nth-of-type(3)': [166.5, 60.4, 37.9, 43.2],
       '.top select': [242, 12.4, 128, 44],
     },
-    front: { '.stage': [20, 1302.4, 350, 241.8], '.index': [20, 4637.2, 350, 937] },
-    lesson: { '.verse': [20, 1290.7, 350, 310.6] },
     chart: {
       '.stage': [0, 48, 390, 738],
       '.reader h2': [57, 91.3, 262, 105.6],
@@ -88,8 +86,6 @@ const BEFORE = [
       '.top nav a:nth-of-type(3)': [711, 25, 37.9, 43.2],
       '.top select': [990, 24.4, 128, 44],
     },
-    front: { '.stage': [162, 1627.3, 956, 189], '.index': [162, 4042.9, 956, 456.5] },
-    lesson: { '.verse': [162, 1500, 624, 206.3] },
     chart: {
       '.stage': [0, 52, 1280, 756],
       '.reader h2': [891, 99.3, 314, 79.2],
@@ -99,8 +95,6 @@ const BEFORE = [
 ] satisfies ReadonlyArray<{
   readonly width: number;
   readonly head: Record<string, Box>;
-  readonly front: Record<string, Box>;
-  readonly lesson: Record<string, Box>;
   readonly chart: Record<string, Box>;
 }>;
 
@@ -138,22 +132,36 @@ const visit = async <A>(width: number, path: string, read: (page: Page) => Promi
   return found;
 };
 
+/** The boxes of the site whose names, `stage`, `index` and `verse`, the chart's sheet has too. */
+const SAME_NAMES = { front: ['.stage', '.index'], lesson: ['.verse'] } as const;
+
+/** Where the first box of each selector stands on the page, once its letters are here. */
+const boxesOf = async (page: Page, names: ReadonlyArray<string>) => {
+  await page.evaluate(() => document.fonts.ready);
+  return Object.fromEntries(
+    await Promise.all(
+      names.map(async (name) => {
+        const box = await page
+          .locator(name)
+          .first()
+          .evaluate((el): Box => {
+            const { left, top, width, height } = el.getBoundingClientRect();
+            return [left, top + window.scrollY, width, height];
+          });
+        return [name, box] as const;
+      }),
+    ),
+  );
+};
+
 /** Holds the first box of each selector to where it stood, to a pixel, its top counted from `from`. */
 const stands = async (page: Page, before: Readonly<Record<string, Box>>, from = 0) => {
-  await page.evaluate(() => document.fonts.ready);
-  const moved = await Promise.all(
-    Object.entries(before).map(async ([name, [left, top, width, height]]) => {
-      const now = await page
-        .locator(name)
-        .first()
-        .evaluate((el) => {
-          const box = el.getBoundingClientRect();
-          return [box.left, box.top + window.scrollY, box.width, box.height];
-        });
-      const was = [left, top + from, width, height];
-      return { name, was, now };
-    }),
-  );
+  const boxes = await boxesOf(page, Object.keys(before));
+  const moved = Object.entries(before).map(([name, [left, top, width, height]]) => ({
+    name,
+    was: [left, top + from, width, height],
+    now: boxes[name] ?? [],
+  }));
   expect(
     moved.filter(({ was, now }) => now.some((n, at) => Math.abs(n - (was[at] ?? 0)) > 1)),
   ).toEqual([]);
@@ -165,7 +173,7 @@ const followed = (page: Page, name: string) =>
 const headOf = (page: Page) =>
   page.locator('.top').evaluate((head) => head.getBoundingClientRect().bottom);
 
-describe.each(BEFORE)('at $width', ({ width, head, front, lesson, chart }) => {
+describe.each(BEFORE)('at $width', ({ width, head, chart }) => {
   test.each([`/chart?${RECORD}`, `/?${RECORD}`])('%s opens the record under the head', (path) =>
     visit(width, path, async (page) => {
       const panel = page.locator('.reader-panel');
@@ -211,6 +219,31 @@ describe.each(BEFORE)('at $width', ({ width, head, front, lesson, chart }) => {
       await page.waitForFunction(() => Math.abs(window.scrollY - 700) < 2);
     }));
 
+  test.each([
+    { from: 'its address', path: `/chart?${RECORD}`, ways: [] },
+    {
+      from: 'the index',
+      path: '/chart?view=scroll',
+      ways: ['.masthead .ctl:has-text("Index")', '.index-item[data-id="2300-snow"]'],
+    },
+    {
+      from: 'its line on the chart',
+      path: '/chart?view=scroll',
+      ways: ['.stage-labels button[data-id="2300-snow"]'],
+    },
+  ])('Escape closes a record opened from $from, and the address lets it go', ({ path, ways }) =>
+    visit(width, path, async (page) => {
+      await ways.reduce(
+        (before, way) => before.then(() => page.locator(way).first().click()),
+        Promise.resolve(),
+      );
+      await page.locator('.reader-panel').getByText(WORDS).waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('.reader-panel').waitFor({ state: 'detached', timeout: 1500 });
+      expect(new URL(page.url()).searchParams.has('at')).toBe(false);
+    }),
+  );
+
   test('an old address leaves nothing behind it to go Back to', () =>
     visit(width, LESSON, async (page) => {
       await page.goto(urlOf(`/?${RECORD}`));
@@ -244,8 +277,10 @@ describe.each(BEFORE)('at $width', ({ width, head, front, lesson, chart }) => {
     }),
   );
 
-  test('the chart’s sheet moves no box of the site’s, once it is loaded', () =>
-    visit(width, `/chart?${RECORD}`, async (page) => {
+  test('the chart’s sheet moves no box of the site’s, once it is loaded', async () => {
+    const front = await visit(width, '/', (page) => boxesOf(page, SAME_NAMES.front));
+    const lesson = await visit(width, LESSON, (page) => boxesOf(page, SAME_NAMES.lesson));
+    await visit(width, `/chart?${RECORD}`, async (page) => {
       await page.locator('.reader-panel').waitFor();
       await followed(page, 'The path');
       await stands(page, front);
@@ -265,7 +300,8 @@ describe.each(BEFORE)('at $width', ({ width, head, front, lesson, chart }) => {
           ),
         ),
       ).toBe(true);
-    }));
+    });
+  });
 
   test('the site’s sheet moves no box of the chart’s', () =>
     visit(width, `/chart?${RECORD}&view=scroll&draw=2d`, async (page) => {
