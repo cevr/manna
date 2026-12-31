@@ -1,9 +1,10 @@
 /* oxlint-disable effect/noNodeBuiltinImport, effect/noNullish, effect/noGlobals -- the build's host adapter: Vite's hooks read the content from disk, answer null for every id they leave alone, and hand back module source text. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 
-import { Effect, Schema } from 'effect';
+import { recordsCut } from '@manna/chart1844/records-cut';
+import { Effect, Option, Schema } from 'effect';
 import { type Connect, defineConfig, type Plugin } from 'vite';
 import solid from 'vite-plugin-solid';
 
@@ -130,14 +131,106 @@ const course = (building: boolean): Plugin => ({
   },
 });
 
+/** The views of the reader's site: the front page's, and those of every page that is read. */
+const VIEWS = [
+  { name: 'front', test: /\/course\/src\/reader\/(?:front|years)\.tsx$/ },
+  {
+    name: 'reading',
+    test: /\/course\/src\/reader\/(?:lesson|book|chapter|study|note|text|great-image)\.tsx$|\/course\/src\/reader\/(?:study-machine|marks)\.ts$/,
+  },
+];
+
+/** What the pages and the chart run on together, in one file and once: a second copy or a finer cut weighs more. */
+const SHARED = {
+  name: 'shared',
+  minShareCount: 2,
+  test: /\/node_modules\/|\/packages\/(?:atom-solid|url-state)\/|\/course\/src\/(?:content|parts)\//,
+};
+
+/** Asks for the view a page opens with beside its opening script, not after it: the front page's at `/`, none on the chart or at an old address of it. */
+const ahead = (files: Readonly<Record<string, ReadonlyArray<string>>>) =>
+  `{const{pathname:p,search:s}=location;for(const f of(${JSON.stringify(files)})[p==='/'?s?'':'front':/^\\/chart\\/?$/.test(p)?'':'reading']??[])document.head.append(Object.assign(document.createElement('link'),{rel:'modulepreload',href:'/'+f}))}`;
+
+const viewsAhead: Plugin = {
+  name: 'course-views-ahead',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle, path }) => {
+      if (path !== '/index.html') return [];
+      const names = VIEWS.map(({ name }) => name);
+      const files = Object.fromEntries(
+        Object.values(bundle ?? {}).flatMap((each) => {
+          if (each.type !== 'chunk' || !names.includes(each.name)) return [];
+          return [[each.name, [each.fileName, ...each.imports]]];
+        }),
+      );
+      return [{ tag: 'script', children: ahead(files), injectTo: 'head' }];
+    },
+  },
+};
+
+const Named = Schema.fromJsonString(Schema.Struct({ name: Schema.String }));
+
+/** The package a module's file lies in, by the nearest `package.json` over it that says a name: that name, and its folder. */
+const packageOf = (
+  file: string,
+): Option.Option<{ readonly name: string; readonly folder: string }> => {
+  const folder = dirname(file);
+  if (folder === dirname(folder)) return Option.none();
+  const json = join(folder, 'package.json');
+  if (!existsSync(json)) return packageOf(folder);
+  return Schema.decodeOption(Named)(readFileSync(json, 'utf8')).pipe(
+    Option.map(({ name }) => ({ name, folder: relative(import.meta.dirname, folder) })),
+    Option.orElse(() => packageOf(folder)),
+  );
+};
+
+/**
+ * Writes `.vite/packages.json`: for each script of the build, every package with code left in it and
+ * the folders that code was read from. A second copy of a package is a second folder.
+ */
+const packagesHeld: Plugin = {
+  name: 'course-packages-held',
+  generateBundle(_options, bundle) {
+    const scripts = Object.values(bundle).flatMap((each) => {
+      if (each.type !== 'chunk') return [];
+      const held: Record<string, Array<string>> = {};
+      for (const [id, { renderedLength }] of Object.entries(each.modules)) {
+        if (renderedLength === 0) continue;
+        for (const { name, folder } of Option.toArray(packageOf(id.replace(/\?.*$/, '')))) {
+          const folders = (held[name] ??= []);
+          if (!folders.includes(folder)) folders.push(folder);
+        }
+      }
+      return [[each.fileName, held]];
+    });
+    this.emitFile({
+      type: 'asset',
+      fileName: '.vite/packages.json',
+      source: JSON.stringify(Object.fromEntries(scripts)),
+    });
+  },
+};
+
 export default defineConfig(({ command }) => ({
   base: '/',
-  plugins: [course(command === 'build'), solid()],
+  plugins: [
+    course(command === 'build'),
+    recordsCut(command === 'build'),
+    solid(),
+    viewsAhead,
+    packagesHeld,
+  ],
   server: { port: 5294 },
   preview: { allowedHosts: true },
   build: {
     target: 'esnext',
     outDir: 'dist',
-    rolldownOptions: { input: ['index.html', 'workshop/index.html'] },
+    rolldownOptions: {
+      input: ['index.html', 'workshop/index.html'],
+      output: {
+        codeSplitting: { includeDependenciesRecursively: false, groups: [...VIEWS, SHARED] },
+      },
+    },
   },
 }));

@@ -5,7 +5,10 @@
   "description": "The facts of the 1843 and 1844 charts and the page that draws them: every period Miller and Snow reckoned to 1843 and 1844, with its primary sources quoted word for word",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./page": "./src/page/app.tsx",
+    "./url": "./src/page/url.ts",
+    "./records-cut": "./records-cut.ts"
   },
   "scripts": {
     "dev": "vite",

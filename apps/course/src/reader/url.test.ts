@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test';
+import { Chart } from '@manna/chart1844/url';
+import { Place } from '@manna/url-state';
 import { Option } from 'effect';
 
 import type { Front } from '../content/schema.ts';
 import { routeOf as workshopRouteOf } from '../workshop/url.ts';
-import { hrefOf, routeOf, to, WORKSHOP } from './url.ts';
+import { CHART_KEYS, hrefOf, movedTo, pageOf, routeOf, to, WORKSHOP } from './url.ts';
 
 const front: Pick<Front, 'last' | 'books' | 'notes'> = {
   last: 191,
@@ -73,5 +75,34 @@ describe('the reader’s addresses', () => {
     expect(hrefOf({ kind: 'lesson', id: '33' })).toEqual(Option.some('/lessons/33'));
     expect(hrefOf({ kind: 'chapter', id: 'cis-2' })).toEqual(Option.some('/books/cis/2'));
     expect(hrefOf({ kind: 'verse', id: 'daniel-2-38' })).toEqual(Option.none());
+  });
+});
+
+describe('the chart’s addresses', () => {
+  test('the chart is a page, one page whatever is open on it', () => {
+    for (const href of ['/chart', to.chart(), '/chart?at=2300-snow&depth=paragraph']) {
+      expect(read(href)).toEqual({ _tag: 'Chart' });
+      expect(Option.isSome(Place.decode(Chart, href))).toBe(true);
+      expect(pageOf(read(href))).toBe('/chart');
+    }
+  });
+
+  test('the head opens the chart, and not the story its bare address tells', () => {
+    expect(Option.map(Place.decode(Chart, to.chart()), ({ query }) => query.view)).toEqual(
+      Option.some('scroll'),
+    );
+  });
+
+  test('an old address with any key of the chart leads to the chart with the same query', () => {
+    expect([...Chart.policies.query.keys()].toSorted()).toEqual([...CHART_KEYS].toSorted());
+    for (const key of CHART_KEYS)
+      expect(movedTo(`/?${key}=2300-snow&from=a-letter`)).toEqual(
+        Option.some(`/chart?${key}=2300-snow&from=a-letter`),
+      );
+  });
+
+  test('no other address is moved: the front page, its sections, or a key on another page', () => {
+    for (const href of ['/', '/#books', '/?from=a-letter', '/lessons/33?at=1', '/chart?at=goat'])
+      expect(movedTo(href)).toEqual(Option.none());
   });
 });

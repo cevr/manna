@@ -24,7 +24,7 @@ import {
 describe('the chart URL', () => {
   test('a bare address is the opening, its view chosen by the screen', () => {
     expect(parseChart('')).toEqual(START);
-    expect(chartHref(START)).toBe('/');
+    expect(chartHref(START)).toBe('/chart');
   });
 
   test('every record at every depth in every view reads back as written', () => {
@@ -34,20 +34,20 @@ describe('the chart URL', () => {
     expect(states.length).toBe(entries.length * DEPTHS.length * VIEWS.length);
     for (const state of states) {
       const href = chartHref(state);
-      expect(parseChart(href.replace(/^\/\??/, ''))).toEqual(state);
+      expect(parseChart(href.replace(/^\/chart\??/, ''))).toEqual(state);
     }
   });
 
   test('the chart view with each layout of its sheets survives the round trip', () => {
     for (const sheet of SHEETS) {
       const state = { ...START, view: 'chart' as const, sheet, at: 'goat' };
-      expect(parseChart(chartHref(state).slice(2))).toEqual(state);
+      expect(parseChart(chartHref(state).replace('/chart', ''))).toEqual(state);
     }
   });
 
   test('a tour step and a drawing mode survive the round trip', () => {
     const state = { ...START, step: 4, draw: 'webgl2' as const, view: 'plumb' as const };
-    expect(parseChart(chartHref(state).slice(2))).toEqual(state);
+    expect(parseChart(chartHref(state).replace('/chart', ''))).toEqual(state);
   });
 
   test('a hand-edited link degrades key by key to the defaults', () => {
@@ -67,8 +67,8 @@ describe('the chart URL', () => {
     for (const id of STATION_IDS) {
       const state = { ...START, chapter: id };
       const href = chartHref(state);
-      expect(parseChart(href.replace(/^\/\??/, ''))).toEqual(state);
-      expect(opensStory(parseChart(href.replace(/^\/\??/, '')))).toBe(true);
+      expect(parseChart(href.replace(/^\/chart\??/, ''))).toEqual(state);
+      expect(opensStory(parseChart(href.replace(/^\/chart\??/, '')))).toBe(true);
     }
     expect(STATION_IDS).toEqual(['', ...story.map((chapter) => chapter.id), 'to-come']);
   });

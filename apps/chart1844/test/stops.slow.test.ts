@@ -572,7 +572,7 @@ describe('a stop', () => {
       expect(await page.locator('h1').count()).toBe(1);
       await page.getByRole('link', { name: 'The sum at the head of the 1843 chart' }).click();
       await page.waitForSelector('[data-stop]', { state: 'detached' });
-      expect(page.url()).toBe(new URL('/?at=seven-times', server.url).href);
+      expect(page.url()).toBe(new URL('/chart?at=seven-times', server.url).href);
       expect(await page.title()).toStartWith('How long?');
     }));
 

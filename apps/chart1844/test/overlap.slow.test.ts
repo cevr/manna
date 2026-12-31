@@ -91,7 +91,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
   });
 
   test.each(states)('$view view, $name', async (state) => {
-    await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=${state.view}&draw=webgl2`);
     await quiet(page);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await quiet(page);
@@ -100,7 +100,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
 
   test.each(OPENED)('%s open beside the journey and the procession', async (at) => {
     for (const step of [0, 12, journey.stations.length - 1]) {
-      await page.goto(`${server.url.href}?step=${String(step)}&at=${at}&draw=webgl2`);
+      await page.goto(`${server.url.href}chart?step=${String(step)}&at=${at}&draw=webgl2`);
       await page.locator('.reader').waitFor({ state: 'visible', timeout: 3000 });
       await quiet(page);
       expect(await collisions(page)).toEqual([]);
@@ -108,14 +108,14 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
   });
 
   test('the arrival, Across, shows every line and band at once, each shown whole and its own under a tap', async () => {
-    await page.goto(`${server.url.href}?view=scroll&draw=webgl2`);
+    await page.goto(`${server.url.href}chart?view=scroll&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await quiet(page);
     expect(await openingFaults(page, drawnIn('scroll'))).toEqual([]);
   });
 
   test('the events to come: nothing in the sideways scroller is cut for good, and the keyboard scrolls it', async () => {
-    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=2d`);
+    await page.goto(`${server.url.href}chart?step=${String(journey.stations.length - 1)}&draw=2d`);
     const braid = page.locator('.procession .braid');
     await braid.waitFor({ state: 'visible', timeout: 3000 });
     await quiet(page);
@@ -148,7 +148,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
   });
 
   test('the events to come: a box the sideways scroller cuts meets what lies over the part it shows, and nothing past its edge', async () => {
-    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=2d`);
+    await page.goto(`${server.url.href}chart?step=${String(journey.stations.length - 1)}&draw=2d`);
     const braid = page.locator('.procession .braid');
     await braid.waitFor({ state: 'visible', timeout: 3000 });
     if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
@@ -216,7 +216,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
         reducedMotion: 'no-preference',
       });
       journeyPage = await journeyContext.newPage();
-      await journeyPage.goto(`${server.url.href}?view=${view}&draw=webgl2`);
+      await journeyPage.goto(`${server.url.href}chart?view=${view}&draw=webgl2`);
       await journeyPage.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
       await journeyPage.locator('.chart[data-mode="Opening"]').waitFor();
       await quiet(journeyPage);
@@ -267,7 +267,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     ).filter(() => size.width < 760),
   )('$at open in the $view view at $depth depth', async (open) => {
     await page.goto(
-      `${server.url.href}?view=${open.view}&at=${open.at}&depth=${open.depth}&draw=webgl2`,
+      `${server.url.href}chart?view=${open.view}&at=${open.at}&depth=${open.depth}&draw=webgl2`,
     );
     await page.locator('.reader').waitFor({ state: 'visible', timeout: 3000 });
     await quiet(page);

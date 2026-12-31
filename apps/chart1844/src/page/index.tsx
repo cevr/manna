@@ -6,7 +6,7 @@ import { Option } from 'effect';
 
 import { App } from './app.tsx';
 import { layerEmbedded } from './location-embed.ts';
-import './styles.css';
+import './index.css';
 
 /** The page's address: the browser's own, or one kept in memory when the page is embedded in another. */
 const locationOf = (host: HTMLElement) => {

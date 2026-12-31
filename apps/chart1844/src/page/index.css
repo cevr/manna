@@ -1,0 +1,13 @@
+/* The page the chart is shown on by itself. */
+html,
+body {
+  margin: 0;
+  background: #f1e9d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background: #16130f;
+  }
+}

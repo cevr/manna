@@ -6,6 +6,7 @@ import {
   createEffect,
   createMemo,
   createSignal,
+  flush,
   onSettled,
   untrack,
   type Accessor,
@@ -414,7 +415,11 @@ export const Story = (props: {
 
   onSettled(() => {
     let gone = false;
-    const onResize = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    const onResize = () => {
+      for (const el of Option.toArray(root)) setSize({ w: el.clientWidth, h: el.clientHeight });
+    };
+    onResize();
+    flush();
     window.addEventListener('resize', onResize);
     window.addEventListener('keydown', onKey);
     for (const el of Option.toArray(scroller)) {

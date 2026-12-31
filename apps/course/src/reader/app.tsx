@@ -1,8 +1,9 @@
 /* oxlint-disable effect/noTernary, effect/noNullish -- JSX: an attribute takes undefined for none, `Show` narrows by it, and a render branch in an attribute reads plainest as a ternary. */
 import { useAtomValue, useRegistry } from '@manna/atom-solid';
 import * as UrlAtom from '@manna/url-state/atom';
-import { type JSX, Match, Switch } from '@solidjs/web';
-import { Option } from 'effect';
+import { type JSX, Match, Show, Switch } from '@solidjs/web';
+import { Effect, Option } from 'effect';
+import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import {
   createContext,
   createEffect,
@@ -13,19 +14,16 @@ import {
   useContext,
 } from 'solid-js';
 
+import { ChartPage } from '../chart/chart.tsx';
+import { Fetched, fetched } from '../chart/fetched.tsx';
 import { fileName } from '../content/names.ts';
 import type { Front } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
 import { isPlain } from '../parts/link.tsx';
-import { BookPage } from './book.tsx';
-import { ChapterPage } from './chapter.tsx';
 import { seatAgain, seatsOf } from './beside.ts';
 import { FaceChoice } from './face.tsx';
-import { FrontPage } from './front.tsx';
 import { go, Link } from './go.ts';
-import { LessonPage } from './lesson.tsx';
 import { NO_SEATS } from './margin.ts';
-import { NotePage } from './note.tsx';
 import {
   Goal,
   keepStand,
@@ -36,16 +34,59 @@ import {
   standOn,
   stepOf,
 } from './stand.ts';
-import { StudyPage, TURN_PASSAGE } from './study.tsx';
-import { pageOf, partOf, type Route, routeOf, type Section, to, WORKSHOP } from './url.ts';
+import {
+  CHART,
+  movedTo,
+  pageOf,
+  partOf,
+  type Route,
+  routeOf,
+  type Section,
+  to,
+  WORKSHOP,
+} from './url.ts';
+
+/** The front page's view. Each view comes in a file of the build apart (`VIEWS` in `vite.config.ts`), so a page downloads none that it does not draw. */
+const front = fetched(Effect.tryPromise(() => import('./front.tsx')));
+
+/** The views of every page that is read: a lesson, a book, its chapters and their study, a note. */
+const reading = fetched(
+  Effect.all(
+    [
+      Effect.tryPromise(() => import('./lesson.tsx')),
+      Effect.tryPromise(() => import('./book.tsx')),
+      Effect.tryPromise(() => import('./chapter.tsx')),
+      Effect.tryPromise(() => import('./study.tsx')),
+      Effect.tryPromise(() => import('./note.tsx')),
+    ],
+    { concurrency: 'unbounded' },
+  ).pipe(
+    Effect.map(([{ LessonPage }, { BookPage }, { ChapterPage }, study, { NotePage }]) => ({
+      LessonPage,
+      BookPage,
+      ChapterPage,
+      StudyPage: study.StudyPage,
+      TURN_PASSAGE: study.TURN_PASSAGE,
+      NotePage,
+    })),
+  ),
+);
 
 const NAME = 'Prophecy and History';
 
-const NAV: ReadonlyArray<{ readonly text: string; readonly at: Section }> = [
+/** The head's own entries: a section of the front page each, and the chart, which is a page. */
+const NAV: ReadonlyArray<{ readonly text: string; readonly at: Section | 'chart' }> = [
   { text: 'The path', at: 'path' },
+  { text: 'The chart', at: 'chart' },
   { text: 'Books', at: 'books' },
   { text: 'Index', at: 'index' },
 ];
+
+/** Puts an old address of the chart right before anything reads it, and leaves none of it to go Back to. */
+const putRight = () =>
+  Option.map(movedTo(window.location.href), (href) =>
+    window.history.replaceState(window.history.state, '', href),
+  );
 
 const isAt = <K extends Route['_tag']>(
   route: Route,
@@ -91,8 +132,11 @@ const press = (fold: HTMLElement) => {
 
 const turnOf = (thing: HTMLElement | null) => Number(thing?.dataset['turn'] ?? 0);
 
+/** Has a passage of the study stand as `now` says. */
+type Turn = (passage: HTMLElement, now: string) => void;
+
 /** The ways a passage of the study may stand, covered or uncovered at each of its questions, one at a time: each by the passage's place and then its own. */
-const standsOf = (passage: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
+const standsOf = (passage: HTMLElement, n: number, turn: Turn): ReadonlyArray<FoldAt> =>
   Array.from({ length: Number(passage.dataset['asks'] ?? 0) }, (_, asked) => asked).flatMap(
     (asked) =>
       ['c', 'u'].map((how) => {
@@ -101,14 +145,16 @@ const standsOf = (passage: HTMLElement, n: number): ReadonlyArray<FoldAt> =>
           at: `q${String(n)}/${now}`,
           isOpen: passage.dataset['now'] === now,
           turn: turnOf(passage),
-          press: () => void passage.dispatchEvent(new CustomEvent(TURN_PASSAGE, { detail: now })),
+          press: () => turn(passage, now),
         };
       }),
   );
 
-/** Everything `page` folds away, each by its place: see `Stand`. */
-const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
-  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')];
+/** Everything `page` folds away, each by its place: see `Stand`. What the chart opens, its address says. */
+const foldsOf = (page: HTMLElement, turn: Turn): ReadonlyArray<FoldAt> => {
+  const all = [...page.querySelectorAll<HTMLElement>('details, [aria-expanded]')].filter(
+    (fold) => fold.closest('.chart1844') === null,
+  );
   const passages = [...page.querySelectorAll<HTMLElement>('.passage')];
   const inside = (box: Element | null, before: string): ReadonlyArray<FoldAt> =>
     all
@@ -119,7 +165,10 @@ const foldsOf = (page: HTMLElement): ReadonlyArray<FoldAt> => {
         const here = { at, isOpen: isOpen(fold), turn: turnOf(own), press: () => press(fold) };
         return [here, ...(own === null ? [] : inside(own, `${at}/`))];
       });
-  return [...inside(null, ''), ...passages.flatMap(standsOf)].toSorted((a, b) => a.turn - b.turn);
+  return [
+    ...inside(null, ''),
+    ...passages.flatMap((passage, n) => standsOf(passage, n, turn)),
+  ].toSorted((a, b) => a.turn - b.turn);
 };
 
 /**
@@ -162,7 +211,12 @@ const Titled = (props: {
 
 /** The reader's pages under one quiet head, the address choosing between them. */
 export const App = (props: { readonly front: Front }) => {
+  putRight();
   const registry = useRegistry();
+  const turnPassage: Turn = (passage, now) =>
+    void Option.map(AsyncResult.value(registry.get(reading)), ({ TURN_PASSAGE }) =>
+      passage.dispatchEvent(new CustomEvent(TURN_PASSAGE, { detail: now })),
+    );
   let main: HTMLElement | undefined;
   let onScreen = Option.none<string>();
   let landing: Landing = { page: '', goal: Goal.Stay() };
@@ -175,7 +229,9 @@ export const App = (props: { readonly front: Front }) => {
   const leave = (event: Event) => {
     if (main === undefined || !event.isTrusted) return;
     const { key } = registry.get(UrlAtom.entry);
-    Option.map(leftOf(landing, screenOf(foldsOf(main))), (left) => keepStand(key, left));
+    Option.map(leftOf(landing, screenOf(foldsOf(main, turnPassage))), (left) =>
+      keepStand(key, left),
+    );
   };
   const move = (goal: Goal) =>
     Goal.$match(goal, {
@@ -193,7 +249,7 @@ export const App = (props: { readonly front: Front }) => {
   /** Does what the landing asks of what is on the screen, and answers whether it pressed anything. */
   const land = (depth = 0): boolean => {
     if (main === undefined) return false;
-    const folds = foldsOf(main);
+    const folds = foldsOf(main, turnPassage);
     const step = stepOf(landing, screenOf(folds));
     landing = step.next;
     const pressed = step.press.flatMap((at) => folds.filter((each) => each.at === at));
@@ -280,24 +336,37 @@ export const App = (props: { readonly front: Front }) => {
         </Link>
         <nav aria-label="Site">
           <For each={NAV}>
-            {(each) => (
-              <a
-                href={to.front(each.at)}
-                onClick={(event) => {
-                  if (!isPlain(event) || !go(registry, to.front(each.at))) return;
-                  event.preventDefault();
-                  jump(each.at);
-                }}
-              >
-                {each.text}
-              </a>
-            )}
+            {({ text, at: part }) =>
+              part === 'chart' ? (
+                <Link href={to.chart()} current={route()._tag === 'Chart'}>
+                  {text}
+                </Link>
+              ) : (
+                <a
+                  href={to.front(part)}
+                  onClick={(event) => {
+                    if (!isPlain(event) || !go(registry, to.front(part))) return;
+                    event.preventDefault();
+                    jump(part);
+                  }}
+                >
+                  {text}
+                </a>
+              )
+            }
           </For>
         </nav>
-        <FaceChoice />
+        <Show when={at('Chart') === undefined}>
+          <FaceChoice />
+        </Show>
       </header>
       <Shown value={shown}>
-        <main id="main" tabindex="-1" ref={(element) => (main = element)}>
+        <main
+          id="main"
+          class={at('Chart') === undefined ? undefined : 'filled'}
+          tabindex="-1"
+          ref={(element) => (main = element)}
+        >
           <Switch
             fallback={
               <Titled page="" title="No such page">
@@ -311,76 +380,111 @@ export const App = (props: { readonly front: Front }) => {
             }
           >
             <Match when={at('Front')}>
-              <Titled page={to.front()} title="">
-                <FrontPage front={props.front} />
-              </Titled>
+              <Fetched code={front}>
+                {({ FrontPage }) => (
+                  <Titled page={to.front()} title="">
+                    <FrontPage front={props.front} />
+                  </Titled>
+                )}
+              </Fetched>
+            </Match>
+            <Match when={at('Chart')}>
+              <ChartPage>
+                {(chart) => (
+                  <Titled page={CHART} title="The chart">
+                    {chart}
+                  </Titled>
+                )}
+              </ChartPage>
             </Match>
             <Match when={at('Lesson')}>
               {(now) => (
-                <File name={fileName.readLesson(now().lesson)} kind="ReadLesson">
-                  {(lesson) => (
-                    <Titled page={to.lesson(lesson.n)} title={lesson.title}>
-                      <LessonPage lesson={lesson} />
-                    </Titled>
+                <Fetched code={reading}>
+                  {({ LessonPage }) => (
+                    <File name={fileName.readLesson(now().lesson)} kind="ReadLesson">
+                      {(lesson) => (
+                        <Titled page={to.lesson(lesson.n)} title={lesson.title}>
+                          <LessonPage lesson={lesson} />
+                        </Titled>
+                      )}
+                    </File>
                   )}
-                </File>
+                </Fetched>
               )}
             </Match>
             <Match when={at('Book')}>
               {(now) => (
-                <File name={fileName.book(now().book)} kind="Book">
-                  {(book) => (
-                    <Titled page={to.book(book.id)} title={book.title}>
-                      <BookPage book={book} />
-                    </Titled>
+                <Fetched code={reading}>
+                  {({ BookPage }) => (
+                    <File name={fileName.book(now().book)} kind="Book">
+                      {(book) => (
+                        <Titled page={to.book(book.id)} title={book.title}>
+                          <BookPage book={book} />
+                        </Titled>
+                      )}
+                    </File>
                   )}
-                </File>
+                </Fetched>
               )}
             </Match>
             <Match when={at('Chapter')}>
               {(now) => (
-                <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
-                  {(chapter) => (
-                    <Titled page={to.chapter(chapter.book.id, chapter.n)} title={chapter.title}>
-                      <ChapterPage chapter={chapter} />
-                    </Titled>
+                <Fetched code={reading}>
+                  {({ ChapterPage }) => (
+                    <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
+                      {(chapter) => (
+                        <Titled page={to.chapter(chapter.book.id, chapter.n)} title={chapter.title}>
+                          <ChapterPage chapter={chapter} />
+                        </Titled>
+                      )}
+                    </File>
                   )}
-                </File>
+                </Fetched>
               )}
             </Match>
             <Match when={at('Study')}>
               {(now) => (
-                <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
-                  {(chapter) => (
-                    <Titled
-                      page={to.study(chapter.book.id, chapter.n)}
-                      title={`Study: ${chapter.title}`}
-                    >
-                      <StudyPage chapter={chapter} />
-                    </Titled>
+                <Fetched code={reading}>
+                  {({ StudyPage }) => (
+                    <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
+                      {(chapter) => (
+                        <Titled
+                          page={to.study(chapter.book.id, chapter.n)}
+                          title={`Study: ${chapter.title}`}
+                        >
+                          <StudyPage chapter={chapter} />
+                        </Titled>
+                      )}
+                    </File>
                   )}
-                </File>
+                </Fetched>
               )}
             </Match>
             <Match when={at('Note')}>
               {(now) => (
-                <File name={fileName.note(now().note)} kind="Note">
-                  {(note) => (
-                    <Titled page={to.note(note.id)} title={note.title}>
-                      <NotePage note={note} />
-                    </Titled>
+                <Fetched code={reading}>
+                  {({ NotePage }) => (
+                    <File name={fileName.note(now().note)} kind="Note">
+                      {(note) => (
+                        <Titled page={to.note(note.id)} title={note.title}>
+                          <NotePage note={note} />
+                        </Titled>
+                      )}
+                    </File>
                   )}
-                </File>
+                </Fetched>
               )}
             </Match>
           </Switch>
         </main>
       </Shown>
-      <footer class="foot">
-        <p>
-          <a href={WORKSHOP}>Workshop</a>
-        </p>
-      </footer>
+      <Show when={at('Chart') === undefined}>
+        <footer class="foot">
+          <p>
+            <a href={WORKSHOP}>Workshop</a>
+          </p>
+        </footer>
+      </Show>
     </>
   );
 };

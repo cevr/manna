@@ -27,7 +27,7 @@ const ids = ['', ...entries.map((entry) => entry.id)];
  * a broken value reads as its default.
  */
 export const Chart = Place.make({
-  path: '/',
+  path: '/chart',
   query: Field.struct({
     view: Field.key(Codec.literals(VIEWS), { default: 'auto', history: 'push' }),
     at: Field.key(Codec.literals(ids), { default: '', history: 'push' }),
@@ -58,7 +58,7 @@ export const opensStory = (state: Pick<ChartState, 'view' | 'at' | 'step'>): boo
 
 /** The page's state from a query string, with or without its `?`. */
 export const parseChart = (search: string): ChartState =>
-  Option.match(Place.decode(Chart, `/?${search.replace(/^\?/, '')}`), {
+  Option.match(Place.decode(Chart, `/chart?${search.replace(/^\?/, '')}`), {
     onNone: () => START,
     onSome: (value) => value.query,
   });

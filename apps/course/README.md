@@ -7,7 +7,15 @@ holds every view's address, and an effect-machine the life of each file a page f
   the books and the index; a lesson, or its plan where it is not written; the nine old books, each
   with its contents and every chapter of it; the study of a chapter whose questions all have their
   passages in it, which covers a passage and asks (`src/compile/asks.ts`: The Cross and Its Shadow and
-  Daniel); a note. Each page but a study lists everything that links to it.
+  Daniel); a note. Each page but a study and the chart lists everything that links to it.
+- **The chart** (`/chart`, `src/chart/`): the 1844 chart of `@manna/chart1844` in the rest of the
+  screen under the head, its code and records loaded on that page alone. The front page's view and the
+  views of the pages that are read are files of the build apart too (`VIEWS` in `vite.config.ts`), so
+  no page loads a view it does not draw, and what they all run on is one file, `shared`.
+  The build writes which folder each script's packages were read from (`dist/.vite/packages.json`,
+  `packagesHeld` in `vite.config.ts`), and the chart's check allows each shared package one. An old address of the chart,
+  `/` with any of its keys, leads to `/chart` with the same keys (`movedTo` in `src/reader/url.ts`).
+  Each of the two sheets is scoped to its own side of the element `.chart1844`.
 - **The workshop** (`workshop/index.html`, `src/workshop/`), under `/workshop`: where the owner
   follows the work, its ladder, lessons in all their forms, study guides, decisions, research and
   visuals. One link in the reader's foot leads there.
@@ -238,8 +246,8 @@ on the screen is the entry's own. What stands beside the text is seated by one r
 - Seats hold for the width they were taken at. At another width the margin stands as an open would
   set it, around what was opened last of all that is open.
 
-The reader chooses the typeface of the running text in the head of every page: Atkinson Hyperlegible
-Next (the default), Literata or Open Sans. The headings are Literata whatever he chooses. The choice
+The reader chooses the typeface of the running text in the head of every page but the chart, which has its own: Atkinson
+Hyperlegible Next (the default), Literata or Open Sans. The headings are Literata whatever he chooses. The choice
 is kept in `localStorage` (`src/reader/face.ts`), and the page is drawn once its letters are here, so
 no line is set twice. The three are under the SIL Open Font License (`src/reader/fonts/OFL.txt`).
 
