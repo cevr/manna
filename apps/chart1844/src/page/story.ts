@@ -4,7 +4,7 @@ import { drawn } from '../records/drawn.ts';
 import type { DrawnChapter } from '../records/drawn-types.ts';
 import { entryById } from './records.ts';
 import type { Focus } from './stage.ts';
-import { CREATION, END, instant, yearLabel } from './time.ts';
+import { CREATION, END, instant, yearLabel } from '../time.ts';
 
 /** What a station of the story is: the title screen, a chapter, or the events to come past the rule. */
 export type StoryKind = 'title' | 'chapter' | 'to-come';

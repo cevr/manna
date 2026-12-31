@@ -1,7 +1,7 @@
 /// <reference types="@webgpu/types" />
 /* oxlint-disable effect/noTernary, effect/noNullish, effect/noAsyncFunction, effect/noGlobals, effect/noNewPromise -- the draw path's host adapter: it loads the scan and asks the browser for WebGPU, WebGL2 or a 2D canvas (promises, null and undefined), reads the frame clock, and a frame's arithmetic keeps plain ternaries, as the film's draw path does (.oxlintrc.json). */
 
-import scanUrl from '../../sources/charts/1843.jpg?url';
+import { scanUrl } from '../served.ts';
 import { Option } from 'effect';
 
 import {

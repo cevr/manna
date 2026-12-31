@@ -2,7 +2,7 @@ import { Array as Arr, Option } from 'effect';
 
 import type { DrawnStep } from '../records/drawn-types.ts';
 import { entries, entryById, steps as tour } from './records.ts';
-import { CREATION, END, instant, scale, yearLabel } from './time.ts';
+import { CREATION, END, instant, scale, yearLabel } from '../time.ts';
 
 /** The station past the rule, where the axis ends and the events to come stand in their order. */
 export const TO_COME = 'to-come' as const;

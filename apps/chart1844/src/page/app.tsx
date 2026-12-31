@@ -1,6 +1,5 @@
 /* oxlint-disable typescript/triple-slash-reference -- a package's view brings the names its build plugin gives with it: they are ambient, so there is nothing to import. */
 /// <reference path="./vite-env.d.ts" />
-/// <reference path="../records/files.d.ts" />
 import { useAtomSet, useAtomValue, useRegistry } from '@manna/atom-solid';
 import * as UrlAtom from '@manna/url-state/atom';
 import { Toggle } from '@manna/ui/toggle';
@@ -11,7 +10,7 @@ import * as ActorAtom from 'effect-machine/atom';
 import * as Atom from 'effect/reactivity/Atom';
 import { createEffect, createMemo, createSignal, onSettled, untrack } from 'solid-js';
 
-import scanUrl from '../../sources/charts/1843.jpg?url';
+import { scanUrl } from '../served.ts';
 import type { DrawnStep } from '../records/drawn-types.ts';
 import type { Box } from '../schema.ts';
 import { Actor } from './actor.tsx';
@@ -38,7 +37,7 @@ import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from
 import { mountStage, type Focus, type Stage } from './stage.ts';
 import { hasStop, StopOpening } from './stop-opening.tsx';
 import { roam } from './table.ts';
-import { CREATION, END } from './time.ts';
+import { CREATION, END } from '../time.ts';
 import {
   eraAt,
   journey,

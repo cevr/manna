@@ -2,7 +2,7 @@ import { Array as Arr, Option } from 'effect';
 
 import type { ElementGroup } from '../schema.ts';
 import { drawnApart, type Entry, type Hand } from './records.ts';
-import { scale, yearLabel, type Scale } from './time.ts';
+import { scale, yearLabel, type Scale } from '../time.ts';
 
 /** The two views of the chart: the horizontal engraved scroll and the vertical plumb lines. */
 export type View = 'scroll' | 'plumb';

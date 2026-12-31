@@ -46,7 +46,9 @@ describe('what the opening script reaches', () => {
       'records/drawn-types.ts',
       'records/drawn.ts',
       'schema.ts',
+      'served.ts',
       'sources.ts',
+      'time.ts',
     ]);
     expect(reached.size).toBeGreaterThan(30);
   });

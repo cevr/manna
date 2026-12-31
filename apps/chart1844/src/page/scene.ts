@@ -1,7 +1,7 @@
 import { Option } from 'effect';
 
 import type { Hand } from './records.ts';
-import { BREAK, END, instant, ticks, TURN, yearLabel, type Tick } from './time.ts';
+import { BREAK, END, instant, ticks, TURN, yearLabel, type Tick } from '../time.ts';
 import type { Layout, View } from './layout.ts';
 
 /** How a stroke is inked: solid, hatched (a band's fill), dashed (a later hand), dotted, or joined (solid with square ends, one piece of a bent line, so its pieces meet without overlapping). */

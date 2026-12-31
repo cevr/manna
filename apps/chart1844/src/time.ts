@@ -1,6 +1,6 @@
 import { Option } from 'effect';
 
-import type { Moment } from '../schema.ts';
+import type { Moment } from './schema.ts';
 
 /** A point as a record gives it: a year of an era, and its season or day if given. */
 export type When = Pick<Moment, 'year' | 'era'> & Partial<Pick<Moment, 'season' | 'date'>>;

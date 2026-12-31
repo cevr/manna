@@ -7,7 +7,7 @@ import { proofs as proofsOf } from '../records/bodies.ts';
 import type { Proof } from '../records/body.ts';
 import { drawn } from '../records/drawn.ts';
 import type { StoryChapter } from '../schema.ts';
-import { instant } from './time.ts';
+import { instant } from '../time.ts';
 import {
   chapterModel,
   dragOf,

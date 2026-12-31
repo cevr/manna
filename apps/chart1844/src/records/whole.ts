@@ -15,7 +15,7 @@ import type {
   Scripture,
   Witness,
 } from '../schema.ts';
-import { END, instant, yearLabel } from '../page/time.ts';
+import { END, instant, yearLabel } from '../time.ts';
 import type { Reckoning } from './body.ts';
 import { shortName, type Hand } from './drawn-types.ts';
 

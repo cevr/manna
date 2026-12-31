@@ -21,7 +21,7 @@
     "test:history": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/history",
     "test:line": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/line",
     "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/page/sheet.test.ts --path-ignore-patterns=src/page/url.test.ts ./src/page",
-    "test:records": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/records",
+    "test:records": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/records ./src/time.test.ts",
     "test:sheet": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/sheet.test.ts",
     "test:stops": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/stops ./src/stops",
     "test:url": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/url.test.ts",
