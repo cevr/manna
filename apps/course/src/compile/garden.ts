@@ -43,6 +43,7 @@ import { joined, set, targetsOf, withoutMarks, wordsOf } from './links.ts';
 import { readNotes } from './notes.ts';
 import type { Content } from './site.ts';
 import { decodeJson, type Line, linesOf, refuse, sectionsOf } from './source.ts';
+import { addressesOf } from './written.ts';
 import { readYears } from './years.ts';
 
 const GARDEN = 'garden/';
@@ -384,8 +385,7 @@ export const compileGarden = Effect.fn('garden.compile')(function* (
           const own = `lessons/${number}/${block.address}`;
           if (!content.has(own))
             return refuse({ file: chapter, line: 1 }, `there is no picture "${block.address}"`);
-          const stem = `read-${number}-${block.address.slice(0, block.address.lastIndexOf('.'))}`;
-          return Effect.succeed<Block>({ ...block, address: served(stem, own) });
+          return Effect.succeed<Block>({ ...block, ...addressesOf(content, own, served) });
         },
       ).pipe(Effect.map((all) => all.map(citing)));
       return {

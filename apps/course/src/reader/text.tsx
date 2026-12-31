@@ -277,7 +277,12 @@ export const Piece = (props: {
         <Match when={as('Picture')}>
           {(block) => (
             <figure>
-              <img src={block().address} alt="" />
+              <picture>
+                <Show when={block().narrow}>
+                  {(narrow) => <source media="(max-width: 30rem)" srcset={narrow()} />}
+                </Show>
+                <img src={block().address} alt="" />
+              </picture>
               <figcaption>{block().caption}</figcaption>
             </figure>
           )}

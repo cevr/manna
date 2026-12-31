@@ -27,6 +27,21 @@ const PICTURE = /\.(?:svg|png)$/;
 /** A verse slide with its painting, which is a PNG; the diagrams are SVGs. */
 const PAINTED = /\/slide-[\w-]+\.png$/;
 
+/** The name of a drawing's tall form, which stands beside it and which no form names: `image-road-narrow.svg`. */
+const narrowOf = (name: string) => name.replace(/(?=\.\w+$)/, '-narrow');
+
+/** Where a drawing in a chapter is served, and its tall form where it has one. `serve` answers a file's address under a stem. */
+export const addressesOf = (
+  content: Content,
+  file: string,
+  serve: (stem: string, file: string) => string,
+) => {
+  const addressOf = (each: string) =>
+    serve(each.replace(/^lessons\/(\d+)\/(.+)\.\w+$/, 'read-$1-$2'), each);
+  const tall = narrowOf(file);
+  return { address: addressOf(file), ...(content.has(tall) && { narrow: addressOf(tall) }) };
+};
+
 /** A picture set in the text, or a slide's picture given by its file's name. */
 const NAMED = /!\[([^\]]*)\]\(([^)]+)\)|`([\w-]+\.(?:svg|png))`/g;
 
@@ -119,10 +134,12 @@ const lessonOf = Effect.fn('course.writtenLesson')(function* (
       const served = `${fileName.written(lesson.n)}-${stem}-${content.get(file) ?? ''}.${kind}`;
       return { file, name, served };
     });
-  const unnamed = pictures.find(
-    ({ name }) => !files.some((file) => content.get(file)?.includes(name)),
+  const named = pictures.filter(({ name }) =>
+    files.some((file) => content.get(file)?.includes(name)),
   );
-  const served = new Map(pictures.map((each) => [each.name, each.served]));
+  const tall = new Set(named.map(({ name }) => narrowOf(name)));
+  const unnamed = pictures.find((each) => !named.includes(each) && !tall.has(each.name));
+  const served = new Map(named.map((each) => [each.name, each.served]));
   const form = (which: keyof typeof FORMS) =>
     formOf(content, folder, lesson.n, FORMS[which], served);
   const written = {
@@ -140,7 +157,7 @@ const lessonOf = Effect.fn('course.writtenLesson')(function* (
       { file: unnamed.file, line: 1 },
       'no file of the lesson names this picture',
     );
-  return { written, pictures };
+  return { written, pictures: named };
 });
 
 /** The lessons that are written, each held to the files, the number and the pictures it must have. */

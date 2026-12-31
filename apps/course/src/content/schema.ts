@@ -359,7 +359,12 @@ export const Block = Schema.Union([
     rows: Schema.Array(Schema.Struct({ name: Schema.String, runs: Schema.Array(Run) })),
   }),
   Schema.TaggedStruct('SayBack', { runs: Schema.Array(Run) }),
-  Schema.TaggedStruct('Picture', { address: Schema.String, caption: Schema.String }),
+  Schema.TaggedStruct('Picture', {
+    address: Schema.String,
+    /** The same drawing made tall, for a screen too narrow to read the wide one on. */
+    narrow: Schema.optionalKey(Schema.String),
+    caption: Schema.String,
+  }),
   Schema.TaggedStruct('GreatImage', { caption: Schema.String, labels: Schema.Array(Label) }),
   Schema.TaggedStruct('Types', {
     head: Schema.Struct({ type: Schema.String, antitype: Schema.String }),
