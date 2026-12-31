@@ -207,6 +207,20 @@ describe.each([390, 1280])('the built workshop at %d px', (width) => {
     },
   );
 
+  test.each(written)(
+    'draws lesson $n there in the form its screen is given: tall on a phone, wide on a laptop',
+    async ({ n }) => {
+      await visit(width, `/workshop/lessons/${String(n)}`, async (page) => {
+        const drawings = page.locator('.written-lesson picture img');
+        await drawings.first().waitFor();
+        const tall = await drawings.evaluateAll((all) =>
+          all.map((img) => img instanceof HTMLImageElement && img.currentSrc.includes('-narrow-')),
+        );
+        expect(tall).toEqual(tall.map(() => width === 390));
+      });
+    },
+  );
+
   test('reads every research file without scrolling sideways', async () => {
     const files = Array.from({ length: 15 }, (_, at) => String(at + 1).padStart(2, '0'));
     expect(

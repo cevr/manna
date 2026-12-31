@@ -3,6 +3,7 @@ import { Effect } from 'effect';
 
 import { fileName, lookBackFile } from '../content/names.ts';
 import type { WrittenFile } from '../content/schema.ts';
+import { NARROW_SCREEN } from '../content/screen.ts';
 import type { Course } from './course.ts';
 import { html, plain } from './markdown.ts';
 import { explainedOnce } from './once.ts';
@@ -50,6 +51,18 @@ const SLIDES = /\bslides\b|\bslide[ -]\d|\bdeck\.md\b|\bslide deck\b/i;
 
 /** The address each picture of a lesson is served at, by its file's name: the mark of its bytes is in it. */
 type Served = ReadonlyMap<string, string>;
+
+/** A form's HTML with the tall form of each drawing that has one given to a narrow screen, as the reader's page gives it. */
+const withTall = (written: string, served: Served) => {
+  const tall = new Map(
+    [...served].map(([name, address]) => [address, served.get(narrowOf(name)) ?? ''] as const),
+  );
+  return written.replace(/<img src="\/course\/([^"]+)"[^>]*>/g, (image, address: string) => {
+    const narrow = tall.get(address) ?? '';
+    if (narrow === '') return image;
+    return `<picture><source media="${NARROW_SCREEN}" srcset="/course/${narrow}">${image}</picture>`;
+  });
+};
 
 const pictured = Effect.fn('course.pictured')(function* (
   line: Line,
@@ -107,7 +120,7 @@ const formOf = Effect.fn('course.form')(function* (
     under = plain(heading?.[1] ?? under);
     return pictured(line, under, served);
   });
-  return { title: plain(title.text.slice(2)), html: html(words.join('\n')) };
+  return { title: plain(title.text.slice(2)), html: withTall(html(words.join('\n')), served) };
 });
 
 const lessonOf = Effect.fn('course.writtenLesson')(function* (
@@ -138,8 +151,9 @@ const lessonOf = Effect.fn('course.writtenLesson')(function* (
     files.some((file) => content.get(file)?.includes(name)),
   );
   const tall = new Set(named.map(({ name }) => narrowOf(name)));
-  const unnamed = pictures.find((each) => !named.includes(each) && !tall.has(each.name));
-  const served = new Map(named.map((each) => [each.name, each.served]));
+  const shown = pictures.filter((each) => named.includes(each) || tall.has(each.name));
+  const unnamed = pictures.find((each) => !shown.includes(each));
+  const served = new Map(shown.map((each) => [each.name, each.served]));
   const form = (which: keyof typeof FORMS) =>
     formOf(content, folder, lesson.n, FORMS[which], served);
   const written = {
@@ -157,7 +171,7 @@ const lessonOf = Effect.fn('course.writtenLesson')(function* (
       { file: unnamed.file, line: 1 },
       'no file of the lesson names this picture',
     );
-  return { written, pictures: named };
+  return { written, pictures: shown };
 });
 
 /** The lessons that are written, each held to the files, the number and the pictures it must have. */

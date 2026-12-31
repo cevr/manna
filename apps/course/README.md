@@ -29,9 +29,13 @@ bunx vite preview --host 0.0.0.0 --port 8268 --strictPort   # serves dist/ to th
 bun run test:slow  # typecheck, every unit test, the build, and the browser check at 390 and 1280 px
 ```
 
-The unit tests are cut into `test:law`, `test:guides`, `test:site`, `test:page`,
-`test:garden`, `test:notes`, `test:copy`, `test:books` and `test:reader`. The browser check keeps a
-picture of each reader's page, light and dark, in `node_modules/.cache/reader-shots/`.
+The unit tests are cut into `test:law`, `test:scripts`, `test:guides`, `test:study`, `test:site`,
+`test:written`, `test:page`, `test:garden`, `test:change`, `test:plan`, `test:notes`, `test:copy`,
+`test:books` and `test:reader`. A law read off the compiled site is held on every written lesson, over
+the one compile its file makes. A refusal is the compiler's and of no one lesson: it is proven on one,
+with the others left out (`contentWith` in `fixtures.ts`), so a new lesson adds no compile. The
+browser check keeps a picture of each reader's page, light and dark, in
+`node_modules/.cache/reader-shots/`.
 
 ## The content
 
@@ -86,6 +90,7 @@ written chapter, and `test/rendered.slow.test.ts` the share of its page that is 
   tell the lesson. Nothing else in a section is bold. The line "After this lesson you can tell..."
   is the chapter's summary; it has no other, and no map.
 - The last section, "What it means for us", ends with one sentence of appeal and its verse, quoted.
+  The appeal asks something of the learner today, and says "today".
 - Where a point has supporting verses, the guide gives them as a chain:
   `- Chain: Gen 3:6 (Adam gave way) → Dan 1:8 (Daniel would not eat)`.
 - A quoted verse has its reference under it and its hard words in the margin. The chapter names a
@@ -94,7 +99,7 @@ written chapter, and `test/rendered.slow.test.ts` the share of its page that is 
   height from the lesson's top to "Say it back", each with its caption, at 390 and at 1280 px.
 - A drawing over 480 units wide has a tall form beside it, named for it: `image-road-narrow.svg` for
   `image-road.svg`. The chapter names the wide one alone; the site gives a screen of 30rem or less the
-  tall one. No words in a drawing are smaller, where it is shown, than a caption (15 px), so a wide
+  tall one, in the workshop too (`src/content/screen.ts`). No words in a drawing are smaller, where it is shown, than a caption (15 px), so a wide
   one of 640 units has none under 22 and a tall one of 350 none under 17.
 - The edges of a kingdom on a map are ours and not exact, and the lesson says so. Coasts and rivers
   are Natural Earth's, which is in the public domain.

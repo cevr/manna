@@ -9,6 +9,7 @@ import { Link } from './go.ts';
 import { placeMargin, topOf } from './beside.ts';
 import { moveToShow } from './margin.ts';
 import { Answer, Letter, OpensOf, Roomed, Row, Runs, Showing, type ShowOpened } from './row.tsx';
+import { NARROW_SCREEN } from '../content/screen.ts';
 import { hrefOf } from './url.ts';
 import { Option } from 'effect';
 
@@ -279,7 +280,7 @@ export const Piece = (props: {
             <figure>
               <picture>
                 <Show when={block().narrow}>
-                  {(narrow) => <source media="(max-width: 30rem)" srcset={narrow()} />}
+                  {(narrow) => <source media={NARROW_SCREEN} srcset={narrow()} />}
                 </Show>
                 <img src={block().address} alt="" />
               </picture>
