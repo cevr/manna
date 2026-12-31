@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 684" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A line drawn to scale: 161 B.C., 63 B.C., 31 B.C., and the rule of Augustus</title>
+<rect x="0" y="0" width="350" height="684" fill="#f7f2e7" />
+<text x="175" y="36" font-size="22" fill="#2b2a26" text-anchor="middle" font-weight="700">How Rome came</text>
+<text x="175" y="61" font-size="22" fill="#2b2a26" text-anchor="middle" font-weight="700">to rule Judea</text>
+<rect x="61" y="511" width="26" height="136" fill="#737a80" />
+<path d="M74 108 V647" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 108 H94" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 412 H94" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 511 H94" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="112" y="116" font-size="21" fill="#2b2a26" font-weight="700">161 B.C.</text>
+<text x="112" y="142" font-size="18" fill="#2b2a26">League with the Jews</text>
+<text x="112" y="408" font-size="21" fill="#2b2a26" font-weight="700">63 B.C.</text>
+<text x="112" y="432" font-size="18" fill="#2b2a26">Pompey takes Jerusalem</text>
+<text x="112" y="515" font-size="21" fill="#2b2a26" font-weight="700">31 B.C.</text>
+<text x="112" y="539" font-size="18" fill="#2b2a26">Battle of Actium</text>
+<text x="112" y="266" font-size="18" fill="#5b574c">98 years between</text>
+<text x="112" y="599" font-size="18" fill="#2b2a26" font-weight="700">Augustus rules</text>
+<text x="112" y="623" font-size="18" fill="#2b2a26">★ In these years</text>
+<text x="112" y="645" font-size="18" fill="#2b2a26">Jesus is born</text>
+<path transform="translate(74 595)" d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4Z" fill="#ffd75e" stroke="#2b2a26"/></svg>

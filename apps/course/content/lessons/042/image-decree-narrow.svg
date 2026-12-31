@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 542" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The order of Augustus and the promise of God both lead to Bethlehem</title>
+<rect x="0" y="0" width="350" height="542" fill="#f7f2e7" />
+<rect x="16" y="16" width="318" height="120" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="175" y="48" font-size="19" fill="#2b2a26" text-anchor="middle">Augustus wants a list</text>
+<text x="175" y="73" font-size="19" fill="#2b2a26" text-anchor="middle">of all his people.</text>
+<text x="175" y="118" font-size="17" fill="#5b574c" text-anchor="middle">Luke 2:1</text>
+<rect x="16" y="152" width="318" height="120" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="175" y="184" font-size="19" fill="#2b2a26" text-anchor="middle">God has promised a Ruler</text>
+<text x="175" y="209" font-size="19" fill="#2b2a26" text-anchor="middle">from Bethlehem.</text>
+<text x="175" y="254" font-size="17" fill="#5b574c" text-anchor="middle">Micah 5:2</text>
+<path d="M175 276 L175.0 308.0" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path transform="translate(175 318) rotate(90) scale(1)" d="M0 0 L-15 -8 L-15 8 Z" fill="#2b2a26"/>
+<g transform="translate(175 408) scale(1.05)"><path d="M-120 30 Q0 -24 120 30 Z" fill="#cdb98c" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-62" y="-14" width="34" height="30" fill="#e9d9b2" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="-50" y="1" width="10" height="15" fill="#5a4630" />
+<rect x="-22" y="-30" width="40" height="40" fill="#e9d9b2" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="-7" y="-5" width="10" height="15" fill="#5a4630" />
+<rect x="24" y="-12" width="36" height="28" fill="#e9d9b2" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="37" y="1" width="10" height="15" fill="#5a4630" />
+<path transform="translate(0 -66)" d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5Z" fill="#ffd75e" stroke="#2b2a26" stroke-width="1.5"/></g><text x="175" y="472" font-size="20" fill="#2b2a26" text-anchor="middle" font-weight="700">Jesus is born</text>
+<text x="175" y="496" font-size="20" fill="#2b2a26" text-anchor="middle" font-weight="700">in Bethlehem</text>
+<text x="175" y="524" font-size="17" fill="#5b574c" text-anchor="middle">Luke 2:4-7</text>
+</svg>

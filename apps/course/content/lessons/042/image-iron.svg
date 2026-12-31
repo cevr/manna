@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 474" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">An iron hammer, Rome, over three broken blocks: gold, silver and brass</title>
+<rect x="0" y="0" width="640" height="474" fill="#f7f2e7" />
+<text x="320" y="44" font-size="28" fill="#2b2a26" text-anchor="middle" font-weight="700">“iron breaketh in pieces”</text>
+<text x="320" y="76" font-size="22" fill="#5b574c" text-anchor="middle">Daniel 2:40</text>
+<g transform="translate(420 250) scale(0.95) rotate(217)"><rect x="-9" y="0" width="18" height="190" fill="#8a6238" stroke="#2b2a26" stroke-width="2.5" rx="5"/>
+<rect x="-70" y="-44" width="140" height="64" fill="#737a80" stroke="#2b2a26" stroke-width="3" rx="6"/>
+<path d="M-58 -30 H40" fill="none" stroke="#aeb5ba" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g><text x="112" y="150" font-size="30" fill="#2b2a26" font-weight="700">Iron</text>
+<text x="112" y="182" font-size="26" fill="#2b2a26">Rome</text>
+<path d="M196 160 L338 216" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path transform="translate(349 220) rotate(21) scale(1)" d="M0 0 L-15 -8 L-15 8 Z" fill="#2b2a26"/>
+<path d="M36 312 h60 l-7.5 25.9 l15 18.5 l-9 29.6 h-58.5 Z" fill="#d8a93a" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(9 3.7) rotate(5 141 386)"><path d="M105 312 h72 v74 h-75 l9 -29.6 l-15 -18.5 Z" fill="#d8a93a" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g><text x="116" y="424" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">Gold</text>
+<text x="116" y="454" font-size="22" fill="#2b2a26" text-anchor="middle">Babylon</text>
+<path d="M236 312 h60 l-7.5 25.9 l15 18.5 l-9 29.6 h-58.5 Z" fill="#c9ced1" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(9 3.7) rotate(5 341 386)"><path d="M305 312 h72 v74 h-75 l9 -29.6 l-15 -18.5 Z" fill="#c9ced1" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g><text x="316" y="424" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">Silver</text>
+<text x="316" y="454" font-size="22" fill="#2b2a26" text-anchor="middle">Medo-Persia</text>
+<path d="M436 312 h60 l-7.5 25.9 l15 18.5 l-9 29.6 h-58.5 Z" fill="#b9772f" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(9 3.7) rotate(5 541 386)"><path d="M505 312 h72 v74 h-75 l9 -29.6 l-15 -18.5 Z" fill="#b9772f" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+</g><text x="516" y="424" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">Brass</text>
+<text x="516" y="454" font-size="22" fill="#2b2a26" text-anchor="middle">Greece</text>
+</svg>

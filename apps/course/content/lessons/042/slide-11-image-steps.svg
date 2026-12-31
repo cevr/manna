@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Four steps: the league, Pompey, Actium, and the birth of Jesus</title>
+<rect x="0" y="0" width="1920" height="1080" fill="#000000" />
+<path d="M420 190 V890" fill="none" stroke="#737a80" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="420" cy="190" r="24" fill="#c9ced1" />
+<text x="500" y="210" font-size="60" fill="#ffffff" font-weight="700">161 B.C.</text>
+<text x="860" y="208" font-size="50" fill="#ffffff">League with the Jews</text>
+<circle cx="420" cy="423" r="24" fill="#c9ced1" />
+<text x="500" y="443" font-size="60" fill="#ffffff" font-weight="700">63 B.C.</text>
+<text x="860" y="441" font-size="50" fill="#ffffff">Pompey takes Jerusalem</text>
+<circle cx="420" cy="656" r="24" fill="#c9ced1" />
+<text x="500" y="676" font-size="60" fill="#ffffff" font-weight="700">31 B.C.</text>
+<text x="860" y="674" font-size="50" fill="#ffffff">Battle of Actium</text>
+<circle cx="420" cy="889" r="24" fill="#ffd75e" />
+<text x="500" y="909" font-size="60" fill="#ffffff" font-weight="700">Luke 2:1</text>
+<text x="860" y="907" font-size="50" fill="#ffffff">Augustus rules, and Jesus is born</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 468" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Three steps: Rome was a friend, then a ruler, then the only king</title>
+<rect x="0" y="0" width="350" height="468" fill="#f7f2e7" />
+<text x="175" y="34" font-size="20" fill="#2b2a26" text-anchor="middle" font-weight="700">What Rome became</text>
+<text x="175" y="58" font-size="20" fill="#2b2a26" text-anchor="middle" font-weight="700">to the leaders of Judea</text>
+<rect x="16" y="82" width="170" height="82" fill="#dfe3e5" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="28" y="114" font-size="21" fill="#2b2a26" font-weight="700">Friend</text>
+<text x="28" y="142" font-size="17" fill="#2b2a26">161 B.C.: a league</text>
+<rect x="16" y="174" width="244" height="82" fill="#b4bbc0" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="28" y="206" font-size="21" fill="#2b2a26" font-weight="700">Ruler</text>
+<text x="28" y="234" font-size="17" fill="#2b2a26">63 B.C.: tribute</text>
+<rect x="16" y="266" width="318" height="82" fill="#737a80" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="28" y="298" font-size="21" fill="#ffffff" font-weight="700">Only king</text>
+<text x="28" y="326" font-size="17" fill="#ffffff">At the trial of Jesus</text>
+<text x="175" y="394" font-size="20" fill="#2b2a26" text-anchor="middle">“We have no king but</text>
+<text x="175" y="419" font-size="20" fill="#2b2a26" text-anchor="middle">Caesar.”</text>
+<text x="175" y="450" font-size="17" fill="#5b574c" text-anchor="middle">John 19:15</text>
+</svg>
