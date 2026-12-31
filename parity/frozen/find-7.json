@@ -1,11 +1,11 @@
 {
   "header": {
-    "reference": "6b7db6e36358c3e246f0e2068c56332fae1d9f8b",
+    "reference": "b790684c01f223cd3e5fb3cb338124772a894db8",
     "stores": {
       "bible.db": "7732bc8404641d6d170f56be166c1a4c8f4412729389df7efbbf96c1685c8726",
       "egw-paragraphs.db": "90c9563a89e58bd4ed63a801f67fa76108c5e065c8da22239bca8183d5abbb96",
       "find-verses.db": "d2fcafcee1cc04d730a60e6f723d6fd80ca770feebf0eb86cf8d972380b73642",
-      "find-pioneer.db": "5a4f90d5a3834e12d2c1694e05e40823f27f14c2aeae90a524241dc8b37cbbf8"
+      "find-pioneer.db": "6aaa027188affab829c40da2220a4f32e544cca12f949ad566e3bb16cdc86534"
     }
   },
   "cases": {
