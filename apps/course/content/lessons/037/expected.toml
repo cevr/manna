@@ -1,0 +1,22 @@
+chapter = "Daniel told the king that the tree was the king himself."
+key = "Smith does not guess it."
+outline = "Those That Walk in Pride"
+source = "Haskell, SDP 58.3"
+slides = "Slides 37. The Proud King and the Tree"
+pictures = 17
+wide = 9
+marks = [2, 4, 1, 4, 4, 4, 3, 2]
+lookBack = 3
+notes = ["babylon", "daniel", "nebuchadnezzar"]
+
+[[deeper]]
+chapter = "sdp-4"
+at = "sdp-58-3"
+
+[[deeper]]
+chapter = "dar-4"
+at = "dar-88-2"
+
+[[deeper]]
+chapter = "pk-42"
+at = "pk-521-2"
