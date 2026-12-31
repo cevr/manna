@@ -1,6 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 
-import { type Frame, midFade, readFilm, type Rgb, seenOf, shareOf, solidOf, spanOf } from './film';
+import {
+  AT_ONCE,
+  type Frame,
+  type Ink,
+  midFade,
+  mostApart,
+  readFilm,
+  type Rgb,
+  seenOf,
+  shareOf,
+  spanOf,
+} from './film';
+import { REDUCED_FADE, ROW_FADE } from './motion';
 
 const GROUND: Rgb = [241, 240, 230];
 const TEXT: Rgb = [30, 30, 30];
@@ -67,28 +79,51 @@ describe("the dials' panel read from its film", () => {
     };
     expect(readFilm([both], shut, shown, 5)[0]?.share).toBe(1);
   });
-  test('two names on one fading panel are equally solid in every frame, one over the page’s dark words and one over bare ground', () => {
-    const NAME: Rgb = [90, 103, 97];
-    const film = (solid: number): Frame => ({
-      ...shut,
-      at: (x, y) => mix(shut.at(x, y), NAME, solid),
-    });
-    const overWords = [12, 20, 38].map((x) => [x, 5] as const);
-    const overGround = [50, 60, 70].map((x) => [x, 5] as const);
-    for (const solid of [0, 0.11, 0.25, 0.5, 0.75, 0.86, 1])
-      for (const pixels of [overWords, overGround])
-        expect(solidOf(film(solid), shut, film(1), pixels)).toBeCloseTo(solid, 1);
-  });
-  test('a name late on a solid panel reads unseen there', () => {
-    const name = [50, 60, 70].map((x) => [x, 5] as const);
-    const late: Frame = { ...shut, at: () => GROUND };
-    const named: Frame = { ...shut, at: () => TEXT };
-    expect(solidOf(late, shut, named, name)).toBe(0);
-  });
   test('a close that fades counts its frames mid-fade; one that shrinks solid counts none', () => {
     const fading = [0.85, 0.7, 0.5, 0.35, 0.2].map((s, k) => frame(20 + 2 * k, 80 - 2 * k, s));
     const solid = [0, 1, 2, 3, 4].map((k) => frame(20 + 6 * k, 80 - 6 * k, 1));
     expect(midFade(readFilm(fading, shut, shown, 5))).toBe(5);
     expect(midFade(readFilm([...solid, shut], shut, shown, 5))).toBe(0);
+  });
+});
+
+describe("the dials' rows read from a film of the panel fading in", () => {
+  const PAPER: Rgb = [250, 249, 243];
+  const NAME: Rgb = [90, 103, 97];
+  const KEY: Ink = [20, 38, 50, 55, 60, 65, 70, 75].map((x) => [x, 7] as const);
+  const CAPO: Ink = [50, 60, 70, 80].map((x) => [x, 2] as const);
+  const isIn = (ink: Ink, x: number, y: number) => ink.some(([a, b]) => a === x && b === y);
+  const even = (ms: number, over: number) => Math.min(1, Math.max(0, ms / over));
+
+  /** An open at 60 frames a second: the panel's even fade, KEY's row (over the page's words) there from its start, CAPO's (over bare ground) `late` ms behind, fading in on an ease-out. */
+  const opened = (late: number) =>
+    Array.from({ length: 24 }, (_, k): Frame => {
+      const ms = (k * 1000) / 60;
+      const panel = even(ms, REDUCED_FADE);
+      const row = (wait: number) => {
+        if (late === 0) return 1;
+        return 1 - (1 - even(ms - wait, ROW_FADE)) ** 4;
+      };
+      const [key, capo] = [row(0), row(late)];
+      return {
+        width: 100,
+        height: 10,
+        at: (x, y) => {
+          const name = (isIn(KEY, x, y) && key) || (isIn(CAPO, x, y) && capo) || 0;
+          return mix(shut.at(x, y), mix(PAPER, NAME, name), panel);
+        },
+      };
+    });
+
+  test('rows that fade with the panel come at once, one over the page’s dark words and one over bare ground', () => {
+    expect(mostApart(opened(0), KEY, CAPO)).toBeLessThan(AT_ONCE / 2);
+  });
+  test.each([17, 34, 40])('rows %i ms apart do not come at once', (late) => {
+    expect(mostApart(opened(late), KEY, CAPO)).toBeGreaterThan(AT_ONCE);
+  });
+  test('a name that is never drawn does not come at once with the other, nor do names on no film', () => {
+    expect(mostApart(opened(0), KEY, [])).toBe(Infinity);
+    expect(mostApart([shut, shut], KEY, CAPO)).toBe(Infinity);
+    expect(mostApart([], KEY, CAPO)).toBe(Infinity);
   });
 });
