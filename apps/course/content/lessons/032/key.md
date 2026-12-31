@@ -82,7 +82,7 @@ We give the learner no dates in this lesson. If someone asks how Daniel had alre
 
 ### Questions likely to come
 
-- **"Did he really forget, or was he testing them?"** We follow the King James words, "The thing is gone from me" (Daniel 2:5), as Ellen White, Smith and Haskell do. Some newer Bibles translate them as "my word is firm", meaning the order. Either way the wise men had to tell him the dream, and could not.
+- **"Did he really forget, or was he testing them?"** We follow the King James words, "The thing is gone from me" (Daniel 2:5), as Ellen White, Smith and Haskell do. Some newer Bibles have the king say that his order is firm. Either way the wise men had to tell him the dream, and could not.
 - **"Could the sorcerers really speak with the dead?"** No. They "pretended to hold communication with the dead" (DAR 33.1), and God had forbidden His people to go to such men (Deuteronomy 18:10-12). What happens when a person dies is lesson 180.
 - **"Is it wrong to study the stars?"** No. The astrologers claimed to read the future in them, and that was the wrong. Haskell says that the schools of Babylon taught astronomy (SDP 29.1).
 - **"Will God tell me secrets in the night?"** He may lead us in many ways, but the promise for everyone is James 1:5. He gives wisdom to those who ask.
