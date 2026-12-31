@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect } from 'effect';
 
-import { quotedVersesIn } from './quoted.js';
+import { quotedVersesIn, standingLineIn } from './quoted.js';
 
 const MATTHEW = 40024033;
 const MARK = 41013029;
@@ -62,6 +62,24 @@ describe('quotedVersesIn', () => {
         expect(keysIn('“Ye are the light ... of the world.”')).toEqual([]);
         expect(keysIn('It is “even at the doors, even at the doors.”')).toEqual([]);
         expect(keysIn('He said that “it is near, even at the doors.”')).toEqual([MATTHEW]);
+      }),
+  );
+
+  it.effect(
+    'tells a paper’s motto, printed issue after issue, from a verse quoted now and then',
+    () =>
+      Effect.sync(() => {
+        const motto = '“Sanctify them through thy truth; thy word is truth.”';
+        const issues = Array.from(
+          { length: 5 },
+          (_, at) => `${motto} BATTLE CREEK, MAY ${at}, 1855`,
+        );
+        const heading = '“Here is the patience of the saints.”';
+        const isStanding = standingLineIn([...issues, heading, heading]);
+        expect(issues.map(isStanding)).toEqual(issues.map(() => true));
+        expect(isStanding(heading)).toBe(false);
+        expect(isStanding(`${motto} ${'So he prayed for us all. '.repeat(6)}`)).toBe(false);
+        expect(isStanding(`${motto} And again, ${heading}`)).toBe(false);
       }),
   );
 

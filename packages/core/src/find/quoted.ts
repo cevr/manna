@@ -1,3 +1,5 @@
+import { Option } from 'effect';
+
 /** A verse as the reader of quotations holds it: its `verseKey` and its King James words. */
 export interface ScriptureVerse {
   readonly key: number;
@@ -241,7 +243,38 @@ export const quotedVersesIn = (
   };
 };
 
-/** What `quotedVersesIn` reads by, for the index's stamp. */
+/** The fewest short paragraphs of a book that hold one quotation for it to be a standing line. */
+const LEAST_STANDING = 5;
+
+/** The words at which a paragraph is too long for a standing line: a motto with its paper's date has
+ *  36, an article's opening text more. */
+const LONG_FOR_LINE = 40;
+
+/** The words of the one quotation a short paragraph holds. */
+const loneQuotation = (text: string): Option.Option<string> => {
+  const quotations = quotationsIn(text)
+    .map((quotation) => tokensOf(quotation.text))
+    .filter((words) => words.length > 0);
+  const [quotation = []] = quotations;
+  return Option.liftPredicate(
+    quotation.map(({ word }) => word).join(' '),
+    () => quotations.length === 1 && tokensOf(text).length < LONG_FOR_LINE,
+  );
+};
+
+/** Whether a paragraph of a book is one of its standing lines, by the book's paragraphs: a motto
+ *  that a paper prints in issue after issue, alone or with the date. It says nothing of the verse. */
+export const standingLineIn = (texts: Iterable<string>): ((text: string) => boolean) => {
+  const times = new Map<string, number>();
+  for (const text of texts) {
+    for (const words of Option.toArray(loneQuotation(text)))
+      times.set(words, (times.get(words) ?? 0) + 1);
+  }
+  return (text) =>
+    Option.exists(loneQuotation(text), (words) => (times.get(words) ?? 0) >= LEAST_STANDING);
+};
+
+/** What the verses a paragraph quotes are read by, for the index's stamp. */
 export const QUOTED_RULE: readonly unknown[] = [
   LEAST_QUOTATION,
   LEAST_PART,
@@ -258,4 +291,8 @@ export const QUOTED_RULE: readonly unknown[] = [
   overlap,
   versesQuoted,
   quotedVersesIn,
+  LEAST_STANDING,
+  LONG_FOR_LINE,
+  loneQuotation,
+  standingLineIn,
 ];

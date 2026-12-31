@@ -174,6 +174,17 @@ const paragraphs = [
   ...reprinted.map((each, at) => ({ ...each, id: single.length + at + 1 })),
 ];
 
+/** How a made paragraph cites a verse, and where a quoted one's words start: of the verses its text
+ *  prints nowhere it only quotes two in three, somewhere in it. */
+const citationOf = (id: number, key: number, text: string) => {
+  const [, chapterOf, verse] = keyVerse(key);
+  const printed = citationsIn(text).some(
+    (each) => each.chapter === chapterOf && each.verses.includes(verse),
+  );
+  if (printed || (id + key) % 3 === 0) return "'linked', NULL";
+  return `'quoted', ${(id * 31 + key) % text.length}`;
+};
+
 const sql = (text: string) => `'${text.replaceAll("'", "''")}'`;
 const rows = (table: string, values: readonly string[]) =>
   `INSERT INTO ${table} VALUES ${values.map((value) => `(${value})`).join(', ')};`;
@@ -207,7 +218,7 @@ INSERT INTO vectors VALUES (256, X'${verses.map(({ key }) => vectorOf(key)).join
 /** A pioneer index of made paragraphs. */
 export const PIONEER_SQL = `
 CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL, book INTEGER NOT NULL, ref TEXT NOT NULL, writer TEXT NOT NULL, witness INTEGER NOT NULL, place INTEGER NOT NULL);
-CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL);
+CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL, kind TEXT NOT NULL, at INTEGER);
 CREATE VIRTUAL TABLE paras_fts USING fts5(text, content=paras, content_rowid=id, tokenize='porter unicode61 remove_diacritics 1');
 ${rows(
   'paras',
@@ -218,7 +229,9 @@ ${rows(
 )}
 ${rows(
   'refs',
-  paragraphs.flatMap(({ id, verses: cited }) => cited.map((key) => `${id}, ${key}`)),
+  paragraphs.flatMap(({ id, text, verses: cited }) =>
+    cited.map((key) => `${id}, ${key}, ${citationOf(id, key, text)}`),
+  ),
 )}
 INSERT INTO paras_fts(paras_fts) VALUES ('rebuild');
 CREATE INDEX refs_para ON refs (para);

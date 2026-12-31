@@ -290,13 +290,20 @@ describe('manna find', () => {
             },
             []
           >(
-            'SELECT p.ref, r.verse, r.kind, coalesce(r.at, -1) AS at FROM refs r JOIN paras p ON p.id = r.para WHERE p.book = 7 ORDER BY 1, 2',
+            'SELECT p.ref, r.* FROM refs r JOIN paras p ON p.id = r.para WHERE p.book = 7 ORDER BY p.ref, r.verse',
           )
           .all();
-        expect(cited.map(({ ref, verse, kind, at }) => [ref, verse, kind, at])).toEqual([
+        expect(
+          cited.map(({ ref, verse, kind, at }) => [
+            ref,
+            verse,
+            kind,
+            Option.getOrElse(Option.fromNullishOr(at), () => 'whole'),
+          ]),
+        ).toEqual([
           ['B7 0.1', rev, 'quoted', 'The third angel cries, “'.length],
-          ['B7 3.1', rev, 'printed', -1],
-          ['B7 4.1', rev, 'linked', -1],
+          ['B7 3.1', rev, 'printed', 'whole'],
+          ['B7 4.1', rev, 'linked', 'whole'],
           ['B7 6.1', just, 'quoted', 'Faith is all: “'.length],
         ]);
       }),

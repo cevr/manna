@@ -30,7 +30,13 @@ import {
   type Encode,
   type FindEncoderUnavailable,
 } from './encoder-transformers.js';
-import { QUOTED_RULE, quotedVersesIn, type QuotedVerse, type ScriptureVerse } from './quoted.js';
+import {
+  QUOTED_RULE,
+  quotedVersesIn,
+  standingLineIn,
+  type QuotedVerse,
+  type ScriptureVerse,
+} from './quoted.js';
 import { FIND_WIDTH, verseKey, type CitationKind } from './rank.js';
 import { REPRINT_RULE, reprintGroups } from './reprints.js';
 import { FindBuildFailed, type FindBuilt } from './service.js';
@@ -144,8 +150,8 @@ const printedIn = (text: string, linked: readonly RefRow[]): ReadonlySet<number>
 };
 
 /** Each verse one kept book's paragraphs cite, each by the first of the kinds that finds it: linked;
- *  printed, in a book with no `linked` verse; quoted, in the words of `kept`, the text the line keeps. A
- *  verse quoted where the paragraph prints its reference unlinked is printed. */
+ *  printed, in a book with no `linked` verse; quoted, in the words of `kept`, the text the line keeps,
+ *  a standing line apart. A verse quoted where the paragraph prints its reference unlinked is printed. */
 const bookRefs = (
   bookId: number,
   paragraphs: readonly StoredParagraph[],
@@ -154,6 +160,12 @@ const bookRefs = (
   quotedIn: (text: string) => readonly QuotedVerse[],
 ): readonly RefRow[] => {
   const linkedIn = Map.groupBy(linked, (ref) => ref.order);
+  const isStanding = standingLineIn(kept.values());
+  const quotedAt = (order: number): readonly QuotedVerse[] => {
+    const words = kept.get(order) ?? '';
+    if (isStanding(words)) return [];
+    return quotedIn(words);
+  };
   return paragraphs.flatMap(({ id, order, text }) => {
     const refOf = (verse: number, kind: CitationKind, at = Option.none<number>()): RefRow => ({
       id,
@@ -169,7 +181,7 @@ const bookRefs = (
       ...[...printedIn(text, linked)].map((verse) => refOf(verse, 'printed')),
     ];
     const cited = new Set(named.map((ref) => ref.verse));
-    const quoted = quotedIn(kept.get(order) ?? '').filter(({ key }) => !cited.has(key));
+    const quoted = quotedAt(order).filter(({ key }) => !cited.has(key));
     if (quoted.length === 0) return named;
     const printed = printedVerses(text);
     return [
