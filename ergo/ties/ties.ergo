@@ -7,10 +7,11 @@ import manna/javascript
 import manna/pioneers
 import slices
 
-// Paragraph is an indexed pioneer paragraph and every verse it cites. Writer is
+// Paragraph is an indexed pioneer paragraph, every verse it cites and those of
+// them that it only quotes. Writer is
 // who wrote it when that is not its book's author ("" when it is), Witness the
 // earliest printing of its text and Place how many printings are before it.
-type Paragraph { ID int, Book int, Ref string, Text string, Writer string, Witness int, Place int, Verses []int }
+type Paragraph { ID int, Book int, Ref string, Text string, Writer string, Witness int, Place int, Verses []int, Quoted []find.Quotation }
 
 // Index is the pioneer paragraphs by the verses they cite, and the verses.
 type Index {
@@ -50,9 +51,10 @@ type NoVerse { Key int }
 type Tie { Key int, Text string, Passage bool, Paragraphs int, Authors []string, Sources []Source }
 
 // Source is a paragraph that makes a tie: the books it is filed under, its year
-// in words, its sentences that hold the two citations, and the other printings of
-// its text, the earliest first.
-type Source { Ref string, Filed []pioneers.Book, Year Option[string], Excerpt string, Reprints []Reprint }
+// in words, its sentences that hold the two citations, the tie's verses that it
+// quotes and names nowhere, and the other printings of its text, the earliest
+// first.
+type Source { Ref string, Filed []pioneers.Book, Year Option[string], Excerpt string, Quoted []int, Reprints []Reprint }
 
 // Reprint is another printing of a source's text.
 type Reprint { Ref string, Filed []pioneers.Book, Year Option[string] }
@@ -70,7 +72,7 @@ let rangeVote = 0.25
 
 // unit is paragraphs of one reference and one text: a periodical's page filed
 // under two authors' books is one, filed under both.
-type unit { ref string, raw string, text []int, citations []Citation, books []pioneers.Book, verses []int, witness int, place int }
+type unit { ref string, raw string, text []int, citations []Citation, books []pioneers.Book, verses []int, quoted []find.Quotation, witness int, place int }
 
 // Of is the ties of the verses asked, the best first: thin ones last, and before
 // them those of the asked passage; then more authors, the larger vote, the
@@ -129,13 +131,18 @@ func folded(citing []Paragraph, author Option[string], line pioneers.Line) []uni
 		if known == len(units) {
 			at[name] = known
 			let text = javascript.Units(each.Text)
-			units = units.Append(unit{ref: each.Ref, raw: each.Text, text: text, citations: CitationsIn(text), books: []pioneers.Book{}, verses: []int{}, witness: each.Witness, place: each.Place})
+			units = units.Append(unit{ref: each.Ref, raw: each.Text, text: text, citations: CitationsIn(text), books: []pioneers.Book{}, verses: []int{}, quoted: each.Quoted, witness: each.Witness, place: each.Place})
 		}
 		if !slices.Any(units[known].books, func(b pioneers.Book) bool { b.ID == book.ID }) { units[known].books = units[known].books.Append(book) }
-		for verse in each.Verses { units[known].verses = slices.AppendUnique(units[known].verses, verse) }
+		for verse in each.Verses {
+			units[known].verses = slices.AppendUnique(units[known].verses, verse)
+			if !quotes(each.Quoted, verse) { units[known].quoted = slices.Filter(units[known].quoted, func(one find.Quotation) bool { one.Key != verse }) }
+		}
 	}
 	units
 }
+
+func quotes(quoted []find.Quotation, key int) bool { slices.Any(quoted, func(one find.Quotation) bool { one.Key == key }) }
 
 // ranked is one verse cited beside the asked ones. making is the paragraphs that
 // make the tie, of the printings of one text only the earliest that does.
@@ -213,7 +220,7 @@ type candidate { unit unit, excerpt Excerpt, year Option[string], bare bool }
 // paragraph of one already shown.
 func best(asked []int, other int, making []unit, names Books, line pioneers.Line) []Source fails find.Unavailable needs Index {
 	let read = slices.Transform(making, func(u unit) candidate {
-		let excerpt = ExcerptOf(u.text, u.citations, asked, other)
+		let excerpt = ExcerptOf(u.text, u.citations, asked, other, u.quoted)
 		candidate{unit: u, excerpt: excerpt, year: pioneers.ShownYear(u.books[0], u.ref), bare: Bare(names, excerpt.Text)}
 	})
 	let mut fresh = []candidate{}
@@ -227,7 +234,7 @@ func best(asked []int, other int, making []unit, names Books, line pioneers.Line
 	let mut out = []Source{}
 	for each in slices.Concat(fresh, others) {
 		if len(out) == shownSources { break }
-		out = out.Append(Source{Ref: each.unit.ref, Filed: each.unit.books, Year: each.year, Excerpt: each.excerpt.Text, Reprints: try reprints(each.unit, line)})
+		out = out.Append(Source{Ref: each.unit.ref, Filed: each.unit.books, Year: each.year, Excerpt: each.excerpt.Text, Quoted: slices.Filter(asked.Append(other), func(key int) bool { quotes(each.unit.quoted, key) }), Reprints: try reprints(each.unit, line)})
 	}
 	out
 }

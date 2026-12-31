@@ -12,7 +12,7 @@ func ResultsText(query string, results []Result) string {
 		let mut lines = []string{ReferenceOf(each.Key) + "  (score " + javascript.Fixed(each.Score, 4) + ")", each.Text}
 		if len(each.Words) > 0 { lines = lines.Append("  words: " + strings.Join(each.Words, ", ")) }
 		for pioneer in each.Pioneers {
-			lines = lines.Append("  pioneer: " + printingText(pioneer.Printing))
+			lines = lines.Append("  pioneer: " + printingText(pioneer.Printing) + (if pioneer.Quoted { " (quoted, not named)" } else { "" }))
 			if len(pioneer.Reprints) > 0 { lines = lines.Append("    also printed: " + strings.Join(slices.Transform(pioneer.Reprints, printingText), "; ")) }
 		}
 		blocks = blocks.Append(strings.Join(lines, "\n"))
@@ -33,7 +33,7 @@ func printingText(one Printing) string {
 
 type searchOut { Query string, Results []resultOut }
 type resultOut { Reference string, Book int, Chapter int, Verse int, Text string, Score float64, Words []string, Pioneers []pioneerOut }
-type pioneerOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string], Reprints []printingOut }
+type pioneerOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string], Quoted bool, Reprints []printingOut }
 type printingOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string] }
 
 func printingJSON(one Printing) printingOut { printingOut{Ref: one.Ref, Code: one.Book.Code, Title: one.Book.Title, Author: one.Book.Author, Year: YearOut(pioneers.ShownYear(one.Book, one.Ref))} }
@@ -56,7 +56,7 @@ func ResultsJSON(query string, results []Result) string {
 		let mut beside = []pioneerOut{}
 		for pioneer in each.Pioneers {
 			let one = printingJSON(pioneer.Printing)
-			beside = beside.Append(pioneerOut{Ref: one.Ref, Code: one.Code, Title: one.Title, Author: one.Author, Year: one.Year, Reprints: slices.Transform(pioneer.Reprints, printingJSON)})
+			beside = beside.Append(pioneerOut{Ref: one.Ref, Code: one.Code, Title: one.Title, Author: one.Author, Year: one.Year, Quoted: pioneer.Quoted, Reprints: slices.Transform(pioneer.Reprints, printingJSON)})
 		}
 		out = out.Append(resultOut{
 			Reference: ReferenceOf(each.Key),

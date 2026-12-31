@@ -45,6 +45,7 @@ const PrintingJson = {
 
 const PioneerJson = Schema.Struct({
   ...PrintingJson,
+  quoted: Schema.Boolean,
   reprints: Schema.Array(Schema.Struct(PrintingJson)),
 });
 
@@ -88,6 +89,12 @@ const printingText = (printing: Printing): string =>
     onSome: (year) => `, ${year}`,
   })}`;
 
+/** What marks a paragraph that quotes the verse and names it nowhere. */
+const quotedMark = (quoted: boolean) => {
+  if (quoted) return ' (quoted, not named)';
+  return '';
+};
+
 /** One result as a block of plain lines: the reference and score, the verse, then why. */
 const resultLines = (result: FindResult): readonly string[] => [
   `${result.reference}  (score ${result.score.toFixed(4)})`,
@@ -98,7 +105,7 @@ const resultLines = (result: FindResult): readonly string[] => [
     ),
   ),
   ...result.pioneers.flatMap((pioneer) => [
-    `  pioneer: ${printingText(pioneer)}`,
+    `  pioneer: ${printingText(pioneer)}${quotedMark(pioneer.quoted)}`,
     ...Option.toArray(
       Option.liftPredicate(pioneer.reprints, (reprints) => reprints.length > 0).pipe(
         Option.map((reprints) => `    also printed: ${reprints.map(printingText).join('; ')}`),
@@ -109,11 +116,11 @@ const resultLines = (result: FindResult): readonly string[] => [
 
 const HELP = `Find verses from an idea or half-remembered wording: loose words (BM25), the verse vectors and pioneer co-citation, fused.
 
-Each result shows why: the query words it matched, and up to three pioneer paragraphs that use the query's words beside it (ref, author, book, year). A paragraph printed more than once is one of the three, shown as its earliest printing that cites the verse, the others named under it.
+Each result shows why: the query words it matched, and up to three pioneer paragraphs that use the query's words beside it (ref, author, book, year). A paragraph printed more than once is one of the three, shown as its earliest printing that cites the verse, the others named under it. One marked "quoted, not named" has the verse's King James words in quotation marks and gives no reference.
 
 Run \`manna find --build\` once (and after the corpora or the pioneer list change) before searching.
 
---json prints {"query": string, "results": [{"reference": "John 3:16", "book": 43, "chapter": 3, "verse": 16, "text": string, "score": number, "words": [string], "pioneers": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null, "reprints": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null}]}]}]}, best first.`;
+--json prints {"query": string, "results": [{"reference": "John 3:16", "book": 43, "chapter": 3, "verse": 16, "text": string, "score": number, "words": [string], "pioneers": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null, "quoted": boolean, "reprints": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null}]}]}]}, best first.`;
 
 const failWith = (message: string) =>
   Effect.gen(function* () {

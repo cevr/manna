@@ -14,6 +14,8 @@ export interface Unit {
   readonly text: string;
   readonly books: readonly PioneerBook[];
   readonly verses: ReadonlySet<number>;
+  /** The verses it cites by quoting them alone, each with where its words start in the text. */
+  readonly quoted: ReadonlyMap<number, number>;
   readonly printing: PrintingPlace;
 }
 

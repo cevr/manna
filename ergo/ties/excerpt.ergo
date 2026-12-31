@@ -232,9 +232,10 @@ type pair { a int, b int }
 
 // ExcerptOf is the sentences of a paragraph that cite one of the verses asked
 // and the other one: the two citations closest to each other, and one that
-// names both only when there are no two. A paragraph that prints neither gives
+// names both only when there are no two. A verse that it only quotes is cited
+// where its words start. A paragraph that does neither gives
 // its first sentence.
-func ExcerptOf(text []int, citations []Citation, asked []int, other int) Excerpt {
+func ExcerptOf(text []int, citations []Citation, asked []int, other int, quoted []find.Quotation) Excerpt {
 	let starts = sentenceStarts(text)
 	let mut here = []int{}
 	let mut there = []int{}
@@ -247,6 +248,8 @@ func ExcerptOf(text []int, citations []Citation, asked []int, other int) Excerpt
 		}
 		if Names(citation, other) { there = there.Append(citation.At) }
 	}
+	for key in asked { for one in quoted { if one.Key == key { here = here.Append(one.At) } } }
+	for one in quoted { if one.Key == other { there = there.Append(one.At) } }
 	if len(here) == 0 || len(there) == 0 {
 		let at = if len(here) > 0 { here[0] } else if len(there) > 0 { there[0] } else { 0 }
 		return Excerpt{Text: shown(clip(text, sentence(text, starts, at), at, room)), Gap: None, OneCitation: false}

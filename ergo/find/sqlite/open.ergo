@@ -20,7 +20,7 @@ type Unready { Reason string }
 // versesFormat and pioneerFormat are the layouts of the indexes; vectorsStamp names the model, the prompt
 // and the numbers of the vectors.
 let versesFormat = "1"
-let pioneerFormat = "2"
+let pioneerFormat = "3"
 let vectorsStamp = "onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8"
 
 let buildCommand = "manna find --build"

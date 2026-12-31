@@ -17,15 +17,22 @@ const SHARE = 0.6;
  *  to be told a reprint by its own words that stands beside one. */
 const SHORT_SHARE = 0.8;
 
+/** The share of the words of the one with fewer that must stand in the other for two paragraphs not
+ *  tied to be one text by the printings between them. */
+const HELD_SHARE = 0.5;
+
 /** The share of the pairs of words two paragraphs quote below which they quote different texts. */
 const QUOTED_SHARE = 0.25;
 
 /** The least pairs of words a paragraph quotes for its quotation to tell it from another. */
 const LEAST_QUOTED = 5;
 
-/** One in every `WINDOW` runs in a row, the one with the least hash, is looked up in the other
- *  paragraphs, so any `RUN + WINDOW - 1` words in a row that two share bring them together. */
-const WINDOW = 4;
+/** How many paragraphs on from one of two alike a short one may stand to be read beside it. The index
+ *  holds only paragraphs that cite a verse, so what stands between two of a page varies. */
+const REACH = 8;
+
+/** The words at which a paragraph is too long to be a row of a list. */
+const LONG_FOR_ROW = 40;
 
 /** A run that more paragraphs than this hold is a form (a price list, a masthead), not a text. */
 const COMMON = 60;
@@ -35,10 +42,11 @@ const PLACES = 2 ** 20;
 const WORD = /[\p{L}\p{N}]+(?:[’'][\p{L}]+)*/gu;
 const NUMBER = /^\p{N}+$/u;
 
-/** A paragraph as the grouping reads it: its words as numbers, which of them are its own, how many
- *  are, and the hash of each run of `RUN` words. */
+/** A paragraph as the grouping reads it: its words, each as an integer, the numbers it prints in
+ *  figures, which of its words are its own, and how many are. */
 interface Read {
   readonly words: Int32Array;
+  readonly numbers: ReadonlySet<string>;
   readonly own: Uint8Array;
   readonly owned: number;
 }
@@ -100,21 +108,25 @@ const readerOf = (scripture: readonly string[]) => {
   const wordsOf = (text: string) => {
     const words: number[] = [];
     const places: number[] = [];
+    const figures = new Set<string>();
     for (const match of text.matchAll(WORD)) {
-      if (NUMBER.test(match[0])) continue;
+      if (NUMBER.test(match[0])) {
+        figures.add(match[0]);
+        continue;
+      }
       const word = match[0].toLowerCase().replace(/[’']/gu, '');
       const known = numbers.get(word) ?? numbers.size + 1;
       if (known > numbers.size) numbers.set(word, known);
       words.push(known);
       places.push(match.index);
     }
-    return { words: Int32Array.from(words), places };
+    return { words: Int32Array.from(words), places, figures };
   };
   const verses = new Set(
     scripture.flatMap((text) => [...runsOf(wordsOf(text).words, SCRIPTURE_RUN)]),
   );
   return (text: string): Read => {
-    const { words, places } = wordsOf(text);
+    const { words, places, figures } = wordsOf(text);
     const own = new Uint8Array(words.length).fill(1);
     runsOf(words, SCRIPTURE_RUN).forEach((run, at) => {
       if (verses.has(run)) own.fill(0, at, at + SCRIPTURE_RUN);
@@ -125,7 +137,7 @@ const readerOf = (scripture: readonly string[]) => {
       while ((spans[span]?.[1] ?? Infinity) < place) span += 1;
       if ((spans[span]?.[0] ?? Infinity) < place) own[at] = 0;
     });
-    return { words, own, owned: own.reduce((sum, one) => sum + one, 0) };
+    return { words, numbers: figures, own, owned: own.reduce((sum, one) => sum + one, 0) };
   };
 };
 
@@ -142,21 +154,7 @@ const ownRuns = (read: Read): Float64Array => {
   return runs;
 };
 
-/** The least hash of each `WINDOW` runs in a row, each once. */
-const landmarks = (runs: Float64Array): ReadonlySet<number> => {
-  const picked = new Set<number>();
-  for (let from = 0; from < Math.max(1, runs.length - WINDOW + 1); from += 1) {
-    let least = Infinity;
-    for (let at = from; at < Math.min(from + WINDOW, runs.length); at += 1) {
-      const run = runs[at] ?? -1;
-      if (run >= 0 && run < least) least = run;
-    }
-    if (least < Infinity) picked.add(least);
-  }
-  return picked;
-};
-
-/** Adds every two paragraphs of `marks`, one landmark's in order, as `a * PLACES + b`. */
+/** Adds every two paragraphs of `marks`, one run's in order, as `a * PLACES + b`. */
 const addPairs = (pairs: Set<number>, marks: Float64Array) => {
   marks.forEach((mark, at) => {
     const first = mark % PLACES;
@@ -166,14 +164,21 @@ const addPairs = (pairs: Set<number>, marks: Float64Array) => {
   });
 };
 
-/** The pairs of paragraphs that hold one landmark, each pair once as `a * PLACES + b`, in order. */
+/** The pairs of paragraphs that hold one run of `ownRuns`, each pair once as `a * PLACES + b`, in order. */
 const candidates = (reads: readonly Read[]): Float64Array => {
-  const marks: number[] = [];
+  const marks = new Float64Array(
+    reads.reduce((sum, read) => sum + Math.max(0, read.words.length - RUN + 1), 0),
+  );
+  let marked = 0;
   reads.forEach((read, place) => {
     if (read.owned < LEAST_OWN) return;
-    for (const run of landmarks(ownRuns(read))) marks.push((run % 2 ** 33) * PLACES + place);
+    for (const run of new Set(ownRuns(read))) {
+      if (run < 0) continue;
+      marks[marked] = (run % 2 ** 33) * PLACES + place;
+      marked += 1;
+    }
   });
-  const sorted = Float64Array.from(marks).sort();
+  const sorted = marks.subarray(0, marked).sort();
   const pairs = new Set<number>();
   for (let from = 0; from < sorted.length;) {
     const run = Math.floor((sorted[from] ?? 0) / PLACES);
@@ -222,13 +227,36 @@ const sharedTexts = (reads: readonly Read[]): readonly SharedText[] => {
   return shared;
 };
 
-/** Whether two short paragraphs are the same nearly word for word: `SHORT_SHARE` of each one's
- *  pairs of words stands in the other. */
-const nearlySame = (a: Read, b: Read): boolean => {
-  const first = new Set(runsOf(a.words, 2));
-  const second = new Set(runsOf(b.words, 2));
-  const both = [...first].filter((run) => second.has(run)).length;
-  return both > 0 && both >= SHORT_SHARE * Math.max(first.size, second.size);
+/** Whether two paragraphs are the same nearly word for word: `SHORT_SHARE` of each one's pairs of
+ *  words stands in the other. Each paragraph's pairs are read once. */
+const nearlySameIn = (reads: readonly Read[]): ((a: number, b: number) => boolean) => {
+  const read = new Map<number, Float64Array>();
+  const pairsOf = (place: number): Float64Array => {
+    const known = read.get(place);
+    if (known) return known;
+    const all = runsOf(reads[place]?.words ?? new Int32Array(), 2).sort();
+    const pairs = all.filter((pair, at) => pair !== all[at - 1]);
+    read.set(place, pairs);
+    return pairs;
+  };
+  return (a, b) => {
+    const [first, second] = [pairsOf(a), pairsOf(b)];
+    const least = Math.max(1, SHORT_SHARE * Math.max(first.length, second.length));
+    if (Math.min(first.length, second.length) < least) return false;
+    let [both, at] = [0, 0];
+    for (const pair of first) {
+      while ((second[at] ?? Infinity) < pair) at += 1;
+      if (second[at] === pair) both += 1;
+    }
+    return both >= least;
+  };
+};
+
+/** Whether the numbers two paragraphs print in figures are those of different rows of a list: at most
+ *  half of the numbers of the one with fewer stand in the other. One that prints none tells nothing. */
+const numberedApart = (a: Read, b: Read): boolean => {
+  const fewest = Math.min(a.numbers.size, b.numbers.size);
+  return fewest > 0 && 2 * [...a.numbers].filter((one) => b.numbers.has(one)).length <= fewest;
 };
 
 /** Each two words in a row of a paragraph that are both quoted: neither is its own. */
@@ -246,6 +274,12 @@ const quoteApart = (a: Read, b: Read): boolean => {
     return [...pairs].filter((pair) => held.has(pair)).length / pairs.size;
   };
   return Math.max(shareOf(quoted[0], b), shareOf(quoted[1], a)) < QUOTED_SHARE;
+};
+
+/** Whether two paragraphs hold `HELD_SHARE` of the words of the one with fewer in common. */
+const holdAlike = (a: Read, b: Read): boolean => {
+  const [first, second] = [new Set(a.words), new Set(b.words)];
+  return first.intersection(second).size >= HELD_SHARE * Math.min(first.size, second.size);
 };
 
 /** Whether every word of one paragraph, its numbers too, stands in another. */
@@ -276,26 +310,45 @@ const apartIn = (
   };
 };
 
+/** Every two places beside `a` and `b` on one side, up to `REACH` on in each, the nearest first. */
+const STEPS: readonly (readonly [number, number])[] = Array.from(
+  { length: REACH * REACH },
+  (_, at) => [1 + Math.floor(at / REACH), 1 + (at % REACH)] as const,
+).toSorted(([a, b], [c, d]) => a + b - c - d || Math.abs(a - b) - Math.abs(c - d));
+
 /** The paragraphs that are one text printed more than once, each group the places of its
  *  paragraphs in order. Two are alike when `SHARE` or more of each one's own words stands in the
- *  other, in runs of `RUN` words both hold, and one text when they are not kept apart (`apartIn`) too; a word is
- *  a paragraph's own when it is no number, stands outside quotation marks and lies in no
- *  `SCRIPTURE_RUN` words in a row of `scripture`. A paragraph with fewer than `LEAST_OWN` own words
- *  is one text with another only where each stands next to one of two alike or so tied, in
- *  `paragraphs` and its book, and they are `nearlySame`; a page filed under two books, its ref and text the same, is one text whatever its length. A group is one paragraph
- *  and those tied to it, the one with the most ties taken first, less any of a book the group holds
- *  an untied paragraph of or one kept apart from it; so no chain of ties joins two that are not alike. */
+ *  other, in runs of `RUN` words both hold; a word is a paragraph's own when it is no number, stands
+ *  outside quotation marks and lies in no `SCRIPTURE_RUN` words in a row of `scripture`. Two alike are
+ *  tied when they are not kept apart (`apartIn`) and are not two rows of one list: of one book, both
+ *  under `LONG_FOR_ROW` words, and `numberedApart`. A paragraph
+ *  with fewer than `LEAST_OWN` own words is tied to another only where each stands within `REACH` of
+ *  one of two alike or so tied, on the same side in `paragraphs` and its book, and they are nearly
+ *  the same (`nearlySameIn`). A page filed under two books, its ref and text the same, is tied
+ *  whatever its length. Every tie joins the groups of its two paragraphs unless a paragraph of one is
+ *  a stranger to one of the other: not tied to it, and kept apart from it, or sharing too few of its
+ *  words (`holdAlike`), or of its book and not nearly the same. So which paragraphs stand between or beside two printings does not part them. */
 export const reprintGroups = (
   paragraphs: readonly Printed[],
   scripture: readonly string[],
 ): readonly (readonly number[])[] => {
   const read = readerOf(scripture);
   const reads = paragraphs.map((paragraph) => read(paragraph.text));
+  const nearlySame = nearlySameIn(reads);
   const ties = new Map<number, Set<number>>();
   const tie = (a: number, b: number) => {
     ties.set(a, (ties.get(a) ?? new Set()).add(b));
     ties.set(b, (ties.get(b) ?? new Set()).add(a));
   };
+  const oneBook = (a: number, b: number) => paragraphs[a]?.book === paragraphs[b]?.book;
+  const listed = (a: number, b: number): boolean => {
+    const pair = [...reads.slice(a, a + 1), ...reads.slice(b, b + 1)];
+    if (!oneBook(a, b) || pair.some((one) => one.words.length >= LONG_FOR_ROW)) return false;
+    const [one, other] = pair;
+    if (!one || !other) return false;
+    return numberedApart(one, other);
+  };
+  const short = (place: number) => (reads[place]?.owned ?? LEAST_OWN) < LEAST_OWN;
   const pages = Map.groupBy(paragraphs.keys(), (place) => {
     const paragraph = paragraphs[place];
     return `${paragraph?.ref}\t${paragraph?.text}`;
@@ -305,43 +358,42 @@ export const reprintGroups = (
     .filter((pair) => Math.min(pair.ofA, pair.ofB) >= SHARE)
     .map(({ a, b }) => [a, b] as const);
   const apart = apartIn(reads, alike);
-  for (const [a, b] of alike) if (!apart(a, b)) tie(a, b);
-  for (let next = alike; next.length > 0;) {
-    next = next.flatMap(([a, b]) =>
-      [-1, 1].flatMap((step) => {
-        const [first, second] = [a + step, b + step];
-        const [one, other] = [reads[first], reads[second]];
-        const beside =
-          paragraphs[first]?.book === paragraphs[a]?.book &&
-          paragraphs[second]?.book === paragraphs[b]?.book;
-        if (!one || !other || !beside || first === second || ties.get(first)?.has(second))
-          return [];
-        if (Math.min(one.owned, other.owned) >= LEAST_OWN || !nearlySame(one, other)) return [];
-        tie(first, second);
-        return [[first, second] as const];
-      }),
-    );
-  }
-  const grouped = new Set<number>();
-  const groups: (readonly number[])[] = [];
-  const hubs = [...ties.keys()].toSorted(
-    (a, b) => (ties.get(b)?.size ?? 0) - (ties.get(a)?.size ?? 0) || a - b,
-  );
-  for (const hub of hubs) {
-    if (grouped.has(hub)) continue;
-    const group = [hub];
-    for (const place of ties.get(hub) ?? []) {
-      const strange = group.some(
-        (one) =>
-          !ties.get(one)?.has(place) &&
-          (paragraphs[one]?.book === paragraphs[place]?.book || apart(one, place)),
-      );
-      if (!grouped.has(place) && !strange) group.push(place);
+  for (const [a, b] of alike) if (!apart(a, b) && !listed(a, b)) tie(a, b);
+  const beside = (a: number, b: number, side: number): readonly (readonly [number, number])[] => {
+    for (const [ofA, ofB] of STEPS) {
+      const [first, second] = [a + side * ofA, b + side * ofB];
+      if (first === second || !oneBook(first, a) || !oneBook(second, b)) continue;
+      if (ties.get(first)?.has(second)) return [];
+      if (!short(first) && !short(second)) continue;
+      if (listed(first, second) || !nearlySame(first, second)) continue;
+      tie(first, second);
+      return [[first, second]];
     }
-    for (const place of group) grouped.add(place);
-    if (group.length > 1) groups.push(group.toSorted((a, b) => a - b));
+    return [];
+  };
+  for (let next = alike; next.length > 0;)
+    next = next.flatMap(([a, b]) => [...beside(a, b, -1), ...beside(a, b, 1)]);
+  const stranger = (a: number, b: number): boolean => {
+    if (ties.get(a)?.has(b)) return false;
+    if (oneBook(a, b) && (listed(a, b) || !nearlySame(a, b))) return true;
+    const [one, other] = [reads[a], reads[b]];
+    if (!one || !other) return true;
+    return apart(a, b) || !holdAlike(one, other);
+  };
+  const groupOf = new Map<number, readonly number[]>(
+    [...ties.keys()].map((place) => [place, [place]]),
+  );
+  for (const [place, tied] of [...ties].toSorted(([a], [b]) => a - b)) {
+    for (const other of tied) {
+      const [group = [], joining = []] = [groupOf.get(place), groupOf.get(other)];
+      if (group === joining || group.some((a) => joining.some((b) => stranger(a, b)))) continue;
+      const joined = [...group, ...joining];
+      for (const one of joined) groupOf.set(one, joined);
+    }
   }
-  return groups;
+  return [...new Set(groupOf.values())]
+    .filter((group) => group.length > 1)
+    .map((group) => group.toSorted((a, b) => a - b));
 };
 
 /** Everything `reprintGroups` reads a text by, for the stamp an index carries: a changed rule makes
@@ -353,9 +405,11 @@ export const REPRINT_RULE: readonly unknown[] = [
   LEAST_OWN,
   SHARE,
   SHORT_SHARE,
+  HELD_SHARE,
   QUOTED_SHARE,
   LEAST_QUOTED,
-  WINDOW,
+  REACH,
+  LONG_FOR_ROW,
   COMMON,
   PLACES,
   WORD,
@@ -364,15 +418,17 @@ export const REPRINT_RULE: readonly unknown[] = [
   runsOf,
   readerOf,
   ownRuns,
-  landmarks,
   addPairs,
   candidates,
   shareIn,
   sharedTexts,
-  nearlySame,
+  nearlySameIn,
+  numberedApart,
   quotedPairs,
   quoteApart,
   standsWhole,
   apartIn,
+  STEPS,
+  holdAlike,
   reprintGroups,
 ];

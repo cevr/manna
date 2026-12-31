@@ -24,7 +24,7 @@ func TiesText(verses []int, ties []Tie) string {
 			"   " + tie.Text,
 		}
 		for source in tie.Sources {
-			lines = lines.Append("   - " + printingText(source.Ref, source.Filed, source.Year))
+			lines = lines.Append("   - " + printingText(source.Ref, source.Filed, source.Year) + quotedMark(source.Quoted))
 			lines = lines.Append("     \"" + source.Excerpt + "\"")
 			for one in source.Reprints { lines = lines.Append("     also printed: " + printingText(one.Ref, one.Filed, one.Year)) }
 		}
@@ -46,12 +46,15 @@ func printingText(ref string, books []pioneers.Book, year Option[string]) string
 	ref + ": " + strings.Join(filed, "; ") + shown
 }
 
+// quotedMark says which of a tie's verses a source quotes and names nowhere.
+func quotedMark(quoted []int) string { if len(quoted) == 0 { "" } else { " (quoted, not named: " + strings.Join(slices.Transform(quoted, find.ReferenceOf), ", ") + ")" } }
+
 func counted(count int, one string) string { strconv.Itoa(count) + " " + one + (if count == 1 { "" } else { "s" }) }
 
 type tiesOut { Reference string, Verses []verseOut, Ties []tieOut }
 type verseOut { Book int, Chapter int, Verse int }
 type tieOut { Reference string, Book int, Chapter int, Verse int, Text string, Kind string, Passage bool, Paragraphs int, Authors []string, Sources []sourceOut }
-type sourceOut { Ref string, Filed []filedOut, Year json.Nullable[string], Excerpt string, Reprints []reprintOut }
+type sourceOut { Ref string, Filed []filedOut, Year json.Nullable[string], Excerpt string, Quoted []string, Reprints []reprintOut }
 type reprintOut { Ref string, Filed []filedOut, Year json.Nullable[string] }
 type filedOut { Code string, Title string, Author string }
 
@@ -74,6 +77,7 @@ func TiesJSON(verses []int, ties []Tie) string {
 				Filed:    filedJSON(source.Filed),
 				Year:     find.YearOut(source.Year),
 				Excerpt:  source.Excerpt,
+				Quoted:   slices.Transform(source.Quoted, find.ReferenceOf),
 				Reprints: slices.Transform(source.Reprints, func(one Reprint) reprintOut { reprintOut{Ref: one.Ref, Filed: filedJSON(one.Filed), Year: find.YearOut(one.Year)} }),
 			})
 		}

@@ -7,6 +7,7 @@ import { getBibleBook } from '../bible/canon.js';
 import { buildPioneer, buildVerses } from '../find/index-bun.js';
 import { keyVerse, verseKey } from '../find/rank.js';
 import {
+  pioneerLine,
   readBook,
   shownYear,
   type BookParagraph,
@@ -560,6 +561,40 @@ describe('manna ties', () => {
     }),
   );
 
+  it.effect('shows a verse a source only quotes by its words, and says which one it is', () =>
+    Effect.sync(() => {
+      const dan = verseKey(27, 8, 14);
+      const rev = verseKey(66, 14, 7);
+      const words = 'He cried, “Fear God, and give glory to him.”';
+      const text = `Before it. Daniel 8:14 is the time. ${words} After it.`;
+      const quoted = new Map([[rev, text.indexOf('Fear')]]);
+      expect(excerptOf(text, [dan], rev, quoted).text).toBe(`Daniel 8:14 is the time. ${words}`);
+      const kept = pioneerLine().books.find((row) => row.ruling === 'kept');
+      const reader: TiesReader = {
+        citing: () => [
+          {
+            id: 1,
+            book: 1,
+            ref: 'B1 1.1',
+            text,
+            verses: [dan, rev],
+            quoted,
+            writer: Option.none(),
+            printing: { witness: 1, place: 0 },
+          },
+        ],
+        printings: () => [],
+        verseText: () => 'verse',
+      };
+      const quotedWhere = (asked: number) =>
+        tiesIn(reader, { verses: [asked], limit: 1, author: Option.none() }, () =>
+          Option.fromUndefinedOr(kept),
+        ).flatMap((tie) => tie.sources.map((source) => source.quoted));
+      expect(quotedWhere(dan)).toEqual([['Revelation 14:7']]);
+      expect(quotedWhere(rev)).toEqual([['Revelation 14:7']]);
+    }),
+  );
+
   it.effect('holds the passage in its own book, on both sides, beside any asked verse', () =>
     Effect.sync(() => {
       expect(inPassage([verseKey(27, 8, 5)], verseKey(66, 8, 7))).toBe(false);
@@ -616,6 +651,7 @@ describe('manna ties', () => {
                 ref: one.ref,
                 text: one.text,
                 verses: [dan13, dan14],
+                quoted: new Map(),
                 writer: Option.none(),
                 printing: { witness: at + 1, place: 0 },
               })),
@@ -707,6 +743,7 @@ describe('manna ties', () => {
                 ref: one.ref,
                 text: one.text,
                 verses: one.verses ?? [dan13, dan14],
+                quoted: new Map(),
                 writer: Option.none(),
                 printing: { witness: at + 1, place: 0 },
               })),
