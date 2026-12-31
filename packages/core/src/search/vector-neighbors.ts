@@ -20,6 +20,7 @@ import { Context, Schema } from 'effect';
 import type { Effect, Option } from 'effect';
 
 import type { CorpusFilter } from '../writings/corpus-class.js';
+import type { CorpusScope } from '../writings/corpus-scope.js';
 import type { VectorIndexUnavailable } from './model.js';
 
 /** Which paragraphs one vector query may return, and how many. */
@@ -28,6 +29,8 @@ export interface NeighborScope {
   /** One book, when the reader narrowed to one. It wins over `filter`. */
   readonly bookCode: Option.Option<string>;
   readonly filter: CorpusFilter;
+  /** Whose books the search asks for; a source that holds the EGW scope alone reads nothing here. */
+  readonly corpus?: CorpusScope;
 }
 
 /** One query's answer. */
@@ -44,7 +47,13 @@ interface Neighbors {
 
 /** Whether this host has vectors to search, decided once when the source was built. */
 type VectorNeighborsState =
-  | { readonly _tag: 'ready'; readonly fingerprint: string }
+  | {
+      readonly _tag: 'ready';
+      readonly fingerprint: string;
+      /** Whether the source can hold books outside the EGW scope; without it a `pioneer` search
+       *  has no vectors here. */
+      readonly wholeCorpus?: true;
+    }
   | { readonly _tag: 'unavailable'; readonly absence: VectorIndexUnavailable };
 
 /** The source could not answer this query (a network fault, a refused request).

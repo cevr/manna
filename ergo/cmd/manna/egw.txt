@@ -8,6 +8,7 @@ Usage: manna egw <refcode>
        manna egw relink [code...]
        manna egw add <folder> [--db <path>] [--dry-run] [--json]
        manna egw remove <code> [--db <path>] [--json]
+       manna egw vectors [--threads N] [--skip-reference] [--json]
        manna egw report [name] [--web]
 
 Examples:

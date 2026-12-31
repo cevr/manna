@@ -30,6 +30,7 @@ let commands = []command.Command{
 	egwReportCommand,
 	egwAddCommand,
 	egwRemoveCommand,
+	egwVectorsCommand,
 	egwRelinkCommand,
 	egwCatalogCommand,
 	egwDownloadCommand,

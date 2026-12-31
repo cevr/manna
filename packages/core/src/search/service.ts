@@ -198,7 +198,7 @@ interface SearchSources {
   readonly paragraphs: EGWParagraphDatabaseService;
 }
 
-type SearchSourcing =
+export type SearchSourcing =
   | { readonly _tag: 'wired'; readonly sources: SearchSources }
   | { readonly _tag: 'not-wired' };
 
@@ -417,13 +417,14 @@ const vectorLeg = (
       return { ids: [], status: vectorUnavailable('route') };
     }
     if (!routed.wordy) return { ids: [], status: vectorUnavailable('route') };
-    if (scope === 'pioneer') return { ids: [], status: vectorUnavailable('absent') };
     if (isStrongLexicalHit(lexical.map((row) => row.score))) {
       return { ids: [], status: vectorUnavailable('short-circuit') };
     }
 
     const state = deps.neighbors.state;
     if (state._tag === 'unavailable') return { ids: [], status: state.absence };
+    if (scope === 'pioneer' && !state.wholeCorpus)
+      return { ids: [], status: vectorUnavailable('absent') };
 
     const embedder = deps.embedder;
     if (Option.isNone(embedder)) return { ids: [], status: vectorUnavailable('embedder') };
@@ -435,6 +436,7 @@ const vectorLeg = (
       topK: candidates,
       bookCode,
       filter,
+      corpus: scope,
     });
   });
 
@@ -458,6 +460,8 @@ const nearestWith = (
         accel: found.engine,
       }),
     );
+    if (scope.corpus === 'pioneer' && found.scanned === 0)
+      return { ids: [], status: vectorUnavailable('absent') satisfies VectorLegStatus };
     return {
       ids: found.ids,
       status: VectorLegRan.make({

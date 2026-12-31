@@ -1,5 +1,5 @@
 /** The one embedding implementation (§9.5), shared by the CLI's query
- *  embedder (`embedder-bun.ts`) and the vector compiler in `packages/scripts`.
+ *  embedder and the vector index's builder (both in `embedder-bun.ts`).
  *
  *  One implementation of the ONNX graph means a query vector and an indexed
  *  vector cannot be computed two ways. `@huggingface/transformers` runs the
@@ -65,7 +65,7 @@ const modelCacheDir: Config.Config<Option.Option<string>> = Config.option(
 
 /** `~/.bible/models`, beside the corpora the CLI resolves there. Defined once
  *  here so "where to look when `BIBLE_MODEL_CACHE` is unset" is one fact for
- *  the CLI and the vector compiler. A fallback, not a default cache move: the
+ *  everything that embeds. A fallback, not a default cache move: the
  *  env override still wins, and a host with no `HOME` — a bare service — reads
  *  as "no fallback" rather than failing. */
 export const bibleHomeModelsFallback: Config.Config<Option.Option<string>> = Config.option(
@@ -109,6 +109,7 @@ const loadModel = (
   adapter: string,
   device: EmbedderDevice,
   fallbackCacheDir: Config.Config<Option.Option<string>>,
+  threads: Option.Option<number> = Option.none(),
 ): Effect.Effect<LoadedModel, QueryEmbedderUnavailable> =>
   Effect.gen(function* () {
     const override = yield* Effect.orElseSucceed(modelCacheDir, () => Option.none<string>());
@@ -126,6 +127,12 @@ const loadModel = (
         const model = await module.AutoModel.from_pretrained(MODEL_ID, {
           dtype: MODEL_DTYPE,
           device,
+          ...Option.match(threads, {
+            onNone: () => ({}),
+            onSome: (intraOpNumThreads) => ({
+              session_options: { intraOpNumThreads, interOpNumThreads: 1 },
+            }),
+          }),
         });
         return { tokenizer, model };
       },
@@ -158,6 +165,38 @@ const rowOf = (
   for (let axis = 0; axis < width; axis += 1) out.push(Number(encoded.data[row * width + axis]));
   return out;
 };
+
+/** The stored vector of one row of a batch encode, or the adapter's refusal of a row that holds none. */
+const storedRow = (
+  adapter: string,
+  encoded: Parameters<typeof rowOf>[0],
+  row: number,
+): Effect.Effect<Int8Array, QueryEmbedderUnavailable> =>
+  Option.match(truncateToMrl(rowOf(encoded, row)), {
+    onNone: () => unavailable(adapter, `${MODEL_ID} returned an unusable embedding row`),
+    onSome: (values) => Effect.succeed(quantize(values)),
+  });
+
+/** Loads the model and returns the encoder an index build runs: paragraph texts, several at once, on
+ *  at most `threads` threads. A call under way finishes before an interrupt lands: a process that exits
+ *  while the runtime is computing aborts. */
+export const loadDocumentEmbedder = (input: {
+  readonly adapter: string;
+  readonly device: EmbedderDevice;
+  readonly threads: number;
+  readonly fallbackCacheDir: Config.Config<Option.Option<string>>;
+}) =>
+  Effect.map(
+    loadModel(input.adapter, input.device, input.fallbackCacheDir, Option.some(input.threads)),
+    (model) =>
+      Effect.fn('Search.embedDocuments')(function* (texts: readonly string[]) {
+        const encoded = yield* Effect.tryPromise({
+          try: () => model.encode(texts.map((text) => DOCUMENT_PREFIX + text)),
+          catch: (cause) => unavailable(input.adapter, `embed failed: ${String(cause)}`),
+        }).pipe(Effect.uninterruptible);
+        return yield* Effect.forEach(texts, (_text, row) => storedRow(input.adapter, encoded, row));
+      }),
+  );
 
 /** Memoizes a load **on success only**, under the cell's own lock.
  *
@@ -215,14 +254,7 @@ export const layerTransformersEmbedder = (input: {
               try: () => ready.encode([prefix + text]),
               catch: (cause) => unavailable(input.adapter, `embed failed: ${String(cause)}`),
             });
-            const row = truncateToMrl(rowOf(encoded, 0));
-            if (Option.isNone(row)) {
-              return yield* unavailable(
-                input.adapter,
-                `${MODEL_ID} returned an unusable embedding row`,
-              );
-            }
-            return quantize(row.value);
+            return yield* storedRow(input.adapter, encoded, 0);
           });
 
       return QueryEmbedder.of({

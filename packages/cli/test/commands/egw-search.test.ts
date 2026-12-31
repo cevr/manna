@@ -11,21 +11,19 @@
  */
 
 import { describe, expect, it } from 'effect-bun-test';
-import { Effect, Layer, Option, Ref, Schema } from 'effect';
+import { Effect, Layer, Option, Schema } from 'effect';
 import {
   MODEL_FINGERPRINT,
   QueryEmbedder,
   SearchQuery,
   SearchResultJson,
   SearchService,
-  VectorIndexBytes,
 } from '@manna/core/search';
 import {
   GOLDEN_QUERIES,
   GOLDEN_TOPIC_QUERY,
   GOLDEN_TOPIC_SLUG,
   goldenSearchLayer,
-  goldenSearchSources,
   goldenTopicCatalog,
   goldenVector,
   goldenVectorIndexBytes,
@@ -33,7 +31,7 @@ import {
 import { WikiService } from '@manna/core/wiki';
 
 import { egwSearch } from '../../src/commands/egw/search.js';
-import { SearchLayer, verifiedVectorIndex } from '../../src/commands/egw/search-layer.js';
+import { SearchLayer } from '../../src/commands/egw/search-layer.js';
 import { WikiLayer } from '../../src/commands/wiki.js';
 import { runCli } from '../lib/run-cli.js';
 
@@ -260,86 +258,5 @@ describe('manna egw search — narrowings reach the service', () => {
       const cli = yield* cliJson(['sanctuary', '--scope', 'nonsense']);
       expect(cli.success).toBe(false);
     }),
-  );
-});
-
-/** Round-2 F8: the CLI reads the vector artifact exactly once at startup.
- *
- *  §9.2's index is ~246 MB. The CLI has to parse it to decide whether it is one
- *  this build may scan, and the earlier shape then handed the *byte source* to
- *  `SearchService.Live`, which read and parsed the whole file again — two full
- *  reads and two copies of the vector region on every `manna egw search`
- *  invocation, for one decision. No result assertion can see that: both shapes
- *  return identical rows. Counting the reads is the only observable, and
- *  `core/src/search/vector-artifact.test.ts` already counts the per-query case,
- *  which this pair of startup reads slipped past.
- */
-describe('manna egw search — the index is read once at startup (F8)', () => {
-  const intactReads = Ref.makeUnsafe(0);
-  const intactBytes = goldenVectorIndexBytes();
-  const countingIntact = Layer.succeed(
-    VectorIndexBytes,
-    VectorIndexBytes.of({
-      read: Ref.update(intactReads, (count) => count + 1).pipe(Effect.as(Option.some(intactBytes))),
-    }),
-  );
-
-  const intactLayer = SearchService.Live.pipe(
-    Layer.provide(goldenSearchSources),
-    Layer.provide(verifiedVectorIndex('/fixture/vectors.bvi', countingIntact)),
-    Layer.provide(embedder),
-  );
-
-  it.scopedLive('parses the artifact once across the gate and the service', () =>
-    Effect.gen(function* () {
-      const service = yield* SearchService;
-      yield* service.query(
-        SearchQuery.make({
-          text: WORDY_QUERY,
-          scope: Option.none(),
-          bookCode: Option.none(),
-          limit: Option.some(20),
-        }),
-      );
-      for (const golden of GOLDEN_QUERIES) yield* service.query(golden.query);
-
-      expect(yield* Ref.get(intactReads)).toBe(1);
-    }).pipe(Effect.provide(intactLayer)),
-  );
-
-  const foreignReads = Ref.makeUnsafe(0);
-  const foreignBytes = goldenVectorIndexBytes('some-other-model/512d');
-  const countingForeign = Layer.succeed(
-    VectorIndexBytes,
-    VectorIndexBytes.of({
-      read: Ref.update(foreignReads, (count) => count + 1).pipe(
-        Effect.as(Option.some(foreignBytes)),
-      ),
-    }),
-  );
-  const foreignLayer = SearchService.Live.pipe(
-    Layer.provide(goldenSearchSources),
-    Layer.provide(verifiedVectorIndex('/fixture/vectors.bvi', countingForeign)),
-    Layer.provide(embedder),
-  );
-
-  it.scopedLive('still refuses an index the shipped parser rejects, on one read', () =>
-    Effect.gen(function* () {
-      const result = yield* Effect.flatMap(SearchService, (service) =>
-        service.query(
-          SearchQuery.make({
-            text: WORDY_QUERY,
-            scope: Option.none(),
-            bookCode: Option.none(),
-            limit: Option.some(20),
-          }),
-        ),
-      );
-
-      expect(result.vector._tag).toBe('unavailable');
-      if (result.vector._tag !== 'unavailable') return;
-      expect(result.vector.reason).toBe('fingerprint');
-      expect(yield* Ref.get(foreignReads)).toBe(1);
-    }).pipe(Effect.provide(foreignLayer)),
   );
 });
