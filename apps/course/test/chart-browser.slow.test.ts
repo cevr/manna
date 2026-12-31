@@ -251,27 +251,38 @@ const slidIn = (page: Page) =>
     await Promise.all(panel.getAnimations().map((each) => each.finished.catch(() => each)));
   });
 
-/** Reads the open record through every depth, each chosen by keyboard or by tap, and closes it the same way. */
-const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
+/** Turns the open record to `depth` by keyboard or by tap. */
+const turnDepth = async (page: Page, depth: (typeof DEPTHS)[number], by: 'keyboard' | 'tap') => {
+  const toggle = page.locator(`.reader .depth[data-depth=${depth}]`);
+  if (by === 'keyboard') {
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+  } else {
+    await toggle.tap();
+  }
+  await page.locator(`.reading[data-depth=${depth}]`).waitFor({ state: 'attached', timeout: 2000 });
+};
+
+/** Waits until the record `id` is the one open, its panel still. */
+const isOpen = async (page: Page, id: string) => {
   await page.locator('.reader').waitFor({ state: 'attached', timeout: 2000 });
   expect(await page.evaluate(() => new URL(location.href).searchParams.get('at'))).toBe(id);
   await slidIn(page);
-  for (const depth of DEPTHS) {
-    const toggle = page.locator(`.reader .depth[data-depth=${depth}]`);
-    if (by === 'keyboard') {
-      await toggle.focus();
-      await page.keyboard.press('Enter');
-    } else {
-      await toggle.tap();
-    }
-    await page
-      .locator(`.reading[data-depth=${depth}]`)
-      .waitFor({ state: 'attached', timeout: 2000 });
-  }
-  await readsItsSources(page, id);
+};
+
+/** Closes the open record, by Escape or by its button. */
+const closeRecord = async (page: Page, by: 'keyboard' | 'tap') => {
   if (by === 'keyboard') await page.keyboard.press('Escape');
   else await page.locator('.reader .close').tap();
   await page.locator('.reader').waitFor({ state: 'detached', timeout: 2000 });
+};
+
+/** Reads the open record through every depth, each chosen by keyboard or by tap, and closes it the same way. */
+const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
+  await isOpen(page, id);
+  for (const depth of DEPTHS) await turnDepth(page, depth, by);
+  await readsItsSources(page, id);
+  await closeRecord(page, by);
 };
 
 /** Turns to `view` by its toggle and waits until it stands still. */
@@ -333,21 +344,34 @@ describe.each(every)('$width wide, $draw, $view, $scheme, reduced motion $reduce
     await nothingPastTheRule(page);
   });
 
-  test.each(['keyboard', 'tap'] as const)(
-    'a line on the chart (a box, on the chart view) opens by %s, through every depth',
-    async (by) => {
-      const target = page
-        .locator(setting.view === 'chart' ? '.hotspot[data-chart="1843"]' : '.lbl-line')
-        .first();
-      const id = (await target.getAttribute('data-id')) ?? '';
-      if (by === 'keyboard') {
-        await target.focus();
-        await page.keyboard.press('Enter');
-      } else {
-        await target.tap();
-      }
-      await readThrough(page, id, by);
-      await turnTo(page, setting.view);
+  describe.each(['keyboard', 'tap'] as const)(
+    'a line on the chart (a box, on the chart view), by %s',
+    (by) => {
+      let id = '';
+
+      test('opens its record', async () => {
+        const target = page
+          .locator(setting.view === 'chart' ? '.hotspot[data-chart="1843"]' : '.lbl-line')
+          .first();
+        id = (await target.getAttribute('data-id')) ?? '';
+        if (by === 'keyboard') {
+          await target.focus();
+          await page.keyboard.press('Enter');
+        } else {
+          await target.tap();
+        }
+        await isOpen(page, id);
+      });
+
+      test.each(DEPTHS)('turns to its %s', async (depth) => {
+        await turnDepth(page, depth, by);
+      });
+
+      test('shows its sources word for word, and closes', async () => {
+        await readsItsSources(page, id);
+        await closeRecord(page, by);
+        await turnTo(page, setting.view);
+      });
     },
   );
 
@@ -434,38 +458,46 @@ describe.each([
   const placed = layout(drawnEntries, { view: size.view, width: size.width, height: size.height });
   const drawn = [...placed.lines.map((line) => line.id), ...placed.bands.map((band) => band.id)];
 
-  test('every line and band opens its record from where the arrival shows it', async () => {
-    const context = await browser.newContext({
+  let context: BrowserContext;
+  let page: Page;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
       viewport: { width: size.width, height: size.height },
       hasTouch: true,
       reducedMotion: 'reduce',
     });
-    const page = await context.newPage();
+    page = await context.newPage();
     await page.goto(`${server.url.href}chart?view=${size.view}&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
-    const missed: string[] = [];
-    for (const id of drawn) {
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('has lines and bands to open', () => {
+    expect(drawn.length).toBeGreaterThan(0);
+  });
+
+  test.each(drawn)(
+    '%s opens its record from where the arrival shows it, and closes',
+    async (id) => {
       const label = page.locator(`.stage-labels button[data-id="${id}"]`).first();
       await label.waitFor({ state: 'visible', timeout: 3000 });
       await tapWhere(page, label);
-      const opened = await page
-        .waitForFunction((want) => new URL(location.href).searchParams.get('at') === want, id, {
-          timeout: 3000,
-        })
-        .then(
-          () => true,
-          () => false,
-        );
-      if (!opened) missed.push(id);
+      await page.waitForFunction(
+        (want) => new URL(location.href).searchParams.get('at') === want,
+        id,
+        { timeout: 3000 },
+      );
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => new URL(location.href).searchParams.get('at') === null);
       await page.locator('.reader').waitFor({ state: 'hidden', timeout: 3000 });
       await settled(page);
-    }
-    expect(missed).toEqual([]);
-    await context.close();
-  });
+    },
+  );
 });
 
 describe.each([
