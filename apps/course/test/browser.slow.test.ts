@@ -7,9 +7,28 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import type { Browser, Page } from '@playwright/test';
+import { Effect, Schema } from 'effect';
 
 import { serveDist } from '../scripts/serve.ts';
+import { content } from '../src/compile/fixtures.ts';
+import { compileSite } from '../src/compile/site.ts';
+import { SiteFile } from '../src/content/schema.ts';
 import { launch } from './chromium.ts';
+
+const site = Effect.runSync(compileSite(content));
+const decode = Schema.decodeSync(Schema.fromJsonString(SiteFile));
+const listed = [...site.files.values()]
+  .filter((text) => text.startsWith('{"_tag":"Lessons"'))
+  .map((text) => decode(text))
+  .flatMap((file) => (file._tag === 'Lessons' && file.parts) || [])
+  .flatMap(({ lessons }) => lessons);
+/** The written lessons as the site is served them, and the first lesson after them that is only planned. */
+const written = site.home.written.flatMap((n) => {
+  const file = decode(site.files.get(`lesson-${String(n)}`) ?? '');
+  if (file._tag !== 'Written') return [];
+  return [{ ...file, n, title: listed.find((lesson) => lesson.n === n)?.title ?? '' }];
+});
+const planned = Math.max(...site.home.written) + 1;
 
 const server = serveDist();
 let browser: Browser;
@@ -133,48 +152,60 @@ describe.each([390, 1280])('the built workshop at %d px', (width) => {
     ).toEqual(all.map(() => 1));
   });
 
-  test('marks lesson 33 written, and reads its chapter, guide, key and outline there, the slides apart', async () => {
+  test('marks the written lessons and no other, and one that is only planned has no text', async () => {
     await visit(width, '/workshop/lessons', async (page) => {
-      const written = page.locator('.lessons > li', { has: page.locator('.written') });
-      expect(await written.locator('a').allTextContents()).toEqual([
-        '33 Gold, silver, brass, iron written',
-      ]);
+      const marked = page.locator('.lessons > li', { has: page.locator('.written') });
+      expect(await marked.locator('a').allTextContents()).toEqual(
+        written.map(({ n, title }) => `${String(n)} ${title} written`),
+      );
     });
-    await visit(width, '/workshop/lessons/34', async (page) => {
-      await page.getByRole('heading', { level: 1, name: /^34\. / }).waitFor();
+    await visit(width, `/workshop/lessons/${String(planned)}`, async (page) => {
+      await page
+        .getByRole('heading', { level: 1, name: new RegExp(`^${String(planned)}\\. `) })
+        .waitFor();
       expect(await page.locator('.written-lesson').count()).toBe(0);
     });
-    await visit(width, '/workshop/lessons/33', async (page) => {
-      const lesson = page.locator('.written-lesson');
-      const drawn = () =>
-        lesson
-          .locator('img')
-          .evaluateAll((all) =>
-            Promise.all(
-              all.map(
-                (img) =>
-                  img instanceof HTMLImageElement && img.decode().then(() => img.naturalWidth > 0),
-              ),
-            ),
-          );
-      await lesson.getByText('The king of Babylon had lost a dream.').waitFor();
-      expect(await drawn()).toEqual([true]);
-      await page.getByRole('link', { name: 'Study guide', exact: true }).click();
-      await lesson.getByText('Three plain questions.').waitFor();
-      expect(await lesson.getByText('By the head of gold.').count()).toBe(0);
-      expect(await drawn()).toEqual([true]);
-      await page.getByRole('button', { name: "Teacher's key" }).click();
-      await lesson.getByText('By the head of gold.').waitFor();
-      expect(new URL(page.url()).search).toBe('?form=guide&teacher=1');
-      await page.getByRole('link', { name: 'Outline study' }).click();
-      await page.getByRole('heading', { name: 'The Four Kingdoms in Order' }).waitFor();
-      const extra = lesson.locator('.extra');
-      expect(await extra.textContent()).toContain('You can teach the lesson without them.');
-      await extra.getByRole('link', { name: 'Slides' }).click();
-      await page.getByRole('heading', { name: 'Slides 33. Gold, Silver, Brass, Iron' }).waitFor();
-      expect(await drawn()).toEqual([true, true, true]);
-    });
   });
+
+  test.each(written)(
+    'reads the chapter, guide, key and outline of lesson $n there, the slides apart',
+    async ({ n, chapter, guide, key, outline, slides }) => {
+      const opening = /<p>([^<&]{20,})<\/p>/.exec(chapter.html)?.[1] ?? 'no opening line';
+      const answer = /<li>\s*(?:<p>)?<strong>([^<&]+)<\/strong>/.exec(key.html)?.[1] ?? 'no answer';
+      const pictures = (html: string) => [...html.matchAll(/<img /g)].map(() => true);
+      await visit(width, `/workshop/lessons/${String(n)}`, async (page) => {
+        const lesson = page.locator('.written-lesson');
+        const drawn = () =>
+          lesson
+            .locator('img')
+            .evaluateAll((all) =>
+              Promise.all(
+                all.map(
+                  (img) =>
+                    img instanceof HTMLImageElement &&
+                    img.decode().then(() => img.naturalWidth > 0),
+                ),
+              ),
+            );
+        await lesson.getByText(opening).waitFor();
+        expect(await drawn()).toEqual(pictures(chapter.html));
+        await page.getByRole('link', { name: 'Study guide', exact: true }).click();
+        await lesson.getByText('Three plain questions.').waitFor();
+        expect(await lesson.getByText(answer).count()).toBe(0);
+        expect(await drawn()).toEqual(pictures(guide.html));
+        await page.getByRole('button', { name: "Teacher's key" }).click();
+        await lesson.getByText(answer).waitFor();
+        expect(new URL(page.url()).search).toBe('?form=guide&teacher=1');
+        await page.getByRole('link', { name: 'Outline study' }).click();
+        await page.getByRole('heading', { name: outline.title }).waitFor();
+        const extra = lesson.locator('.extra');
+        expect(await extra.textContent()).toContain('You can teach the lesson without them.');
+        await extra.getByRole('link', { name: 'Slides' }).click();
+        await page.getByRole('heading', { name: slides.title }).waitFor();
+        expect(await drawn()).toEqual(pictures(slides.html));
+      });
+    },
+  );
 
   test('reads every research file without scrolling sideways', async () => {
     const files = Array.from({ length: 15 }, (_, at) => String(at + 1).padStart(2, '0'));
