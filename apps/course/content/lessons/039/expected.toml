@@ -1,0 +1,26 @@
+chapter = "Darius ruled for about two years."
+key = "He was his nephew, and led the armies."
+outline = "The King Whom God Called by Name"
+source = "Haskell, SDP 161.3"
+slides = "Slides 39. The Medes and the Persians"
+pictures = 19
+wide = 11
+marks = [2, 1, 7, 4, 3, 1]
+lookBack = 3
+notes = ["babylon", "belshazzar", "medo-persia"]
+
+[[deeper]]
+chapter = "sdp-7"
+at = "sdp-77-1"
+
+[[deeper]]
+chapter = "sdp-13"
+at = "sdp-161-3"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-48-3"
+
+[[deeper]]
+chapter = "pk-45"
+at = "pk-557-2"
