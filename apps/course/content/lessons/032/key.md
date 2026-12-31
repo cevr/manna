@@ -63,7 +63,7 @@ Accept any answer that has the main point.
 | Kind | In this lesson |
 |---|---|
 | The Bible says it | The king was troubled by a dream that was gone from him (2:1-5); the wise men could not tell it (2:10, 11); God made it known to Daniel in the night (2:19); Daniel gave God the praise (2:28, 30) |
-| From history and the writers | What each kind of wise man did (DAR 33.1); how long the king had ruled (DAR 32.2; SDP 31.1); why God let him forget (SDP 30.2, 31.1; DAR 36.2) |
+| From history and the writers | What each kind of wise man did (DAR 33.1); how long the king had ruled (DAR 32.2; SDP 31.1); why God let him forget (SDP 30.2; DAR 36.2) |
 | Still to come | Nothing in this lesson |
 
 ### Where the writers differ

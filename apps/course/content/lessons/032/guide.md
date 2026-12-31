@@ -43,7 +43,7 @@ How to read the notes: first comes the Bible verse, then one line on what we lea
 ## 2. The wise men are tested — Dan 2:10-11
 
 - _Dan 2:10._ "There is not a man upon the earth that can shew the king's matter" — the wise men had to say that no man could do it. *(Prophets and Kings, 492)*
-- _Dan 2:11._ "And it is a rare thing that the king requireth, and there is none other that can shew it before the king, except the gods, whose dwelling is not with flesh." — they had claimed help from their gods, but the gods had told them nothing. *(Prophets and Kings, 493)*
+- _Dan 2:11._ "And it is a rare thing that the king requireth, and there is none other that can shew it before the king, except the gods, whose dwelling is not with flesh." — they had claimed help from their gods, but the gods had told them nothing. *(Daniel and the Revelation, 34)*
 - Chain: Gen 41:8 (the wise men of Egypt could not tell Pharaoh his dream's meaning) → Dan 2:10-11 (the wise men of Babylon could not help their king) → Isa 47:13-14 (the stargazers cannot save even themselves)
 
 *Words.* **Shew:** an old spelling of "show". **The king's matter:** what the king asks. **Rare:** very hard, and hardly ever asked. **Requireth:** asks for. **Flesh:** human beings.
