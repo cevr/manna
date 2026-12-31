@@ -2,7 +2,11 @@
 
 import type { Page } from '@playwright/test';
 
-/** Waits until the drawing has stopped moving, and brings every finite animation and transition to its end. */
+/**
+ * Waits until the drawing has stopped moving, brings every finite animation and transition to its
+ * end, and lets two frames pass: the leaders are drawn each frame past the names as they stood, so
+ * they follow the names' last move a frame later.
+ */
 export const quiet = async (page: Page) => {
   const still = () =>
     page.waitForFunction(
@@ -20,6 +24,9 @@ export const quiet = async (page: Page) => {
     await Promise.all(finite.map((animation) => animation.finished.catch(() => animation)));
   });
   await still();
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(0)))),
+  );
 };
 
 /**
