@@ -17,6 +17,12 @@ const SHARE = 0.6;
  *  to be told a reprint by its own words that stands beside one. */
 const SHORT_SHARE = 0.8;
 
+/** The share of the pairs of words two paragraphs quote below which they quote different texts. */
+const QUOTED_SHARE = 0.25;
+
+/** The least pairs of words a paragraph quotes for its quotation to tell it from another. */
+const LEAST_QUOTED = 5;
+
 /** One in every `WINDOW` runs in a row, the one with the least hash, is looked up in the other
  *  paragraphs, so any `RUN + WINDOW - 1` words in a row that two share bring them together. */
 const WINDOW = 4;
@@ -225,15 +231,32 @@ const nearlySame = (a: Read, b: Read): boolean => {
   return both > 0 && both >= SHORT_SHARE * Math.max(first.size, second.size);
 };
 
+/** Each two words in a row of a paragraph that are both quoted: neither is its own. */
+const quotedPairs = (read: Read): ReadonlySet<number> =>
+  new Set(runsOf(read.words, 2).filter((_, at) => !read.own[at] && !read.own[at + 1]));
+
+/** Whether two paragraphs quote different texts: each quotes `LEAST_QUOTED` pairs of words or more,
+ *  and less than `QUOTED_SHARE` of either's stands anywhere in the other. A quotation one of them
+ *  leaves out or cuts short tells nothing. */
+const quoteApart = (a: Read, b: Read): boolean => {
+  const quoted = [quotedPairs(a), quotedPairs(b)] as const;
+  if (Math.min(quoted[0].size, quoted[1].size) < LEAST_QUOTED) return false;
+  const shareOf = (pairs: ReadonlySet<number>, other: Read) => {
+    const held = new Set(runsOf(other.words, 2));
+    return [...pairs].filter((pair) => held.has(pair)).length / pairs.size;
+  };
+  return Math.max(shareOf(quoted[0], b), shareOf(quoted[1], a)) < QUOTED_SHARE;
+};
+
 /** The paragraphs that are one text printed more than once, each group the places of its
- *  paragraphs in order. Two are one text when `SHARE` or more of each one's own words stands in the
- *  other, in runs of `RUN` words both hold; a word is a paragraph's own when it is no number, stands
- *  outside quotation marks and lies in no `SCRIPTURE_RUN` words in a row of `scripture`. A paragraph
- *  with fewer than `LEAST_OWN` own words is one text with another only where each stands next to a
- *  paragraph so tied, in `paragraphs` and its book, and they are `nearlySame`; a page filed under
- *  two books, its ref and text the same, is one text whatever its length. A group is one paragraph
+ *  paragraphs in order. Two are alike when `SHARE` or more of each one's own words stands in the
+ *  other, in runs of `RUN` words both hold, and one text when they do not `quoteApart` too; a word is
+ *  a paragraph's own when it is no number, stands outside quotation marks and lies in no
+ *  `SCRIPTURE_RUN` words in a row of `scripture`. A paragraph with fewer than `LEAST_OWN` own words
+ *  is one text with another only where each stands next to one of two alike or so tied, in
+ *  `paragraphs` and its book, and they are `nearlySame`; a page filed under two books, its ref and text the same, is one text whatever its length. A group is one paragraph
  *  and those tied to it, the one with the most ties taken first, less any of a book the group holds
- *  an untied paragraph of; so no chain of ties joins two that are not alike. */
+ *  an untied paragraph of or quotes apart from; so no chain of ties joins two that are not alike. */
 export const reprintGroups = (
   paragraphs: readonly Printed[],
   scripture: readonly string[],
@@ -245,16 +268,21 @@ export const reprintGroups = (
     ties.set(a, (ties.get(a) ?? new Set()).add(b));
     ties.set(b, (ties.get(b) ?? new Set()).add(a));
   };
+  const apart = (a: number, b: number): boolean => {
+    const [one, other] = [reads[a], reads[b]];
+    if (!one || !other) return false;
+    return quoteApart(one, other);
+  };
   const pages = Map.groupBy(paragraphs.keys(), (place) => {
     const paragraph = paragraphs[place];
     return `${paragraph?.ref}\t${paragraph?.text}`;
   });
   for (const [first = 0, ...filed] of pages.values()) for (const one of filed) tie(first, one);
-  const tied = sharedTexts(reads)
+  const alike = sharedTexts(reads)
     .filter((pair) => Math.min(pair.ofA, pair.ofB) >= SHARE)
     .map(({ a, b }) => [a, b] as const);
-  for (const [a, b] of tied) tie(a, b);
-  for (let next = tied; next.length > 0;) {
+  for (const [a, b] of alike) if (!apart(a, b)) tie(a, b);
+  for (let next = alike; next.length > 0;) {
     next = next.flatMap(([a, b]) =>
       [-1, 1].flatMap((step) => {
         const [first, second] = [a + step, b + step];
@@ -279,10 +307,12 @@ export const reprintGroups = (
     if (grouped.has(hub)) continue;
     const group = [hub];
     for (const place of ties.get(hub) ?? []) {
-      const apart = group.some(
-        (one) => paragraphs[one]?.book === paragraphs[place]?.book && !ties.get(one)?.has(place),
+      const strange = group.some(
+        (one) =>
+          !ties.get(one)?.has(place) &&
+          (paragraphs[one]?.book === paragraphs[place]?.book || apart(one, place)),
       );
-      if (!grouped.has(place) && !apart) group.push(place);
+      if (!grouped.has(place) && !strange) group.push(place);
     }
     for (const place of group) grouped.add(place);
     if (group.length > 1) groups.push(group.toSorted((a, b) => a - b));
@@ -299,6 +329,8 @@ export const REPRINT_RULE: readonly unknown[] = [
   LEAST_OWN,
   SHARE,
   SHORT_SHARE,
+  QUOTED_SHARE,
+  LEAST_QUOTED,
   WINDOW,
   COMMON,
   PLACES,
@@ -314,5 +346,7 @@ export const REPRINT_RULE: readonly unknown[] = [
   shareIn,
   sharedTexts,
   nearlySame,
+  quotedPairs,
+  quoteApart,
   reprintGroups,
 ];

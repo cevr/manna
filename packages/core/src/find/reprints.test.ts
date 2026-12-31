@@ -46,6 +46,43 @@ const EGYPTIAN =
 const VICTORY =
   'All the promises of final happiness are to the overcomer, Rev. 3:21, and he inherits all things, Rev. 21:7. An overcomer is one who gains victories, and the inheriting is not the overcoming; that is only the reward.';
 
+/** Three extracts of one book of sermons, each a quotation under the same credit line. */
+const SERMONS = [
+  [
+    'HST June 12,  1844, page 145.11',
+    '“The world is asleep, immersed in the perishing things of this present passing life. The Church is dreaming of the conversion of the world, by means which never yet converted any one nation or city; and which were never intended for more than the taking of a people out of the world. Acts 15:14. The time is short—the danger is urgent—The Lord is at Hand!!!” Sermons on the Second Advent, p. 14, by the Rev. H. M’Neile, M. A',
+  ],
+  [
+    'HST June 12,  1844, page 146.15',
+    '* * * “In case of the first Advent, according to the predictions of the prophet, the events, as we have seen, proved the correctness of the literal interpretation. And so will it be in the case now before us. (See Luke 1:32; Acts 1:11.) To deny this, is to deal in a most arbitrary manner with the language of the prophets; assuming that nothing can be literally predicted but what has already been fulfilled.”—Sermons on the Second Advent, p. 71, by the Rev. H. McNeile, M. A.',
+  ],
+  [
+    'HST June 12,  1844, page 146.19',
+    '* * * “Consider this objection. Let us for a moment grant the supposition that it is only a providential movement, (viz. Luke 17:26-30 etc.) and then, I ask, where is His personal coming revealed in all the Bible? Where is there a passage left which predicts his personal coming? And surely that cardinal point of Christian truth, the coming of Jesus Christ in glory to judge the world, will not be denied altogether. Where then is it revealed? Select your passage; and whatever passage you select, we will show that it must be fulfilled at the commencement of the Millennium. If you deny our Lord’s personal coming at the commencement of the Millennium, we deny it altogether, and require you to prove it. If you do advance texts to prove it, we take the contexts of your proofs, and proceed to show that it must be at the commencement of the Millennium. This is of itself sufficient to refute the objection.”—Sermons on the Second Advent, p. 65, by the Rev. H. McNeile, M. A.',
+  ],
+] as const;
+
+/** Two paragraphs of one page that open alike and quote different Scripture, and the page's later
+ *  printing. */
+const EMPTIED = [
+  [
+    'ARSH November 27,  1900, page 760.6',
+    'He emptied himself so entirely that he could truly say: “The words that I speak unto you I speak not of myself.” John 14:10. “The word which ye hear is not mine.” John 14:24.',
+  ],
+  [
+    'ARSH November 27,  1900, page 760.8',
+    'He emptied himself so entirely that he could truly say that “no man [“no one,” literally] knoweth the Son, but the Father.” Matthew 11:27.',
+  ],
+  [
+    'PTUK January 10,  1901, page 20.6',
+    'He emptied Himself so entirely that he could truly say: “The words that I speak unto you I speak not of Myself.” John 14:10. “The word which ye hear is not Mine.” John 14:24.',
+  ],
+  [
+    'PTUK January 10,  1901, page 20.8',
+    'He emptied Himself so entirely that He could truly say that “no man [“no one,” literally] knoweth the Son, but the Father.” Matthew 11:27.',
+  ],
+] as const;
+
 const PAPER = {
   author: 'Alonzo Trevier Jones',
   title: 'The Advent Review and Sabbath Herald',
@@ -230,6 +267,69 @@ describe('a paragraph printed more than once', () => {
         ]);
         expect(ties(GEN_16_1)[0]?.paragraphs).toBe(2);
       }
+    }),
+  );
+
+  it.effect('is not another extract under the same credit line', () =>
+    Effect.sync(() => {
+      const herald = book(1, 'HST', { ...PAPER, year: 1844 });
+      const cites = [GEN_16_1, GEN_16_2];
+      const { ties } = indexOf(SERMONS.map(([ref, text]) => ({ book: herald, ref, text, cites })));
+      expect(named(ties(GEN_16_1)[0]?.sources ?? []).toSorted()).toEqual(
+        SERMONS.map(([ref]) => [ref]),
+      );
+    }),
+  );
+
+  it.effect('is not a paragraph that opens alike and quotes other Scripture', () =>
+    Effect.sync(() => {
+      const review = book(1, 'ARSH', { ...PAPER, year: 1900 });
+      const truth = book(2, 'PTUK', { ...PAPER, year: 1901 });
+      const cites = [GEN_16_1, GEN_16_2];
+      const printed = (paper: PioneerBook, page: readonly (readonly [string, string])[]) =>
+        page.map(([ref, text]) => ({ book: paper, ref, text, cites }));
+      const { ties } = indexOf([
+        ...printed(review, EMPTIED.slice(0, 2)),
+        ...printed(truth, EMPTIED.slice(2)),
+      ]);
+      expect(named(ties(GEN_16_1)[0]?.sources ?? []).toSorted()).toEqual([
+        [EMPTIED[0][0], EMPTIED[2][0]],
+        [EMPTIED[1][0], EMPTIED[3][0]],
+      ]);
+    }),
+  );
+
+  it.effect('leaves the short paragraph beside it one text when only its quotation differs', () =>
+    Effect.sync(() => {
+      const verse = `“${KJV[1]?.[1]}” Gen. 16:2.`;
+      const cites = [GEN_16_1, GEN_16_2];
+      const first = book(1, 'B1', { year: 1891 });
+      const second = book(2, 'B2', { year: 1892 });
+      const quoting = (at: number) => `${VICTORY} “${KJV[at]?.[1]}”`;
+      const { ties } = indexOf([
+        { book: first, ref: 'B1 1.1', text: quoting(0), cites: [REV_3_21, REV_21_7] },
+        { book: first, ref: 'B1 1.2', text: verse, cites },
+        { book: second, ref: 'B2 7.1', text: quoting(2), cites: [REV_3_21, REV_21_7] },
+        { book: second, ref: 'B2 7.2', text: verse, cites },
+      ]);
+      expect(named(ties(GEN_16_1)[0]?.sources ?? [])).toEqual([['B1 1.2', 'B2 7.2']]);
+      expect(ties(REV_3_21)[0]?.paragraphs).toBe(2);
+    }),
+  );
+
+  it.effect('is one text still when a printing leaves its quotation out', () =>
+    Effect.sync(() => {
+      const cites = [REV_3_21, REV_21_7];
+      const { ties } = indexOf([
+        { book: book(1, 'A', { year: 1890 }), ref: 'A 1.1', text: VICTORY, cites },
+        {
+          book: book(2, 'B', { year: 1891 }),
+          ref: 'B 1.1',
+          text: `${VICTORY} “${KJV[2]?.[1]}”`,
+          cites,
+        },
+      ]);
+      expect(named(ties(REV_3_21)[0]?.sources ?? [])).toEqual([['A 1.1', 'B 1.1']]);
     }),
   );
 
