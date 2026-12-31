@@ -90,7 +90,7 @@ written chapter, and `test/rendered.slow.test.ts` the share of its page that is 
   tell the lesson. Nothing else in a section is bold. The line "After this lesson you can tell..."
   is the chapter's summary; it has no other, and no map.
 - The last section, "What it means for us", ends with one sentence of appeal and its verse, quoted.
-  The appeal asks something of the learner today, and says "today".
+  The appeal is a paragraph of its own, all in italics (`*Choose today to honour Him.*`): that is its mark.
 - Where a point has supporting verses, the guide gives them as a chain:
   `- Chain: Gen 3:6 (Adam gave way) → Dan 1:8 (Daniel would not eat)`.
 - A quoted verse has its reference under it and its hard words in the margin. The chapter names a

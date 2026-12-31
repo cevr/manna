@@ -5,7 +5,7 @@ import { readContent } from '../src/compile/read-content.ts';
 import { guideFile } from '../src/content/guide.ts';
 import { guideFaults } from './guide-law.ts';
 
-const content = readContent();
+const content = readContent(() => true, false);
 const sheet = (n: number) => guideFile('sdp', n, 'guide');
 const guide = sheet(1);
 const key = guideFile('sdp', 1, 'key');

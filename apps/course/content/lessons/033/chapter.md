@@ -163,7 +163,9 @@ Ellen White, the early Adventist writer we met in lesson 1, wrote: "Prophecy has
 
 Each of these kingdoms looked as if it would last for ever, and each one passed away. But God did not change, and He had not forgotten Daniel, a captive far from home. He knows where we are, too.
 
-Jesus told His friends why He spoke of things before they came. Trust Him today with everything that is still ahead of you.
+Jesus told His friends why He spoke of things before they came.
+
+*Trust Him today with everything that is still ahead of you.*
 
 > "And now I have told you before it come to pass, that, when it is come to pass, ye might believe."
 > (John 14:29)

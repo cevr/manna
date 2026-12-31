@@ -272,14 +272,16 @@ describe('a written chapter, read down its headings and bold lines', () => {
 
   describe('the end of its last section', () => {
     const last = sections.filter(({ n }, at) => sections[at + 1]?.n !== n);
-    /** The last sentence of some words. */
-    const closing = /[^.?!]+[.?!]$/;
+    /** An appeal is marked as one: a paragraph of its own, one sentence, all of it in italics. */
+    const isAppeal = (block: Block) =>
+      block._tag === 'Words' &&
+      block.runs.every(({ stress }) => stress === 'em') &&
+      /^[^.?!]+[.?!]$/.test(wordsOf(block.runs));
     const hasAppeal = (blocks: ReadonlyArray<Block>) => {
       const [appeal, verse] = blocks.slice(-2);
       const [under] = blocks;
       return (
-        appeal?._tag === 'Words' &&
-        /\btoday\b/i.test(closing.exec(wordsOf(appeal.runs))?.[0] ?? '') &&
+        [appeal ?? []].flat().some(isAppeal) &&
         verse?._tag === 'Quote' &&
         under?._tag === 'Words' &&
         wordsOf(under.runs).includes(verse.ref)
@@ -292,20 +294,20 @@ describe('a written chapter, read down its headings and bold lines', () => {
       );
     const all = last.map(({ n }) => n);
 
-    test('is an appeal for today and the verse of it, quoted', () => {
+    test('is an appeal, marked as one, and the verse of it, quoted', () => {
       expect(breaking(hasAppeal, last)).toEqual([]);
     });
 
-    test('is found wanting with the sentence of appeal taken out, or its paragraph', () => {
+    test('is found wanting with the appeal taken out, or its mark', () => {
+      expect(without((blocks) => blocks.filter((_, at) => at !== blocks.length - 2))).toEqual(all);
       expect(
         without((blocks) =>
-          blocks.map((block, at) => {
-            if (at !== blocks.length - 2 || block._tag !== 'Words') return block;
-            return { ...block, runs: [{ text: wordsOf(block.runs).replace(closing, '').trim() }] };
+          blocks.map((block) => {
+            if (!isAppeal(block) || block._tag !== 'Words') return block;
+            return { ...block, runs: [{ text: wordsOf(block.runs) }] };
           }),
         ),
       ).toEqual(all);
-      expect(without((blocks) => blocks.filter((_, at) => at !== blocks.length - 2))).toEqual(all);
     });
 
     test('is found wanting with the verse taken out, or another verse in its place', () => {

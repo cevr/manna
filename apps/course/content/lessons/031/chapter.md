@@ -127,7 +127,9 @@ Ellen White, the early Adventist writer we met in lesson 1, wrote: "only by him 
 
 ![Eating, drinking and all that we do can honour God.](image-whatsoever.svg)
 
-God will help us to choose what is right, as He helped Daniel. Choose today to honour Him, even in what you eat and drink.
+God will help us to choose what is right, as He helped Daniel.
+
+*Choose today to honour Him, even in what you eat and drink.*
 
 > "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."
 > (1 Corinthians 10:31)

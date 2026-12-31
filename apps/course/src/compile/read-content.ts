@@ -17,10 +17,12 @@ const IS_CHAPTER = /^(?:books\/\w+|\w+-questions)\/\d{3}\.jsonl$/;
 /**
  * Every text file of `content/` by its path there, and the mark of each picture a written lesson
  * has. The chapters of the old books are many and long, and so are the questions written on them, a
- * file a chapter: `chapters` says which of those files to read, knowing the paths of them all.
+ * file a chapter: `chapters` says which of those files to read, knowing the paths of them all. A law
+ * that reads no written lesson leaves them out by `lessons`, and costs the same however many there are.
  */
 export const readContent = (
   chapters: (file: string, all: ReadonlySet<string>) => boolean = () => true,
+  lessons = true,
 ): Content => {
   const paths = readdirSync(CONTENT, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
@@ -30,6 +32,7 @@ export const readContent = (
     paths.flatMap((path) => {
       const file = relative(CONTENT, path);
       if (IS_CHAPTER.test(file) && !chapters(file, all)) return [];
+      if (!lessons && file.startsWith('lessons/')) return [];
       if (/\.(?:md|jsonl?)$/.test(file)) return [[file, readFileSync(path, 'utf8')] as const];
       if (/^(?:lessons|garden)\/.+\.(?:svg|png|jpg)$/.test(file))
         return [[file, markOf(readFileSync(path))] as const];
