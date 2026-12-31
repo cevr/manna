@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">War and marriage could not join the parts again</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="158" height="280" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="180" y="12" width="158" height="280" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(91 132) scale(0.95)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(38)"><path d="M-7 -96 L0 -112 L7 -96 V40 H-7 Z" fill="#c9ced1"/><path d="M-30 40 H30 V52 H-30 Z" fill="#d9a93f"/><path d="M-6 52 H6 V88 H-6 Z" fill="#8a5a34"/></g><g transform="rotate(-38)"><path d="M-7 -96 L0 -112 L7 -96 V40 H-7 Z" fill="#c9ced1"/><path d="M-30 40 H30 V52 H-30 Z" fill="#d9a93f"/><path d="M-6 52 H6 V88 H-6 Z" fill="#8a5a34"/></g></g>
+<text x="91" y="270" font-size="19" fill="#2b2a26" font-weight="700" text-anchor="middle">By war</text>
+<g transform="translate(259 122) scale(0.8)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="-34" cy="10" r="52" fill="none" stroke-width="18"/><circle cx="-34" cy="10" r="52" fill="none" stroke="#d9a93f" stroke-width="12"/><circle cx="34" cy="10" r="52" fill="none" stroke-width="18"/><circle cx="34" cy="10" r="52" fill="none" stroke="#d9a93f" stroke-width="12"/><path d="M11 36 A52 52 0 0 1 -14.5 58.2" stroke-width="18" stroke-linecap="butt" fill="none"/><path d="M12.7 32.8 A52 52 0 0 1 -17.9 59.5" stroke="#d9a93f" stroke-width="12" stroke-linecap="butt" fill="none"/></g>
+<text x="259" y="270" font-size="19" fill="#2b2a26" font-weight="700" text-anchor="middle">By marriage</text>
+<rect x="12" y="302" width="326" height="376" fill="#efe4c8" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(175 420) scale(0.8)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-190 -46 H-20 L-34 -20 L-14 0 L-32 24 L-18 46 H-190 Z" fill="#737a80"/><path d="M190 -46 H14 L0 -20 L20 0 L2 24 L16 46 H190 Z" fill="#b5603c"/><text stroke="none" x="-108" y="9" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">Iron</text><text stroke="none" x="108" y="9" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">Clay</text></g>
+<text x="175" y="550" font-size="20" fill="#2b2a26" text-anchor="middle">“they shall not cleave</text>
+<text x="175" y="580" font-size="20" fill="#2b2a26" text-anchor="middle">one to another”</text>
+<text x="175" y="632" font-size="18" fill="#8a4322" text-anchor="middle">Daniel 2:43</text>
+</svg>

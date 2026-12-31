@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The kingdoms of men and the kingdom of God</title>
+<rect x="0" y="0" width="640" height="440" fill="#f7f2e7" />
+<rect x="12" y="12" width="302" height="416" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="326" y="12" width="302" height="416" fill="#f3ead0" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163" y="52" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">Kingdoms of men</text>
+<g transform="translate(163 140) scale(1.05)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-70 60 V-34 H-36 V60 Z" fill="#d9a93f"/><path d="M-36 60 V-14 L-20 -24 L-2 -12 V60 Z" fill="#c9ced1"/><path d="M-2 60 V8 L14 0 L32 10 V60 Z" fill="#b98147"/><path d="M32 60 V28 L50 18 L68 30 V60 Z" fill="#737a80"/><path d="M-70 -34 L-58 -48 L-48 -36 L-36 -44 V-34 Z" fill="#d9a93f"/><path d="M-90 60 H90" fill="none"/></g>
+<text x="163" y="254" font-size="23" fill="#2b2a26" text-anchor="middle">Each one was left</text>
+<text x="163" y="282" font-size="23" fill="#2b2a26" text-anchor="middle">to other people.</text>
+<text x="163" y="336" font-size="23" fill="#2b2a26" text-anchor="middle">Each one</text>
+<text x="163" y="364" font-size="23" fill="#2b2a26" text-anchor="middle">passed away.</text>
+<text x="477" y="52" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">The kingdom of God</text>
+<g transform="translate(477 140) scale(1.1)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-100 60 Q-60 40 -48 10 L-20 -18 L-6 -10 L16 -56 L38 -26 L50 -32 L68 10 Q76 40 100 60 Z" fill="#a3967c"/><path d="M-100 60 Q-60 36 -20 46 Q30 28 100 60 Z" fill="#7f9163"/></g>
+<text x="477" y="254" font-size="23" fill="#2b2a26" text-anchor="middle">“shall not be left</text>
+<text x="477" y="282" font-size="23" fill="#2b2a26" text-anchor="middle">to other people”</text>
+<text x="477" y="336" font-size="23" fill="#2b2a26" text-anchor="middle">“shall stand for ever”</text>
+<text x="477" y="396" font-size="22" fill="#8a4322" text-anchor="middle">Daniel 2:44</text>
+<text x="163" y="396" font-size="22" fill="#8a4322" text-anchor="middle">Daniel 2:39, 40</text>
+</svg>
