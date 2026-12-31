@@ -90,7 +90,7 @@ down, it also deletes that one's store when it is past `BOUND` (512 MiB):
 sets left by boots before the setting, which PosterBoard does not need. It
 deletes nothing else, and refuses (`Escaped`) a store whose path leads
 anywhere but that device's own data folder. No journey clears between steps:
-with the setting on, nothing grows there.
+with the setting on, a boot adds about 3 MB and running adds nothing.
 
 The device keeps the setting over its later boots, whoever boots it. It is
 lost when the device is erased, or deleted and made again, and when its iOS
