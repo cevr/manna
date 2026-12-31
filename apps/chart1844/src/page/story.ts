@@ -1,10 +1,10 @@
 import { Array as Arr, Option } from 'effect';
 
-import { drawn } from '../records/drawn.ts';
-import type { DrawnChapter } from '../records/drawn-types.ts';
+import { drawn } from '@manna/reckonings/drawn';
+import type { DrawnChapter } from '@manna/reckonings/drawn-types';
 import { entryById } from './records.ts';
 import type { Focus } from './stage.ts';
-import { CREATION, END, instant, yearLabel } from '../time.ts';
+import { CREATION, END, instant, yearLabel } from '@manna/reckonings/time';
 
 /** What a station of the story is: the title screen, a chapter, or the events to come past the rule. */
 export type StoryKind = 'title' | 'chapter' | 'to-come';

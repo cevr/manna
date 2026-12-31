@@ -1,9 +1,12 @@
+/* oxlint-disable effect/noNodeBuiltinImport -- a check of the view's own source files on disk: it names their folders with node:path. */
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, test } from 'bun:test';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Effect, FileSystem } from 'effect';
 import { it } from 'effect-bun-test';
 
-import { LABELS, MARKS, texts } from './index.ts';
+import { LABELS, MARKS, texts } from '@manna/reckonings/stops';
 
 /** A string of a source file, with the code on either side of it. */
 interface Literal {
@@ -116,21 +119,29 @@ describe('the words of the view', () => {
   it.effect('are the store’s, or labels', () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const folder = `${import.meta.dir}/..`;
-      const files = (yield* fs.readDirectory(folder, { recursive: true })).filter(
-        (file) => /\.css$|^stops\/.*\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file),
-      );
+      const src = `${import.meta.dir}/..`;
+      const frame = dirname(fileURLToPath(import.meta.resolve('@manna/reckonings/stop-frame')));
+      const within = (folder: string, shown: RegExp) =>
+        Effect.map(fs.readDirectory(folder, { recursive: true }), (names) =>
+          names
+            .filter((name) => shown.test(name) && !/\.test\.tsx?$/.test(name))
+            .map((name) => `${folder}/${name}`),
+        );
+      const files = [
+        ...(yield* within(src, /\.css$|^stops\/.*\.tsx?$/)),
+        ...(yield* within(frame, /\.tsx?$/)),
+      ];
       for (const file of [
-        'stops/stop-view.tsx',
-        'stops/words.ts',
-        'stops/stop.css',
-        'page/styles.css',
+        `${src}/stops/stop-view.tsx`,
+        `${src}/stops/stop.css`,
+        `${src}/page/styles.css`,
+        `${frame}/words.ts`,
+        `${frame}/frame.ts`,
       ])
         expect(files).toContain(file);
       const strangers = yield* Effect.forEach(
         files,
-        (file) =>
-          Effect.map(fs.readFileString(`${folder}/${file}`), (source) => strangersIn(file, source)),
+        (file) => Effect.map(fs.readFileString(file), (source) => strangersIn(file, source)),
         { concurrency: 4 },
       );
       expect([...new Set(strangers.flat())].sort()).toEqual(Object.values(LABELS).flat().sort());

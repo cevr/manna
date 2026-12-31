@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import solid from 'vite-plugin-solid';
 
-import { recordsCut } from './records-cut.ts';
+import { recordsCut } from '@manna/reckonings/vite';
 
 export default defineConfig(({ command }) => ({
   base: '/',

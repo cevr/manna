@@ -13,17 +13,16 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-import { toCome } from '../src/data/index.ts';
-import { stops } from '../src/data/stops/index.ts';
-import { stopFileOf } from '../src/stops/words.ts';
-import { bodyWords } from '../src/records/words.ts';
-import { drawn } from '../src/records/drawn.ts';
-import { filesOf } from '../src/records/bodies.ts';
-import { paragraphsOf } from '../src/sources.ts';
+import { toCome } from '@manna/reckonings';
+import { stops } from '@manna/reckonings/stops';
+import { stopFileOf } from '@manna/reckonings/stop-words';
+import { bodyWords, filesOf, SOURCES } from '@manna/reckonings/records';
+import { drawn } from '@manna/reckonings/drawn';
+import { paragraphsOf } from '@manna/reckonings/paragraphs';
 
 const app = join(import.meta.dir, '..');
 const dist = join(app, 'dist');
-const charts = join(app, 'sources', 'charts');
+const charts = join(SOURCES, 'charts');
 
 const files = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())
@@ -95,7 +94,7 @@ const STOP_BUDGET = 20_362;
 
 const recordFiles = filesOf(readFileSync(join(charts, '1850.transcription.md'), 'utf8'));
 
-const corpus = join(app, 'sources', 'corpus');
+const corpus = join(SOURCES, 'corpus');
 const works = readdirSync(corpus).map((name) => ({
   name,
   bytes: readFileSync(join(corpus, name)),

@@ -1,7 +1,7 @@
 import { Codec, decodeComponent, Field, Place } from '@manna/url-state';
 import { Option, Result, Schema } from 'effect';
 
-import { STOP_IDS, type StopId } from '../data/stops/ids.ts';
+import { STOP_IDS, type StopId } from '@manna/reckonings/stop-ids';
 import { entries, type Depth } from './records.ts';
 import { STATION_IDS } from './story.ts';
 

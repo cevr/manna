@@ -5,8 +5,8 @@ import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
 import type { Accessor } from 'solid-js';
 
-import { drawn } from '../records/drawn.ts';
-import type { ElementNote, Scripture } from '../schema.ts';
+import { drawn } from '@manna/reckonings/drawn';
+import type { ElementNote, Scripture } from '@manna/reckonings';
 import { Awaited, busyOf } from './arriving.tsx';
 import {
   bodiesOf,

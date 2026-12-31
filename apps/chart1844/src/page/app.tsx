@@ -10,9 +10,9 @@ import * as ActorAtom from 'effect-machine/atom';
 import * as Atom from 'effect/reactivity/Atom';
 import { createEffect, createMemo, createSignal, onSettled, untrack } from 'solid-js';
 
-import { scanUrl } from '../served.ts';
-import type { DrawnStep } from '../records/drawn-types.ts';
-import type { Box } from '../schema.ts';
+import { scanUrl } from '@manna/reckonings/served';
+import type { DrawnStep } from '@manna/reckonings/drawn-types';
+import type { Box } from '@manna/reckonings';
 import { Actor } from './actor.tsx';
 import { Awaited, busyOf } from './arriving.tsx';
 import { journeyWords, type Block, type Calc, type Words } from './bodies-browser.ts';
@@ -37,7 +37,7 @@ import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from
 import { mountStage, type Focus, type Stage } from './stage.ts';
 import { hasStop, StopOpening } from './stop-opening.tsx';
 import { roam } from './table.ts';
-import { CREATION, END } from '../time.ts';
+import { CREATION, END } from '@manna/reckonings/time';
 import {
   eraAt,
   journey,

@@ -1,13 +1,13 @@
 import { Option } from 'effect';
 import * as Atom from 'effect/reactivity/Atom';
 
-import type { Cited } from '../records/body.ts';
-import { sourceAddresses } from '../served.ts';
-import { paragraphNamed, paragraphsOf, type Paragraph } from '../sources.ts';
+import type { Cited } from '@manna/reckonings/words';
+import { sourceAddresses } from '@manna/reckonings/served';
+import { paragraphNamed, paragraphsOf, type Paragraph } from '@manna/reckonings/paragraphs';
 import { bodyOf } from './bodies-browser.ts';
 import { announced, arrivalOf, arrived, onDemand, type Arrival } from './loader.ts';
 
-export type { Cited } from '../records/body.ts';
+export type { Cited } from '@manna/reckonings/words';
 
 /** The paragraphs of a work's source file, fetched when one of them is first shown. */
 export const sourceOf = onDemand('source', sourceAddresses, (text) =>

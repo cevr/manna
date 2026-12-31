@@ -1,6 +1,6 @@
 import { Array as Arr, Option } from 'effect';
 
-import type { Box, ChartElement, ChartId } from '../schema.ts';
+import type { Box, ChartElement, ChartId } from '@manna/reckonings';
 
 /** Which chart sheets the chart view lays on the table: one, or both side by side. */
 export type Sheets = '1843' | '1850' | 'both';

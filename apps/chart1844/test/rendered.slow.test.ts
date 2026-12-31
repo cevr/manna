@@ -11,9 +11,8 @@ import { afterAll, describe, expect, test } from 'bun:test';
 import type { Page } from '@playwright/test';
 import { Option } from 'effect';
 
-import { texts } from '../src/data/stops/approval.ts';
-import { stops } from '../src/data/stops/index.ts';
-import type { Stop } from '../src/data/stops/stop.ts';
+import { texts, stops } from '@manna/reckonings/stops';
+import type { Stop } from '@manna/reckonings/stops';
 import { serveDist } from '../scripts/serve.ts';
 import { launch } from './chromium.ts';
 import { knownOf, loading, minutesOf, placed, strangers, type Piece } from './readings.ts';

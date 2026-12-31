@@ -1,9 +1,9 @@
 import { Array as Arr, Option } from 'effect';
 
-import { drawn } from '../records/drawn.ts';
-import type { DrawnRecord, DrawnStep, Hand } from '../records/drawn-types.ts';
+import { drawn } from '@manna/reckonings/drawn';
+import type { DrawnRecord, DrawnStep, Hand } from '@manna/reckonings/drawn-types';
 
-export { shortName, wordsFileOf, type Hand } from '../records/drawn-types.ts';
+export { shortName, wordsFileOf, type Hand } from '@manna/reckonings/drawn-types';
 
 /** How deep a record is read: its line, its paragraph, its whole argument, its source paragraphs. */
 export type Depth = 'line' | 'paragraph' | 'argument' | 'source';

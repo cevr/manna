@@ -7,7 +7,7 @@ import * as ActorAtom from 'effect-machine/atom';
 import * as Atom from 'effect/reactivity/Atom';
 import { createEffect, createMemo, createSignal, onSettled, untrack } from 'solid-js';
 
-import { STOP_IDS, WORDS_QUOTED, type StopId } from '../data/stops/ids.ts';
+import { STOP_IDS, WORDS_QUOTED, type StopId } from '@manna/reckonings/stop-ids';
 import { Actor } from '../page/actor.tsx';
 import { Awaited, busyOf } from '../page/arriving.tsx';
 import { arrived } from '../page/loader.ts';
@@ -17,7 +17,7 @@ import { Chart, START, stopAt, StopPlace } from '../page/url.ts';
 import { chartHref, stopHref } from './address.ts';
 import { ArriveEvent, arriveMachine } from './arrive.ts';
 import './faces.css';
-import { frame } from './frame.ts';
+import { frame } from '@manna/reckonings/stop-frame';
 import './stop.css';
 import { stopAnnouncement, stopWords } from './words-browser.ts';
 import {
@@ -31,7 +31,7 @@ import {
   type Quoted,
   type Section,
   type StopWords,
-} from './words.ts';
+} from '@manna/reckonings/stop-words';
 
 const runtime = Atom.runtime(Layer.empty);
 const chart = UrlAtom.place(Chart);

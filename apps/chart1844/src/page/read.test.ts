@@ -5,7 +5,7 @@ import { openingOf } from './camera.ts';
 import { layout, rectsOf, type Layout, type Rect } from './layout.ts';
 import { entries, twinOf } from './records.ts';
 import { labelsOf, tickMarks, transformOf } from './scene.ts';
-import { instant, yearLabel } from '../time.ts';
+import { instant, yearLabel } from '@manna/reckonings/time';
 
 const SIZES = [
   { width: 390, height: 844 },

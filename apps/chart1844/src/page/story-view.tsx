@@ -38,7 +38,7 @@ import {
   type ChapterModel,
   type StoryRect,
 } from './story.ts';
-import { yearLabel } from '../time.ts';
+import { yearLabel } from '@manna/reckonings/time';
 import { Procession } from './to-come.tsx';
 import type { ChartState } from './url.ts';
 

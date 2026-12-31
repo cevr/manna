@@ -2,12 +2,12 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, test } from 'bun:test';
 import { Array as Arr, Effect, FileSystem, Option } from 'effect';
 
-import { story } from '../data/index.ts';
-import { proofs as proofsOf } from '../records/bodies.ts';
-import type { Proof } from '../records/body.ts';
-import { drawn } from '../records/drawn.ts';
-import type { StoryChapter } from '../schema.ts';
-import { instant } from '../time.ts';
+import { story } from '@manna/reckonings';
+import { proofs as proofsOf } from '@manna/reckonings/records';
+import type { Proof } from '@manna/reckonings/words';
+import { drawn } from '@manna/reckonings/drawn';
+import type { StoryChapter } from '@manna/reckonings';
+import { instant } from '@manna/reckonings/time';
 import {
   chapterModel,
   dragOf,

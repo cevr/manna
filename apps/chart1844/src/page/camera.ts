@@ -1,6 +1,6 @@
 import { densityFor, layout, openingRoom, OPENING_CARD, type Layout, type View } from './layout.ts';
 import type { Entry } from './records.ts';
-import { CREATION, END, type Scale } from '../time.ts';
+import { CREATION, END, type Scale } from '@manna/reckonings/time';
 
 /** What the camera frames: the stretch of the axis from `u0` for `span` (shares of its length), and the across centre `c`. */
 export interface Frame {

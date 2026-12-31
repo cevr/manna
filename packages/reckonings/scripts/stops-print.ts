@@ -23,6 +23,9 @@ const FLAGS = ['--check', '--approved'];
 const USAGE = 'usage: bun scripts/stops-print.ts <file>.md | [--check] [--approved] [<file>.md]';
 
 const APP = `${import.meta.dir}/..`;
+const REPOSITORY = `${APP}/../..`;
+/** The folders the stops are kept in, the first of these a commit has: the page he read was served before they were a package of their own. */
+const HOMES = ['packages/reckonings', 'apps/chart1844'];
 const OUTLINE = 'src/data/stops/outline.ts';
 /** What reads a stop's rows, taken as it is today: it holds no word of a stop or a record. */
 const READERS = [OUTLINE, 'src/stops/words.ts', 'src/stops/frame.ts'];
@@ -32,14 +35,22 @@ const rowsAt = Effect.fn('rowsAt')(function* (commit: string) {
   const fs = yield* FileSystem.FileSystem;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'stops-print-' });
-  const run = Effect.fn('run')(function* (command: string, ...args: ReadonlyArray<string>) {
-    const code = yield* spawner.exitCode(
-      ChildProcess.make(command, args, { cwd: APP, forceKillAfter: '5 seconds' }),
+  const exitOf = (command: string, ...args: ReadonlyArray<string>) =>
+    spawner.exitCode(
+      ChildProcess.make(command, args, { cwd: REPOSITORY, forceKillAfter: '5 seconds' }),
     );
+  const run = Effect.fn('run')(function* (command: string, ...args: ReadonlyArray<string>) {
+    const code = yield* exitOf(command, ...args);
     if (code !== 0)
       return yield* new PrintError({ message: `${command} could not read the page at ${commit}` });
   });
-  yield* run('git', 'archive', '-o', `${dir}/src.tar`, commit, 'src');
+  const homes = yield* Effect.filter(HOMES, (folder) =>
+    Effect.map(exitOf('git', 'cat-file', '-e', `${commit}:${folder}/src`), (code) => code === 0),
+  );
+  if (homes.length === 0)
+    return yield* new PrintError({ message: `no stops are kept at ${commit}` });
+  for (const home of homes.slice(0, 1))
+    yield* run('git', 'archive', '-o', `${dir}/src.tar`, `${commit}:${home}`, 'src');
   yield* run('tar', '-xf', `${dir}/src.tar`, '-C', dir);
   for (const file of READERS) yield* fs.copyFile(`${APP}/${file}`, `${dir}/${file}`);
   yield* fs.symlink(`${APP}/node_modules`, `${dir}/node_modules`);

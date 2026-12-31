@@ -6,10 +6,9 @@ import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 import * as TestClock from 'effect/testing/TestClock';
 import { describe, expect, it, test, yieldFibers } from 'effect-bun-test';
 
-import { paragraphsOf } from '../sources.ts';
-import { bodyOf } from '../records/bodies.ts';
-import { Bodies } from '../records/body.ts';
-import { entries } from '../records/whole.ts';
+import { paragraphsOf } from '@manna/reckonings/paragraphs';
+import { bodyOf, entries } from '@manna/reckonings/records';
+import { Bodies } from '@manna/reckonings/words';
 import { announced, arrivalOf, fetchFile, onDemand, sentenceOf, type Arrival } from './loader.ts';
 
 const FILE = '# A work\n\n@ AW 1.1 | 7.1 | https://egwwritings.org\nThe years are counted.\n';

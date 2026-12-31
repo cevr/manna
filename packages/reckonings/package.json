@@ -1,0 +1,43 @@
+{
+  "name": "@manna/reckonings",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The facts of the 1843 and 1844 charts: every period Miller and Snow reckoned to 1843 and 1844, with its primary sources quoted word for word, its laws, and the texts of ours the owner approves",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./drawn": "./src/records/drawn.ts",
+    "./drawn-types": "./src/records/drawn-types.ts",
+    "./words": "./src/records/body.ts",
+    "./paragraphs": "./src/sources.ts",
+    "./served": "./src/served.ts",
+    "./time": "./src/time.ts",
+    "./stop-ids": "./src/data/stops/ids.ts",
+    "./stop-words": "./src/stops/words.ts",
+    "./stop-frame": "./src/stops/frame.ts",
+    "./records": "./src/records/index.ts",
+    "./stops": "./src/stops/index.ts",
+    "./vite": "./records-cut.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
+    "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/law.test.ts ./src/data/events ./src/data/landmarks ./scripts",
+    "test:sky": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/sky",
+    "test:lives": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/lives.test.ts ./src/data/lives/readings.test.ts ./src/data/lives/said-matcher.test.ts ./src/data/lives/said.test.ts",
+    "test:history": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/history",
+    "test:line": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/line",
+    "test:records": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/records ./src/time.test.ts",
+    "test:stops": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/stops ./src/stops",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:sky && bun run test:lives && bun run test:history && bun run test:line && bun run test:records && bun run test:stops && bun test .slow.test.",
+    "pull": "bun scripts/pull.ts"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "astronomia": "4.3.1",
+    "effect-bun-test": "catalog:",
+    "vite": "^8.3.8"
+  }
+}

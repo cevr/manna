@@ -2,8 +2,8 @@ import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
 import { createEffect, createSignal, onSettled } from 'solid-js';
 
-import { drawn } from '../records/drawn.ts';
-import type { BoxAt, DrawnEvent, DrawnGroup, DrawnKnot } from '../records/drawn-types.ts';
+import { drawn } from '@manna/reckonings/drawn';
+import type { BoxAt, DrawnEvent, DrawnGroup, DrawnKnot } from '@manna/reckonings/drawn-types';
 import { PlaceMap } from './place-map.tsx';
 import { pastTheRule } from './records.ts';
 
@@ -221,7 +221,7 @@ const Rails = () => (
 /**
  * Past the rule, the events the pioneers taught were still to come, as a braid and not a timeline:
  * no scale, no years, no lengths. Its places are the build's, from the relations the data states
- * (`src/records/braid.ts`); across a desk it scrolls sideways, and down a phone it reads as a list.
+ * (`src/records/braid.ts` of @manna/reckonings); across a desk it scrolls sideways, and down a phone it reads as a list.
  */
 export const Procession = (props: {
   readonly open: string;

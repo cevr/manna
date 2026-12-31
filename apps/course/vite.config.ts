@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
-import { recordsCut } from '@manna/chart1844/records-cut';
+import { recordsCut } from '@manna/reckonings/vite';
 import { Effect, Option, Schema } from 'effect';
 import { type Connect, defineConfig, type Plugin } from 'vite';
 import solid from 'vite-plugin-solid';

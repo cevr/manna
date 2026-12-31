@@ -1,4 +1,4 @@
-import type { Telling } from '../schema.ts';
+import type { Telling } from '@manna/reckonings';
 
 /** A note under the name of who says it, the one way every note on an event to come is shown. */
 export const Told = (props: Telling) => (

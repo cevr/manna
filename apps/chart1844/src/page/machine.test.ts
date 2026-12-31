@@ -3,7 +3,7 @@ import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 import { assertPath, simulate } from 'effect-machine';
 
-import { story } from '../data/index.ts';
+import { story } from '@manna/reckonings';
 import { arrival, ViewEvent, ViewState, viewMachine } from './machine.ts';
 import { START } from './url.ts';
 
