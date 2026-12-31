@@ -236,43 +236,60 @@ export const parseVectorIndex = (
       dimensions,
       count,
       manifest: manifest.value,
-      vectors: new Int8Array(buffer.slice(vectorsAt, vectorsAt + vectorBytes)),
+      vectors: new Int8Array(buffer, vectorsAt, vectorBytes),
     },
   };
 };
 
+/** Everything the layout above puts before the vectors, for a writer that sends the vectors after it
+ *  without holding them all. */
+export const vectorIndexHead = (fingerprintText: string, contents: VectorManifest): Uint8Array => {
+  const fingerprint = encoder.encode(fingerprintText);
+  const manifest = encoder.encode(encodeManifest(contents));
+  const bytes = new Uint8Array(HEADER_BYTES + fingerprint.byteLength + manifest.byteLength);
+  const view = new DataView(bytes.buffer);
+  bytes.set(encoder.encode(MAGIC), 0);
+  view.setUint16(MAGIC_BYTES, FORMAT_MAJOR, true);
+  view.setUint16(MAGIC_BYTES + 2, DIMENSIONS, true);
+  view.setUint32(MAGIC_BYTES + 4, contents.paragraphIds.length, true);
+  view.setUint16(MAGIC_BYTES + 8, fingerprint.byteLength, true);
+  view.setUint32(MAGIC_BYTES + 10, manifest.byteLength, true);
+  bytes.set(fingerprint, HEADER_BYTES);
+  bytes.set(manifest, HEADER_BYTES + fingerprint.byteLength);
+  return bytes;
+};
+
+/** How many of an index's first bytes `indexFingerprint` needs. */
+export const FINGERPRINT_HEAD_BYTES = 1024;
+
+/** The fingerprint an index names, from its first bytes alone: which model a file of hundreds of
+ *  megabytes was built with, before it is read. */
+export const indexFingerprint = (head: Uint8Array): Option.Option<string> => {
+  if (head.byteLength < HEADER_BYTES || decoder.decode(head.subarray(0, MAGIC_BYTES)) !== MAGIC)
+    return Option.none();
+  const view = new DataView(head.buffer, head.byteOffset, head.byteLength);
+  const length = view.getUint16(MAGIC_BYTES + 8, true);
+  if (view.getUint16(MAGIC_BYTES, true) !== FORMAT_MAJOR || HEADER_BYTES + length > head.byteLength)
+    return Option.none();
+  return Option.some(decoder.decode(head.subarray(HEADER_BYTES, HEADER_BYTES + length)));
+};
+
 /** Writes the layout above. Beside the parser on purpose: a format whose reader
  *  and writer live in two packages is a format that gets read one way and
- *  written another, and §10's builder verification ("verify the writer with
- *  synthetic vectors in a test") is only meaningful if the writer under test is
- *  the writer that ships. */
+ *  written another. */
 export const encodeVectorIndex = (input: {
   readonly fingerprint: string;
   readonly manifest: VectorManifest;
   readonly vectors: Int8Array;
 }): ArrayBuffer => {
-  const fingerprint = encoder.encode(input.fingerprint);
-  const manifest = encoder.encode(encodeManifest(input.manifest));
-  const count = input.manifest.paragraphIds.length;
-  const total = HEADER_BYTES + fingerprint.byteLength + manifest.byteLength + count * DIMENSIONS;
-  const buffer = new ArrayBuffer(total);
-  const view = new DataView(buffer);
+  const head = vectorIndexHead(input.fingerprint, input.manifest);
+  const vectorBytes = input.manifest.paragraphIds.length * DIMENSIONS;
+  const buffer = new ArrayBuffer(head.byteLength + vectorBytes);
   const bytes = new Uint8Array(buffer);
-
-  bytes.set(encoder.encode(MAGIC), 0);
-  view.setUint16(MAGIC_BYTES, FORMAT_MAJOR, true);
-  view.setUint16(MAGIC_BYTES + 2, DIMENSIONS, true);
-  view.setUint32(MAGIC_BYTES + 4, count, true);
-  view.setUint16(MAGIC_BYTES + 8, fingerprint.byteLength, true);
-  view.setUint32(MAGIC_BYTES + 10, manifest.byteLength, true);
-
-  const fingerprintAt = HEADER_BYTES;
-  const manifestAt = fingerprintAt + fingerprint.byteLength;
-  bytes.set(fingerprint, fingerprintAt);
-  bytes.set(manifest, manifestAt);
+  bytes.set(head, 0);
   bytes.set(
-    new Uint8Array(input.vectors.buffer, input.vectors.byteOffset, count * DIMENSIONS),
-    manifestAt + manifest.byteLength,
+    new Uint8Array(input.vectors.buffer, input.vectors.byteOffset, vectorBytes),
+    head.byteLength,
   );
   return buffer;
 };

@@ -31,6 +31,7 @@ let egwForm = arguments.Form{
 		egwNamed("daemon", ""),
 		egwNamed("add", "Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus"),
 		egwNamed("remove", "Remove a book that egw add added; a library book is refused"),
+		egwNamed("vectors", "Build the index egw search finds paragraphs by meaning in"),
 	},
 }
 
@@ -38,7 +39,7 @@ let egwForm = arguments.Form{
 // it.
 func egwNamed(name string, about string) arguments.Form { arguments.Form{Name: name, About: about, Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}} }
 
-let egwTheirs = []string{"catalog", "download", "search", "sync", "relink", "daemon", "add", "remove"}
+let egwTheirs = []string{"catalog", "download", "search", "sync", "relink", "daemon", "add", "remove", "vectors"}
 
 func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
 	for arg in call.Args {

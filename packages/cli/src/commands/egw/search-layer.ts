@@ -12,14 +12,7 @@
 
 import { EGWParagraphDatabase } from '@manna/core/egw-db';
 import * as EGWDbBun from '@manna/core/egw-db/bun';
-import {
-  layerFileVectorIndexBytes,
-  loadVectorIndex,
-  ResolvedVectorIndex,
-  SearchCorpusSources,
-  SearchService,
-  VectorIndexBytes,
-} from '@manna/core/search';
+import { layerVectorParts, SearchCorpusSources, SearchService } from '@manna/core/search';
 import { layerBunEmbedder } from '@manna/core/search/bun';
 import { BunServices } from '@effect/platform-bun';
 import { Config, Context, Effect, Layer, Option, Path } from 'effect';
@@ -34,64 +27,44 @@ import {
 } from './search-daemon-client.js';
 import { searchDaemonSocketPath } from './search-daemon-protocol.js';
 
-/** Read the gate's decision from the supplied byte source. The source layer is
- *  provided here, at this operation's own boundary. */
-const resolveVectorIndex = (source: Layer.Layer<VectorIndexBytes>) =>
-  loadVectorIndex.pipe(Effect.provide(source));
-
-export const verifiedVectorIndex = (
-  filename: string,
-  /** The byte source to gate. Defaults to the real file reader over Bun's
-   *  platform services; the F8 counting test substitutes one that records how
-   *  many times the artifact is read, which is the only observable that tells a
-   *  single startup read apart from two. */
-  source: Layer.Layer<VectorIndexBytes> = layerFileVectorIndexBytes(filename).pipe(
-    Layer.provide(BunServices.layer),
-  ),
-): Layer.Layer<ResolvedVectorIndex | VectorIndexBytes> =>
-  Layer.unwrap(
-    Effect.gen(function* () {
-      const loaded = yield* resolveVectorIndex(source);
-      if (loaded._tag !== 'index') {
-        yield* Effect.logInfo('search.vectorIndex.refused').pipe(
-          Effect.annotateLogs({ filename, reason: loaded.absence.reason }),
-        );
-      }
-      return Layer.merge(ResolvedVectorIndex.layerOf(loaded), VectorIndexBytes.None);
-    }),
-  );
-
 /** The corpus §9 reads, plus the optional index, resolved against `~/.bible`.
  *
  *  One `Layer.unwrap` for both because they share the same two facts — the path
  *  service and `HOME` — and resolving them once is what keeps the file
- *  locations spelled in a single place. */
-export const installedSearchLayer: Layer.Layer<SearchService> = Layer.unwrap(
-  Effect.gen(function* () {
-    const path = yield* Path.Path;
-    const home = yield* Config.String('HOME');
-    yield* ensureOnnxDylibs;
-    const at = (file: string): string => path.join(home, '.bible', file);
+ *  locations spelled in a single place. A search reads the parts of the vector
+ *  index it reaches; `warm` reads Ellen White's at once, for the daemon. */
+const searchLayerOver = (warm: boolean): Layer.Layer<SearchService> =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const path = yield* Path.Path;
+      const home = yield* Config.String('HOME');
+      yield* ensureOnnxDylibs;
+      const at = (file: string): string => path.join(home, '.bible', file);
 
-    const sources = Layer.effect(
-      SearchCorpusSources,
-      Effect.gen(function* () {
-        return SearchCorpusSources.of({
-          _tag: 'wired',
-          sources: {
-            paragraphs: yield* EGWParagraphDatabase,
-          },
-        });
-      }),
-    ).pipe(Layer.provide(EGWDbBun.layerBun(at('egw-paragraphs.db'))), Layer.orDie);
+      const sources = Layer.effect(
+        SearchCorpusSources,
+        Effect.gen(function* () {
+          return SearchCorpusSources.of({
+            _tag: 'wired',
+            sources: {
+              paragraphs: yield* EGWParagraphDatabase,
+            },
+          });
+        }),
+      ).pipe(Layer.provide(EGWDbBun.layerBun(at('egw-paragraphs.db'))), Layer.orDie);
 
-    return SearchService.Live.pipe(
-      Layer.provide(sources),
-      Layer.provide(verifiedVectorIndex(at('vectors.bvi'))),
-      Layer.provide(layerBunEmbedder),
-    );
-  }).pipe(Effect.provide(BunServices.layer), Effect.orDie),
-).pipe(Layer.provide(BunServices.layer));
+      return SearchService.layer.pipe(
+        Layer.provide(layerVectorParts({ index: at('vectors.bvi'), warm })),
+        Layer.provide(sources),
+        Layer.provide(layerBunEmbedder),
+      );
+    }).pipe(Effect.provide(BunServices.layer), Effect.orDie),
+  ).pipe(Layer.provide(BunServices.layer));
+
+const installedSearchLayer = searchLayerOver(false);
+
+/** The installed search, for the daemon that keeps it. */
+export const residentSearchLayer = searchLayerOver(true);
 
 /** Daemon-first: the same `SearchService`, answered warm when a daemon holds
  *  the loaded model and index, and in-process otherwise.

@@ -23,6 +23,7 @@ import { egwDaemon } from './egw/search-daemon.js';
 import { egwSearch, localSearch } from './egw/search.js';
 import { egwStudy } from './egw/study.js';
 import { egwSync } from './egw/sync.js';
+import { egwVectors } from './egw/vectors.js';
 
 const query = Argument.String('query').pipe(Argument.variadic());
 
@@ -41,6 +42,7 @@ export const egwWithSubcommands = Command.make('egw', { query }, (args) =>
       yield* Console.log('       manna egw relink [code...]');
       yield* Console.log('       manna egw add <folder> [--db <path>] [--dry-run] [--json]');
       yield* Console.log('       manna egw remove <code> [--db <path>] [--json]');
+      yield* Console.log('       manna egw vectors [--threads N] [--skip-reference] [--json]');
       yield* Console.log('       manna egw report [name] [--web]');
       yield* Console.log('');
       yield* Console.log('Examples:');
@@ -79,5 +81,6 @@ export const egwWithSubcommands = Command.make('egw', { query }, (args) =>
     egwDaemon.pipe(Command.provide(() => ServiceLayer)),
     egwAdd,
     egwRemove,
+    egwVectors,
   ]),
 );

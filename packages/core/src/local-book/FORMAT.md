@@ -238,9 +238,9 @@ refused.
   `--scope pioneer` and `all`, not the default `egw`. A running search daemon
   answers from the database it started on; run with `BIBLE_SEARCH_DAEMON=off`
   (or restart the daemon) after adding to a database it is not serving.
-- The vector index (`~/.bible/vectors.bvi`, `packages/scripts`
-  `build:vectors`) holds the paragraphs it was built from; a local book joins
-  semantic search when the index is built again.
+- The vector index (`~/.bible/vectors.bvi`) holds the paragraphs it was built
+  from; a local book joins semantic search at the next `manna egw vectors`, which
+  embeds only its new text.
 - The weekly sync installs only the ids the library lists, so it never
   touches a local book; its report counts one as local-only.
 - A paragraph-schema version bump drops and rebuilds `paragraphs`; a local

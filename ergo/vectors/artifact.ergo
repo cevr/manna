@@ -1,5 +1,5 @@
 // Package vectors finds the paragraphs whose vectors are nearest to a query's:
-// it reads vectors.bvi, one row of 256 signed bytes for each EGW paragraph, and
+// it reads vectors.bvi, one row of 256 signed bytes for each paragraph it holds, and
 // scans every row by its dot product. The file is mapped, so the rows are read
 // where the page cache holds them, and only the paragraphs' ids are copied.
 //

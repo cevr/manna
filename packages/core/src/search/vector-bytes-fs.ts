@@ -10,8 +10,11 @@ import { Effect, FileSystem, Layer, Option } from 'effect';
 
 import { VectorIndexBytes } from './vector-artifact.js';
 
-/** The bytes of one view, in a buffer of exactly that length. */
-const copyToBuffer = (bytes: Uint8Array): ArrayBuffer => {
+/** The bytes of one view, in a buffer of exactly that length: the view's own when it spans it, since
+ *  the index is hundreds of megabytes. */
+const exactBuffer = (bytes: Uint8Array): ArrayBuffer => {
+  if (bytes.buffer instanceof ArrayBuffer && bytes.buffer.byteLength === bytes.byteLength)
+    return bytes.buffer;
   const buffer = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(buffer).set(bytes);
   return buffer;
@@ -53,7 +56,7 @@ export const layerFileVectorIndexBytes = (
             );
           if (!found) return Option.none<ArrayBuffer>();
           return yield* fs.readFile(filename).pipe(
-            Effect.map((bytes) => Option.some(copyToBuffer(bytes))),
+            Effect.map((bytes) => Option.some(exactBuffer(bytes))),
             Effect.catchTag('PlatformError', (cause) =>
               Effect.logWarning('search.vectorIndex.readFailed').pipe(
                 Effect.annotateLogs({ filename, cause: cause.message }),

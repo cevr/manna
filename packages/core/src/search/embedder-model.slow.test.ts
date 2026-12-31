@@ -23,7 +23,7 @@ import {
 } from 'effect';
 
 import { QueryEmbedder } from './embedder.js';
-import { layerBunEmbedder } from './embedder-bun.js';
+import { layerBunEmbedder, loadBunDocumentEmbedder } from './embedder-bun.js';
 import { bibleHomeModelsFallback } from './embedder-transformers.js';
 import { DOCUMENT_PREFIX, QUERY_PREFIX, truncateToMrl } from './embedding.js';
 import { GOLDEN_QUERIES } from './golden-fixture.js';
@@ -302,5 +302,55 @@ describe('§9.5 the shared vector post-processing', () => {
           expect(Option.exists(overLongEmbedded, Result.isSuccess)).toBe(true);
         }),
       ),
+  );
+});
+
+/** Paragraphs of kept books by other hands than Ellen White's, of very different lengths, so a batch
+ *  of them is padded. The first is the one the question asks for in other words. */
+const PIONEER_PARAGRAPHS = [
+  'The daily was paganism, which was taken away to make room for the papacy.',
+  'The tithe is holy unto the Lord.',
+  'And he said unto me, Unto two thousand and three hundred days; then shall the sanctuary be cleansed. We believed the earth to be that sanctuary, and looked for the Lord to come and purify it by fire at the end of the days; but the appointed time passed and we were left to search the Scriptures again with tears.',
+];
+
+// oxlint-disable-next-line effect/noAsyncFunction -- the batch is embedded once at module evaluation, beside the probe
+const together = await Effect.runPromise(
+  Effect.when(
+    Effect.gen(function* () {
+      const embed = yield* loadBunDocumentEmbedder(4);
+      const alone = yield* Effect.forEach(PIONEER_PARAGRAPHS, (text) =>
+        Effect.flatMap(QueryEmbedder, (embedder) => embedder.embedDocument(text)),
+      );
+      const question = yield* Effect.flatMap(QueryEmbedder, (embedder) =>
+        embedder.embedQuery('Did heathen Rome give way to the popes?'),
+      );
+      return { batch: yield* embed(PIONEER_PARAGRAPHS), alone, question };
+    }).pipe(Effect.provide(adapter)),
+    Effect.succeed(modelAvailable),
+  ),
+);
+
+describe('the encoder an index is built with, against the real model', () => {
+  const cosine = (a: Int8Array, b: Int8Array): number => {
+    const dot = (x: Int8Array, y: Int8Array) =>
+      x.reduce((sum, value, axis) => sum + value * (y[axis] ?? 0), 0);
+    return dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b));
+  };
+
+  // oxlint-disable-next-line film/tests-keep-their-strength -- needs the model's weights, which are not committed (§10); it skips, and says so above, on a machine that never fetched them
+  it.skipIf(!modelAvailable)('gives a text in a padded batch the vector it has alone', () => {
+    const { batch, alone } = Option.getOrThrow(together);
+    const alike = alone.map((vector, at) => cosine(vector, batch[at] ?? new Int8Array(DIMENSIONS)));
+    expect(Math.min(...alike)).toBeGreaterThan(0.999);
+  });
+
+  // oxlint-disable-next-line film/tests-keep-their-strength -- needs the model's weights, which are not committed (§10); it skips, and says so above, on a machine that never fetched them
+  it.skipIf(!modelAvailable)(
+    'puts a question nearest the paragraph that answers it in other words',
+    () => {
+      const { batch, question } = Option.getOrThrow(together);
+      const near = batch.map((vector) => cosine(question, vector));
+      expect(near.indexOf(Math.max(...near))).toBe(0);
+    },
   );
 });

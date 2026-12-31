@@ -48,7 +48,7 @@ import {
   SearchDaemonStatus,
   searchDaemonSocketPath,
 } from './search-daemon-protocol.js';
-import { installedSearchLayer } from './search-layer.js';
+import { residentSearchLayer } from './search-layer.js';
 
 /** A wordy query so the router draws the vector leg: it forces the embedder
  *  (model load) and the index (parse + first scan) while the daemon idles. */
@@ -164,7 +164,7 @@ const serveDaemon = (input: { readonly socketPath: string; readonly idleMillis: 
       pid: cliProcess.pid,
     });
     yield* Console.error(`search daemon exiting (${outcome})`);
-  }).pipe(Effect.provide(Layer.mergeAll(installedSearchLayer, BunServices.layer)));
+  }).pipe(Effect.provide(Layer.mergeAll(residentSearchLayer, BunServices.layer)));
 
 export const egwDaemon = Command.make('daemon', { stop, idleMinutes }, (args) =>
   Effect.gen(function* () {

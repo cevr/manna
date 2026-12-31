@@ -1,0 +1,4 @@
+import manna/command
+
+// `manna egw vectors`.
+let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Answer: command.Unported}
