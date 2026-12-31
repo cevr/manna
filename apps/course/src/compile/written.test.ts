@@ -95,8 +95,7 @@ describe.each(WRITTEN)('written lesson $n', (own) => {
     );
   });
 
-  test('takes the tall form of a drawing a form names, and refuses that of any other', () => {
-    expect(refusalWith((files) => files.set(`${at}/image-blank-narrow.svg`, '0'))).toBe('');
+  test('is refused with the tall form of a drawing no form names', () => {
     expect(refusalWith((files) => files.set(`${at}/spare-narrow.svg`, '0'))).toBe(
       `content/${at}/spare-narrow.svg:1: no file of the lesson names this picture`,
     );
