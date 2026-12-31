@@ -28,6 +28,10 @@ const FIND_SHOWN = 3;
 export const verseKey = (book: number, chapter: number, verse: number): number =>
   book * 1_000_000 + chapter * 1000 + verse;
 
+/** How a paragraph cites a verse: the publisher links it, the paragraph prints its reference, or the
+ *  paragraph has its words in quotation marks and names it nowhere. */
+export type CitationKind = 'linked' | 'printed' | 'quoted';
+
 /** The book, chapter and verse a key packs. */
 export const keyVerse = (key: number): readonly [book: number, chapter: number, verse: number] => [
   Math.floor(key / 1_000_000),
@@ -117,8 +121,9 @@ export interface Printing {
 }
 
 /** A pioneer text a result shows, in its earliest printing that cites the verse, with its other
- *  printings, the earliest first. */
+ *  printings, the earliest first; `quoted` where that printing quotes the verse and does not name it. */
 interface FindPioneer extends Printing {
+  readonly quoted: boolean;
   readonly reprints: readonly Printing[];
 }
 
@@ -176,6 +181,8 @@ export interface FindReader {
   ) => readonly number[];
   readonly paragraphs: (query: string, limit: number) => readonly number[];
   readonly refsOf: (paragraph: number) => readonly number[];
+  /** The verses a paragraph cites by quoting them alone, each with where its words start. */
+  readonly quotedOf: (paragraph: number) => ReadonlyMap<number, number>;
   readonly printingsOf: (paragraph: number) => readonly number[];
   readonly matches: (word: string, key: number) => boolean;
   readonly verseText: (key: number) => string;
@@ -252,7 +259,9 @@ export const findIn = (
     Option.flatMap(reader.paragraph(id), (paragraph) => printingOf(paragraph, bookOf));
   const pioneerOf = (text: PioneerText, key: number): Option.Option<FindPioneer> =>
     Option.fromUndefinedOr(text.printings.find(({ verses }) => verses.includes(key))).pipe(
-      Option.flatMap(({ id }) => shown(id)),
+      Option.flatMap(({ id }) =>
+        Option.map(shown(id), (first) => ({ ...first, quoted: reader.quotedOf(id).has(key) })),
+      ),
       Option.map((first) => ({
         ...first,
         reprints: reprintsOf(

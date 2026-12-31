@@ -17,6 +17,8 @@ export interface CitingParagraph extends IndexedParagraph {
   readonly id: number;
   readonly text: string;
   readonly verses: readonly number[];
+  /** The verses it cites by quoting them alone, each with where its words start in the text. */
+  readonly quoted: ReadonlyMap<number, number>;
   readonly printing: Unit['printing'];
 }
 
@@ -44,6 +46,8 @@ export interface TieSource {
   readonly filed: readonly TieFiling[];
   readonly year: Option.Option<string>;
   readonly excerpt: string;
+  /** The tie's verses it quotes and does not name, as references. */
+  readonly quoted: readonly string[];
   readonly reprints: readonly TieReprint[];
 }
 
@@ -90,6 +94,7 @@ export const foldedParagraphs = (
       text: string;
       books: PioneerBook[];
       verses: Set<number>;
+      quoted: Map<number, number>;
       printing: Unit['printing'];
     }
   >();
@@ -108,10 +113,14 @@ export const foldedParagraphs = (
       text: paragraph.text,
       books: [],
       verses: new Set(),
+      quoted: new Map(paragraph.quoted),
       printing: paragraph.printing,
     };
     if (!unit.books.some((row) => row.id === book.value.id)) unit.books.push(book.value);
-    for (const verse of paragraph.verses) unit.verses.add(verse);
+    for (const verse of paragraph.verses) {
+      unit.verses.add(verse);
+      if (!paragraph.quoted.has(verse)) unit.quoted.delete(verse);
+    }
     units.set(key, unit);
   }
   return [...units.values()];
@@ -152,7 +161,7 @@ const bestSources = (
   printingsOf: (witness: number) => readonly Printing[],
 ): readonly TieSource[] => {
   const read = units.map((unit) => {
-    const excerpt = excerptOf(unit.text, asked, other);
+    const excerpt = excerptOf(unit.text, asked, other, unit.quoted);
     const first = unit.books[0];
     const year = Option.flatMap(Option.fromUndefinedOr(first), (row) => shownYear(row, unit.ref));
     return { unit, excerpt, year, bare: isBare(excerpt.text) };
@@ -184,6 +193,7 @@ const bestSources = (
       filed: unit.books.map(filingOf),
       year,
       excerpt: excerpt.text,
+      quoted: [...asked, other].filter((key) => unit.quoted.has(key)).map(referenceOf),
       reprints: reprintsOf(unit, printingsOf(unit.printing.witness)),
     }));
 };

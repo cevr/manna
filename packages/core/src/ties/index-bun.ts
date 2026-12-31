@@ -6,6 +6,7 @@ import {
   openIndexes,
   paragraphOf,
   printingsOf,
+  quotedOf,
   refsOf,
   writerIn,
   type FindPaths,
@@ -35,6 +36,7 @@ export const tiesReaderOf = (verses: Database, pioneer: Database): TiesReader =>
     'SELECT p.id AS id, p.book AS book, p.ref AS ref, p.text AS text, p.writer AS writer, p.witness AS witness, p.place AS place FROM paras p WHERE p.id IN (SELECT para FROM refs WHERE verse = ?) ORDER BY p.id',
   );
   const refs = refsOf(pioneer);
+  const quoted = quotedOf(pioneer);
   const paragraph = paragraphOf(pioneer);
   const printings = printingsOf(pioneer);
   return {
@@ -47,6 +49,7 @@ export const tiesReaderOf = (verses: Database, pioneer: Database): TiesReader =>
             ...row,
             writer: writerIn(writer),
             verses: refs(row.id),
+            quoted: quoted(row.id),
             printing: { witness, place },
           });
         }

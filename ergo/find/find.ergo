@@ -15,6 +15,10 @@ type Unavailable { Reason string }
 // wrote it when that is not the book's author ("" when it is).
 type Cited { Ref string, Book int, Writer string }
 
+// Quotation is a verse that a paragraph cites by its words in quotation marks
+// alone, and where in the text, in UTF-16 units, those words start.
+type Quotation { Key int, At int }
+
 // Index is the verses and the pioneer paragraphs that `manna find --build`
 // indexed. Verses go by their keys (KeyOf), paragraphs by their ids. A word
 // matches with others of its stem.
@@ -29,6 +33,8 @@ type Index {
 	Paragraphs(words []string, limit int) []int fails Unavailable,
 	// Refs is the verses that a paragraph cites, in canon order.
 	Refs(paragraph int) []int fails Unavailable,
+	// Quoted is those of them that it only quotes, in canon order.
+	Quoted(paragraph int) []Quotation fails Unavailable,
 	// Printings is every printing of a paragraph's text, the earliest first, the
 	// paragraph itself among them.
 	Printings(paragraph int) []int fails Unavailable,
@@ -112,8 +118,9 @@ type Ask { Query string, Vector []int8, Limit int, Book Option[int] }
 type Result { Key int, Text string, Score float64, Words []string, Pioneers []Pioneer }
 
 // Pioneer is a pioneer text in its earliest printing that cites the verse, and
-// its other printings, the earliest first.
-type Pioneer { Printing Printing, Reprints []Printing }
+// its other printings, the earliest first. Quoted is whether that printing quotes
+// the verse and names it nowhere.
+type Pioneer { Printing Printing, Quoted bool, Reprints []Printing }
 
 // Printing is a pioneer paragraph as printed in one place, its book under the
 // name of who wrote the paragraph.
@@ -183,7 +190,8 @@ func beside(key int, read []reading, line pioneers.Line) []Pioneer fails Unavail
 				case None:
 				}
 			}
-			out = out.Append(Pioneer{Printing: first.Value, Reprints: reprints(first.Value, all)})
+			let quoted = slices.Any(try Index.Quoted(citing[0].id), func(one Quotation) bool { one.Key == key })
+			out = out.Append(Pioneer{Printing: first.Value, Quoted: quoted, Reprints: reprints(first.Value, all)})
 		case None:
 		}
 	}

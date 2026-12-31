@@ -43,6 +43,7 @@ const PrintingJson = {
 const SourceJson = Schema.Struct({
   ...PrintingJson,
   excerpt: Schema.String,
+  quoted: Schema.Array(Schema.String),
   reprints: Schema.Array(Schema.Struct(PrintingJson)),
 });
 
@@ -96,9 +97,15 @@ const printingText = ({ ref, filed, year }: Pick<TieSource, 'ref' | 'filed' | 'y
     { onNone: () => '', onSome: (shown) => `, ${shown}` },
   )}`;
 
+/** What marks the verses a source quotes and names nowhere. */
+const quotedMark = (quoted: readonly string[]) => {
+  if (quoted.length === 0) return '';
+  return ` (quoted, not named: ${quoted.join(', ')})`;
+};
+
 /** A source as plain lines: its printing, its words, then each other printing of its text. */
 const sourceLines = (source: TieSource): readonly string[] => [
-  `   - ${printingText(source)}`,
+  `   - ${printingText(source)}${quotedMark(source.quoted)}`,
   `     "${source.excerpt}"`,
   ...source.reprints.map((reprint) => `     also printed: ${printingText(reprint)}`),
 ];
@@ -120,11 +127,11 @@ const HELP = `The verses the pioneers cite beside a verse: two verses cited in o
 
 The order: ties many pioneers agree on first, those more distinct authors make before fewer, and among equals the larger vote. A paragraph's vote is one over how many verses it cites, and a quarter of that when it names the pair only inside one citation such as "14:6-12". Ties in the asked verse's own passage (its chapter, at most 9 verses away) come after the others and are marked "same passage"; ties one author or one paragraph makes come last. Each counts within --limit.
 
-A range ("Hebrews 8:1-2") is read as its verses: a paragraph citing any of them counts once, and no tie points inside the range. Each tie shows how many paragraphs and distinct authors make it, and up to three sources, best first (a source that is more than a citation list before one that is only that): the ref code, the book and its author, the year, and the sentences that hold the two citations. A periodical page filed under two authors' books is one source. A paragraph printed more than once counts once, as its earliest printing that makes the tie, the others named under it.
+A range ("Hebrews 8:1-2") is read as its verses: a paragraph citing any of them counts once, and no tie points inside the range. Each tie shows how many paragraphs and distinct authors make it, and up to three sources, best first (a source that is more than a citation list before one that is only that): the ref code, the book and its author, the year, and the sentences that hold the two citations. A periodical page filed under two authors' books is one source. A paragraph printed more than once counts once, as its earliest printing that makes the tie, the others named under it. A paragraph cites a verse it names, and one whose King James words it has in quotation marks; a source that only quotes a verse of the tie is marked "quoted, not named", with that verse.
 
 It reads the pioneer index \`manna find --build\` builds and never builds it.
 
---json prints {"reference": "Daniel 8:14", "verses": [{"book": 27, "chapter": 8, "verse": 14}], "ties": [{"reference": "Revelation 14:12", "book": 66, "chapter": 14, "verse": 12, "text": string, "kind": "together", "passage": boolean, "paragraphs": number, "authors": [string], "sources": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null, "excerpt": string, "reprints": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null}]}]}]}, best first.`;
+--json prints {"reference": "Daniel 8:14", "verses": [{"book": 27, "chapter": 8, "verse": 14}], "ties": [{"reference": "Revelation 14:12", "book": 66, "chapter": 14, "verse": 12, "text": string, "kind": "together", "passage": boolean, "paragraphs": number, "authors": [string], "sources": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null, "excerpt": string, "quoted": [string], "reprints": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null}]}]}]}, best first.`;
 
 const failWith = (message: string) =>
   Effect.gen(function* () {

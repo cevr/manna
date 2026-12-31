@@ -73,6 +73,11 @@ func Refs(s Indexes, paragraph int) []int fails find.Unavailable {
 	[]int{}
 }
 
+func Quoted(s Indexes, paragraph int) []find.Quotation fails find.Unavailable {
+	for each in s.Cited { if each.ID == paragraph { return slices.SortStableFunc(each.Quoted, func(a find.Quotation, b find.Quotation) int { a.Key - b.Key }) } }
+	[]find.Quotation{}
+}
+
 func citedAs(each ties.Paragraph) find.Cited { find.Cited{Ref: each.Ref, Book: each.Book, Writer: each.Writer} }
 
 // printings is the paragraphs that print a witness's text, the earliest first,

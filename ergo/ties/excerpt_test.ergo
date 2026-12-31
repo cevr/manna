@@ -17,7 +17,7 @@ test ACitationNamesItsVersesAndItsBook {
 	assert len(citations("1234:5 and 6:x")) == 1
 }
 
-func excerpt(text string, asked int, other int) Excerpt { ExcerptOf(javascript.Units(text), citations(text), []int{asked}, other) }
+func excerpt(text string, asked int, other int) Excerpt { ExcerptOf(javascript.Units(text), citations(text), []int{asked}, other, []find.Quotation{}) }
 
 let dan = find.KeyOf(find.Verse{Book: 27, Chapter: 8, Verse: 14})
 let rev = find.KeyOf(find.Verse{Book: 66, Chapter: 14, Verse: 6})
@@ -57,4 +57,13 @@ test ACitationListIsBare {
 	assert Bare(books, "one two three four five 6 a b")
 	assert !Bare(books, "one two three four five six")
 	assert !Bare(books, "Danny, readers, andes, three four five")
+}
+
+// AQuotedVerseIsCitedWhereItsWordsStart: a verse that a paragraph names nowhere
+// is shown by the sentence that quotes it.
+test AQuotedVerseIsCitedWhereItsWordsStart {
+	let text = "Before it. Dan. 8:14 is the time. He cried, “Fear God, and give glory to him.” After it."
+	let at = len(javascript.Units("Before it. Dan. 8:14 is the time. He cried, “"))
+	let found = ExcerptOf(javascript.Units(text), citations(text), []int{dan}, rev, []find.Quotation{find.Quotation{Key: rev, At: at}})
+	assert strings.HasPrefix(found.Text, "Dan. 8:14 is the time. He cried, “Fear God") && found.Gap == (Some[int]{Value: 1})
 }

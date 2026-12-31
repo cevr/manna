@@ -59,6 +59,14 @@ export const refsOf = (db: Database): ((paragraph: number) => readonly number[])
   return (paragraph) => statement.all(paragraph).map((row) => row.verse);
 };
 
+/** Each verse a paragraph quotes and names nowhere, with where in its text the quoted words start. */
+export const quotedOf = (db: Database): ((paragraph: number) => ReadonlyMap<number, number>) => {
+  const statement = db.prepare<{ readonly verse: number; readonly at: number }, [number]>(
+    "SELECT verse, at FROM refs WHERE para = ? AND kind = 'quoted' ORDER BY verse",
+  );
+  return (paragraph) => new Map(statement.all(paragraph).map((row) => [row.verse, row.at]));
+};
+
 /** Who wrote a paragraph by the index's `writer`, which is empty where its book's author did. */
 export const writerIn = (writer: string): Option.Option<string> =>
   Option.liftPredicate(writer, (name) => name !== '');
@@ -136,6 +144,7 @@ export const readerOf = (verses: Database, pioneer: Database): FindReader => {
     },
     paragraphs: looseParagraphs(pioneer),
     refsOf: refsOf(pioneer),
+    quotedOf: quotedOf(pioneer),
     printingsOf: printingsOf(pioneer),
     matches: (word, key) => matches.all(anyOf([word]), key).length > 0,
     verseText: (key) => texts.get(key) ?? '',

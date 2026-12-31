@@ -174,7 +174,12 @@ const indexOf = (paragraphs: readonly Paragraph[]) => {
     new Int8Array(KJV.length * FIND_WIDTH),
   ]);
   const pioneer = new Database(':memory:');
-  buildPioneer(egw, pioneer, books, [...versesOf(verses).values()]);
+  buildPioneer(
+    egw,
+    pioneer,
+    books,
+    [...versesOf(verses)].map(([key, text]) => ({ key, text })),
+  );
   const bookOf = (id: number) => Option.fromUndefinedOr(books.find((row) => row.id === id));
   const reader = readerOf(verses, pioneer);
   const tiesReader = tiesReaderOf(verses, pioneer);
@@ -232,13 +237,18 @@ describe('a paragraph printed more than once', () => {
         {
           book: book(1, 'FIRST', { year: 1890 }),
           ref: 'FIRST 1.1',
-          text: SARAI,
-          cites: [GEN_16_1],
+          text: VICTORY,
+          cites: [REV_21_7],
         },
-        { book: book(2, 'LAST', { year: 1895 }), ref: 'LAST 1.1', text: SARAI, cites: [GEN_16_2] },
+        {
+          book: book(2, 'LAST', { year: 1895 }),
+          ref: 'LAST 1.1',
+          text: VICTORY,
+          cites: [REV_3_21],
+        },
       ]);
-      expect(named(find('Sarai expectation', GEN_16_2))).toEqual([['LAST 1.1', 'FIRST 1.1']]);
-      expect(named(find('Sarai expectation', GEN_16_1))).toEqual([['FIRST 1.1', 'LAST 1.1']]);
+      expect(named(find('overcomer victories', REV_3_21))).toEqual([['LAST 1.1', 'FIRST 1.1']]);
+      expect(named(find('overcomer victories', REV_21_7))).toEqual([['FIRST 1.1', 'LAST 1.1']]);
     }),
   );
 
@@ -358,7 +368,8 @@ describe('a paragraph printed more than once', () => {
         { book: second, ref: 'B2 7.1', text: quoting(2), cites: [REV_3_21, REV_21_7] },
         { book: second, ref: 'B2 7.2', text: verse, cites },
       ]);
-      expect(named(ties(GEN_16_1)[0]?.sources ?? [])).toEqual([['B1 1.2', 'B2 7.2']]);
+      const beside = ties(GEN_16_1).find((tie) => tie.key === GEN_16_2);
+      expect(named(beside?.sources ?? [])).toEqual([['B1 1.2', 'B2 7.2']]);
       expect(ties(REV_3_21)[0]?.paragraphs).toBe(2);
     }),
   );

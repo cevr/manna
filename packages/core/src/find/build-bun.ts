@@ -30,7 +30,8 @@ import {
   type Encode,
   type FindEncoderUnavailable,
 } from './encoder-transformers.js';
-import { FIND_WIDTH, verseKey } from './rank.js';
+import { QUOTED_RULE, quotedVersesIn, type QuotedVerse, type ScriptureVerse } from './quoted.js';
+import { FIND_WIDTH, verseKey, type CitationKind } from './rank.js';
 import { REPRINT_RULE, reprintGroups } from './reprints.js';
 import { FindBuildFailed, type FindBuilt } from './service.js';
 import { versesOf } from './reader-bun.js';
@@ -70,13 +71,15 @@ export const buildVerses = (source: Database, target: Database): number => {
   return rows.length;
 };
 
+/** One verse a paragraph cites, by the paragraph's row in the corpus: the verse's `verseKey`, how the
+ *  paragraph cites it, and where a quoted one's words start. */
 interface RefRow {
   readonly id: number;
   readonly bookId: number;
   readonly order: number;
-  readonly book: number;
-  readonly chapter: number;
   readonly verse: number;
+  readonly kind: CitationKind;
+  readonly at: Option.Option<number>;
 }
 
 interface BookRow {
@@ -86,13 +89,18 @@ interface BookRow {
   readonly author: string;
 }
 
+/** A paragraph as the corpus holds it: its row, and what the line reads of it. */
+interface StoredParagraph extends BookParagraph {
+  readonly id: number;
+}
+
 /** Each paragraph of one corpus book as the line reads it: its ref code, the ref it is cited by,
  *  its place, its printed page and its text. */
 const bookParagraphs = (source: Database) => {
-  const query = source.prepare<BookParagraph, [number]>(
-    `SELECT ref_code AS code, coalesce(refcode_short, ref_code) AS ref, puborder AS "order",
+  const query = source.prepare<StoredParagraph, [number]>(
+    `SELECT rowid AS id, ref_code AS code, coalesce(refcode_short, ref_code) AS ref, puborder AS "order",
        coalesce(page_number, 0) AS page, coalesce(content_text, '') AS text
-     FROM paragraphs WHERE book_id = ?`,
+     FROM paragraphs WHERE book_id = ? ORDER BY puborder`,
   );
   return (book: number) => query.all(book);
 };
@@ -105,44 +113,73 @@ const paragraphsOfBook = (source: Database) => {
   return (book: number) => query.all(book);
 };
 
-/** Each verse one corpus book's paragraphs cite in print, once a paragraph, read from their text. */
-const printedRefs = (source: Database) => {
-  const query = source.prepare<
-    { readonly id: number; readonly order: number; readonly text: string },
-    [number]
-  >(
-    `SELECT rowid AS id, puborder AS "order", coalesce(content_text, '') AS text
-     FROM paragraphs WHERE book_id = ? ORDER BY puborder`,
+/** Each verse a text names in print, in figures or in words, once. */
+const printedVerses = (text: string): ReadonlySet<number> =>
+  new Set(
+    [
+      ...readCitations(text, Option.none(), [], noBible).citations.flatMap(({ book, verses }) =>
+        verses.map((verse) => ({ book, ...verse })),
+      ),
+      ...wordedVerses(text),
+    ].map(({ book, chapter, verse }) => verseKey(book, chapter, verse)),
   );
-  return (bookId: number): readonly RefRow[] =>
-    query.all(bookId).flatMap(({ id, order, text }) => {
-      const cited = [
-        ...readCitations(text, Option.none(), [], noBible).citations.flatMap(({ book, verses }) =>
-          verses.map((verse) => ({ book, ...verse })),
-        ),
-        ...wordedVerses(text),
-      ].map((verse) => ({ id, bookId, order, ...verse }));
-      return [
-        ...new Map(
-          cited.map((ref) => [verseKey(ref.book, ref.chapter, ref.verse), ref] as const),
-        ).values(),
-      ];
-    });
-};
 
-/** Each verse a corpus's paragraphs cite: by its links, and by the print of each `kept` book none
- *  of whose paragraphs has a linked verse. */
-const citedRefs = (source: Database, kept: readonly number[]): readonly RefRow[] => {
-  const linked = source
-    .query<RefRow, []>(
-      `SELECT p.rowid AS id, p.book_id AS bookId, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
+/** Each verse the corpus links to one of its paragraphs. */
+const linkedRefs = (source: Database): readonly RefRow[] =>
+  source
+    .query<Omit<RefRow, 'kind' | 'at'>, []>(
+      `SELECT p.rowid AS id, p.book_id AS bookId, p.puborder AS "order",
+         r.bible_book * 1000000 + r.bible_chapter * 1000 + r.bible_verse AS verse
        FROM paragraph_bible_refs r
        JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
        WHERE r.bible_verse IS NOT NULL`,
     )
-    .all();
-  const withLinks = new Set(linked.map((ref) => ref.bookId));
-  return [...linked, ...kept.filter((book) => !withLinks.has(book)).flatMap(printedRefs(source))];
+    .all()
+    .map((row) => ({ ...row, kind: 'linked', at: Option.none() }));
+
+/** The verses a paragraph's print names, read only in a book with no `linked` verse. */
+const printedIn = (text: string, linked: readonly RefRow[]): ReadonlySet<number> => {
+  if (linked.length > 0) return new Set();
+  return printedVerses(text);
+};
+
+/** Each verse one kept book's paragraphs cite, each by the first of the kinds that finds it: linked;
+ *  printed, in a book with no `linked` verse; quoted, in the words of `kept`, the text the line keeps. A
+ *  verse quoted where the paragraph prints its reference unlinked is printed. */
+const bookRefs = (
+  bookId: number,
+  paragraphs: readonly StoredParagraph[],
+  linked: readonly RefRow[],
+  kept: ReadonlyMap<number, string>,
+  quotedIn: (text: string) => readonly QuotedVerse[],
+): readonly RefRow[] => {
+  const linkedIn = Map.groupBy(linked, (ref) => ref.order);
+  return paragraphs.flatMap(({ id, order, text }) => {
+    const refOf = (verse: number, kind: CitationKind, at = Option.none<number>()): RefRow => ({
+      id,
+      bookId,
+      order,
+      verse,
+      kind,
+      at,
+    });
+    const links = linkedIn.get(order) ?? [];
+    const named = [
+      ...links,
+      ...[...printedIn(text, linked)].map((verse) => refOf(verse, 'printed')),
+    ];
+    const cited = new Set(named.map((ref) => ref.verse));
+    const quoted = quotedIn(kept.get(order) ?? '').filter(({ key }) => !cited.has(key));
+    if (quoted.length === 0) return named;
+    const printed = printedVerses(text);
+    return [
+      ...named,
+      ...quoted.map(({ key, at }) => {
+        if (printed.has(key)) return refOf(key, 'printed');
+        return refOf(key, 'quoted', Option.some(at));
+      }),
+    ];
+  });
 };
 
 /** When a paragraph was printed, to put its group's printings in order: its item's date when its book
@@ -158,8 +195,8 @@ const printedOn = (book: PioneerBook, ref: string): string =>
  *  book ruled kept, the paragraph not dated after its author's death, not a page another kept
  *  book holds, not in a later printing's apparatus, later notes cut) out of an
  *  egw-paragraphs.db into `target`: its text under a stemmed word index, its book and ref, and
- *  the verses it cites, by the corpus's links or, in a book with no linked verse, as its text prints them.
- *  Paragraphs that are one text reprinted (`reprintGroups`, `scripture` the verses' texts) carry one
+ *  the verses it cites, each marked `linked`, `printed` or `quoted` (`bookRefs`), a quoted one by its words in `scripture`.
+ *  Paragraphs that are one text reprinted (`reprintGroups`) carry one
  *  `witness`, the group's earliest printing, and their `place` in it from the earliest on; another
  *  is its own witness. `writer` is who wrote the paragraph where the book's row names another than
  *  its author, else empty. Every corpus book's ruling and counts go into `books`, kept or not. */
@@ -167,7 +204,7 @@ export const buildPioneer = (
   source: Database,
   target: Database,
   list: readonly PioneerBook[] = pioneerLine().books,
-  scripture: readonly string[] = [],
+  scripture: readonly ScriptureVerse[] = [],
 ) => {
   const rowOf = new Map(list.map((book) => [book.id, book]));
   const books = source
@@ -178,20 +215,19 @@ export const buildPioneer = (
   const keptIds = books
     .filter((book) => rowOf.get(book.id)?.ruling === 'kept')
     .map((book) => book.id);
-  const refs = citedRefs(source, keptIds);
+  const linked = Map.groupBy(linkedRefs(source), (ref) => ref.bookId);
+  const quotedIn = quotedVersesIn(scripture);
   const kept = new Set(keptIds);
-  const onLine = refs.filter((ref) => kept.has(ref.bookId));
-  const citing = new Map<number, Set<number>>();
-  for (const ref of onLine)
-    citing.set(ref.bookId, (citing.get(ref.bookId) ?? new Set()).add(ref.order));
   const paragraphsWithText = bookParagraphs(source);
   const keptTextOf = new Map<string, string>();
   const refOf = new Map<string, string>();
   const writerOf = new Map<string, string>();
   const leftOf = new Map<string, LeftOut>();
-  const readCiting = (row: PioneerBook, orders: ReadonlySet<number>) => {
+  const readCiting = (row: PioneerBook): readonly RefRow[] => {
     const paragraphs = paragraphsWithText(row.id);
     const read = readBook(row, paragraphs);
+    const cited = bookRefs(row.id, paragraphs, linked.get(row.id) ?? [], read.kept, quotedIn);
+    const orders = new Set(cited.map((ref) => ref.order));
     for (const [order, writer] of writersOf(row, paragraphs).writers)
       writerOf.set(`${row.id}:${order}`, writer);
     for (const paragraph of paragraphs) {
@@ -205,9 +241,15 @@ export const buildPioneer = (
         leftOf.set(`${row.id}:${order}`, why),
       );
     }
+    return cited;
   };
-  for (const [id, orders] of citing)
-    Option.map(Option.fromUndefinedOr(rowOf.get(id)), (row) => readCiting(row, orders));
+  const onLine = keptIds.flatMap((id) =>
+    Option.match(Option.fromUndefinedOr(rowOf.get(id)), { onNone: () => [], onSome: readCiting }),
+  );
+  const refs = [
+    ...onLine,
+    ...[...linked].filter(([book]) => !kept.has(book)).flatMap(([, own]) => own),
+  ];
   const place = (ref: RefRow) => `${ref.bookId}:${ref.order}`;
   const keptRefs = onLine.filter((ref) => keptTextOf.has(place(ref)));
   const leftCiting = new Map(
@@ -222,7 +264,9 @@ export const buildPioneer = (
   target.run(
     'CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL, book INTEGER NOT NULL, ref TEXT NOT NULL, writer TEXT NOT NULL, witness INTEGER NOT NULL, place INTEGER NOT NULL)',
   );
-  target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
+  target.run(
+    'CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL, kind TEXT NOT NULL, at INTEGER)',
+  );
   target.run(
     'CREATE TABLE books (code TEXT, title TEXT, author TEXT, verdict TEXT, reason TEXT, detail TEXT, paragraphs INTEGER, refs INTEGER, id INTEGER)',
   );
@@ -232,7 +276,7 @@ export const buildPioneer = (
   const insertPara = target.prepare(
     'INSERT INTO paras (id, text, book, ref, writer, witness, place) VALUES (?, ?, ?, ?, ?, ?, ?)',
   );
-  const insertRef = target.prepare('INSERT INTO refs (para, verse) VALUES (?, ?)');
+  const insertRef = target.prepare('INSERT INTO refs (para, verse, kind, at) VALUES (?, ?, ?, ?)');
   const insertBook = target.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
   const paraOf = new Map(
     keptRefs.map(
@@ -250,7 +294,10 @@ export const buildPioneer = (
   );
   const ids = [...paraOf.keys()].toSorted((a, b) => a - b);
   const texts = [...paraOf].toSorted(([a], [b]) => a - b).map(([id, para]) => ({ id, ...para }));
-  const groups = reprintGroups(texts, scripture).map((group) =>
+  const groups = reprintGroups(
+    texts,
+    scripture.map((verse) => verse.text),
+  ).map((group) =>
     group
       .flatMap((at) => Option.toArray(Option.fromUndefinedOr(texts[at])))
       .map(({ id, book, ref }) => ({
@@ -280,7 +327,8 @@ export const buildPioneer = (
       const { witness, place } = printingOf.get(id) ?? { witness: id, place: 0 };
       if (para) insertPara.run(id, para.text, para.book, para.ref, para.writer, witness, place);
     }
-    for (const ref of keptRefs) insertRef.run(ref.id, verseKey(ref.book, ref.chapter, ref.verse));
+    for (const ref of keptRefs)
+      insertRef.run(ref.id, ref.verse, ref.kind, Option.getOrNull(ref.at));
     for (const book of books) {
       const row = rowOf.get(book.id);
       insertBook.run(
@@ -380,7 +428,7 @@ const sha256 = (text: string): string => new Bun.CryptoHasher('sha256').update(t
 const VERSES_FORMAT = '1';
 
 /** The pioneer index's layout version. */
-const PIONEER_FORMAT = '2';
+const PIONEER_FORMAT = '3';
 
 /** A hash of the pioneer list as `books.json` holds it. */
 const listStamp = (): string =>
@@ -413,10 +461,13 @@ export const sourceReaderStamp = (): string =>
       PREDICTION,
       ...YEAR_PATTERNS,
       printedOn,
-      citedRefs,
-      printedRefs,
+      linkedRefs,
+      printedVerses,
+      printedIn,
+      bookRefs,
       ...CITATION_RULE,
       ...WORDED_RULE,
+      ...QUOTED_RULE,
       ...REPRINT_RULE,
     ]
       .map(String)
@@ -629,7 +680,7 @@ export const buildFind = Effect.fn('Find.build')(function* (
           return yield* FindBuildFailed.make({ message: mismatch.value });
         }
         const bible = openReadOnly(files.verses);
-        const scripture = [...versesOf(bible).values()];
+        const scripture = [...versesOf(bible)].map(([key, text]) => ({ key, text }));
         bible.close();
         const made = buildPioneer(source, db, list, scripture);
         source.close();

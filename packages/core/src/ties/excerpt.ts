@@ -83,11 +83,17 @@ export const names = (citation: Citation, key: number): boolean => {
 };
 
 /** Where the paragraph cites one of `keys`: the offset of each printed `chapter:verse` that
- *  names one of them, a citation whose words name another book left out. */
-const citationsOf = (text: string, keys: readonly number[]): readonly number[] =>
-  citationsIn(text)
+ *  names one of them, a citation whose words name another book left out, and of each it quotes alone. */
+const citationsOf = (
+  text: string,
+  keys: readonly number[],
+  quoted: ReadonlyMap<number, number>,
+): readonly number[] => [
+  ...citationsIn(text)
     .filter((citation) => keys.some((key) => names(citation, key)))
-    .map((citation) => citation.at);
+    .map((citation) => citation.at),
+  ...keys.flatMap((key) => Option.toArray(Option.fromUndefinedOr(quoted.get(key)))),
+];
 
 /** Fewer words than this left in an excerpt once its citations are taken out make it bare. */
 const BARE_WORDS = 6;
@@ -166,12 +172,17 @@ export interface Excerpt {
 
 /** The sentences of a paragraph that hold its citation of one of `asked` and of `other`, the
  *  closest pair of two separate citations before one citation naming both, trimmed to `EXCERPT_LENGTH` around the citations; its opening when neither is
- *  printed. `gap` is how many sentences apart the two citations sit (none when one is not
- *  printed). */
-export const excerptOf = (text: string, asked: readonly number[], other: number): Excerpt => {
+ *  printed. A verse in `quoted` is cited where its words start. `gap` is how many sentences apart the
+ *  two citations sit (none when one is not printed). */
+export const excerptOf = (
+  text: string,
+  asked: readonly number[],
+  other: number,
+  quoted: ReadonlyMap<number, number> = new Map(),
+): Excerpt => {
   const starts = sentenceStarts(text);
-  const here = citationsOf(text, asked);
-  const there = citationsOf(text, [other]);
+  const here = citationsOf(text, asked, quoted);
+  const there = citationsOf(text, [other], quoted);
   const sentenceOf = (at: number) => starts.findLastIndex((start) => start <= at);
   const pairs = here.flatMap((a) => there.map((b) => [a, b] as const));
   const best = pairs.toSorted(

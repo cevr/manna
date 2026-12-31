@@ -220,6 +220,89 @@ describe('manna find', () => {
   );
 
   it.effect(
+    'cites a verse a kept paragraph has in quotation marks, once, by the first of link, print and quotation',
+    () =>
+      Effect.sync(() => {
+        const [gen, creed, just, rev, isaiah, jeremiah] = [
+          verseKey(1, 6, 1),
+          verseKey(1, 9, 29),
+          verseKey(45, 1, 17),
+          verseKey(66, 14, 12),
+          verseKey(23, 45, 11),
+          verseKey(24, 33, 2),
+        ];
+        const scripture = [
+          { key: gen, text: 'And it came to pass, when men began to multiply on the earth,' },
+          { key: creed, text: 'And it came to pass, after many days had been, that he died.' },
+          {
+            key: isaiah,
+            text: 'Thus saith the LORD, the Holy One of Israel, and his Maker, Ask me of things to come',
+          },
+          {
+            key: jeremiah,
+            text: 'Thus saith the LORD the maker thereof, the LORD that formed it, to establish it;',
+          },
+          {
+            key: just,
+            text: 'For therein is the righteousness of God revealed from faith to faith: as it is written, The just shall live by faith.',
+          },
+          {
+            key: rev,
+            text: 'Here is the patience of the saints: here are they that keep the commandments of God, and the faith of Jesus.',
+          },
+        ];
+        const REV =
+          'Here is the patience of the saints; here are they that keep the commandments of God';
+        const texts = [
+          `The third angel cries, “${REV}, and the faith of Jesus.” Amen.`,
+          'He said, “The seventh day is the Sabbath of the fourth commandment, and we keep it.”',
+          'So we read, “And it came to pass,” and again, “Thus saith the Lord,” and no more.',
+          `Rev. 14:12: “${REV}.”`,
+          `Hear it: “${REV}.”`,
+          `He wrote with no marks: ${REV}, and the faith of Jesus.`,
+          'Faith is all: “The just shall live by faith.” “The just shall live by faith.”',
+        ];
+        const { egw, list } = fixture(3);
+        egw.run("INSERT INTO books VALUES (7, 'Uriah Smith', 'B7', 'Book 7')");
+        const insert = egw.prepare('INSERT INTO paragraphs VALUES (7, ?, ?, ?, ?, ?)');
+        texts.forEach((text, at) => insert.run(`p${at}`, `B7 ${at}.1`, at, at, text));
+        egw.run("INSERT INTO paragraph_bible_refs VALUES (7, 'p4', 66, 14, 12)");
+        const row: PioneerBook = {
+          id: 7,
+          code: 'B7',
+          title: 'Book 7',
+          author: 'Uriah Smith',
+          kind: 'book',
+          ruling: 'kept',
+          rule: 'fixture',
+          yearFrom: 'fixture',
+          yearBasis: 'none',
+        };
+        const db = new Database(':memory:');
+        buildPioneer(egw, db, [...list, row], scripture);
+        const cited = db
+          .query<
+            {
+              readonly ref: string;
+              readonly verse: number;
+              readonly kind: string;
+              readonly at: number;
+            },
+            []
+          >(
+            'SELECT p.ref, r.verse, r.kind, coalesce(r.at, -1) AS at FROM refs r JOIN paras p ON p.id = r.para WHERE p.book = 7 ORDER BY 1, 2',
+          )
+          .all();
+        expect(cited.map(({ ref, verse, kind, at }) => [ref, verse, kind, at])).toEqual([
+          ['B7 0.1', rev, 'quoted', 'The third angel cries, “'.length],
+          ['B7 3.1', rev, 'printed', -1],
+          ['B7 4.1', rev, 'linked', -1],
+          ['B7 6.1', just, 'quoted', 'Faith is all: “'.length],
+        ]);
+      }),
+  );
+
+  it.effect(
     'reads a kept book with no linked citation by the references it prints, and every other by its links',
     () =>
       Effect.sync(() => {

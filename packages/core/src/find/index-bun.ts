@@ -36,6 +36,7 @@ export {
   looseVerses,
   paragraphOf,
   printingsOf,
+  quotedOf,
   refsOf,
   versesOf,
   writerIn,

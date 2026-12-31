@@ -5,7 +5,7 @@ import strings
 
 let line = pioneers.Read("1\tA1\tFirst\tUriah Smith\tkept\tr\timprint\t1890\t0\t0\n2\tB1\tSecond\tJ. N. Andrews\tkept\tr\timprint\t1860\t0\t0\n3\tC1\tThird\tUriah Smith\tkept\tr\timprint\t1870\t0\t0\n4\tD1\tLate\tA Compiler\tout\tr\timprint\t1990\t0\t0\n")
 
-func paragraph(id int, book int, text string, verses []int) ties.Paragraph { ties.Paragraph{ID: id, Book: book, Ref: "R " + find.ReferenceOf(id), Text: text, Writer: "", Witness: id, Place: 0, Verses: verses} }
+func paragraph(id int, book int, text string, verses []int) ties.Paragraph { ties.Paragraph{ID: id, Book: book, Ref: "R " + find.ReferenceOf(id), Text: text, Writer: "", Witness: id, Place: 0, Verses: verses, Quoted: []find.Quotation{}} }
 
 let asked = 27008014
 let near = 27008011
@@ -177,4 +177,38 @@ test AReprintCountsOnce {
 	assert len(his) == 1 && his[0].Paragraphs == 1 && his[0].Authors == []string{"E. J. Waggoner"}
 	assert his[0].Sources[0].Filed[0].Code == "A1" && his[0].Sources[0].Reprints[0].Filed[0].Code == "B1"
 	assert strings.Contains(ties.TiesText([]int{hagar}, his), "\n     also printed: R ")
+}
+
+// quoting is a paragraph that names Genesis 16:2 and has the words of 16:1 in
+// quotation marks alone.
+let quoting = Indexes{
+	Verses: lessons.Verses,
+	Cited:  []ties.Paragraph{quotingHagar()},
+}
+
+func quotingHagar() ties.Paragraph {
+	let mut out = paragraph(9, 1, "Genesis 16:2 and the expectation: “Sarai bare him no children.”", []int{hagar, sarai})
+	out.Quoted = []find.Quotation{find.Quotation{Key: hagar, At: 35}}
+	out
+}
+
+// AVerseQuotedAloneIsMarked: find and ties say which verse a paragraph quotes
+// and names nowhere, as text and as JSON.
+test AVerseQuotedAloneIsMarked {
+	let found = with context { find.Index: quoting } {
+		find.Search(find.Ask{Query: "sarai expectation", Vector: []int8{1, 0}, Limit: 5, Book: None}, line) catch {
+		case find.Unavailable:
+			[]find.Result{}
+		}
+	}
+	for each in found { assert each.Pioneers[0].Quoted == (each.Key == hagar) }
+	assert strings.Contains(find.ResultsText("x", found), " (quoted, not named)\n")
+	let tied = with context { ties.Index: quoting } {
+		ties.Of(ties.Ask{Verses: []int{sarai}, Limit: 5, Author: None}, line) catch {
+		case find.Unavailable, ties.NoVerse:
+			[]ties.Tie{}
+		}
+	}
+	assert strings.Contains(ties.TiesText([]int{sarai}, tied), " (quoted, not named: Genesis 16:1)\n")
+	assert strings.Contains(ties.TiesJSON([]int{sarai}, tied), "\"Genesis 16:1\"\n")
 }

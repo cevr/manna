@@ -19,7 +19,7 @@ func Citing(s Store, key int) []ties.Paragraph fails find.Unavailable {
 	let mut out = []ties.Paragraph{}
 	for row in rows {
 		let id = store.Integer(row, 0)
-		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Writer: store.Text(row, 4), Witness: store.Integer(row, 5), Place: store.Integer(row, 6), Verses: try s.files.Refs(id)})
+		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Writer: store.Text(row, 4), Witness: store.Integer(row, 5), Place: store.Integer(row, 6), Verses: try s.files.Refs(id), Quoted: try s.files.Quoted(id)})
 	}
 	out
 }
