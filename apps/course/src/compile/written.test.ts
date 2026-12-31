@@ -6,10 +6,32 @@ import { content, lineOf, refusalOf, textOf } from './fixtures.ts';
 import { compileSite } from './site.ts';
 
 const site = Effect.runSync(compileSite(content));
-const lesson = Schema.decodeSync(Schema.fromJsonString(SiteFile))(
-  site.files.get('lesson-33') ?? '',
-);
-const at = 'lessons/033';
+const decode = Schema.decodeSync(Schema.fromJsonString(SiteFile));
+
+/** Each written lesson, with words only its own forms hold and the number of pictures it shows. */
+const WRITTEN = [
+  {
+    n: 31,
+    chapter: 'Daniel was about eighteen years old.',
+    key: 'To be given plain food and water for ten days.',
+    outline: 'Daniel Purposed in His Heart',
+    source: 'Haskell, SDP 24.1',
+    slides: 'Slides 31. Four Captives Who Said No',
+    pictures: 14,
+  },
+  {
+    n: 33,
+    chapter: 'The king of Babylon had lost a dream.',
+    key: 'By the head of gold.',
+    outline: 'The Four Kingdoms in Order',
+    source: 'Haskell, SDP 34.1',
+    slides: 'Slides 33. Gold, Silver, Brass, Iron',
+    pictures: 5,
+  },
+] as const;
+
+const folderOf = (n: number) => `lessons/${String(n).padStart(3, '0')}`;
+const FORMS = ['chapter.md', 'guide.md', 'key.md', 'outline-study.md', 'deck.md', 'sources.md'];
 
 /** What the compiler says of the content with files of it taken out or put in. */
 const refusalWith = (change: (files: Map<string, string>) => void) => {
@@ -22,41 +44,47 @@ const refusalWith = (change: (files: Map<string, string>) => void) => {
   );
 };
 
-describe('a written lesson', () => {
-  test('is lesson 33 alone, served whole: the four forms, the key and the slides', () => {
-    expect(site.home.written).toEqual([33]);
+test('the written lessons are these, and no other', () => {
+  expect(site.home.written).toEqual(WRITTEN.map(({ n }) => n));
+});
+
+describe.each(WRITTEN)('written lesson $n', (own) => {
+  const at = folderOf(own.n);
+  const lesson = decode(site.files.get(`lesson-${String(own.n)}`) ?? '');
+
+  test('is served whole: the four forms, the key and the slides', () => {
     expect(lesson._tag).toBe('Written');
     if (lesson._tag !== 'Written') return;
-    expect(lesson.chapter.html).toContain('The king of Babylon had lost a dream.');
+    expect(lesson.chapter.html).toContain(own.chapter);
     expect(lesson.guide.html).toContain('Three plain questions.');
-    expect(lesson.key.html).toContain('By the head of gold.');
-    expect(lesson.outline.title).toBe('The Four Kingdoms in Order');
-    expect(lesson.sources.html).toContain('Haskell, SDP 34.1');
-    expect(lesson.slides.title).toBe('Slides 33. Gold, Silver, Brass, Iron');
+    expect(lesson.key.html).toContain(own.key);
+    expect(lesson.outline.title).toBe(own.outline);
+    expect(lesson.sources.html).toContain(own.source);
+    expect(lesson.slides.title).toBe(own.slides);
   });
 
-  test('shows its five pictures, each served, and the slides’ own only with the slides', () => {
+  test('shows its own pictures, each served, and the slides’ own only with the slides', () => {
     if (lesson._tag !== 'Written') return;
     const shown = (words: string) =>
       [...words.matchAll(/<img src="\/course\/([^"]+)"/g)].map((match) => match[1] ?? '');
     const { chapter, guide, key, outline, slides } = lesson;
     const teaching = [chapter, guide, key, outline].flatMap((form) => shown(form.html));
+    const served = [...site.pictures.keys()].filter((name) =>
+      name.startsWith(`lesson-${String(own.n)}-`),
+    );
     const all = [...teaching, ...shown(slides.html)];
     expect(all.toSorted().filter((name, n, names) => name !== names[n - 1])).toEqual(
-      [...site.pictures.keys()].toSorted(),
+      served.toSorted(),
     );
-    expect(site.pictures.size).toBe(5);
+    expect(served.length).toBe(own.pictures);
     expect(teaching.filter((name) => name.includes('slide'))).toEqual([]);
   });
 
-  test.each(['chapter.md', 'guide.md', 'key.md', 'outline-study.md', 'deck.md', 'sources.md'])(
-    'is refused without its %s',
-    (file) => {
-      expect(refusalWith((files) => files.delete(`${at}/${file}`))).toBe(
-        `content/${at}/${file}:1: the file is missing`,
-      );
-    },
-  );
+  test.each(FORMS)('is refused without its %s', (file) => {
+    expect(refusalWith((files) => files.delete(`${at}/${file}`))).toBe(
+      `content/${at}/${file}:1: the file is missing`,
+    );
+  });
 
   test('is refused with a picture it names missing, or one no form names', () => {
     expect(refusalWith((files) => files.delete(`${at}/image-blank.svg`))).toBe(
@@ -77,7 +105,7 @@ describe('a written lesson', () => {
       'content/lessons/192:1: the course has no lesson of this number',
     );
     expect(moved('lessons/034')).toBe(
-      'content/lessons/034/chapter.md:1: this is headed lesson 33, chapter, not lesson 34, chapter',
+      `content/lessons/034/chapter.md:1: this is headed lesson ${String(own.n)}, chapter, not lesson 34, chapter`,
     );
   });
 

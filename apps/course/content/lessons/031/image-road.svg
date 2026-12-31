@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 444" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The land between Jerusalem and Babylon</title>
+<rect width="640" height="444" fill="#f7f2e7"/>
+<g stroke="#4f86a3" stroke-width="2" fill="#cfe0e6"><path d="M0 83 L29 109 L55 109 L87 102 L113 80 L142 87 L167 76 L162 104 L155 135 L162 170 L145 204 L131 244 L125 252 L118 285 L105 309 L84 325 L40 328 L25 318 L0 311 L0 0 Z" stroke="none"/><path fill="none" d="M0 83 L29 109 L55 109 L87 102 L113 80 L142 87 L167 76 L162 104 L155 135 L162 170 L145 204 L131 244 L125 252 L118 285 L105 309 L84 325 L40 328 L25 318 L0 311"/><path d="M640 365 L622 374 L600 378 L593 400 L607 418 L618 444 L640 444 Z"/><path d="M36 378 L47 418 L69 444 L55 444 L36 409 Z"/><path d="M125 396 L109 444 L118 444 Z"/></g>
+<path d="M0 83 L0 0 H200 L167 76 L142 87 L113 80 L87 102 L55 109 L29 109 Z" fill="#f7f2e7"/>
+<path d="M144 298 L149 313 L142 328 Z" fill="#cfe0e6" stroke="#4f86a3" stroke-width="3"/>
+<g fill="none" stroke="#4f86a3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M258 0 L247 44 L236 78 L244 109 L273 115 L315 142 L342 181 L382 196 L411 216 L447 228 L470 264 L501 318 L536 331 L579 331 L618 376"/><path d="M316 30 L356 39 L389 57 L422 98 L433 144 L450 191 L469 231 L520 265 L569 294 L579 331"/></g>
+<path d="M136 297 L153 257 L175 222 L185 178 L191 151 L205 109 L240 115 L273 124 L309 150 L333 185 L382 207 L440 239 L465 261" fill="none" stroke="#b9683d" stroke-width="5" stroke-dasharray="4 11" stroke-linecap="round"/>
+<circle cx="136" cy="297" r="9" fill="#2b2a26"/><circle cx="470" cy="264" r="9" fill="#2b2a26"/>
+<text x="152" y="324" font-size="28" fill="#2b2a26" font-weight="700">Jerusalem</text><text x="338" y="312" font-size="28" fill="#2b2a26" font-weight="700">Babylon</text>
+<text x="14" y="190" font-size="24" fill="#2f5f78" font-style="italic">The Great</text><text x="14" y="218" font-size="24" fill="#2f5f78" font-style="italic">Sea</text><text x="392" y="374" font-size="24" fill="#2f5f78" font-style="italic">River Euphrates</text><text x="446" y="150" font-size="24" fill="#2f5f78" font-style="italic">River Tigris</text>
+<text x="196" y="252" font-size="24" fill="#5b574c" font-style="italic">The desert</text>
+<path d="M232 406 H290" stroke="#b9683d" stroke-width="5" stroke-dasharray="4 11" stroke-linecap="round"/><text x="304" y="414" font-size="24" fill="#2b2a26">A likely road</text>
+</svg>

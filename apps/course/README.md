@@ -76,6 +76,21 @@ supplementary, so it also refuses a chapter, guide, key or outline study that re
 `slide-*.png` is a painted verse slide; a diagram is an SVG. The deck may name the bare painting
 (`slide-1.jpg`), which is not kept here.
 
+**The pattern of a chapter** is lesson 31's. The chapter is the learner's read-through, in prose; the
+guide is the study, in the form of notes. `garden.test.ts` holds the first three rules on every
+written chapter; lesson 33, written before them, is named there until it follows.
+
+- Each section has its verses under its heading, on a line of their own, small:
+  `^[[verse:daniel-1-1-4|Daniel 1:1-4]]`.
+- Each section opens with one bold sentence that says the section, so that the bold lines read alone
+  tell the lesson. Nothing else in a section is bold. The line "After this lesson you can tell..."
+  is the chapter's summary; it has no other, and no map.
+- The last section, "What it means for us", ends with one sentence of appeal and its verse, quoted.
+- Where a point has supporting verses, the guide gives them as a chain:
+  `- Chain: Gen 3:6 (Adam gave way) → Dan 1:8 (Daniel would not eat)`.
+- A quoted verse has its reference under it and its hard words in the margin. The chapter names a
+  writer, his book and its page in the sentence; the marks `[SOP ...]` stand in `sources.md` alone.
+
 **The work so far** is `progress.json`. Each deliverable has a `state` (`not started`, `under way`,
 `in review`, `waiting for the owner` or `done`) and a `note`, which may be empty; `visuals.drawn`
 and `visuals.painted` count the plan's list of 163 that are made. Every other figure is counted from
