@@ -59,8 +59,10 @@ export const quotationsIn = (
     .map(({ from, to }) => ({ from, text: text.slice(from, to) }));
 };
 
-/** The verses by their words as numbers, one after another with a 0 between, and where each run of
- *  `LOOKUP` words stands. */
+/** The verses by their words as numbers, one after another with a 0 between. `runs` numbers each run
+ *  of `LOOKUP` words, `runAt` is the one from each word, and `versesOf` holds the verses that can
+ *  contend for a quotation by what each must share with it, `LEAST_SHARED` words in a row or the
+ *  whole of a shorter verse (`sharedKey`). */
 interface Scripture {
   readonly numberOf: ReadonlyMap<string, number>;
   readonly words: Int32Array;
@@ -69,50 +71,64 @@ interface Scripture {
     readonly from: number;
     readonly length: number;
   }[];
-  readonly verseAt: Int32Array;
-  readonly runs: ReadonlyMap<number, readonly number[]>;
+  readonly runs: ReadonlyMap<number, number>;
+  readonly runAt: Int32Array;
+  readonly versesOf: ReadonlyMap<number, readonly number[]>;
 }
 
 /** The hash of the `LOOKUP` words from `at`, none where they pass a verse's end or hold a word the
  *  King James lacks. */
-const runAt = (words: ArrayLike<number>, at: number): number => {
+const runHash = (words: ArrayLike<number>, at: number): number => {
   const [a = 0, b = 0, c = 0] = [words[at], words[at + 1], words[at + 2]];
   if (a === 0 || b === 0 || c === 0) return 0;
   return (a * 2 ** 15 + b) * 2 ** 15 + c;
 };
 
+/** The number of the run of `LOOKUP` words from each word, 0 where there is none in the King James. */
+const runNumbers = (words: Int32Array, runs: ReadonlyMap<number, number>): Int32Array =>
+  words.map((_, at) => runs.get(runHash(words, at)) ?? 0);
+
+/** The key of the `length` words, `LOOKUP` to `LEAST_SHARED`, from `at`: the runs at their two ends,
+ *  which hold them all. None where either is no run of the King James. */
+const sharedKey = (runAt: Int32Array, at: number, length: number): number => {
+  const [first = 0, last = 0] = [runAt[at], runAt[at + length - LOOKUP]];
+  if (first === 0 || last === 0) return 0;
+  return (first * 2 ** 21 + last) * 2 + (length % 2);
+};
+
 const scriptureOf = (verses: readonly ScriptureVerse[]): Scripture => {
   const numberOf = new Map<string, number>();
   const words: number[] = [];
-  const verseAt: number[] = [];
-  const placed = verses.map(({ key, text }, verse) => {
+  const placed = verses.map(({ key, text }) => {
     const from = words.length;
     for (const { word } of tokensOf(text)) {
       const number = numberOf.get(word) ?? numberOf.size + 1;
       numberOf.set(word, number);
       words.push(number);
-      verseAt.push(verse);
     }
     const length = words.length - from;
     words.push(0);
-    verseAt.push(verse);
     return { key, from, length };
   });
-  const runs = new Map<number, number[]>();
-  for (let at = 0; at < words.length; at += 1) {
-    const run = runAt(words, at);
-    if (run === 0) continue;
-    const places = runs.get(run);
-    if (places) places.push(at);
-    else runs.set(run, [at]);
-  }
-  return {
-    numberOf,
-    words: Int32Array.from(words),
-    verses: placed,
-    verseAt: Int32Array.from(verseAt),
-    runs,
-  };
+  const numbered = Int32Array.from(words);
+  const runs = new Map<number, number>();
+  numbered.forEach((_, at) => {
+    const run = runHash(numbered, at);
+    if (run !== 0 && !runs.has(run)) runs.set(run, runs.size + 1);
+  });
+  const runAt = runNumbers(numbered, runs);
+  const versesOf = new Map<number, number[]>();
+  placed.forEach(({ from, length }, verse) => {
+    const least = Math.min(LEAST_SHARED, length);
+    if (least < LOOKUP) return;
+    for (let at = from; at <= from + length - least; at += 1) {
+      const key = sharedKey(runAt, at, least);
+      const held = versesOf.get(key);
+      if (!held) versesOf.set(key, [verse]);
+      else if (held.at(-1) !== verse) held.push(verse);
+    }
+  });
+  return { numberOf, words: numbered, verses: placed, runs, runAt, versesOf };
 };
 
 /** Words in a row that a quotation shares with a verse: where they start in each, and how many. */
@@ -122,34 +138,49 @@ interface Run {
   readonly length: number;
 }
 
-/** Every longest run of `LOOKUP` or more words a quotation shares with each verse. */
+/** Every longest run of `LOOKUP` or more words a quotation shares with each verse that can contend
+ *  for it, the verses and their runs in the quotation's order. */
 const sharedRuns = (
   scripture: Scripture,
   quotation: Int32Array,
-): ReadonlyMap<number, readonly Run[]> => {
-  const shared = new Map<number, Run[]>();
-  for (let at = 0; at < quotation.length; at += 1) {
-    for (const place of scripture.runs.get(runAt(quotation, at)) ?? []) {
-      const before = quotation[at - 1] ?? 0;
-      if (before !== 0 && before === scripture.words[place - 1]) continue;
-      let length = LOOKUP;
-      while (
-        (quotation[at + length] ?? 0) !== 0 &&
-        quotation[at + length] === scripture.words[place + length]
-      )
-        length += 1;
-      const verse = scripture.verseAt[place] ?? 0;
-      const run = {
-        inQuotation: at,
-        inVerse: place - (scripture.verses[verse]?.from ?? 0),
-        length,
-      };
-      const runs = shared.get(verse);
-      if (runs) runs.push(run);
-      else shared.set(verse, [run]);
+): readonly (readonly [number, readonly Run[]])[] => {
+  const runAt = runNumbers(quotation, scripture.runs);
+  const verses = new Set<number>();
+  runAt.forEach((run, at) => {
+    if (run === 0) return;
+    for (let length = LOOKUP; length <= LEAST_SHARED; length += 1)
+      for (const verse of scripture.versesOf.get(sharedKey(runAt, at, length)) ?? [])
+        verses.add(verse);
+  });
+  if (verses.size === 0) return [];
+  const places = Map.groupBy(runAt.keys(), (at) => runAt[at] ?? 0);
+  const shared = [...verses].map((verse) => {
+    const { from = 0, length: words = 0 } = scripture.verses[verse] ?? {};
+    const runs: Run[] = [];
+    for (let place = from; place < from + words; place += 1) {
+      const run = scripture.runAt[place] ?? 0;
+      if (run === 0) continue;
+      for (const at of places.get(run) ?? []) {
+        const before = quotation[at - 1] ?? 0;
+        if (before !== 0 && before === scripture.words[place - 1]) continue;
+        let length = LOOKUP;
+        while (
+          (quotation[at + length] ?? 0) !== 0 &&
+          quotation[at + length] === scripture.words[place + length]
+        )
+          length += 1;
+        runs.push({ inQuotation: at, inVerse: place - from, length });
+      }
     }
-  }
-  return shared;
+    runs.sort((a, b) => a.inQuotation - b.inQuotation || a.inVerse - b.inVerse);
+    return [verse, runs] as const;
+  });
+  const starts = ([verse, runs]: readonly [number, readonly Run[]]) =>
+    [runs[0]?.inQuotation ?? 0, verse] as const;
+  return shared.toSorted((a, b) => {
+    const [[atA, verseA], [atB, verseB]] = [starts(a), starts(b)];
+    return atA - atB || verseA - verseB;
+  });
 };
 
 /** What a verse shares with one quotation: its longest run, and the stretch about it that the
@@ -195,7 +226,7 @@ const overlap = (a: Run, b: Run): boolean =>
  *  or when `LEAST_PART` words in a row, half the verse or more, do. */
 const versesQuoted = (scripture: Scripture, quotation: Int32Array): readonly Contender[] => {
   const lengthOf = (verse: number) => scripture.verses[verse]?.length ?? 0;
-  const contenders = [...sharedRuns(scripture, quotation)]
+  const contenders = sharedRuns(scripture, quotation)
     .filter(([verse, runs]) =>
       runs.some(({ length }) => length >= Math.min(LEAST_SHARED, lengthOf(verse))),
     )
@@ -252,26 +283,27 @@ const LONG_FOR_LINE = 40;
 
 /** The words of the one quotation a short paragraph holds. */
 const loneQuotation = (text: string): Option.Option<string> => {
-  const quotations = quotationsIn(text)
-    .map((quotation) => tokensOf(quotation.text))
+  const quotations = quotationsIn(text);
+  if (quotations.length === 0) return Option.none();
+  if (text.matchAll(TOKEN).take(LONG_FOR_LINE).toArray().length === LONG_FOR_LINE)
+    return Option.none();
+  const read = quotations
+    .map((quotation) => tokensOf(quotation.text).map(({ word }) => word))
     .filter((words) => words.length > 0);
-  const [quotation = []] = quotations;
-  return Option.liftPredicate(
-    quotation.map(({ word }) => word).join(' '),
-    () => quotations.length === 1 && tokensOf(text).length < LONG_FOR_LINE,
-  );
+  return Option.liftPredicate((read[0] ?? []).join(' '), () => read.length === 1);
 };
 
-/** Whether a paragraph of a book is one of its standing lines, by the book's paragraphs: a motto
- *  that a paper prints in issue after issue, alone or with the date. It says nothing of the verse. */
-export const standingLineIn = (texts: Iterable<string>): ((text: string) => boolean) => {
-  const times = new Map<string, number>();
-  for (const text of texts) {
-    for (const words of Option.toArray(loneQuotation(text)))
-      times.set(words, (times.get(words) ?? 0) + 1);
-  }
-  return (text) =>
-    Option.exists(loneQuotation(text), (words) => (times.get(words) ?? 0) >= LEAST_STANDING);
+/** Which paragraphs of a book are its standing lines, by their places and texts: a motto that a paper
+ *  prints in issue after issue, alone or with the date. It says nothing of the verse. */
+export const standingLines = (texts: ReadonlyMap<number, string>): ReadonlySet<number> => {
+  const lone = [...texts].flatMap(([place, text]) =>
+    Option.toArray(loneQuotation(text)).map((words) => ({ place, words })),
+  );
+  return new Set(
+    [...Map.groupBy(lone, ({ words }) => words).values()]
+      .filter((alike) => alike.length >= LEAST_STANDING)
+      .flatMap((alike) => alike.map(({ place }) => place)),
+  );
 };
 
 /** What the verses a paragraph quotes are read by, for the index's stamp. */
@@ -284,7 +316,9 @@ export const QUOTED_RULE: readonly unknown[] = [
   TOKEN,
   tokensOf,
   quotationsIn,
-  runAt,
+  runHash,
+  runNumbers,
+  sharedKey,
   scriptureOf,
   sharedRuns,
   contenderOf,
@@ -294,5 +328,5 @@ export const QUOTED_RULE: readonly unknown[] = [
   LEAST_STANDING,
   LONG_FOR_LINE,
   loneQuotation,
-  standingLineIn,
+  standingLines,
 ];

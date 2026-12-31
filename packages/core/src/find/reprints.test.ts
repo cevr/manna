@@ -46,6 +46,14 @@ const EGYPTIAN =
 const VICTORY =
   'All the promises of final happiness are to the overcomer, Rev. 3:21, and he inherits all things, Rev. 21:7. An overcomer is one who gains victories, and the inheriting is not the overcoming; that is only the reward.';
 
+/** One paragraph in its three parts, which printings cut at its start or its end. */
+const HOPE = [
+  'Many read of that promise and pass on without stopping to consider what it meant for a household so old.',
+  'Yet the word had been given, and no delay of years could make it void; the servant who waited was to learn that patience is itself a gift, and that every hand laid upon the work to hasten it only added sorrow to the tent.',
+  'Let the reader ask himself how often he has done the same and called it zeal.',
+  'A steward may keep his accounts in good order and yet forget whose money fills the chest; so a church may count its members, its houses and its missions, and lose sight of the One by whose breath all of them live, until some morning finds the lamps burning over an empty room.',
+];
+
 /** Three extracts of one book of sermons, each a quotation under the same credit line. */
 const SERMONS = [
   [
@@ -399,6 +407,82 @@ describe('a paragraph printed more than once', () => {
         { book: book(2, 'B', { year: 1891 }), ref: 'B 1.1', text: `${SARAI} ${VICTORY}`, cites },
       ]);
       expect(ties(GEN_16_1)[0]?.paragraphs).toBeGreaterThan(1);
+    }),
+  );
+
+  it.effect('is one text whatever stands between it and the paragraph it is known by', () =>
+    Effect.sync(() => {
+      const verse = `“${KJV[1]?.[1]}” Gen. 16:2.`;
+      const known = [REV_3_21, REV_21_7];
+      const lines = ['a', 'b', 'c'].map((one) => `“${KJV[3]?.[1]}” ${one} ${one} ${one}.`);
+      const page = (paper: PioneerBook, between: readonly string[]) => [
+        { book: paper, ref: `${paper.code} 1.1`, text: VICTORY, cites: known },
+        ...between.map((text, at) => ({
+          book: paper,
+          ref: `${paper.code} 2.${at}`,
+          text,
+          cites: [REV_21_7],
+        })),
+        {
+          book: paper,
+          ref: `${paper.code} 3.1`,
+          text: verse,
+          cites: [GEN_16_1, GEN_16_2],
+        },
+      ];
+      const { ties } = indexOf([
+        ...page(book(1, 'LIFSK', { year: 1888 }), []),
+        ...page(book(2, 'LS88', { year: 1889 }), lines),
+      ]);
+      expect(named(ties(GEN_16_1)[0]?.sources ?? [])).toEqual([['LIFSK 3.1', 'LS88 3.1']]);
+    }),
+  );
+
+  it.effect('is one text with every printing of it, though not each two are alike', () =>
+    Effect.sync(() => {
+      const cites = [GEN_16_1, GEN_16_2];
+      const texts = [
+        HOPE.slice(1, 2),
+        HOPE.slice(0, 2),
+        HOPE.slice(0, 3),
+        HOPE.toReversed(),
+        HOPE.toReversed(),
+      ].map((parts) => parts.join(' '));
+      const { ties } = indexOf(
+        texts.map((text, at) => ({
+          book: book(at + 1, `B${at}`, { year: 1890 + at }),
+          ref: `B${at} 1.1`,
+          text,
+          cites,
+        })),
+      );
+      expect(named(ties(GEN_16_1)[0]?.sources ?? [])).toEqual([
+        ['B0 1.1', 'B1 1.1', 'B2 1.1', 'B3 1.1', 'B4 1.1'],
+      ]);
+    }),
+  );
+
+  it.effect('is not another row of a list in its book, told by the numbers it prints', () =>
+    Effect.sync(() => {
+      const cites = [GEN_16_1, GEN_16_2];
+      const sons = (name: string, many: string, at: string) =>
+        `• ${name} had ${many} sons, whose descendants formed the tribe which bore his name. ${at}.`;
+      const rows = [
+        ['CIS 292.3', sons('Reuben', 'four', '1 Chronicles 5:3')],
+        ['CIS 298.2', sons('Simeon', 'six', 'Genesis 46:10')],
+        ['CIS 304.3', sons('Levi', 'three', 'Genesis 46:11')],
+      ] as const;
+      const first = book(1, 'CIS', { year: 1914 });
+      const again = book(2, 'CIS2', { year: 1920 });
+      const { ties } = indexOf([
+        ...rows.map(([ref, text]) => ({ book: first, ref, text, cites })),
+        { book: again, ref: 'CIS2 9.1', text: sons('Reuben', 'four', '1 Chronicles v, 3'), cites },
+      ]);
+      expect(named(ties(GEN_16_1)[0]?.sources ?? []).toSorted()).toEqual([
+        ['CIS 292.3', 'CIS2 9.1'],
+        ['CIS 298.2'],
+        ['CIS 304.3'],
+      ]);
     }),
   );
 

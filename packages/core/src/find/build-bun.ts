@@ -33,7 +33,7 @@ import {
 import {
   QUOTED_RULE,
   quotedVersesIn,
-  standingLineIn,
+  standingLines,
   type QuotedVerse,
   type ScriptureVerse,
 } from './quoted.js';
@@ -160,11 +160,10 @@ const bookRefs = (
   quotedIn: (text: string) => readonly QuotedVerse[],
 ): readonly RefRow[] => {
   const linkedIn = Map.groupBy(linked, (ref) => ref.order);
-  const isStanding = standingLineIn(kept.values());
+  const standing = standingLines(kept);
   const quotedAt = (order: number): readonly QuotedVerse[] => {
-    const words = kept.get(order) ?? '';
-    if (isStanding(words)) return [];
-    return quotedIn(words);
+    if (standing.has(order)) return [];
+    return quotedIn(kept.get(order) ?? '');
   };
   return paragraphs.flatMap(({ id, order, text }) => {
     const refOf = (verse: number, kind: CitationKind, at = Option.none<number>()): RefRow => ({

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect } from 'effect';
 
-import { quotedVersesIn, standingLineIn } from './quoted.js';
+import { quotedVersesIn, standingLines } from './quoted.js';
 
 const MATTHEW = 40024033;
 const MARK = 41013029;
@@ -75,11 +75,12 @@ describe('quotedVersesIn', () => {
           (_, at) => `${motto} BATTLE CREEK, MAY ${at}, 1855`,
         );
         const heading = '“Here is the patience of the saints.”';
-        const isStanding = standingLineIn([...issues, heading, heading]);
-        expect(issues.map(isStanding)).toEqual(issues.map(() => true));
-        expect(isStanding(heading)).toBe(false);
-        expect(isStanding(`${motto} ${'So he prayed for us all. '.repeat(6)}`)).toBe(false);
-        expect(isStanding(`${motto} And again, ${heading}`)).toBe(false);
+        const others = [
+          `${motto} ${'So he prayed for us all. '.repeat(6)}`,
+          `${motto} And again, ${heading}`,
+        ];
+        const standing = standingLines(new Map([...issues, heading, heading, ...others].entries()));
+        expect([...standing]).toEqual([...issues.keys()]);
       }),
   );
 
