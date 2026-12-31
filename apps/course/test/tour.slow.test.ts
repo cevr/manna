@@ -63,6 +63,24 @@ describe.each(WIDTHS)('the tour at %i', (width) => {
       expect(await rows.filter({ hasText: 'in the story' }).count()).toBe(18);
     }));
 
+  test('sets each number beside the first line of its title', () =>
+    visit(width, '/stops', async (page) => {
+      const apart = await page.locator('main ol li').evaluateAll((rows) =>
+        rows.map((row) => {
+          const beside = document.createElement('span');
+          beside.textContent = '1.';
+          row.prepend(beside);
+          const words = document.createRange();
+          words.selectNodeContents(row.querySelector('a') ?? row);
+          const [first] = words.getClientRects();
+          const off = Math.abs((first?.top ?? 0) - beside.getBoundingClientRect().top);
+          beside.remove();
+          return Math.round(off);
+        }),
+      );
+      expect(apart).toEqual(tour.stops.map(() => 0));
+    }));
+
   test('opens a written stop as a page, and Back brings the reader to the list where he stood', () =>
     visit(width, '/stops', async (page) => {
       const link = page.locator('main').getByRole('link', { name: 'The great jubilee' });

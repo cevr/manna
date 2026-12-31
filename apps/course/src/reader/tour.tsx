@@ -33,7 +33,7 @@ export const TourPage = (props: { readonly tour: TourFile }) => (
             <Link href={opensAt(stop)}>{stop.title}</Link>
             <Show when={!stop.isWritten}>
               {' '}
-              <span class="fine">in the story</span>
+              <span class="fine nb">in the story</span>
             </Show>
           </li>
         )}
