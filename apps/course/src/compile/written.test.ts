@@ -26,7 +26,7 @@ const WRITTEN = [
     outline: 'The Four Kingdoms in Order',
     source: 'Haskell, SDP 34.1',
     slides: 'Slides 33. Gold, Silver, Brass, Iron',
-    pictures: 5,
+    pictures: 14,
   },
 ] as const;
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The word PERES on the palace wall, and what it meant</title>
+<rect x="0" y="0" width="640" height="452" fill="#f7f2e7" />
+<defs><radialGradient id="r" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#dfd1b2"/></radialGradient></defs><rect x="12" y="12" width="616" height="228" fill="url(#r)" stroke="#5b574c" stroke-width="1.5"/><text x="150" y="164" font-size="92" fill="#2b2a26" font-weight="700">PERES</text>
+<g transform="translate(76 92) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-6 0 H6 V120 H-6 Z M-30 132 Q0 104 30 132 Z" fill="#d9a93f"/><path d="M-26 -4 Q0 22 26 -4 Z" fill="#d9a93f"/><path d="M0 -8 Q-14 -26 0 -46 Q14 -26 0 -8 Z" fill="#f0b63c"/></g></g>
+<g transform="translate(492 132) scale(0.95)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M150 -26 Q110 -34 84 -22 L44 -14 Q20 -10 -6 14 Q-16 26 -4 30 Q4 32 12 24 L42 8 Q50 20 46 34 Q48 46 60 44 Q66 54 78 48 Q86 54 98 44 Q120 40 150 34 Z" fill="#d9a77c"/><path d="M46 34 Q56 26 62 14 M60 44 Q72 34 78 20 M78 48 Q92 38 94 24" fill="none"/></g></g>
+<rect x="629.5" y="12" width="10.5" height="200" fill="#f7f2e7" />
+<rect x="12" y="12" width="616" height="228" fill="none" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="12" y="214" width="616" height="26" fill="#e9dfc9" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(108 322) scale(0.9)"><path d="M-60 30 L-70 -26 L-34 2 L0 -40 L34 2 L70 -26 L60 30 Z" fill="#d9a93f" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="108" y="386" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">Babylon</text>
+<path d="M196 318 L356 288 M348 297 L356 288 L345 283" fill="none" stroke="#5b574c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 334 L356 384 M345 388 L356 384 L349 374" fill="none" stroke="#5b574c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="428" font-size="22" fill="#2b2a26">“Thy kingdom is divided” (Daniel 5:28)</text>
+<rect x="374" y="260" width="240" height="57.2" fill="#c9ced1" rx="6" stroke="#2b2a26" stroke-width="2.5"/><text x="494" y="298" font-size="26" fill="#2b2a26" font-weight="700" text-anchor="middle">The Medes</text>
+<rect x="374" y="344" width="240" height="57.2" fill="#c9ced1" rx="6" stroke="#2b2a26" stroke-width="2.5"/><text x="494" y="382" font-size="26" fill="#2b2a26" font-weight="700" text-anchor="middle">The Persians</text>
+</svg>

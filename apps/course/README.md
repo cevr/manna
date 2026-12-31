@@ -78,7 +78,7 @@ supplementary, so it also refuses a chapter, guide, key or outline study that re
 
 **The pattern of a chapter** is lesson 31's. The chapter is the learner's read-through, in prose; the
 guide is the study, in the form of notes. `garden.test.ts` holds the first three rules on every
-written chapter; lesson 33, written before them, is named there until it follows.
+written chapter, and `test/rendered.slow.test.ts` the share of its page that is drawn.
 
 - Each section has its verses under its heading, on a line of their own, small:
   `^[[verse:daniel-1-1-4|Daniel 1:1-4]]`.
@@ -90,6 +90,14 @@ written chapter; lesson 33, written before them, is named there until it follows
   `- Chain: Gen 3:6 (Adam gave way) → Dan 1:8 (Daniel would not eat)`.
 - A quoted verse has its reference under it and its hard words in the margin. The chapter names a
   writer, his book and its page in the sentence; the marks `[SOP ...]` stand in `sources.md` alone.
+- About half of the page is drawings and paintings, on a phone as on a laptop: at least 45% of its
+  height from the lesson's top to "Say it back", each with its caption, at 390 and at 1280 px.
+- A drawing over 480 units wide has a tall form beside it, named for it: `image-road-narrow.svg` for
+  `image-road.svg`. The chapter names the wide one alone; the site gives a screen of 30rem or less the
+  tall one. No words in a drawing are smaller, where it is shown, than a caption (15 px), so a wide
+  one of 640 units has none under 22 and a tall one of 350 none under 17.
+- The edges of a kingdom on a map are ours and not exact, and the lesson says so. Coasts and rivers
+  are Natural Earth's, which is in the public domain.
 
 **The work so far** is `progress.json`. Each deliverable has a `state` (`not started`, `under way`,
 `in review`, `waiting for the owner` or `done`) and a `note`, which may be empty; `visuals.drawn`

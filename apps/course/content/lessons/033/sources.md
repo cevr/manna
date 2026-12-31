@@ -22,8 +22,10 @@ Every quotation used in this lesson's files, in the form `manna check` reads.
 - _Dan 5:28._ "PERES; Thy kingdom is divided, and given to the Medes and Persians." — quoted
 - _Dan 7:23._ "The fourth beast shall be the fourth kingdom upon earth" — quoted
 - _Dan 8:20-21._ "The ram which thou sawest having two horns are the kings of Media and Persia. And the rough goat is the king of Grecia: and the great horn that is between his eyes is the first king." — quoted
+- _Est 1:1._ "from India even unto Ethiopia" — quoted
 - _Jer 27:7._ "all nations shall serve him" — quoted
 - _Luke 2:1._ "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed." — quoted
+- _John 14:29._ "And now I have told you before it come to pass, that, when it is come to pass, ye might believe." — quoted
 
 ## Ellen White
 

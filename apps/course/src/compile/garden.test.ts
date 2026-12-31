@@ -1,3 +1,7 @@
+/* oxlint-disable effect/noNodeBuiltinImport -- a law over the drawings themselves, which the compile knows only by the mark of their bytes: it reads the committed files. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
@@ -8,6 +12,7 @@ import { chapters, compiledWith, lessons, ofTag, refusalOf, site } from './garde
 import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
 import { retold } from './once.ts';
+import { CONTENT } from './read-content.ts';
 import { linesOf } from './source.ts';
 import { placeOf } from './years.ts';
 
@@ -254,7 +259,7 @@ describe('the margin’s marks', () => {
         .map(({ runs }) => runs.filter((run) => 'letter' in run).length)
         .filter((marks) => marks > 0);
     expect(count('lesson 31')).toEqual([1, 5, 6, 2, 2]);
-    expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 1]);
+    expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 3]);
     expect(count('sdp 5').reduce((sum, marks) => sum + marks, 0)).toBe(8);
   });
 
@@ -302,11 +307,10 @@ describe('a written chapter, read down its headings and bold lines', () => {
         .filter(([first]) => first?._tag === 'Heading' && first.id !== 'look-back')
         .map(([, ...blocks]) => ({ n, blocks })),
     );
-  /** The lessons with a section that breaks a rule of the pattern. Lesson 33 was written before the rules. */
+  /** The lessons with a section that breaks a rule of the pattern. */
   const breaking = (isKept: (blocks: ReadonlyArray<Block>) => boolean, from = sections) => [
     ...new Set(from.filter(({ blocks }) => !isKept(blocks)).map(({ n }) => n)),
   ];
-  const BEFORE_THE_RULES = [33];
 
   test('has the verses of each section, small, under its heading', () => {
     const hasVerses = ([verses]: ReadonlyArray<Block>) =>
@@ -316,7 +320,7 @@ describe('a written chapter, read down its headings and bold lines', () => {
         .every(
           ({ footnote, link }) => footnote === true && [link ?? []].flat()[0]?.kind === 'verse',
         );
-    expect(breaking(hasVerses)).toEqual(BEFORE_THE_RULES);
+    expect(breaking(hasVerses)).toEqual([]);
   });
 
   test('opens each section with one bold sentence, and has no other bold words in it', () => {
@@ -328,7 +332,7 @@ describe('a written chapter, read down its headings and bold lines', () => {
         [...after, ...runsOf(rest)].every(({ stress }) => stress !== 'strong')
       );
     };
-    expect(breaking(hasLead)).toEqual(BEFORE_THE_RULES);
+    expect(breaking(hasLead)).toEqual([]);
   });
 
   test('ends its last section with an appeal and the verse of it, quoted', () => {
@@ -343,7 +347,28 @@ describe('a written chapter, read down its headings and bold lines', () => {
         wordsOf(under.runs).includes(verse.ref)
       );
     };
-    expect(breaking(hasAppeal, last)).toEqual(BEFORE_THE_RULES);
+    expect(breaking(hasAppeal, last)).toEqual([]);
+  });
+});
+
+describe('a drawing of a written lesson', () => {
+  /** The widest a screen may be that is given the tall form, 30rem in `text.tsx`, in pixels. */
+  const NARROW = 480;
+  const drawings = lessons.flatMap(({ n, text }) =>
+    text
+      .filter((block) => block._tag === 'Picture')
+      .map(({ address, narrow }) => ({ n, address, narrow })),
+  );
+  const acrossOf = (address: string) => {
+    const file = site.pictures.get(address.replace('/course/', '')) ?? '';
+    return Number(/viewBox="0 0 (\d+) /.exec(readFileSync(join(CONTENT, file), 'utf8'))?.[1]);
+  };
+
+  test('wider than a phone has a tall form no wider than one', () => {
+    const wide = drawings.filter(({ address }) => acrossOf(address) > NARROW);
+    expect([...new Set(wide.map(({ n }) => n))]).toEqual([31, 33]);
+    const without = wide.filter(({ address, narrow }) => acrossOf(narrow ?? address) > NARROW);
+    expect(without).toEqual([]);
   });
 });
 

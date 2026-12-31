@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The four kingdoms on a line of years</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="666" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="28" y="40" font-size="18" fill="#8a4322">Daniel tells the dream</text>
+<rect x="28" y="52" width="84" height="35" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/><text x="126" y="68" font-size="21" fill="#2b2a26" font-weight="700">Babylon</text><text x="126" y="89" font-size="17" fill="#5b574c">606–538 B.C.</text>
+<rect x="28" y="87" width="84" height="107" fill="#c9ced1" stroke="#2b2a26" stroke-width="2"/><text x="126" y="137" font-size="21" fill="#2b2a26" font-weight="700">Medo-Persia</text><text x="126" y="160" font-size="17" fill="#5b574c">538–331 B.C.</text>
+<rect x="28" y="194" width="84" height="89" fill="#b98147" stroke="#2b2a26" stroke-width="2"/><text x="126" y="235" font-size="21" fill="#2b2a26" font-weight="700">Greece</text><text x="126" y="258" font-size="17" fill="#5b574c">331–161 B.C.</text>
+<rect x="28" y="283" width="84" height="329" fill="#737a80" stroke="#2b2a26" stroke-width="2"/><text x="126" y="327" font-size="21" fill="#2b2a26" font-weight="700">Rome</text><text x="126" y="350" font-size="17" fill="#5b574c">161 B.C.–A.D. 476</text>
+<path d="M28 364 H326" stroke="#b9683d" stroke-width="2.5" stroke-dasharray="4 7"/>
+<text x="326" y="388" font-size="18" fill="#8a4322" text-anchor="end">Jesus is born</text>
+<text x="28" y="642" font-size="17" fill="#5b574c">Then Rome was divided</text>
+</svg>
