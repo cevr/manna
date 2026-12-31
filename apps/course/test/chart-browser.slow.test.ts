@@ -41,6 +41,7 @@ import { journey } from '../src/chart/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
 import { paragraphsOf } from '@manna/reckonings/paragraphs';
 import { launch, warm } from './chromium.ts';
+import { quiet } from './collisions.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
 const VIEWS = ['scroll', 'plumb', 'chart'] as const;
@@ -244,10 +245,17 @@ const readsItsSources = async (page: Page, id: string) => {
   expect(shown).toEqual(wanted.map((each) => [each.ref, committed(each)]));
 };
 
+/** Waits for the open record's panel to end its slide in, so a tap lands where the control stays. */
+const slidIn = (page: Page) =>
+  page.locator('.reader-panel').evaluate(async (panel) => {
+    await Promise.all(panel.getAnimations().map((each) => each.finished.catch(() => each)));
+  });
+
 /** Reads the open record through every depth, each chosen by keyboard or by tap, and closes it the same way. */
 const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
   await page.locator('.reader').waitFor({ state: 'attached', timeout: 2000 });
   expect(await page.evaluate(() => new URL(location.href).searchParams.get('at'))).toBe(id);
+  await slidIn(page);
   for (const depth of DEPTHS) {
     const toggle = page.locator(`.reader .depth[data-depth=${depth}]`);
     if (by === 'keyboard') {
@@ -836,34 +844,48 @@ describe.each([
       await corner.locator(`.map-says[data-event="${id}"]`).waitFor({ timeout: 3000 });
     }
   });
+});
 
-  test('past the rule, the questions open with their findings', async () => {
-    await pastTheRule();
-    for (const [at, id] of [
-      ['seven-last-plagues', 'plagues-length'],
-      ['second-advent', 'tabernacles-antitype'],
-      ['second-advent', 'day-reckoned'],
-    ] as const) {
-      const asked = page.locator(`.station:has([data-id="${at}"]) .asked-btn[data-id="${id}"]`);
-      await asked.tap();
-      await page.locator('.reader .findings').waitFor({ state: 'visible', timeout: 2000 });
-      const verdicts = await page
-        .locator('.reader .findings li')
-        .evaluateAll((els) => els.map((el) => el.getAttribute('data-verdict')));
-      expect(verdicts.length).toBeGreaterThan(0);
-      expect(
-        verdicts.every((each) => ['supported', 'contradicted', 'not found'].includes(each ?? '')),
-      ).toBe(true);
-      await page.locator('.reader .close').tap();
-    }
+describe.each(WIDTHS)('the questions past the rule at $width wide', (size) => {
+  test.each([
+    ['seven-last-plagues', 'plagues-length'],
+    ['second-advent', 'tabernacles-antitype'],
+    ['second-advent', 'day-reckoned'],
+  ] as const)('under %s, %s opens with its findings and closes', async (at, id) => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
+    await page.goto(`${server.url.href}chart?step=${String(LAST)}&draw=webgl2`);
+    await page.locator(`.station:has([data-id="${at}"]) .asked-btn[data-id="${id}"]`).tap();
+    await page.locator('.reader .findings').waitFor({ state: 'visible', timeout: 2000 });
+    const verdicts = await page
+      .locator('.reader .findings li')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('data-verdict')));
+    expect(verdicts.length).toBeGreaterThan(0);
+    expect(
+      verdicts.every((each) => ['supported', 'contradicted', 'not found'].includes(each ?? '')),
+    ).toBe(true);
+    await page.locator('.reader .close').tap();
+    await page.locator('.reader').waitFor({ state: 'detached', timeout: 2000 });
     await nothingPastTheRule(page);
     expect(errors).toEqual([]);
+    await context.close();
   });
 });
 
-/** The share of the one map in sight that is on the screen, clear of the masthead, and what it says. */
+/**
+ * The share of the one map in sight that is on the screen, clear of the masthead, and what it says,
+ * once it has filled: its words are part of its height, and none runs out past its foot.
+ */
 const mapInSight = async (page: Page) => {
   const map = page.locator('.place-map:visible');
+  await map.locator('.map-says').first().waitFor({ timeout: 3000 });
+  await quiet(page);
   await map.locator('.map-says').first().waitFor({ timeout: 3000 });
   expect(await map.count()).toBe(1);
   return map.evaluate((el) => {
@@ -871,7 +893,9 @@ const mapInSight = async (page: Page) => {
     const over = document.querySelector('.masthead')?.getBoundingClientRect().bottom ?? 0;
     const across = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
     const down = Math.min(r.bottom, innerHeight) - Math.max(r.top, over);
+    const foot = el.querySelector('.map-words')?.getBoundingClientRect().bottom ?? r.bottom;
     return {
+      spilled: Math.max(0, foot - r.bottom),
       share: (Math.max(0, across) * Math.max(0, down)) / (r.width * r.height),
       events: [...el.querySelectorAll('.map-says')].map((says) => says.getAttribute('data-event')),
       says: el.querySelector('.map-words')?.textContent ?? '',
@@ -896,7 +920,9 @@ describe.each([
       await page.locator('.procession .braid').waitFor({ state: 'visible', timeout: 3000 });
       const station = page.locator(`.station-btn[data-id="${id}"]`);
       await station.scrollIntoViewIfNeeded();
-      expect((await mapInSight(page)).share).toBeGreaterThanOrEqual(0.9);
+      const beside = await mapInSight(page);
+      expect(beside.share).toBeGreaterThanOrEqual(0.9);
+      expect(beside.spilled).toBeLessThanOrEqual(1);
       await station.focus();
       await page.keyboard.press('Enter');
       await page.locator('.reader').waitFor({ state: 'visible', timeout: 2000 });
