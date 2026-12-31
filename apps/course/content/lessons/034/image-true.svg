@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">What the dream foretold: five parts have come true, and one is still to come</title>
+<rect x="0" y="0" width="640" height="500" fill="#f7f2e7" />
+<rect x="12" y="12" width="616" height="476" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="34" y="30" width="44" height="44" fill="#d9a93f" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="100" y="61" font-size="26" fill="#2b2a26" font-weight="700">Babylon</text>
+<text x="310" y="60" font-size="22" fill="#5b574c">Daniel 2:38</text>
+<g transform="translate(456 52) scale(1)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-14 0 L-4 11 L16 -13" fill="none" stroke="#4f7a3a" stroke-width="6"/></g>
+<text x="484" y="60" font-size="22" fill="#2b2a26">Come true</text>
+<path d="M34 86 H606" stroke="#cfc6b0" stroke-width="1.5"/>
+<rect x="34" y="98" width="44" height="44" fill="#c9ced1" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="100" y="129" font-size="26" fill="#2b2a26" font-weight="700">Medo-Persia</text>
+<text x="310" y="128" font-size="22" fill="#5b574c">Daniel 5:28</text>
+<g transform="translate(456 120) scale(1)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-14 0 L-4 11 L16 -13" fill="none" stroke="#4f7a3a" stroke-width="6"/></g>
+<text x="484" y="128" font-size="22" fill="#2b2a26">Come true</text>
+<path d="M34 154 H606" stroke="#cfc6b0" stroke-width="1.5"/>
+<rect x="34" y="166" width="44" height="44" fill="#b98147" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="100" y="197" font-size="26" fill="#2b2a26" font-weight="700">Greece</text>
+<text x="310" y="196" font-size="22" fill="#5b574c">Daniel 8:21</text>
+<g transform="translate(456 188) scale(1)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-14 0 L-4 11 L16 -13" fill="none" stroke="#4f7a3a" stroke-width="6"/></g>
+<text x="484" y="196" font-size="22" fill="#2b2a26">Come true</text>
+<path d="M34 222 H606" stroke="#cfc6b0" stroke-width="1.5"/>
+<rect x="34" y="234" width="44" height="44" fill="#737a80" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="100" y="265" font-size="26" fill="#2b2a26" font-weight="700">Rome</text>
+<text x="310" y="264" font-size="22" fill="#5b574c">Daniel 2:40</text>
+<g transform="translate(456 256) scale(1)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-14 0 L-4 11 L16 -13" fill="none" stroke="#4f7a3a" stroke-width="6"/></g>
+<text x="484" y="264" font-size="22" fill="#2b2a26">Come true</text>
+<path d="M34 290 H606" stroke="#cfc6b0" stroke-width="1.5"/>
+<rect x="34" y="302" width="44" height="44" fill="#b5603c" stroke="#2b2a26" stroke-width="2.5"/><path d="M34 346 V302 H78 Z" fill="#737a80" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="100" y="333" font-size="26" fill="#2b2a26" font-weight="700">Rome divided</text>
+<text x="310" y="332" font-size="22" fill="#5b574c">Daniel 2:41</text>
+<g transform="translate(456 324) scale(1)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-14 0 L-4 11 L16 -13" fill="none" stroke="#4f7a3a" stroke-width="6"/></g>
+<text x="484" y="332" font-size="22" fill="#2b2a26">Come true</text>
+<path d="M34 358 H606" stroke="#cfc6b0" stroke-width="1.5"/>
+<rect x="13" y="376" width="614" height="111" fill="#f3ead0"/>
+<g transform="translate(62 432) scale(0.62)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 10 L-38 -36 L8 -52 L48 -26 L54 20 L20 48 L-30 42 Z" fill="#b9b09c"/><path d="M-38 -36 L-6 -10 L8 -52 M-6 -10 L54 20 M-6 -10 L-30 42" fill="none"/></g>
+<text x="114" y="428" font-size="26" fill="#2b2a26" font-weight="700">The kingdom of God</text>
+<text x="114" y="462" font-size="22" fill="#8a4322">Daniel 2:44</text>
+<text x="606" y="440" font-size="24" fill="#8a4322" font-weight="700" text-anchor="end">Still to come</text>
+</svg>

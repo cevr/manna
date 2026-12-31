@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Two readings of the clay: weakness, and the church joined to the state</title>
+<rect x="0" y="0" width="640" height="510" fill="#f7f2e7" />
+<rect x="12" y="12" width="302" height="356" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="326" y="12" width="302" height="356" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163" y="50" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">Uriah Smith</text>
+<g transform="translate(163 190) scale(1.05)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 -100 H60 V-50 H-60 Z" fill="#737a80"/><path d="M-52 -50 H52 V6 L-52 20 Z" fill="#737a80"/><path d="M-52 20 L52 6 L56 84 L-58 84 Z" fill="#b5603c"/><path d="M-20 16 L-30 44 L-12 60 L-22 84 M24 10 L16 38 L36 54 L28 84 M-30 44 L-54 52" fill="none"/><path d="M-92 84 H92" fill="none"/></g>
+<text x="163" y="316" font-size="24" fill="#2b2a26" text-anchor="middle">Clay is weakness</text>
+<text x="163" y="350" font-size="22" fill="#8a4322" text-anchor="middle">His book, page 57</text>
+<text x="477" y="50" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">Stephen Haskell</text>
+<g transform="translate(476 186) scale(1.05)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-104 84 V10 H-34 V84 Z" fill="#b5603c"/><path d="M-112 14 L-69 -28 L-26 14 Z" fill="#b5603c"/><path d="M-69 -28 V-64 M-82 -50 H-56" fill="none"/><path d="M-80 84 V48 Q-69 34 -58 48 V84" fill="#4a443a"/><path d="M14 84 L4 -6 L34 26 L60 -24 L86 26 L116 -6 L106 84 Z" fill="#737a80"/><path d="M12 62 H108" fill="none"/><path d="M-34 44 H-14 M-6 44 H12" fill="none" stroke-width="6"/><path d="M-122 84 H126" fill="none"/></g>
+<text x="477" y="316" font-size="24" fill="#2b2a26" text-anchor="middle">Church and state</text>
+<text x="477" y="350" font-size="22" fill="#8a4322" text-anchor="middle">His book, page 35</text>
+<rect x="12" y="382" width="616" height="116" fill="#2b3a55"/>
+<text x="320" y="428" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">Both writers: the kingdom is divided,</text>
+<text x="320" y="466" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">and iron and clay do not become one.</text>
+</svg>

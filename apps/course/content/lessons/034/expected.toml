@@ -1,0 +1,26 @@
+chapter = "The feet of the image were part of iron and part of clay."
+key = "Into ten parts."
+outline = "The Kingdom That Shall Never Be Destroyed"
+source = "Haskell, SDP 35.2"
+slides = "Slides 34. Feet of Iron and Clay, and the Stone"
+pictures = 18
+wide = 9
+marks = [3, 2, 2, 6, 5, 2, 1]
+lookBack = 3
+notes = ["babylon", "daniel", "greece", "medo-persia", "rome"]
+
+[[deeper]]
+chapter = "sdp-2"
+at = "sdp-35-4"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-74-3"
+
+[[deeper]]
+chapter = "pk-41"
+at = "pk-503-1"
+
+[[deeper]]
+chapter = "pk-40"
+at = "pk-502-3"
