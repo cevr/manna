@@ -65,6 +65,13 @@ bun parity/run.ts --case=all --binary=bin/manna-ergo
 bun parity/handoff.ts
 ```
 
+## Measure
+
+`bun run bench --check` exits 1 when one of six daily commands takes more
+instructions, memory or allocations than its budget, or a binary more bytes
+([bench/README.md](../bench/README.md)). Run it before a change to `ergo/` lands.
+It builds the compiler that `ergo-toolchain.json` pins, or takes `ERGO`.
+
 ## Install
 
 ```sh

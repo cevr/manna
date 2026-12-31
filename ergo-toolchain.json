@@ -1,0 +1,5 @@
+{
+  "go": "go1.27.4",
+  "ergo": "5b4af7e2abcd8ced70cd02e9bbf8e515fefcd812",
+  "repository": "https://github.com/cevr/ergo"
+}
