@@ -7,6 +7,7 @@ import { Option } from 'effect';
 
 import type { Block, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
+import { BOOKS } from './books.ts';
 import { content, textOf } from './fixtures.ts';
 import { chapters, lessons, ofTag, site } from './garden-fixtures.ts';
 import { isGlossed, letterOf } from './letters.ts';
@@ -429,8 +430,29 @@ describe('Go deeper', () => {
       deeper.map(({ to, excerpt }) => ({ to: to?.kind, at: excerpt?.at })),
     );
     expect(ways).toEqual(
-      WRITTEN.flatMap(({ deeper }) => deeper.map(({ at }) => ({ to: 'chapter', at }))),
+      WRITTEN.flatMap(({ deeper }) =>
+        deeper.map(({ at }) => ({
+          to: Option.fromUndefinedOr(at).pipe(
+            Option.map(() => 'chapter' as const),
+            Option.getOrUndefined,
+          ),
+          at,
+        })),
+      ),
     );
+  });
+
+  test('has no way on only to a book the library does not hold', () => {
+    const held = BOOKS.filter(({ id }) => books.some((book) => book.id === id));
+    const unread = WRITTEN.flatMap(({ deeper }) =>
+      deeper.filter(({ at }) => Option.isNone(Option.fromUndefinedOr(at))),
+    );
+    expect(held.length).toBeGreaterThan(0);
+    expect(
+      unread.filter(({ chapter }) =>
+        held.some(({ id, code }) => chapter.startsWith(`${code} `) || chapter.startsWith(`${id}-`)),
+      ),
+    ).toEqual([]);
   });
 });
 

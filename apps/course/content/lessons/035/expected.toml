@@ -1,0 +1,25 @@
+chapter = "A great river ran through Babylon"
+key = "To show them the difference between the true and the false."
+outline = "The Golden City"
+source = "Haskell, SDP 61.1"
+slides = "Slides 35. Babylon, the Golden City"
+pictures = 17
+wide = 9
+marks = [3, 2, 4, 3, 2, 3]
+lookBack = 3
+notes = ["babylon", "daniel", "nebuchadnezzar"]
+
+[[deeper]]
+chapter = "sdp-5"
+at = "sdp-61-1"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-46-2"
+
+[[deeper]]
+chapter = "pk-42"
+at = "pk-515-1"
+
+[[deeper]]
+chapter = "BHB 116.2–117.5"
