@@ -186,12 +186,15 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
     const cuts = (whole: { el: Element; r: DOMRect }) => {
       const piece = { el: whole.el, r: besideScroll(whole.el, whole.r) };
       const screen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      /** Whether a scroll brings the piece in: only a scroller that stands whole on the screen can. */
       const scrolledAway = (() => {
         if (piece.r.left < -SLACK || piece.r.right > innerWidth + SLACK) return false;
         for (let node = piece.el.parentElement; node !== null; node = node.parentElement) {
           const style = getComputedStyle(node);
           if (style.position === 'fixed' || isStuck(node, style)) return false;
-          if (['auto', 'scroll'].includes(style.overflowY)) return true;
+          if (!['auto', 'scroll'].includes(style.overflowY)) continue;
+          const box = node.getBoundingClientRect();
+          if (box.top >= -SLACK && box.bottom <= innerHeight + SLACK) return true;
         }
         return false;
       })();
