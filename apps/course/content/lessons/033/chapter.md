@@ -153,9 +153,9 @@ We find three of the names in the book of Daniel. We find the fourth by laying t
 
 ^[[verse:john-14-29|John 14:29]]
 
-**God knows what is coming, and He told of these kingdoms long before their time.** When Daniel explained the dream, Babylon still ruled. Persia, Greece and Rome had not yet had their turn. God told of all four before three of them came to power.
+**God knows what is coming, and He told of three of these kingdoms before they came to power.** When Daniel explained the dream, Babylon still ruled. Persia, Greece and Rome had not yet had their turn. God told of all four before three of them came to power.
 
-![The four kingdoms on a line of years, with the dates we use in this course](image-years.svg)
+![The four kingdoms in their order. Daniel told the dream while the first still ruled.](image-turns.svg)
 
 Ellen White, the early Adventist writer we met in lesson 1, wrote: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome" (*Prophets and Kings*, page 535).
 

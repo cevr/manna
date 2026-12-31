@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The four kingdoms in their order</title>
+<rect x="0" y="0" width="640" height="440" fill="#f7f2e7" />
+<rect x="12" y="12" width="616" height="416" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="28" y="50" font-size="22" fill="#8a4322">Daniel tells the dream</text>
+<path d="M98 60 V80" stroke="#b9683d" stroke-width="3"/>
+<rect x="28" y="82" width="146" height="64" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/><text x="101" y="127" font-size="34" fill="#2b2a26" font-weight="700" text-anchor="middle">1</text><text x="188" y="109" font-size="26" fill="#2b2a26" font-weight="700">Babylon</text><text x="188" y="136" font-size="22" fill="#5b574c">Daniel 2:38</text>
+<rect x="174" y="160" width="146" height="64" fill="#c9ced1" stroke="#2b2a26" stroke-width="2"/><text x="247" y="205" font-size="34" fill="#2b2a26" font-weight="700" text-anchor="middle">2</text><text x="334" y="187" font-size="26" fill="#2b2a26" font-weight="700">Medo-Persia</text><text x="334" y="214" font-size="22" fill="#5b574c">Daniel 5:28; 8:20</text>
+<rect x="320" y="238" width="146" height="64" fill="#b98147" stroke="#2b2a26" stroke-width="2"/><text x="393" y="283" font-size="34" fill="#2b2a26" font-weight="700" text-anchor="middle">3</text><text x="480" y="265" font-size="26" fill="#2b2a26" font-weight="700">Greece</text><text x="480" y="292" font-size="22" fill="#5b574c">Daniel 8:21</text>
+<rect x="466" y="316" width="146" height="64" fill="#737a80" stroke="#2b2a26" stroke-width="2"/><text x="539" y="361" font-size="34" fill="#fffdf7" font-weight="700" text-anchor="middle">4</text><text x="452" y="343" font-size="26" fill="#2b2a26" font-weight="700" text-anchor="end">Rome</text><text x="452" y="370" font-size="22" fill="#5b574c" text-anchor="end">Luke 2:1</text>
+<text x="612" y="410" font-size="22" fill="#8a4322" text-anchor="end">Jesus was born while Rome ruled</text>
+</svg>
