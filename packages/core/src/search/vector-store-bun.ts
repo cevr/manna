@@ -202,6 +202,7 @@ const documentsOf = (corpus: Database) => {
 /** The store: each text's vector by the text's hash, under the model that made them. */
 const storeOver = (db: Database) => {
   db.run('PRAGMA journal_mode = WAL');
+  db.run('PRAGMA synchronous = NORMAL');
   db.run('PRAGMA locking_mode = EXCLUSIVE');
   db.run('CREATE TABLE IF NOT EXISTS built (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
   db.run(

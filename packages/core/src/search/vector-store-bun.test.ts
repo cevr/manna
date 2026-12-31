@@ -48,6 +48,7 @@ interface Text {
 
 const corpusAt = (file: string) => {
   const db = new Database(file, { create: true });
+  db.run('PRAGMA synchronous = OFF');
   db.run(
     'CREATE TABLE books (book_id INTEGER PRIMARY KEY, book_code TEXT, book_title TEXT, book_author TEXT, book_type TEXT)',
   );
@@ -55,28 +56,36 @@ const corpusAt = (file: string) => {
     'CREATE TABLE paragraphs (book_id INTEGER, ref_code TEXT, para_id TEXT, refcode_short TEXT, content_text TEXT, puborder INTEGER, updated_at TEXT, PRIMARY KEY (book_id, ref_code))',
   );
   return {
-    put: (
-      id: number,
-      code: string,
-      author: string,
-      texts: readonly Text[],
-      { from = 1, type = 'book' }: { readonly from?: number; readonly type?: string } = {},
-    ) => {
-      db.run('INSERT OR REPLACE INTO books VALUES (?, ?, ?, ?, ?)', [id, code, code, author, type]);
-      db.run('DELETE FROM paragraphs WHERE book_id = ?', [id]);
-      for (const [at, { text, updatedAt }] of texts.entries()) {
-        const order = from + at;
-        db.run('INSERT INTO paragraphs VALUES (?, ?, ?, ?, ?, ?, ?)', [
+    put: db.transaction(
+      (
+        id: number,
+        code: string,
+        author: string,
+        texts: readonly Text[],
+        { from = 1, type = 'book' }: { readonly from?: number; readonly type?: string } = {},
+      ) => {
+        db.run('INSERT OR REPLACE INTO books VALUES (?, ?, ?, ?, ?)', [
           id,
-          `${code} ${order}`,
-          `${code}-${order}`,
-          `${code} ${order}`,
-          text,
-          order,
-          updatedAt ?? '2026-01-01T00:00:00.000Z',
+          code,
+          code,
+          author,
+          type,
         ]);
-      }
-    },
+        db.run('DELETE FROM paragraphs WHERE book_id = ?', [id]);
+        for (const [at, { text, updatedAt }] of texts.entries()) {
+          const order = from + at;
+          db.run('INSERT INTO paragraphs VALUES (?, ?, ?, ?, ?, ?, ?)', [
+            id,
+            `${code} ${order}`,
+            `${code}-${order}`,
+            `${code} ${order}`,
+            text,
+            order,
+            updatedAt ?? '2026-01-01T00:00:00.000Z',
+          ]);
+        }
+      },
+    ),
     close: () => db.close(),
   };
 };
