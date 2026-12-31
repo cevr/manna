@@ -3,7 +3,7 @@ import * as Atom from 'effect/reactivity/Atom';
 
 import { announced, arrivalOf, sentenceOf, type Arrival } from '../page/loader.ts';
 import { stopText } from '../page/stop-text.ts';
-import { StopFile, type StopWords } from './words.ts';
+import { StopFile, type StopWords } from '@manna/reckonings/stop-words';
 
 const read = Schema.decodeUnknownOption(StopFile);
 

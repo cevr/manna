@@ -14,7 +14,7 @@ import {
 const colours = { ink: '#241e16', later: '#635c4d', paper: '#efe6d2', paper2: '#e6dcc4' };
 import { onStage, rectsOf } from './layout.ts';
 import { entries } from './records.ts';
-import { CREATION, END } from './time.ts';
+import { CREATION, END } from '@manna/reckonings/time';
 
 const count = (svg: string, cls: string) => svg.split(`class="${cls}"`).length - 1;
 

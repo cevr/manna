@@ -9,7 +9,7 @@ import {
   Printed1850,
   Proofs,
   type Body,
-} from '../records/body.ts';
+} from '@manna/reckonings/words';
 import { announced, arrivalOf, onDemand, sentenceOf, type Arrival } from './loader.ts';
 import { entryById, wordsFileOf, type Entry } from './records.ts';
 
@@ -23,7 +23,7 @@ export type {
   Reckoning,
   Said,
   Words,
-} from '../records/body.ts';
+} from '@manna/reckonings/words';
 
 const served = new Map(addresses);
 

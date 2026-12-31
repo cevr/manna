@@ -2,35 +2,27 @@
   "name": "@manna/chart1844",
   "version": "0.1.0",
   "private": true,
-  "description": "The facts of the 1843 and 1844 charts and the page that draws them: every period Miller and Snow reckoned to 1843 and 1844, with its primary sources quoted word for word",
+  "description": "The page that draws the 1843 and 1844 charts of @manna/reckonings: the story, the chart, and the stops of the tour",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
     "./page": "./src/page/app.tsx",
-    "./url": "./src/page/url.ts",
-    "./records-cut": "./records-cut.ts"
+    "./url": "./src/page/url.ts"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
-    "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/law.test.ts ./src/data/events ./src/data/landmarks ./scripts",
-    "test:sky": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/sky",
-    "test:lives": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/lives.test.ts ./src/data/lives/readings.test.ts ./src/data/lives/said-matcher.test.ts ./src/data/lives/said.test.ts",
-    "test:history": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/history",
-    "test:line": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/line",
-    "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/page/sheet.test.ts --path-ignore-patterns=src/page/url.test.ts ./src/page",
-    "test:records": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/records",
+    "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/page/sheet.test.ts --path-ignore-patterns=src/page/url.test.ts ./src/page ./scripts",
     "test:sheet": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/sheet.test.ts",
-    "test:stops": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/stops ./src/stops",
+    "test:stops": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/stops",
     "test:url": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/url.test.ts",
-    "test:slow": "bun run typecheck && bun run test:law && bun run test:sky && bun run test:lives && bun run test:history && bun run test:line && bun run test:page && bun run test:records && bun run test:sheet && bun run test:stops && bun run test:url && bun run build && bun test --pass-with-no-tests .slow.test.",
-    "pull": "bun scripts/pull.ts"
+    "test:slow": "bun run typecheck && bun run test:page && bun run test:sheet && bun run test:stops && bun run test:url && bun run build && bun test --pass-with-no-tests .slow.test."
   },
   "dependencies": {
     "@effect/platform-bun": "catalog:",
     "@manna/atom-solid": "workspace:*",
+    "@manna/reckonings": "workspace:*",
     "@manna/ui": "workspace:*",
     "@manna/url-state": "workspace:*",
     "@solidjs/web": "catalog:",
@@ -41,7 +33,6 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@webgpu/types": "0.1.74",
-    "astronomia": "4.3.1",
     "effect-bun-test": "catalog:",
     "vite": "^8.3.8",
     "vite-plugin-solid": "catalog:"

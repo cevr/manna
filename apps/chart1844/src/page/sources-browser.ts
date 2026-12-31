@@ -1,26 +1,16 @@
 import { Option } from 'effect';
 import * as Atom from 'effect/reactivity/Atom';
 
-import type { Cited } from '../records/body.ts';
-import { paragraphNamed, paragraphsOf, type Paragraph } from '../sources.ts';
+import type { Cited } from '@manna/reckonings/words';
+import { sourceAddresses } from '@manna/reckonings/served';
+import { paragraphNamed, paragraphsOf, type Paragraph } from '@manna/reckonings/paragraphs';
 import { bodyOf } from './bodies-browser.ts';
 import { announced, arrivalOf, arrived, onDemand, type Arrival } from './loader.ts';
 
-export type { Cited } from '../records/body.ts';
-
-/** Where each source file is served, by its work: the page carries these addresses and no file's text. */
-const addresses = new Map(
-  Object.entries(
-    import.meta.glob<string>('../../sources/corpus/*.txt', {
-      query: '?url&no-inline',
-      import: 'default',
-      eager: true,
-    }),
-  ).map(([path, address]) => [path.replace(/^.*\/|\.txt$/g, ''), address] as const),
-);
+export type { Cited } from '@manna/reckonings/words';
 
 /** The paragraphs of a work's source file, fetched when one of them is first shown. */
-export const sourceOf = onDemand('source', addresses, (text) =>
+export const sourceOf = onDemand('source', sourceAddresses, (text) =>
   Option.liftPredicate(paragraphsOf(text), (paragraphs) => paragraphs.length > 0),
 );
 

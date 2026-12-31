@@ -144,7 +144,7 @@ const braid: DrawnBraid = {
 
 /**
  * All the opening script carries of the data. The build runs this module and writes its value in
- * its place (`vite.config.ts`), so nothing it reads, and no word a record holds beyond this, is in
+ * its place (`records-cut.ts`), so nothing it reads, and no word a record holds beyond this, is in
  * the script. A record's words are its body (`bodies.ts`), fetched when it is opened.
  */
 export const drawn: Drawn = {

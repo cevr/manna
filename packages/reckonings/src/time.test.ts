@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { periods } from '../data/index.ts';
+import { periods } from './data/index.ts';
 import { BREAK, CREATION, END, instant, scale, ticks, yearLabel } from './time.ts';
 
 describe('the time axis', () => {

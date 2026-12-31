@@ -9,13 +9,16 @@ import {
   type MARKS,
   texts,
   type Text,
-} from '../src/data/stops/approval.ts';
-import { chartElements, periods, story, toCome, witnesses, works } from '../src/data/index.ts';
-import { quotationId } from '../src/data/stops/find.ts';
-import { STOP_IDS, WORDS_QUOTED } from '../src/data/stops/ids.ts';
-import { stops } from '../src/data/stops/index.ts';
-import type { Block, Fact, Section, Stop } from '../src/data/stops/stop.ts';
-import type { Moment, Quote } from '../src/schema.ts';
+  quotationId,
+  stops,
+  type Block,
+  type Fact,
+  type Section,
+  type Stop,
+} from '@manna/reckonings/stops';
+import { chartElements, periods, story, toCome, witnesses, works } from '@manna/reckonings';
+import { STOP_IDS, WORDS_QUOTED } from '@manna/reckonings/stop-ids';
+import type { Moment, Quote } from '@manna/reckonings';
 
 /** Words a reader or a screen reader is given: the part of the stop they stand in, what gives them, and the words. */
 export interface Piece {

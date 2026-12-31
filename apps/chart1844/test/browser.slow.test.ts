@@ -22,19 +22,24 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { Array as Arr, Option } from 'effect';
 
-import { chartElements } from '../src/data/charts/index.ts';
+import { chartElements, story, toCome, works } from '@manna/reckonings';
 import { layout } from '../src/page/layout.ts';
-import { quotesFrom } from '../src/records/body.ts';
-import { differencesOf, writerSaid } from '../src/records/procession.ts';
-import { tour } from '../src/records/tour.ts';
-import { entries, entryById, type Cited } from '../src/records/whole.ts';
+import { quotesFrom } from '@manna/reckonings/words';
+import {
+  differencesOf,
+  writerSaid,
+  tour,
+  entries,
+  entryById,
+  SOURCES,
+  type Cited,
+} from '@manna/reckonings/records';
 import { entries as drawnEntries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
-import { story, toCome, works } from '../src/data/index.ts';
 import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
-import { paragraphsOf } from '../src/sources.ts';
+import { paragraphsOf } from '@manna/reckonings/paragraphs';
 import { launch } from './chromium.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
@@ -202,9 +207,7 @@ const COMMITTED = new Map(
     await Promise.all(
       [...new Set(entries.flatMap((entry) => entry.cited.map((each) => each.work)))].map(
         async (work) =>
-          paragraphsOf(
-            await Bun.file(`${import.meta.dir}/../sources/corpus/${work}.txt`).text(),
-          ).map(
+          paragraphsOf(await Bun.file(`${SOURCES}corpus/${work}.txt`).text()).map(
             (paragraph) =>
               [`${work} ${paragraph.ref}`, paragraph.text.replace(/\s+/g, ' ')] as const,
           ),

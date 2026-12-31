@@ -457,7 +457,7 @@ describe('what the tables print beside the sentences', () => {
   });
 
   test('a module a printer takes a value from is itself a printer, unless it gives the records alone', () => {
-    const lib = (name: string) => `apps/chart1844/src/data/lives/${name}`;
+    const lib = (name: string) => `packages/reckonings/src/data/lives/${name}`;
     expect(printing.map(({ name }) => name)).toEqual(
       expect.arrayContaining(['pages.ts', 'records.ts', 'line/persons.ts'].map(lib)),
     );

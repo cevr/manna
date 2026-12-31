@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
-import { chartElements } from '../data/charts/index.ts';
+import { chartElements } from '@manna/reckonings';
 import { entryById } from './records.ts';
 import {
   between,

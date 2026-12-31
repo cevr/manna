@@ -6,7 +6,7 @@ import * as Atom from 'effect/reactivity/Atom';
 import { onSettled, untrack } from 'solid-js';
 import unwritten from 'virtual:stops-unwritten';
 
-import type { StopId } from '../data/stops/ids.ts';
+import type { StopId } from '@manna/reckonings/stop-ids';
 import { busyOf, Waiting } from './arriving.tsx';
 import { announced, arrivalOf, sentenceOf, stopView, undrawn, type Fetched } from './loader.ts';
 import { whenMoved } from './moved.ts';

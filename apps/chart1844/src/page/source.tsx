@@ -3,8 +3,8 @@ import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
 import { createEffect } from 'solid-js';
 
-import { quotesFrom } from '../records/body.ts';
-import type { Paragraph } from '../sources.ts';
+import { quotesFrom } from '@manna/reckonings/words';
+import type { Paragraph } from '@manna/reckonings/paragraphs';
 import { busyOf, Waiting } from './arriving.tsx';
 import type { Body } from './bodies-browser.ts';
 import { holdPlace, placeIn } from './held-place.ts';

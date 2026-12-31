@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { Array as Arr, Option } from 'effect';
 
-import { periods } from '../data/index.ts';
+import { periods } from '@manna/reckonings';
 import { journey, frameAt, nowAt, eraAt, stationAt, readout, TO_COME } from './journey.ts';
 import { entries } from './records.ts';
-import { tour } from '../records/tour.ts';
-import { CREATION, END, instant, scale } from './time.ts';
+import { tour } from '@manna/reckonings/records';
+import { CREATION, END, instant, scale } from '@manna/reckonings/time';
 
 const axis = scale();
 const stations = journey.stations;

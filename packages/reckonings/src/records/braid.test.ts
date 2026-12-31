@@ -4,10 +4,10 @@ import { Option } from 'effect';
 
 import { toCome } from '../data/index.ts';
 import { openingOrder, relationsOf } from '../data/to-come/order.ts';
-import { boxName, midSentence } from '../records/braid-names.ts';
-import { braidOf, ROOT, type Braid, type Link } from '../records/braid.ts';
-import { plan } from '../records/drawn.ts';
-import type { BoxAt } from '../records/drawn-types.ts';
+import { boxName, midSentence } from './braid-names.ts';
+import { braidOf, ROOT, type Braid, type Link } from './braid.ts';
+import { plan } from './drawn.ts';
+import type { BoxAt } from './drawn-types.ts';
 import type { Relation, ToComeEvent } from '../schema.ts';
 
 const askedNone = (): ReadonlyArray<string> => [];

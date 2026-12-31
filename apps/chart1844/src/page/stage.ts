@@ -43,7 +43,7 @@ import {
   type Label,
   type Stroke,
 } from './scene.ts';
-import { CREATION, END } from './time.ts';
+import { CREATION, END } from '@manna/reckonings/time';
 import type { Draw } from './url.ts';
 
 /** What the camera looks at and which records are lit; the rest are drawn faint. */

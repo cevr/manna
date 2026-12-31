@@ -65,11 +65,11 @@ No command judges doctrine: the frame rules of `skills/bible/SKILL.md` need a re
 
 ### The study site, Prophecy and History, with the 1844 chart
 
-| Outcome                                                        | Measure                               | Today                                                       | Good                                                                                              | Guard                                                                                                    |
-| -------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Someone with no understanding of prophecy can go the whole way | [C13] lessons begun, of 191 planned   | 1 (lesson 33)                                               | 191; inferred from "from zero understanding of prophecy to kind of a full understanding" (27 Dec) | 1                                                                                                        |
-| Each source book can be studied by questions                   | `bun run --cwd apps/course questions` | 354 of 354 chapters of the six new guides, 14,175 questions | About 13,078 questions: the rate he chose on 27 Dec                                               | "the questions keep their laws", same command                                                            |
-| The 1844 reckoning is told in words he stands behind           | [C9]                                  | 35 of 47 texts approved                                     | _His to give_                                                                                     | 35; the chart's first script under 190,193 bytes (181,408 _recorded 24 Dec_, `apps/chart1844/README.md`) |
+| Outcome                                                        | Measure                               | Today                                                       | Good                                                                                              | Guard                                                                                                         |
+| -------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Someone with no understanding of prophecy can go the whole way | [C13] lessons begun, of 191 planned   | 1 (lesson 33)                                               | 191; inferred from "from zero understanding of prophecy to kind of a full understanding" (27 Dec) | 1                                                                                                             |
+| Each source book can be studied by questions                   | `bun run --cwd apps/course questions` | 354 of 354 chapters of the six new guides, 14,175 questions | About 13,078 questions: the rate he chose on 27 Dec                                               | "the questions keep their laws", same command                                                                 |
+| The 1844 reckoning is told in words he stands behind           | [C9]                                  | 35 of 47 texts approved                                     | _His to give_                                                                                     | 35; the chart's first script under 190,193 bytes (181,408 _recorded 24 Dec_, `packages/reckonings/README.md`) |
 
 ### EGW Search
 
@@ -124,7 +124,7 @@ sqlite3 -readonly ~/.bible/egw-paragraphs.db "attach '$HOME/.bible/find-pioneer.
 # C8 books that failed to sync
 sqlite3 -readonly ~/.bible/egw-paragraphs.db "select count(*), group_concat(book_code, ' ') from sync_status where status='failed'"
 # C9 the tour's texts, and those not approved
-bun -e 'import { documentOf } from "./apps/chart1844/src/data/stops/approval.ts"; console.log(documentOf().split("\n")[2])'
+bun -e 'import { documentOf } from "./packages/reckonings/src/data/stops/approval.ts"; console.log(documentOf().split("\n")[2])'
 # C10 paragraphs with a vector
 od -An -tu4 -j8 -N4 ~/.bible/vectors.bvi
 # C11 hymn lines pinned right, known wrong, lost

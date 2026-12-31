@@ -3,10 +3,9 @@ import { Effect, Option, Schema } from 'effect';
 import * as Arbitrary from 'effect/Arbitrary';
 import { it } from 'effect-bun-test';
 
-import { story } from '../data/index.ts';
-import { STOP_IDS } from '../data/stops/ids.ts';
-import { stops } from '../data/stops/index.ts';
-import { targetsOf } from '../data/stops/links.ts';
+import { story } from '@manna/reckonings';
+import { STOP_IDS } from '@manna/reckonings/stop-ids';
+import { stops, targetsOf } from '@manna/reckonings/stops';
 import { chartHref, stopHref } from '../stops/address.ts';
 import { entries } from './records.ts';
 import { chapterOf, STATION_IDS } from './story.ts';
