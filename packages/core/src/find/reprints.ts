@@ -162,14 +162,19 @@ const addPairs = (pairs: Set<number>, marks: Float64Array) => {
 
 /** The pairs of paragraphs that hold one run of `ownRuns`, each pair once as `a * PLACES + b`, in order. */
 const candidates = (reads: readonly Read[]): Float64Array => {
-  const marks: number[] = [];
+  const marks = new Float64Array(
+    reads.reduce((sum, read) => sum + Math.max(0, read.words.length - RUN + 1), 0),
+  );
+  let marked = 0;
   reads.forEach((read, place) => {
     if (read.owned < LEAST_OWN) return;
     for (const run of new Set(ownRuns(read))) {
-      if (run >= 0) marks.push((run % 2 ** 33) * PLACES + place);
+      if (run < 0) continue;
+      marks[marked] = (run % 2 ** 33) * PLACES + place;
+      marked += 1;
     }
   });
-  const sorted = Float64Array.from(marks).sort();
+  const sorted = marks.subarray(0, marked).sort();
   const pairs = new Set<number>();
   for (let from = 0; from < sorted.length;) {
     const run = Math.floor((sorted[from] ?? 0) / PLACES);
@@ -196,13 +201,8 @@ const shareIn = (read: Read, runs: Float64Array, other: ReadonlySet<number>): nu
 /** Every two paragraphs that share a run, and how much of each one's own words the other holds. */
 const sharedTexts = (reads: readonly Read[]): readonly SharedText[] => {
   const shared: SharedText[] = [];
-  const read = new Map<number, Float64Array>();
-  const runsAt = (place: number, one: Read): Float64Array => {
-    const runs = read.get(place) ?? ownRuns(one);
-    read.set(place, runs);
-    return runs;
-  };
   let at = -1;
+  let runs: Float64Array = new Float64Array();
   let held: ReadonlySet<number> = new Set();
   for (const pair of candidates(reads)) {
     const a = Math.floor(pair / PLACES);
@@ -210,12 +210,12 @@ const sharedTexts = (reads: readonly Read[]): readonly SharedText[] => {
     const first = reads[a];
     const second = reads[b];
     if (!first || !second) continue;
-    const runs = runsAt(a, first);
     if (a !== at) {
       at = a;
+      runs = ownRuns(first);
       held = new Set(runs);
     }
-    const others = runsAt(b, second);
+    const others = ownRuns(second);
     const ofB = shareIn(second, others, held);
     const ofA = shareIn(first, runs, new Set(others.filter((run) => held.has(run))));
     shared.push({ a, b, ofA, ofB });
@@ -226,20 +226,24 @@ const sharedTexts = (reads: readonly Read[]): readonly SharedText[] => {
 /** Whether two paragraphs are the same nearly word for word: `SHORT_SHARE` of each one's pairs of
  *  words stands in the other. Each paragraph's pairs are read once. */
 const nearlySameIn = (reads: readonly Read[]): ((a: number, b: number) => boolean) => {
-  const read = new Map<number, ReadonlySet<number>>();
-  const pairsOf = (place: number): ReadonlySet<number> => {
+  const read = new Map<number, Float64Array>();
+  const pairsOf = (place: number): Float64Array => {
     const known = read.get(place);
     if (known) return known;
-    const pairs = new Set(runsOf(reads[place]?.words ?? new Int32Array(), 2));
+    const all = runsOf(reads[place]?.words ?? new Int32Array(), 2).sort();
+    const pairs = all.filter((pair, at) => pair !== all[at - 1]);
     read.set(place, pairs);
     return pairs;
   };
   return (a, b) => {
     const [first, second] = [pairsOf(a), pairsOf(b)];
-    const least = Math.max(1, SHORT_SHARE * Math.max(first.size, second.size));
-    if (Math.min(first.size, second.size) < least) return false;
-    let both = 0;
-    for (const pair of first) if (second.has(pair)) both += 1;
+    const least = Math.max(1, SHORT_SHARE * Math.max(first.length, second.length));
+    if (Math.min(first.length, second.length) < least) return false;
+    let [both, at] = [0, 0];
+    for (const pair of first) {
+      while ((second[at] ?? Infinity) < pair) at += 1;
+      if (second[at] === pair) both += 1;
+    }
     return both >= least;
   };
 };
