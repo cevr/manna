@@ -208,8 +208,16 @@ const record = (pid: number, message: string) =>
   encodeJson({ processID: pid, eventMessage: message, category: 'javascript' });
 
 /** A stand-in for a healthy drive: its server is its own and listening, the simulator booted, and the app's log since boot `records`, closed by `log show`'s count. */
-const healthy = (records: ReadonlyArray<string>) =>
+const healthy = (records: ReadonlyArray<string>) => healthyOver(records, () => Option.none());
+
+/** `healthy`, but for the commands `first` answers. */
+const healthyOver = (
+  records: ReadonlyArray<string>,
+  first: (line: string) => Option.Option<ReturnType<typeof ok>>,
+) =>
   standIn((line) => {
+    const said = first(line);
+    if (Option.isSome(said)) return said.value;
     if (line === START_READ) return ok(`${STARTED}\n`);
     if (line.startsWith('lsof')) return ok('4242\n');
     if (line.startsWith('xcrun simctl list devices'))
@@ -295,6 +303,43 @@ describe('sim commands', () => {
       });
       expect(answers.runs).toHaveLength(0);
     }).pipe(Effect.provide(Host)),
+  );
+
+  it.scoped(
+    "a doctor fails at posters when its own simulator lost PosterBoard's setting, and names any other that has",
+    () =>
+      Effect.gen(function* () {
+        const other = 'D91DFA5D-19C4-4A1A-ADF8-E5DEF6CDE30C';
+        const at = (udid: string) => `/Devices/${udid}/data`;
+        const devices = encodeJson({
+          devices: {
+            ios: [
+              { name: 'probe-sim', udid: UDID, state: 'Booted', dataPath: at(UDID) },
+              { name: 'pilot-sim', udid: other, state: 'Shutdown', dataPath: at(other) },
+            ],
+          },
+        });
+        const doctorWith = (lost: string) =>
+          sim(
+            ['doctor'],
+            healthyOver([], (line) => {
+              if (line.startsWith('xcrun simctl list devices')) return Option.some(ok(devices));
+              if (!line.startsWith('plutil ')) return Option.none();
+              if (line.includes(at(lost))) return Option.some(failed('no value at that key path'));
+              return Option.some(ok('true\n'));
+            }),
+            Option.some('ios'),
+            ServerUp,
+          );
+        expect((yield* doctorWith(UDID)).printed[0]).toMatchObject({
+          ok: false,
+          error: { _tag: 'Unhealthy', check: 'posters' },
+        });
+        expect((yield* doctorWith(other)).printed[0]).toMatchObject({
+          ok: true,
+          detail: { postersUnset: 'pilot-sim' },
+        });
+      }).pipe(Effect.provide(Host)),
   );
 
   it.scoped('a doctor whose server process is gone fails as Unhealthy at server-pid', () =>

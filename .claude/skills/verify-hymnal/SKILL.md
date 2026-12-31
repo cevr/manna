@@ -42,6 +42,11 @@ through the Mac's speakers unless a hold is up. Hold one first with one
 command, from the repo root; it lasts until that simulator is shut down:
 `packages/sim/sim-mute/sim-mute hold <simulator>`.
 
+**The disk.** iOS's PosterBoard writes about 150 MB more into a simulator at
+each boot unless its own setting stops it (`packages/sim/README.md`, The
+poster store). `sim boot` and the pilot each set it at every boot.
+`sim doctor` on iOS names each simulator without it in `detail.postersUnset`.
+
 Never drive the owner's preview (ports 8191 and 8095) or the owner's
 iPhone, and never boot, erase or drive another unit's simulator.
 
@@ -118,7 +123,9 @@ server's error output `server.err.log`, where a page the server fails to
 render goes while it still answers 200), and on iOS
 `native-source` (the app's log since boot holds no refusal by its latest
 process of a native source the installed build lacks, One's "…; rebuild
-the app": run `sim install`); on iOS a simulator that is not booted fails
+the app": run `sim install`) and `posters` (the simulator keeps the setting
+that stops PosterBoard from filling the disk: run `sim boot` again after
+`sim down`); on iOS a simulator that is not booted fails
 as `SimulatorDown`.
 
 ## Drive

@@ -41,6 +41,10 @@ The owner's rules:
   speakers for as long as it is booted, and fails as `MuteRefused`, saying why
   and what fixes it, when it cannot. Wrap nothing by hand
   (`packages/sim/sim-mute/README.md`).
+- iOS's PosterBoard writes about 150 MB more into a simulator at each boot
+  unless its own setting stops it; `sim boot` sets it, and `sim doctor` fails
+  as `Unhealthy` (`posters`) when the simulator has lost it
+  (`packages/sim/README.md`, The poster store).
 - Start a simulator, or an app in one, only through `packages/sim`'s driver (`packages/sim/src/mute.ts`) or the hymnal's `apps/hymnal/tools/ios-spawn.ts`: no check catches a new script that starts one any other way, and it plays aloud.
 - The microphone stays revoked.
 

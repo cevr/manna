@@ -3,6 +3,7 @@
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 
 import { describe, expect, it } from 'effect-bun-test';
+import { SET } from '@manna/sim/poster-setting';
 import { Effect } from 'effect';
 
 import { pressBeside } from '../tools/ios-beside.ts';
@@ -73,6 +74,7 @@ const starters = new Map<string, Starter>(
         'xcrun simctl list devices --json',
         'xcrun simctl boot *',
         'xcrun simctl bootstatus * -b',
+        'xcrun simctl spawn * defaults write com.apple.PosterBoard.unprotectedUserDefaults KEYNOTE_MODE -bool true',
         'xcrun simctl shutdown *',
         'xcrun simctl openurl * *',
         'xcrun simctl ui * content_size *',
@@ -256,6 +258,14 @@ describe('the One 3 iOS steps start no process of their own', () => {
           `${film}: imports ./ios-spawn`,
         ]);
       }),
+  );
+
+  it.effect("the pilot's boot sets PosterBoard's setting as the simulator driver does", () =>
+    Effect.sync(() => {
+      expect(starters.get(`${tools}ios-sim.ts`)?.commands).toContain(
+        `xcrun simctl spawn * ${SET.join(' ')}`,
+      );
+    }),
   );
 
   it.effect('a listed module is refused a command off its list', () =>

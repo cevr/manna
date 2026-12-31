@@ -70,6 +70,7 @@ import { acquire, release } from './holder.ts';
 import { agentDevice, hold as muted, Mute, type Quiet, simctl, simctlStill } from './mute.ts';
 import { nativeRefusals } from './native-source.ts';
 import { either, holds, type Identity, Os, stop } from './os.ts';
+import { clearPosters, isStill, settingFile, stillPosters } from './posters.ts';
 import { fileAway, ownedBy, readRecord, recordFile, writeRecord } from './record.ts';
 import { type Platform, Session } from './result.ts';
 import { admit, contain, executing, type Reach } from './host.ts';
@@ -130,7 +131,13 @@ const readSession = Effect.fn('Sim.readSession')(function* (place: Place) {
   return session;
 });
 
-const Device = Schema.Struct({ name: Schema.String, udid: Schema.String, state: Schema.String });
+const Device = Schema.Struct({
+  name: Schema.String,
+  udid: Schema.String,
+  state: Schema.String,
+  dataPath: Schema.optionalKey(Schema.String),
+});
+type Device = typeof Device.Type;
 const DeviceList = Schema.fromJsonString(
   Schema.Struct({ devices: Schema.Record(Schema.String, Schema.Array(Device)) }),
 );
@@ -201,6 +208,38 @@ const booted = Effect.fn('Sim.booted')(function* (app: App, session: Session) {
   return quiet(session.udid);
 });
 
+/** Every simulator whose data folder is known. */
+const holders = (all: ReadonlyArray<Device>) =>
+  all.flatMap(({ name, udid, dataPath }) => {
+    if (Predicate.isUndefined(dataPath)) return [];
+    return [{ name, udid, dataPath }];
+  });
+
+/**
+ * The simulator `udid` up and answering, muted by the caller, its poster
+ * store kept small (`posters.ts`): one past its bound is cleared while the
+ * device is down, and PosterBoard is told to draw no gallery once it is up.
+ * A device this starts is told to `started` first.
+ */
+const up = Effect.fn('Sim.up')(function* (
+  udid: Quiet,
+  seconds: number,
+  started: Ref.Ref<Option.Option<Quiet>>,
+) {
+  const all = yield* devices;
+  const state = all.find((entry) => entry.udid === udid)?.state ?? 'missing';
+  if (state !== 'Booted') {
+    for (const device of holders(all).filter((entry) => entry.udid === udid)) {
+      yield* admit(device.dataPath);
+      yield* clearPosters(device);
+    }
+    yield* Ref.set(started, Option.some(udid));
+    yield* simctl('boot', udid, [], short);
+  }
+  yield* simctl('bootstatus', udid, ['-b'], Duration.seconds(seconds));
+  yield* stillPosters(udid);
+});
+
 /** Boot the app's simulator, muted before anything is asked of it. A device this starts is told to `started` first, so a boot that fails later can shut it down (`unboot`). */
 const bootSimulator = Effect.fn('Sim.bootSimulator')(function* (
   app: App,
@@ -209,13 +248,7 @@ const bootSimulator = Effect.fn('Sim.bootSimulator')(function* (
 ) {
   const quiet = yield* muted(app.simulator);
   const udid = quiet(yield* simulator(app));
-  const all = yield* devices;
-  const state = all.find((entry) => entry.udid === udid)?.state ?? 'missing';
-  if (state !== 'Booted') {
-    yield* Ref.set(started, Option.some(udid));
-    yield* simctl('boot', udid, [], short);
-  }
-  yield* simctl('bootstatus', udid, ['-b'], Duration.seconds(options.seconds));
+  yield* up(udid, options.seconds, started);
   yield* simctl(
     'spawn',
     udid,
@@ -227,13 +260,25 @@ const bootSimulator = Effect.fn('Sim.bootSimulator')(function* (
 
 /** What a failed or interrupted boot leaves: the simulator it started shut down and its mute ended; one that was booted before stays, muted. */
 const unboot = Effect.fn('Sim.unboot')(function* (
-  app: App,
+  app: Pick<App, 'simulator'>,
   started: Ref.Ref<Option.Option<Quiet>>,
 ) {
   const mute = yield* Mute;
   const device = yield* Ref.get(started);
   if (Option.isSome(device)) yield* Effect.ignore(simctlStill('shutdown', [device.value], short));
   yield* mute.release(app.simulator);
+});
+
+/** The simulator named `simulator` given what a boot gives it against a filling disk (`up`), and left as it was found: shut down again when this booted it. */
+export const settle = Effect.fn('Sim.settle')(function* (simulator: string) {
+  const quiet = yield* muted(simulator);
+  const started = yield* Ref.make(Option.none<Quiet>());
+  yield* Effect.gen(function* () {
+    const found = yield* named(simulator);
+    if (Option.isNone(found))
+      return yield* SimulatorDown.make({ name: simulator, state: 'missing' });
+    yield* up(quiet(found.value.udid), 300, started);
+  }).pipe(Effect.ensuring(unboot({ simulator }, started)));
 });
 
 const answers = (port: number) =>
@@ -1669,6 +1714,17 @@ const descends = Effect.fn('Sim.descends')(function* (pid: number, ancestor: num
   return false;
 });
 
+/** The simulators that do not keep PosterBoard's setting; none for a drive that has no simulator. */
+const unstill = Effect.fn('Sim.unstill')(function* (session: Session) {
+  if (session.platform === 'web') return [];
+  return yield* Effect.filter(holders(yield* devices), (device) =>
+    Effect.andThen(
+      admit(settingFile(device)),
+      Effect.map(isStill(device), (still) => !still),
+    ),
+  );
+});
+
 /** Lines of the dev server's log that report a failed request or build. */
 const FAILURE = /\b(error|failed|5\d\d)\b/i;
 
@@ -1682,7 +1738,9 @@ const FAILURE = /\b(error|failed|5\d\d)\b/i;
  * output alone. On iOS, once the server's log holds,
  * the app's log since boot is read for the native sources its latest
  * process refused (`native-source`): an install older than the served
- * JavaScript. Load above the core count fails nothing, but `timingsHold`
+ * JavaScript. `posters` fails when the drive's own simulator has lost the
+ * setting that keeps PosterBoard's store small (`posters.ts`), and
+ * `postersUnset` names every other simulator of this Mac without it. Load above the core count fails nothing, but `timingsHold`
  * says no timing of this drive claims anything.
  */
 const doctor = Effect.fn('Sim.doctor')(function* (place: Place) {
@@ -1759,6 +1817,12 @@ const doctor = Effect.fn('Sim.doctor')(function* (place: Place) {
         `the app's latest process refused ${refusals.length} native source(s) its build lacks, first: ${first ?? ''}; the installed build is older than the served JavaScript, so run sim install`,
       );
   }
+  const unset = yield* unstill(session);
+  if (unset.some(({ udid }) => udid === session.udid))
+    return yield* sick(
+      'posters',
+      `${place.config.simulator} has lost the setting that keeps PosterBoard from filling the disk; run bun run --cwd packages/sim posters ${place.config.simulator}`,
+    );
   const head = yield* succeed('git', ['-C', place.app, 'rev-parse', 'HEAD'], short);
   const audio = yield* attempt('pmset', ['-g', 'assertions'], short);
   const audioHolders = audio.output.split('\n').filter((line) => line.includes('audio-out')).length;
@@ -1778,6 +1842,7 @@ const doctor = Effect.fn('Sim.doctor')(function* (place: Place) {
       load: load1,
       cores: ncpu,
       timingsHold: load1 < ncpu,
+      postersUnset: unset.map(({ name }) => name).join(', '),
     },
   );
 });
