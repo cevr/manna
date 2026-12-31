@@ -1,0 +1,161 @@
+{
+  "from": {
+    "year": 606,
+    "era": "BC"
+  },
+  "to": {
+    "year": 1844,
+    "era": "AD"
+  },
+  "kingdoms": [
+    {
+      "name": "Babylon",
+      "metal": "gold",
+      "from": {
+        "year": 606,
+        "era": "BC"
+      },
+      "to": {
+        "year": 538,
+        "era": "BC"
+      },
+      "lesson": 35,
+      "review": 43
+    },
+    {
+      "name": "Medo-Persia",
+      "metal": "silver",
+      "from": {
+        "year": 538,
+        "era": "BC"
+      },
+      "to": {
+        "year": 331,
+        "era": "BC"
+      },
+      "lesson": 39,
+      "review": 43
+    },
+    {
+      "name": "Greece",
+      "metal": "brass",
+      "from": {
+        "year": 331,
+        "era": "BC"
+      },
+      "to": {
+        "year": 161,
+        "era": "BC"
+      },
+      "lesson": 41,
+      "review": 43
+    },
+    {
+      "name": "Rome",
+      "metal": "iron",
+      "from": {
+        "year": 161,
+        "era": "BC"
+      },
+      "lesson": 42,
+      "review": 43
+    }
+  ],
+  "events": [
+    {
+      "name": "Daniel is taken to Babylon",
+      "at": {
+        "year": 606,
+        "era": "BC"
+      },
+      "lesson": 29,
+      "review": 43,
+      "record": "nebuchadnezzar"
+    },
+    {
+      "name": "Babylon falls",
+      "at": {
+        "year": 538,
+        "era": "BC"
+      },
+      "lesson": 38,
+      "review": 43,
+      "record": "babylon-falls"
+    },
+    {
+      "name": "Alexander beats Persia at Arbela",
+      "at": {
+        "year": 331,
+        "era": "BC"
+      },
+      "lesson": 41,
+      "review": 43,
+      "record": "arbela"
+    },
+    {
+      "name": "Alexander dies",
+      "at": {
+        "year": 323,
+        "era": "BC"
+      },
+      "lesson": 41,
+      "review": 43,
+      "record": "alexander-dies"
+    },
+    {
+      "name": "Greece is in four parts",
+      "at": {
+        "year": 302,
+        "era": "BC"
+      },
+      "lesson": 41,
+      "review": 43
+    },
+    {
+      "name": "Rome makes a league with the Jews",
+      "at": {
+        "year": 161,
+        "era": "BC"
+      },
+      "lesson": 42,
+      "review": 43,
+      "record": "roman-jewish-league"
+    },
+    {
+      "name": "Pompey takes Jerusalem",
+      "at": {
+        "year": 63,
+        "era": "BC"
+      },
+      "lesson": 42,
+      "review": 43
+    },
+    {
+      "name": "The battle of Actium",
+      "at": {
+        "year": 31,
+        "era": "BC"
+      },
+      "lesson": 42,
+      "review": 43,
+      "record": "actium"
+    }
+  ],
+  "undated": [
+    {
+      "name": "Jesus is born",
+      "lesson": 42,
+      "review": 43
+    },
+    {
+      "name": "Rome is divided",
+      "lesson": 34,
+      "review": 43
+    }
+  ],
+  "end": {
+    "name": "The kingdom of Christ",
+    "lesson": 34,
+    "review": 43
+  }
+}

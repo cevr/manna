@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 922" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The long wall line: Babylon, Medo-Persia, Greece, Rome, an empty part, and the kingdom of Christ</title>
+<defs><linearGradient id="on"><stop offset="0" stop-color="#737a80"/><stop offset="1" stop-color="#737a80" stop-opacity="0"/></linearGradient><linearGradient id="down" x2="0" y2="1"><stop offset="0" stop-color="#737a80"/><stop offset="1" stop-color="#737a80" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.0" y="0.0" width="640.0" height="921.5" fill="#f7f2e7" />
+<text x="16" y="32" font-size="22" fill="#2b2a26" font-weight="700">The whole line</text>
+<rect x="16.0" y="48.0" width="608.0" height="40.0" fill="#fffdf7" />
+<rect x="16.0" y="48.0" width="15.2" height="40.0" fill="#d9a93f" />
+<rect x="31.2" y="48.0" width="46.2" height="40.0" fill="#c9ced1" />
+<rect x="77.3" y="48.0" width="37.9" height="40.0" fill="#b98147" />
+<rect x="115.2" y="48.0" width="29.0" height="40.0" fill="#737a80" /><rect x="144.2" y="48.0" width="60.0" height="40.0" fill="url(#on)" />
+<rect x="16.0" y="48.0" width="608.0" height="40.0" fill="none" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="383.09759085340954" y="75.33333333333333" font-size="22" fill="#2b2a26" text-anchor="middle" font-style="italic">still empty</text>
+<path d="M562 88 l20 -28 l9 10 l13 -18 l20 36 Z" fill="#b9b09c" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round"/>
+<text x="624" y="32" font-size="22" fill="#2b2a26" text-anchor="end">The kingdom of Christ</text>
+<path d="M16.0 88 L16 132 M144.2 88 L624 132" stroke="#5b574c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="16.0" y="132.0" width="608.0" height="781.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="26" y="162" font-size="22" fill="#2b2a26" font-weight="700">This part, drawn larger</text>
+<rect x="26.0" y="757.5" width="176.0" height="140.0" fill="url(#down)" />
+<rect x="26.0" y="194.0" width="176.0" height="66.6" fill="#d9a93f" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="114" y="234.7" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Babylon</text>
+<rect x="26.0" y="260.6" width="176.0" height="202.9" fill="#c9ced1" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="114" y="369.4" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Medo-Persia</text>
+<rect x="26.0" y="463.5" width="176.0" height="166.6" fill="#b98147" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="114" y="554.1" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Greece</text>
+<rect x="26.0" y="630.1" width="176.0" height="127.4" fill="#737a80" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="114" y="701.1" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">Rome</text>
+<path d="M26 194.0 H202 L224 204.8" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="199" font-size="22" fill="#2b2a26" ><tspan font-weight="700">606 B.C.</tspan><tspan fill="#5b574c">, lesson 29</tspan></text><text x="232" y="226" font-size="22" fill="#2b2a26" >Daniel is taken to Babylon</text>
+<path d="M26 260.6 H202 L224 270.5" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="265" font-size="22" fill="#2b2a26" ><tspan font-weight="700">538 B.C.</tspan><tspan fill="#5b574c">, lesson 38</tspan></text><text x="232" y="291" font-size="22" fill="#2b2a26" >Babylon falls</text>
+<path d="M26 463.5 H202 L224 388.1" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="382" font-size="22" fill="#2b2a26" ><tspan font-weight="700">331 B.C.</tspan><tspan fill="#5b574c">, lesson 41</tspan></text><text x="232" y="409" font-size="22" fill="#2b2a26" >Alexander beats Persia at Arbela</text>
+<path d="M26 471.3 H202 L224 453.7" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="448" font-size="22" fill="#2b2a26" ><tspan font-weight="700">323 B.C.</tspan><tspan fill="#5b574c">, lesson 41</tspan></text><text x="232" y="475" font-size="22" fill="#2b2a26" >Alexander dies</text>
+<path d="M26 491.9 H202 L224 519.4" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="513" font-size="22" fill="#2b2a26" ><tspan font-weight="700">302 B.C.</tspan><tspan fill="#5b574c">, lesson 41</tspan></text><text x="232" y="540" font-size="22" fill="#2b2a26" >Greece is in four parts</text>
+<path d="M26 630.1 H202 L224 598.5" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="579" font-size="22" fill="#2b2a26" ><tspan font-weight="700">161 B.C.</tspan><tspan fill="#5b574c">, lesson 42</tspan></text><text x="232" y="606" font-size="22" fill="#2b2a26" >Rome makes a league with the</text><text x="232" y="633" font-size="22" fill="#2b2a26" >Jews</text>
+<path d="M26 726.1 H202 L224 677.6" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="672" font-size="22" fill="#2b2a26" ><tspan font-weight="700">63 B.C.</tspan><tspan fill="#5b574c">, lesson 42</tspan></text><text x="232" y="698" font-size="22" fill="#2b2a26" >Pompey takes Jerusalem</text>
+<path d="M26 757.5 H202 L224 743.3" fill="none" stroke="#2b2a26" stroke-width="2" /><text x="232" y="737" font-size="22" fill="#2b2a26" ><tspan font-weight="700">31 B.C.</tspan><tspan fill="#5b574c">, lesson 42</tspan></text><text x="232" y="764" font-size="22" fill="#2b2a26" >The battle of Actium</text>
+<path d="M26 807.5 H202 L224 809.0" fill="none" stroke="#2b2a26" stroke-width="2" stroke-dasharray="3 5"/><text x="232" y="803" font-size="22" fill="#2b2a26" ><tspan font-weight="700">No year</tspan><tspan fill="#5b574c">, lesson 42</tspan></text><text x="232" y="830" font-size="22" fill="#2b2a26" >Jesus is born</text>
+<path d="M26 857.5 H202 L224 874.7" fill="none" stroke="#2b2a26" stroke-width="2" stroke-dasharray="3 5"/><text x="232" y="869" font-size="22" fill="#2b2a26" ><tspan font-weight="700">No year</tspan><tspan fill="#5b574c">, lesson 34</tspan></text><text x="232" y="895" font-size="22" fill="#2b2a26" >Rome is divided</text>
+</svg>
