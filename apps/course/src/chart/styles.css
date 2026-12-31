@@ -1987,12 +1987,31 @@
   .corner-map {
     position: sticky;
     top: 18px;
+    display: flex;
+    flex-direction: column;
     grid-area: 1 / 2 / 3 / 3;
     align-self: start;
+    max-height: calc(var(--room) - 66px);
+  }
+
+  .corner-map :is(.place-map, [data-awaits]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .corner-map [data-awaits] {
+    min-height: 0;
+  }
+
+  .corner-map svg {
+    flex: none;
   }
 
   .corner-map .map-words {
+    min-height: 0;
     margin-top: 8px;
+    overflow-y: auto;
+    scrollbar-color: var(--ink-hair) transparent;
   }
 
   .place-map {
