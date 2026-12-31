@@ -24,8 +24,13 @@ const Expected = Schema.Struct({
   lookBack: Schema.Int,
   /** The notes its chapter links to, by their names. */
   notes: Schema.Array(Schema.String),
-  /** The chapters "Go deeper" lists, and the paragraph each quote leads to. */
-  deeper: Schema.Array(Schema.Struct({ chapter: Schema.String, at: Schema.String })),
+  /**
+   * The chapters "Go deeper" lists, and the paragraph each quote leads to. A source of a book the
+   * site's library does not hold has its printed reference for a chapter, and no `at`.
+   */
+  deeper: Schema.Array(
+    Schema.Struct({ chapter: Schema.String, at: Schema.optionalKey(Schema.String) }),
+  ),
 });
 
 const LESSONS = join(CONTENT, 'lessons');
