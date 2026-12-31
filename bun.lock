@@ -39,35 +39,12 @@
         "effect-bun-test": "catalog:",
       },
     },
-    "apps/chart1844": {
-      "name": "@manna/chart1844",
-      "version": "0.1.0",
-      "dependencies": {
-        "@effect/platform-bun": "catalog:",
-        "@manna/atom-solid": "workspace:*",
-        "@manna/reckonings": "workspace:*",
-        "@manna/ui": "workspace:*",
-        "@manna/url-state": "workspace:*",
-        "@solidjs/web": "catalog:",
-        "effect": "catalog:",
-        "effect-machine": "catalog:",
-        "solid-js": "catalog:",
-      },
-      "devDependencies": {
-        "@playwright/test": "1.65.1",
-        "@webgpu/types": "0.1.74",
-        "effect-bun-test": "catalog:",
-        "vite": "^8.3.8",
-        "vite-plugin-solid": "catalog:",
-      },
-    },
     "apps/course": {
       "name": "@manna/course",
       "version": "0.1.0",
       "dependencies": {
         "@effect/platform-bun": "catalog:",
         "@manna/atom-solid": "workspace:*",
-        "@manna/chart1844": "workspace:*",
         "@manna/reckonings": "workspace:*",
         "@manna/ui": "workspace:*",
         "@manna/url-state": "workspace:*",
@@ -79,6 +56,7 @@
       "devDependencies": {
         "@manna/core": "workspace:*",
         "@playwright/test": "1.65.1",
+        "@webgpu/types": "0.1.74",
         "effect-bun-test": "catalog:",
         "marked": "18.2.1",
         "vite": "^8.3.8",
@@ -825,8 +803,6 @@
     "@manna/atom-solid": ["@manna/atom-solid@workspace:packages/atom-solid"],
 
     "@manna/brand": ["@manna/brand@workspace:packages/brand"],
-
-    "@manna/chart1844": ["@manna/chart1844@workspace:apps/chart1844"],
 
     "@manna/cli": ["@manna/cli@workspace:packages/cli"],
 

@@ -18,6 +18,7 @@ export const fileName = {
   readChapter: (book: BookId, chapter: number) => `read-chapter-${book}-${String(chapter)}`,
   book: (book: BookId) => `book-${book}`,
   note: (id: string) => `note-${id}`,
+  tour: 'tour',
 } as const;
 
 /** The heading a written lesson's own questions stand under, by its name on the page. */

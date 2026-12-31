@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { Chart } from '@manna/chart1844/url';
+import { Chart } from '../chart/url.ts';
 import { Place } from '@manna/url-state';
 import { Option } from 'effect';
 

@@ -5,6 +5,8 @@ import { places } from './url.ts';
 /** Goes to an address of the reader's own, as a link to it does. */
 export const go = through([
   entrance(places.front),
+  entrance(places.tour),
+  entrance(places.stop),
   entrance(places.chart),
   entrance(places.lesson),
   entrance(places.book),

@@ -51,13 +51,16 @@ const Held = Schema.Record(
 /** The colour of the site's name and of its entries in the head before the chart had one. */
 const INK = 'rgb(31, 38, 34)';
 
+/** The entries the head has had since: the tour's and the chart's. */
+const NEW = ['The tour', 'The chart'];
+
 /** A box: its left edge, its top, its width and its height, in px. */
 type Box = readonly [left: number, top: number, width: number, height: number];
 
 /**
  * Where boxes of the chart and of the head stood before the two were one site, at a window `HEIGHT`
- * tall. The chart's are measured from its own top, in the height the head leaves it. The head's own
- * were measured with no entry for the chart.
+ * tall. The chart's are measured from its own top, its stage as tall as the window with no head over it. The head's own
+ * were measured with no entry for the tour or the chart.
  */
 const BEFORE = [
   {
@@ -71,7 +74,7 @@ const BEFORE = [
       '.top select': [242, 12.4, 128, 44],
     },
     chart: {
-      '.stage': [0, 48, 390, 738],
+      '.stage': [0, 48, 390, HEIGHT - 48],
       '.reader h2': [57, 91.3, 262, 105.6],
       '.depths': [25, 1215.5, 340, 47.5],
     },
@@ -87,7 +90,7 @@ const BEFORE = [
       '.top select': [990, 24.4, 128, 44],
     },
     chart: {
-      '.stage': [0, 52, 1280, 756],
+      '.stage': [0, 52, 1280, HEIGHT - 52],
       '.reader h2': [891, 99.3, 314, 79.2],
       '.depths': [859, 1130.2, 392, 47.5],
     },
@@ -182,7 +185,13 @@ describe.each(BEFORE)('at $width', ({ width, head, chart }) => {
       expect(page.url()).toBe(urlOf(`/chart?${RECORD}`));
       expect(await page.title()).toBe('The chart · Prophecy and History');
       const entries = page.getByRole('navigation', { name: 'Site' }).getByRole('link');
-      expect(await entries.allInnerTexts()).toEqual(['The path', 'The chart', 'Books', 'Index']);
+      expect(await entries.allInnerTexts()).toEqual([
+        'The path',
+        'The tour',
+        'The chart',
+        'Books',
+        'Index',
+      ]);
       const rows = await entries.evaluateAll((all) =>
         all.map((each) => Math.round(each.getBoundingClientRect().top)),
       );
@@ -257,22 +266,23 @@ describe.each(BEFORE)('at $width', ({ width, head, chart }) => {
     { path: '/', current: [] },
     { path: LESSON, current: [] },
     { path: '/chart', current: ['The chart'] },
-  ])('the head of $path is as it was, but for its new entry', ({ path, current }) =>
+    { path: '/stops', current: ['The tour'] },
+  ])('the head of $path is as it was, but for its new entries', ({ path, current }) =>
     visit(width, path, async (page) => {
       const colours = await page
         .locator('.top a')
         .evaluateAll((all) => all.map((each) => [each.textContent, getComputedStyle(each).color]));
       const now = page.getByRole('navigation', { name: 'Site' }).locator('[aria-current="page"]');
       expect(await now.allInnerTexts()).toEqual([...current]);
-      expect(colours.filter(([name]) => name !== 'The chart')).toEqual(
+      expect(colours.filter(([name]) => !NEW.includes(name ?? ''))).toEqual(
         ['Prophecy and History', 'The path', 'Books', 'Index'].map((name) => [name, INK]),
       );
       expect(colours.filter(([, colour]) => colour !== INK).map(([name]) => name)).toEqual([
         ...current,
       ]);
-      await page
-        .locator('.top nav a', { hasText: 'The chart' })
-        .evaluate((entry) => entry.remove());
+      await page.locator('.top nav a').evaluateAll((all, names) => {
+        for (const each of all) if (names.includes(each.textContent ?? '')) each.remove();
+      }, NEW);
       if (path !== '/chart') await stands(page, head);
     }),
   );
@@ -306,7 +316,9 @@ describe.each(BEFORE)('at $width', ({ width, head, chart }) => {
   test('the site’s sheet moves no box of the chart’s', () =>
     visit(width, `/chart?${RECORD}&view=scroll&draw=2d`, async (page) => {
       await page.locator('.reader-panel').getByText(WORDS).waitFor();
-      await stands(page, chart, await headOf(page));
+      const from = await headOf(page);
+      const [left, top, across, tall] = chart['.stage'];
+      await stands(page, { ...chart, '.stage': [left, top, across, tall - from] }, from);
     }));
 
   test('the story told on the chart is whole under the head, to its last line', () =>
@@ -389,14 +401,30 @@ describe('what a page loads', () => {
 
   test('each page asks for the view it draws and no other', async () => {
     const views = await Promise.all(
-      ['/', LESSON, `/chart?${RECORD}`, `/?${RECORD}`].map(async (path) => {
+      [
+        '/',
+        LESSON,
+        '/stops',
+        '/stops/rome',
+        '/stops/the-seven-times',
+        `/chart?${RECORD}`,
+        `/?${RECORD}`,
+      ].map(async (path) => {
         const names = await asked(path);
         return names.flatMap(
-          (name) => /^\/assets\/(front|reading|app)-.*\.js$/.exec(name)?.[1] ?? [],
+          (name) => /^\/assets\/(front|reading|stop-view|app)-.*\.js$/.exec(name)?.[1] ?? [],
         );
       }),
     );
-    expect(views).toEqual([['front'], ['reading'], ['app'], ['app']]);
+    expect(views).toEqual([
+      ['front'],
+      ['reading'],
+      ['reading'],
+      ['reading'],
+      ['stop-view'],
+      ['app'],
+      ['app'],
+    ]);
   });
 
   test('the chart and the site run on one copy of each package they share', async () => {

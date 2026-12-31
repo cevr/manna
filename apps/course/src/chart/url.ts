@@ -1,0 +1,67 @@
+import { Codec, Field, Place } from '@manna/url-state';
+import { Option, Schema } from 'effect';
+
+import { entries, type Depth } from './records.ts';
+import { STATION_IDS } from './story.ts';
+
+/** The views a link can ask for; `auto` is the story when nothing else is asked, else the years across. */
+export const VIEWS = ['auto', 'scroll', 'plumb', 'chart'] as const;
+
+/** Which sheets the chart view lays out: the 1843 scan, the 1850 redrawing, or both side by side. */
+export const SHEETS = ['1843', '1850', 'both'] as const;
+
+/** The depths a record is read at, shallow to deep. */
+export const DEPTHS: ReadonlyArray<Depth> = ['line', 'paragraph', 'argument', 'source'];
+
+/** How the chart is drawn: the best the device offers (`auto`), or one mode forced. */
+export const DRAWS = ['auto', 'webgpu', 'webgl2', '2d'] as const;
+export type Draw = (typeof DRAWS)[number];
+
+const ids = ['', ...entries.map((entry) => entry.id)];
+
+/**
+ * The page's place: the view, the record open (`at`) and how deep it is read, the tour's
+ * step (0 off the tour, else 1 to its last), a forced drawing mode, the chart view's sheets, and the story's
+ * station (`chapter`: the title when empty, a chapter, or the events to come). Every key is total:
+ * a broken value reads as its default.
+ */
+export const Chart = Place.make({
+  path: '/chart',
+  query: Field.struct({
+    view: Field.key(Codec.literals(VIEWS), { default: 'auto', history: 'push' }),
+    at: Field.key(Codec.literals(ids), { default: '', history: 'push' }),
+    depth: Field.key(Codec.literals(DEPTHS), { default: 'line' }),
+    step: Field.key(Codec.Int.check(Schema.isGreaterThanOrEqualTo(0)), { default: 0 }),
+    draw: Field.key(Codec.literals(DRAWS), { default: 'auto' }),
+    sheet: Field.key(Codec.literals(SHEETS), { default: '1843' }),
+    chapter: Field.key(Codec.literals(STATION_IDS), { default: '', history: 'push' }),
+  }),
+});
+
+export type ChartState = Place.Type<typeof Chart>['query'];
+
+/** The opening: the story at its title, nothing open, no step. */
+export const START: ChartState = {
+  view: 'auto',
+  at: '',
+  depth: 'line',
+  step: 0,
+  draw: 'auto',
+  sheet: '1843',
+  chapter: '',
+};
+
+/** Whether a state of the page is the story: nothing else asked, no view, record or tour step. */
+export const opensStory = (state: Pick<ChartState, 'view' | 'at' | 'step'>): boolean =>
+  state.view === 'auto' && state.at === '' && state.step === 0;
+
+/** The page's state from a query string, with or without its `?`. */
+export const parseChart = (search: string): ChartState =>
+  Option.match(Place.decode(Chart, `/chart?${search.replace(/^\?/, '')}`), {
+    onNone: () => START,
+    onSome: (value) => value.query,
+  });
+
+/** The href of a state of the chart. */
+export const chartHref = (state: ChartState): string =>
+  Place.href(Chart, { path: {}, query: state, hash: {} });

@@ -13,6 +13,7 @@
     "./served": "./src/served.ts",
     "./time": "./src/time.ts",
     "./stop-ids": "./src/data/stops/ids.ts",
+    "./stop-plan": "./src/data/stops/plan.ts",
     "./stop-words": "./src/stops/words.ts",
     "./stop-frame": "./src/stops/frame.ts",
     "./records": "./src/records/index.ts",

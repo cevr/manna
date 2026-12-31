@@ -1170,7 +1170,12 @@ body {
     }
     .top nav {
       order: 1;
+      flex-wrap: wrap;
+      row-gap: 0;
       width: 100%;
+    }
+    .top nav:has(> :nth-child(5)) {
+      column-gap: 1rem;
     }
     .near div {
       grid-template-columns: 1fr;
@@ -1227,6 +1232,15 @@ body {
   }
   section[id] {
     scroll-margin-top: 1.5rem;
+  }
+  /* The chart fills the screen under the head, so there the head is one short row; on a phone its name, which leads where The path does, gives way. */
+  #root:has(> .filled) .top {
+    padding: 0.25rem 0;
+  }
+  @media (max-width: 45rem) {
+    #root:has(> .filled) .top .name {
+      display: none;
+    }
   }
   .top nav [aria-current='page'] {
     color: var(--green);
