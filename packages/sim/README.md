@@ -43,6 +43,7 @@ verify-heartseed skill drives through them.
 | `src/errors.ts`, `src/result.ts` | The tagged errors and the JSON results                                  |
 | `src/mute.ts`                    | `@manna/sim/mute`: the mute, and the one door to `simctl`'s starts      |
 | `sim-mute/`                      | The tool that keeps the Simulator off the speakers, and its ear check   |
+| `src/posters.ts`                 | PosterBoard's store kept small, and `bun run posters <simulator>`       |
 | `src/script.ts`                  | A script's edge: the live mute, and a refusal in one line               |
 | `src/tools.ts`                   | Running a tool to its end, and the readiness wait                       |
 | `src/index.ts`                   | `launch`: an app's script in one call                                   |
@@ -75,6 +76,37 @@ with no tool of this repository (`simctl` typed in a terminal, Xcode, the
 Simulator app). It plays through the Mac's speakers unless a hold is up. Hold
 one first with one command, from the repository's root; it lasts until that
 simulator is shut down: `packages/sim/sim-mute/sim-mute hold <simulator>`.
+
+## The poster store
+
+At each boot of a simulator, iOS's lock screen service (PosterBoard) draws
+its whole wallpaper gallery again and keeps the sets it drew before, in
+`Library/Application Support/PRBPosterExtensionDataStore` of the device's
+data: about 150 MB a boot, which reached 22.7 GB on one simulator. PosterBoard
+reads a stored default that ends it, `KEYNOTE_MODE` in
+`com.apple.PosterBoard.unprotectedUserDefaults`. `boot` (`src/posters.ts`)
+sets it on the simulator it brings up. Before it starts one that is shut
+down, it also deletes that one's store when it is past `BOUND` (512 MiB):
+sets left by boots before the setting, which PosterBoard does not need. It
+deletes nothing else, and refuses (`Escaped`) a store whose path leads
+anywhere but that device's own data folder. No journey clears between steps:
+with the setting on, nothing grows there.
+
+The device keeps the setting over its later boots, whoever boots it. It is
+lost when the device is erased, or deleted and made again, and when its iOS
+runtime is updated (PosterBoard takes it away as it migrates). `sim boot`
+sets it again. A simulator `sim` does not boot (the hymnal pilot's
+`verify-hymnal-one3`) gets it by one command, from the repo root, which
+boots it muted and shuts it down again:
+
+```sh
+lockf -k /tmp/manna-ios-build.lock bun run --cwd packages/sim posters verify-hymnal-one3
+```
+
+`sim doctor` on iOS fails as `Unhealthy` (`posters`) when the drive's own
+simulator has lost the setting, and `detail.postersUnset` names every other
+simulator of the Mac without it. The tests are `posters.test.ts` and the
+doctor's case in `sim.slow.test.ts`.
 
 ## Journeys in order
 
