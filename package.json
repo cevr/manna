@@ -14,7 +14,6 @@
     "br1889": "bun run --cwd packages/scripts br1889",
     "build": "turbo run build",
     "build:topics": "bun run --cwd packages/scripts build:topics",
-    "build:vectors": "bun run --cwd packages/scripts build:vectors",
     "dev:egw-search": "agent-tail run --log-dir tmp/logs 'web: bun run --cwd apps/egw-search vite:dev' 'api: bun run --cwd apps/egw-search server:dev'",
     "typecheck": "turbo run typecheck",
     "lint": "bun packages/scripts/src/lint.ts --report-unused-disable-directives-severity=error",

@@ -250,9 +250,6 @@ packages/film/src/tools/source-writer.ts FORMAT_LIMIT
 packages/film/src/tools/stamp.ts Keyed
 packages/film/src/tools/stamp.ts importsOf
 packages/film/src/tools/takes.ts ImportOptions
-packages/scripts/src/vector-compiler/checkpoint.ts checkpointPath
-packages/scripts/src/vector-compiler/checkpoint.ts partPath
-packages/scripts/src/vector-compiler/source.ts VectorSourceError
 packages/ui/src/internals/composite/composite.ts CompositeNavigationParameters
 packages/ui/src/utils/useSwipeDismiss.ts parseTransform
 # film lane, recorded 2026-11-09 (hsguards6): test-only exports and barrel names from the dye, cast-build and part-sheet work; the film lane is closed to this run, and clears them when it opens
