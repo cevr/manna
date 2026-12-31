@@ -16,10 +16,25 @@ func Citing(s Store, key int) []ties.Paragraph fails find.Unavailable {
 	case store.Unavailable as e:
 		return find.Unavailable{Reason: e.Reason}
 	}
+	let cited = s.files.Pioneer.Query("SELECT para, verse, kind = 'quoted', coalesce(at, 0) FROM refs WHERE para IN (SELECT para FROM refs WHERE verse = ?) ORDER BY para, verse", []sql.Value{sql.Int{N: int64(key)}}) catch {
+	case store.Unavailable as e:
+		return find.Unavailable{Reason: e.Reason}
+	}
 	let mut out = []ties.Paragraph{}
+	let mut at = 0
 	for row in rows {
 		let id = store.Integer(row, 0)
-		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Writer: store.Text(row, 4), Witness: store.Integer(row, 5), Place: store.Integer(row, 6), Verses: try s.files.Refs(id), Quoted: try s.files.Quoted(id)})
+		let mut verses = []int{}
+		let mut quoted = []find.Quotation{}
+		for at < len(cited) && store.Integer(cited[at], 0) <= id {
+			if store.Integer(cited[at], 0) == id {
+				let verse = store.Integer(cited[at], 1)
+				verses = verses.Append(verse)
+				if store.Integer(cited[at], 2) == 1 { quoted = quoted.Append(find.Quotation{Key: verse, At: store.Integer(cited[at], 3)}) }
+			}
+			at += 1
+		}
+		out = out.Append(ties.Paragraph{ID: id, Book: store.Integer(row, 1), Ref: store.Text(row, 2), Text: store.Text(row, 3), Writer: store.Text(row, 4), Witness: store.Integer(row, 5), Place: store.Integer(row, 6), Verses: verses, Quoted: quoted})
 	}
 	out
 }
