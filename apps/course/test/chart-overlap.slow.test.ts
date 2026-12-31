@@ -301,16 +301,25 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     });
   });
 
-  test.each(
-    VIEWS.flatMap((view) =>
-      OPENED.flatMap((at) => DEPTHS.map((depth) => ({ view, at, depth }))),
-    ).filter(() => size.width < 760),
-  )('$at open in the $view view at $depth depth', async (open) => {
-    await page.goto(
-      `${server.url.href}chart?view=${open.view}&at=${open.at}&depth=${open.depth}&draw=webgl2`,
-    );
-    await page.locator('.reader').waitFor({ state: 'visible', timeout: 3000 });
-    await quiet(page);
-    expect(await collisions(page)).toEqual([]);
+  describe.each(
+    VIEWS.flatMap((view) => OPENED.map((at) => ({ view, at }))).filter(() => size.width < 760),
+  )('$at open in the $view view', (open) => {
+    beforeAll(async () => {
+      await page.goto(
+        `${server.url.href}chart?view=${open.view}&at=${open.at}&depth=line&draw=webgl2`,
+      );
+      await page.locator('.reader').waitFor({ state: 'visible', timeout: 3000 });
+    });
+
+    test.each(DEPTHS)('at %s depth', async (depth) => {
+      const toggle = page.locator(`.reader .depth[data-depth="${depth}"]`);
+      await toggle.evaluate((el: HTMLButtonElement) => {
+        if (el.getAttribute('aria-pressed') !== 'true') el.click();
+      });
+      await page.locator(`.reader .depth[data-depth="${depth}"][aria-pressed="true"]`).waitFor();
+      await quiet(page);
+      expect(new URL(page.url()).searchParams.get('depth') ?? 'line').toBe(depth);
+      expect(await collisions(page)).toEqual([]);
+    });
   });
 });
