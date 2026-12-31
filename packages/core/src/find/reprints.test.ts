@@ -486,6 +486,29 @@ describe('a paragraph printed more than once', () => {
     }),
   );
 
+  it.effect('does not join an introduction to the quotation that a third prints after it', () =>
+    Effect.sync(() => {
+      const cites = [GEN_16_1, GEN_16_2];
+      const known = [REV_3_21, REV_21_7];
+      const quotation = `“${KJV.map(([, text]) => text).join(' ')}”`;
+      const paragraph = (id: number, at: number, text: string, of = cites) => ({
+        book: book(id, `B${id}`, { year: 1890 + id }),
+        ref: `B${id} 1.${at}`,
+        text,
+        cites: of,
+      });
+      const { ties } = indexOf([
+        paragraph(1, 1, VICTORY, known),
+        paragraph(1, 2, quotation),
+        paragraph(2, 1, VICTORY, known),
+        paragraph(2, 2, `${HOPE[0]} ${quotation}`),
+        paragraph(3, 1, `${HOPE[0]}`),
+      ]);
+      const beside = ties(GEN_16_1).find((tie) => tie.key === GEN_16_2);
+      expect(named(beside?.sources ?? []).toSorted()).toEqual([['B1 1.2', 'B2 1.2'], ['B3 1.1']]);
+    }),
+  );
+
   it.effect('is known by the paragraph beside it when it is all Scripture', () =>
     Effect.sync(() => {
       const verse = `“${KJV[1]?.[1]}” Gen. 16:2.`;

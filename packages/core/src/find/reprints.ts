@@ -17,6 +17,10 @@ const SHARE = 0.6;
  *  to be told a reprint by its own words that stands beside one. */
 const SHORT_SHARE = 0.8;
 
+/** The share of the words of the one with fewer that must stand in the other for two paragraphs not
+ *  tied to be one text by the printings between them. */
+const HELD_SHARE = 0.5;
+
 /** The share of the pairs of words two paragraphs quote below which they quote different texts. */
 const QUOTED_SHARE = 0.25;
 
@@ -272,6 +276,12 @@ const quoteApart = (a: Read, b: Read): boolean => {
   return Math.max(shareOf(quoted[0], b), shareOf(quoted[1], a)) < QUOTED_SHARE;
 };
 
+/** Whether two paragraphs hold `HELD_SHARE` of the words of the one with fewer in common. */
+const holdAlike = (a: Read, b: Read): boolean => {
+  const [first, second] = [new Set(a.words), new Set(b.words)];
+  return first.intersection(second).size >= HELD_SHARE * Math.min(first.size, second.size);
+};
+
 /** Whether every word of one paragraph, its numbers too, stands in another. */
 const standsWhole = (one: Read, other: Read): boolean => {
   const held = new Set(other.words);
@@ -316,8 +326,8 @@ const STEPS: readonly (readonly [number, number])[] = Array.from(
  *  one of two alike or so tied, on the same side in `paragraphs` and its book, and they are nearly
  *  the same (`nearlySameIn`). A page filed under two books, its ref and text the same, is tied
  *  whatever its length. Every tie joins the groups of its two paragraphs unless a paragraph of one is
- *  a stranger to one of the other: not tied to it, and kept apart from it, or of its book and not
- *  nearly the same. So which paragraphs stand between or beside two printings does not part them. */
+ *  a stranger to one of the other: not tied to it, and kept apart from it, or sharing too few of its
+ *  words (`holdAlike`), or of its book and not nearly the same. So which paragraphs stand between or beside two printings does not part them. */
 export const reprintGroups = (
   paragraphs: readonly Printed[],
   scripture: readonly string[],
@@ -365,7 +375,10 @@ export const reprintGroups = (
     next = next.flatMap(([a, b]) => [...beside(a, b, -1), ...beside(a, b, 1)]);
   const stranger = (a: number, b: number): boolean => {
     if (ties.get(a)?.has(b)) return false;
-    return (oneBook(a, b) && (listed(a, b) || !nearlySame(a, b))) || apart(a, b);
+    if (oneBook(a, b) && (listed(a, b) || !nearlySame(a, b))) return true;
+    const [one, other] = [reads[a], reads[b]];
+    if (!one || !other) return true;
+    return apart(a, b) || !holdAlike(one, other);
   };
   const groupOf = new Map<number, readonly number[]>(
     [...ties.keys()].map((place) => [place, [place]]),
@@ -392,6 +405,7 @@ export const REPRINT_RULE: readonly unknown[] = [
   LEAST_OWN,
   SHARE,
   SHORT_SHARE,
+  HELD_SHARE,
   QUOTED_SHARE,
   LEAST_QUOTED,
   REACH,
@@ -415,5 +429,6 @@ export const REPRINT_RULE: readonly unknown[] = [
   standsWhole,
   apartIn,
   STEPS,
+  holdAlike,
   reprintGroups,
 ];
