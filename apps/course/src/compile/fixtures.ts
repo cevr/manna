@@ -43,10 +43,26 @@ export const content = readContent((file) => chapterFiles.includes(file));
 
 export const textOf = (file: string) => content.get(file) ?? '';
 
+/** The folder of a written lesson, and its record in the garden, by the lesson's number. */
+const LESSON = /^(?:garden\/)?lessons\/(\d{3})/;
+
+/**
+ * The content with one file's words changed and one written lesson in it, the file's own or lesson 33,
+ * the rest only planned: what a change is refused with costs the same however many lessons are written.
+ */
+export const contentWith = (file: string, change: (text: string) => string): Content => {
+  const [, kept = '033'] = LESSON.exec(file) ?? [];
+  return new Map(
+    [...content, [file, change(textOf(file))] as const].filter(
+      ([each]) => (LESSON.exec(each)?.[1] ?? kept) === kept,
+    ),
+  );
+};
+
 /** What the compiler says of the content with one file's words changed: the message it refuses with, or none. */
 export const refusalOf = (file: string, change: (text: string) => string) =>
   Effect.runSync(
-    compileSite(new Map([...content, [file, change(textOf(file))]])).pipe(
+    compileSite(contentWith(file, change)).pipe(
       Effect.match({ onFailure: (problem) => problem.message, onSuccess: () => '' }),
     ),
   );

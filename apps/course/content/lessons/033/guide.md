@@ -28,7 +28,7 @@ From earlier lessons. Say the answers aloud.
 5. Brass: Greece — Dan 8:20-21
 6. Iron: Rome — Luke 2:1
 
-How to read the notes: first comes the Bible verse, then one line on what we learn from it. *Prophets and Kings* is a book by Ellen White, the early Adventist writer you met in lesson 1. "PK 501.1" means page 501 of that book, paragraph 1.
+How to read the notes: first comes the Bible verse, then one line on what we learn from it. A chain is a line of verses on one point: read them in the order of the arrows. *Prophets and Kings* is a book by Ellen White, the early Adventist writer you met in lesson 1. "PK 501.1" means page 501 of that book, paragraph 1.
 
 ---
 
@@ -56,18 +56,21 @@ Ellen White, PK 501.1: "God declared to Nebuchadnezzar that the kingdom of Babyl
 ## 4. Silver: the Medes and the Persians — Dan 5:28
 
 - _Dan 5:28._ "PERES; Thy kingdom is divided, and given to the Medes and Persians." — the second kingdom is Medo-Persia, which took the place of Babylon. *(Prophets and Kings, 531)*
+- Chain: Dan 2:39 (another kingdom after Babylon) → Dan 5:28 (Babylon is given to the Medes and Persians) → Dan 8:20 (the two horns are Media and Persia)
 
 *Words.* **Peres:** one of the words written on the palace wall; you can read its meaning in the verse. **Medes and Persians:** two peoples who joined together.
 
 ## 5. Brass: Greece — Dan 8:20-21
 
 - _Dan 8:20-21._ "The ram which thou sawest having two horns are the kings of Media and Persia. And the rough goat is the king of Grecia: and the great horn that is between his eyes is the first king." — the goat beat the ram, so the third kingdom is Greece. *(Prophets and Kings, 535)*
+- Chain: Dan 2:39 (a third kingdom of brass) → Dan 8:7 (the goat beats the ram) → Dan 8:21 (the goat is Grecia)
 
 *Words.* **Ram:** a male sheep. **Rough:** shaggy. **Grecia:** Greece.
 
 ## 6. Iron: Rome — Luke 2:1
 
 - _Luke 2:1._ "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed." — when Jesus was born the ruler of Rome gave orders to the world. Daniel does not name Rome; we learn it from history and from this verse. *(The Desire of Ages, 44)*
+- Chain: Dan 2:40 (a fourth kingdom, strong as iron) → Dan 7:23 (the fourth beast is the fourth kingdom) → Luke 2:1 (Rome rules when Jesus is born)
 
 Ellen White, PK 535.1: "Prophecy has traced the rise and progress of the world’s great empires—Babylon, Medo-Persia, Greece, and Rome."
 

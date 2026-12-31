@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { recordFile } from '../content/record.ts';
 import { content, studyFaults, textOf } from './fixtures.ts';
-import { chapters, lessons, refusalOf } from './garden-fixtures.ts';
+import { refusalOf } from './garden-change.ts';
+import { chapters, lessons } from './garden-fixtures.ts';
 import { targetsOf } from './links.ts';
 
 const FIRST = recordFile.chapter('cis', 1);
@@ -83,14 +84,6 @@ describe('Look back', () => {
   });
 
   test.each([
-    {
-      file: 'lessons/031/look-back.md',
-      link: 'daniel-1-17',
-      dead: 'daniel-1-99',
-      words: 'He gave all four',
-      term: 'Realm',
-      retelling: 'Realm means kingdom, and He gave all four',
-    },
     {
       file: 'lessons/033/look-back.md',
       link: 'luke-2-1',

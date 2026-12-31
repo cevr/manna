@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Eating, drinking and everything else, done for the glory of God</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="182" fill="#e9dfc9" />
+<g transform="translate(112 96) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-54 24 V-4 Q-58 -36 0 -36 Q58 -36 54 -4 V24 Z" fill="#c98f4f"/><path d="M-26 -28 L-16 -8 M0 -32 L8 -10 M26 -28 L34 -8" fill="none"/></g></g>
+<g transform="translate(236 96) scale(0.95)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><g fill="#86a05a"><ellipse cx="-44" cy="-6" rx="12" ry="9"/><ellipse cx="-26" cy="-14" rx="12" ry="9"/><ellipse cx="-6" cy="-18" rx="12" ry="9"/><ellipse cx="14" cy="-16" rx="12" ry="9"/><ellipse cx="34" cy="-12" rx="12" ry="9"/><ellipse cx="48" cy="-4" rx="12" ry="9"/><ellipse cx="-16" cy="-4" rx="12" ry="9"/><ellipse cx="6" cy="-4" rx="12" ry="9"/><ellipse cx="26" cy="-2" rx="12" ry="9"/></g><path d="M-66 -2 H66 Q60 46 22 50 H-22 Q-60 46 -66 -2 Z" fill="#b9683d"/></g></g>
+<text x="175" y="176" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">“ye eat”</text>
+<rect x="12" y="204" width="326" height="182" fill="#e9dfc9" />
+<g transform="translate(116 308) scale(0.95)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M22 -52 Q58 -46 34 -4" fill="none" stroke-width="7"/><path d="M-20 -76 H20 L16 -56 Q42 -34 34 6 Q28 30 0 30 Q-28 30 -34 6 Q-42 -34 -16 -56 Z" fill="#b9683d"/><ellipse cx="0" cy="-76" rx="20" ry="5" fill="#4f86a3"/></g></g>
+<g transform="translate(236 316) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M-30 -60 H30 Q30 -14 6 -8 V16 H22 V26 H-22 V16 H-6 V-8 Q-30 -14 -30 -60 Z" fill="#b9683d"/><ellipse cx="0" cy="-60" rx="30" ry="8" fill="#4f86a3"/></g></g>
+<text x="175" y="370" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">“or drink”</text>
+<rect x="12" y="396" width="326" height="182" fill="#e9dfc9" />
+<g transform="translate(80 480) scale(0.95)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#d9a93f"><rect x="-21" y="-28" width="42" height="56" fill="#fff6df"/><path d="M-13 -12 H13 M-13 0 H13 M-13 12 H7"/><rect x="-26" y="-34" width="52" height="10" rx="5"/><rect x="-26" y="24" width="52" height="10" rx="5"/></g></g>
+<g transform="translate(178 478) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-6 -22 H6 V42 H-6 Z" fill="#b98147"/><path d="M-32 -44 H24 Q38 -40 38 -22 H-32 Z" fill="#737a80"/></g></g>
+<g transform="translate(272 478) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle r="28" fill="#b23b2e"/><path d="M-28 0 Q0 16 28 0 M0 -28 Q-14 0 0 28" fill="none"/></g></g>
+<text x="175" y="562" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">“whatsoever ye do”</text>
+<rect x="12" y="590" width="326" height="88" fill="#d9a93f" rx="6" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="175" y="628" font-size="20" fill="#2b2a26" font-weight="700" text-anchor="middle">“do all to the glory of God”</text>
+<text x="175" y="658" font-size="17" fill="#2b2a26" text-anchor="middle">1 Corinthians 10:31</text>
+</svg>

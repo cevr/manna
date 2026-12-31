@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The four kingdoms in their order</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="666" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="28" y="44" font-size="18" fill="#8a4322">Daniel tells the dream</text>
+<rect x="28" y="60" width="84" height="142" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/><text x="70" y="144" font-size="36" fill="#2b2a26" font-weight="700" text-anchor="middle">1</text><text x="128" y="128" font-size="24" fill="#2b2a26" font-weight="700">Babylon</text><text x="128" y="156" font-size="17" fill="#5b574c">Daniel 2:38</text>
+<rect x="28" y="202" width="84" height="142" fill="#c9ced1" stroke="#2b2a26" stroke-width="2"/><text x="70" y="286" font-size="36" fill="#2b2a26" font-weight="700" text-anchor="middle">2</text><text x="128" y="270" font-size="24" fill="#2b2a26" font-weight="700">Medo-Persia</text><text x="128" y="298" font-size="17" fill="#5b574c">Daniel 5:28; 8:20</text>
+<rect x="28" y="344" width="84" height="142" fill="#b98147" stroke="#2b2a26" stroke-width="2"/><text x="70" y="428" font-size="36" fill="#2b2a26" font-weight="700" text-anchor="middle">3</text><text x="128" y="412" font-size="24" fill="#2b2a26" font-weight="700">Greece</text><text x="128" y="440" font-size="17" fill="#5b574c">Daniel 8:21</text>
+<rect x="28" y="486" width="84" height="142" fill="#737a80" stroke="#2b2a26" stroke-width="2"/><text x="70" y="570" font-size="36" fill="#fffdf7" font-weight="700" text-anchor="middle">4</text><text x="128" y="554" font-size="24" fill="#2b2a26" font-weight="700">Rome</text><text x="128" y="582" font-size="17" fill="#5b574c">Luke 2:1</text>
+<text x="28" y="658" font-size="18" fill="#8a4322">Jesus was born while Rome ruled</text>
+</svg>

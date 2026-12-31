@@ -1,15 +1,23 @@
+/* oxlint-disable effect/noNodeBuiltinImport -- a law over the drawings themselves, which the compile knows only by the mark of their bytes: it reads the committed files. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import type { Block, Target, Tie } from '../content/schema.ts';
 import { passagesOf } from './blocks.ts';
-import { content, refusalOf as guideRefusal, textOf } from './fixtures.ts';
-import { chapters, compiledWith, lessons, ofTag, refusalOf, site } from './garden-fixtures.ts';
+import { content, textOf } from './fixtures.ts';
+import { chapters, lessons, ofTag, site } from './garden-fixtures.ts';
 import { isGlossed, letterOf } from './letters.ts';
 import { targetsOf, wordsOf } from './links.ts';
 import { retold } from './once.ts';
+import { CONTENT } from './read-content.ts';
 import { linesOf } from './source.ts';
 import { placeOf } from './years.ts';
+
+/** What a teacher's key says where its lesson leaves the years out. */
+const NO_DATES = 'We give the learner no dates in this lesson';
 
 const notes = ofTag('Note');
 const books = ofTag('Book');
@@ -99,29 +107,6 @@ describe('the links between records', () => {
     expect(dead).toEqual([]);
   });
 
-  test('are refused by name when they lead nowhere', () => {
-    expect(
-      refusalOf('garden/notes/rome.md', (text) => `${text}\nSee [[note:tyre|Tyre]].\n`),
-    ).toMatch(
-      /^content\/garden\/notes\/rome\.md:\d+: a link leads to note "tyre", and there is none$/,
-    );
-    expect(
-      refusalOf('course.md', (text) => text.replace('[[note:babylon|', '[[note:babylonia|')),
-    ).toMatch(/^content\/course\.md:\d+: .*note "babylonia"/);
-    expect(
-      refusalOf('garden/index.md', (text) => text.replace('[[lesson:31]]', '[[lesson:192]]')),
-    ).toContain('lesson "192"');
-    expect(
-      refusalOf('garden/notes/rome.md', (text) =>
-        text.replace(/^verses: /m, 'verses: rome-99-1, '),
-      ),
-    ).toContain('verse "rome-99-1"');
-    for (const n of ['031', '033'])
-      expect(
-        refusalOf(`lessons/${n}/chapter.md`, (text) => text.replace('[[verse:', '[[vers:')),
-      ).toContain('"vers"');
-  });
-
   test('are counted back: a note lists everything that links to it, and nothing else', () => {
     for (const note of notes) {
       const from = pointing(`note:${note.id}`);
@@ -161,12 +146,6 @@ describe('the links between records', () => {
     }
   });
 
-  test('name a chapter by the title it has, or are refused', () => {
-    expect(
-      refusalOf('garden/chapters.md', (text) => text.replace('In the Court', 'At the Court')),
-    ).toBe('content/garden/chapters.md:4: the book has "In the Court of Babylon" here');
-  });
-
   test('are found again on every page a note lists: the page that is listed links to the note', () => {
     const linksOn = new Map<string, ReadonlyArray<string>>([
       ...lessons.map(({ n, heading, text, plan }) => {
@@ -194,26 +173,6 @@ describe('the links between records', () => {
     expect(lessons.map(({ heading }) => wordsOf(heading))).toEqual(
       lessons.map(({ title }) => title),
     );
-  });
-
-  test('add one line to the page they lead to, with the sentence that says it', () => {
-    const { files: changed } = compiledWith(
-      'garden/notes/rome.md',
-      (text) => `${text}\nIt came long after. It took what [[note:babylon|Babylon]] had held.\n`,
-    );
-    const after = changed.flatMap((file) => {
-      if (file._tag !== 'Note' || file.id !== 'babylon') return [];
-      return file.linkedFrom;
-    });
-    const before = notes.find((note) => note.id === 'babylon')?.linkedFrom ?? [];
-    expect(after).toEqual([
-      ...before,
-      {
-        to: { kind: 'note', id: 'rome' },
-        title: 'Rome',
-        why: 'A note. “It took what Babylon had held.”',
-      },
-    ]);
   });
 });
 
@@ -254,7 +213,7 @@ describe('the margin’s marks', () => {
         .map(({ runs }) => runs.filter((run) => 'letter' in run).length)
         .filter((marks) => marks > 0);
     expect(count('lesson 31')).toEqual([1, 5, 6, 2, 2]);
-    expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 1]);
+    expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 3]);
     expect(count('sdp 5').reduce((sum, marks) => sum + marks, 0)).toBe(8);
   });
 
@@ -272,26 +231,6 @@ describe('the margin’s marks', () => {
     );
     expect(spaced).toEqual([]);
   });
-
-  test.each([
-    { file: 'lessons/031/chapter.md', term: 'Pulse', heading: 'Ten days' },
-    { file: 'lessons/033/chapter.md', term: 'Brass', heading: 'The head of gold' },
-  ])(
-    'are refused in $file where a note explains no word of its paragraph, or stands under none, or twice on one word',
-    ({ file, term, heading }) => {
-      const said = (change: (text: string) => string) =>
-        refusalOf(file, change).replace(/:\d+: /, ': ');
-      expect(said((text) => text.replace(`^ ${term}:`, '^ Bronze:'))).toBe(
-        `content/${file}: the note on "Bronze" explains no word of its paragraph`,
-      );
-      expect(said((text) => text.replace(`## ${heading}\n`, '$&\n^ Gold: a metal\n'))).toBe(
-        `content/${file}: the note on "Gold" stands under no paragraph`,
-      );
-      expect(said((text) => text.replace(`^ ${term}:`, `^ ${term}: a word\n^ ${term}:`))).toBe(
-        `content/${file}: the note on "${term}" explains a word that has a note already`,
-      );
-    },
-  );
 });
 
 describe('a written chapter, read down its headings and bold lines', () => {
@@ -302,11 +241,11 @@ describe('a written chapter, read down its headings and bold lines', () => {
         .filter(([first]) => first?._tag === 'Heading' && first.id !== 'look-back')
         .map(([, ...blocks]) => ({ n, blocks })),
     );
-  /** The lessons with a section that breaks a rule of the pattern. Lesson 33 was written before the rules. */
-  const breaking = (isKept: (blocks: ReadonlyArray<Block>) => boolean, from = sections) => [
-    ...new Set(from.filter(({ blocks }) => !isKept(blocks)).map(({ n }) => n)),
-  ];
-  const BEFORE_THE_RULES = [33];
+  /** The lessons with a section that breaks a rule of the pattern. */
+  const breaking = (
+    isKept: (blocks: ReadonlyArray<Block>) => boolean,
+    from: ReadonlyArray<{ readonly n: number; readonly blocks: ReadonlyArray<Block> }> = sections,
+  ) => [...new Set(from.filter(({ blocks }) => !isKept(blocks)).map(({ n }) => n))];
 
   test('has the verses of each section, small, under its heading', () => {
     const hasVerses = ([verses]: ReadonlyArray<Block>) =>
@@ -316,7 +255,7 @@ describe('a written chapter, read down its headings and bold lines', () => {
         .every(
           ({ footnote, link }) => footnote === true && [link ?? []].flat()[0]?.kind === 'verse',
         );
-    expect(breaking(hasVerses)).toEqual(BEFORE_THE_RULES);
+    expect(breaking(hasVerses)).toEqual([]);
   });
 
   test('opens each section with one bold sentence, and has no other bold words in it', () => {
@@ -328,22 +267,98 @@ describe('a written chapter, read down its headings and bold lines', () => {
         [...after, ...runsOf(rest)].every(({ stress }) => stress !== 'strong')
       );
     };
-    expect(breaking(hasLead)).toEqual(BEFORE_THE_RULES);
+    expect(breaking(hasLead)).toEqual([]);
   });
 
-  test('ends its last section with an appeal and the verse of it, quoted', () => {
+  describe('the end of its last section', () => {
     const last = sections.filter(({ n }, at) => sections[at + 1]?.n !== n);
+    /** An appeal is marked as one: a paragraph of its own, one sentence, all of it in italics. */
+    const isAppeal = (block: Block) =>
+      block._tag === 'Words' &&
+      block.runs.every(({ stress }) => stress === 'em') &&
+      /^[^.?!]+[.?!]$/.test(wordsOf(block.runs));
     const hasAppeal = (blocks: ReadonlyArray<Block>) => {
       const [appeal, verse] = blocks.slice(-2);
       const [under] = blocks;
       return (
-        appeal?._tag === 'Words' &&
+        [appeal ?? []].flat().some(isAppeal) &&
         verse?._tag === 'Quote' &&
         under?._tag === 'Words' &&
         wordsOf(under.runs).includes(verse.ref)
       );
     };
-    expect(breaking(hasAppeal, last)).toEqual(BEFORE_THE_RULES);
+    const without = (change: (blocks: ReadonlyArray<Block>) => ReadonlyArray<Block>) =>
+      breaking(
+        hasAppeal,
+        last.map(({ n, blocks }) => ({ n, blocks: change(blocks) })),
+      );
+    const all = last.map(({ n }) => n);
+
+    test('is an appeal, marked as one, and the verse of it, quoted', () => {
+      expect(breaking(hasAppeal, last)).toEqual([]);
+    });
+
+    test('is found wanting with the appeal taken out, or its mark', () => {
+      expect(without((blocks) => blocks.filter((_, at) => at !== blocks.length - 2))).toEqual(all);
+      expect(
+        without((blocks) =>
+          blocks.map((block) => {
+            if (!isAppeal(block) || block._tag !== 'Words') return block;
+            return { ...block, runs: [{ text: wordsOf(block.runs) }] };
+          }),
+        ),
+      ).toEqual(all);
+    });
+
+    test('is found wanting with the verse taken out, or another verse in its place', () => {
+      expect(without((blocks) => blocks.slice(0, -1))).toEqual(all);
+      expect(
+        without((blocks) =>
+          blocks.map((block) => {
+            if (block._tag !== 'Quote') return block;
+            return { ...block, ref: 'Job 1:1' };
+          }),
+        ),
+      ).toEqual(all);
+    });
+  });
+});
+
+describe('a drawing of a written lesson', () => {
+  /** The widest a screen may be that is given the tall form, 30rem in `text.tsx`, in pixels. */
+  const NARROW = 480;
+  const drawings = lessons.flatMap(({ n, text }) =>
+    text
+      .filter((block) => block._tag === 'Picture')
+      .map(({ address, narrow }) => ({ n, address, narrow })),
+  );
+  const acrossOf = (address: string) => {
+    const file = site.pictures.get(address.replace('/course/', '')) ?? '';
+    return Number(/viewBox="0 0 (\d+) /.exec(readFileSync(join(CONTENT, file), 'utf8'))?.[1]);
+  };
+
+  test('wider than a phone has a tall form no wider than one', () => {
+    const wide = drawings.filter(({ address }) => acrossOf(address) > NARROW);
+    expect([...new Set(wide.map(({ n }) => n))]).toEqual([31, 33]);
+    const without = wide.filter(({ address, narrow }) => acrossOf(narrow ?? address) > NARROW);
+    expect(without).toEqual([]);
+  });
+});
+
+describe('a lesson whose key says the learner is given no dates', () => {
+  const YEAR = /\b\d+ ?B\.C\.|\bA\.D\. ?\d+/;
+  const undated = [...content]
+    .filter(([file, text]) => /^lessons\/.+\/key\.md$/.test(file) && text.includes(NO_DATES))
+    .map(([file]) => file.slice(0, -'key.md'.length));
+
+  test('has none in its forms or its drawings', () => {
+    expect(undated.length).toBeGreaterThan(0);
+    const dated = [...content]
+      .filter(([file]) => /\.(?:md|svg)$/.test(file) && !/\/(?:key|sources)\.md$/.test(file))
+      .filter(([file]) => undated.some((folder) => file.startsWith(folder)))
+      .filter(([file]) => YEAR.test(readFileSync(join(CONTENT, file), 'utf8')))
+      .map(([file]) => file);
+    expect(dated).toEqual([]);
   });
 });
 
@@ -390,22 +405,6 @@ describe('a word the margin explains', () => {
   ])('may be used, and another word explained: %s', (sentence) => {
     expect(again(sentence)).toEqual([]);
   });
-
-  test.each([
-    { lesson: '031', term: 'Pulse', sentence: 'Pulse is a kind of plant with beans.' },
-    { lesson: '033', term: 'Brass', sentence: 'Brass is a hard yellow metal made from copper.' },
-  ])(
-    'is refused with its lesson $lesson, its line and the sentence, in the chapter and in the guide',
-    ({ lesson, term, sentence }) => {
-      const after = (file: string) => String(textOf(file).split('\n').length + 1);
-      const added = (text: string) => `${text}\n${sentence}`;
-      const said = `"${term}" is explained in the margin and again in the sentence: ${sentence}`;
-      const chapter = `lessons/${lesson}/chapter.md`;
-      const guide = `lessons/${lesson}/guide.md`;
-      expect(refusalOf(chapter, added)).toBe(`content/${chapter}:${after(chapter)}: ${said}`);
-      expect(guideRefusal(guide, added)).toBe(`content/${guide}:${after(guide)}: ${said}`);
-    },
-  );
 });
 
 describe('Go deeper', () => {
@@ -418,26 +417,6 @@ describe('Go deeper', () => {
       ['sdp-2', 'dar-2', 'pk-40'],
     ]);
     expect(lists.filter((list) => new Set(list).size !== list.length)).toEqual([]);
-  });
-
-  test('takes in a source of the plan that has no words quoted', () => {
-    const { files: changed } = compiledWith('course.md', (text) =>
-      text.replace(
-        '- **Sources:** SDP 28-38; DAR 32-60',
-        '- **Sources:** SDP 28-38; GC 603-612; DAR 32-60',
-      ),
-    );
-    const added = changed.flatMap((file) => {
-      if (file._tag !== 'ReadLesson' || file.n !== 33) return [];
-      return file.deeper.filter((source) => !('excerpt' in source));
-    });
-    expect(added).toEqual([
-      {
-        title: 'The Great Controversy',
-        where: 'Ellen White, chapter 38, GC 603–612',
-        to: { kind: 'chapter', id: 'gc-38' },
-      },
-    ]);
   });
 
   test('leads on from every quote to its own paragraph of its chapter', () => {
@@ -453,30 +432,10 @@ describe('Go deeper', () => {
       { to: 'chapter', at: 'pk-501-1' },
     ]);
   });
-
-  test.each([
-    { record: 'garden/lessons/031.json', sdp: 'SDP 24.1', dar: 'DAR 30.2', again: 'SDP 20.1' },
-    { record: 'garden/lessons/033.json', sdp: 'SDP 35.3', dar: 'DAR 56.3', again: 'SDP 36.1' },
-  ])(
-    'is refused in $record when a quote is of no chapter, or of one quoted already',
-    ({ record, sdp, dar, again }) => {
-      expect(refusalOf(record, (text) => text.replace(sdp, 'SDP 999.1'))).toBe(
-        `content/${record}:1: SDP 999.1 is not in a chapter of "The Story of Daniel the Prophet"`,
-      );
-      expect(
-        refusalOf(record, (text) =>
-          text.replace('"book": "dar"', '"book": "sdp"').replace(dar, again),
-        ),
-      ).toBe(`content/${record}:1: ${again} quotes a chapter quoted before it`);
-    },
-  );
 });
 
 describe('the years drawn to scale', () => {
-  const YEARS = 'garden/years.md';
   const { years } = site.front;
-  const barOf = (name: string, from = years) =>
-    from.groups.flatMap(({ periods }) => periods).find((period) => period.name === name);
 
   test('begin and end where the lessons’ own dates put them, with no year zero', () => {
     expect(years.ticks).toEqual([
@@ -509,34 +468,6 @@ describe('the years drawn to scale', () => {
 
   test('count one year from 1 B.C. to A.D. 1', () => {
     expect([placeOf('2 B.C.'), placeOf('1 B.C.'), placeOf('A.D. 1')]).toEqual([-1, 0, 1]);
-  });
-
-  test('move with a date changed in its lesson alone', () => {
-    const changed = compiledWith('course.md', (text) =>
-      text.replace('[[year:babylon-falls|538 B.C.]]', '[[year:babylon-falls|539 B.C.]]'),
-    ).years;
-    expect(changed.map(({ groups }) => groups[0]?.periods.slice(0, 2))).toEqual([
-      [
-        { name: 'Babylon', dates: '606–539 B.C.', start: 0, length: 67, lesson: 35 },
-        { name: 'Medo-Persia', dates: '539–331 B.C.', start: 67, length: 208, lesson: 39 },
-      ],
-    ]);
-    expect(barOf('Greece')?.start).toBe(275);
-  });
-
-  test('are refused where the course has no such date, no era for it, or an end before its beginning', () => {
-    expect(
-      refusalOf(YEARS, (text) => `${text}- The judgment: days-end to days-over, [[lesson:55]]\n`),
-    ).toMatch(/^content\/garden\/years\.md:\d+: the course has no date for "days-over"$/);
-    expect(
-      refusalOf(YEARS, (text) => text.replace('greece-rises to rome-rises', '331 to 161')),
-    ).toContain('the course has no date for "331"');
-    expect(
-      refusalOf(YEARS, (text) => text.replace('greece-rises to rome', 'days-end to rome')),
-    ).toMatch(/: Greece ends before it begins$/);
-    expect(refusalOf('course.md', (text) => text.replace('|538 B.C.]]', '|538]]'))).toMatch(
-      /^content\/course\.md:\d+: "538" is not a year with its era/,
-    );
   });
 });
 

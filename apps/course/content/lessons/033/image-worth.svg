@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Each metal is worth less than the last, but iron is the strongest</title>
+<rect x="0" y="0" width="640" height="440" fill="#f7f2e7" />
+<rect x="12" y="12" width="302" height="416" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="326" y="12" width="302" height="416" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163" y="54" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">Worth less each time</text>
+<rect x="27" y="136" width="68" height="262.2" fill="#d9a93f" stroke="#2b2a26" stroke-width="2.5"/><text x="61" y="126" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Gold</text><rect x="95" y="193" width="68" height="205.2" fill="#c9ced1" stroke="#2b2a26" stroke-width="2.5"/><text x="129" y="183" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Silver</text><rect x="163" y="250" width="68" height="148.2" fill="#b98147" stroke="#2b2a26" stroke-width="2.5"/><text x="197" y="240" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Brass</text><rect x="231" y="307" width="68" height="91.19999999999999" fill="#737a80" stroke="#2b2a26" stroke-width="2.5"/><text x="265" y="297" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Iron</text>
+<path d="M136 100 L276 214 M264 213 L276 214 L273 202" fill="none" stroke="#5b574c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="477" y="54" font-size="24" fill="#2b2a26" font-weight="700" text-anchor="middle">Iron is the strongest</text>
+<g transform="translate(486 206) scale(1)"><g transform="rotate(158)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-8 -10 H8 V120 H-8 Z" fill="#8a5a34"/><path d="M-50 -46 H50 V6 H-50 Z" fill="#737a80"/><path d="M-34 -46 V6 M34 -46 V6" fill="none"/></g></g>
+<g transform="translate(484 310) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-120 30 L-84 -14 L-52 6 L-62 40 Z" fill="#d9a93f"/><path d="M-44 40 L-34 2 L4 -6 L14 26 L-6 42 Z" fill="#c9ced1"/><path d="M24 40 L22 6 L58 -12 L84 34 Z" fill="#b98147"/><path d="M-100 -30 L-86 -40 L-80 -26 Z" fill="#d9a93f"/><path d="M66 -34 L82 -40 L80 -24 Z" fill="#b98147"/></g></g>
+<text x="477" y="378" font-size="22" fill="#2b2a26" text-anchor="middle">“iron breaketh in pieces”</text>
+<text x="477" y="406" font-size="22" fill="#5b574c" text-anchor="middle">Daniel 2:40</text>
+</svg>

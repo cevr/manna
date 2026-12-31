@@ -17,6 +17,8 @@ form: chapter
 
 ^ Vessels: cups, bowls and dishes
 
+![The holy vessels were put in the house of the king's god (Daniel 1:2).](image-vessels.svg)
+
 He wanted the best of them, from the royal family and the princes. They were to be strong, good to look at and quick to learn ([[verse:daniel-1-3-4|Daniel 1:3, 4]]). [[note:daniel|Daniel]] was chosen, and so were Hananiah, Mishael and Azariah. Daniel was about eighteen years old.
 
 ![Jerusalem and Babylon. A desert lay between them, and the armies of Babylon came down from the north (Jeremiah 6:22).](image-road.svg)
@@ -123,7 +125,11 @@ Stephen Haskell, an early Adventist teacher, wrote that Jesus "began where Adam 
 
 Ellen White, the early Adventist writer we met in lesson 1, wrote: "only by him who determines to do right because it is right will the victory be gained" (*Prophets and Kings*, page 489).
 
-God will help us to choose what is right, as He helped Daniel. Choose today to honour Him, even in what you eat and drink.
+![Eating, drinking and all that we do can honour God.](image-whatsoever.svg)
+
+God will help us to choose what is right, as He helped Daniel.
+
+*Choose today to honour Him, even in what you eat and drink.*
 
 > "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."
 > (1 Corinthians 10:31)
