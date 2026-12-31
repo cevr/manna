@@ -116,9 +116,10 @@ describe('the links between records', () => {
         text.replace(/^verses: /m, 'verses: rome-99-1, '),
       ),
     ).toContain('verse "rome-99-1"');
-    expect(
-      refusalOf('lessons/033/chapter.md', (text) => text.replace('[[verse:', '[[vers:')),
-    ).toContain('"vers"');
+    for (const n of ['031', '033'])
+      expect(
+        refusalOf(`lessons/${n}/chapter.md`, (text) => text.replace('[[verse:', '[[vers:')),
+      ).toContain('"vers"');
   });
 
   test('are counted back: a note lists everything that links to it, and nothing else', () => {
@@ -130,7 +131,7 @@ describe('the links between records', () => {
     }
     const babylon = notes.find((note) => note.id === 'babylon');
     expect(namesOf(babylon?.linkedFrom ?? [])).toEqual([
-      ...[28, 29, 32, 33, 35, 38, 44, 140, 146, 150].map((n) => `lesson:${String(n)}`),
+      ...[28, 29, 31, 32, 33, 35, 38, 44, 140, 146, 150].map((n) => `lesson:${String(n)}`),
       'chapter:pk-37',
       'chapter:pk-39',
       'chapter:sdp-5',
@@ -223,7 +224,6 @@ const sectionsOf = (blocks: ReadonlyArray<Block>) => {
 };
 
 describe('the margin’s marks', () => {
-  const LESSON = 'lessons/033/chapter.md';
   const pages = [
     ...lessons.map(({ n, text }) => ({ page: `lesson ${String(n)}`, text })),
     ...chapters.map(({ book, n, text }) => ({ page: `${book.id} ${String(n)}`, text })),
@@ -253,6 +253,7 @@ describe('the margin’s marks', () => {
         .filter((each) => each.page === page)
         .map(({ runs }) => runs.filter((run) => 'letter' in run).length)
         .filter((marks) => marks > 0);
+    expect(count('lesson 31')).toEqual([1, 5, 6, 2]);
     expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 1]);
     expect(count('sdp 5').reduce((sum, marks) => sum + marks, 0)).toBe(8);
   });
@@ -272,17 +273,25 @@ describe('the margin’s marks', () => {
     expect(spaced).toEqual([]);
   });
 
-  test('are refused where a note explains no word of its paragraph, or stands under none, or twice on one word', () => {
-    expect(refusalOf(LESSON, (text) => text.replace('^ Brass:', '^ Bronze:'))).toMatch(
-      /^content\/lessons\/033\/chapter\.md:\d+: the note on "Bronze" explains no word of its paragraph$/,
-    );
-    expect(
-      refusalOf(LESSON, (text) => text.replace('## The head of gold\n', '$&\n^ Gold: a metal\n')),
-    ).toMatch(/chapter\.md:\d+: the note on "Gold" stands under no paragraph$/);
-    expect(
-      refusalOf(LESSON, (text) => text.replace('^ Brass:', '^ Brass: a metal\n^ Brass:')),
-    ).toMatch(/chapter\.md:\d+: the note on "Brass" explains a word that has a note already$/);
-  });
+  test.each([
+    { file: 'lessons/031/chapter.md', term: 'Pulse', heading: 'Ten days' },
+    { file: 'lessons/033/chapter.md', term: 'Brass', heading: 'The head of gold' },
+  ])(
+    'are refused in $file where a note explains no word of its paragraph, or stands under none, or twice on one word',
+    ({ file, term, heading }) => {
+      const said = (change: (text: string) => string) =>
+        refusalOf(file, change).replace(/:\d+: /, ': ');
+      expect(said((text) => text.replace(`^ ${term}:`, '^ Bronze:'))).toBe(
+        `content/${file}: the note on "Bronze" explains no word of its paragraph`,
+      );
+      expect(said((text) => text.replace(`## ${heading}\n`, '$&\n^ Gold: a metal\n'))).toBe(
+        `content/${file}: the note on "Gold" stands under no paragraph`,
+      );
+      expect(said((text) => text.replace(`^ ${term}:`, `^ ${term}: a word\n^ ${term}:`))).toBe(
+        `content/${file}: the note on "${term}" explains a word that has a note already`,
+      );
+    },
+  );
 });
 
 describe('a word the margin explains', () => {
@@ -329,24 +338,32 @@ describe('a word the margin explains', () => {
     expect(again(sentence)).toEqual([]);
   });
 
-  test('is refused with its lesson, its line and the sentence, in the chapter and in the guide', () => {
-    const sentence = 'Brass is a hard yellow metal made from copper.';
-    const after = (file: string) => String(textOf(file).split('\n').length + 1);
-    const added = (text: string) => `${text}\n${sentence}`;
-    const said = `"Brass" is explained in the margin and again in the sentence: ${sentence}`;
-    expect(refusalOf(CHAPTER, added)).toBe(`content/${CHAPTER}:${after(CHAPTER)}: ${said}`);
-    const GUIDE = 'lessons/033/guide.md';
-    expect(guideRefusal(GUIDE, added)).toBe(`content/${GUIDE}:${after(GUIDE)}: ${said}`);
-  });
+  test.each([
+    { lesson: '031', term: 'Pulse', sentence: 'Pulse is a kind of plant with beans.' },
+    { lesson: '033', term: 'Brass', sentence: 'Brass is a hard yellow metal made from copper.' },
+  ])(
+    'is refused with its lesson $lesson, its line and the sentence, in the chapter and in the guide',
+    ({ lesson, term, sentence }) => {
+      const after = (file: string) => String(textOf(file).split('\n').length + 1);
+      const added = (text: string) => `${text}\n${sentence}`;
+      const said = `"${term}" is explained in the margin and again in the sentence: ${sentence}`;
+      const chapter = `lessons/${lesson}/chapter.md`;
+      const guide = `lessons/${lesson}/guide.md`;
+      expect(refusalOf(chapter, added)).toBe(`content/${chapter}:${after(chapter)}: ${said}`);
+      expect(guideRefusal(guide, added)).toBe(`content/${guide}:${after(guide)}: ${said}`);
+    },
+  );
 });
 
 describe('Go deeper', () => {
-  const RECORD = 'garden/lessons/033.json';
   const written = lessons.filter((lesson) => lesson.text.length > 0);
 
   test('lists each source of a written lesson once, whatever its plan calls it', () => {
     const lists = written.map(({ deeper }) => deeper.map(({ to, where }) => to?.id ?? where));
-    expect(lists).toEqual([['sdp-2', 'dar-2', 'pk-40']]);
+    expect(lists).toEqual([
+      ['sdp-1', 'dar-1', 'pk-39'],
+      ['sdp-2', 'dar-2', 'pk-40'],
+    ]);
     expect(lists.filter((list) => new Set(list).size !== list.length)).toEqual([]);
   });
 
@@ -375,22 +392,31 @@ describe('Go deeper', () => {
       deeper.map(({ to, excerpt }) => ({ to: to?.kind, at: excerpt?.at })),
     );
     expect(ways).toEqual([
+      { to: 'chapter', at: 'sdp-24-1' },
+      { to: 'chapter', at: 'dar-30-2' },
+      { to: 'chapter', at: 'pk-483-1' },
       { to: 'chapter', at: 'sdp-35-3' },
       { to: 'chapter', at: 'dar-56-3' },
       { to: 'chapter', at: 'pk-501-1' },
     ]);
   });
 
-  test('is refused when a quote is of no chapter, or of one quoted already', () => {
-    expect(refusalOf(RECORD, (text) => text.replace('SDP 35.3', 'SDP 999.1'))).toBe(
-      `content/${RECORD}:1: SDP 999.1 is not in a chapter of "The Story of Daniel the Prophet"`,
-    );
-    expect(
-      refusalOf(RECORD, (text) =>
-        text.replace('"book": "dar"', '"book": "sdp"').replace('DAR 56.3', 'SDP 36.1'),
-      ),
-    ).toBe(`content/${RECORD}:1: SDP 36.1 quotes a chapter quoted before it`);
-  });
+  test.each([
+    { record: 'garden/lessons/031.json', sdp: 'SDP 24.1', dar: 'DAR 30.2', again: 'SDP 20.1' },
+    { record: 'garden/lessons/033.json', sdp: 'SDP 35.3', dar: 'DAR 56.3', again: 'SDP 36.1' },
+  ])(
+    'is refused in $record when a quote is of no chapter, or of one quoted already',
+    ({ record, sdp, dar, again }) => {
+      expect(refusalOf(record, (text) => text.replace(sdp, 'SDP 999.1'))).toBe(
+        `content/${record}:1: SDP 999.1 is not in a chapter of "The Story of Daniel the Prophet"`,
+      );
+      expect(
+        refusalOf(record, (text) =>
+          text.replace('"book": "dar"', '"book": "sdp"').replace(dar, again),
+        ),
+      ).toBe(`content/${record}:1: ${again} quotes a chapter quoted before it`);
+    },
+  );
 });
 
 describe('the years drawn to scale', () => {
