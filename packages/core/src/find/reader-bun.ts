@@ -1,6 +1,13 @@
 import type { Database } from 'bun:sqlite';
 import { Option } from 'effect';
-import { FIND_WIDTH, keyVerse, nearest, verseKey, type FindReader } from './rank.js';
+import {
+  FIND_WIDTH,
+  keyVerse,
+  nearest,
+  verseKey,
+  type FindReader,
+  type IndexedParagraph,
+} from './rank.js';
 import { anyOf, contentWords } from './words.js';
 
 /** BM25 over the stemmed verse index for any of the query's content words, best first; only
@@ -52,6 +59,37 @@ export const refsOf = (db: Database): ((paragraph: number) => readonly number[])
   return (paragraph) => statement.all(paragraph).map((row) => row.verse);
 };
 
+/** Who wrote a paragraph by the index's `writer`, which is empty where its book's author did. */
+export const writerIn = (writer: string): Option.Option<string> =>
+  Option.liftPredicate(writer, (name) => name !== '');
+
+/** A pioneer paragraph as the index holds it: its ref, its book, and its `writerIn`. */
+interface ParagraphRow {
+  readonly ref: string;
+  readonly book: number;
+  readonly writer: string;
+}
+
+/** One pioneer paragraph by its id. */
+export const paragraphOf = (db: Database) => {
+  const statement = db.prepare<ParagraphRow, [number]>(
+    'SELECT ref, book, writer FROM paras WHERE id = ?',
+  );
+  return (id: number): Option.Option<IndexedParagraph> =>
+    Option.map(Option.fromNullishOr(statement.get(id)), ({ writer, ...row }) => ({
+      ...row,
+      writer: writerIn(writer),
+    }));
+};
+
+/** Every printing of a paragraph's text, the earliest first, itself among them. */
+export const printingsOf = (db: Database): ((paragraph: number) => readonly number[]) => {
+  const statement = db.prepare<{ readonly id: number }, [number]>(
+    'SELECT id FROM paras WHERE witness = (SELECT witness FROM paras WHERE id = ?) ORDER BY place',
+  );
+  return (paragraph) => statement.all(paragraph).map((row) => row.id);
+};
+
 /** Every verse's key and text, in canonical order. */
 export const versesOf = (db: Database): ReadonlyMap<number, string> =>
   new Map(
@@ -85,9 +123,6 @@ export const readerOf = (verses: Database, pioneer: Database): FindReader => {
   const matches = verses.prepare<{ readonly key: number }, [string, number]>(
     'SELECT rowid AS key FROM verses_fts WHERE verses_fts MATCH ? AND rowid = ?',
   );
-  const paragraph = pioneer.prepare<{ readonly ref: string; readonly book: number }, [number]>(
-    'SELECT ref, book FROM paras WHERE id = ?',
-  );
   return {
     loose,
     nearest: (vector, limit, book) => {
@@ -101,8 +136,9 @@ export const readerOf = (verses: Database, pioneer: Database): FindReader => {
     },
     paragraphs: looseParagraphs(pioneer),
     refsOf: refsOf(pioneer),
+    printingsOf: printingsOf(pioneer),
     matches: (word, key) => matches.all(anyOf([word]), key).length > 0,
     verseText: (key) => texts.get(key) ?? '',
-    paragraph: (id) => Option.fromNullishOr(paragraph.get(id)),
+    paragraph: paragraphOf(pioneer),
   };
 };

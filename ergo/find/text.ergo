@@ -1,6 +1,7 @@
 import json
 import manna/javascript
 import manna/pioneers
+import slices
 import strings
 
 // ResultsText is the results as `manna find` prints them.
@@ -11,22 +12,31 @@ func ResultsText(query string, results []Result) string {
 		let mut lines = []string{ReferenceOf(each.Key) + "  (score " + javascript.Fixed(each.Score, 4) + ")", each.Text}
 		if len(each.Words) > 0 { lines = lines.Append("  words: " + strings.Join(each.Words, ", ")) }
 		for pioneer in each.Pioneers {
-			let year = match pioneers.ShownYear(pioneer.Book, pioneer.Ref) {
-			case Some as shown:
-				", " + shown.Value
-			case None:
-				""
-			}
-			lines = lines.Append("  pioneer: " + pioneer.Ref + ", " + pioneer.Book.Author + ", " + pioneer.Book.Title + year)
+			lines = lines.Append("  pioneer: " + printingText(pioneer.Printing))
+			if len(pioneer.Reprints) > 0 { lines = lines.Append("    also printed: " + strings.Join(slices.Transform(pioneer.Reprints, printingText), "; ")) }
 		}
 		blocks = blocks.Append(strings.Join(lines, "\n"))
 	}
 	strings.Join(blocks, "\n\n") + "\n"
 }
 
+// printingText is one printing: its reference, who wrote it, its book, its year.
+func printingText(one Printing) string {
+	let year = match pioneers.ShownYear(one.Book, one.Ref) {
+	case Some as shown:
+		", " + shown.Value
+	case None:
+		""
+	}
+	one.Ref + ", " + one.Book.Author + ", " + one.Book.Title + year
+}
+
 type searchOut { Query string, Results []resultOut }
 type resultOut { Reference string, Book int, Chapter int, Verse int, Text string, Score float64, Words []string, Pioneers []pioneerOut }
-type pioneerOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string] }
+type pioneerOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string], Reprints []printingOut }
+type printingOut { Ref string, Code string, Title string, Author string, Year json.Nullable[string] }
+
+func printingJSON(one Printing) printingOut { printingOut{Ref: one.Ref, Code: one.Book.Code, Title: one.Book.Title, Author: one.Book.Author, Year: YearOut(pioneers.ShownYear(one.Book, one.Ref))} }
 
 // YearOut is a shown year in JSON: a text, or null.
 func YearOut(year Option[string]) json.Nullable[string] {
@@ -45,7 +55,8 @@ func ResultsJSON(query string, results []Result) string {
 		let at = VerseOf(each.Key)
 		let mut beside = []pioneerOut{}
 		for pioneer in each.Pioneers {
-			beside = beside.Append(pioneerOut{Ref: pioneer.Ref, Code: pioneer.Book.Code, Title: pioneer.Book.Title, Author: pioneer.Book.Author, Year: YearOut(pioneers.ShownYear(pioneer.Book, pioneer.Ref))})
+			let one = printingJSON(pioneer.Printing)
+			beside = beside.Append(pioneerOut{Ref: one.Ref, Code: one.Code, Title: one.Title, Author: one.Author, Year: one.Year, Reprints: slices.Transform(pioneer.Reprints, printingJSON)})
 		}
 		out = out.Append(resultOut{
 			Reference: ReferenceOf(each.Key),

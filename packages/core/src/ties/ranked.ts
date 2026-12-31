@@ -2,11 +2,19 @@ import { keyVerse } from '../find/rank.js';
 import { type PioneerBook } from '../pioneer-line/index.js';
 import { citationsIn, names } from './excerpt.js';
 
+/** Where a paragraph stands among the printings of its text: the text's id, and how many printings
+ *  are earlier. */
+interface PrintingPlace {
+  readonly witness: number;
+  readonly place: number;
+}
+
 export interface Unit {
   readonly ref: string;
   readonly text: string;
   readonly books: readonly PioneerBook[];
   readonly verses: ReadonlySet<number>;
+  readonly printing: PrintingPlace;
 }
 
 /** How many verses from an asked verse, in its chapter, a tie is in the asked verse's own passage:
@@ -33,15 +41,24 @@ export const inPassage = (asked: readonly number[], key: number): boolean => {
 export const isThin = (tie: { readonly paragraphs: number; readonly authors: number }): boolean =>
   tie.authors <= 1 || tie.paragraphs <= 1;
 
+/** What a paragraph brings to the ranking; one with no `printing` is a text of its own. */
+interface Voting {
+  readonly text: string;
+  readonly verses: ReadonlySet<number>;
+  readonly books: readonly { readonly author: string }[];
+  readonly printing?: PrintingPlace;
+}
+
 /** One verse cited beside the asked ones, as ranked: the paragraphs and distinct authors that make
- *  it, whether it is in the asked passage or thin, and its vote. */
-interface RankedTie {
+ *  it, whether it is in the asked passage or thin, its vote, and the paragraphs themselves. */
+interface RankedTie<One> {
   readonly key: number;
   readonly paragraphs: number;
   readonly authors: number;
   readonly passage: boolean;
   readonly thin: boolean;
   readonly vote: number;
+  readonly units: readonly One[];
 }
 
 /** A paragraph's vote for each verse it cites beside the asked ones: one over how many verses it
@@ -61,40 +78,47 @@ const votesOf = (asked: readonly number[], unit: Pick<Unit, 'text' | 'verses'>) 
   };
 };
 
-/** The verses cited beside the asked ones, the asked verses left out, each folded paragraph
- *  counted once. Thin ties come last, and before them the ties in the asked passage; within each,
- *  more distinct authors first, then the larger vote, then canonical order. */
-export const rankedTies = (
-  asked: readonly number[],
-  units: readonly {
-    readonly text: string;
-    readonly verses: ReadonlySet<number>;
-    readonly books: readonly { readonly author: string }[];
-  }[],
-): readonly RankedTie[] => {
-  const skip = new Set(asked);
-  const made = new Map<number, { paragraphs: number; authors: Set<string>; vote: number }>();
+/** For each verse the paragraphs cite, who speaks for it: every paragraph that cites it, but of the
+ *  printings of one text only the earliest, in the order the texts first come. */
+const speakers = <One extends Voting>(
+  units: readonly One[],
+): ReadonlyMap<number, readonly One[]> => {
+  const spoken = new Map<number, Map<unknown, One>>();
   for (const unit of units) {
-    const vote = votesOf(asked, unit);
-    for (const other of unit.verses) {
-      if (skip.has(other)) continue;
-      const tie = made.get(other) ?? { paragraphs: 0, authors: new Set<string>(), vote: 0 };
-      tie.paragraphs += 1;
-      tie.vote += vote(other);
-      for (const book of unit.books) tie.authors.add(book.author);
-      made.set(other, tie);
+    for (const verse of unit.verses) {
+      const texts = spoken.get(verse) ?? new Map<unknown, One>();
+      const text = unit.printing?.witness ?? unit;
+      const known = texts.get(text)?.printing?.place ?? Infinity;
+      if ((unit.printing?.place ?? 0) < known) texts.set(text, unit);
+      spoken.set(verse, texts);
     }
   }
-  const tier = (tie: RankedTie) => 2 * Number(tie.thin) + Number(tie.passage);
-  return [...made]
-    .map(([key, tie]) => {
-      const counts = { paragraphs: tie.paragraphs, authors: tie.authors.size };
+  return new Map([...spoken].map(([verse, texts]) => [verse, [...texts.values()]] as const));
+};
+
+/** The verses cited beside the asked ones, the asked verses left out, each folded paragraph
+ *  counted once, and a text printed more than once counted once, in its earliest printing that
+ *  makes the tie. Thin ties come last, and before them the ties in the asked passage; within each,
+ *  more distinct authors first, then the larger vote, then canonical order. */
+export const rankedTies = <One extends Voting>(
+  asked: readonly number[],
+  units: readonly One[],
+): readonly RankedTie<One>[] => {
+  const skip = new Set(asked);
+  const votes = new Map(units.map((unit) => [unit, votesOf(asked, unit)] as const));
+  const tier = (tie: RankedTie<One>) => 2 * Number(tie.thin) + Number(tie.passage);
+  return [...speakers(units)]
+    .filter(([key]) => !skip.has(key))
+    .map(([key, making]) => {
+      const authors = new Set(making.flatMap((unit) => unit.books.map((book) => book.author)));
+      const counts = { paragraphs: making.length, authors: authors.size };
       return {
         key,
         ...counts,
         passage: inPassage(asked, key),
         thin: isThin(counts),
-        vote: tie.vote,
+        vote: making.reduce((sum, unit) => sum + (votes.get(unit)?.(key) ?? 0), 0),
+        units: making,
       };
     })
     .toSorted(

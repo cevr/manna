@@ -31,7 +31,15 @@ export {
   sourceReaderStamp,
   type FindPaths,
 } from './build-bun.js';
-export { looseParagraphs, looseVerses, refsOf, versesOf } from './reader-bun.js';
+export {
+  looseParagraphs,
+  looseVerses,
+  paragraphOf,
+  printingsOf,
+  refsOf,
+  versesOf,
+  writerIn,
+} from './reader-bun.js';
 
 /** The manna data directory (`BIBLE_DATA_DIR`, else `~/.bible`), the corpora in it, and the
  *  model (`BIBLE_MODEL_CACHE`, else `~/.bible/models`). */

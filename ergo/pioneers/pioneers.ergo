@@ -80,6 +80,15 @@ func BookOf(line Line, id int) Option[Book] {
 	}
 }
 
+// WrittenBy is a book as one of its paragraphs shows it: under the writer the
+// index names for the paragraph, or under the book's author when it names none.
+func WrittenBy(book Book, writer string) Book {
+	if writer == "" { return book }
+	let mut written = book
+	written.Author = writer
+	written
+}
+
 // By is whether the name of a book's author holds the text asked, in any case.
 func By(book Book, asked string) bool { strings.Contains(javascript.Lower(book.Author), javascript.Lower(asked)) }
 

@@ -19,7 +19,9 @@ import {
   PREDICTION,
   readBook,
   shownYear,
+  spansOf,
   textYears,
+  writersOf,
   YEAR_PATTERNS,
 } from '../pioneer-line/index.js';
 import {
@@ -29,6 +31,7 @@ import {
   type FindEncoderUnavailable,
 } from './encoder-transformers.js';
 import { FIND_WIDTH, verseKey } from './rank.js';
+import { REPRINT_RULE, reprintGroups } from './reprints.js';
 import { FindBuildFailed, type FindBuilt } from './service.js';
 import { versesOf } from './reader-bun.js';
 
@@ -124,15 +127,29 @@ const printedRefs = (source: Database) => {
     });
 };
 
+/** When a paragraph was printed, to put its group's printings in order: its item's date when its book
+ *  is dated item by item, else the end of the latest year its row gives, so a dated item comes
+ *  before a book of the same year. */
+const printedOn = (book: PioneerBook, ref: string): string =>
+  Option.getOrElse(
+    Option.filter(itemDate(ref), () => datedItems(book)),
+    () => String(book.year ?? book.yearRange?.[1] ?? '9999'),
+  ).padEnd(10, '-99');
+
 /** Copies every paragraph that cites a verse and that the pioneer line keeps (`readBook`: its
  *  book ruled kept, the paragraph not dated after its author's death, not a page another kept
  *  book holds, not in a later printing's apparatus, later notes cut) out of an
  *  egw-paragraphs.db into `target`: its text under a stemmed word index, its book and ref, and
- *  the verses it cites, by the corpus's links or, where its row says so, as its text prints them. Every corpus book's ruling and counts go into `books`, kept or not. */
+ *  the verses it cites, by the corpus's links or, where its row says so, as its text prints them.
+ *  Paragraphs that are one text reprinted (`reprintGroups`, `scripture` the verses' texts) carry one
+ *  `witness`, the group's earliest printing, and their `place` in it from the earliest on; another
+ *  is its own witness. `writer` is who wrote the paragraph where the book's row names another than
+ *  its author, else empty. Every corpus book's ruling and counts go into `books`, kept or not. */
 export const buildPioneer = (
   source: Database,
   target: Database,
   list: readonly PioneerBook[] = pioneerLine().books,
+  scripture: readonly string[] = [],
 ) => {
   const rowOf = new Map(list.map((book) => [book.id, book]));
   const books = source
@@ -166,10 +183,13 @@ export const buildPioneer = (
   const paragraphsWithText = bookParagraphs(source);
   const keptTextOf = new Map<string, string>();
   const refOf = new Map<string, string>();
+  const writerOf = new Map<string, string>();
   const leftOf = new Map<string, LeftOut>();
   const readCiting = (row: PioneerBook, orders: ReadonlySet<number>) => {
     const paragraphs = paragraphsWithText(row.id);
     const read = readBook(row, paragraphs);
+    for (const [order, writer] of writersOf(row, paragraphs).writers)
+      writerOf.set(`${row.id}:${order}`, writer);
     for (const paragraph of paragraphs) {
       if (orders.has(paragraph.order)) refOf.set(`${row.id}:${paragraph.order}`, paragraph.ref);
     }
@@ -196,7 +216,7 @@ export const buildPioneer = (
   const leftOut: Partial<Record<LeftOut, number>> = {};
   for (const why of leftCiting.values()) leftOut[why] = (leftOut[why] ?? 0) + 1;
   target.run(
-    'CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL, book INTEGER NOT NULL, ref TEXT NOT NULL)',
+    'CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL, book INTEGER NOT NULL, ref TEXT NOT NULL, writer TEXT NOT NULL, witness INTEGER NOT NULL, place INTEGER NOT NULL)',
   );
   target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
   target.run(
@@ -205,7 +225,9 @@ export const buildPioneer = (
   target.run(
     `CREATE VIRTUAL TABLE paras_fts USING fts5(text, content=paras, content_rowid=id, tokenize='${TOKENIZER}')`,
   );
-  const insertPara = target.prepare('INSERT INTO paras (id, text, book, ref) VALUES (?, ?, ?, ?)');
+  const insertPara = target.prepare(
+    'INSERT INTO paras (id, text, book, ref, writer, witness, place) VALUES (?, ?, ?, ?, ?, ?, ?)',
+  );
   const insertRef = target.prepare('INSERT INTO refs (para, verse) VALUES (?, ?)');
   const insertBook = target.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
   const paraOf = new Map(
@@ -217,11 +239,31 @@ export const buildPioneer = (
             text: keptTextOf.get(place(ref)) ?? '',
             book: ref.bookId,
             ref: refOf.get(place(ref)) ?? '',
+            writer: writerOf.get(place(ref)) ?? '',
           },
         ] as const,
     ),
   );
-  const ids = [...paraOf.keys()];
+  const ids = [...paraOf.keys()].toSorted((a, b) => a - b);
+  const texts = [...paraOf].toSorted(([a], [b]) => a - b).map(([id, para]) => ({ id, ...para }));
+  const groups = reprintGroups(texts, scripture).map((group) =>
+    group
+      .flatMap((at) => Option.toArray(Option.fromUndefinedOr(texts[at])))
+      .map(({ id, book, ref }) => ({
+        id,
+        on: Option.match(Option.fromUndefinedOr(rowOf.get(book)), {
+          onNone: () => '9999',
+          onSome: (row) => printedOn(row, ref),
+        }),
+      }))
+      .toSorted((a, b) => a.on.localeCompare(b.on) || a.id - b.id)
+      .map(({ id }) => id),
+  );
+  const printingOf = new Map(
+    groups.flatMap((group) =>
+      group.map((id, place) => [id, { witness: group[0] ?? id, place }] as const),
+    ),
+  );
   const paragraphsOf = new Map<number, Set<number>>();
   const refsOf = new Map<number, number>();
   for (const ref of refs) {
@@ -231,7 +273,8 @@ export const buildPioneer = (
   target.transaction(() => {
     for (const id of ids) {
       const para = paraOf.get(id);
-      if (para) insertPara.run(id, para.text, para.book, para.ref);
+      const { witness, place } = printingOf.get(id) ?? { witness: id, place: 0 };
+      if (para) insertPara.run(id, para.text, para.book, para.ref, para.writer, witness, place);
     }
     for (const ref of keptRefs) insertRef.run(ref.id, verseKey(ref.book, ref.chapter, ref.verse));
     for (const book of books) {
@@ -254,6 +297,7 @@ export const buildPioneer = (
   })();
   target.run('CREATE INDEX refs_para ON refs (para)');
   target.run('CREATE INDEX refs_verse ON refs (verse)');
+  target.run('CREATE INDEX paras_witness ON paras (witness, place)');
   target.run("INSERT INTO paras_fts (paras_fts) VALUES ('rebuild')");
   return {
     paragraphs: ids.length,
@@ -263,9 +307,14 @@ export const buildPioneer = (
   };
 };
 
+/** How many texts a pioneer index's paragraphs print, a text printed more than once counting once. */
+const witnessesIn = (pioneer: Database): number =>
+  pioneer.query<{ readonly n: number }, []>('SELECT count(DISTINCT witness) AS n FROM paras').get()
+    ?.n ?? 0;
+
 /** What is wrong between the pioneer list and an egw-paragraphs.db: the books with no row, the
- *  rows whose book the corpus lacks, and the apparatus ref codes a book's paragraphs lack; none
- *  when every book has its row and every apparatus range its ends. */
+ *  rows whose book the corpus lacks, and the ref codes its apparatus and writers name that a
+ *  book's paragraphs lack; none when every book has its row and every range its ends. */
 export const listMismatch = (
   source: Database,
   list: readonly PioneerBook[] = pioneerLine().books,
@@ -281,18 +330,32 @@ export const listMismatch = (
   const named = (books: readonly { readonly id: number; readonly code: string }[]) =>
     books.map((book) => `${book.id} ${book.code}`).join(', ') || 'none';
   const paragraphsIn = paragraphsOfBook(source);
-  const unresolved = list
-    .filter((book) => (book.apparatus ?? []).length > 0)
-    .flatMap((book) =>
-      apparatusSpans(book, paragraphsIn(book.id)).missing.map(
-        (code) => `${book.id} ${book.code} ${code}`,
-      ),
+  const lacking = (
+    range: 'apparatus' | 'writers',
+    read: (
+      book: PioneerBook,
+      paragraphs: ReturnType<typeof paragraphsIn>,
+    ) => { readonly missing: readonly string[] },
+  ) => {
+    const codes = list
+      .filter((book) => (book[range] ?? []).length > 0)
+      .flatMap((book) =>
+        read(book, paragraphsIn(book.id)).missing.map((code) => `${book.id} ${book.code} ${code}`),
+      );
+    return Option.liftPredicate(
+      `${range} ref codes the corpus lacks: ${codes.join(', ')}`,
+      () => codes.length > 0,
     );
+  };
+  const unresolved = [
+    ...Option.toArray(lacking('apparatus', apparatusSpans)),
+    ...Option.toArray(lacking('writers', writersOf)),
+  ];
   const parts = [
     `no row for ${named(unlisted)}`,
     `rows for books it lacks: ${named(gone)}`,
-    `apparatus ref codes the corpus lacks: ${unresolved.join(', ')}`,
-  ].filter((_, index) => index < 2 || unresolved.length > 0);
+    ...unresolved,
+  ];
   return Option.liftPredicate(
     `the pioneer list does not match the corpus: ${parts.join('; ')}`,
     () => unlisted.length > 0 || gone.length > 0 || unresolved.length > 0,
@@ -309,8 +372,11 @@ export interface FindPaths {
 
 const sha256 = (text: string): string => new Bun.CryptoHasher('sha256').update(text).digest('hex');
 
-/** The index files' layout version. */
-const FORMAT = '1';
+/** The verse index's layout version. */
+const VERSES_FORMAT = '1';
+
+/** The pioneer index's layout version. */
+const PIONEER_FORMAT = '2';
 
 /** A hash of the pioneer list as `books.json` holds it. */
 const listStamp = (): string =>
@@ -323,7 +389,7 @@ declare global {
 }
 
 /** A hash of the pioneer reader as Bun's transpiler prints it from source: the source of every
- *  function and pattern `readBook` and `shownYear` read a book by. The bundler prints the same
+ *  function and pattern `readBook` and `shownYear` read a book by, and of what groups its reprints. The bundler prints the same
  *  functions differently, so a compiled binary carries this value as computed from source at its
  *  build, and an index built by either reads current in the other. */
 export const sourceReaderStamp = (): string =>
@@ -333,6 +399,8 @@ export const sourceReaderStamp = (): string =>
       shownYear,
       cutLaterNotes,
       apparatusSpans,
+      spansOf,
+      writersOf,
       datedItems,
       inApparatus,
       itemDate,
@@ -340,6 +408,8 @@ export const sourceReaderStamp = (): string =>
       LATER_NOTE,
       PREDICTION,
       ...YEAR_PATTERNS,
+      printedOn,
+      ...REPRINT_RULE,
     ]
       .map(String)
       .join('\n'),
@@ -448,18 +518,22 @@ export const indexFiles = (dir: string) => ({
 
 export const versesWanted = (paths: FindPaths) =>
   Effect.map(stampFrom(paths.bible, bibleStamp), (bible) => ({
-    format: FORMAT,
+    format: VERSES_FORMAT,
     bible,
     vectors: FIND_VECTORS,
   }));
 
 export const pioneerWanted = (paths: FindPaths) =>
-  Effect.map(stampFrom(paths.writings, writingsStamp), (writings) => ({
-    format: FORMAT,
-    list: listStamp(),
-    reader: readerStamp(),
-    writings,
-  }));
+  Effect.map(
+    Effect.all([stampFrom(paths.writings, writingsStamp), stampFrom(paths.bible, bibleStamp)]),
+    ([writings, bible]) => ({
+      format: PIONEER_FORMAT,
+      list: listStamp(),
+      reader: readerStamp(),
+      writings,
+      bible,
+    }),
+  );
 
 export const storedStamp = (file: string) =>
   Effect.gen(function* () {
@@ -546,9 +620,12 @@ export const buildFind = Effect.fn('Find.build')(function* (
           source.close();
           return yield* FindBuildFailed.make({ message: mismatch.value });
         }
-        const made = buildPioneer(source, db, list);
+        const bible = openReadOnly(files.verses);
+        const scripture = [...versesOf(bible).values()];
+        bible.close();
+        const made = buildPioneer(source, db, list, scripture);
         source.close();
-        return `${made.paragraphs} kept paragraphs in ${made.books} kept books citing ${made.refs} verses`;
+        return `${made.paragraphs} kept paragraphs of ${witnessesIn(db)} texts in ${made.books} kept books citing ${made.refs} verses`;
       }),
   );
   return [verses, pioneer] as const;
