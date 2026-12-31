@@ -83,6 +83,27 @@ const EMPTIED = [
   ],
 ] as const;
 
+/** One paragraph printed three times, the second time bare, the first and third with a quotation
+ *  each that the others lack; and a book's reworking of it, in other words. */
+const CONFIRMATORY = [
+  [
+    'ARSH April 24,  1856, page 12.11',
+    'Confirmatory of this position is the significant fact that whenever the sacred writers would point out the true God in distinction from false gods of every description, an appeal is made to the fourth commandment. See 2 Kings 19:15; 2 Chronicles 2:12; Nehemiah 9:6; Psalm 115:15; 121:2; 124:8; 134:3; 146:6; Isaiah 37:16; 42:5; 44:24; 45:12; Job 9:8; Isaiah 51:13; Jeremiah 10:10-12, which we present in full. “But the Lord is the true God, he is the living God, and an everlasting King: at his wrath the earth shall tremble, and the nations shall not be able to abide his indignation. Thus shall ye say unto them, The gods that have not made the heavens and the earth, even they shall perish from the earth, and from under these heavens. He hath made the earth by his power, he hath established the world by his wisdom, and hath stretched out the heavens by his discretion. See also Psalm 96:5; Jeremiah 32:17; 51:15; Acts 4:24; 14:15; 17:23, etc., etc.',
+  ],
+  [
+    'ARSH September 9,  1862, page 117.8',
+    'Confirmatory of this position is the significant fact that whenever the sacred writers would point out the true God in distinction from false gods of every description, an appeal is made to the fourth commandment. See 2 Kings 19:15; 2 Chronicles 2:12; Nehemiah 9:6; Psalm 115:15; 121:2; 124:8; 134:3; 146:6; Isaiah 37:16; 42:5; 44:24; 45:12; Job 9:8; Isaiah 51:13; Jeremiah 10:10-12; Psalm 96:5; Jeremiah 32:17; 51:15; Acts 4:24; 14:15; 17:23, etc., etc.',
+  ],
+  [
+    'ARSH September 22,  1863, page 129.14',
+    'Yes the Sabbath is God’s memorial-a memorial of his creative power. “Thy name, O Lord, endureth for ever; and thy memorial, O Lord, throughout all generations.” Psalm 135:13. One who has thoroughly canvassed this whole question has said. Confirmatory of this position is the significant fact that whenever the sacred writers would point out the true God in distinction from false gods of every description, an appeal is made to the fourth commandment. See 2 Kings 19:15; 2 Chronicles 2:12; Nehemiah 9:6; Psalm 115:15; 121:2; 124:8; 134:3; 146:6; Isaiah 37:16; 42:5; 44:24; 45:12; 51:13; Job 9:8; Jeremiah 10:10-12; 32:17; 51:15; Psalm 96:5; Acts 4:24; 14:15; 17:23, etc., etc.',
+  ],
+  [
+    'DAR 441.3',
+    'In harmony with this idea, the significant fact is to be noticed that whenever the sacred writers wish to point out the true God in distinction from false gods of every description, an appeal is made to the great facts of creation, upon which the fourth commandment is based. (See 2 Kings 19:15; 2 Chronicles 2:12; Nehemiah 9:6; Psalms 115:4-7, 15; 121:2; 124:8; 134:3; 146:6; Isaiah 37:16; 42:5; 44:24; 45:12; Job 9:8; Isaiah 51:13; Jeremiah 10:10-12; Psalms 96:5; Jeremiah 32:17; 51:15; Acts 4:24; 14:15; 17:23, 24, etc.)',
+  ],
+] as const;
+
 const PAPER = {
   author: 'Alonzo Trevier Jones',
   title: 'The Advent Review and Sabbath Herald',
@@ -296,6 +317,31 @@ describe('a paragraph printed more than once', () => {
         [EMPTIED[0][0], EMPTIED[2][0]],
         [EMPTIED[1][0], EMPTIED[3][0]],
       ]);
+    }),
+  );
+
+  it.effect('is one text when two printings add different quotations to a third', () =>
+    Effect.sync(() => {
+      const cites = [GEN_16_1, GEN_16_2];
+      const smith = { author: 'Uriah Smith' };
+      const white = { author: 'James Springer White' };
+      const books = [
+        book(1, 'ARSH', { ...PAPER, ...smith, year: 1856 }),
+        book(2, 'ARSH', { ...PAPER, ...white, year: 1862 }),
+        book(3, 'ARSH', { ...PAPER, ...white, year: 1863 }),
+        book(4, 'DAR', { ...smith, year: 1897 }),
+      ] as const;
+      const [quoting, bare, leading, reworked] = CONFIRMATORY;
+      const { ties } = indexOf([
+        { book: books[0], ref: quoting[0], text: quoting[1], cites },
+        { book: books[1], ref: bare[0], text: bare[1], cites },
+        { book: books[2], ref: leading[0], text: leading[1], cites },
+        { book: books[3], ref: reworked[0], text: reworked[1], cites },
+      ]);
+      const [tie] = ties(GEN_16_1);
+      expect(named(tie?.sources ?? [])).toEqual([[quoting[0], bare[0], leading[0]], [reworked[0]]]);
+      expect(tie?.paragraphs).toBe(2);
+      expect(tie?.authors).toEqual(['Uriah Smith']);
     }),
   );
 

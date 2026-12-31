@@ -248,15 +248,43 @@ const quoteApart = (a: Read, b: Read): boolean => {
   return Math.max(shareOf(quoted[0], b), shareOf(quoted[1], a)) < QUOTED_SHARE;
 };
 
+/** Whether every word of one paragraph, its numbers too, stands in another. */
+const standsWhole = (one: Read, other: Read): boolean => {
+  const held = new Set(other.words);
+  return one.words.every((word) => held.has(word));
+};
+
+/** Whether two paragraphs are kept apart by what they quote: they `quoteApart`, and no printing of
+ *  `alike` stands whole in both. Where one does (one of the two, or a third alike to each), the
+ *  different quotations are only what a printing adds before or after the text they share. */
+const apartIn = (
+  reads: readonly Read[],
+  alike: readonly (readonly [number, number])[],
+): ((a: number, b: number) => boolean) => {
+  const kin = new Map<number, Set<number>>();
+  for (const [a, b] of alike) {
+    kin.set(a, (kin.get(a) ?? new Set([a])).add(b));
+    kin.set(b, (kin.get(b) ?? new Set([b])).add(a));
+  }
+  return (a, b) => {
+    const [one, other] = [reads[a], reads[b]];
+    if (!one || !other || !quoteApart(one, other)) return false;
+    return ![...(kin.get(a) ?? [])].some((place) => {
+      const text = reads[place];
+      return text && kin.get(b)?.has(place) && standsWhole(text, one) && standsWhole(text, other);
+    });
+  };
+};
+
 /** The paragraphs that are one text printed more than once, each group the places of its
  *  paragraphs in order. Two are alike when `SHARE` or more of each one's own words stands in the
- *  other, in runs of `RUN` words both hold, and one text when they do not `quoteApart` too; a word is
+ *  other, in runs of `RUN` words both hold, and one text when they are not kept apart (`apartIn`) too; a word is
  *  a paragraph's own when it is no number, stands outside quotation marks and lies in no
  *  `SCRIPTURE_RUN` words in a row of `scripture`. A paragraph with fewer than `LEAST_OWN` own words
  *  is one text with another only where each stands next to one of two alike or so tied, in
  *  `paragraphs` and its book, and they are `nearlySame`; a page filed under two books, its ref and text the same, is one text whatever its length. A group is one paragraph
  *  and those tied to it, the one with the most ties taken first, less any of a book the group holds
- *  an untied paragraph of or quotes apart from; so no chain of ties joins two that are not alike. */
+ *  an untied paragraph of or one kept apart from it; so no chain of ties joins two that are not alike. */
 export const reprintGroups = (
   paragraphs: readonly Printed[],
   scripture: readonly string[],
@@ -268,11 +296,6 @@ export const reprintGroups = (
     ties.set(a, (ties.get(a) ?? new Set()).add(b));
     ties.set(b, (ties.get(b) ?? new Set()).add(a));
   };
-  const apart = (a: number, b: number): boolean => {
-    const [one, other] = [reads[a], reads[b]];
-    if (!one || !other) return false;
-    return quoteApart(one, other);
-  };
   const pages = Map.groupBy(paragraphs.keys(), (place) => {
     const paragraph = paragraphs[place];
     return `${paragraph?.ref}\t${paragraph?.text}`;
@@ -281,6 +304,7 @@ export const reprintGroups = (
   const alike = sharedTexts(reads)
     .filter((pair) => Math.min(pair.ofA, pair.ofB) >= SHARE)
     .map(({ a, b }) => [a, b] as const);
+  const apart = apartIn(reads, alike);
   for (const [a, b] of alike) if (!apart(a, b)) tie(a, b);
   for (let next = alike; next.length > 0;) {
     next = next.flatMap(([a, b]) =>
@@ -348,5 +372,7 @@ export const REPRINT_RULE: readonly unknown[] = [
   nearlySame,
   quotedPairs,
   quoteApart,
+  standsWhole,
+  apartIn,
   reprintGroups,
 ];
