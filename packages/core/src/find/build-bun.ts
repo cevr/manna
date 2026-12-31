@@ -1,7 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
 import { noBible } from '../bible/quoted.js';
-import { readCitations } from '../local-book/citations.js';
+import { CITATION_RULE, readCitations } from '../local-book/citations.js';
 import {
   apparatusSpans,
   type BookParagraph,
@@ -34,6 +34,7 @@ import { FIND_WIDTH, verseKey } from './rank.js';
 import { REPRINT_RULE, reprintGroups } from './reprints.js';
 import { FindBuildFailed, type FindBuilt } from './service.js';
 import { versesOf } from './reader-bun.js';
+import { WORDED_RULE, wordedVerses } from './worded.js';
 
 /** The tokenizer every find word index uses: Porter stemming over unicode61. */
 export const TOKENIZER = 'porter unicode61 remove_diacritics 1';
@@ -115,9 +116,12 @@ const printedRefs = (source: Database) => {
   );
   return (bookId: number): readonly RefRow[] =>
     query.all(bookId).flatMap(({ id, order, text }) => {
-      const cited = readCitations(text, Option.none(), [], noBible).citations.flatMap(
-        ({ book, verses }) => verses.map((verse) => ({ id, bookId, order, book, ...verse })),
-      );
+      const cited = [
+        ...readCitations(text, Option.none(), [], noBible).citations.flatMap(({ book, verses }) =>
+          verses.map((verse) => ({ book, ...verse })),
+        ),
+        ...wordedVerses(text),
+      ].map((verse) => ({ id, bookId, order, ...verse }));
       return [
         ...new Map(
           cited.map((ref) => [verseKey(ref.book, ref.chapter, ref.verse), ref] as const),
@@ -411,7 +415,8 @@ export const sourceReaderStamp = (): string =>
       printedOn,
       citedRefs,
       printedRefs,
-      readCitations,
+      ...CITATION_RULE,
+      ...WORDED_RULE,
       ...REPRINT_RULE,
     ]
       .map(String)

@@ -114,7 +114,7 @@ A paragraph the line prints more than once is one witness. `reprintGroups` (`../
 
 ## The verses a paragraph cites
 
-`manna find` and `manna ties` read them from the corpus's links. The publisher links none in some books and prints their references as plain text (The Present Truth vol. 14, Lessons on Faith); a kept book with no linked verse is therefore read from its print, with the reader local books are read by (`readCitations`). No row says which: the corpus does, so a book the publisher later links is read by its links. A chapter named with no verse is not indexed, linked or printed.
+`manna find` and `manna ties` read them from the corpus's links. The publisher links none in some books and prints their references as plain text (The Present Truth vol. 14, Lessons on Faith); a kept book with no linked verse is therefore read from its print, with the reader local books are read by (`readCitations`) and, for a verse named in words ("the third chapter of Genesis and fifteenth verse"), with `wordedVerses`. No row says which: the corpus does, so a book the publisher later links is read by its links. A chapter named with no verse is not indexed, linked or printed.
 
 ## Changing it
 

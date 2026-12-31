@@ -265,6 +265,9 @@ describe('manna find', () => {
         const texts = [
           'The just shall live by faith. Rom. 1:17. By faith, Heb. xi. 5, 6, and Rom. 1:17 again.',
           'No verse is named here.',
+          'As the fifteenth verse of the third chapter of Genesis has it.',
+          'Isa. xiv. 12, 13: “How art thou fallen from heaven”',
+          'The application of Rev. iii, 7, 8, to the Sanctuary.',
           'The whole of Ps. 23 is his.',
           'See page 14, and pages 3:16 of the book.',
           'He wrote on May 5, 1898, at 10:30.',
@@ -276,8 +279,13 @@ describe('manna find', () => {
           ['B7 0.1', verseKey(45, 1, 17)],
           ['B7 0.1', verseKey(58, 11, 5)],
           ['B7 0.1', verseKey(58, 11, 6)],
+          ['B7 2.1', verseKey(1, 3, 15)],
+          ['B7 3.1', verseKey(23, 14, 12)],
+          ['B7 3.1', verseKey(23, 14, 13)],
+          ['B7 4.1', verseKey(66, 3, 7)],
+          ['B7 4.1', verseKey(66, 3, 8)],
         ]);
-        expect(printed.counted).toEqual({ paragraphs: 1, refs: 3 });
+        expect(printed.counted).toEqual({ paragraphs: 4, refs: 8 });
         const linked = indexed('kept', texts, [1]);
         expect(linked.own).toEqual([['B7 1.1', verseKey(45, 1, 17)]]);
         const out = indexed('out', texts);

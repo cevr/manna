@@ -124,10 +124,13 @@ const capitalised = (token: string): string =>
     .join('');
 
 const NUMBER = String.raw`\d{1,3}`;
+/** What, after a number, makes it no verse of the list before it: another digit, or a colon and a
+ *  verse, which make it a chapter. A colon before words only opens the quotation. */
+const CHAPTER_NEXT = String.raw`\d|\s*:\s*\d`;
 /** A range or list continuing a citation: "-4", ", 10", "; 5:12". A 1, 2
  *  or 3 followed by a capitalised word is the next citation's ordinal
  *  ("2 Peter"), so it is left to that one. */
-const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?![\d:]|\s*\.\s*[A-Z][a-z]*\.?\s+\d)|${NUMBER}(?![\d:]|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))`;
+const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?!${CHAPTER_NEXT}|\s*\.\s*[A-Z][a-z]*\.?\s+\d)|${NUMBER}(?!${CHAPTER_NEXT}|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))`;
 /** A chapter in lower-case Roman numerals and its full stop ("viii. "), as older books print it. */
 const ROMAN = String.raw`[ivxlc]+\.\s*`;
 /** Words that, after a book's name and a number, make it a count ("John 7 years"), not a chapter. */
@@ -155,19 +158,19 @@ const PAIRED_VERSE = String.raw`(?<=(?:[Vv]erses|[Vv]s\.|[Vv]{2}s?\.|[Vv]ers\.)\
 const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*|${ROMAN})?${LAST}|${AND_VERSE})*`;
 
 const ABSOLUTE = new RegExp(
-  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?:(?<chapter>${NUMBER})\s*:\s*|(?<roman>[ivxlc]+)\.\s*)(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>${REST})`,
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?:(?<chapter>${NUMBER})\s*:\s*|(?<roman>[ivxlc]+)(?:\.\s*|,\s+))(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>${REST})`,
   'g',
 );
 /** A verse of a book of one chapter, printed with no chapter ("Jude 14",
  *  "2 John 7"): read as chapter 1, as the platform titles it ("Jude 1:14"). */
 const ONE_CHAPTER = new RegExp(
-  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${AND_VERSE})*)`,
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?!${CHAPTER_NEXT}|\s+[A-Z][a-z])|${AND_VERSE})*)`,
   'g',
 );
 /** A chapter cited whole ("Ps. 23", "Numbers 6"): titled with its first
  *  verse, as the platform titles one ("Numbers 6:1"). */
 const WHOLE_CHAPTER = new RegExp(
-  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?!\d|\s*:\s*\d)${COUNT_WORDS}(?<more>(?:\.?\s*(?:,\s*and\b|,|;|\band\b)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?!\d|\s*:\s*\d)${COUNT_WORDS}(?<more>(?:\.?\s*(?:,\s*and\b|,|;|\band\b)\s*${NUMBER}(?!${CHAPTER_NEXT}|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
   'g',
 );
 /** A Roman chapter that is a well-formed numeral in lower case, as older books print one
@@ -227,7 +230,7 @@ const NOT_BIBLE: ReadonlySet<string> = new Set([
 const WORD_BEFORE =
   /(?:\b(?!(?:Do|Cf|See|Comp|Compare|Also)\b)[A-Z][A-Za-z]*|\b[Pp]p?|\b[Pp]age|\b[Vv]ols?)\.?\s*$/;
 const RELATIVE_VERSE = new RegExp(
-  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${PAIRED_VERSE}|${AND_VERSE}|${AND_NUMBER}(?=\s+of\s+(?:the\s+)?(?:[\w-]+\s+)?ch))*)`,
+  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?!${CHAPTER_NEXT}|\s+[A-Z][a-z])|${PAIRED_VERSE}|${AND_VERSE}|${AND_NUMBER}(?=\s+of\s+(?:the\s+)?(?:[\w-]+\s+)?ch))*)`,
   'g',
 );
 const RELATIVE_CHAPTER = new RegExp(
@@ -236,7 +239,7 @@ const RELATIVE_CHAPTER = new RegExp(
 );
 /** A chapter named whole with no book ("chapter 7", "Chap. 5"). */
 const RELATIVE_WHOLE = new RegExp(
-  String.raw`(?<![A-Za-z])(?<word>[Cc]hap(?:ter)?\.?|[Cc]h\.)\s*(?<chapter>${NUMBER})(?![\d:])${COUNT_WORDS}(?<more>(?:\s*(?:,|;|\band\b)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
+  String.raw`(?<![A-Za-z])(?<word>[Cc]hap(?:ter)?\.?|[Cc]h\.)\s*(?<chapter>${NUMBER})(?!${CHAPTER_NEXT})${COUNT_WORDS}(?<more>(?:\s*(?:,|;|\band\b)\s*${NUMBER}(?!${CHAPTER_NEXT}|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
   'g',
 );
 /** A chapter and verse with no book ("8:35", "119:142, 151"). */
@@ -1377,3 +1380,64 @@ export const readTable = (text: string, bible: Bible): CitationReading => {
   });
   return { citations, unread, unlinked, nodes, place: Option.none() };
 };
+
+/** Everything `readCitations` reads a text by, for the stamp of an index built from it: a changed
+ *  form makes the index stale. */
+export const CITATION_RULE: readonly unknown[] = [
+  ABSOLUTE,
+  ONE_CHAPTER,
+  WHOLE_CHAPTER,
+  ORDINAL_WHOLE,
+  ROMAN_WHOLE,
+  RELATIVE_CHAPTER,
+  RELATIVE_WHOLE,
+  RELATIVE_VERSE,
+  BARE,
+  WORD_BEFORE,
+  ASIDE_BEFORE,
+  NAMED_IN_WORDS,
+  ANY_BOOK_IN_WORDS,
+  EPISTLE_CUE,
+  THE_BEFORE,
+  WRITER_BEFORE,
+  ATTRIBUTED,
+  INTRODUCED,
+  ANOTHER_WORK,
+  QUOTED_TITLE,
+  REFERENCE_ONLY,
+  PART_AFTER,
+  LIST_GAP,
+  QUOTED_AFTER,
+  OF_ELSEWHERE,
+  QUOTATION,
+  ...PEOPLE_BOOKS,
+  ...BIBLE_WRITERS,
+  ...OLD_ABBREVIATIONS,
+  ...ORDINALS,
+  bookOf,
+  inChapter,
+  versesOf,
+  arabic,
+  joinedRest,
+  relativeKind,
+  chapterOf,
+  groupsOf,
+  matchesIn,
+  readMatch,
+  sentenceOf,
+  namedAsPeople,
+  byAnotherWriter,
+  quotesElsewhere,
+  namedBefore,
+  isTitle,
+  ofAnotherWork,
+  citedVerses,
+  quotedPlace,
+  quotationsIn,
+  nothingForeign,
+  anchorOf,
+  relativeFrom,
+  inParentheses,
+  placeAfter,
+  readCitations,
+];
