@@ -44,12 +44,7 @@ command, from the repo root; it lasts until that simulator is shut down:
 
 **The disk.** iOS's PosterBoard writes about 150 MB more into a simulator at
 each boot unless its own setting stops it (`packages/sim/README.md`, The
-poster store). `sim boot` sets it on `verify-hymnal`. The pilot boots
-`verify-hymnal-one3` by its own code and does not set it: that simulator
-keeps the setting it was given until it is erased, or deleted and made again,
-or its iOS runtime is updated. After any of these, set it again with one
-command, from the repo root:
-`lockf -k /tmp/manna-ios-build.lock bun run --cwd packages/sim posters verify-hymnal-one3`.
+poster store). `sim boot` and the pilot each set it at every boot.
 `sim doctor` on iOS names each simulator without it in `detail.postersUnset`.
 
 Never drive the owner's preview (ports 8191 and 8095) or the owner's

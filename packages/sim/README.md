@@ -43,6 +43,7 @@ verify-heartseed skill drives through them.
 | `src/errors.ts`, `src/result.ts` | The tagged errors and the JSON results                                  |
 | `src/mute.ts`                    | `@manna/sim/mute`: the mute, and the one door to `simctl`'s starts      |
 | `sim-mute/`                      | The tool that keeps the Simulator off the speakers, and its ear check   |
+| `src/poster-setting.ts`          | PosterBoard's setting: its name and the command that sets it            |
 | `src/posters.ts`                 | PosterBoard's store kept small, and `bun run posters <simulator>`       |
 | `src/script.ts`                  | A script's edge: the live mute, and a refusal in one line               |
 | `src/tools.ts`                   | Running a tool to its end, and the readiness wait                       |
@@ -94,13 +95,16 @@ with the setting on, a boot adds about 3 MB and running adds nothing.
 
 The device keeps the setting over its later boots, whoever boots it. It is
 lost when the device is erased, or deleted and made again, and when its iOS
-runtime is updated (PosterBoard takes it away as it migrates). `sim boot`
-sets it again. A simulator `sim` does not boot (the hymnal pilot's
-`verify-hymnal-one3`) gets it by one command, from the repo root, which
-boots it muted and shuts it down again:
+runtime is updated (PosterBoard takes it away as it migrates). Every boot
+sets it again: `sim boot`'s, and the hymnal pilot's of
+`verify-hymnal-one3` (`apps/hymnal/tools/ios-sim.ts`), whose own test holds
+its command to `src/poster-setting.ts`. The pilot deletes no store. Any
+other simulator gets the setting, and an old store past the bound deleted,
+by one command from the repo root, which boots it muted and shuts it down
+again:
 
 ```sh
-lockf -k /tmp/manna-ios-build.lock bun run --cwd packages/sim posters verify-hymnal-one3
+lockf -k /tmp/manna-ios-build.lock bun run --cwd packages/sim posters <simulator>
 ```
 
 `sim doctor` on iOS fails as `Unhealthy` (`posters`) when the drive's own

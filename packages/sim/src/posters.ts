@@ -14,12 +14,11 @@ import { Duration, Effect, FileSystem, Path, Result } from 'effect';
 
 import { Escaped, hostError } from './errors.ts';
 import { type Quiet, simctl } from './mute.ts';
+import { DOMAIN, KEY, SET } from './poster-setting.ts';
 import { attempt, succeed } from './tools.ts';
 
 const short = Duration.seconds(30);
 
-const DOMAIN = 'com.apple.PosterBoard.unprotectedUserDefaults';
-const KEY = 'KEYNOTE_MODE';
 const SETTING = `Library/Preferences/${DOMAIN}.plist`;
 
 /** The store, inside a device's data folder. */
@@ -77,8 +76,7 @@ export const clearPosters = Effect.fn('Sim.clearPosters')(function* (device: Hol
 });
 
 /** Tell the booted `device`'s PosterBoard to draw no gallery at a boot. */
-export const stillPosters = (device: Quiet) =>
-  simctl('spawn', device, ['defaults', 'write', DOMAIN, KEY, '-bool', 'true'], short);
+export const stillPosters = (device: Quiet) => simctl('spawn', device, SET, short);
 
 /** The file that keeps the setting of `device`, readable while it is shut down. */
 export const settingFile = (device: Holder) => `${device.dataPath}/${SETTING}`;

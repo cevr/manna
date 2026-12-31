@@ -11,6 +11,7 @@
     "./drive": "./src/drive.ts",
     "./errors": "./src/errors.ts",
     "./mute": "./src/mute.ts",
+    "./poster-setting": "./src/poster-setting.ts",
     "./result": "./src/result.ts",
     "./script": "./src/script.ts",
     "./screen": "./src/screen.ts",
