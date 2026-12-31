@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Adam, Daniel and Jesus, each tested by food</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="216" fill="#e9dfc9" />
+<rect x="12" y="238" width="326" height="216" fill="#fffdf7" />
+<rect x="12" y="464" width="326" height="216" fill="#fffdf7" />
+<g transform="translate(92 122) scale(1.1)"><g transform="translate(-112 -110)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M104 176 Q110 130 104 100 H120 Q114 130 122 176 Z" fill="#8a4a2f"/><path d="M62 108 Q40 82 66 62 Q74 34 110 38 Q150 30 160 60 Q188 82 164 106 Q140 124 112 114 Q84 124 62 108 Z" fill="#7f9a5a"/><g fill="#b23b2e"><circle cx="84" cy="82" r="9"/><circle cx="114" cy="64" r="9"/><circle cx="142" cy="86" r="9"/></g></g></g>
+<g transform="translate(78 362) scale(0.68)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M-80 0 Q0 34 80 0 Z" fill="#d9a93f"/><path d="M-52 0 Q-62 -44 -10 -48 Q48 -54 54 0 Z" fill="#8a4a2f"/><path d="M44 -30 L74 -50" stroke-width="10" stroke="#2b2a26"/><path d="M44 -30 L74 -50" stroke-width="5" stroke="#f4ead6"/><circle cx="77" cy="-53" r="8" fill="#f4ead6"/><path d="M-30 -14 Q-10 -30 20 -26" fill="none"/></g></g>
+<g transform="translate(142 358) scale(0.6)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M-30 -60 H30 Q30 -14 6 -8 V16 H22 V26 H-22 V16 H-6 V-8 Q-30 -14 -30 -60 Z" fill="#d9a93f"/><ellipse cx="0" cy="-60" rx="30" ry="8" fill="#7a1f2b"/></g></g>
+<g transform="translate(88 594) scale(0.85)"><g transform="translate(-518 -130)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#b9b3a4"><path d="M452 166 Q450 132 482 130 Q514 130 512 166 Z"/><path d="M516 166 Q514 120 550 120 Q588 122 584 166 Z"/><path d="M486 128 Q484 96 516 94 Q548 96 544 122 Q520 118 512 132 Z"/></g></g>
+<text x="176" y="108" font-size="26" fill="#2b2a26" font-weight="700">Adam</text><text x="176" y="138" font-size="18" fill="#2b2a26">The fruit</text><text x="176" y="164" font-size="17" fill="#5b574c">Genesis 3:6</text>
+<text x="176" y="334" font-size="26" fill="#2b2a26" font-weight="700">Daniel</text><text x="176" y="364" font-size="18" fill="#2b2a26">The king’s food</text><text x="176" y="390" font-size="17" fill="#5b574c">Daniel 1:8</text>
+<text x="176" y="560" font-size="26" fill="#2b2a26" font-weight="700">Jesus</text><text x="176" y="590" font-size="18" fill="#2b2a26">Stones for bread</text><text x="176" y="616" font-size="17" fill="#5b574c">Matthew 4:3</text>
+</svg>

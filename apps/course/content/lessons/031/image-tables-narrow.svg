@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The king’s food and Daniel’s food</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="328" fill="#e9dfc9" />
+<rect x="12" y="350" width="326" height="328" fill="#fffdf7" />
+<text x="175" y="44" font-size="18" fill="#5b574c" text-anchor="middle">From the king</text>
+<g transform="translate(126 186) scale(1.15)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M-80 0 Q0 34 80 0 Z" fill="#d9a93f"/><path d="M-52 0 Q-62 -44 -10 -48 Q48 -54 54 0 Z" fill="#8a4a2f"/><path d="M44 -30 L74 -50" stroke-width="10" stroke="#2b2a26"/><path d="M44 -30 L74 -50" stroke-width="5" stroke="#f4ead6"/><circle cx="77" cy="-53" r="8" fill="#f4ead6"/><path d="M-30 -14 Q-10 -30 20 -26" fill="none"/></g></g>
+<g transform="translate(276 180) scale(1.25)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M-30 -60 H30 Q30 -14 6 -8 V16 H22 V26 H-22 V16 H-6 V-8 Q-30 -14 -30 -60 Z" fill="#d9a93f"/><ellipse cx="0" cy="-60" rx="30" ry="8" fill="#7a1f2b"/></g></g>
+<path d="M28 224 H322 M28 560 H322" stroke="#2b2a26" stroke-width="5"/>
+<text x="175" y="268" font-size="25" fill="#2b2a26" font-weight="700" text-anchor="middle">Meat and wine</text>
+<text x="175" y="296" font-size="18" fill="#2b2a26" text-anchor="middle">Some was first offered</text>
+<text x="175" y="320" font-size="18" fill="#2b2a26" text-anchor="middle">to idols</text>
+<text x="175" y="382" font-size="18" fill="#5b574c" text-anchor="middle">What Daniel asked for</text>
+<g transform="translate(120 502) scale(1.15)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><g fill="#86a05a"><ellipse cx="-44" cy="-6" rx="12" ry="9"/><ellipse cx="-26" cy="-14" rx="12" ry="9"/><ellipse cx="-6" cy="-18" rx="12" ry="9"/><ellipse cx="14" cy="-16" rx="12" ry="9"/><ellipse cx="34" cy="-12" rx="12" ry="9"/><ellipse cx="48" cy="-4" rx="12" ry="9"/><ellipse cx="-16" cy="-4" rx="12" ry="9"/><ellipse cx="6" cy="-4" rx="12" ry="9"/><ellipse cx="26" cy="-2" rx="12" ry="9"/></g><path d="M-66 -2 H66 Q60 46 22 50 H-22 Q-60 46 -66 -2 Z" fill="#b9683d"/></g></g>
+<g transform="translate(268 524) scale(1.2)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M22 -52 Q58 -46 34 -4" fill="none" stroke-width="7"/><path d="M-20 -76 H20 L16 -56 Q42 -34 34 6 Q28 30 0 30 Q-28 30 -34 6 Q-42 -34 -16 -56 Z" fill="#b9683d"/><ellipse cx="0" cy="-76" rx="20" ry="5" fill="#4f86a3"/></g></g>
+<text x="175" y="606" font-size="25" fill="#2b2a26" font-weight="700" text-anchor="middle">Pulse and water</text>
+<text x="175" y="636" font-size="18" fill="#2b2a26" text-anchor="middle">Daniel 1:12</text>
+</svg>

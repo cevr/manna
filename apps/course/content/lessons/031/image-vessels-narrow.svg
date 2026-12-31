@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 690" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Vessels of the house of God, carried to Babylon</title>
+<rect x="0" y="0" width="350" height="690" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="666" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<rect x="13" y="200" width="324" height="20" fill="#d8cba9" />
+<g transform="translate(175 194) scale(1.1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-90 0 H90 V14 H-90 Z M-80 -12 H80 V0 H-80 Z" fill="#cfc4aa"/><path d="M-62 -132 H62 V-12 H-62 Z" fill="#f4ead6"/><path d="M-72 -146 H72 V-130 H-72 Z" fill="#d9a93f"/><path d="M-20 -12 V-92 H20 V-12 Z" fill="#8a4a2f"/><path d="M0 -12 V-92" fill="none"/><path d="M-48 -12 V-104 H-34 V-12 Z M34 -12 V-104 H48 V-12 Z" fill="#b98147"/><path d="M-54 -104 Q-41 -124 -28 -104 Z M28 -104 Q41 -124 54 -104 Z" fill="#b98147"/></g></g>
+<text x="175" y="250" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">The house of God</text>
+<text x="175" y="276" font-size="18" fill="#2b2a26" text-anchor="middle">Jerusalem</text>
+<g transform="translate(70 356) scale(0.72)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M-30 -60 H30 Q30 -14 6 -8 V16 H22 V26 H-22 V16 H-6 V-8 Q-30 -14 -30 -60 Z" fill="#d9a93f"/><ellipse cx="0" cy="-60" rx="30" ry="8" fill="#f0cf7c"/></g></g>
+<g transform="translate(134 362) scale(0.6)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round"><path d="M22 -52 Q58 -46 34 -4" fill="none" stroke-width="7"/><path d="M-20 -76 H20 L16 -56 Q42 -34 34 6 Q28 30 0 30 Q-28 30 -34 6 Q-42 -34 -16 -56 Z" fill="#d9a93f"/><ellipse cx="0" cy="-76" rx="20" ry="5" fill="#4f86a3"/></g></g>
+<g transform="translate(216 350) scale(0.62)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-46 0 H46 Q38 30 0 30 Q-38 30 -46 0 Z" fill="#d9a93f"/><ellipse cx="0" cy="0" rx="46" ry="9" fill="#f0cf7c"/></g></g>
+<path d="M290 306 L290 400 M283 390 L290 400 L297 390" fill="none" stroke="#5b574c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175" y="416" font-size="17" fill="#2b2a26" text-anchor="middle">“part of the vessels”</text>
+<rect x="13" y="590" width="324" height="20" fill="#d8cba9" />
+<g transform="translate(175 584) scale(1)"><g stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#cf9a62"><path d="M-96 14 L-86 -30 H86 L96 14 Z"/><path d="M-70 -30 L-62 -70 H62 L70 -30 Z"/><path d="M-48 -70 L-42 -106 H42 L48 -70 Z"/><path d="M-26 -106 V-146 H26 V-106 Z" fill="#4f86a3"/><path d="M-10 -106 V-130 H10 V-106 Z" fill="#2b2a26"/><path d="M-12 14 L-8 -106 H8 L12 14 Z" fill="#e6bd8c"/><path d="M-11 0 H11 M-10 -16 H10 M-10 -34 H10 M-9 -52 H9 M-9 -70 H9 M-8 -88 H8" fill="none" stroke-width="2"/></g></g>
+<text x="175" y="638" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">The house of his god</text>
+<text x="175" y="664" font-size="18" fill="#2b2a26" text-anchor="middle">Babylon (Daniel 1:2)</text>
+</svg>
