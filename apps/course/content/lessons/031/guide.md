@@ -28,7 +28,7 @@ From earlier lessons. Say the answers aloud.
 5. What God gave them — Dan 1:17-20
 6. Three tests with food — Gen 3:6; Matt 4:3-4
 
-How to read the notes: first comes the Bible verse, then one line on what we learn from it. *Prophets and Kings* is a book by Ellen White, the early Adventist writer you met in lesson 1. "PK 483.1" means page 483 of that book, paragraph 1.
+How to read the notes: first comes the Bible verse, then one line on what we learn from it. A chain is a line of verses on one point: read them in the order of the arrows. *Prophets and Kings* is a book by Ellen White, the early Adventist writer you met in lesson 1. "PK 483.1" means page 483 of that book, paragraph 1.
 
 ---
 
@@ -73,6 +73,7 @@ Ellen White, PK 483.1: "The approval of God was dearer to him than the favor of 
 
 - _Gen 3:6._ "And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat." — Adam and Eve were tested with food, and they gave way. *(Patriarchs and Prophets, 56)*
 - _Matt 4:3-4._ "And when the tempter came to him, he said, If thou be the Son of God, command that these stones be made bread. But he answered and said, It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God." — Jesus was tested when He was hungry, and He stood firm. *(The Desire of Ages, 121)*
+- Chain: Gen 3:6 (Adam gave way) → Dan 1:8 (Daniel would not eat) → Matt 4:3-4 (Jesus would not turn stones into bread)
 
 *Words.* **Tempter:** Satan, who tries to make people do wrong. **Proceedeth out of:** comes from.
 

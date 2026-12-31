@@ -26,6 +26,7 @@ Every quotation used in this lesson's files, in the form `manna check` reads.
 - _Dan 1:17._ "As for these four children, God gave them knowledge and skill in all learning and wisdom: and Daniel had understanding in all visions and dreams." — quoted
 - _Dan 1:20._ "And in all matters of wisdom and understanding, that the king enquired of them, he found them ten times better than all the magicians and astrologers that were in all his realm." — quoted
 - _Matt 4:3-4._ "And when the tempter came to him, he said, If thou be the Son of God, command that these stones be made bread. But he answered and said, It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God." — quoted
+- _1 Cor 10:31._ "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God." — quoted
 
 ## Ellen White
 

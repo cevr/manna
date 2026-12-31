@@ -253,7 +253,7 @@ describe('the margin’s marks', () => {
         .filter((each) => each.page === page)
         .map(({ runs }) => runs.filter((run) => 'letter' in run).length)
         .filter((marks) => marks > 0);
-    expect(count('lesson 31')).toEqual([1, 5, 6, 2]);
+    expect(count('lesson 31')).toEqual([1, 5, 6, 2, 2]);
     expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 1]);
     expect(count('sdp 5').reduce((sum, marks) => sum + marks, 0)).toBe(8);
   });
@@ -292,6 +292,59 @@ describe('the margin’s marks', () => {
       );
     },
   );
+});
+
+describe('a written chapter, read down its headings and bold lines', () => {
+  const sections = lessons
+    .filter(({ text }) => text.length > 0)
+    .flatMap(({ n, text }) =>
+      sectionsOf(text.filter(({ _tag }) => _tag !== 'SayBack' && _tag !== 'LookBack'))
+        .filter(([first]) => first?._tag === 'Heading' && first.id !== 'look-back')
+        .map(([, ...blocks]) => ({ n, blocks })),
+    );
+  /** The lessons with a section that breaks a rule of the pattern. Lesson 33 was written before the rules. */
+  const breaking = (isKept: (blocks: ReadonlyArray<Block>) => boolean, from = sections) => [
+    ...new Set(from.filter(({ blocks }) => !isKept(blocks)).map(({ n }) => n)),
+  ];
+  const BEFORE_THE_RULES = [33];
+
+  test('has the verses of each section, small, under its heading', () => {
+    const hasVerses = ([verses]: ReadonlyArray<Block>) =>
+      verses?._tag === 'Words' &&
+      verses.runs
+        .filter(({ text }) => text.trim() !== '')
+        .every(
+          ({ footnote, link }) => footnote === true && [link ?? []].flat()[0]?.kind === 'verse',
+        );
+    expect(breaking(hasVerses)).toEqual(BEFORE_THE_RULES);
+  });
+
+  test('opens each section with one bold sentence, and has no other bold words in it', () => {
+    const hasLead = ([, lead, ...rest]: ReadonlyArray<Block>) => {
+      const [bold, ...after] = runsOf([lead ?? []].flat());
+      return (
+        bold?.stress === 'strong' &&
+        /^[^.?!]+[.?!]$/.test(bold.text) &&
+        [...after, ...runsOf(rest)].every(({ stress }) => stress !== 'strong')
+      );
+    };
+    expect(breaking(hasLead)).toEqual(BEFORE_THE_RULES);
+  });
+
+  test('ends its last section with an appeal and the verse of it, quoted', () => {
+    const last = sections.filter(({ n }, at) => sections[at + 1]?.n !== n);
+    const hasAppeal = (blocks: ReadonlyArray<Block>) => {
+      const [appeal, verse] = blocks.slice(-2);
+      const [under] = blocks;
+      return (
+        appeal?._tag === 'Words' &&
+        verse?._tag === 'Quote' &&
+        under?._tag === 'Words' &&
+        wordsOf(under.runs).includes(verse.ref)
+      );
+    };
+    expect(breaking(hasAppeal, last)).toEqual(BEFORE_THE_RULES);
+  });
 });
 
 describe('a word the margin explains', () => {

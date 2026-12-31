@@ -11,7 +11,9 @@ form: chapter
 
 ## Taken to Babylon
 
-[[note:nebuchadnezzar|Nebuchadnezzar]], the king of [[note:babylon|Babylon]], brought his army to Jerusalem and took the city. He carried away some of the holy vessels from the house of God ([[verse:daniel-1-1-2|Daniel 1:1, 2]]). Then he sent for some of the young men of Judah.
+^[[verse:daniel-1-1-4|Daniel 1:1-4]]
+
+**The king of Babylon took Jerusalem, and he sent Daniel far away from home.** The king was [[note:nebuchadnezzar|Nebuchadnezzar]], and he brought his army from [[note:babylon|Babylon]]. He carried away some of the holy vessels from the house of God ([[verse:daniel-1-1-2|Daniel 1:1, 2]]). Then he sent for some of the young men of Judah.
 
 ^ Vessels: cups, bowls and dishes
 
@@ -21,7 +23,9 @@ He wanted the best of them, from the royal family and the princes. They were to 
 
 ## New names
 
-The king had a plan for these young men. For three years they were to learn the language and the wisdom of Babylon. Then they would serve in his palace.
+^[[verse:daniel-1-5-7|Daniel 1:5-7]]
+
+**In Babylon the four friends were given new names and a new school.** For three years they were to learn the language and the wisdom of Babylon. Then they would serve in his palace.
 
 The officer over them gave them new names. Uriah Smith, an early Adventist writer, says that their old names spoke of the true God. *Daniel* means "God is my judge" (*Daniel and the Revelation*, page 28). Their new names spoke of the gods of Babylon.
 
@@ -31,7 +35,9 @@ The king did not order them to give up their faith. He hoped that they would com
 
 ## The king's table
 
-The king sent them the same food and wine that he had himself. He meant it kindly. But some of it had first been offered to idols, and to eat it was to honour those idols.
+^[[verse:daniel-1-8|Daniel 1:8]]
+
+**Daniel made up his mind not to eat the king's food or drink his wine.** The king sent them the same food and wine that he had himself. He meant it kindly. But some of it had first been offered to idols, and to eat it was to honour those idols.
 
 ^ Idols: statues that people worship as gods
 
@@ -51,7 +57,9 @@ To refuse the king's food could have cost Daniel his place, and even his life. H
 
 ## Ten days
 
-Daniel asked politely. The officer was fond of him, but he was afraid. If the four grew thin and pale, the king might have his head ([[verse:daniel-1-9-10|Daniel 1:9, 10]]). So Daniel went to Melzar, the man who looked after them, and asked for a test.
+^[[verse:daniel-1-9-16|Daniel 1:9-16]]
+
+**Daniel asked for ten days of plain food, and at the end the four friends looked the healthiest of all.** He asked politely. The officer was fond of him, but he was afraid. If the four grew thin and pale, the king might have his head ([[verse:daniel-1-9-10|Daniel 1:9, 10]]). So Daniel went to Melzar, the man who looked after them, and asked for a test.
 
 > "Prove thy servants, I beseech thee, ten days; and let them give us pulse to eat, and water to drink."
 > (Daniel 1:12)
@@ -75,6 +83,10 @@ Ten days is a short time for plain food to do so much. Uriah Smith believed that
 
 ## What God gave them
 
+^[[verse:daniel-1-17-20|Daniel 1:17-20]]
+
+**God gave the four friends wisdom, and He gave Daniel one gift more.**
+
 > "As for these four children, God gave them knowledge and skill in all learning and wisdom: and Daniel had understanding in all visions and dreams."
 > (Daniel 1:17)
 
@@ -85,11 +97,13 @@ The four friends studied hard for three years, and they prayed for wisdom. Then 
 
 ![What Daniel chose, and what came of it](image-labelled.svg)
 
-God gave Daniel one gift more than his friends: he could understand visions and dreams. In the next lesson he will need it.
+Only Daniel could understand visions and dreams. In the next lesson he will need that gift.
 
 ## Three tests with food
 
-Daniel was not the first to be tested with food. Adam was tested in the garden of Eden. Long after Daniel, Jesus was tested in the desert, when He had eaten nothing for forty days.
+^[[verse:genesis-3-6|Genesis 3:6]] ^[[verse:daniel-1-8|Daniel 1:8]] ^[[verse:matthew-4-3-4|Matthew 4:3, 4]]
+
+**Adam gave way when he was tested with food, but Daniel and Jesus stood firm.** Adam was tested in the garden of Eden. Long after Daniel, Jesus was tested in the desert, when He had eaten nothing for forty days.
 
 ![Three people, each tested with food](image-three-tests.svg)
 
@@ -99,15 +113,23 @@ Daniel was not the first to be tested with food. Adam was tested in the garden o
 | Daniel | To eat the king's food | He would not ([[verse:daniel-1-8|Daniel 1:8]]) |
 | Jesus | To turn stones into bread because Satan said so | He would not ([[verse:matthew-4-3-4|Matthew 4:3, 4]]) |
 
-Stephen Haskell, an early Adventist teacher, wrote that Jesus "began where Adam fell" (*The Story of Daniel the Prophet*, page 24). Adam gave way, and sin came into the world. Jesus stood firm, and He won the victory for everyone who is tempted.
+Stephen Haskell, an early Adventist teacher, wrote that Jesus "began where Adam fell" (*The Story of Daniel the Prophet*, page 24). Through Adam sin came into the world. Jesus won the victory for everyone who is tempted.
 
 ## What it means for us
 
-Daniel was far from home, and other young men were eating what the king sent. Even so, he chose to please God in something as small as a meal. Later God trusted him with much greater things.
+^[[verse:1-corinthians-10-31|1 Corinthians 10:31]]
+
+**We can choose to please God in small things, as Daniel did with a meal.** He was far from home, and other young men were eating what the king sent. Later God trusted him with much greater things.
 
 Ellen White, the early Adventist writer we met in lesson 1, wrote: "only by him who determines to do right because it is right will the victory be gained" (*Prophets and Kings*, page 489).
 
-God will help us to choose what is right, as He helped Daniel.
+God will help us to choose what is right, as He helped Daniel. Choose today to honour Him, even in what you eat and drink.
+
+> "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God."
+> (1 Corinthians 10:31)
+
+^ Whatsoever: anything that
+^ Glory: honour and praise
 
 **Say it back:** Daniel chose to honour God in what he ate and drank. God gave the four friends wisdom, and He gave Daniel understanding of visions and dreams.
 

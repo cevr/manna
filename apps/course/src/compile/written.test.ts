@@ -17,7 +17,7 @@ const WRITTEN = [
     outline: 'Daniel Purposed in His Heart',
     source: 'Haskell, SDP 24.1',
     slides: 'Slides 31. Four Captives Who Said No',
-    pictures: 9,
+    pictures: 14,
   },
   {
     n: 33,
