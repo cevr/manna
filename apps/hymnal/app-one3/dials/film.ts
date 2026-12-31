@@ -94,3 +94,41 @@ export const seenOf = (reads: ReadonlyArray<Read>) =>
 /** How many frames hold the panel mid-fade, its share past 0.05 and short of 0.95. */
 export const midFade = (reads: ReadonlyArray<Read>) =>
   reads.filter((r) => present(r) && r.share > 0.05 && r.share < 0.95).length;
+
+/** The pixels a name is drawn on, as `[x, y]`. */
+export type Ink = ReadonlyArray<readonly [number, number]>;
+
+/**
+ * How solid the name drawn on `ink` is: how far its pixels together stand
+ * from their colours in `shut` toward their own in `shown` (least squares), 0
+ * to 1. Two names on one fading panel read alike in every frame whatever page
+ * lies under each. Not a number where the two frames draw the ink alike.
+ */
+export const solidOf = (frame: Frame, shut: Frame, shown: Frame, ink: Ink): number => {
+  let along = 0;
+  let length = 0;
+  for (const [x, y] of ink) {
+    const a = shut.at(x, y);
+    const b = shown.at(x, y);
+    const v = frame.at(x, y);
+    for (const i of [0, 1, 2] as const) {
+      along += (v[i] - a[i]) * (b[i] - a[i]);
+      length += (b[i] - a[i]) ** 2;
+    }
+  }
+  return along / length;
+};
+
+/** The most two names may differ in how solid they are, in any frame, and still come at once: films of rows with no stagger differ by 0.013 at most, films of rows 17 ms apart by 0.052 at least. */
+export const AT_ONCE = 0.03;
+
+/** The most two names differ in how solid they are in any frame of an open, from its shut frame to its shown one. Infinite when either name is never drawn, so a name that never comes is not at once with the other. */
+export const mostApart = (frames: ReadonlyArray<Frame>, one: Ink, other: Ink): number => {
+  const [shut, shown] = [frames[0], frames.at(-1)];
+  if (!shut || !shown) return Infinity;
+  const most = Math.max(
+    ...frames.map((f) => Math.abs(solidOf(f, shut, shown, one) - solidOf(f, shut, shown, other))),
+  );
+  if (Number.isNaN(most)) return Infinity;
+  return most;
+};
