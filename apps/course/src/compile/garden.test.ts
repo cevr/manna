@@ -14,6 +14,7 @@ import { targetsOf, wordsOf } from './links.ts';
 import { retold } from './once.ts';
 import { CONTENT } from './read-content.ts';
 import { linesOf } from './source.ts';
+import { WRITTEN } from './written-fixtures.ts';
 import { placeOf } from './years.ts';
 
 /** What a teacher's key says where its lesson leaves the years out. */
@@ -114,9 +115,13 @@ describe('the links between records', () => {
       const linked = new Set([...from.lessons, ...from.written, ...from.notes, ...from.chapters]);
       expect(names.toSorted()).toEqual([...linked].toSorted());
     }
+    const written = WRITTEN.filter((lesson) => lesson.notes.includes('babylon')).map(({ n }) => n);
+    const planned = [28, 29, 32, 35, 38, 44, 140, 146, 150].filter(
+      (each) => !WRITTEN.some(({ n }) => n === each),
+    );
     const babylon = notes.find((note) => note.id === 'babylon');
     expect(namesOf(babylon?.linkedFrom ?? [])).toEqual([
-      ...[28, 29, 31, 32, 33, 35, 38, 44, 140, 146, 150].map((n) => `lesson:${String(n)}`),
+      ...[...planned, ...written].toSorted((a, b) => a - b).map((n) => `lesson:${String(n)}`),
       'chapter:pk-37',
       'chapter:pk-39',
       'chapter:sdp-5',
@@ -212,8 +217,9 @@ describe('the margin’s marks', () => {
         .filter((each) => each.page === page)
         .map(({ runs }) => runs.filter((run) => 'letter' in run).length)
         .filter((marks) => marks > 0);
-    expect(count('lesson 31')).toEqual([1, 5, 6, 2, 2]);
-    expect(count('lesson 33')).toEqual([3, 3, 4, 2, 3, 3, 3]);
+    expect(WRITTEN.map(({ n }) => ({ n, marks: count(`lesson ${String(n)}`) }))).toEqual(
+      WRITTEN.map(({ n, marks }) => ({ n, marks })),
+    );
     expect(count('sdp 5').reduce((sum, marks) => sum + marks, 0)).toBe(8);
   });
 
@@ -339,7 +345,9 @@ describe('a drawing of a written lesson', () => {
 
   test('wider than a phone has a tall form no wider than one', () => {
     const wide = drawings.filter(({ address }) => acrossOf(address) > NARROW);
-    expect([...new Set(wide.map(({ n }) => n))]).toEqual([31, 33]);
+    expect(
+      WRITTEN.map(({ n }) => ({ n, wide: wide.filter((each) => each.n === n).length })),
+    ).toEqual(WRITTEN.map(({ n, wide: due }) => ({ n, wide: due })));
     const without = wide.filter(({ address, narrow }) => acrossOf(narrow ?? address) > NARROW);
     expect(without).toEqual([]);
   });
@@ -412,10 +420,7 @@ describe('Go deeper', () => {
 
   test('lists each source of a written lesson once, whatever its plan calls it', () => {
     const lists = written.map(({ deeper }) => deeper.map(({ to, where }) => to?.id ?? where));
-    expect(lists).toEqual([
-      ['sdp-1', 'dar-1', 'pk-39'],
-      ['sdp-2', 'dar-2', 'pk-40'],
-    ]);
+    expect(lists).toEqual(WRITTEN.map(({ deeper }) => deeper.map(({ chapter }) => chapter)));
     expect(lists.filter((list) => new Set(list).size !== list.length)).toEqual([]);
   });
 
@@ -423,14 +428,9 @@ describe('Go deeper', () => {
     const ways = written.flatMap(({ deeper }) =>
       deeper.map(({ to, excerpt }) => ({ to: to?.kind, at: excerpt?.at })),
     );
-    expect(ways).toEqual([
-      { to: 'chapter', at: 'sdp-24-1' },
-      { to: 'chapter', at: 'dar-30-2' },
-      { to: 'chapter', at: 'pk-483-1' },
-      { to: 'chapter', at: 'sdp-35-3' },
-      { to: 'chapter', at: 'dar-56-3' },
-      { to: 'chapter', at: 'pk-501-1' },
-    ]);
+    expect(ways).toEqual(
+      WRITTEN.flatMap(({ deeper }) => deeper.map(({ at }) => ({ to: 'chapter', at }))),
+    );
   });
 });
 

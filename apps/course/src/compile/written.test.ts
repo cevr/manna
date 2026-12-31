@@ -7,38 +7,35 @@ import { readCourse } from './course.ts';
 import { content, lineOf, refusalOf, textOf } from './fixtures.ts';
 import { withoutMarks } from './links.ts';
 import { compileSite } from './site.ts';
+import { WRITTEN } from './written-fixtures.ts';
 import { readWritten } from './written.ts';
 
 const site = Effect.runSync(compileSite(content));
 const decode = Schema.decodeSync(Schema.fromJsonString(SiteFile));
 
-/** Each written lesson, with words only its own forms hold and the number of pictures it shows. */
-const WRITTEN = [
-  {
-    n: 31,
-    chapter: 'Daniel was about eighteen years old.',
-    key: 'To be given plain food and water for ten days.',
-    outline: 'Daniel Purposed in His Heart',
-    source: 'Haskell, SDP 24.1',
-    slides: 'Slides 31. Four Captives Who Said No',
-    pictures: 16,
-  },
-  {
-    n: 33,
-    chapter: 'The king of Babylon had lost a dream.',
-    key: 'By the head of gold.',
-    outline: 'The Four Kingdoms in Order',
-    source: 'Haskell, SDP 34.1',
-    slides: 'Slides 33. Gold, Silver, Brass, Iron',
-    pictures: 14,
-  },
-] as const;
-
 const folderOf = (n: number) => `lessons/${String(n).padStart(3, '0')}`;
 const FORMS = ['chapter.md', 'guide.md', 'key.md', 'outline-study.md', 'deck.md', 'sources.md'];
 
-test('the written lessons are these, and no other', () => {
-  expect(site.home.written).toEqual(WRITTEN.map(({ n }) => n));
+/**
+ * A written lesson stands in three places by its number: its folder, its record in the garden and its
+ * painting. One lost by accident is still named by the others.
+ */
+describe('the written lessons', () => {
+  const numbersOf = (place: RegExp) =>
+    [...content.keys()]
+      .flatMap((file) => Number(place.exec(file)?.[1] ?? 0) || [])
+      .toSorted((a, b) => a - b);
+  const written = WRITTEN.map(({ n }) => n);
+
+  test('are the same in their folders, their records and their paintings', () => {
+    expect(site.home.written).toEqual(written);
+    expect(numbersOf(/^garden\/lessons\/(\d{3})\.json$/)).toEqual(written);
+    expect(numbersOf(/^garden\/pictures\/(\d{3})-painting\.jpg$/)).toEqual(written);
+  });
+
+  test('have the first two among them, which every later one follows', () => {
+    expect(written).toEqual(expect.arrayContaining([31, 33]));
+  });
 });
 
 describe.each(WRITTEN)('written lesson $n', (own) => {
@@ -92,8 +89,8 @@ describe.each(WRITTEN)('written lesson $n', (own) => {
 
 /** The compiler's refusals are of no one lesson, so one lesson, alone, proves them for all. */
 describe('a written lesson', () => {
-  const [own] = WRITTEN;
-  const at = folderOf(own.n);
+  const first = 31;
+  const at = folderOf(first);
   const course = Effect.runSync(readCourse(withoutMarks(textOf('course.md')), () => false));
   const alone = [...content]
     .filter(([file]) => file.startsWith(`${at}/`))
@@ -141,7 +138,7 @@ describe('a written lesson', () => {
       'content/lessons/192:1: the course has no lesson of this number',
     );
     expect(moved('lessons/034')).toBe(
-      `content/lessons/034/chapter.md:1: this is headed lesson ${String(own.n)}, chapter, not lesson 34, chapter`,
+      `content/lessons/034/chapter.md:1: this is headed lesson ${String(first)}, chapter, not lesson 34, chapter`,
     );
   });
 

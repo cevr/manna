@@ -1,0 +1,22 @@
+chapter = "The king of Babylon had lost a dream."
+key = "By the head of gold."
+outline = "The Four Kingdoms in Order"
+source = "Haskell, SDP 34.1"
+slides = "Slides 33. Gold, Silver, Brass, Iron"
+pictures = 14
+wide = 9
+marks = [3, 3, 4, 2, 3, 3, 3]
+lookBack = 3
+notes = ["babylon", "belshazzar", "daniel", "greece", "medo-persia", "nebuchadnezzar", "rome"]
+
+[[deeper]]
+chapter = "sdp-2"
+at = "sdp-35-3"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-56-3"
+
+[[deeper]]
+chapter = "pk-40"
+at = "pk-501-1"

@@ -5,6 +5,7 @@ import { content, studyFaults, textOf } from './fixtures.ts';
 import { refusalOf } from './garden-change.ts';
 import { chapters, lessons } from './garden-fixtures.ts';
 import { targetsOf } from './links.ts';
+import { WRITTEN } from './written-fixtures.ts';
 
 const FIRST = recordFile.chapter('cis', 1);
 
@@ -70,7 +71,7 @@ describe('Look back', () => {
       if (!/^lessons\/.+\/chapter\.md$/.test(name)) return [];
       return text.split('## Look back')[1]?.match(/^\d+\. /gm) ?? [];
     });
-    expect(asked.length).toBe(6);
+    expect(asked.length).toBe(WRITTEN.reduce((sum, { lookBack }) => sum + lookBack, 0));
     expect(items.length).toBe(asked.length);
     const dead = items.filter(({ n, answer }) => {
       const verses = lessons.find((each) => each.n === n)?.opens.verses ?? {};
