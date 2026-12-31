@@ -20,7 +20,7 @@ Hold a new ask against this page: which outcome does it move, and which guard co
 
 "Make what we hold searchable first, then fill gaps" (the owner, 30 December 2026).
 
-1. **Every kept book findable by verse and by meaning.** By verse: 202 kept books (17,131 paragraphs) have no verse citation, linked or printed, so `manna find` and `manna ties` never show them; the largest are _Testimonies_ vol. 5 (2,201) and _Testimony_ No. 33 (793) [C7]. By meaning: 961,253 of the corpus's 3,018,806 paragraphs (32%) have a vector [C10].
+1. **Every kept book findable by verse and by meaning.** By verse: 199 kept books (16,917 paragraphs) have no verse citation, linked or printed, so `manna find` and `manna ties` never show them; the largest are _Testimonies_ vol. 5 (2,201) and _Testimony_ No. 33 (793) [C7]. By meaning: 961,253 of the corpus's 3,018,806 paragraphs (32%) have a vector [C10].
 2. **Then the missing sources.** The _Review_ volumes hold nothing dated for 1867-78, and little but articles from 1879 on; the British _Present Truth_ has nothing for 1889 [C3]. 52 of the 70 doubtful books wait only on proof of a first publication in the author's lifetime [C2]. 18 books failed to download, none a pioneer work [C8].
 
 ### Outcome 3: before something goes out
