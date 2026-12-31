@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 554" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Six steps in the story of Rome, with empty lines to fill in</title>
+<rect x="0" y="0" width="480" height="554" fill="#f7f2e7" />
+<rect x="18" y="18" width="444" height="76" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34" y="46" font-size="19" fill="#2b2a26" font-weight="700">1. Daniel 2:40</text>
+<text x="34" y="76" font-size="18" fill="#2b2a26">Rome was as strong as</text>
+<path d="M226 78 H446" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M240 94 v12" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="18" y="106" width="444" height="76" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34" y="134" font-size="19" fill="#2b2a26" font-weight="700">2. The year of the league</text>
+<path d="M34 166 H190" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<text x="200" y="166" font-size="18" fill="#2b2a26">B.C.</text>
+<path d="M240 182 v12" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="18" y="194" width="444" height="76" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34" y="222" font-size="19" fill="#2b2a26" font-weight="700">3. Pompey takes Jerusalem</text>
+<path d="M34 254 H190" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<text x="200" y="254" font-size="18" fill="#2b2a26">B.C.</text>
+<path d="M240 270 v12" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="18" y="282" width="444" height="76" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34" y="310" font-size="19" fill="#2b2a26" font-weight="700">4. The battle of Actium</text>
+<path d="M34 342 H190" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<text x="200" y="342" font-size="18" fill="#2b2a26">B.C.</text>
+<path d="M240 358 v12" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="18" y="370" width="444" height="76" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34" y="398" font-size="19" fill="#2b2a26" font-weight="700">5. Luke 2:1</text>
+<text x="34" y="428" font-size="18" fill="#2b2a26">Who ruled when Jesus was born?</text>
+<path d="M310 430 H446" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M240 446 v12" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="18" y="458" width="444" height="76" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34" y="486" font-size="19" fill="#2b2a26" font-weight="700">6. John 19:15</text>
+<text x="34" y="516" font-size="18" fill="#2b2a26">“We have no king but</text>
+<path d="M206 518 H380" fill="none" stroke="#2b2a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<text x="386" y="516" font-size="18" fill="#2b2a26">.”</text>
+</svg>

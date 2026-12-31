@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 322" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Three pictures: a king, then men the people chose, then one man, Augustus</title>
+<rect x="0" y="0" width="640" height="322" fill="#f7f2e7" />
+<text x="320" y="42" font-size="26" fill="#2b2a26" text-anchor="middle" font-weight="700">Who ruled in Rome</text>
+<rect x="20" y="64" width="184" height="238" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="112" y="98" font-size="22" fill="#5b574c" text-anchor="middle">First</text>
+<g transform="translate(112 172) scale(1.05)"><path d="M-17 44 V8 Q-17 -8 0 -8 Q17 -8 17 8 V44 Z" fill="#7a4b8c" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-20" r="11" fill="#e3bd93" stroke="#2b2a26" stroke-width="2.5"/>
+</g><g transform="translate(112 131.05) scale(0.378)"><path d="M-42 28 V-22 L-20 4 L0 -36 L20 4 L42 -22 V28 Z" fill="#d8a93a" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-42" y="28" width="84" height="12" fill="#c08f22" stroke="#2b2a26" stroke-width="3"/>
+</g><text x="112" y="254" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">Kings</text>
+<path d="M206 182 L216.0 182.0" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path transform="translate(226 182) rotate(0) scale(1)" d="M0 0 L-15 -8 L-15 8 Z" fill="#2b2a26"/>
+<rect x="228" y="64" width="184" height="238" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="320" y="98" font-size="22" fill="#5b574c" text-anchor="middle">Then</text>
+<g transform="translate(280.1 172) scale(1.05)"><path d="M-17 44 V8 Q-17 -8 0 -8 Q17 -8 17 8 V44 Z" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-20" r="11" fill="#e3bd93" stroke="#2b2a26" stroke-width="2.5"/>
+</g><g transform="translate(320 172) scale(1.05)"><path d="M-17 44 V8 Q-17 -8 0 -8 Q17 -8 17 8 V44 Z" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-20" r="11" fill="#e3bd93" stroke="#2b2a26" stroke-width="2.5"/>
+</g><g transform="translate(359.9 172) scale(1.05)"><path d="M-17 44 V8 Q-17 -8 0 -8 Q17 -8 17 8 V44 Z" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-20" r="11" fill="#e3bd93" stroke="#2b2a26" stroke-width="2.5"/>
+</g><text x="320" y="254" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">Men the</text>
+<text x="320" y="283" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">people chose</text>
+<path d="M414 182 L424.0 182.0" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path transform="translate(434 182) rotate(0) scale(1)" d="M0 0 L-15 -8 L-15 8 Z" fill="#2b2a26"/>
+<rect x="436" y="64" width="184" height="238" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="528" y="98" font-size="22" fill="#5b574c" text-anchor="middle">After Actium</text>
+<g transform="translate(528 172) scale(1.05)"><path d="M-17 44 V8 Q-17 -8 0 -8 Q17 -8 17 8 V44 Z" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-20" r="11" fill="#e3bd93" stroke="#2b2a26" stroke-width="2.5"/>
+</g><g transform="translate(528 151) scale(0.651)"><path d="M-6 34 A36 36 0 1 1 6 34" fill="none" stroke="#5d7a45" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="-13.5" cy="33.4" rx="11" ry="5" transform="rotate(172 -13.5 33.4)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="-26.0" cy="24.9" rx="11" ry="5" transform="rotate(196 -26.0 24.9)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="-34.0" cy="12.0" rx="11" ry="5" transform="rotate(221 -34.0 12.0)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="-35.9" cy="-3.1" rx="11" ry="5" transform="rotate(245 -35.9 -3.1)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="-31.4" cy="-17.6" rx="11" ry="5" transform="rotate(269 -31.4 -17.6)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="-21.4" cy="-28.9" rx="11" ry="5" transform="rotate(294 -21.4 -28.9)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="-7.6" cy="-35.2" rx="11" ry="5" transform="rotate(318 -7.6 -35.2)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="7.5" cy="-35.2" rx="11" ry="5" transform="rotate(342 7.5 -35.2)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="21.4" cy="-29.0" rx="11" ry="5" transform="rotate(366 21.4 -29.0)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="31.4" cy="-17.6" rx="11" ry="5" transform="rotate(391 31.4 -17.6)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="35.9" cy="-3.1" rx="11" ry="5" transform="rotate(415 35.9 -3.1)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="34.0" cy="11.9" rx="11" ry="5" transform="rotate(439 34.0 11.9)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="26.1" cy="24.8" rx="11" ry="5" transform="rotate(464 26.1 24.8)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/><ellipse cx="13.5" cy="33.4" rx="11" ry="5" transform="rotate(488 13.5 33.4)" fill="#7f9c62" stroke="#2b2a26" stroke-width="1.2"/></g><text x="528" y="254" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">One man,</text>
+<text x="528" y="283" font-size="24" fill="#2b2a26" text-anchor="middle" font-weight="700">Augustus</text>
+</svg>

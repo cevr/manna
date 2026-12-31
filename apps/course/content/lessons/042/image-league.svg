@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Rome and the Jews promise to help each other in war</title>
+<rect x="0" y="0" width="640" height="392" fill="#f7f2e7" />
+<text x="320" y="42" font-size="26" fill="#2b2a26" text-anchor="middle" font-weight="700">The league of 161 B.C.</text>
+<g transform="translate(105 120) scale(1.15)"><path d="M-60 0 L0 -34 L60 0 Z" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-56" y="0" width="112" height="10" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="-46" y="10" width="10" height="56" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2"/>
+<rect x="-24" y="10" width="10" height="56" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2"/>
+<rect x="-2" y="10" width="10" height="56" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2"/>
+<rect x="20" y="10" width="10" height="56" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2"/>
+<rect x="36" y="10" width="10" height="56" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2"/>
+<rect x="-62" y="66" width="124" height="12" fill="#d5d9dc" stroke="#2b2a26" stroke-width="2.5"/>
+</g><text x="105" y="246" font-size="26" fill="#2b2a26" text-anchor="middle" font-weight="700">Rome</text>
+<g transform="translate(535 130) scale(1.15)"><rect x="-34" y="-40" width="68" height="118" fill="#efe0b8" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="-38" y="-48" width="76" height="10" fill="#d8a93a" stroke="#2b2a26" stroke-width="2"/>
+<rect x="-12" y="16" width="24" height="62" fill="#8a6238" stroke="#2b2a26" stroke-width="2"/>
+</g><text x="535" y="246" font-size="26" fill="#2b2a26" text-anchor="middle" font-weight="700">The Jews</text>
+<path d="M464 104 L200.0 104.0" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path transform="translate(190 104) rotate(180) scale(1)" d="M0 0 L-15 -8 L-15 8 Z" fill="#2b2a26"/>
+<text x="328" y="90" font-size="22" fill="#2b2a26" text-anchor="middle">They ask for help</text>
+<path d="M190 196 L454.0 196.0" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path transform="translate(464 196) rotate(0) scale(1)" d="M0 0 L-15 -8 L-15 8 Z" fill="#2b2a26"/>
+<text x="328" y="182" font-size="22" fill="#2b2a26" text-anchor="middle">Rome agrees</text>
+<rect x="28" y="276" width="584" height="98" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="320" y="314" font-size="22" fill="#2b2a26" text-anchor="middle">If anyone attacked the Jews, Rome would help.</text>
+<text x="320" y="349" font-size="22" fill="#2b2a26" text-anchor="middle">If anyone attacked Rome, the Jews would help.</text>
+</svg>

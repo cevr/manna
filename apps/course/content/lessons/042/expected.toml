@@ -1,0 +1,26 @@
+chapter = "The senate gave Octavius a new name, Augustus."
+key = "We give no year for the birth of Jesus."
+outline = "Strong as Iron"
+source = "Haskell, SDP 210.2"
+slides = "Slides 42. Rome, Strong as Iron"
+pictures = 19
+wide = 11
+marks = [3, 2, 1, 2, 3, 1, 2]
+lookBack = 3
+notes = ["rome"]
+
+[[deeper]]
+chapter = "sdp-15"
+at = "sdp-214-3"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-56-4"
+
+[[deeper]]
+chapter = "dar-11"
+at = "dar-245-1"
+
+[[deeper]]
+chapter = "da-4"
+at = "da-44-2"
