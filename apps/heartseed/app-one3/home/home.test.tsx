@@ -125,7 +125,7 @@ test('until the day’s plan is made home shows nothing, though all else it draw
       greeting: AsyncResult.value(app.registry.get(greetingNow)),
     });
     await app.answered();
-    await app.until(() => Object.values(views()).every(Option.isSome));
+    await app.until(() => Object.values(views()).every((view) => Option.isSome<unknown>(view)));
     expect(Option.isNone(shownOf(views()))).toBe(true);
     await app.until(
       () => Option.isSome(app.session().plan),
