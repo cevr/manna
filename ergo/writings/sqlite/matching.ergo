@@ -1,0 +1,41 @@
+import manna/store
+import manna/writings
+import sql
+
+// Within is what read makes of the store at path, which is there. The store is
+// closed after, so that a program that then writes to it, and for long, keeps no
+// old state of it open.
+func Within[T, R](path string, read func(library Library) T fails writings.Unavailable needs R) T fails writings.Unavailable needs go.Foreign | R {
+	let given = store.Shared(path, wait, func(file) told[T] needs R {
+		let value = read(Library{file: file}) catch {
+		case writings.Unavailable as e:
+			return told[T]{Value: None, Why: e.Reason}
+		}
+		told[T]{Value: Some[T]{Value: value}, Why: ""}
+	}) catch {
+	case store.Unavailable as e:
+		return writings.Unavailable{Reason: e.Reason}
+	}
+	match given.Value {
+	case Some as value:
+		value.Value
+	case None:
+		return writings.Unavailable{Reason: given.Why}
+	}
+}
+
+// told is what a read gave, or why it gave nothing.
+type told[T] { Value Option[T], Why string }
+
+// Matching is the best paragraphs of those that hold terms, as SQLite's index
+// of words reads them, the best first. A book in modern English says what its
+// original says, and is passed over.
+func Matching(l Library, terms string, limit int) []writings.Passage fails writings.Unavailable {
+	let rows = try l.query(
+		"SELECT "+paragraphColumns+", "+publicationColumns+" FROM paragraphs AS p JOIN paragraphs_fts AS fts ON p.rowid = fts.rowid JOIN books AS b ON p.book_id = b.book_id WHERE paragraphs_fts MATCH ? AND (b.book_subtype IS NULL OR b.book_subtype <> 'ModernEnglish') ORDER BY bm25(paragraphs_fts) LIMIT ?",
+		[]sql.Value{sql.Text{S: terms}, sql.Int{N: int64(limit)}},
+	)
+	let mut out = []writings.Passage{}
+	for each in try passages(rows) { out = out.Append(try writings.Match(each)) }
+	out
+}

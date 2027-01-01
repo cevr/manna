@@ -1,0 +1,32 @@
+{
+  "mutants": [
+    {
+      "name": "the-fewest-hits-come-first",
+      "file": "study.ergo",
+      "from": "int { b.Hits - a.Hits }",
+      "to": "int { a.Hits - b.Hits }",
+      "killers": ["TheMostHitsComeFirst"]
+    },
+    {
+      "name": "a-book-is-counted-once",
+      "file": "study.ergo",
+      "from": "out[i.Value].Hits += 1",
+      "to": "out[i.Value].Hits += 0",
+      "killers": ["BooksAreCountedByTheirExactCode"]
+    },
+    {
+      "name": "some-authors-get-no-more-paragraphs",
+      "file": "study.ergo",
+      "from": "if plan.scoped() { 4 }",
+      "to": "if plan.scoped() { 1 }",
+      "killers": ["SomeAuthorsNeedMoreParagraphs"]
+    },
+    {
+      "name": "a-failure-is-told-whole",
+      "file": "study.ergo",
+      "from": "CutOrAll(reason, \":\")",
+      "to": "CutOrAll(reason, \"::\")",
+      "killers": ["AFailureIsNamedByItsKind"]
+    }
+  ]
+}

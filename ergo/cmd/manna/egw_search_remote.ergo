@@ -1,0 +1,19 @@
+import io
+import manna/arguments
+import manna/egw/hits
+import manna/egw/remote
+import os
+import time
+
+// egwSearchRemote searches the library itself. It makes the store of the
+// writings where there is none, as every line that signs in to the library does.
+func egwSearchRemote(values arguments.Values, query string) fails os.Exit needs os.Ambient | go.Foreign {
+	let _ = try egwShelf()
+	with context { time.Clock: time.NewHost(), time.Scheduler: NewLiveScheduler(), io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		let found = hits.Search(try egwRemote(), hits.Ask{Query: query, Lang: egwLang(values), Limit: values.Number("limit").GetOr(20), Offset: 0}) catch {
+		case remote.Failed as e:
+			return noRemote(e)
+		}
+		io.Stdout.Print(if values.On("json") { hits.JSON(found) } else { hits.Text(found, query) })
+	}
+}

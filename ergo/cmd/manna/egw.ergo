@@ -71,11 +71,11 @@ func egwAnswer(name string, values arguments.Values, call command.Call) fails os
 	} else if name == "commentary" {
 		try egwCommentary(values)
 	} else if name == "study" {
-		try egwStudy(values, call)
+		try egwStudy(values)
 	} else if name == "daemon" {
 		try egwDaemon(values)
 	} else if name == "search" {
-		try egwSearch(values, call)
+		try egwSearch(values)
 	} else if name == "catalog" {
 		try egwCatalog(values)
 	} else if name == "download" {

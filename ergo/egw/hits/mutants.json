@@ -1,0 +1,32 @@
+{
+  "mutants": [
+    {
+      "name": "an-author-may-be-in-any-brackets",
+      "file": "hits.ergo",
+      "from": "if !strings.HasSuffix(whole, \")\") { return None }",
+      "to": "",
+      "killers": ["AnAuthorEndsTheReference"]
+    },
+    {
+      "name": "a-tag-that-never-ends-is-dropped",
+      "file": "hits.ergo",
+      "from": "\tout.WriteString(rest)\n",
+      "to": "",
+      "killers": ["ATagEndsAtTheNextBracket"]
+    },
+    {
+      "name": "no-limit-is-asked-for",
+      "file": "hits.ergo",
+      "from": "if ask.Limit != 0 {",
+      "to": "if true {",
+      "killers": ["NothingIsAskedForAtNone"]
+    },
+    {
+      "name": "a-null-is-kept-in-every-field",
+      "file": "hits.ergo",
+      "from": "each.Missing == shape.Optional && found",
+      "to": "false && found",
+      "killers": ["ANullIsAFieldLeftOut"]
+    }
+  ]
+}

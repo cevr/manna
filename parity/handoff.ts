@@ -32,6 +32,26 @@ exit 7
 /** `--wizard` stays the TypeScript CLI's own, so these lines are handed on
  *  whichever commands are ported. */
 const ARGS = ['hymns', '--wizard', '', 'a b', "'q'", '--x=1', 'é', '*', '-', '--', '--help'];
+
+/** Lines of `manna egw` that Ergo answers alone. From a home that is not there each
+ *  ends before it asks the library for anything. */
+const ANSWERED = [
+  ['books'],
+  ['lookup', 'GC 1.1'],
+  ['commentary', 'Genesis 1:1'],
+  ['catalog'],
+  ['download', 'GC'],
+  ['sync'],
+  ['relink'],
+  ['add', 'no-such-file'],
+  ['remove', 'GC'],
+  ['vectors'],
+  ['daemon', '--stop'],
+  ['search', 'grace'],
+  ['search', 'grace', '--remote', '--lang', 'es', '--limit=3', '--json'],
+  ['study'],
+  ['study', 'grace', '--pioneers', '--dry-run'],
+];
 const ENV = { PATH: '/usr/bin:/bin', HOME: '/nonexistent', EQUALS: 'a=b', EMPTY: '', ACCENT: 'é' };
 
 /** Ways the hand-off changed what the TypeScript binary is given. */
@@ -113,6 +133,7 @@ const check = Effect.fn('check')(function* (binary: string) {
     [installed, 'hymns', 'wait', '--wizard'],
     Option.some('SIGTERM'),
   );
+  const answered = yield* Effect.forEach(ANSWERED, (line) => observe([installed, 'egw', ...line]));
   yield* fs.remove(stub);
   const missing = yield* observe([installed, 'hymns', '--wizard']);
   const held = {
@@ -125,6 +146,7 @@ const check = Effect.fn('check')(function* (binary: string) {
     'the terminal': ['0', '1', '2'].every((fd) => onTerminal.result.out.includes(`terminal ${fd}`)),
     'an interrupt': interrupted.result.code === 9 && interrupted.result.out.includes('int\n'),
     'a termination': terminated.result.code === 8 && terminated.result.out.includes('term\n'),
+    'no line of egw that Ergo answers': answered.every(({ result }) => !result.out.includes('pid')),
     'a missing TypeScript binary':
       missing.result.code === 1 && missing.result.err.includes(`is missing: ${stub}\n`),
   };

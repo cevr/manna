@@ -1,7 +1,17 @@
+import fs
 import io
 import manna/arguments
 import manna/command
+import manna/egw/hits
+import manna/egw/remote
+import manna/egw/shelf
+import manna/egw/study
+import manna/egw/supply
+import manna/notes
+import manna/writings
+import manna/writings/sqlite
 import os
+import time
 
 // `manna egw study`.
 let egwStudyCommand = command.Command{Words: []string{"egw", "study"}, Answer: command.Ported{Run: func(call) { try egwAs("study", call) }}}
@@ -27,12 +37,80 @@ let egwStudyForm = arguments.Form{
 
 let egwStudyUsage = embedded[string]("egw_study.txt")
 
-// egwStudy leaves a subject to the original: it searches the EGW library over
-// the network before it reads the store.
-func egwStudy(values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	if egwWords(values, "subject") == "" {
+func egwStudy(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let subject = egwWords(values, "subject")
+	if subject == "" {
 		io.NewHost().Print(egwStudyUsage)
-	} else {
-		try command.Original.Answer(call.Line)
+		return
+	}
+	let plan = study.Plan{
+		Subject: subject,
+		Lang:    egwLang(values),
+		Limit:   values.Number("limit").GetOr(15),
+		MinHits: values.Number("min-hits").GetOr(2),
+		Scan:    values.Number("scan").GetOr(200),
+		DryRun:  values.On("dry-run"),
+		Results: values.Number("results").GetOr(30),
+		Full:    values.On("full"),
+		Authors: if values.On("pioneers") { study.Pioneers } else { values.Texts("author") },
+	}
+	let file = try egwShelf()
+	with context { time.Clock: time.NewHost(), time.Scheduler: NewLiveScheduler(), io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		if try egwGathered(plan, try egwRemote(), file) { try egwStudied(plan, values.Texts("export")) }
+	}
+}
+
+// egwGathered fetches the books that the plan is for, and tells whether to go on
+// to what the store then holds.
+func egwGathered(plan study.Plan, api remote.Client, file shelf.Shelf) bool fails os.Exit needs os.Ambient | go.Foreign | time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	io.Stdout.Print("Searching the EGW catalog for \"\(plan.Subject)\"...\n")
+	let found = study.Scan(api, plan) catch {
+	case remote.Failed as e:
+		return noRemote(e)
+	}
+	if len(found) == 0 {
+		io.Stdout.Print(hits.NothingText(plan.Subject))
+		return false
+	}
+	let ranked = study.Rank(found)
+	let best = study.Best(ranked, plan.MinHits)
+	let installed = study.Codes(try egwWithin(func(library) { try egwListed(library) }))
+	io.Stdout.Print(study.ScannedText(plan, len(found), len(ranked), len(best)))
+	let tally = study.Gather(supply.New(api, file), plan, installed, best) catch {
+	case remote.Failed as e:
+		return noRemote(e)
+	case study.Impossible as e:
+		return os.Exit{Code: 1, Message: "manna: no book can have the id \(e.ID)"}
+	}
+	io.Stdout.Print("\n" + if plan.DryRun { "--dry-run: nothing downloaded. Re-run without --dry-run to fetch.\n" } else { study.TallyText(tally) })
+	!plan.DryRun
+}
+
+// egwWithin is what read makes of the store of the writings as it is now.
+func egwWithin[T](read func(library sqlite.Library) T fails writings.Unavailable) T fails os.Exit needs os.Ambient | go.Foreign {
+	sqlite.Within(try storeAt("EGW_PARAGRAPH_DB", "egw-paragraphs.db"), read) catch {
+	case writings.Unavailable as e:
+		return noWritings(e)
+	}
+}
+
+func egwListed(library sqlite.Library) []writings.Publication fails writings.Unavailable { with context { writings.Library: library } { try writings.Books("") } }
+
+// egwStudied prints what the store holds on the subject, and writes it to the
+// files that are named.
+func egwStudied(plan study.Plan, files []string) fails os.Exit needs os.Ambient | go.Foreign | io.Stdout {
+	let question = study.Asked(plan) catch {
+	case study.Unasked as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+	}
+	let found = try egwWithin(func(library) { study.Locals(plan, try egwListed(library), try library.Matching(question.Terms, question.Most)) })
+	io.Stdout.Print(study.FoundText(plan, found))
+	if len(found) == 0 { return }
+	for file in files {
+		notes.NewDisk(fs.NewHost()).Write(file, study.Corpus(plan, found)) catch {
+		case notes.Lost as e:
+			return os.Exit{Code: 1, Message: "manna: cannot write \(e.Path): \(e.Reason)"}
+		}
+		io.Stdout.Print(study.ExportedText(plan, found, file))
 	}
 }

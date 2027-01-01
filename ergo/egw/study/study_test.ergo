@@ -1,0 +1,32 @@
+import manna/egw/hits
+
+func hit(code string) hits.Hit { hits.Hit{Code: code, Book: "Of " + code, Short: None, Long: None, Snippet: None, Action: None} }
+
+// BooksAreCountedByTheirExactCode, in the order that they were found.
+test BooksAreCountedByTheirExactCode {
+	let books = Rank([]hits.Hit{hit("B"), hit("A"), hit("b"), hit("A")})
+	assert books == []Ranked{Ranked{Code: "B", Name: "Of B", Hits: 1}, Ranked{Code: "A", Name: "Of A", Hits: 2}, Ranked{Code: "b", Name: "Of b", Hits: 1}}
+}
+
+func planFor(results int, authors []string) Plan { Plan{Subject: "the day", Lang: "en", Limit: 15, MinHits: 2, Scan: 200, DryRun: false, Results: results, Full: false, Authors: authors} }
+
+func most(plan Plan) int {
+	let question = Asked(plan) catch {
+	case Unasked:
+		return -1
+	}
+	question.Most
+}
+
+// SomeAuthorsNeedMoreParagraphs: theirs are picked from four times as many.
+test SomeAuthorsNeedMoreParagraphs {
+	assert most(planFor(5, []string{})) == 5
+	assert most(planFor(5, []string{"smith"})) == 20
+	assert most(planFor(0, []string{})) == -1
+}
+
+// AFailureIsNamedByItsKind alone.
+test AFailureIsNamedByItsKind {
+	assert KindOf("CorpusInstallationError: the disk: full") == "CorpusInstallationError"
+	assert KindOf("Refused") == "Refused"
+}
