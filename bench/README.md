@@ -7,6 +7,7 @@ that hold each number to what it was.
 bun run bench                       # measures, writes results.json
 bun run bench --original=packages/cli/bin/manna    # the TypeScript manna beside it
 bun run bench --check               # exits 1 when a number is above budgets.json
+bun run bench --check --worse       # the same with a cost planted in manna: exits 1, or the limits hold nothing
 bun run bench --set=20              # after a gain: tightens budgets.json, raises nothing
 bun run bench --set=20 --only=a-new-row            # the limits of that row alone
 bun run bench --only=verse,egw-lookup              # prints some commands, writes nothing
@@ -16,43 +17,55 @@ It needs macOS on arm64, `bun install`, `cc` and Go. `ERGO` names a built
 `ergo`. Without it the bench builds the one that `ergo-toolchain.json` pins, in
 scratch, which takes some minutes and the network.
 
+What there is to win back, largest first, is in `COSTS.md`, and the smallest program for
+each cost that is Ergo's in `rows/`: `bun bench/rows.ts` measures them.
+
 ## Today
 
-2026-12-31, Apple M4 Pro, 12 cores, Darwin 27.0.0, ergo v0.0.0-20261224182145-5b4af7e2abcd, Go go1.27.4, the least of 40 runs, while other work ran.
+2027-01-01, Apple M4 Pro, 12 cores, Darwin 27.0.0, ergo v0.0.0-20261224182145-5b4af7e2abcd, Go go1.27.4, the least of 40 runs, while other work ran.
 Megabytes are millions of bytes.
 
 | Command                                    | Instructions, M | TypeScript | Peak, MB | TypeScript | Allocations | Allocated, MB | Start, ms | TypeScript |
 | ------------------------------------------ | --------------- | ---------- | -------- | ---------- | ----------- | ------------- | --------- | ---------- |
-| `empty`, an Ergo program that does nothing | 15.9            |            | 2.7      |            | 228         | 16.8          | 2.7       |            |
-| `verse`                                    | 32.7            | 1649       | 4.8      | 81.6       | 1417        | 17.1          | 4.0       | 126        |
-| `concordance`                              | 52.4            | 1613       | 11.1     | 82.0       | 4229        | 18.3          | 6.0       | 125        |
-| `egw-lookup`                               | 34.1            | 1716       | 4.9      | 83.0       | 1524        | 17.0          | 4.2       | 126        |
-| `egw-commentary`                           | 148.2           | 2116       | 33.7     | 92.9       | 46919       | 38.0          | 13.5      | 145        |
-| `egw-search`                               | 181.7           | 2039       | 10.9     | 92.7       | 5124        | 17.7          | 16.1      | 135        |
-| `egw-vectors`                              | 2824.2          | 10113      | 151.6    | 292.0      | 390324      | 209.8         | 419.7     | 1064       |
-| `egw-vectors-again`                        | 3451.1          | 13573      | 71.4     | 96.2       | 1715259     | 376.6         | 254.0     | 1452       |
-| `egw-add`                                  | 1413.3          | 3152       | 41.8     | 89.2       | 439514      | 51.8          | 73.4      | 154        |
-| `vector-scan`                              | 2118.8          | 5384       | 102.2    | 467.0      | 964184      | 140.4         | 135.1     | 453        |
+| `empty`, an Ergo program that does nothing | 16.0            |            | 2.7      |            | 228         | 16.8          | 2.0       |            |
+| `start`                                    | 35.9            | 1505       | 5.1      | 81.7       | 1206        | 17.0          | 2.8       | 85         |
+| `verse`                                    | 39.1            | 1618       | 5.3      | 83.6       | 1717        | 17.1          | 3.2       | 90         |
+| `concordance`                              | 58.4            | 1617       | 11.6     | 82.2       | 4530        | 18.3          | 4.7       | 90         |
+| `egw-lookup`                               | 40.3            | 1699       | 5.5      | 84.7       | 1855        | 17.1          | 3.4       | 93         |
+| `egw-commentary`                           | 154.3           | 2112       | 34.3     | 93.8       | 47248       | 38.0          | 11.2      | 105        |
+| `egw-search`                               | 185.2           | 2010       | 11.3     | 91.8       | 5421        | 17.7          | 13.7      | 106        |
+| `egw-search-cold`                          | 643.6           | 4119       | 38.5     | 127.6      | 51882       | 31.5          | 40.4      | 146        |
+| `egw-search-daemon`                        | 40.7            | 1912       | 5.6      | 86.4       | 3998        | 17.4          | 21.1      | 120        |
+| `find`                                     | 641.8           | 3893       | 94.4     | 144.0      | 164208      | 111.3         | 43.2      | 162        |
+| `hymn`                                     | 39.5            | 1580       | 5.4      | 83.4       | 1910        | 17.1          | 3.5       | 89         |
+| `topics`                                   | 40.5            | 1614       | 5.3      | 81.9       | 1534        | 17.0          | 10.1      | 89         |
+| `egw-vectors`                              | 2791.6          | 10084      | 150.8    | 380.9      | 390570      | 210.2         | 243.7     | 622        |
+| `egw-vectors-again`                        | 3498.0          | 13532      | 70.3     | 100.2      | 1715567     | 377.0         | 207.8     | 1015       |
+| `egw-add`                                  | 1418.6          | 3150       | 42.2     | 97.0       | 439798      | 51.9          | 73.2      | 140        |
+| `vector-scan`                              | 1971.8          | 5417       | 111.6    | 476.8      | 964182      | 140.4         | 100.0     | 322        |
 
 | Binary, bytes    | Ergo       | TypeScript |
 | ---------------- | ---------- | ---------- |
 | an empty program | 1,642,674  |            |
-| manna            | 12,349,554 | 94,542,818 |
+| manna            | 17,798,962 | 94,542,818 |
 | vector-scan      | 2,316,162  | 89,358,050 |
 
 - `egw-add` reads a book of 600 paragraphs and 1,200 citations and plans it
   against the store. It writes nothing (`--dry-run`), so every run meets the same
   stores.
-- `egw-search` is by words, with no vectors and no daemon. Its row was measured
-  later than the others, when it was ported, and its limits come from 20 series
-  with no added load. `results.json` holds the numbers from before.
-- No command of the port reaches the scan of `vectors.bvi` yet, so `vector-scan`
-  is `ergo/cmd/vector-scan`, on one task: it reads the artifact and answers one
+- `start` is `manna --version`. `egw-search` is by words, with no vectors and no
+  daemon. `egw-search-cold` asks by meaning and loads the model itself;
+  `egw-search-daemon` asks the same of a daemon that runs already, and counts only
+  the asking program. `find` asks the Bible and 40 paragraphs of each pioneer book.
+- `topics` is `manna topics status` where no manifest can be reached: nothing here
+  uses the network.
+- `vector-scan` is the scan of `vectors.bvi` alone, without a model. It is
+  `ergo/cmd/vector-scan`, on one task: it reads the artifact and answers one
   question. The TypeScript one is `parity/vectors-original.ts`, compiled.
 - `egw-vectors` builds the index of 2,950 made paragraphs from nothing, and
   `egw-vectors-again` finds nothing to do over 59,000. The model is a small one
   made here, so the rows are the work around it and say nothing of the real one's
-  rate (`ergo/vectors/MEASURE.md`). Both were measured a day later than the others.
+  rate (`ergo/vectors/MEASURE.md`).
 - 16.8 MB of what each program allocates is one block by which Ergo's runtime
   sets its heap floor. It is not touched, so it is not in the peak.
 - The peak is the process's own memory. `rss` in `results.json` holds also the
@@ -64,8 +77,8 @@ Megabytes are millions of bytes.
 and nothing of the owner's is read. The Bible has 30,914 verses and 371,000
 places of 14,197 Strong's entries, and the vector artifact 961,253 rows: the size
 of the installed ones. The writings are 50,000 paragraphs, not 3 million, with
-as many that cite John 3:16 as the installed store has. `find` is not here: its
-time is the embedding model's, which no clone has.
+as many that cite John 3:16 as the installed store has. The model of
+the rows that ask by meaning is the small one made here too.
 
 Each program must give its answer (`commands.ts`) before it is measured, and with
 `--original` both give the same bytes. The TypeScript manna runs in stores of its
@@ -88,20 +101,19 @@ added at its exit (`build.ts`).
 Held: instructions, peak, allocations, allocated bytes, and the binaries' sizes.
 Time is told, not held, since it follows the load.
 
-A limit is the highest of 20 series plus their spread, highest less lowest. Every
-second series ran beside a busy process on each core, but for the two `egw-vectors`
-rows: theirs ran with `--set=20 --quiet`, which starts none, at a load of 14 to 59
-from other work. A number over its limit is
+A limit is the highest of 20 series plus their spread, highest less lowest. They
+ran with `--set=20 --quiet`, at a load of 6 to 16 from other work; without `--quiet`
+every second series runs beside a busy process on each core. A number over its limit is
 measured again, up to four times, in new stores, and the best counts. `--set`
 never raises a limit: one that must rise is deleted by hand, in a commit that says
 why. Another compiler or machine gives other numbers, and a failure says so.
 
 | Metric          | Room above the middle series, by row                                           |
 | --------------- | ------------------------------------------------------------------------------ |
-| instructions    | 0.5 to 7.4% (`vector-scan`; the others 4.2% at most)                           |
-| peak            | 0.3 to 9.4% (`vector-scan`; `egw-vectors-again` 4.5%, the others 1.5% at most) |
-| allocations     | 0.11% at most                                                                  |
-| allocated bytes | 0.1% (`egw-vectors-again`; the others 0.03% at most)                           |
+| instructions    | 0.1 to 10.1% (`egw-search-cold`; `find` 9.2%, the others 1.7% at most)         |
+| peak            | 0.2 to 9.5% (`vector-scan`; `egw-vectors-again` 3.8%, the others 1.9% at most) |
+| allocations     | 0.4% at most (`topics`; the others 0.1%)                                       |
+| allocated bytes | 0.11% at most (`egw-vectors-again`; the others 0.04%)                          |
 | binary size     | none                                                                           |
 
 `--check` first measures `verse` from two copies of the checkout (`place.ts`): one
