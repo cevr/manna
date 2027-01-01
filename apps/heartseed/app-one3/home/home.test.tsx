@@ -112,8 +112,11 @@ test('home’s first show makes the day’s plan, and a later one leaves it (C28
 test('until the day’s plan is made home shows nothing, though all else it draws has answered (C28)', () =>
   over(new Map(), async (app) => {
     const { gardenView, passagesView, taughtView, sessionView, greetingNow } = app.atoms;
-    for (const atom of [gardenView, passagesView, taughtView, sessionView, greetingNow])
-      app.registry.mount(atom);
+    app.registry.mount(gardenView);
+    app.registry.mount(passagesView);
+    app.registry.mount(taughtView);
+    app.registry.mount(sessionView);
+    app.registry.mount(greetingNow);
     const views = () => ({
       garden: AsyncResult.value(app.registry.get(gardenView)),
       passages: AsyncResult.value(app.registry.get(passagesView)),

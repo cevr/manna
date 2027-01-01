@@ -20,6 +20,9 @@ import type { Step } from '../one3/step';
 const DAY = 86_400_000;
 const WIDTH = 402;
 
+/** The phone's zone, in minutes east of UTC: the host's. */
+const OFFSET = -new Date().getTimezoneOffset();
+
 /** A recital of `reference` at `startedAt`, remembered, as v2 keeps it. */
 const recital = (reference: string, startedAt: number) =>
   [
@@ -27,7 +30,7 @@ const recital = (reference: string, startedAt: number) =>
     JSON.stringify({
       reference,
       startedAt,
-      offset: 0,
+      offset: OFFSET,
       grade: 3,
       suggested: 3,
       words: 20,
@@ -37,9 +40,10 @@ const recital = (reference: string, startedAt: number) =>
     }),
   ] as const;
 
-/** A store with a verse at every stage in the list the app teaches, the first two due and the next two not, and the app's own verse a seed due: said on 7 days, each at noon UTC or a few hours before. */
+/** A store with a verse at every stage in the list the app teaches, the first two due and the next two not, and the app's own verse a seed due: said on 7 days, each at the phone's noon or a few hours before. */
 const stages = Effect.map(Clock.currentTimeMillis, (now) => {
-  const noon = Math.floor(now / DAY) * DAY + DAY / 2;
+  const east = OFFSET * 60_000;
+  const noon = Math.floor((now + east) / DAY) * DAY + DAY / 2 - east;
   const said = (reference: string, ...days: ReadonlyArray<number>) =>
     days.map((ago) => recital(reference, Math.round(noon - ago * DAY)));
   return Object.fromEntries([
@@ -51,9 +55,9 @@ const stages = Effect.map(Clock.currentTimeMillis, (now) => {
   ]);
 });
 
-/** A store whose one planted verse, the app's own, was said a minute ago: nothing is due. */
+/** A store whose one planted verse, the app's own, was said a second ago, so today: nothing is due and nothing is new. */
 const tended = Effect.map(Clock.currentTimeMillis, (now) =>
-  Object.fromEntries([recital('Isaiah 41:10', now - 60_000)]),
+  Object.fromEntries([recital('Isaiah 41:10', now - 1000)]),
 );
 
 /** Enough single verses that home is longer than the phone. */
