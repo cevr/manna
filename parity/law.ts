@@ -2,13 +2,13 @@
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Effect, FileSystem, Path, Schema } from 'effect';
-import { Command } from 'effect/cli';
+import { Clock, Console, Effect, FileSystem, Path, Schema } from 'effect';
+import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { compiler } from '../bench/build.ts';
-import { caseFlag } from './flags.ts';
+import { atOnceFlag, caseFlag } from './flags.ts';
 import { root } from './world.ts';
 
 /** The seeds every suite is recorded with. */
@@ -27,8 +27,14 @@ class LawFailed extends Schema.TaggedError<LawFailed>()('LawFailed', {
 }
 
 /** Builds both programs of this checkout, Ergo's by the compiler ERGO names or
- *  the pinned one, then runs every check of the command on them. */
-const prove = Effect.fn('prove')(function* ({ name }: { readonly name: string }) {
+ *  the pinned one, then runs every check of each command on them. */
+const prove = Effect.fn('prove')(function* ({
+  names,
+  atOnce,
+}: {
+  readonly names: ReadonlyArray<string>;
+  readonly atOnce: number;
+}) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const spawner = yield* ChildProcessSpawner;
@@ -39,6 +45,7 @@ const prove = Effect.fn('prove')(function* ({ name }: { readonly name: string })
   ) {
     const line = [path.basename(command), ...args].join(' ');
     yield* Console.log(`law: ${line}`);
+    const began = yield* Clock.currentTimeMillis;
     const code = yield* spawner.exitCode(
       ChildProcess.make(command, args, {
         cwd: base,
@@ -50,6 +57,8 @@ const prove = Effect.fn('prove')(function* ({ name }: { readonly name: string })
         forceKillAfter: '5 seconds',
       }),
     );
+    const seconds = Math.round(((yield* Clock.currentTimeMillis) - began) / 1000);
+    yield* Console.log(`law: ${seconds} s, ${line}`);
     if (Number(code) !== 0) return yield* LawFailed.make({ line, code: Number(code) });
   });
   const bun = process.execPath;
@@ -62,16 +71,21 @@ const prove = Effect.fn('prove')(function* ({ name }: { readonly name: string })
       yield* step(['/bin/sh', 'scripts/ergo-build.sh'], { ERGO: ergo, GOMAXPROCS: '4' });
     }),
   );
-  for (const seed of SEEDS) {
-    yield* step([bun, 'parity/run.ts', `--case=${name}`, `--seed=${seed}`, '--alone']);
-    yield* step([bun, 'parity/mutants.ts', `--case=${name}`, `--seed=${seed}`]);
+  for (const name of names) {
+    for (const seed of SEEDS) {
+      const which = [`--case=${name}`, `--seed=${seed}`];
+      yield* step([bun, 'parity/run.ts', ...which, '--alone']);
+      yield* step([bun, 'parity/mutants.ts', ...which, `--at-once=${atOnce}`]);
+    }
   }
   yield* step([bun, 'parity/handoff.ts']);
-  for (const file of MORE.get(name) ?? []) yield* step([bun, `parity/${file}`]);
+  for (const file of names.flatMap((name) => MORE.get(name) ?? [])) {
+    yield* step([bun, `parity/${file}`]);
+  }
   yield* Console.log('LAW EXIT: 0');
 });
 
-Command.make('law', { name: caseFlag }, prove).pipe(
+Command.make('law', { names: caseFlag.pipe(Flag.atLeast(1)), atOnce: atOnceFlag }, prove).pipe(
   Command.run({ version: '1' }),
   Effect.provide(BunServices.layer),
   BunRuntime.runMain,

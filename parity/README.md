@@ -23,10 +23,11 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   binary beside it, so a command that is handed on fails. A usage step compares only its exit status and that
   stderr is not empty (help layout is Ergo's own). A step that `fails` compares
   also all that was printed before the failure's own words.
-- `law.sh --case=<suite>`: the whole proof of one command, from a clone with nothing
-  built. It installs the packages, builds the compiler that `ergo-toolchain.json` pins
+- `law.sh --case=<suite>`, once for each suite: the whole proof of a command, from a clone
+  with nothing built. It installs the packages, builds the compiler that `ergo-toolchain.json` pins
   (or takes `ERGO`) and both programs, then runs `run.ts --alone` and `mutants.ts` with
-  both seeds, `handoff.ts`, and the suite's own checks (`MORE` in `law.ts`).
+  both seeds (`--at-once=N` mutants side by side), `handoff.ts`, and the suites' own
+  checks (`MORE` in `law.ts`), and says how long each took.
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
   `mutate.ts` (drops the last newline, swaps the exit status, reorders JSON keys,
   drops stderr, empties stdout, reverses the arguments); each must fail `run.ts`, and the unchanged
@@ -52,8 +53,7 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `locks.ts [--law=together|past] [--seed=N] [--rounds=500]`: 2, 4 and 8 commands at
   once, Ergo's, both programs' and beside a writer, on a store with a log beside it
   and without, each answering as it does alone; and what a line does at a lock that
-  outlasts its wait. `egw add` needs the TypeScript binary as `manna-ts` beside
-  `--binary`.
+  outlasts its wait.
 - `egw-vectors-stop.ts [--binary=…]`: `egw vectors` stopped by SIGINT and by SIGTERM
   among the texts of a tier, then run again: its status, what it kept, and the same
   index as without a stop, by a model that gives a text one vector in every batch.

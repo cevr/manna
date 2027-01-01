@@ -68,7 +68,7 @@ bun parity/handoff.ts
 
 ## Measure
 
-`bun run bench --check` exits 1 when one of seven daily commands takes more
+`bun run bench --check` exits 1 when one of eight daily commands takes more
 instructions, memory or allocations than its budget, or a binary more bytes
 ([bench/README.md](../bench/README.md)). Run it before a change to `ergo/` lands.
 It builds the compiler that `ergo-toolchain.json` pins, or takes `ERGO`.

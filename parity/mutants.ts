@@ -7,7 +7,7 @@ import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-import { binaryFlag, caseFlag, seedFlag } from './flags.ts';
+import { atOnceFlag, binaryFlag, caseFlag, seedFlag } from './flags.ts';
 import { suiteNamed, type Mutant } from './suite.ts';
 import { referenceProgram, root } from './world.ts';
 
@@ -27,6 +27,7 @@ const judge = Effect.fn('judge')(function* (input: {
   readonly seed: number;
   readonly binary: string;
   readonly reference: boolean;
+  readonly atOnce: number;
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -85,6 +86,7 @@ const judge = Effect.fn('judge')(function* (input: {
         yield* Console.log(`${mutant}: ${verdict}`);
         return { mutant, right };
       }),
+    { concurrency: input.atOnce },
   );
   const wrong = judged.filter(({ right }) => !right).map(({ mutant }) => mutant);
   if (wrong.length > 0) return yield* MutantsSurvived.make({ wrong });
@@ -100,6 +102,6 @@ const reference = Flag.Boolean('reference').pipe(
 
 Command.make(
   'mutants',
-  { name: caseFlag, seed: seedFlag, binary: binaryFlag, reference },
+  { name: caseFlag, seed: seedFlag, binary: binaryFlag, reference, atOnce: atOnceFlag },
   judge,
 ).pipe(Command.run({ version: '1' }), Effect.provide(BunServices.layer), BunRuntime.runMain);

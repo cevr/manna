@@ -1,4 +1,6 @@
-import { Effect, FileSystem, Path, Predicate, Schema } from 'effect';
+import { Database } from 'bun:sqlite';
+
+import { Effect, FileSystem, Path, Predicate, Schema, Semaphore } from 'effect';
 
 import { SCHEMA } from './egw-read-store.ts';
 import { makeStore } from './fixtures.ts';
@@ -51,9 +53,14 @@ ${rows.map((row) => `INSERT INTO paragraphs VALUES ${row};`).join('\n')}
 };
 
 const LAYOUT = `
-PRAGMA journal_mode = WAL;
 ${SCHEMA}
 INSERT INTO schema_versions VALUES ('egw_paragraphs', 3);
+`;
+
+/** What a world writes to its copy: a store written to in this mode keeps its log
+ *  beside it, as an installed one does. */
+const OPENED = `
+PRAGMA journal_mode = WAL;
 INSERT INTO link_revision VALUES (1, 'the fixture');
 `;
 
@@ -70,6 +77,41 @@ export const paragraphRow = (
 export const bookRow = (book: number, code: string, title: string, author = 'An Author'): string =>
   `INSERT INTO books VALUES (${book}, ${sqlText(code)}, ${sqlText(title)}, ${sqlText(author)}, 1, '${AT}', NULL, NULL, NULL, NULL);`;
 
+/** The stores every world's begin as, by whether they hold the KJV. */
+const begun = new Map<boolean, Uint8Array>();
+const oneAtATime = Semaphore.makeUnsafe(1);
+
+/** A store's file with the tables and, unless `bare`, the KJV. Its making takes
+ *  seconds, so a process makes it once and each world has a copy. */
+const beginning = Effect.fn('beginning')(
+  function* (bare: boolean) {
+    const held = begun.get(bare);
+    if (Predicate.isNotUndefined(held)) return held;
+    const path = yield* Path.Path;
+    const fs = yield* FileSystem.FileSystem;
+    const parts = [LAYOUT];
+    if (!bare) {
+      const asset = path.join(yield* root, 'packages/core/assets/kjv.json');
+      const { verses } = yield* Effect.orDie(
+        Schema.decodeEffect(KjvAsset)(yield* fs.readFileString(asset)),
+      );
+      parts.push(kjv(verses));
+    }
+    const bytes = yield* Effect.acquireUseRelease(
+      Effect.sync(() => new Database(':memory:')),
+      (db) =>
+        Effect.sync(() => {
+          db.exec(parts.join('\n'));
+          return new Uint8Array(db.serialize());
+        }),
+      (db) => Effect.sync(() => db.close()),
+    );
+    begun.set(bare, bytes);
+    return bytes;
+  },
+  Semaphore.withPermits(oneAtATime, 1),
+);
+
 /** Makes a store of the world at `file`: the tables, the KJV unless `bare`, and
  *  `sql` after them. */
 export const makeWritings = Effect.fn('makeWritings')(function* (
@@ -78,16 +120,11 @@ export const makeWritings = Effect.fn('makeWritings')(function* (
 ) {
   const path = yield* Path.Path;
   const fs = yield* FileSystem.FileSystem;
-  const parts = [LAYOUT];
-  if (input.bare !== true) {
-    const asset = path.join(yield* root, 'packages/core/assets/kjv.json');
-    const { verses } = yield* Effect.orDie(
-      Schema.decodeEffect(KjvAsset)(yield* fs.readFileString(asset)),
-    );
-    parts.push(kjv(verses));
-  }
+  const file = path.join(world.dir, input.file);
+  yield* fs.makeDirectory(path.dirname(file), { recursive: true });
+  yield* fs.writeFile(file, yield* beginning(input.bare === true));
   yield* makeStore(world, {
     file: input.file,
-    sql: [...parts, ...(input.sql ?? [])].join('\n'),
+    sql: [OPENED, ...(input.sql ?? [])].join('\n'),
   });
 });
