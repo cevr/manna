@@ -36,8 +36,8 @@ The title and the four verses were painted new, in one hand with the paintings o
 ## 3. Painting: Daniel 7:9
 
 - **Words:** none
-- **Picture:** The Ancient of days sits on a throne of fire, robed in white, His hair white like wool, wheels of fire beneath. No face is shown. Made: `slide-03.jpg`.
-- **Say:** What colour is He? What is His throne made of?
+- **Picture:** A throne of fire stands in the clouds, with a wheel of fire at each side. On it is only a great white light, which stands for the Ancient of days. Made: `slide-03.jpg`.
+- **Say:** What do you see on the throne? What is the throne made of?
 
 ## 4. Verse: Daniel 7:9 (panel right)
 
@@ -60,7 +60,7 @@ The title and the four verses were painted new, in one hand with the paintings o
 ## 7. Painting: Daniel 7:13
 
 - **Words:** none
-- **Picture:** Through the clouds of heaven, one like the Son of man comes forward, robed in white, towards the bright throne. Made: `slide-07.jpg`.
+- **Picture:** Through the clouds of heaven, a tall shape of light moves towards the throne of fire. It stands for one like the Son of man. Angels bow beside it. Made: `slide-07.jpg`.
 - **Say:** Where is He going? To the earth, or to the throne?
 
 ## 8. Verse: Daniel 7:13 (panel right)
@@ -72,7 +72,7 @@ The title and the four verses were painted new, in one hand with the paintings o
 ## 9. Painting: Daniel 7:14
 
 - **Words:** none
-- **Picture:** Jesus stands before the throne of fire with a golden crown in His hands. The Ancient of days is seen from behind, with hair white like wool, and angels look on from both sides. Made: `slide-09.jpg`.
+- **Picture:** A light fills the throne of fire, for the Ancient of days. Before it stands a shape of light, for Jesus, with a golden crown above it. Angels look on from both sides. Made: `slide-09.jpg`.
 - **Say:** What is He being given?
 
 ## 10. Verse: Daniel 7:14 (panel left)

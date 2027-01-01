@@ -74,8 +74,8 @@ Daniel 7:9 in the King James Bible says the thrones were "cast down". The Aramai
 
 ### The pictures
 
-- The Ancient of days is drawn with a face we do not see, by the chapter's own words: Daniel describes white garments and hair and fire, and no face. The painter keeps the same.
+- No picture shows God the Father or Jesus as a person. On the throne there is only light, and a tall shape of light stands for the Son of man. Daniel tells of a white garment and white hair (Daniel 7:9). Let the learner hear that from the verse and not look for it in the painting.
 - The books are named by their use, not their look. A heart marks the book of life, a light the book of remembrance, and a dark square the record of sins; the signs are ours.
-- The type picture stands the old tent and heaven side by side: on the left the high priest before the ark, on the right Jesus before the Father. It draws the ark alone; the two rooms of the tent are lesson 22's.
+- The type picture stands the old tent and heaven side by side: on the left the high priest before the ark, on the right a shape of light, for Jesus, before the throne of the Father. It draws the ark alone; the two rooms of the tent are lesson 22's.
 - The order picture has no scale. It lists the steps of Daniel 7, not the years between them: the four beasts, the little horn and its 1260 years, the judgment, and the kingdom. The numbers on it, 1260 and 1798, are from lessons 50 and 54.
 - The "clouds of heaven" are painted as bright cloud. In the chapter they are the crowd of angels, after Haskell: He "came before the Father surrounded by the clouds of heaven" (SDP 100.2), and he says the clouds are the "thousands of angels" (SDP 100.2).
