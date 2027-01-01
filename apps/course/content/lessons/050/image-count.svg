@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Three years and a half, and forty-two months, both come to 1260 days</title>
+<rect x="0.0" y="0.0" width="640.0" height="160.4" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="303.0" height="136.4" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163.5" y="53.8" font-size="27.5" fill="#2b2a26" font-weight="700" text-anchor="middle">3 ½ years</text>
+<text x="163.5" y="89.0" font-size="22" fill="#2b2a26" text-anchor="middle">× 360 days</text>
+<path d="M42 102.19999999999999 H285" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="163.5" y="133.0" font-size="26.4" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#8a4322" >= 1260 days</text>
+<rect x="325.0" y="12.0" width="303.0" height="136.4" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="476.5" y="53.8" font-size="27.5" fill="#2b2a26" font-weight="700" text-anchor="middle">42 months</text>
+<text x="476.5" y="89.0" font-size="22" fill="#2b2a26" text-anchor="middle">× 30 days</text>
+<path d="M355 102.19999999999999 H598" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="476.5" y="133.0" font-size="26.4" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#8a4322" >= 1260 days</text>
+</svg>

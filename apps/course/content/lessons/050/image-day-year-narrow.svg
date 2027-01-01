@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 288" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">1260 days stand for 1260 years</title>
+<rect x="0.0" y="0.0" width="350.0" height="288.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 71.0) scale(0.759)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="26" fill="#f5cf6a"/><path d="M30.0 0.0 L40.0 0.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M26.0 15.0 L34.6 20.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M15.0 26.0 L20.0 34.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M0.0 30.0 L0.0 40.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-15.0 26.0 L-20.0 34.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-26.0 15.0 L-34.6 20.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-30.0 0.0 L-40.0 0.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-26.0 -15.0 L-34.6 -20.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-15.0 -26.0 L-20.0 -34.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-0.0 -30.0 L-0.0 -40.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M15.0 -26.0 L20.0 -34.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M26.0 -15.0 L34.6 -20.0" fill="none" stroke="#e5a52e" stroke-width="4"/></g>
+<text x="132.0" y="55.3" font-size="17" fill="#2b2a26" font-weight="700" >1 day</text>
+<text x="132.0" y="76.5" font-size="17" fill="#2b2a26" >stands for</text>
+<text x="132.0" y="97.8" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Numbers 14:34</text>
+<path d="M175 134 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="158.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 217.0) scale(0.759)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 2)"><path d="M-44 -34 H44 V38 H-44 Z" fill="#fffaf0" /><path d="M-44 -34 H44 V-16 H-44 Z" fill="#8a4322" /><text x="0" y="22" font-size="30" text-anchor="middle" font-weight="700" stroke="none" fill="#2b2a26" >360</text></g></g>
+<text x="132.0" y="201.3" font-size="17" fill="#2b2a26" font-weight="700" >1 year</text>
+<text x="132.0" y="222.5" font-size="17" fill="#2b2a26" >of 360 days</text>
+<text x="132.0" y="243.8" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Numbers 14:34</text>
+</svg>

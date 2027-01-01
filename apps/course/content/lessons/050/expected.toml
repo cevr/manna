@@ -1,0 +1,30 @@
+chapter = "Daniel heard how long the horn would have them."
+key = "The sheet asks for the beginning"
+outline = "The 1260 Years"
+source = "Haskell, SDP 97.1"
+slides = "Slides 50. Times, Laws, and 1260 Years"
+pictures = 22
+wide = 13
+marks = [5, 1, 2, 1, 2, 2]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-141-1"
+
+[[deeper]]
+chapter = "dar-11"
+at = "dar-262-3"
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-97-1"
+
+[[deeper]]
+chapter = "gc-15"
+at = "gc-266-3"
+
+[[deeper]]
+chapter = "gc-25"
+at = "gc-439-2"
