@@ -13,11 +13,13 @@ let egwRelinkCommand = command.Command{Words: []string{"egw", "relink"}, Answer:
 
 let egwRelinkForm = arguments.Form{
 	Name:      "relink",
-	About:     "Read the Bible links of installed books again from their paragraphs",
+	About:     "Read the Bible links of installed books again from their paragraphs. Run it when a download, a sync or an add says links wait for the KJV, once the KJV (book 1965) is in the corpus, and after a new version changes how links are read",
 	Arguments: []arguments.Argument{arguments.Argument{Name: "code", Kind: arguments.Text, Count: arguments.Any}},
 	Flags:     []arguments.Flag{},
 	Commands:  []arguments.Form{},
 }
+
+let egwRelinkAbouts = []arguments.About{arguments.About{Argument: "code", Text: "Book codes to relink (default: every installed book)"}}
 
 func egwRelink(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
 	let file = try egwShelf()

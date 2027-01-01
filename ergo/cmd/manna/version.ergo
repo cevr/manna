@@ -1,0 +1,7 @@
+import strings
+
+// commit is the commit that this binary is built from: "dev", or the one that
+// scripts/ergo-build.sh is given.
+let commit = embedded[string]("commit.txt")
+
+let version = "1.0.0 (" + strings.TrimSpace(commit) + ")"

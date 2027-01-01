@@ -29,12 +29,7 @@ let tiesForm = arguments.Form{
 let tiesAbouts = []arguments.About{arguments.About{Argument: "reference", Text: "A verse or a verse range, e.g. \"Daniel 8:14\" or \"Heb 8:1-2\""}}
 
 func tiesOf(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let values = match try used(arguments.ReadWith(tiesForm, tiesAbouts, call.Verbose, call.Args), call) {
-	case Some as use:
-		use.Value.Values
-	case None:
-		return
-	}
+	let values = call.Values
 	let text = javascript.Trim(strings.Join(values.Texts("reference"), " "))
 	let limit = values.Number("limit").GetOr(10)
 	if text == "" { return refusal("ties", "give a verse: manna ties \"<reference>\"") }

@@ -6,4 +6,6 @@ import os
 // `manna studies`.
 let studiesCommand = command.Command{Words: []string{"studies"}, Answer: command.Ported{Run: runStudies}}
 
-func runStudies(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(shelfForm("studies", []arguments.Form{}), notes.Studies(), call) }
+let studiesForm = shelfForm("studies", []arguments.Form{})
+
+func runStudies(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(notes.Studies(), call) }

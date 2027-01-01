@@ -19,23 +19,7 @@ let topicsForm = arguments.Form{Name: "topics", About: "", Arguments: []argument
 	arguments.Form{Name: "update", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{rawJSON}, Commands: []arguments.Form{}},
 }}
 
-func topics(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try readTopics(call.Args, call) }
-
-// readTopics answers `manna topics` with args, the command's own name in them.
-func readTopics(args []string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match try read(topicsForm, args, call) {
-	case Some as use:
-		let path = use.Value.Path
-		if len(path) == 1 {
-			io.NewHost().Print("Usage: manna topics status [--json]\n       manna topics update [--json]\n")
-		} else if path[1] == "status" {
-			printStatus(use.Value.Values.On("json"))
-		} else {
-			try command.Original.Answer(call.Line)
-		}
-	case None:
-	}
-}
+func topics(_ command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { io.NewHost().Print("Usage: manna topics status [--json]\n       manna topics update [--json]\n") }
 
 func printStatus(asJSON bool) needs os.Ambient | go.Foreign {
 	let status = content.StatusOf(sqlite.Installed(installed("topics.db")), manifest())

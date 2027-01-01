@@ -6,6 +6,34 @@
       "from": "near = near.Append(candidate)",
       "to": "near = []string{candidate}",
       "killers": ["ATieSuggestsBothFlags"]
+    },
+    {
+      "name": "an-arguments-use-is-left-out",
+      "file": "help.ergo",
+      "from": "About: aboutOf(abouts, a.Name) + ",
+      "to": "About: aboutOf(abouts, \"\") + ",
+      "killers": ["AnArgumentsUseIsInTheHelp"]
+    },
+    {
+      "name": "a-list-has-the-long-words",
+      "file": "help.ergo",
+      "from": "guide.Short(path.Append(each.Name)).GetOr(each.About)",
+      "to": "each.About",
+      "killers": ["AnArgumentsUseIsInTheHelp"]
+    },
+    {
+      "name": "a-wrong-level-comes-before-the-rest",
+      "file": "read.ergo",
+      "from": "if each.Name == \"log-level\" || len",
+      "to": "if len",
+      "killers": ["TheLogLevelIsRefusedLast"]
+    },
+    {
+      "name": "the-wizard-keeps-itself",
+      "file": "read.ergo",
+      "from": "if f.Name != \"wizard\" {",
+      "to": "if f.Name != \"\" {",
+      "killers": ["TheWizardStartsFromWhatIsTyped"]
     }
   ]
 }

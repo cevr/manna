@@ -39,14 +39,8 @@ let studyAbouts = []arguments.About{
 }
 
 func runStudy(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let use = match try used(arguments.ReadWith(studyForm, studyAbouts, call.Verbose, call.Args), call) {
-	case Some as asked:
-		asked.Value
-	case None:
-		return
-	}
-	let json = use.Values.On("json")
-	let answer = if len(use.Path) == 1 { study.UsageText } else if use.Path[1] == "verse" { try studyOfVerse(use.Values.Texts("reference")[0], json) } else { try studyOfNumber(use.Values.Texts("number")[0], use.Values.Number("limit").GetOr(study.StrongsLimit), json) }
+	let json = call.Values.On("json")
+	let answer = if len(call.Path) == 1 { study.UsageText } else if call.Path[1] == "verse" { try studyOfVerse(call.Values.Texts("reference")[0], json) } else { try studyOfNumber(call.Values.Texts("number")[0], call.Values.Number("limit").GetOr(study.StrongsLimit), json) }
 	io.NewHost().Print(answer)
 }
 

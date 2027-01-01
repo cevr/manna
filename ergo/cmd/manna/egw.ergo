@@ -34,37 +34,13 @@ let egwForm = arguments.Form{
 	},
 }
 
-func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	try readEgw(call.Args, call)
-}
+func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try egwOpen(egwWords(call.Values, "query"), call) }
 
 // egwAs answers a command of the group by its name.
-func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let mut args = []string{name}
-	for arg in call.Args { args = args.Append(arg) }
-	try readEgw(args, call)
-}
-
-// readEgw answers `manna egw` with args, the command's own name in them.
-func readEgw(args []string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match arguments.ReadPlaced(egwForm, call.Verbose, args, egwPlaced) {
-	case arguments.Use as use:
-		try egwAnswer(if len(use.Path) == 1 { "" } else { use.Path[1] }, use.Values, call)
-	case arguments.Help as help:
-		try printHelp(egwWriterHelp(egwVectorsHelp(egwReportHelp(help.Text))), call)
-	case arguments.Refused as refused:
-		try printHelp(egwWriterHelp(egwVectorsHelp(egwReportHelp(refused.Help))), call)
-		io.NewErrors().Eprint(refused.Message)
-		return os.Exit{Code: 1, Message: ""}
-	case arguments.Theirs:
-		try command.Original.Answer(call.Line)
-	}
-}
+func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try egwAnswer(name, call.Values, call) }
 
 func egwAnswer(name string, values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	if name == "" {
-		try egwOpen(egwWords(values, "query"), call)
-	} else if name == "books" {
+	if name == "books" {
 		try egwBooks(values)
 	} else if name == "lookup" {
 		try egwLookup(values)

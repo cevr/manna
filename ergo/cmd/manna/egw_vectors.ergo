@@ -11,7 +11,6 @@ import manna/vectors/build/sqlite
 import net
 import os
 import signal
-import strings
 import time
 
 // `manna egw vectors`.
@@ -19,7 +18,7 @@ let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Answe
 
 let egwVectorsForm = arguments.Form{
 	Name:      "vectors",
-	About:     "Build the index egw search finds paragraphs by meaning in",
+	About:     "Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours",
 	Arguments: []arguments.Argument{},
 	Flags:     []arguments.Flag{
 		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output what the build did as JSON; its progress goes to stderr"},
@@ -27,12 +26,6 @@ let egwVectorsForm = arguments.Form{
 		arguments.Flag{Name: "skip-reference", Kind: arguments.Switch, About: "Leave the dictionaries, indexes and Bibles for a later run"},
 	},
 	Commands: []arguments.Form{},
-}
-
-// egwVectorsHelp is a help text with the long description of the command where
-// the help is its own.
-func egwVectorsHelp(help string) string {
-	strings.ReplaceAll(help, "DESCRIPTION\n  "+egwVectorsForm.About+"\n", "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n")
 }
 
 func egwVectors(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {

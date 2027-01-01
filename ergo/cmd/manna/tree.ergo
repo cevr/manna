@@ -1,0 +1,90 @@
+import manna/arguments
+import manna/bible/query
+import os
+import strings
+import time
+
+// mannaForm is the form of the whole command line, with every command in the
+// order in which the help lists them. Sabbath School has
+// lessons to the end of the year to come.
+func mannaForm() arguments.Form needs os.Ambient { formIn(time.NewHost().Now().Calendar().Year) }
+
+func formIn(year int) arguments.Form {
+	arguments.Form{
+		Name:      "manna",
+		About:     "",
+		Arguments: []arguments.Argument{},
+		Flags:     []arguments.Flag{arguments.Flag{Name: "verbose", Kind: arguments.Switch, About: "Enable verbose logging"}},
+		Commands:  []arguments.Form{
+			query.Form("concordance"),
+			query.Form("verse"),
+			findForm,
+			tiesForm,
+			egwForm,
+			checkForm,
+			slidesForm,
+			handbookForm,
+			hymnsForm,
+			websterForm,
+			messagesForm,
+			notesForm,
+			sabbathSchoolForm(year),
+			studiesForm,
+			readingsForm,
+			exportForm,
+			initForm,
+			syncForm,
+			studyForm,
+			topicsForm,
+			wikiForm,
+		},
+	}
+}
+
+// guide is what the help says besides the forms.
+let guide = arguments.Guide{
+	Abouts: func(path []string) []arguments.About {
+		match strings.Join(path, " ") {
+		case "find":
+			findAbouts
+		case "ties":
+			tiesAbouts
+		case "check":
+			checkAbouts
+		case "egw add":
+			egwAddAbouts
+		case "egw remove":
+			egwRemoveAbouts
+		case "egw relink":
+			egwRelinkAbouts
+		case "egw report":
+			egwReportAbouts
+		case "handbook save":
+			handbookAbouts
+		case "study verse", "study strongs":
+			studyAbouts
+		case "wiki topic":
+			wikiTopicAbouts
+		case "wiki matches":
+			wikiMatchesAbouts
+		case "wiki lookup":
+			wikiLookupAbouts
+		case _:
+			if len(path) == 2 && path[0] == "slides" { slidesAbouts(path[1]) } else { []arguments.About{} }
+		}
+	},
+	Short: func(path []string) Option[string] {
+		match strings.Join(path, " ") {
+		case "find":
+			Some[string]{Value: "Find verses from an idea or half-remembered wording"}
+		case "ties":
+			Some[string]{Value: "The verses the pioneers cite beside a verse, with their sources"}
+		case "egw vectors":
+			Some[string]{Value: "Build the index egw search finds paragraphs by meaning in"}
+		case "egw relink":
+			Some[string]{Value: "Read the Bible links of installed books again from their paragraphs"}
+		case _:
+			None
+		}
+	},
+}

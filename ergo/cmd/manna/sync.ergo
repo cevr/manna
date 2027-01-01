@@ -1,4 +1,7 @@
+import manna/arguments
 import manna/command
 
 // `manna sync`.
 let syncCommand = command.Command{Words: []string{"sync"}, Answer: command.Unported}
+
+let syncForm = acting("sync", []arguments.Flag{arguments.Flag{Name: "force", Kind: arguments.Switch, About: ""}})

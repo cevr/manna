@@ -4,13 +4,13 @@ let filing = Form{Name: "notes", About: "", Arguments: []Argument{}, Commands: [
 }}
 
 func filed(line []string) string {
-	match ReadPlaced(filing, false, line, func(path string) Place { if path == "sub" { NoFile{Reason: "Path is not a file: /sub"} } else { At{Path: "/" + path} } }) {
+	match placing(filing, line, func(_ Kind, path string) Place { if path == "sub" { NoFile{Reason: "Path is not a file: /sub"} } else { At{Path: "/" + path} } }) {
 	case Use as use:
 		let mut out = use.Values.Texts("folder")[0]
 		for path in use.Values.Texts("files") { out += " " + path }
 		out
 	case Refused as refused:
-		refused.Message
+		refused.Faults.Text(Plain)
 	case _:
 		""
 	}

@@ -68,7 +68,7 @@ done
 [ -n "$library" ] || fail "no onnxruntime library: build the TypeScript manna (bun run --cwd packages/cli build)"
 
 if [ -z "$built" ]; then
-  "$root/scripts/ergo-build.sh" >&2
+  COMMIT=$(git -C "$root" rev-parse --short HEAD) "$root/scripts/ergo-build.sh" >&2
   built=$root/bin/manna-ergo
 fi
 
@@ -105,8 +105,7 @@ Put back the one from before:
 END
 
 "$new/bin/manna" --help >/dev/null || fail "the new manna does not run; nothing was changed"
-[ "$("$new/bin/manna" --version)" = "$("$ts" --version)" ] ||
-  fail "the new manna does not hand on to $ts; nothing was changed"
+"$new/bin/manna-ts" --version >/dev/null || fail "$ts does not run; nothing was changed"
 
 if [ -d "$prefix" ]; then
   swap "$new" "$prefix" || fail "$prefix could not be replaced; nothing was changed"

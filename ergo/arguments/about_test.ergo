@@ -1,28 +1,36 @@
 import strings
 
-// AnArgumentsUseIsInTheHelp: before " (optional)", and at the end of the line
-// of one that must be given.
-test AnArgumentsUseIsInTheHelp {
-	let form = Form{Name: "find", About: "", Arguments: []Argument{Argument{Name: "query", Kind: Text, Count: Any}}, Flags: []Flag{}, Commands: []Form{}}
-	let abouts = []About{About{Argument: "query", Text: "What it is"}}
-	match ReadWith(form, abouts, false, []string{"--help"}) {
-	case Help as help:
-		assert strings.Contains(help.Text, "  query... string    What it is (optional)\n")
-	case _:
-		assert false
-	}
-	let one = Form{Name: "get", About: "", Arguments: []Argument{Argument{Name: "id", Kind: Whole, Count: One}}, Flags: []Flag{}, Commands: []Form{}}
-	assert strings.Contains(stated(one, []About{About{Argument: "id", Text: "Its number"}}, HelpText(one, []string{"get"})), "  id integer    Its number\n")
+let bare = Guide{Abouts: func(_ []string) []About { []About{} }, Short: func(_ []string) Option[string] { None }}
+
+// under is the form of `manna` with one command.
+func under(f Form) Form { Form{Name: "manna", About: "", Arguments: []Argument{}, Flags: []Flag{Flag{Name: "verbose", Kind: Switch, About: "More"}}, Commands: []Form{f}} }
+
+// reading is what args ask of a command.
+func reading(f Form, args []string) Reading { placing(f, args, func(_ Kind, path string) Place { At{Path: path} }) }
+
+func placing(f Form, args []string, place func(kind Kind, path string) Place) Reading {
+	let mut line = []string{f.Name}
+	for arg in args { line = line.Append(arg) }
+	Read(under(f), line, place)
 }
 
-// AGroupsHelpSaysItsCommandsArguments: the help is of the command that a group's
-// next word names.
-test AGroupsHelpSaysItsCommandsArguments {
-	let one = Form{Name: "get", About: "", Arguments: []Argument{Argument{Name: "id", Kind: Whole, Count: One}}, Flags: []Flag{}, Commands: []Form{}}
-	match ReadWith(Form{Name: "all", About: "", Arguments: []Argument{}, Flags: []Flag{}, Commands: []Form{one}}, []About{About{Argument: "id", Text: "Its number"}}, false, []string{"get", "--help"}) {
-	case Help as help:
-		assert strings.Contains(help.Text, "  id integer    Its number\n")
-	case _:
-		assert false
-	}
+let found = Form{Name: "find", About: "Long words", Arguments: []Argument{Argument{Name: "query", Kind: Text, Count: Any}}, Flags: []Flag{}, Commands: []Form{}}
+let guided = Guide{Abouts: func(path []string) []About { if path == []string{"find"} { []About{About{Argument: "query", Text: "What it is"}} } else { []About{} } }, Short: func(path []string) Option[string] { if path == []string{"find"} { Some[string]{Value: "Short words"} } else { None } }}
+
+// AnArgumentsUseIsInTheHelp, before " (optional)", and a list of commands has
+// the shorter words.
+test AnArgumentsUseIsInTheHelp {
+	let own = HelpText(under(found), []string{"find"}, guided, Plain)
+	assert strings.Contains(own, "  query... string    What it is (optional)\n")
+	assert strings.Contains(own, "DESCRIPTION\n  Long words\n\nUSAGE\n  manna find [flags] [<query...>]\n")
+	let all = HelpText(under(found), []string{}, guided, Plain)
+	assert strings.Contains(all, "SUBCOMMANDS\n  find    Short words\n")
+	assert strings.Contains(all, "USAGE\n  manna <subcommand> [flags]\n\nFLAGS\n  --verbose    More\n")
+}
+
+test AColouredHelpIsPaddedAsAPlainOne {
+	let own = HelpText(under(found), []string{"find"}, guided, Coloured)
+	assert strings.Contains(own, "\x1b[1mUSAGE\x1b[0m\n  \x1b[36mmanna find [flags] [<query...>]\x1b[0m\n")
+	assert strings.Contains(own, "  \x1b[32mquery...\x1b[0m \x1b[2mstring\x1b[0m    What it is\x1b[2m (optional)\x1b[0m\n")
+	assert strings.Contains(own, "  \x1b[32m--help\x1b[0m, \x1b[32m-h\x1b[0m" + strings.Repeat(" ", 58) + "Show help information\n")
 }

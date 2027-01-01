@@ -4,9 +4,12 @@ import manna/arguments
 import manna/typescript
 import os
 
-// placed is where a path that a flag names is, from the working directory.
+// placed is where a path is, by the kind of what it should name.
+func placed(kind arguments.Kind, path string) arguments.Place needs os.Ambient { if kind == arguments.Folder { handbookFolder(path) } else { placedFile(path) } }
+
+// placedFile is where a path that a flag names is, from the working directory.
 // What is there and is no file is refused; a file may be missing.
-func placed(path string) arguments.Place needs os.Ambient {
+func placedFile(path string) arguments.Place needs os.Ambient {
 	let folder = os.NewHost().Getwd() catch {
 	case os.NoWorkdir:
 		return arguments.NoFile{Reason: "a path from the working directory, which cannot be found"}

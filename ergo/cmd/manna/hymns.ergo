@@ -24,22 +24,18 @@ let hymnsForm = arguments.Form{Name: "hymns", About: "", Arguments: []arguments.
 }}
 
 func hymns(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match try read(hymnsForm, call.Args, call) {
-	case Some as use:
-		if len(use.Value.Path) == 1 {
-			try printHelp(arguments.HelpText(hymnsForm, use.Value.Path), call)
-			return
-		}
-		let store = try openHymnal()
-		let text = with context { hymnal.Hymnal: store } {
-			hymnsText(use.Value.Path[1], use.Value.Values) catch {
-			case hymnal.Unavailable as e:
-				return noHymnal(e)
-			}
-		}
-		io.NewHost().Print(text)
-	case None:
+	if len(call.Path) == 1 {
+		printHelp(call.Path)
+		return
 	}
+	let store = try openHymnal()
+	let text = with context { hymnal.Hymnal: store } {
+		hymnsText(call.Path[1], call.Values) catch {
+		case hymnal.Unavailable as e:
+			return noHymnal(e)
+		}
+	}
+	io.NewHost().Print(text)
 }
 
 // hymnsText is what the command name prints.

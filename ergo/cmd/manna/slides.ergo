@@ -1,4 +1,94 @@
+import manna/arguments
 import manna/command
 
 // `manna slides`.
 let slidesCommand = command.Command{Words: []string{"slides"}, Answer: command.Unported}
+
+let slidesForm = arguments.Form{
+	Name:      "slides",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{},
+	Commands:  []arguments.Form{
+		arguments.Form{
+			Name:      "build",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "beat-sheet", Kind: arguments.File, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "out", Kind: arguments.Text, About: "Output .key path (required). A bare name is written as <name>.key next to the beat-sheet."},
+				arguments.Flag{Name: "theme", Kind: arguments.Text, About: "Keynote document theme"},
+				arguments.Flag{Name: "master", Kind: arguments.Text, About: "Master slide name per beat"},
+				arguments.Flag{Name: "open", Kind: arguments.Switch, About: "Leave the deck open in Keynote after build"},
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "swap",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "caption", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "image", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "image-dir", Kind: arguments.Text, About: "Resolve <image> relative to this dir instead of CWD"},
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "list",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit raw JSON instead of a table"},
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "interleave",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "verses", Kind: arguments.File, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "master", Kind: arguments.Text, About: "Master slide for the inserted text slides (must be black)"},
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "insert",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "after", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "image", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "caption", Kind: arguments.Text, About: "On-slide caption for the new slide"},
+				arguments.Flag{Name: "note", Kind: arguments.Text, About: "Presenter note for the new slide"},
+				arguments.Flag{Name: "image-dir", Kind: arguments.Text, About: "Resolve <image> relative to this dir instead of CWD"},
+				arguments.Flag{Name: "master", Kind: arguments.Text, About: "Master slide for the new slide"},
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "move",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "caption", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "anchor", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "before", Kind: arguments.Switch, About: "Place the moved slide BEFORE the anchor (default: after)"},
+			},
+			Commands: []arguments.Form{},
+		},
+	},
+}
+
+let deckAbout = arguments.About{Argument: "deck", Text: "Open document name substring OR a .key path"}
+
+// slidesAbouts is what the arguments of the command called name are for.
+func slidesAbouts(name string) []arguments.About {
+	match name {
+	case "build":
+		[]arguments.About{arguments.About{Argument: "beat-sheet", Text: "beat-sheet.json — { deck, beats:[{ line, image, scene, note? }] }. Image paths resolve relative to this file's directory."}}
+	case "swap":
+		[]arguments.About{deckAbout, arguments.About{Argument: "caption", Text: "Unique substring of the target slide caption"}, arguments.About{Argument: "image", Text: "New image: absolute path, or relative to CWD/--image-dir"}}
+	case "interleave":
+		[]arguments.About{deckAbout, arguments.About{Argument: "verses", Text: "JSON: [{ after: <caption substring>, ref, text }]"}}
+	case "insert":
+		[]arguments.About{deckAbout, arguments.About{Argument: "after", Text: "Caption substring of the slide to insert AFTER"}, arguments.About{Argument: "image", Text: "Image: absolute path, or relative to CWD/--image-dir"}}
+	case "move":
+		[]arguments.About{deckAbout, arguments.About{Argument: "caption", Text: "Caption substring of the slide to MOVE"}, arguments.About{Argument: "anchor", Text: "Caption substring of the slide to move it relative to"}}
+	case _:
+		[]arguments.About{deckAbout}
+	}
+}

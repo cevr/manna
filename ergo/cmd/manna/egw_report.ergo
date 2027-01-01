@@ -4,7 +4,6 @@ import manna/arguments
 import manna/command
 import manna/javascript
 import os
-import strings
 
 // `manna egw report`.
 let egwReportCommand = command.Command{Words: []string{"egw", "report"}, Answer: command.Ported{Run: func(call) { try egwAs("report", call) }}}
@@ -17,12 +16,7 @@ let egwReportForm = arguments.Form{
 	Commands:  []arguments.Form{},
 }
 
-// egwReportHelp is a help text with what the report's name is, which the form
-// of an argument does not say.
-func egwReportHelp(help string) string {
-	let row = "\n  name string    "
-	strings.ReplaceAll(help, row, row+"The report, by name (20261018T090012Z); the newest when left out")
-}
+let egwReportAbouts = []arguments.About{arguments.About{Argument: "name", Text: "The report, by name (20261018T090012Z); the newest when left out"}}
 
 // egwReport opens a report's page in the browser. The text of one is the
 // original's to fetch and to draw.

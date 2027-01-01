@@ -1,4 +1,58 @@
+import manna/arguments
 import manna/command
 
 // `manna wiki`.
 let wikiCommand = command.Command{Words: []string{"wiki"}, Answer: command.Unported}
+
+let wikiForm = arguments.Form{
+	Name:      "wiki",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{},
+	Commands:  []arguments.Form{
+		arguments.Form{
+			Name:      "topics",
+			About:     "",
+			Arguments: []arguments.Argument{},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "query", Kind: arguments.Text, About: "Filter pages by title or slug"},
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "topic",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "slug", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "matches",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "text", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "lookup",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "text", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "context", Kind: arguments.Text, About: "The verse the selection came from, e.g. \"Dan 8:13\""},
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+	},
+}
+
+let wikiTopicAbouts = []arguments.About{arguments.About{Argument: "slug", Text: "The topic page slug"}}
+
+let wikiMatchesAbouts = []arguments.About{arguments.About{Argument: "text", Text: "The text to match against the phrase dictionary"}}
+
+let wikiLookupAbouts = []arguments.About{arguments.About{Argument: "text", Text: "The selected text to look up"}}

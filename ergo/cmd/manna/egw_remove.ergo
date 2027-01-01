@@ -17,6 +17,8 @@ let egwRemoveForm = arguments.Form{
 	Commands:  []arguments.Form{},
 }
 
+let egwRemoveAbouts = []arguments.About{arguments.About{Argument: "code", Text: "The local book's code"}}
+
 // egwRemove finds a missing store and a refused code by reads alone, so that
 // neither writes.
 func egwRemove(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {

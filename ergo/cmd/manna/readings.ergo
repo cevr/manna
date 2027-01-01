@@ -6,4 +6,6 @@ import os
 // `manna readings`.
 let readingsCommand = command.Command{Words: []string{"readings"}, Answer: command.Ported{Run: runReadings}}
 
-func runReadings(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(shelfForm("readings", []arguments.Form{}), notes.Readings(), call) }
+let readingsForm = shelfForm("readings", []arguments.Form{})
+
+func runReadings(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(notes.Readings(), call) }

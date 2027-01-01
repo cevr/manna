@@ -9,7 +9,7 @@ let words = Form{
 }
 
 func path(line []string) []string {
-	match Read(words, false, line) {
+	match reading(words, line) {
 	case Use as use:
 		use.Path
 	case _:
@@ -18,9 +18,9 @@ func path(line []string) []string {
 }
 
 func message(line []string) string {
-	match Read(words, false, line) {
+	match reading(words, line) {
 	case Refused as refused:
-		refused.Message
+		refused.Faults.Text(Plain)
 	case _:
 		""
 	}
@@ -31,7 +31,7 @@ func message(line []string) string {
 law ACommandIsNamedByItsFirstWord(rest []string) {
 	let mut line = []string{"search", "--"}
 	for word in rest { line = line.Append(word) }
-	match Read(words, false, line) {
+	match reading(words, line) {
 	case Use as use:
 		len(rest) > 0 && use.Path == []string{"webster", "search"} && use.Values.Texts("words") == rest
 	case Refused:

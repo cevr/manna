@@ -27,18 +27,11 @@ let handbookAbouts = []arguments.About{arguments.About{Argument: "dir", Text: "D
 let handbookUsage = embedded[string]("handbook.txt")
 
 func runHandbook(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let reading = arguments.WithAbouts(handbookForm, handbookAbouts, arguments.ReadPlaced(handbookForm, call.Verbose, call.Args, handbookFolder))
-	let use = match try used(reading, call) {
-	case Some as asked:
-		asked.Value
-	case None:
-		return
-	}
-	if len(use.Path) == 1 {
+	if len(call.Path) == 1 {
 		io.NewHost().Print(handbookUsage)
 		return
 	}
-	with context { io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } { try saveHandbook(use.Values) }
+	with context { io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } { try saveHandbook(call.Values) }
 }
 
 // handbookFolder is where the folder of the sections is.

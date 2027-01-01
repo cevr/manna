@@ -23,12 +23,7 @@ let checkForm = arguments.Form{
 let checkAbouts = []arguments.About{arguments.About{Argument: "file", Text: "Markdown documents to check"}}
 
 func runCheck(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let values = match try used(arguments.ReadWith(checkForm, checkAbouts, call.Verbose, call.Args), call) {
-	case Some as use:
-		use.Value.Values
-	case None:
-		return
-	}
+	let values = call.Values
 	let documents = with context { notes.Files: notes.NewDisk(fs.NewHost()) } {
 		notes.Documents(values.Texts("file")) catch {
 		case notes.Lost as e:
