@@ -14,8 +14,20 @@
  */
 
 import { describe, expect, it } from 'bun:test';
-import { existsSync, readFileSync } from 'node:fs';
+import {
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readlinkSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+import { Effect, Option } from 'effect';
 
 const APP = join(import.meta.dir, '..');
 const SELF = 'scripts/seam-gone.test.ts';
@@ -57,19 +69,31 @@ const listing = (folder: string) => {
 /** Whether `file` is a test under `infra/`, which `test:infra`'s inputs exclude. */
 const unhashed = (file: string) => file.startsWith('infra/') && /\.test\.[^/]*$/u.test(file);
 
-/** Each hit in `file`'s path and its contents, as `<path>: <name> in the path` or `<path>:<line>: <name>`. */
-const hitsOf = (file: string): ReadonlyArray<string> => {
-  const inPath = found(file).map(({ name }) => `${file}: ${name} in the path`);
-  const path = join(APP, file);
-  if (!existsSync(path)) return inPath;
-  const text = readFileSync(path, 'utf8');
-  return [
-    ...inPath,
-    ...found(text).map(
-      ({ name, index }) => `${file}:${text.slice(0, index).split('\n').length}: ${name}`,
-    ),
-  ];
-};
+/** What git keeps for the entry at `path`, if one is there: a link's target, a file's text. */
+const textOf = (path: string) =>
+  Option.map(Option.fromUndefinedOr(lstatSync(path, { throwIfNoEntry: false })), (entry) => {
+    if (entry.isSymbolicLink()) return readlinkSync(path);
+    return readFileSync(path, 'utf8');
+  });
+
+/**
+ * Each hit in the path and the contents of `file` in `folder`, as `<path>: <name> in the path` or
+ * `<path>:<line>: <name>`. A link's contents are what git keeps for it, the path it points to: git lists the
+ * files behind it under their own paths.
+ */
+const hitsOf =
+  (folder: string) =>
+  (file: string): ReadonlyArray<string> => {
+    const inPath = found(file).map(({ name }) => `${file}: ${name} in the path`);
+    const inText = Option.match(textOf(join(folder, file)), {
+      onNone: () => [],
+      onSome: (text) =>
+        found(text).map(
+          ({ name, index }) => `${file}:${text.slice(0, index).split('\n').length}: ${name}`,
+        ),
+    });
+    return [...inPath, ...inText];
+  };
 
 const lower = (word: string) => word.toLowerCase();
 const upper = (word: string) => word.toUpperCase();
@@ -97,14 +121,34 @@ const writings = (words: ReadonlyArray<string>, separators: ReadonlyArray<string
     ),
   );
 
+/** The hits `plant` finds in an empty folder it fills, which is removed after it. */
+const planted = (plant: (folder: string) => ReadonlyArray<string>) =>
+  Effect.runSync(
+    Effect.acquireUseRelease(
+      Effect.sync(() => mkdtempSync(join(tmpdir(), 'seam-gone-'))),
+      (folder) => Effect.sync(() => plant(folder)),
+      (folder) => Effect.sync(() => rmSync(folder, { recursive: true })),
+    ),
+  );
+
+/** The seam's name in its words, and as one word: this file holds neither whole. */
+const WORDS = ['choices', 'seam'];
+const SEAM = WORDS.map(title).join('');
+
 describe('the seam of Today’s choices', () => {
   it('no file of the package, tracked or not ignored, names the seam of Today’s choices, in its path or its contents', () => {
     const { code, files } = listing(APP);
     expect(code).toBe(0);
     expect(
-      ['src/settings/choices.tsx', 'app/index.tsx', SELF].filter((file) => !files.includes(file)),
+      [
+        'src/settings/choices.tsx',
+        'app/index.tsx',
+        'app-one3/native',
+        'native/natural/Natural.swift',
+        SELF,
+      ].filter((file) => !files.includes(file)),
     ).toEqual([]);
-    expect(files.filter((file) => !unhashed(file)).flatMap(hitsOf)).toEqual([]);
+    expect(files.filter((file) => !unhashed(file)).flatMap(hitsOf(APP))).toEqual([]);
   });
 
   it('finds each name in any casing, with any separators between its words, in a path or in a line of code', () => {
@@ -121,6 +165,25 @@ describe('the seam of Today’s choices', () => {
       ].filter((text) => found(text).length !== 1),
     );
     expect(missed).toEqual([]);
+  });
+
+  it('finds a name in a file behind a linked folder, by the file’s own path', () => {
+    const hits = planted((folder) => {
+      mkdirSync(join(folder, 'native'));
+      mkdirSync(join(folder, 'app-one3'));
+      writeFileSync(join(folder, 'native/Voice.swift'), `import UIKit\nlet ${SEAM} = 1\n`);
+      symlinkSync('../native', join(folder, 'app-one3/native'));
+      return ['app-one3/native', 'native/Voice.swift'].flatMap(hitsOf(folder));
+    });
+    expect(hits).toEqual([`native/Voice.swift:2: ${WORDS.join(' ')}`]);
+  });
+
+  it('finds a name in the path a link points to, whether or not anything is there', () => {
+    const hits = planted((folder) => {
+      symlinkSync(`../${SEAM}`, join(folder, 'native'));
+      return hitsOf(folder)('native');
+    });
+    expect(hits).toEqual([`native:1: ${WORDS.join(' ')}`]);
   });
 
   it('leaves prose about the reader’s choices on Today, and other choices, alone', () => {
