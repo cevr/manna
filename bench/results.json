@@ -74,25 +74,25 @@
       },
       "egw-vectors": {
         "printed": 529,
-        "instructions": 2763225584,
-        "peak": 151848016,
-        "rss": 184778752,
-        "cpu_us": 248361,
-        "start_us": 397593,
-        "wall_us": 399090,
-        "allocations": 390332,
-        "allocated": 209738896
+        "instructions": 2824180965,
+        "peak": 151618616,
+        "rss": 185516032,
+        "cpu_us": 276865,
+        "start_us": 419739,
+        "wall_us": 423326,
+        "allocations": 390324,
+        "allocated": 209780312
       },
       "egw-vectors-again": {
         "printed": 538,
-        "instructions": 3473957830,
-        "peak": 69337760,
-        "rss": 79069184,
-        "cpu_us": 219598,
-        "start_us": 223898,
-        "wall_us": 225244,
-        "allocations": 1715270,
-        "allocated": 376621288
+        "instructions": 3451052271,
+        "peak": 71418528,
+        "rss": 80920576,
+        "cpu_us": 241267,
+        "start_us": 253985,
+        "wall_us": 255285,
+        "allocations": 1715259,
+        "allocated": 376625720
       },
       "vector-scan": {
         "printed": 201,
@@ -167,21 +167,21 @@
       },
       "egw-vectors": {
         "printed": 529,
-        "instructions": 10104242657,
-        "peak": 262423776,
-        "rss": 508329984,
-        "cpu_us": 1010821,
-        "start_us": 884108,
-        "wall_us": 896657
+        "instructions": 10112740480,
+        "peak": 292046216,
+        "rss": 537214976,
+        "cpu_us": 1057297,
+        "start_us": 1063960,
+        "wall_us": 1077395
       },
       "egw-vectors-again": {
         "printed": 538,
-        "instructions": 13548364085,
-        "peak": 102777576,
-        "rss": 181420032,
-        "cpu_us": 1383766,
-        "start_us": 1275252,
-        "wall_us": 1282011
+        "instructions": 13573195533,
+        "peak": 96207616,
+        "rss": 180207616,
+        "cpu_us": 1380577,
+        "start_us": 1452217,
+        "wall_us": 1458414
       },
       "vector-scan": {
         "printed": 201,
