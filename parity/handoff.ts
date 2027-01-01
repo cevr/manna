@@ -14,7 +14,7 @@ import { root } from './world.ts';
  *  waits for a signal and reports which one came. */
 const STUB = `#!/bin/sh
 echo "pid $$"
-if [ "$2" = wait ]; then
+if [ "$4" = wait ]; then
   trap 'echo int; exit 9' INT
   trap 'echo term; exit 8' TERM
   echo ready
@@ -24,34 +24,15 @@ for a in "$@"; do printf '<%s>\\n' "$a"; done
 pwd
 env | sort
 for fd in 0 1 2; do if [ -t $fd ]; then echo "terminal $fd"; fi; done
-if [ "$2" != terminal ]; then cat; fi
+if [ "$4" != terminal ]; then cat; fi
 echo problem >&2
 exit 7
 `;
 
-/** `--wizard` stays the TypeScript CLI's own, so these lines are handed on
- *  whichever commands are ported. */
-const ARGS = ['hymns', '--wizard', '', 'a b', "'q'", '--x=1', 'é', '*', '-', '--', '--help'];
-
-/** Lines of `manna egw` that Ergo answers alone. From a home that is not there each
- *  ends before it asks the library for anything. */
-const ANSWERED = [
-  ['books'],
-  ['lookup', 'GC 1.1'],
-  ['commentary', 'Genesis 1:1'],
-  ['catalog'],
-  ['download', 'GC'],
-  ['sync'],
-  ['relink'],
-  ['add', 'no-such-file'],
-  ['remove', 'GC'],
-  ['vectors'],
-  ['daemon', '--stop'],
-  ['search', 'grace'],
-  ['search', 'grace', '--remote', '--lang', 'es', '--limit=3', '--json'],
-  ['study'],
-  ['study', 'grace', '--pioneers', '--dry-run'],
-];
+/** The search of the publisher's service stays the TypeScript CLI's own, so these
+ *  lines are handed on whichever commands are ported. */
+const REMOTE = ['egw', 'search', '--remote'];
+const ARGS = [...REMOTE, '', 'a b', "'q'", 'é', '*', '-', '--', '--x=1', '--help'];
 const ENV = { PATH: '/usr/bin:/bin', HOME: '/nonexistent', EQUALS: 'a=b', EMPTY: '', ACCENT: 'é' };
 
 /** Ways the hand-off changed what the TypeScript binary is given. */
@@ -121,21 +102,14 @@ const check = Effect.fn('check')(function* (binary: string) {
   const onTerminal = yield* observe([
     '/bin/sh',
     '-c',
-    'exec /usr/bin/script -q /dev/null "$1" hymns terminal --wizard </dev/null',
+    'exec /usr/bin/script -q /dev/null "$1" egw search --remote terminal </dev/null',
     'sh',
     installed,
   ]);
-  const interrupted = yield* observe(
-    [installed, 'hymns', 'wait', '--wizard'],
-    Option.some('SIGINT'),
-  );
-  const terminated = yield* observe(
-    [installed, 'hymns', 'wait', '--wizard'],
-    Option.some('SIGTERM'),
-  );
-  const answered = yield* Effect.forEach(ANSWERED, (line) => observe([installed, 'egw', ...line]));
+  const interrupted = yield* observe([installed, ...REMOTE, 'wait'], Option.some('SIGINT'));
+  const terminated = yield* observe([installed, ...REMOTE, 'wait'], Option.some('SIGTERM'));
   yield* fs.remove(stub);
-  const missing = yield* observe([installed, 'hymns', '--wizard']);
+  const missing = yield* observe([installed, ...REMOTE, 'x']);
   const held = {
     'arguments, input, output, status, environment or folder': Equal.equals(
       given.result,
@@ -146,7 +120,6 @@ const check = Effect.fn('check')(function* (binary: string) {
     'the terminal': ['0', '1', '2'].every((fd) => onTerminal.result.out.includes(`terminal ${fd}`)),
     'an interrupt': interrupted.result.code === 9 && interrupted.result.out.includes('int\n'),
     'a termination': terminated.result.code === 8 && terminated.result.out.includes('term\n'),
-    'no line of egw that Ergo answers': answered.every(({ result }) => !result.out.includes('pid')),
     'a missing TypeScript binary':
       missing.result.code === 1 && missing.result.err.includes(`is missing: ${stub}\n`),
   };

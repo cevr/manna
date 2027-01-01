@@ -21,7 +21,8 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   a store differs from the header, then compares stdout, stderr and the exit
   status byte for byte. With `--alone` a copy of the binary runs with no TypeScript
   binary beside it, so a command that is handed on fails. A usage step compares only its exit status and that
-  stderr is not empty (help layout is Ergo's own). A step that `fails` compares
+  stderr is not empty (its text may hold the time or a path; `suites/lines.ts` holds
+  every help and refusal byte for byte). A step that `fails` compares
   also all that was printed before the failure's own words.
 - `law.sh --case=<suite>`, once for each suite: the whole proof of a command, from a clone
   with nothing built. It installs the packages, builds the compiler that `ergo-toolchain.json` pins

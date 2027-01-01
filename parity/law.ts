@@ -15,7 +15,10 @@ import { root } from './world.ts';
 const SEEDS = [42, 7];
 
 /** The checks of a command beside its suite. */
-const MORE = new Map([['egw-vectors', ['egw-vectors-stop.ts']]]);
+const MORE = new Map([
+  ['egw-vectors', ['egw-vectors-stop.ts']],
+  ['lines', ['wizard.ts']],
+]);
 
 class LawFailed extends Schema.TaggedError<LawFailed>()('LawFailed', {
   line: Schema.String,
