@@ -1,5 +1,6 @@
 import filepath
 import fs
+import go manna/cmd/manna/line
 import io
 import manna/arguments
 import manna/command
@@ -7,12 +8,10 @@ import manna/find/encoder
 import manna/vectors/build
 import manna/vectors/build/documents
 import manna/vectors/build/sqlite
-import net
 import os
 import signal
 import strings
 import time
-import timeout
 
 // `manna egw vectors`.
 let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Answer: command.Ported{Run: func(call) { try egwAs("vectors", call) }}}
@@ -84,22 +83,6 @@ func buildVectors(values arguments.Values) build.Built fails build.Unavailable |
 
 // retireDaemon asks the search daemon at a socket to end, when one is there: it
 // holds the old index. One that does not answer in time is left.
-func retireDaemon(socket string) needs os.Ambient | go.Foreign {
-	with context { time.Scheduler: NewLiveScheduler() } {
-		timeout.After(1500ms) { try askToEnd(net.NewHost(), socket) } catch {
-		case timeout.Expired, net.Failed, net.DialFailed, net.Denied, net.Unsupported:
-		}
-	}
-}
-
-// askToEnd sends the one request and waits for its answer, a line.
-func askToEnd(host net.Host, socket string) fails net.Failed | net.DialFailed | net.Denied | net.Unsupported {
-	let daemon = try host.DialUnix(socket)
-	try daemon.Write("{\"_tag\":\"Request\",\"id\":0,\"tag\":\"daemon.shutdown\",\"payload\":null,\"headers\":[]}\n")
-	let mut answer = ""
-	for !strings.Contains(answer, "\n") {
-		let more = try daemon.Read()
-		if more == "" { return }
-		answer += more
-	}
+func retireDaemon(socket string) needs go.Foreign {
+	let _ = line.Ask(socket, "{\"_tag\":\"Request\",\"id\":0,\"tag\":\"daemon.shutdown\",\"payload\":null,\"headers\":[]}\n", 1500)
 }

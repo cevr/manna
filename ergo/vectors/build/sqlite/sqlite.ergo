@@ -127,7 +127,9 @@ func Hashes(v Kept) []string fails build.Unavailable needs go.Foreign {
 	}
 }
 
-func bytes(text string) sql.Value { sql.Bytes{B: []byte{}.AppendString(text)} }
+// bytes is a text as a column of bytes. It gives the variant: a program in which
+// a call gives a sql.Value holds each value of every row in a box.
+func bytes(text string) sql.Bytes { sql.Bytes{B: []byte{}.AppendString(text)} }
 
 // stored is how many vectors one statement stores.
 let stored = 256
@@ -143,6 +145,8 @@ func Keep(v Kept, own []build.Vector) fails build.Unavailable needs go.Foreign {
 func Vectors(v Kept, hashes []string) []build.Vector fails build.Unavailable needs go.Foreign {
 	if len(hashes) == 0 { return []build.Vector{} }
 	let marks = strings.Join(slices.Repeat([]string{"?"}, len(hashes)), ", ")
-	let rows = try v.rowsIn("SELECT hash, vector FROM vectors WHERE hash IN ("+marks+")", slices.Transform(hashes, bytes))
+	let mut args = []sql.Value{}
+	for hash in hashes { args = args.Append(bytes(hash)) }
+	let rows = try v.rowsIn("SELECT hash, vector FROM vectors WHERE hash IN ("+marks+")", args)
 	slices.Transform(rows, func(row sql.Row) build.Vector { build.Vector{Hash: store.Bytes(row, 0), Row: store.Bytes(row, 1)} })
 }

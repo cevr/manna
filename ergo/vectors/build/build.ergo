@@ -415,7 +415,7 @@ func writePart(build Build, part int) (int, bool) fails Unavailable needs Store 
 	}
 	let key = "index " + parts[part]
 	let sum = hex.Encode(digest.Digest())
-	let head = vectors.Head(vectors.Model, ranges, names)
+	let head = vectors.Encode(vectors.Model, ranges, names, []byte{})
 	let size = match sizeOf(build.files, path) {
 	case Some as there:
 		there.Value
