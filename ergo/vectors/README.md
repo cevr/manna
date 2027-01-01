@@ -16,4 +16,4 @@ bun parity/mutants.ts --case=egw-vectors
 bun parity/egw-vectors-stop.ts                 # stopped by a signal, then gone on with
 ```
 
-No command scans the index yet: `egw search` and its daemon will.
+`manna egw search` and its daemon scan the index (`../search`).

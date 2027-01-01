@@ -1,13 +1,14 @@
 import filepath
 import fs
-import go manna/cmd/manna/line
 import io
 import manna/arguments
 import manna/command
 import manna/find/encoder
+import manna/search/daemon
 import manna/vectors/build
 import manna/vectors/build/documents
 import manna/vectors/build/sqlite
+import net
 import os
 import signal
 import strings
@@ -83,6 +84,6 @@ func buildVectors(values arguments.Values) build.Built fails build.Unavailable |
 
 // retireDaemon asks the search daemon at a socket to end, when one is there: it
 // holds the old index. One that does not answer in time is left.
-func retireDaemon(socket string) needs go.Foreign {
-	let _ = line.Ask(socket, "{\"_tag\":\"Request\",\"id\":0,\"tag\":\"daemon.shutdown\",\"payload\":null,\"headers\":[]}\n", 1500)
+func retireDaemon(socket string) needs os.Ambient {
+	with context { net.UnixNetwork: net.NewHost(), time.Scheduler: NewLiveScheduler() } { daemon.End(socket) }
 }
