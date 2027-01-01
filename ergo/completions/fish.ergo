@@ -1,0 +1,63 @@
+import slices
+import strings
+
+let fishStart = embedded[string]("fish.txt")
+
+func fish(root Command) string {
+	let mut out = lines{all: []string{}}
+	fishCommand(&out, root, []string{})
+	fishStart + strings.Join(out.all, "\n") + "\n\n###-end-manna-completions-###\n"
+}
+
+func fishText(text string) string { strings.ReplaceAll(strings.ReplaceAll(text, "\\", "\\\\"), "'", "\\'") }
+
+func fishAbout(text string) string { if text == "" { "" } else { " -d '" + fishText(text) + "'" } }
+
+// fishWhen is where the command at path is being completed.
+func fishWhen(c Command, path []string) string {
+	let subs = strings.Join(slices.Transform(c.Commands, func(sub) { sub.Name }), " ")
+	if len(path) == 0 { return if subs == "" { "" } else { "__fish_use_subcommand" } }
+	let seen = strings.Join(slices.Transform(path, func(word) { "__fish_seen_subcommand_from " + word }), "; and ")
+	if subs == "" { seen } else { seen + "; and not __fish_seen_subcommand_from " + subs }
+}
+
+// fishUnused is that a flag is not on the line yet.
+func fishUnused(f Flag) string { "not __fish_contains_opt " + (if f.Letter == "" { "" } else { "-s " + f.Letter + " " }) + f.Name + (if f.Takes == Nothing { " no-" + f.Name } else { "" }) }
+
+func fishLine(when string, rest string) string { "complete -c manna" + (if when == "" { "" } else { " -n '" + when + "'" }) + " " + rest }
+
+func fishValue(takes Value) string {
+	match takes {
+	case Nothing:
+		""
+	case Choice as choice:
+		" -r -f -a '" + strings.Join(choice.Words, " ") + "'"
+	case File, Folder:
+		" -r -F"
+	case Text, Integer:
+		" -r -f"
+	}
+}
+
+func fishCommand(out mut lines, c Command, path []string) {
+	let when = fishWhen(c, path)
+	if !slices.Any(c.Arguments, func(a) { a.Takes == File || a.Takes == Folder }) { out.line(fishLine(when, "-f")) }
+	for sub in c.Commands { out.line(fishLine(when, "-f -a '" + sub.Name + "'" + fishAbout(sub.About))) }
+	for f in c.Flags {
+		let unused = if f.Takes == Nothing { fishUnused(f) } else { "begin; " + fishUnused(f) + "; or contains -- (commandline -poc)[-1] " + strings.Join(named(f), " ") + "; end" }
+		let at = strings.Join(slices.Filter([]string{when, if f.Again { "" } else { unused }}, func(part) { part != "" }), "; and ")
+		out.line(fishLine(at, "-l " + f.Name + (if f.Letter == "" { "" } else { " -s " + f.Letter }) + fishAbout(f.About) + fishValue(f.Takes)))
+		if f.Takes == Nothing { out.line(fishLine(at, "-l no-" + f.Name + fishDisable(f))) }
+	}
+	for f in c.Flags {
+		let at = (if when == "" { "" } else { when + "; and " }) + "not string match -q -- \"-*\" (commandline -ct)" + (if f.Again { "" } else { "; and " + fishUnused(f) })
+		out.line(fishLine(at, "-f -a '--" + f.Name + "'" + fishAbout(f.About)))
+		if f.Takes == Nothing { out.line(fishLine(at, "-f -a '--no-" + f.Name + "'" + fishDisable(f))) }
+	}
+	for a in c.Arguments {
+		if a.Takes != Text && a.Takes != Integer { out.line(fishLine(when, strings.TrimPrefix(fishValue(a.Takes), " ") + fishAbout(a.About))) }
+	}
+	for sub in c.Commands { fishCommand(&out, sub, path.Append(sub.Name)) }
+}
+
+func fishDisable(f Flag) string { if f.About == "" { "" } else { fishAbout("Disable " + f.Name) } }

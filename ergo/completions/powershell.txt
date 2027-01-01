@@ -1,0 +1,11 @@
+###-begin-manna-completions-###
+#
+# Static completion script for PowerShell
+#
+# Installation:
+#   manna --completions powershell > manna-completion.ps1
+#   then add this line to your $PROFILE (use the full path to the file):
+#   . <PATH>\manna-completion.ps1
+#
+
+$global:_manna_Completions = [hashtable]::new([System.StringComparer]::Ordinal)

@@ -1,0 +1,63 @@
+import manna/javascript
+import slices
+import strconv
+import strings
+
+let powershellStart = embedded[string]("powershell.txt")
+let powershellEnd = embedded[string]("powershell_end.txt")
+
+func powershell(root Command) string {
+	let mut out = lines{all: []string{}}
+	powershellCommand(&out, root, "")
+	powershellStart + strings.Join(out.all, "\n") + "\n" + powershellEnd
+}
+
+// quoted is a text in PowerShell's quotes, with what ASCII does not have as
+// its code units.
+func quoted(text string) string {
+	let mut parts = []string{}
+	let mut literal = ""
+	for unit in javascript.Units(text) {
+		if unit >= 32 && unit < 128 {
+			literal = literal + (if unit == 39 { "''" } else { javascript.FromUnits([]int{unit}) })
+			continue
+		}
+		if literal != "" || len(parts) == 0 { parts = parts.Append("'" + literal + "'") }
+		literal = ""
+		let hex = strings.ToUpper(strconv.FormatInt(int64(unit), 16))
+		parts = parts.Append("[char]0x" + strings.Repeat("0", 4 - len(hex)) + hex)
+	}
+	if literal != "" || len(parts) == 0 { parts = parts.Append("'" + literal + "'") }
+	if len(parts) == 1 { parts[0] } else { "(" + strings.Join(parts, " + ") + ")" }
+}
+
+func quotedOr(text string) string { if text == "" { "$null" } else { quoted(text) } }
+
+func quotedAll(texts []string) string { "@(" + strings.Join(slices.Transform(texts, quoted), ", ") + ")" }
+
+func powershellValue(takes Value) string {
+	match takes {
+	case Choice as choice:
+		"values = " + quotedAll(choice.Words) + "; pathType = $null"
+	case File:
+		"values = @(); pathType = 'file'"
+	case Folder:
+		"values = @(); pathType = 'directory'"
+	case Nothing, Text, Integer:
+		"values = @(); pathType = $null"
+	}
+}
+
+func powershellList(name string, entries []string) []string {
+	if len(entries) == 0 { return []string{"  " + name + " = @()"} }
+	slices.Concat([]string{"  " + name + " = @("}, slices.Transform(entries, func(entry) { "    @{ name = " + entry + " }" })).Append("  )")
+}
+
+func powershellCommand(out mut lines, c Command, path string) {
+	out.line("$global:_manna_Completions[" + quoted(path) + "] = @{")
+	out.add(powershellList("subcommands", slices.Transform(c.Commands, func(sub) { quoted(sub.Name) + "; description = " + quotedOr(sub.About) })))
+	out.add(powershellList("flags", slices.Transform(c.Flags, func(f) { quoted(f.Name) + "; forms = " + quotedAll(named(f)) + "; takesValue = $" + (if f.Takes == Nothing { "false; negation = " + quoted("--no-" + f.Name) } else { "true" }) + "; " + (if f.Again { "repeatable = $true; " } else { "" }) + powershellValue(f.Takes) + "; description = " + quotedOr(f.About) })))
+	out.add(powershellList("arguments", slices.Transform(c.Arguments, func(a) { quoted(a.Name) + "; variadic = $" + (if a.Variadic { "true; " } else { "false; " }) + powershellValue(a.Takes) + "; description = " + quotedOr(a.About) })))
+	out.line("}")
+	for sub in c.Commands { powershellCommand(&out, sub, if path == "" { sub.Name } else { path + " " + sub.Name }) }
+}

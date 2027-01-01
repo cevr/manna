@@ -1,0 +1,8 @@
+###-begin-manna-completions-###
+#
+# Static completion script for Fish
+#
+# Installation:
+#   manna --completions fish > ~/.config/fish/completions/manna.fish
+#
+

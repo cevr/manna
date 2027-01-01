@@ -1,0 +1,10 @@
+#compdef manna
+###-begin-manna-completions-###
+#
+# Static completion script for Zsh
+#
+# Installation:
+#   manna --completions zsh > ~/.zsh/completions/_manna
+#   then add ~/.zsh/completions to your fpath
+#
+
