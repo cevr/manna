@@ -1,0 +1,26 @@
+chapter = "In 1798, the year the count ended, a French army took Rome."
+key = "Do not let a learner carry away that the French Revolution happened in 1798."
+outline = "The Horn's Dominion Taken Away"
+source = "Smith, DAR 275.1"
+slides = "Slides 54. 1798: The Horn Is Stopped"
+pictures = 20
+wide = 13
+marks = [3, 3, 2, 2, 2, 1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-144-1"
+
+[[deeper]]
+chapter = "dar-11"
+at = "dar-275-1"
+
+[[deeper]]
+chapter = "sdp-17"
+at = "sdp-244-2"
+
+[[deeper]]
+chapter = "gc-15"
+at = "gc-266-3"

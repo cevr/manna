@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 449" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The bull comes, Luther burns it, and the emperor calls him to Worms</title>
+<rect x="0.0" y="0.0" width="350.0" height="448.5" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -36 H34 V34 H-34 Z" fill="#f6ecd2" /><path d="M-42 -44 H42 V-32 H-42 Z M-42 30 H42 V42 H-42 Z" fill="#8c5a3a" /><g transform="translate(0 20) scale(1)"><circle r="9" fill="#8a4322"/></g></g>
+<text x="128.0" y="62.9" font-size="17" fill="#2b2a26" font-weight="700" >The bull comes</text>
+<text x="128.0" y="84.2" font-size="17" fill="#2b2a26" >Rome condemns him.</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="128.3" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 216.1) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-26 40 Q-44 12 -16 -14 Q-14 0 -4 -4 Q-10 -30 10 -46 Q8 -22 24 -12 Q44 14 26 40 Z" fill="#e58a2e" /><path d="M-10 40 Q-20 24 -2 8 Q16 24 10 40 Z" fill="#f5cf6a" /></g>
+<text x="128.0" y="179.2" font-size="17" fill="#2b2a26" font-weight="700" >Luther burns it</text>
+<text x="128.0" y="200.4" font-size="17" fill="#2b2a26" >before the students</text>
+<text x="128.0" y="221.7" font-size="17" fill="#2b2a26" >and the people.</text>
+<text x="128.0" y="242.9" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >The Great Controversy,</text>
+<text x="128.0" y="264.1" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >142</text>
+<path d="M175 284.25 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="308.3" width="326.0" height="128.3" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 372.4) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 0) scale(1)"><g transform="translate(0 2)"><path d="M-16 40 Q-20 -2 0 -4 Q20 -2 16 40 Z" fill="#8a4322" /><circle cy="-16" r="11" fill="#d9ab84"/><path d="M-12 -22 V-36 L-5 -29 L0 -38 L5 -29 L12 -36 V-22 Z" fill="#d9a93f" /></g></g></g>
+<text x="128.0" y="335.4" font-size="17" fill="#2b2a26" font-weight="700" >The emperor calls</text>
+<text x="128.0" y="356.6" font-size="17" fill="#2b2a26" font-weight="700" >him</text>
+<text x="128.0" y="377.9" font-size="17" fill="#2b2a26" >to answer at Worms.</text>
+<text x="128.0" y="399.1" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >The Great Controversy,</text>
+<text x="128.0" y="420.4" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >145</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 202" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The 1260 years, from 538 to 1798</title>
+<rect x="0.0" y="0.0" width="350.0" height="202.3" fill="#f7f2e7"/>
+<path d="M40.8 78.19999999999999 H309.2" fill="none" stroke="#2b2a26" stroke-width="15.3"/>
+<path d="M40.8 78.19999999999999 H309.2" fill="none" stroke="#d9a93f" stroke-width="10.2"/>
+<path d="M40.8 61.19999999999999 v34 M309.2 61.19999999999999 v34" fill="none" stroke="#2b2a26" stroke-width="4"/>
+<text x="40.8" y="52.7" font-size="22.1" fill="#2b2a26" font-weight="700" text-anchor="middle">538</text>
+<text x="309.2" y="52.7" font-size="22.1" fill="#2b2a26" font-weight="700" text-anchor="middle">1798</text>
+<text x="175.0" y="62.0" font-size="20.4" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#8a4322" >1260 years</text>
+<text x="12.0" y="115.6" font-size="17" fill="#2b2a26" >Rome is open</text>
+<text x="12.0" y="136.8" font-size="17" fill="#2b2a26" >to the pope.</text>
+<text x="338.0" y="115.6" font-size="17" fill="#2b2a26" text-anchor="end">The French</text>
+<text x="338.0" y="136.8" font-size="17" fill="#2b2a26" text-anchor="end">take the pope.</text>
+<rect x="66.2" y="156.4" width="217.6" height="35.7" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="175.0" y="180.2" font-size="19.549999999999997" fill="#2b2a26" font-weight="700" text-anchor="middle">538 + 1260 = 1798</text>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "picture": {
+    "file": "pictures/052-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "A great book lies open on a stone in a vault. The chain and the padlock lie loose beside it, and light falls on the pages.",
+    "caption": "“The entrance of thy words giveth light.” Psalm 119:130"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "gc",
+      "where": "Chapter 5, “John Wycliffe”, pages 79–96",
+      "text": "At last the work was completed—the first English translation of the Bible ever made. The word of God was opened to England. The Reformer feared not now the prison or the stake. He had placed in the hands of the English people a light which should never be extinguished. In giving the Bible to his countrymen, he had done more to break the fetters of ignorance and vice, more to liberate and elevate his country, than was ever achieved by the most brilliant victories on fields of battle.",
+      "ref": "GC 88.2"
+    },
+    {
+      "book": "gc",
+      "where": "Chapter 6, “Huss and Jerome”, pages 97–119",
+      "text": "So perished God’s faithful light bearers. But the light of the truths which they proclaimed—the light of their heroic example—could not be extinguished. As well might men attempt to turn back the sun in its course as to prevent the dawning of that day which was even then breaking upon the world.",
+      "ref": "GC 115.2"
+    },
+    {
+      "book": "sdp",
+      "where": "Chapter 17, “The Work of the Mystery of Iniquity (Chapter 11:32-45)”, pages 235–249",
+      "text": "Wycliffe, called “the Morning Star of the Reformation,” in the fourteenth century, translated the Bible into English. He wrote tracts showing the fallacy of the papal system. He, in England, like Daniel of old, was in close touch with the king, and the light of the gospel was having its effect. To the ruler on the throne, and the students in the universities, Wycliffe gave the gospel. His followers, known as Lollards, were bitterly persecuted, but never wholly exterminated; and it is their descendants, who, as Puritans, brought Protestantism to America.",
+      "ref": "SDP 239.1"
+    }
+  ]
+}

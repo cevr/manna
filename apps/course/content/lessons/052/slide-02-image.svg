@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Three men who gave the Bible back</title>
+<rect x="0.0" y="0.0" width="640.0" height="360.0" fill="#000"/>
+<rect x="10.0" y="26.0" width="193.3" height="200.0" fill="#f7f2e7"/>
+<g transform="translate(106.7 126.0) scale(1.35)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-40 -2 H24 V40 H-40 Z" fill="#f6ecd2" /><path d="M-32 10 H6 M-32 19 H2 M-32 28 H-8" fill="none" stroke="#5b574c" stroke-width="3"/><path d="M4 22 Q10 -20 46 -44 Q42 -8 14 16 Z" fill="#fff" /></g>
+<text x="106.7" y="259.0" font-size="22" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">Wycliffe</text>
+<text x="106.7" y="285.4" font-size="18.7" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">England</text>
+<rect x="223.3" y="26.0" width="193.3" height="200.0" fill="#f7f2e7"/>
+<g transform="translate(320.0 126.0) scale(1.35)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<text x="320.0" y="259.0" font-size="22" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">Huss</text>
+<text x="320.0" y="285.4" font-size="18.7" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">Prague</text>
+<rect x="436.7" y="26.0" width="193.3" height="200.0" fill="#f7f2e7"/>
+<g transform="translate(533.3 126.0) scale(1.35)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 36 C-62 -6 -36 -48 0 -18 C36 -48 62 -6 0 36 Z" fill="#8a4322" /></g>
+<text x="533.3" y="259.0" font-size="22" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">Jerome</text>
+<text x="533.3" y="285.4" font-size="18.7" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">Prague</text>
+</svg>

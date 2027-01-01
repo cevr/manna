@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The sum: 538, and 1260 more, makes 1798</title>
+<rect x="0.0" y="0.0" width="350.0" height="432.3" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><text x="0" y="14.399999999999999" font-size="40" text-anchor="middle" font-weight="700" stroke="none" fill="#2b2a26" >538</text></g>
+<text x="128.0" y="41.6" font-size="17" fill="#2b2a26" font-weight="700" >Start here</text>
+<text x="128.0" y="62.9" font-size="17" fill="#2b2a26" >The Ostrogoths leave</text>
+<text x="128.0" y="84.2" font-size="17" fill="#2b2a26" >Rome, and the years</text>
+<text x="128.0" y="105.4" font-size="17" fill="#2b2a26" >begin.</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 208.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><text x="0" y="12.24" font-size="34" text-anchor="middle" font-weight="700" stroke="none" fill="#2b2a26" >+1260</text></g>
+<text x="128.0" y="192.3" font-size="17" fill="#2b2a26" font-weight="700" >Count on</text>
+<text x="128.0" y="213.5" font-size="17" fill="#2b2a26" >a day for a year.</text>
+<text x="128.0" y="234.8" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Numbers 14:34</text>
+<path d="M175 268 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="292.0" width="326.0" height="128.3" fill="#f6e3ae" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 356.1) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><text x="0" y="14.399999999999999" font-size="40" text-anchor="middle" font-weight="700" stroke="none" fill="#2b2a26" >1798</text></g>
+<text x="128.0" y="319.1" font-size="17" fill="#2b2a26" font-weight="700" >Stop here</text>
+<text x="128.0" y="340.4" font-size="17" fill="#2b2a26" >A French army takes</text>
+<text x="128.0" y="361.6" font-size="17" fill="#2b2a26" >the pope prisoner.</text>
+<text x="128.0" y="382.9" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >The Great Controversy,</text>
+<text x="128.0" y="404.1" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >266</text>
+</svg>

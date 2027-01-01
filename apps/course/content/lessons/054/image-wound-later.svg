@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The head is wounded in 1798, and the healing comes in a later lesson</title>
+<rect x="0.0" y="0.0" width="640.0" height="330.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="291.0" height="306.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(157.5 109.0) scale(1.15)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 0) scale(1)"><path d="M-22 40 Q-28 -22 26 -50 Q6 -14 12 40 Z" fill="#b08a5e" /><path d="M-14 26 Q-4 16 6 24 Q-4 34 -14 26 Z" fill="#8a4322" /></g><path d="M-30 -6 L26 14" fill="none" stroke="#8a4322" stroke-width="7"/></g>
+<text x="157.5" y="213.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Wounded to death</text>
+<text x="157.5" y="241.3" font-size="22" fill="#2b2a26" text-anchor="middle">in 1798</text>
+<text x="157.5" y="268.8" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Revelation 13:3</text>
+<path d="M308 165 h23 m-9 -8 l9 8 l-9 8" fill="none" stroke="#8a4322" stroke-width="4"/>
+<rect x="337.0" y="12.0" width="291.0" height="306.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(482.5 109.0) scale(1.15)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 0) scale(0.95)"><path d="M-34 -36 H34 V34 H-34 Z" fill="#f6ecd2" /><path d="M-42 -44 H42 V-32 H-42 Z M-42 30 H42 V42 H-42 Z" fill="#8c5a3a" /></g><text x="0" y="14" font-size="40" text-anchor="middle" font-weight="700" stroke="none" fill="#2b2a26" >?</text></g>
+<text x="482.5" y="213.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Healed</text>
+<text x="482.5" y="241.3" font-size="22" fill="#2b2a26" text-anchor="middle">That is for a later</text>
+<text x="482.5" y="268.8" font-size="22" fill="#2b2a26" text-anchor="middle">lesson.</text>
+<text x="482.5" y="296.3" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Revelation 13:3</text>
+</svg>

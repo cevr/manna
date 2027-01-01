@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 298" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">One thing told in three ways: plucked up, fell, and subdued</title>
+<rect x="0.0" y="0.0" width="640.0" height="298.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="197.3" height="274.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(110.7 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 34 H60" fill="none" stroke="#2b2a26" stroke-width="3"/><path d="M-51 34 Q-50 4 -44 -26 Q-36 4 -37 34 Z" fill="#e6d8b4" /><path d="M37 34 Q38 4 44 -26 Q52 4 51 34 Z" fill="#e6d8b4" /><path d="M-8 34 L-6 22 L0 28 L4 20 L8 34 Z" fill="#e6d8b4" /><g transform="translate(0 -26) rotate(14)"><path d="M-8 20 Q-7 -6 0 -28 Q9 -6 8 20 L4 30 L0 22 L-4 30 Z" fill="#e6d8b4" /></g><path d="M-22 6 V-20 m-7 8 l7 -8 l7 8" fill="none" stroke="#8a4322" stroke-width="4"/></g>
+<text x="110.7" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Plucked up</text>
+<text x="110.7" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle">by the roots</text>
+<text x="110.7" y="236.8" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Daniel 7:8</text>
+<rect x="221.3" y="12.0" width="197.3" height="274.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(320.0 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 34 H60" fill="none" stroke="#2b2a26" stroke-width="3"/><path d="M-51 34 Q-50 4 -44 -26 Q-36 4 -37 34 Z" fill="#e6d8b4" /><g transform="translate(14 24) rotate(78)"><path d="M-9 30 Q-8 -6 0 -34 Q10 -6 9 30 Z" fill="#e6d8b4" /></g><path d="M2 -26 Q34 -28 40 2 m-9 -6 l9 6 l7 -9" fill="none" stroke="#8a4322" stroke-width="4"/></g>
+<text x="320.0" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Three fell</text>
+<text x="320.0" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle">before the new</text>
+<text x="320.0" y="236.8" font-size="22" fill="#2b2a26" text-anchor="middle">horn</text>
+<text x="320.0" y="264.3" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Daniel 7:20</text>
+<rect x="430.7" y="12.0" width="197.3" height="274.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(529.3 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 34 H50" fill=" none" /><g transform="translate(0 20) scale(.62)"><path d="M-36 24 V-22 L-16 0 L0 -32 L16 0 L36 -22 V24 Z" fill="#d9a93f" /><path d="M-36 24 H36 V34 H-36 Z" fill="#b98147" /></g><g transform="translate(0 -30) scale(1)"><path d="M-10 -24 H10 V6 H22 L0 26 L-22 6 H-10 Z" fill="#8a4322" /></g></g>
+<text x="529.3" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Subdued</text>
+<text x="529.3" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle">three kings</text>
+<text x="529.3" y="236.8" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Daniel 7:24</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 434" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Night, then a morning star, then the sunrise</title>
+<rect x="0.0" y="0.0" width="350.0" height="434.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 71.0) scale(0.7260000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#26323f" /><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="132.0" y="55.3" font-size="17" fill="#2b2a26" font-weight="700" >Night</text>
+<text x="132.0" y="76.5" font-size="17" fill="#2b2a26" >The Bible was locked</text>
+<text x="132.0" y="97.8" font-size="17" fill="#2b2a26" >up.</text>
+<path d="M175 134 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="158.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 217.0) scale(0.7260000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#54708a" /><g transform="translate(12 -14) scale(1)"><path d="M0 -24 L5 -5 L24 0 L5 5 L0 24 L-5 5 L-24 0 L-5 -5 Z" fill="#fbe08a" stroke="none"/></g><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="132.0" y="201.3" font-size="17" fill="#2b2a26" font-weight="700" >The morning star</text>
+<text x="132.0" y="222.5" font-size="17" fill="#2b2a26" >Wycliffe opened it.</text>
+<text x="132.0" y="243.8" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Page 80</text>
+<path d="M175 280 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="304.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 363.0) scale(0.7260000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#f3d79a" /><circle cx="8" cy="18" r="17" fill="#f0a830"/><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="132.0" y="357.9" font-size="17" fill="#2b2a26" font-weight="700" >The sunrise</text>
+<text x="132.0" y="379.1" font-size="17" fill="#2b2a26" >The Reformation came.</text>
+</svg>
