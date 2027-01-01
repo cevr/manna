@@ -61,7 +61,7 @@ asks for both schemes in `app-one3/ui/app.css`, which `ui/Shell.tsx` loads; the
 reader's own choice is the shell's `color-scheme`.
 
 On the web One 3's dev server (`cd app-one3 && sh ../scripts/one3-bin.sh dev`) renders
-with the workspace's React: One 3.26.4 gives its own code the React 19.3.0
+with the workspace's React: One 3.28.0 gives its own code the React 19.3.0
 inside its binary and the app the one in `node_modules`, and two copies are a
 500 even at one version, so `config/options.ts` (`projectReact`) sends One's
 imports to the app's copy, as `one build` does. `bun run test:slow:one3-dev`
