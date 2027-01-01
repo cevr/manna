@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 172" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A line of seven steps from 457 B.C. to 408 B.C.</title>
+<rect x="0.0" y="0.0" width="640.0" height="171.6" fill="#f7f2e7"/>
+<path d="M102.4 74.8 H537.6" fill="none" stroke="#2b2a26" stroke-width="5"/>
+<circle cx="102.4" cy="74.8" r="13.64" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="164.57142857142858" cy="74.8" r="7.04" fill="#fffdf7" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="226.74285714285716" cy="74.8" r="7.04" fill="#fffdf7" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="288.9142857142857" cy="74.8" r="7.04" fill="#fffdf7" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="351.0857142857143" cy="74.8" r="7.04" fill="#fffdf7" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="413.25714285714287" cy="74.8" r="7.04" fill="#fffdf7" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="475.42857142857144" cy="74.8" r="7.04" fill="#fffdf7" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="537.6000000000001" cy="74.8" r="13.64" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/>
+<text x="320.0" y="41.8" font-size="23.1" fill="#2b2a26" font-weight="700" text-anchor="middle" >7 weeks = 49 years</text>
+<text x="102.4" y="121.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >457 B.C.</text>
+<text x="102.4" y="149.6" font-size="22" fill="#2b2a26" text-anchor="middle" >the decree</text>
+<text x="537.6" y="121.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >408 B.C.</text>
+<text x="537.6" y="149.6" font-size="22" fill="#2b2a26" text-anchor="middle" >the city built</text>
+</svg>

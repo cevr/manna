@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 286" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A bar cut into seven weeks, sixty-two weeks and one week, with the last week made larger</title>
+<rect x="0.0" y="0.0" width="350.0" height="285.6" fill="#f7f2e7"/>
+<text x="44.3" y="42.5" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >7</text>
+<text x="179.7" y="42.5" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >62</text>
+<text x="310.4" y="42.5" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >1</text>
+<rect x="17.5" y="54.400000000000006" width="53.55000000000001" height="44.2" fill="#d9a93f" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="71.05000000000001" y="54.400000000000006" width="217.34999999999997" height="44.2" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="288.4" y="54.400000000000006" width="44.10000000000002" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="179.7" y="83.3" font-size="17" fill="#2b2a26" text-anchor="middle" >sixty-two weeks</text>
+<path d="M288.4 98.60000000000001 L17.5 173.40000000000003 M332.5 98.60000000000001 V173.40000000000003" fill="none" stroke="#2b2a26" stroke-width="1.5"/>
+<rect x="17.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="40.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >1</text>
+<rect x="62.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="85.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >2</text>
+<rect x="107.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="130.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >3</text>
+<rect x="152.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="175.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >4</text>
+<rect x="197.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="220.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >5</text>
+<rect x="242.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="265.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >6</text>
+<rect x="287.5" y="173.40000000000003" width="45" height="44.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="310.0" y="202.3" font-size="17" fill="#2b2a26" text-anchor="middle" >7</text>
+<text x="175.0" y="246.5" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >The last week, made larger: seven years</text>
+<text x="175.0" y="270.3" font-size="17" fill="#2b2a26" text-anchor="middle" >We shall count it in lesson 65.</text>
+</svg>
