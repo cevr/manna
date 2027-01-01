@@ -6,13 +6,16 @@ import type * as Scope from 'effect/Scope';
 /** One command line of the CLI. A `usage` step's help layout is Ergo's own
  *  (ergo/arguments/DIFFERENCES.md): only its exit status and a non-empty stderr are
  *  compared. A `fails` step ends in a failure that each CLI words in its own way
- *  (`failed` in session.ts): all that it printed before that is compared. */
+ *  (`failed` in session.ts): all that it printed before that is compared. A `logs`
+ *  step of the TypeScript CLI writes its search's log among its answer, which the
+ *  port does not (ergo/search/DIFFERENCES.md): those lines are not compared. */
 export interface Step {
   readonly args: ReadonlyArray<string>;
   readonly stdin?: string;
   readonly env?: Environment;
   readonly usage?: boolean;
   readonly fails?: boolean;
+  readonly logs?: boolean;
 }
 
 /** Environment variables, or files, by name. */

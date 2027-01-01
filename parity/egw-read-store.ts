@@ -1,7 +1,7 @@
 import { Option, Schema } from 'effect';
 
 /** The tables of `~/.bible/egw-paragraphs.db` as an install makes them. */
-const SCHEMA = `
+export const SCHEMA = `
 CREATE TABLE books (
   book_id INTEGER PRIMARY KEY,
   book_code TEXT NOT NULL,
