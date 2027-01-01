@@ -8,7 +8,15 @@
 import { Duration, Effect, FileSystem, Option, Path, Schema, Stream } from 'effect';
 import { ChildProcessSpawner } from 'effect/process';
 
-import { agentDevice, hold, Mute, recorder, simctl, simctlStill } from '@manna/sim/mute';
+import {
+  agentDevice,
+  hold,
+  Mute,
+  type Quiet,
+  recorder,
+  simctl,
+  simctlStill,
+} from '@manna/sim/mute';
 import { SET } from '@manna/sim/poster-setting';
 import { succeed } from '@manna/sim/tools';
 
@@ -21,6 +29,9 @@ const BUNDLE = BESIDE.bundleId;
 const POINTS = 402;
 const SHORT = Duration.minutes(2);
 const LONG = Duration.minutes(10);
+
+/** What iOS asks before it gives a link to the app. */
+const PROMPT = `label="Open in “${BESIDE.name}”?"`;
 
 /** Where v2 keeps the reader's data, from its container. */
 const STORE = 'Library/one-kv-heartseed.sqlite';
@@ -80,6 +91,10 @@ export interface Simulator extends Phone<StepFailed> {
     height: number,
     act: Effect.Effect<unknown, StepFailed>,
   ) => Effect.Effect<ReadonlyArray<Picture>, StepFailed>;
+  /** The booted simulator, held muted, for a tool that runs on it. */
+  readonly device: Quiet;
+  /** Opens a page of the running app by its link. */
+  readonly open: (page: string) => Effect.Effect<void, StepFailed>;
 }
 
 /** The simulator's phone over the app built in `root`, its screenshots in `out`. */
@@ -120,13 +135,14 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
   const drive = (...args: ReadonlyArray<string>) => tool(agentDevice([...args, ...pin], SHORT));
   const still = (...args: Parameters<typeof simctlStill>) => tool(simctlStill(...args));
 
-  yield* Effect.acquireRelease(
+  const device = yield* Effect.acquireRelease(
     Effect.gen(function* () {
       const quiet = yield* tool(hold(NAME));
-      const device = quiet(udid);
-      yield* tool(simctl('boot', device, [], SHORT));
-      yield* tool(simctl('bootstatus', device, ['-b'], LONG));
-      yield* tool(simctl('spawn', device, SET, SHORT));
+      const held = quiet(udid);
+      yield* tool(simctl('boot', held, [], SHORT));
+      yield* tool(simctl('bootstatus', held, ['-b'], LONG));
+      yield* tool(simctl('spawn', held, SET, SHORT));
+      return held;
     }),
     () =>
       Effect.ignore(drive('close')).pipe(
@@ -187,6 +203,13 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
 
   const phone: Simulator = {
     filmed,
+    device,
+    open: (page) =>
+      Effect.gen(function* () {
+        yield* tool(simctl('openurl', device, [`heartseed://${page}`], SHORT));
+        const asks = drive('wait', PROMPT, '3000').pipe(Effect.retry({ times: 10 }));
+        if (yield* Effect.isSuccess(asks)) yield* drive('press', 'label="Open"', '--settle');
+      }),
     launch: ({ store, scheme, text }) =>
       Effect.gen(function* () {
         yield* must(text === 'usual', 'text sizes are read on Peach');

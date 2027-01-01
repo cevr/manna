@@ -2183,13 +2183,28 @@ unit fills.
   (`HeldIcons.tsx`), and home keeps its pending frame until they are in.
   `/probe/home` tells what it shows as text
   (`probe-lines.ts`), in the dev server alone.
+- **The natural voice** (`app-one3/natural`): `live.ios.ts` gives One 3
+  v2's own module over `native/natural`, and `live.ts` the web's, which has
+  none. `/probe/natural` is v2's probe, in the dev server alone: what the
+  phone holds, a download, a load, a reading and a soak in counts, with
+  Pause and Resume, and above them the app's own voice, its fuse and the
+  line Settings shows. A link's `base` is kept for the app's own download.
+- **Native packages** are in `native/`, each found by the import of its
+  `.swift.ts`. Peach asks its dev server for a package under the app's own
+  folder, so `app-one3/native` is a link to `native/`; without it every
+  Peach phone shows `swift package natural was not found`. Peach compiles and runs the
+  Swift, and lacks Core ML's model.
 - **The checks**: `bun tools/ios-one3.ts run <unit>` runs a unit's steps
   (`tools/ios-steps/<unit>.ts`). Each runs on a headless Peach phone over
   the dev server, but one that names what Peach lacks, which runs on the
   muted simulator `verify-heartseed-one3` over a release build, behind
   `/tmp/manna-ios-build.lock`. `--on peach` runs the first kind alone,
   `--only <text>` the steps whose name holds the text, and `--no-build`
-  takes the app last built. A unit with no step fails. Peach's phones share
+  takes the app last built. A unit with no step fails. `natural`'s steps
+  serve the voice's 39 files themselves, from `.one-heartseed/models`, which
+  the first run on a machine fills from Hugging Face (83 MB); its simulator
+  steps run One's development app there, which alone has the probe, but the
+  one that holds the release build to showing none. Peach's phones share
   one text size, so a second Peach run beside a step of the largest text
   changes its size under it: run one at a time.
 - **Types**: `bun run typecheck:one3`, which needs One 3, so `typecheck`
