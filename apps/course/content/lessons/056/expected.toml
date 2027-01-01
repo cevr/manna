@@ -1,0 +1,20 @@
+chapter = "Now you can add more to it."
+key = "The chart and the wall show the taught year only."
+outline = "Kingdoms Seen as Beasts"
+source = "Bible Readings for the Home Circle, BRHC89 25.13"
+slides = "Slides 56. Review 4: Daniel 2 and Daniel 7 side by side"
+pictures = 24
+wide = 16
+marks = [3, 2]
+lookBack = 3
+notes = ["daniel", "rome"]
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-93-2"
+
+[[deeper]]
+chapter = "SYNPT 11–17"
+
+[[deeper]]
+chapter = "BRHC89 25–35"

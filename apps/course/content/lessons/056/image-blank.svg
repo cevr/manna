@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">An empty two-column chart with seven rows</title>
+<rect x="0.0" y="0.0" width="480.0" height="650.0" fill="#f7f2e7"/>
+<text x="44.0" y="26.0" font-size="15" fill="#2b2a26" font-weight="700" >Daniel 2: what part?</text>
+<text x="204.0" y="26.0" font-size="15" fill="#2b2a26" font-weight="700" >Daniel 7: which beast?</text>
+<text x="372.0" y="26.0" font-size="15" fill="#2b2a26" font-weight="700" >What year?</text>
+<text x="18.0" y="82.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >1</text>
+<rect x="36.0" y="38.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 98 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="38.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 98 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="38.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 98 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="164.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >2</text>
+<rect x="36.0" y="120.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 180 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="120.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 180 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="120.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 180 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="246.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >3</text>
+<rect x="36.0" y="202.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 262 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="202.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 262 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="202.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 262 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="328.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >4</text>
+<rect x="36.0" y="284.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 344 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="284.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 344 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="284.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 344 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="410.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >5</text>
+<rect x="36.0" y="366.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 426 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="366.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 426 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="366.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 426 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="492.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >6</text>
+<rect x="36.0" y="448.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 508 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="448.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 508 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="448.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 508 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="574.0" font-size="18" fill="#2b2a26" font-weight="700" text-anchor="middle" >7</text>
+<rect x="36.0" y="530.0" width="156.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M46 590 H182" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="198.0" y="530.0" width="162.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M208 590 H350" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<rect x="366.0" y="530.0" width="104.0" height="74.0" fill="#fffdf7" stroke="#2b2a26" stroke-width="1.8" rx="6"/>
+<path d="M376 590 H460" fill="none" stroke="#5b574c" stroke-width="1.4"/>
+<text x="18.0" y="636.0" font-size="16" fill="#2b2a26" >Under each name write its kingdom.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 900" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The long wall line from 606 B.C. through the little horn’s years to the kingdom</title>
+<rect x="0.0" y="0.0" width="350.0" height="900.0" fill="#f7f2e7"/>
+<rect x="14.0" y="54.0" width="112.0" height="20.3" fill="#d9a93f" stroke="#2b2a26" stroke-width="1.5"/>
+<rect x="14.0" y="74.3" width="112.0" height="61.7" fill="#c9ced1" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="70.0" y="111.0" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#2b2a26">Medo-Persia</text>
+<rect x="14.0" y="135.9" width="112.0" height="50.6" fill="#b98147" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="70.0" y="167.2" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#2b2a26">Greece</text>
+<rect x="14.0" y="186.5" width="112.0" height="152.5" fill="#737a80" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="70.0" y="268.7" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">Rome</text>
+<rect x="14.0" y="339.0" width="112.0" height="55.7" fill="#b9a98c" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="70.0" y="372.8" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#2b2a26">Rome divided</text>
+<rect x="14.0" y="394.7" width="112.0" height="375.3" fill="#9c3b22" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="70.0" y="568.8" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">The little</text>
+<text x="70.0" y="588.3" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">horn, 1260</text>
+<text x="70.0" y="607.9" font-size="15.64" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">years</text>
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a98c"/><stop offset="1" stop-color="#b9a98c" stop-opacity="0"/></linearGradient></defs>
+<rect x="14.0" y="770.0" width="112.0" height="64.0" fill="url(#f)"/>
+<path d="M14 884 L54.32 832 L72.24000000000001 854 L92.39999999999999 826 L126 884 Z" fill="#b8ad98" stroke="#2b2a26" stroke-width="2"/>
+<path d="M126 54 L146 54" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="60.0" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >606 B.C.</text>
+<text x="152.0" y="80.3" font-size="17" fill="#2b2a26" >Daniel is taken to</text>
+<text x="152.0" y="100.8" font-size="17" fill="#2b2a26" >Babylon</text>
+<path d="M126 74.25291181364392 L146 120.3" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="126.3" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >538 B.C.</text>
+<text x="152.0" y="146.7" font-size="17" fill="#2b2a26" >Babylon falls</text>
+<path d="M126 135.90515806988353 L146 166.20000000000002" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="172.2" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >331 B.C.</text>
+<text x="152.0" y="192.6" font-size="17" fill="#2b2a26" >Alexander beats</text>
+<text x="152.0" y="213.0" font-size="17" fill="#2b2a26" >Persia</text>
+<path d="M126 186.53743760399334 L146 232.50000000000003" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="238.5" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >161 B.C.</text>
+<text x="152.0" y="258.9" font-size="17" fill="#2b2a26" >Rome and the Jews</text>
+<text x="152.0" y="279.3" font-size="17" fill="#2b2a26" >make a league</text>
+<path d="M126 339.02995008319465 L146 339.02995008319465" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="345.0" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >A.D. 351</text>
+<text x="152.0" y="365.4" font-size="17" fill="#2b2a26" >Rome begins to be</text>
+<text x="152.0" y="385.8" font-size="17" fill="#2b2a26" >divided</text>
+<path d="M126 376.2595673876872 L146 405.3299500831946" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="411.3" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >A.D. 476</text>
+<text x="152.0" y="431.7" font-size="17" fill="#2b2a26" >Rome is in ten parts</text>
+<path d="M126 394.7254575707155 L146 451.2299500831946" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="457.2" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >A.D. 538</text>
+<text x="152.0" y="477.6" font-size="17" fill="#2b2a26" >The 1260 years begin</text>
+<path d="M126 770 L146 770" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="152.0" y="776.0" font-size="17" fill="#2b2a26" font-weight="700" style="fill:#8a4322" >1798</text>
+<text x="152.0" y="796.4" font-size="17" fill="#2b2a26" >The 1260 years end</text>
+<text x="152.0" y="862.0" font-size="17" fill="#2b2a26" font-weight="700" >The kingdom of Christ</text>
+<text x="152.0" y="883.3" font-size="17" fill="#2b2a26" >We have no year for it.</text>
+<text x="14.0" y="30.0" font-size="17.85" fill="#2b2a26" font-weight="700" >From Babylon to the kingdom</text>
+</svg>
