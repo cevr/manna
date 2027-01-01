@@ -48,6 +48,12 @@ const FRAMES = [
   '{"_tag":"Ping"}',
 ];
 
+/** A query of what words mean: its answer needs all that a daemon loads. */
+const WARM =
+  '{"_tag":"Request","id":"1","tag":"search.query","payload":{"text":"what is the patience of the saints","scope":{"_tag":"None"},"bookCode":{"_tag":"None"},"filter":{"section":{"include":[],"exclude":[]},"type":{"include":[],"exclude":[]},"subtype":{"include":[],"exclude":[]},"excludeApparatus":true},"limit":{"_tag":"Some","value":1}},"headers":[]}';
+
+const SHUTDOWN = '{"_tag":"Request","id":"1","tag":"daemon.shutdown","payload":null,"headers":[]}';
+
 /** The lines a socket answers `lines` with, `count` of them. */
 const spoken = (socket: string, lines: ReadonlyArray<string>, count: number) =>
   Effect.callback<ReadonlyArray<string>>((resume) => {
@@ -64,7 +70,7 @@ const spoken = (socket: string, lines: ReadonlyArray<string>, count: number) =>
     peer.on('error', end);
     peer.on('close', end);
     return Effect.sync(() => peer.destroy());
-  }).pipe(Effect.timeoutOption('20 seconds'), Effect.map(Option.getOrElse(() => [])));
+  }).pipe(Effect.timeoutOption('1 minute'), Effect.map(Option.getOrElse(() => [])));
 
 /** The programs in a folder of their own: `alone` has no TypeScript manna beside
  *  it, so that a line it would hand on fails, and `handing` has one that only says
@@ -143,10 +149,37 @@ const crossed = Effect.fn('crossed')(function* (
       Effect.repeat({
         until: (there) => there === wanted,
         schedule: Schedule.spaced('20 millis'),
-        times: 500,
+        times: 3000,
       }),
       Effect.map((there) => there === wanted),
     );
+  /** Whether the daemon has loaded all it needs. A TypeScript daemon answers no one
+   *  while it loads the model: 1.2 to 1.6 s with a new TMPDIR, since it puts
+   *  onnxruntime there first. Either search waits 1.5 s for a daemon and then goes
+   *  without, so one that is asked sooner may not be heard. */
+  const warm = listening(true).pipe(
+    Effect.andThen(
+      spoken(socket, [WARM], 1).pipe(
+        Effect.repeat({
+          until: (lines) => lines.length > 0,
+          schedule: Schedule.spaced('20 millis'),
+          times: 500,
+        }),
+      ),
+    ),
+    Effect.map(([line = '']) => line.includes('"_tag":"ran"')),
+  );
+  /** A search that did not hear its daemon starts another, which must not outlive
+   *  the law. */
+  yield* Effect.addFinalizer(() =>
+    fs.exists(socket).pipe(
+      Effect.flatMap((there) => {
+        if (!there) return Effect.void;
+        return Effect.andThen(spoken(socket, [SHUTDOWN], 1), listening(false));
+      }),
+      Effect.ignore,
+    ),
+  );
   const off = { BIBLE_SEARCH_DAEMON: 'off' };
   /** Without a model only a daemon can say what a query means. */
   const asking = { BIBLE_MODEL_CACHE: '/nonexistent' };
@@ -164,12 +197,16 @@ const crossed = Effect.fn('crossed')(function* (
     yield* Effect.scoped(
       Effect.gen(function* () {
         const daemon = yield* spawner.spawn(command(program, ['egw', 'daemon']));
-        holds(`the ${named} daemon does not listen`, yield* listening(true));
+        holds(`the ${named} daemon does not get warm`, yield* warm);
         for (const [client, asked] of [
           ['TypeScript', typescript],
           ['Ergo', alone],
         ] as const) {
           const answer = yield* said(asked, MEANT, asking);
+          holds(
+            `the ${client} search does not hear the ${named} daemon`,
+            answer.includes('"_tag": "ran"'),
+          );
           holds(`the ${named} daemon tells the ${client} search another answer`, answer === meant);
         }
         const many = yield* Effect.forEach(Arr.range(1, 8), () => said(alone, MEANT, asking), {
@@ -185,7 +222,7 @@ const crossed = Effect.fn('crossed')(function* (
           `the ${named} daemon was not stopped`,
           stopped === `Search daemon (pid ${Number(daemon.pid)}) asked to exit.\n`,
         );
-        const code = yield* daemon.exitCode.pipe(Effect.timeout('10 seconds'));
+        const code = yield* daemon.exitCode.pipe(Effect.timeout('1 minute'));
         holds(`the ${named} daemon ended with ${Number(code)}`, Number(code) === 0);
       }),
     );
@@ -198,7 +235,7 @@ const crossed = Effect.fn('crossed')(function* (
 
   yield* fs.remove(socket, { force: true });
   holds('the search that starts a daemon', (yield* said(alone, MEANT)) === meant);
-  holds('a search starts no daemon', yield* listening(true));
+  holds('a search starts no daemon that gets warm', yield* warm);
   holds('the started daemon does not answer', (yield* said(alone, MEANT, asking)) === meant);
   yield* said(alone, ['egw', 'daemon', '--stop']);
   holds('the started daemon stays', yield* listening(false));
@@ -234,7 +271,10 @@ const law = Effect.fn('law')(function* (input: { readonly binary: Option.Option<
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const base = yield* root;
-  const dir = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: 'egws-' }));
+  const dir = yield* fs.makeTempDirectoryScoped({
+    directory: '/private/tmp',
+    prefix: 'manna-egws-',
+  });
   const built = yield* Option.match(input.binary, {
     onSome: (binary) => Effect.succeed(path.resolve(base, binary)),
     onNone: () =>
