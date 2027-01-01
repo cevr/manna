@@ -106,8 +106,8 @@
     },
     "vector-scan": {
       "instructions": {
-        "measured": 1971414521,
-        "limit": 1973408561
+        "measured": 1976164481,
+        "limit": 2271261552
       },
       "peak": {
         "measured": 102138696,

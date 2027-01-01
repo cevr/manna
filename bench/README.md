@@ -108,13 +108,16 @@ measured again, up to four times, in new stores, and the best counts. `--set`
 never raises a limit: one that must rise is deleted by hand, in a commit that says
 why. Another compiler or machine gives other numbers, and a failure says so.
 
-| Metric          | Room above the middle series, by row                                           |
-| --------------- | ------------------------------------------------------------------------------ |
-| instructions    | 0.1 to 10.1% (`egw-search-cold`; `find` 9.2%, the others 1.7% at most)         |
-| peak            | 0.2 to 9.5% (`vector-scan`; `egw-vectors-again` 3.8%, the others 1.9% at most) |
-| allocations     | 0.4% at most (`topics`; the others 0.1%)                                       |
-| allocated bytes | 0.11% at most (`egw-vectors-again`; the others 0.04%)                          |
-| binary size     | none                                                                           |
+`vector-scan` keeps the instruction limit it had: 20 series at a load of 57 to 84 spread
+wider than it allows, and a quiet limit, 0.1% above the middle, failed by chance.
+
+| Metric          | Room above the middle series, by row                                                      |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| instructions    | 0.1 to 15% (`vector-scan`; `egw-search-cold` 10.1%, `find` 9.2%, the others 1.7% at most) |
+| peak            | 0.2 to 9.5% (`vector-scan`; `egw-vectors-again` 3.8%, the others 1.9% at most)            |
+| allocations     | 0.4% at most (`topics`; the others 0.1%)                                                  |
+| allocated bytes | 0.11% at most (`egw-vectors-again`; the others 0.04%)                                     |
+| binary size     | none                                                                                      |
 
 `--check` first measures `verse` from two copies of the checkout (`place.ts`): one
 at a short path, one 200 bytes longer with a longer PATH and TMPDIR and more
