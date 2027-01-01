@@ -1,0 +1,12 @@
+// A record is written as JSON and never read: the binary still carries all five of its readers (replay,
+// config, query, text and stream). Compare it with json-linked.
+
+import json
+import option
+
+type Row { A string, B string, C string, D int, E int, F int, G bool, H []string, I []string, J option.Option[string] }
+
+func main() needs Console {
+	let row = Row{A: "a", B: "b", C: "c", D: 1, E: 2, F: 3, G: true, H: []string{}, I: []string{}, J: option.None}
+	Console.Println(json.Encode(json.Codec[Row]{MaxBytes: 0, MaxDepth: 0}, row))
+}

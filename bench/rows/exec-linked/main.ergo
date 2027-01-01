@@ -1,0 +1,13 @@
+// A program that only some lines start.
+
+import exec
+import os
+
+func main() needs os.Ambient | Console {
+	if os.NewHost().Args().Len() == 0 { return }
+	let _ = exec.NewHost().Run(exec.New("true", []string{})) catch {
+	case exec.NotFound, exec.Denied, exec.Failed:
+		return
+	}
+	Console.Println("ran")
+}

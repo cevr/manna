@@ -1,0 +1,3 @@
+// The floor: what every program pays before its first line.
+
+func main() {}

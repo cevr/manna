@@ -1,0 +1,14 @@
+// A library that only some lines load (the model's onnxruntime) through purego.
+
+import go manna/embed/ort
+import os
+
+func main() needs os.Ambient | go.Foreign | Console {
+	if os.NewHost().Args().Len() == 0 { return }
+	let model = ort.Open("none", "none", 1) catch {
+	case go.Error:
+		return
+	}
+	model.Shutdown()
+	Console.Println("loaded")
+}

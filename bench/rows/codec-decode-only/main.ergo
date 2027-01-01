@@ -1,0 +1,15 @@
+// A record is read from JSON and never written: the binary still carries its writer, and the readers for the
+// forms of input that it is not read from. Compare it with json-linked.
+
+import json
+import option
+
+type Row { A string, B string, C string, D int, E int, F int, G bool, H []string, I []string, J option.Option[string] }
+
+func main() needs Console {
+	let row = json.Decode(json.Codec[Row]{MaxBytes: 0, MaxDepth: 0}, "{}") catch {
+	case _:
+		return
+	}
+	Console.Println(row.A)
+}

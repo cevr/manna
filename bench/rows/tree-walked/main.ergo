@@ -1,0 +1,60 @@
+// A tree of constants is walked down one step, as manna's command forms are for the words of a line. The place on the
+// way is a field of a mut record, and for that Ergo copies the whole tree, every branch that is not taken with it, at
+// each step. Compare it with nothing.
+
+type Node { Name string, Under []Node }
+
+type place { Node Node }
+
+func child(n Node, name string) Option[Node] {
+	for each in n.Under {
+		if each.Name == name { return Some[Node]{Value: each} }
+	}
+	None
+}
+
+func step(at mut place, name string) {
+	match child(at.Node, name) {
+	case Some as next: at.Node = next.Value
+	case None:
+	}
+}
+
+let tree = Node{Name: "root", Under: []Node{
+	Node{Name: "n0", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n1", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n2", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n3", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n4", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n5", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n6", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n7", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n8", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n9", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n10", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n11", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n12", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n13", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n14", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n15", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n16", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n17", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n18", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n19", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n20", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n21", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n22", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n23", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n24", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n25", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n26", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n27", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n28", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+	Node{Name: "n29", Under: []Node{Node{Name: "a", Under: []Node{}}, Node{Name: "b", Under: []Node{Node{Name: "c", Under: []Node{}}}}}},
+}}
+
+func main() needs Console {
+	let mut at = place{Node: tree}
+	step(&at, "n7")
+	if at.Node.Name != "n7" { Console.Println("lost") }
+}
