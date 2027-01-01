@@ -45,12 +45,20 @@ version's own install (`~/.local/share/one3/<version>`), which
 any version.
 
 Its Swift (`native/tuner`, `native/feel`) is built with Xcode
-27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.26.4, the One the
+27.2, whose compilers One 3.2.1 to 3.10 ask for by name; 3.28.0, the One the
 app runs, builds it with that Xcode too, and a newer Xcode is not tried. `build:app-one3:ios` and
 `build:app-one3:device` run under `scripts/one3-xcode.sh`, which sets
 `DEVELOPER_DIR` to `/Applications/Xcode-27.2.0.app` when that Xcode is
 installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
-once 27.2 is the selected Xcode it changes nothing.
+once 27.2 is the selected Xcode it changes nothing. The link
+`app-one3/native` to `../native` is for Peach, which looks for a local Swift
+package under the folder it opens (`peach open <dev server port>
+--project-root <app-one3>`) and without it stops at `swift package feel was not
+found`.
+
+One starts a phone's pages light until their CSS asks for dark, so the root
+asks for both schemes in `app-one3/ui/app.css`, which `ui/Shell.tsx` loads; the
+reader's own choice is the shell's `color-scheme`.
 
 On the web One 3's dev server (`cd app-one3 && sh ../scripts/one3-bin.sh dev`) renders
 with the workspace's React: One 3.26.4 gives its own code the React 19.3.0
