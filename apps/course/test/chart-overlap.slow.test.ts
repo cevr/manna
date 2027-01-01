@@ -240,6 +240,10 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     expect((await cut()).length).toBeGreaterThan(0);
   });
 
+  /**
+   * The journey is read with motion on. Its page arrives with motion reduced, so that no hook waits
+   * the seconds the opening's camera takes to fly, and turns motion on before the first place.
+   */
   describe.each(AXES)('the journey in the %s view', (view) => {
     let journeyPage: Page;
     let journeyContext: BrowserContext;
@@ -248,13 +252,16 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       journeyContext = await browser.newContext({
         viewport: { width: size.width, height: size.height },
         hasTouch: true,
-        reducedMotion: 'no-preference',
+        reducedMotion: 'reduce',
       });
       journeyPage = await journeyContext.newPage();
       await journeyPage.goto(`${server.url.href}chart?view=${view}&draw=webgl2`);
       await journeyPage.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
       await journeyPage.locator('.chart[data-mode="Opening"]').waitFor();
       await quiet(journeyPage);
+      await journeyPage.emulateMedia({ reducedMotion: 'no-preference' });
+      const moves = () => matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      expect(await journeyPage.evaluate(moves)).toBe(true);
     });
 
     afterAll(async () => {
