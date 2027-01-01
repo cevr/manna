@@ -1,0 +1,15 @@
+// A store that only some lines open: every line carries the whole driver, and at every start runs what its
+// packages and theirs (libc, humanize, database/sql) set up.
+
+import github.com/cevr/ergo/modules/sqlite/sqlite
+import os
+import sql
+
+func main() needs os.Ambient | go.Foreign | Console {
+	if os.NewHost().Args().Len() == 0 { return }
+	let _ = sqlite.OpenWith("file:x?mode=ro", sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: ""}) catch {
+	case sql.Unique, sql.Serialization, sql.Deadlock, sql.Timeout, sql.Closed, sql.Other:
+		return
+	}
+	Console.Println("open")
+}

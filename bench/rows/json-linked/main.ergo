@@ -1,0 +1,7 @@
+// What std/json costs before a record of one's own: a record of one field, written.
+
+import json
+
+type Row { A string }
+
+func main() needs Console { Console.Println(json.Encode(json.Codec[Row]{MaxBytes: 0, MaxDepth: 0}, Row{A: "a"})) }

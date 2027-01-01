@@ -1,0 +1,76 @@
+// Constant records at the top level, as manna's command forms are. A union in them is enough: Ergo then makes each
+// of their lists anew at every start, for every line, though none of it depends on the run. With a string for
+// Kind they are data of the binary and cost nothing. Compare it with nothing.
+
+type Kind = Text{} | Switch{}
+
+type Flag { Name string, Kind Kind }
+
+type Form { Name string, Flags []Flag }
+
+let forms = []Form{
+	Form{Name: "c0", Flags: []Flag{Flag{Name: "a0", Kind: Text}, Flag{Name: "b0", Kind: Switch}, Flag{Name: "c0", Kind: Text}}},
+	Form{Name: "c1", Flags: []Flag{Flag{Name: "a1", Kind: Text}, Flag{Name: "b1", Kind: Switch}, Flag{Name: "c1", Kind: Text}}},
+	Form{Name: "c2", Flags: []Flag{Flag{Name: "a2", Kind: Text}, Flag{Name: "b2", Kind: Switch}, Flag{Name: "c2", Kind: Text}}},
+	Form{Name: "c3", Flags: []Flag{Flag{Name: "a3", Kind: Text}, Flag{Name: "b3", Kind: Switch}, Flag{Name: "c3", Kind: Text}}},
+	Form{Name: "c4", Flags: []Flag{Flag{Name: "a4", Kind: Text}, Flag{Name: "b4", Kind: Switch}, Flag{Name: "c4", Kind: Text}}},
+	Form{Name: "c5", Flags: []Flag{Flag{Name: "a5", Kind: Text}, Flag{Name: "b5", Kind: Switch}, Flag{Name: "c5", Kind: Text}}},
+	Form{Name: "c6", Flags: []Flag{Flag{Name: "a6", Kind: Text}, Flag{Name: "b6", Kind: Switch}, Flag{Name: "c6", Kind: Text}}},
+	Form{Name: "c7", Flags: []Flag{Flag{Name: "a7", Kind: Text}, Flag{Name: "b7", Kind: Switch}, Flag{Name: "c7", Kind: Text}}},
+	Form{Name: "c8", Flags: []Flag{Flag{Name: "a8", Kind: Text}, Flag{Name: "b8", Kind: Switch}, Flag{Name: "c8", Kind: Text}}},
+	Form{Name: "c9", Flags: []Flag{Flag{Name: "a9", Kind: Text}, Flag{Name: "b9", Kind: Switch}, Flag{Name: "c9", Kind: Text}}},
+	Form{Name: "c10", Flags: []Flag{Flag{Name: "a10", Kind: Text}, Flag{Name: "b10", Kind: Switch}, Flag{Name: "c10", Kind: Text}}},
+	Form{Name: "c11", Flags: []Flag{Flag{Name: "a11", Kind: Text}, Flag{Name: "b11", Kind: Switch}, Flag{Name: "c11", Kind: Text}}},
+	Form{Name: "c12", Flags: []Flag{Flag{Name: "a12", Kind: Text}, Flag{Name: "b12", Kind: Switch}, Flag{Name: "c12", Kind: Text}}},
+	Form{Name: "c13", Flags: []Flag{Flag{Name: "a13", Kind: Text}, Flag{Name: "b13", Kind: Switch}, Flag{Name: "c13", Kind: Text}}},
+	Form{Name: "c14", Flags: []Flag{Flag{Name: "a14", Kind: Text}, Flag{Name: "b14", Kind: Switch}, Flag{Name: "c14", Kind: Text}}},
+	Form{Name: "c15", Flags: []Flag{Flag{Name: "a15", Kind: Text}, Flag{Name: "b15", Kind: Switch}, Flag{Name: "c15", Kind: Text}}},
+	Form{Name: "c16", Flags: []Flag{Flag{Name: "a16", Kind: Text}, Flag{Name: "b16", Kind: Switch}, Flag{Name: "c16", Kind: Text}}},
+	Form{Name: "c17", Flags: []Flag{Flag{Name: "a17", Kind: Text}, Flag{Name: "b17", Kind: Switch}, Flag{Name: "c17", Kind: Text}}},
+	Form{Name: "c18", Flags: []Flag{Flag{Name: "a18", Kind: Text}, Flag{Name: "b18", Kind: Switch}, Flag{Name: "c18", Kind: Text}}},
+	Form{Name: "c19", Flags: []Flag{Flag{Name: "a19", Kind: Text}, Flag{Name: "b19", Kind: Switch}, Flag{Name: "c19", Kind: Text}}},
+	Form{Name: "c20", Flags: []Flag{Flag{Name: "a20", Kind: Text}, Flag{Name: "b20", Kind: Switch}, Flag{Name: "c20", Kind: Text}}},
+	Form{Name: "c21", Flags: []Flag{Flag{Name: "a21", Kind: Text}, Flag{Name: "b21", Kind: Switch}, Flag{Name: "c21", Kind: Text}}},
+	Form{Name: "c22", Flags: []Flag{Flag{Name: "a22", Kind: Text}, Flag{Name: "b22", Kind: Switch}, Flag{Name: "c22", Kind: Text}}},
+	Form{Name: "c23", Flags: []Flag{Flag{Name: "a23", Kind: Text}, Flag{Name: "b23", Kind: Switch}, Flag{Name: "c23", Kind: Text}}},
+	Form{Name: "c24", Flags: []Flag{Flag{Name: "a24", Kind: Text}, Flag{Name: "b24", Kind: Switch}, Flag{Name: "c24", Kind: Text}}},
+	Form{Name: "c25", Flags: []Flag{Flag{Name: "a25", Kind: Text}, Flag{Name: "b25", Kind: Switch}, Flag{Name: "c25", Kind: Text}}},
+	Form{Name: "c26", Flags: []Flag{Flag{Name: "a26", Kind: Text}, Flag{Name: "b26", Kind: Switch}, Flag{Name: "c26", Kind: Text}}},
+	Form{Name: "c27", Flags: []Flag{Flag{Name: "a27", Kind: Text}, Flag{Name: "b27", Kind: Switch}, Flag{Name: "c27", Kind: Text}}},
+	Form{Name: "c28", Flags: []Flag{Flag{Name: "a28", Kind: Text}, Flag{Name: "b28", Kind: Switch}, Flag{Name: "c28", Kind: Text}}},
+	Form{Name: "c29", Flags: []Flag{Flag{Name: "a29", Kind: Text}, Flag{Name: "b29", Kind: Switch}, Flag{Name: "c29", Kind: Text}}},
+	Form{Name: "c30", Flags: []Flag{Flag{Name: "a30", Kind: Text}, Flag{Name: "b30", Kind: Switch}, Flag{Name: "c30", Kind: Text}}},
+	Form{Name: "c31", Flags: []Flag{Flag{Name: "a31", Kind: Text}, Flag{Name: "b31", Kind: Switch}, Flag{Name: "c31", Kind: Text}}},
+	Form{Name: "c32", Flags: []Flag{Flag{Name: "a32", Kind: Text}, Flag{Name: "b32", Kind: Switch}, Flag{Name: "c32", Kind: Text}}},
+	Form{Name: "c33", Flags: []Flag{Flag{Name: "a33", Kind: Text}, Flag{Name: "b33", Kind: Switch}, Flag{Name: "c33", Kind: Text}}},
+	Form{Name: "c34", Flags: []Flag{Flag{Name: "a34", Kind: Text}, Flag{Name: "b34", Kind: Switch}, Flag{Name: "c34", Kind: Text}}},
+	Form{Name: "c35", Flags: []Flag{Flag{Name: "a35", Kind: Text}, Flag{Name: "b35", Kind: Switch}, Flag{Name: "c35", Kind: Text}}},
+	Form{Name: "c36", Flags: []Flag{Flag{Name: "a36", Kind: Text}, Flag{Name: "b36", Kind: Switch}, Flag{Name: "c36", Kind: Text}}},
+	Form{Name: "c37", Flags: []Flag{Flag{Name: "a37", Kind: Text}, Flag{Name: "b37", Kind: Switch}, Flag{Name: "c37", Kind: Text}}},
+	Form{Name: "c38", Flags: []Flag{Flag{Name: "a38", Kind: Text}, Flag{Name: "b38", Kind: Switch}, Flag{Name: "c38", Kind: Text}}},
+	Form{Name: "c39", Flags: []Flag{Flag{Name: "a39", Kind: Text}, Flag{Name: "b39", Kind: Switch}, Flag{Name: "c39", Kind: Text}}},
+	Form{Name: "c40", Flags: []Flag{Flag{Name: "a40", Kind: Text}, Flag{Name: "b40", Kind: Switch}, Flag{Name: "c40", Kind: Text}}},
+	Form{Name: "c41", Flags: []Flag{Flag{Name: "a41", Kind: Text}, Flag{Name: "b41", Kind: Switch}, Flag{Name: "c41", Kind: Text}}},
+	Form{Name: "c42", Flags: []Flag{Flag{Name: "a42", Kind: Text}, Flag{Name: "b42", Kind: Switch}, Flag{Name: "c42", Kind: Text}}},
+	Form{Name: "c43", Flags: []Flag{Flag{Name: "a43", Kind: Text}, Flag{Name: "b43", Kind: Switch}, Flag{Name: "c43", Kind: Text}}},
+	Form{Name: "c44", Flags: []Flag{Flag{Name: "a44", Kind: Text}, Flag{Name: "b44", Kind: Switch}, Flag{Name: "c44", Kind: Text}}},
+	Form{Name: "c45", Flags: []Flag{Flag{Name: "a45", Kind: Text}, Flag{Name: "b45", Kind: Switch}, Flag{Name: "c45", Kind: Text}}},
+	Form{Name: "c46", Flags: []Flag{Flag{Name: "a46", Kind: Text}, Flag{Name: "b46", Kind: Switch}, Flag{Name: "c46", Kind: Text}}},
+	Form{Name: "c47", Flags: []Flag{Flag{Name: "a47", Kind: Text}, Flag{Name: "b47", Kind: Switch}, Flag{Name: "c47", Kind: Text}}},
+	Form{Name: "c48", Flags: []Flag{Flag{Name: "a48", Kind: Text}, Flag{Name: "b48", Kind: Switch}, Flag{Name: "c48", Kind: Text}}},
+	Form{Name: "c49", Flags: []Flag{Flag{Name: "a49", Kind: Text}, Flag{Name: "b49", Kind: Switch}, Flag{Name: "c49", Kind: Text}}},
+	Form{Name: "c50", Flags: []Flag{Flag{Name: "a50", Kind: Text}, Flag{Name: "b50", Kind: Switch}, Flag{Name: "c50", Kind: Text}}},
+	Form{Name: "c51", Flags: []Flag{Flag{Name: "a51", Kind: Text}, Flag{Name: "b51", Kind: Switch}, Flag{Name: "c51", Kind: Text}}},
+	Form{Name: "c52", Flags: []Flag{Flag{Name: "a52", Kind: Text}, Flag{Name: "b52", Kind: Switch}, Flag{Name: "c52", Kind: Text}}},
+	Form{Name: "c53", Flags: []Flag{Flag{Name: "a53", Kind: Text}, Flag{Name: "b53", Kind: Switch}, Flag{Name: "c53", Kind: Text}}},
+	Form{Name: "c54", Flags: []Flag{Flag{Name: "a54", Kind: Text}, Flag{Name: "b54", Kind: Switch}, Flag{Name: "c54", Kind: Text}}},
+	Form{Name: "c55", Flags: []Flag{Flag{Name: "a55", Kind: Text}, Flag{Name: "b55", Kind: Switch}, Flag{Name: "c55", Kind: Text}}},
+	Form{Name: "c56", Flags: []Flag{Flag{Name: "a56", Kind: Text}, Flag{Name: "b56", Kind: Switch}, Flag{Name: "c56", Kind: Text}}},
+	Form{Name: "c57", Flags: []Flag{Flag{Name: "a57", Kind: Text}, Flag{Name: "b57", Kind: Switch}, Flag{Name: "c57", Kind: Text}}},
+	Form{Name: "c58", Flags: []Flag{Flag{Name: "a58", Kind: Text}, Flag{Name: "b58", Kind: Switch}, Flag{Name: "c58", Kind: Text}}},
+	Form{Name: "c59", Flags: []Flag{Flag{Name: "a59", Kind: Text}, Flag{Name: "b59", Kind: Switch}, Flag{Name: "c59", Kind: Text}}},
+}
+
+func main() needs Console {
+	if forms.Len() == 0 { Console.Println("none") }
+}

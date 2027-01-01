@@ -4,8 +4,8 @@
   "rows": {
     "the program manna": {
       "bytes": {
-        "measured": 12349554,
-        "limit": 12349554
+        "measured": 17798962,
+        "limit": 17798962
       }
     },
     "the program vector-scan": {
@@ -16,97 +16,97 @@
     },
     "verse": {
       "instructions": {
-        "measured": 32820990,
-        "limit": 34190648
+        "measured": 39110771,
+        "limit": 39506378
       },
       "peak": {
-        "measured": 4768368,
-        "limit": 4817544
+        "measured": 5341808,
+        "limit": 5407344
       },
       "allocations": {
-        "measured": 1417,
-        "limit": 1418
+        "measured": 1717,
+        "limit": 1718
       },
       "allocated": {
-        "measured": 17051616,
-        "limit": 17051880
+        "measured": 17107544,
+        "limit": 17107808
       }
     },
     "concordance": {
       "instructions": {
-        "measured": 52418790,
-        "limit": 53272752
+        "measured": 58501400,
+        "limit": 58964861
       },
       "peak": {
-        "measured": 11059824,
-        "limit": 11141744
+        "measured": 11567752,
+        "limit": 11649624
       },
       "allocations": {
-        "measured": 4229,
-        "limit": 4230
+        "measured": 4530,
+        "limit": 4531
       },
       "allocated": {
-        "measured": 18292464,
-        "limit": 18293160
+        "measured": 18348400,
+        "limit": 18348928
       }
     },
     "egw-lookup": {
       "instructions": {
-        "measured": 34108048,
-        "limit": 35102374
+        "measured": 40326719,
+        "limit": 40654139
       },
       "peak": {
-        "measured": 4948592,
-        "limit": 5014128
+        "measured": 5505672,
+        "limit": 5554848
       },
       "allocations": {
-        "measured": 1524,
-        "limit": 1525
+        "measured": 1855,
+        "limit": 1856
       },
       "allocated": {
-        "measured": 17045152,
-        "limit": 17045440
+        "measured": 17105008,
+        "limit": 17105248
       }
     },
     "egw-commentary": {
       "instructions": {
-        "measured": 148342185,
-        "limit": 149029550
+        "measured": 154286567,
+        "limit": 154624204
       },
       "peak": {
-        "measured": 33718920,
-        "limit": 33817272
+        "measured": 34259616,
+        "limit": 34407048
       },
       "allocations": {
-        "measured": 46919,
-        "limit": 46921
+        "measured": 47249,
+        "limit": 47252
       },
       "allocated": {
-        "measured": 37979128,
-        "limit": 37980280
+        "measured": 38038168,
+        "limit": 38038504
       }
     },
     "egw-search": {
       "instructions": {
-        "measured": 181657907,
-        "limit": 183970327
+        "measured": 185241014,
+        "limit": 185526629
       },
       "peak": {
-        "measured": 10863216,
-        "limit": 10912368
+        "measured": 11272816,
+        "limit": 11321968
       },
       "allocations": {
-        "measured": 5124,
-        "limit": 5125
+        "measured": 5421,
+        "limit": 5422
       },
       "allocated": {
-        "measured": 17659824,
-        "limit": 17665376
+        "measured": 17715432,
+        "limit": 17719472
       }
     },
     "vector-scan": {
       "instructions": {
-        "measured": 2114846298,
+        "measured": 1976164481,
         "limit": 2271261552
       },
       "peak": {
@@ -114,44 +114,44 @@
         "limit": 111756128
       },
       "allocations": {
-        "measured": 964184,
-        "limit": 964186
+        "measured": 964182,
+        "limit": 964182
       },
       "allocated": {
-        "measured": 140402360,
-        "limit": 140402384
+        "measured": 140402336,
+        "limit": 140402336
       }
     },
     "egw-vectors": {
       "instructions": {
-        "measured": 2809824845,
-        "limit": 2929173126
+        "measured": 2794483711,
+        "limit": 2829625541
       },
       "peak": {
-        "measured": 151553104,
-        "limit": 153748536
+        "measured": 150881312,
+        "limit": 153420880
       },
       "allocations": {
-        "measured": 390388,
-        "limit": 390569
+        "measured": 390572,
+        "limit": 390847
       },
       "allocated": {
-        "measured": 209776160,
-        "limit": 209804320
+        "measured": 210168648,
+        "limit": 210196256
       }
     },
     "egw-vectors-again": {
       "instructions": {
-        "measured": 3500384377,
-        "limit": 3584074115
+        "measured": 3485094554,
+        "limit": 3543047172
       },
       "peak": {
-        "measured": 71025360,
-        "limit": 74252984
+        "measured": 71058104,
+        "limit": 73712240
       },
       "allocations": {
-        "measured": 1715278,
-        "limit": 1715327
+        "measured": 1715578,
+        "limit": 1715651
       },
       "allocated": {
         "measured": 376636984,
@@ -160,20 +160,128 @@
     },
     "egw-add": {
       "instructions": {
-        "measured": 1417253584,
-        "limit": 1419905895
+        "measured": 1418666725,
+        "limit": 1419464376
       },
       "peak": {
-        "measured": 41992840,
-        "limit": 42042088
+        "measured": 42205832,
+        "limit": 42287776
       },
       "allocations": {
-        "measured": 439537,
-        "limit": 439538
+        "measured": 439798,
+        "limit": 439799
       },
       "allocated": {
-        "measured": 51840408,
-        "limit": 51841128
+        "measured": 51878896,
+        "limit": 51879568
+      }
+    },
+    "start": {
+      "instructions": {
+        "measured": 35951726,
+        "limit": 36223559
+      },
+      "peak": {
+        "measured": 5079664,
+        "limit": 5128816
+      },
+      "allocations": {
+        "measured": 1206,
+        "limit": 1207
+      },
+      "allocated": {
+        "measured": 16993544,
+        "limit": 16993784
+      }
+    },
+    "egw-search-cold": {
+      "instructions": {
+        "measured": 637281138,
+        "limit": 701192542
+      },
+      "peak": {
+        "measured": 38667224,
+        "limit": 39027648
+      },
+      "allocations": {
+        "measured": 51878,
+        "limit": 51888
+      },
+      "allocated": {
+        "measured": 31478488,
+        "limit": 31483296
+      }
+    },
+    "egw-search-daemon": {
+      "instructions": {
+        "measured": 40711749,
+        "limit": 41033328
+      },
+      "peak": {
+        "measured": 5554824,
+        "limit": 5653080
+      },
+      "allocations": {
+        "measured": 3998,
+        "limit": 3999
+      },
+      "allocated": {
+        "measured": 17400848,
+        "limit": 17401136
+      }
+    },
+    "find": {
+      "instructions": {
+        "measured": 644170000,
+        "limit": 703174760
+      },
+      "peak": {
+        "measured": 94602248,
+        "limit": 95077384
+      },
+      "allocations": {
+        "measured": 164209,
+        "limit": 164214
+      },
+      "allocated": {
+        "measured": 111290928,
+        "limit": 111292616
+      }
+    },
+    "hymn": {
+      "instructions": {
+        "measured": 39481219,
+        "limit": 39814445
+      },
+      "peak": {
+        "measured": 5440112,
+        "limit": 5489264
+      },
+      "allocations": {
+        "measured": 1910,
+        "limit": 1911
+      },
+      "allocated": {
+        "measured": 17096688,
+        "limit": 17096944
+      }
+    },
+    "topics": {
+      "instructions": {
+        "measured": 40582983,
+        "limit": 41036223
+      },
+      "peak": {
+        "measured": 5309088,
+        "limit": 5407392
+      },
+      "allocations": {
+        "measured": 1534,
+        "limit": 1540
+      },
+      "allocated": {
+        "measured": 17039360,
+        "limit": 17044752
       }
     }
   }

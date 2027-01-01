@@ -1,0 +1,16 @@
+// A socket in a folder that only some lines ask: the binary carries all of Go's net, its name resolver with it,
+// and every start sets it up.
+
+import net
+import os
+
+func main() needs os.Ambient | Console {
+	if os.NewHost().Args().Len() == 0 { return }
+	with context { net.UnixNetwork: net.NewHost() } {
+		let listener = net.UnixNetwork.ListenUnix("x.sock") catch {
+		case _:
+			return
+		}
+		Console.Println(if listener.Addr() == "" { "nowhere" } else { "heard" })
+	}
+}

@@ -135,6 +135,7 @@ const main = Effect.fn('main')(function* (flags: {
   readonly check: boolean;
   readonly set: Option.Option<number>;
   readonly quiet: boolean;
+  readonly worse: boolean;
   readonly original: Option.Option<string>;
   readonly only: Option.Option<string>;
   readonly place: Option.Option<string>;
@@ -149,13 +150,14 @@ const main = Effect.fn('main')(function* (flags: {
   const ergo = yield* compiler(root, scratch);
   const head = yield* headOf(ergo, scratch);
   const machine = `${cpus()[0]?.model}, ${cpus().length} cores, Darwin ${release()}`;
-  if (flags.check) yield* samePlace(root, ergo);
+  if (flags.check && !flags.worse) yield* samePlace(root, ergo);
 
   const programs = yield* buildPrograms({
     root,
     scratch,
     ergo,
     original: Option.map(flags.original, (file) => path.resolve(file)),
+    worse: flags.worse,
   });
   const { empty = Number.NaN, ...sizes } = yield* sizesOf(programs.ship);
   const only = Option.match(flags.only, { onNone: () => [], onSome: (names) => names.split(',') });
@@ -166,7 +168,7 @@ const main = Effect.fn('main')(function* (flags: {
     ...which: ReadonlyArray<Which>
   ) {
     const world = yield* makeWorld({ root, scratch, programs });
-    yield* world.answers(which.includes('typescript'));
+    yield* world.answers(which.includes('typescript'), names);
     return yield* world.series({ runs: flags.runs, only: names, which });
   }, Effect.scoped);
   const ours = Effect.fnUntraced(function* (names: ReadonlyArray<string>) {
@@ -210,7 +212,7 @@ const main = Effect.fn('main')(function* (flags: {
 
   if (flags.check) {
     const budgets = yield* Schema.decodeEffect(Budgets)(yield* fs.readFileString(budgetsFile));
-    let rows: Rows = { ...bytes, ...(yield* ours([])) };
+    let rows: Rows = { ...bytes, ...(yield* ours(only)) };
     let worse = over(rows, budgets.rows);
     for (let again = 0; again < AGAIN; again++) {
       const names = Arr.dedupe(worse.map(({ row }) => row)).filter((row) => !(row in bytes));
@@ -267,6 +269,10 @@ Command.make(
     ),
     quiet: Flag.Boolean('quiet').pipe(
       Flag.withDescription('With --set: keep no core busy beside any series'),
+      Flag.withDefault(false),
+    ),
+    worse: Flag.Boolean('worse').pipe(
+      Flag.withDescription('With --check: plant a cost in manna, which the check must then refuse'),
       Flag.withDefault(false),
     ),
     original: Flag.String('original').pipe(

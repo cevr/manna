@@ -4,10 +4,20 @@ import { Database, type Statement } from 'bun:sqlite';
 import { Effect, FileSystem, Path } from 'effect';
 
 import { makeCorpus, makeModel } from '../parity/egw-vectors-world.ts';
+import { findCorpus } from '../parity/find-build-world.ts';
+import { makeStore } from '../parity/fixtures.ts';
 
 /** Every store here is made from a seed, in the shape of an installed one: the
  *  owner's stores change from day to day, and a clone has none. */
-const SEEDS = { bible: 42, writings: 7, vectors: 1888, question: 300, book: 1872 };
+const SEEDS = {
+  bible: 42,
+  writings: 7,
+  vectors: 1888,
+  question: 300,
+  book: 1872,
+  hymns: 1985,
+  pioneers: 1844,
+};
 
 const VERSES_IN_A_CHAPTER = 26;
 const PARAGRAPHS_IN_A_BOOK = 500;
@@ -226,6 +236,40 @@ const writings = (file: string) =>
     into("INSERT INTO paragraphs_fts(paragraphs_fts) VALUES ('rebuild')").run();
   });
 
+const HYMNAL = `
+PRAGMA user_version = 2;
+CREATE TABLE topics (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE hymns (id INTEGER PRIMARY KEY, title TEXT, kind TEXT);
+CREATE TABLE hymn_topics (hymn_id INTEGER, topic_id INTEGER);
+CREATE TABLE stanzas (id INTEGER PRIMARY KEY, hymn_id INTEGER, ordinal INTEGER, verse_id INTEGER);
+CREATE TABLE lines (stanza_id INTEGER, ordinal INTEGER, text TEXT);
+CREATE INDEX stanzas_hymn ON stanzas (hymn_id);
+CREATE INDEX lines_stanza ON lines (stanza_id);
+CREATE INDEX hymn_topics_hymn ON hymn_topics (hymn_id);
+`;
+
+/** The hymnal: 695 hymns of four stanzas and a refrain, without the indexes of its book. */
+const hymnal = (file: string) =>
+  store(file, HYMNAL, (into) => {
+    const words = writer(numbers(SEEDS.hymns));
+    const addTopic = into('INSERT INTO topics VALUES (?, ?)');
+    for (let topic = 1; topic <= 60; topic++) addTopic.run(topic, words(2));
+    const addHymn = into("INSERT INTO hymns VALUES (?, ?, 'hymn')");
+    const addPlace = into('INSERT INTO hymn_topics VALUES (?, ?)');
+    const addStanza = into('INSERT INTO stanzas VALUES (?, ?, ?, ?)');
+    const addLine = into('INSERT INTO lines VALUES (?, ?, ?)');
+    let stanza = 0;
+    for (let hymn = 1; hymn <= 695; hymn++) {
+      addHymn.run(hymn, `Hymn of ${words(3)}`);
+      addPlace.run(hymn, 1 + (hymn % 60));
+      for (const [ordinal, verse] of [1, -1, 2, 3, 4].entries()) {
+        stanza += 1;
+        addStanza.run(stanza, hymn, ordinal, verse);
+        for (let line = 0; line < 4; line++) addLine.run(stanza, line, words(7));
+      }
+    }
+  });
+
 /** The vector artifact (ergo/vectors/artifact.ergo has its form), of the installed one's size. */
 const vectors = () => {
   const next = numbers(SEEDS.vectors);
@@ -262,6 +306,9 @@ const question = () => {
  *  of each kind a build places apart, of so many paragraphs each. */
 const CORPORA = { unbuilt: 50, built: 1000 };
 
+/** How many paragraphs each book of the pioneer line has in the corpus of `find`, at most. */
+const OF_A_PIONEER = 40;
+
 /** A book for `manna egw add`: 600 paragraphs, each with two citations to read. */
 const LOCAL_BOOK = { paragraphs: 600, onAPage: 5 };
 const localBook = () => {
@@ -288,7 +335,11 @@ const localBook = () => {
   return { meta: `${JSON.stringify(meta)}\n`, paragraphs: `${lines.join('\n')}\n` };
 };
 
-/** Makes a HOME with an installed Bible and writings, and in `folder` the vector
+/** What `find` names its index of the Bible by. */
+const META = 'CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);';
+
+/** Makes a HOME with an installed Bible, writings and hymnal, one with what
+ *  `find` makes its indexes of, and in `folder` the vector
  *  artifact, its question and a book to add, the corpora, and a small model made
  *  from a seed. */
 export const makeStores = Effect.fn('makeStores')(function* (folder: string, root: string) {
@@ -306,6 +357,17 @@ export const makeStores = Effect.fn('makeStores')(function* (folder: string, roo
   yield* Effect.forEach(Object.entries(CORPORA), ([name, paragraphs]) =>
     makeCorpus(world, `${name}/egw-paragraphs.db`, { seed: 42, books: 60, paragraphs }),
   );
+  yield* hymnal(path.join(installed, 'hymnal.db'));
+  yield* fs.makeDirectory(path.join(folder, 'found/.bible'), { recursive: true });
+  yield* makeStore(world, {
+    from: 'home/.bible/bible.db',
+    file: 'found/.bible/bible.db',
+    sql: META,
+  });
+  yield* makeStore(world, {
+    file: 'found/.bible/egw-paragraphs.db',
+    sql: findCorpus({ seed: SEEDS.pioneers, paragraphs: OF_A_PIONEER }).writings,
+  });
   const { meta, paragraphs } = localBook();
   yield* fs.makeDirectory(path.join(folder, 'book'));
   yield* fs.writeFileString(path.join(folder, 'book/book.json'), meta);
