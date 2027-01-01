@@ -84,17 +84,25 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
       Effect.mapError((error) => StepFailed.make({ message: String(error) })),
     );
 
-  const listed = yield* tool(simctlStill('list', ['devices', '-j'], SHORT)).pipe(
+  const known = tool(simctlStill('list', ['devices', '-j'], SHORT)).pipe(
     Effect.flatMap((said) => tool(Schema.decodeEffect(Devices)(said))),
+    Effect.map(({ devices }) =>
+      Option.fromUndefinedOr(
+        Object.values(devices)
+          .flat()
+          .find(({ name }) => name === NAME),
+      ),
+    ),
   );
-  const known = Object.values(listed.devices)
-    .flat()
-    .find(({ name }) => name === NAME);
-  const udid = yield* Option.match(Option.fromUndefinedOr(known), {
-    onNone: () =>
-      Effect.map(tool(simctlStill('create', [NAME, 'iPhone 17'], SHORT)), (said) => said.trim()),
-    onSome: (device) => Effect.succeed(device.udid),
-  });
+  if (Option.isNone(yield* known)) yield* tool(simctlStill('create', [NAME, 'iPhone 17'], SHORT));
+  const { udid } = yield* known.pipe(
+    Effect.flatMap(
+      Option.match({
+        onNone: () => Effect.fail(StepFailed.make({ message: `no simulator ${NAME} was made` })),
+        onSome: Effect.succeed,
+      }),
+    ),
+  );
   const pin = ['--session', NAME, '--udid', udid, '--platform', 'ios'];
   const drive = (...args: ReadonlyArray<string>) => tool(agentDevice([...args, ...pin], SHORT));
   const still = (...args: Parameters<typeof simctlStill>) => tool(simctlStill(...args));
