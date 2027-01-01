@@ -1,0 +1,18 @@
+chapter = "A little horn comes up"
+key = "Theodoric, not Justinian"
+outline = "Three Kingdoms to One"
+source = "Haskell, SDP 94.2"
+slides = "Slides 48. The Little Horn Rises"
+pictures = 19
+wide = 10
+marks = [2, 4, 2, 1, 3]
+lookBack = 3
+notes = ["daniel", "rome"]
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-94-2"
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-118-4"

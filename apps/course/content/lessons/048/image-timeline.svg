@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Three kingdoms fall one after another, in 493, 534 and 538</title>
+<rect x="0.0" y="0.0" width="640.0" height="452.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="616.0" height="124.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(106.0 74.0) scale(1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 34 H60" fill="none" stroke="#2b2a26" stroke-width="3"/><g transform="translate(0 12) rotate(158) scale(.95)"><path d="M-36 24 V-22 L-16 0 L0 -32 L16 0 L36 -22 V24 Z" fill="#5f7a63" /><path d="M-36 24 H36 V34 H-36 Z" fill="#b98147" /></g></g>
+<text x="212.0" y="53.6" font-size="22" fill="#2b2a26" font-weight="700" >493: the Heruli</text>
+<text x="212.0" y="81.2" font-size="22" fill="#2b2a26" >Theodoric the Ostrogoth overthrew</text>
+<text x="212.0" y="108.7" font-size="22" fill="#2b2a26" >them.</text>
+<path d="M320 140 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="164.0" width="616.0" height="124.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(106.0 226.0) scale(1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 34 H60" fill="none" stroke="#2b2a26" stroke-width="3"/><g transform="translate(0 12) rotate(158) scale(.95)"><path d="M-36 24 V-22 L-16 0 L0 -32 L16 0 L36 -22 V24 Z" fill="#d9a93f" /><path d="M-36 24 H36 V34 H-36 Z" fill="#b98147" /></g></g>
+<text x="212.0" y="219.4" font-size="22" fill="#2b2a26" font-weight="700" >534: the Vandals</text>
+<text x="212.0" y="246.9" font-size="22" fill="#2b2a26" >Belisarius defeated them in Africa.</text>
+<path d="M320 292 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="316.0" width="616.0" height="124.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(106.0 378.0) scale(1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 34 H60" fill="none" stroke="#2b2a26" stroke-width="3"/><g transform="translate(0 12) rotate(158) scale(.95)"><path d="M-36 24 V-22 L-16 0 L0 -32 L16 0 L36 -22 V24 Z" fill="#54708a" /><path d="M-36 24 H36 V34 H-36 Z" fill="#b98147" /></g></g>
+<text x="212.0" y="371.4" font-size="22" fill="#2b2a26" font-weight="700" >538: the Ostrogoths</text>
+<text x="212.0" y="398.9" font-size="22" fill="#2b2a26" >They left Rome to Belisarius.</text>
+</svg>

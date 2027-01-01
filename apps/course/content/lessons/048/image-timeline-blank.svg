@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Three empty lines for the three kingdoms, each with its year to write</title>
+<rect x="0.0" y="0.0" width="480.0" height="288.0" fill="#f7f2e7"/>
+<rect x="18.0" y="18.0" width="444.0" height="76.0" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34.0" y="46.0" font-size="19" fill="#2b2a26" font-weight="700" >1. The first to fall</text>
+<text x="34.0" y="76.0" font-size="18" fill="#2b2a26" >Name and year:</text>
+<path d="M175.6 78 H446" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<path d="M240 94 v12" fill="none" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="18.0" y="106.0" width="444.0" height="76.0" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34.0" y="134.0" font-size="19" fill="#2b2a26" font-weight="700" >2. The next to fall</text>
+<text x="34.0" y="164.0" font-size="18" fill="#2b2a26" >Name and year:</text>
+<path d="M175.6 166 H446" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+<path d="M240 182 v12" fill="none" stroke="#2b2a26" stroke-width="2.5"/>
+<rect x="18.0" y="194.0" width="444.0" height="76.0" fill="#fffdf7" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="34.0" y="222.0" font-size="19" fill="#2b2a26" font-weight="700" >3. The last to fall</text>
+<text x="34.0" y="252.0" font-size="18" fill="#2b2a26" >Name and year:</text>
+<path d="M175.6 254 H446" fill="none" stroke="#2b2a26" stroke-width="1.8"/>
+</svg>
