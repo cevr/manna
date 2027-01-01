@@ -73,28 +73,18 @@ const spoken = (socket: string, lines: ReadonlyArray<string>, count: number) =>
   }).pipe(Effect.timeoutOption('1 minute'), Effect.map(Option.getOrElse(() => [])));
 
 /** The programs in a folder of their own: `alone` has no TypeScript manna beside
- *  it, so that a line it would hand on fails, and `handing` has one that only says
- *  what it was given. */
+ *  it, so that a line it would hand on fails. */
 const programs = Effect.fn('programs')(function* (dir: string, built: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const cli = path.join(yield* root, 'packages/cli/bin');
-  for (const name of ['alone', 'handing']) {
-    yield* fs.makeDirectory(path.join(dir, name));
-    yield* fs.copyFile(built, path.join(dir, name, 'manna-ergo'));
-    yield* fs.chmod(path.join(dir, name, 'manna-ergo'), 0o755);
-    yield* fs.symlink(path.join(cli, 'data'), path.join(dir, name, 'data'));
-  }
-  yield* fs.writeFileString(
-    path.join(dir, 'handing/manna-ts'),
-    '#!/bin/sh\necho handed: "$@"\ncat\nexit 3\n',
-    { mode: 0o755 },
-  );
-  return {
-    alone: path.join(dir, 'alone/manna-ergo'),
-    handing: path.join(dir, 'handing/manna-ergo'),
-    typescript: path.join(cli, 'manna'),
-  };
+  const folder = path.join(dir, 'alone');
+  const alone = path.join(folder, 'manna-ergo');
+  yield* fs.makeDirectory(folder);
+  yield* fs.copyFile(built, alone);
+  yield* fs.chmod(alone, 0o755);
+  yield* fs.symlink(path.join(cli, 'data'), path.join(folder, 'data'));
+  return { alone, typescript: path.join(cli, 'manna') };
 });
 
 /** The two parity records, and their mutants, of a program alone. */
@@ -123,7 +113,7 @@ const recorded = Effect.fn('recorded')(function* (binary: string) {
 const crossed = Effect.fn('crossed')(function* (
   dir: string,
   env: Environment,
-  { alone, handing, typescript }: Effect.Success<ReturnType<typeof programs>>,
+  { alone, typescript }: Effect.Success<ReturnType<typeof programs>>,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -259,11 +249,6 @@ const crossed = Effect.fn('crossed')(function* (
     one.length > 100 && one.join('\n') === two.join('\n'),
   );
 
-  const remote = ['egw', 'search', 'grace', '--remote', '--lang', 'es', '--limit=3', '--json'];
-  const handed = yield* said(handing, remote);
-  holds(`--remote is not handed on: ${handed}`, handed === `handed: ${remote.join(' ')}\n`);
-  const refused = yield* spawner.exitCode(command(handing, remote));
-  holds('the status of --remote', Number(refused) === 3);
   return broken;
 });
 

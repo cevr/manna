@@ -1,0 +1,43 @@
+import manna/shape
+
+// AnAuthorEndsTheReference in the last brackets, which hold something.
+test AnAuthorEndsTheReference {
+	assert AuthorOf("The Great Controversy (1888), p. 1 (Ellen G. White) \n").GetOr("-") == "Ellen G. White"
+	assert AuthorOf("x (one) two)").GetOr("-") == "-"
+	assert AuthorOf("x ((one)").GetOr("-") == "(one"
+	assert AuthorOf("x ()").GetOr("-") == "-"
+	assert AuthorOf("x (one").GetOr("-") == "-"
+	assert AuthorOf("").GetOr("-") == "-"
+}
+
+// ATagEndsAtTheNextBracket, and one that never ends is text.
+test ATagEndsAtTheNextBracket {
+	assert Bare("<em>a</em> < b > c") == "a  c"
+	assert Bare("a<b<c>d>e<f") == "ad>e<f"
+}
+
+// NothingIsAskedForAtNone: a limit or an offset of 0 and no language.
+test NothingIsAskedForAtNone {
+	assert Address(Ask{Query: "a b", Lang: "", Limit: 0, Offset: 0}) == "/search?query=a+b"
+	assert Address(Ask{Query: "a", Lang: "en", Limit: -4, Offset: 100}) == "/search?query=a&lang=en&limit=-4&offset=100"
+}
+
+func read(hit string) string {
+	let answer = shape.Parse("{\"results\":[" + hit + "],\"count\":1,\"total\":1,\"previous\":null,\"next\":null,\"more\":1}") catch {
+	case shape.NotJSON as e:
+		return e.Reason
+	}
+	let page = PageOf(answer) catch {
+	case shape.Wrong as e:
+		return e.Words()
+	}
+	JSON(page)
+}
+
+// ANullIsAFieldLeftOut where the record knows no null, and is kept where it does.
+test ANullIsAFieldLeftOut {
+	let needed = "{\"pub_name\":\"N\",\"pub_code\":\"C\",\"lang\":\"en\""
+	assert read(needed+",\"group\":null,\"weight\":null}") == read(needed+"}")
+	assert read(needed+",\"snippet\":null}") != read(needed+"}")
+	assert read(needed+",\"weight\":\"1\"}") == "Expected number | undefined\n  at [\"results\"][0][\"weight\"]"
+}

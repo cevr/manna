@@ -1,0 +1,173 @@
+// Package hits is a search of the library itself, by its own index: what
+// `manna egw search --remote` prints, and what `manna egw study` ranks books by.
+
+import io
+import json
+import manna/egw/remote
+import manna/javascript
+import manna/shape
+import strconv
+import strings
+import time
+
+// Ask is a search. An empty Lang and a Limit or an Offset of 0 are not asked for.
+type Ask { Query string, Lang string, Limit int, Offset int }
+
+// Hit is a paragraph that the library found.
+type Hit { Code string, Book string, Short Option[string], Long Option[string], Snippet Option[string], Action Option[string] }
+
+// Page is one answer of the library, and how many hits it says there are in
+// all. Kept is the answer's record, with the keys that are known and in their
+// order.
+type Page { Total float64, Hits []Hit, Kept json.Value }
+
+func Address(ask Ask) string {
+	let mut out = "/search?query=" + remote.Form(ask.Query)
+	if ask.Lang != "" { out += "&lang=" + remote.Form(ask.Lang) }
+	if ask.Limit != 0 { out += "&limit=\(ask.Limit)" }
+	if ask.Offset != 0 { out += "&offset=\(ask.Offset)" }
+	out
+}
+
+func Search(api remote.Client, ask Ask) Page fails remote.Failed needs time.Clock | time.Scheduler | io.Stdout | io.Stderr { try api.Get(Address(ask), func(answer) { try PageOf(try answer.Value()) }) }
+
+// field is a key of a record: a number or else a text, and what it may be
+// where there is none.
+type field { Name string, Number bool, Missing shape.Missing }
+
+let hitFields = []field{
+	field{Name: "index", Number: true, Missing: shape.Optional},
+	field{Name: "lang", Number: false, Missing: shape.Needed},
+	field{Name: "para_id", Number: false, Missing: shape.Nullable},
+	field{Name: "pub_code", Number: false, Missing: shape.Needed},
+	field{Name: "pub_name", Number: false, Missing: shape.Needed},
+	field{Name: "refcode_long", Number: false, Missing: shape.Nullable},
+	field{Name: "refcode_short", Number: false, Missing: shape.Nullable},
+	field{Name: "pub_year", Number: false, Missing: shape.Nullable},
+	field{Name: "snippet", Number: false, Missing: shape.Nullable},
+	field{Name: "weight", Number: true, Missing: shape.Optional},
+	field{Name: "group", Number: false, Missing: shape.Optional},
+	field{Name: "action_required", Number: false, Missing: shape.Optional},
+}
+
+let pageFields = []field{
+	field{Name: "next", Number: false, Missing: shape.OrNull},
+	field{Name: "previous", Number: false, Missing: shape.OrNull},
+	field{Name: "total", Number: true, Missing: shape.Needed},
+	field{Name: "count", Number: true, Missing: shape.Needed},
+}
+
+// kept is the record with the fields that are named, each checked.
+func kept(v shape.Value, fields []field) []json.Member fails shape.Wrong {
+	let mut out = []json.Member{}
+	for each in fields {
+		let orNull = each.Missing == shape.OrNull || each.Missing == shape.Nullable
+		let needed = each.Missing == shape.OrNull || each.Missing == shape.Needed
+		match try v.Field(each.Name) {
+		case Some as found:
+			// The original reads null as a field that is left out.
+			if each.Missing == shape.Optional && found.Value.Raw() == json.Null { continue }
+			let value = if orNull && found.Value.Raw() == json.Null {
+				json.Null
+			} else if each.Number {
+				json.Literal(javascript.Numeral(try found.Value.Number(each.Missing)))
+			} else {
+				let _ = try found.Value.Text(each.Missing)
+				found.Value.Raw()
+			}
+			out = out.Append(json.Member{Key: each.Name, Value: value})
+		case None:
+			if needed { let _ = try v.Must(each.Name) }
+		}
+	}
+	out
+}
+
+func PageOf(v shape.Value) Page fails shape.Wrong {
+	let mut record_ = try kept(v, pageFields)
+	let mut hits = []Hit{}
+	let mut results = []json.Value{}
+	for each in try (try v.Must("results")).List(shape.Needed) {
+		results = results.Append(json.Object{Members: try kept(each, hitFields)})
+		hits = hits.Append(Hit{
+			Code:    try (try each.Must("pub_code")).Text(shape.Needed),
+			Book:    try (try each.Must("pub_name")).Text(shape.Needed),
+			Short:   try words(each, "refcode_short"),
+			Long:    try words(each, "refcode_long"),
+			Snippet: try words(each, "snippet"),
+			Action:  try words(each, "action_required"),
+		})
+	}
+	record_ = record_.Append(json.Member{Key: "results", Value: json.Array{Items: results}})
+	Page{Total: try (try v.Must("total")).Number(shape.Needed), Hits: hits, Kept: json.Object{Members: record_}}
+}
+
+// words is a text that may be left out or null.
+func words(v shape.Value, name string) Option[string] fails shape.Wrong {
+	match try v.Given(name, shape.Nullable) {
+	case Some as found:
+		Some[string]{Value: try found.Value.Text(shape.Nullable)}
+	case None:
+		None
+	}
+}
+
+// JSON is the answer for a program.
+func JSON(page Page) string { javascript.JSON(page.Kept) }
+
+// longest is how much of a snippet is printed, in JavaScript's units.
+let longest = 240
+
+// Text is the answer to query for a reader.
+func Text(page Page, query string) string {
+	if len(page.Hits) == 0 { return NothingText(query) }
+	let mut out = strings.NewBuilder()
+	out.WriteString("Remote search \"\(query)\" — \(javascript.Numeral(page.Total)) total, showing \(len(page.Hits)):\n\n")
+	for at, hit in page.Hits {
+		out.WriteString("  " + strconv.Itoa(at+1) + ". " + hit.Short.GetOr("["+hit.Code+"]") + " (" + hit.Book)
+		match AuthorOf(hit.Long.GetOr("")) {
+		case Some as author:
+			out.WriteString(" — " + author.Value)
+		case None:
+		}
+		out.WriteString(")")
+		match hit.Action {
+		case Some as action:
+			out.WriteString(" [" + action.Value + "]")
+		case None:
+		}
+		out.WriteString("\n     " + javascript.Cut(OneLine(Bare(hit.Snippet.GetOr(""))), longest) + "\n")
+	}
+	out.String()
+}
+
+func NothingText(query string) string { "No remote results for \"" + query + "\".\n" }
+
+// OneLine is text with each run of white space as one space, and none at its
+// ends.
+func OneLine(text string) string { strings.Join(javascript.Fields(text), " ") }
+
+// Bare is HTML without its tags: what is from a < to the next >.
+func Bare(html string) string {
+	let mut out = strings.NewBuilder()
+	let mut rest = html
+	for true {
+		let (before, tag) = strings.CutOrAll(rest, "<")
+		if !strings.Contains(tag, ">") { break }
+		out.WriteString(before)
+		let (_, after) = strings.CutOrAll(tag, ">")
+		rest = after
+	}
+	out.WriteString(rest)
+	out.String()
+}
+
+// AuthorOf is the author that a long reference code ends with, in brackets.
+func AuthorOf(refcode string) Option[string] {
+	let whole = strings.TrimPrefix(javascript.Trim("x"+refcode), "x")
+	if !strings.HasSuffix(whole, ")") { return None }
+	let body = strings.TrimSuffix(whole, ")")
+	let last = strings.Slice(body, strings.LastIndex(body, ")")+1, len(body))
+	let (_, author) = strings.CutOrAll(last, "(")
+	if author == "" { None } else { Some[string]{Value: author} }
+}

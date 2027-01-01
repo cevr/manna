@@ -1,0 +1,245 @@
+// Package study is `manna egw study`: the library's books that speak most of
+// a subject, fetched into the store, and what the store then says of it.
+
+import io
+import manna/egw/hits
+import manna/egw/remote
+import manna/egw/supply
+import manna/javascript
+import manna/search
+import manna/writings
+import slices
+import strconv
+import strings
+import time
+
+// Plan is what was asked. Authors are parts of names, one of which a book's
+// author must have; without any, every author will do.
+type Plan { Subject string, Lang string, Limit int, MinHits int, Scan int, DryRun bool, Results int, Full bool, Authors []string }
+
+// Pioneers are the nine of the Adventist pioneers.
+let Pioneers = []string{
+	"James Springer White", "Uriah Smith", "Josiah Litch", "John Nevins Andrews", "Stephen Nelson Haskell", "William Miller", "Sylvester Bliss", "Apollos Hale",
+	"Charles Fitch",
+}
+
+func scoped(plan Plan) bool { len(plan.Authors) > 0 }
+
+// by tells whether the plan is for author's books.
+func by(plan Plan, author string) bool {
+	for part in plan.Authors { if strings.Contains(javascript.Lower(author), javascript.Lower(part)) { return true } }
+	!plan.scoped()
+}
+
+// pageSize is the most hits that the library gives at once.
+let pageSize = 100
+
+// Scan is the library's hits for the subject, as many as the plan looks at.
+func Scan(api remote.Client, plan Plan) []hits.Hit fails remote.Failed needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let mut out = []hits.Hit{}
+	for len(out) < plan.Scan {
+		let left = plan.Scan - len(out)
+		let page = try hits.Search(api, hits.Ask{Query: plan.Subject, Lang: plan.Lang, Limit: if left < pageSize { left } else { pageSize }, Offset: len(out)})
+		out = out.Concat(page.Hits)
+		if len(page.Hits) < pageSize || float64(len(out)) >= page.Total { break }
+	}
+	out
+}
+
+// Ranked is a book that the library found the subject in, and how often.
+type Ranked { Code string, Name string, Hits int }
+
+// Rank is the books of the hits, in the order that they were first found.
+func Rank(found []hits.Hit) []Ranked {
+	let mut out = []Ranked{}
+	let mut at = Map[string, int]{}
+	for hit in found {
+		match at.Get(hit.Code) {
+		case Some as i:
+			out[i.Value].Hits += 1
+		case None:
+			at[hit.Code] = len(out)
+			out = out.Append(Ranked{Code: hit.Code, Name: hit.Book, Hits: 1})
+		}
+	}
+	out
+}
+
+// Best is the books with least hits or more, the most hits first. Books with as
+// many stay in their order.
+func Best(books []Ranked, least int) []Ranked { slices.SortStableFunc(slices.Filter(books, func(book Ranked) bool { book.Hits >= least }), func(a Ranked, b Ranked) int { b.Hits - a.Hits }) }
+
+law TheMostHitsComeFirst(counts []uint8, least uint8) {
+	let mut books = []Ranked{}
+	for i, n in counts { books = books.Append(Ranked{Code: strconv.Itoa(i), Name: "", Hits: int(n)}) }
+	let best = Best(books, int(least))
+	for i in 1..len(best) {
+		let (a, b) = (best[i-1], best[i])
+		if a.Hits < b.Hits || (a.Hits == b.Hits && (strconv.Atoi(a.Code) catch { case _: 0 }) > (strconv.Atoi(b.Code) catch { case _: 0 })) { return false }
+	}
+	len(best) == len(slices.Filter(counts, func(n uint8) bool { n >= least }))
+}
+
+func ScannedText(plan Plan, hitCount int, bookCount int, best int) string {
+	"Scanned \(hitCount) hit(s) across \(bookCount) book(s); \(best) clear --min-hits \(plan.MinHits)" + (if plan.scoped() { "; author filter: " + strings.Join(plan.Authors, ", ") } else { "" }) + ".\n\n"
+}
+
+// Impossible is a book whose id the store cannot have.
+type Impossible { ID int }
+
+// outcome is what became of a book: passed over without a word, not in the
+// catalogue, of another author, listed, fetched, or not fetched.
+type outcome = ignored{} | unresolved{} | offAuthor{} | listed{} | fetched{} | unfetched{}
+
+// Tally counts what became of the books.
+type Tally { Selected int, Fetched int, Failed int, OffAuthor int }
+
+// Gather takes the books in turn until the plan's limit, prints each, and
+// fetches those that are not installed.
+func Gather(library supply.Library, plan Plan, installed Map[string, bool], books []Ranked) Tally fails remote.Failed | Impossible needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let mut tally = Tally{Selected: 0, Fetched: 0, Failed: 0, OffAuthor: 0}
+	for book in books {
+		if tally.Selected >= plan.Limit { break }
+		match try one(library, plan, installed, book, tally.Selected+1) {
+		case ignored:
+		case unresolved:
+			tally.Failed += 1
+		case offAuthor:
+			tally.OffAuthor += 1
+		case listed:
+			tally.Selected += 1
+		case fetched:
+			tally.Selected += 1
+			tally.Fetched += 1
+		case unfetched:
+			tally.Selected += 1
+			tally.Failed += 1
+		}
+	}
+	tally
+}
+
+// perSearch is how many books of the catalogue are looked through for a code.
+let perSearch = 50
+
+func one(library supply.Library, plan Plan, installed Map[string, bool], book Ranked, place int) outcome fails remote.Failed | Impossible needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let named = slices.Filter(try library.Search(supply.Address(plan.Lang, book.Name, perSearch), perSearch), func(each supply.Book) bool { strings.ToUpper(each.Code) == strings.ToUpper(book.Code) })
+	if len(named) == 0 {
+		if plan.scoped() { return ignored }
+		io.Stdout.Print("  ✗ " + book.Code + ": could not resolve to a catalog book; skipping.\n")
+		return unresolved
+	}
+	let exact = named[0]
+	if !plan.by(exact.Author) { return offAuthor }
+	let number = "  " + toRight(place, 2) + ". "
+	let listing = number + javascript.PadEnd(exact.Code, 10) + " " + toRight(book.Hits, 4) + " hits"
+	if installed.Get(strings.ToUpper(exact.Code)).GetOr(false) {
+		io.Stdout.Print(listing + " [installed]  " + exact.Title + "\n")
+		return listed
+	}
+	if plan.DryRun {
+		io.Stdout.Print(listing + " [would download]  \(exact.Title) (\(exact.Author))\n")
+		return listed
+	}
+	io.Stdout.Print(number + "↓ \(exact.Code) — \(exact.Title) (\(exact.Author))...\n")
+	if exact.ID < 1 { return Impossible{ID: exact.ID} }
+	let stored = library.Fetch(exact.ID) catch {
+	case supply.Refused as e:
+		io.Stdout.Print("      ✗ failed: " + KindOf(e.Reason) + "\n")
+		return unfetched
+	}
+	io.Stdout.Print("      ✓ \(stored.GetOr(0)) paragraphs.\n")
+	fetched
+}
+
+// KindOf is the name of a failure, which its reason starts with.
+func KindOf(reason string) string {
+	let (kind, _) = strings.CutOrAll(reason, ":")
+	kind
+}
+
+// toRight is a number with spaces before it, to be width characters.
+func toRight(n int, width int) string {
+	let digits = strconv.Itoa(n)
+	strings.Repeat(" ", if len(digits) < width { width - len(digits) } else { 0 }) + digits
+}
+
+func TallyText(tally Tally) string {
+	"Downloaded \(tally.Fetched) book(s)" + (if tally.Failed > 0 { ", \(tally.Failed) failed/unresolved" } else { "" }) + (if tally.OffAuthor > 0 { ", \(tally.OffAuthor) skipped by author filter" } else { "" }) + ".\n\n"
+}
+
+// Codes are the codes of the installed books, in capitals.
+func Codes(books []writings.Publication) Map[string, bool] {
+	let mut out = Map[string, bool]{}
+	for book in books { out[strings.ToUpper(book.Code)] = true }
+	out
+}
+
+// Local is a paragraph of the store, and who it is said to be by.
+type Local { Passage writings.Passage, Author string }
+
+// Unasked is a question that the store cannot be asked.
+type Unasked { Reason string }
+
+// Question is what the store's index of words is asked: terms as it reads them,
+// and the most paragraphs that it gives.
+type Question { Terms string, Most int }
+
+// Asked is the question of a plan. Of a plan for some authors, four times as
+// many paragraphs are looked through for theirs.
+func Asked(plan Plan) Question fails Unasked {
+	if plan.Results < 1 { return Unasked{Reason: "--results must be 1 or more"} }
+	let terms = search.Terms(search.Hybrid{Words: plan.Subject, Wordy: false})
+	if terms == "\"\"" { return Unasked{Reason: "\"" + plan.Subject + "\" has no word to look for"} }
+	Question{Terms: terms, Most: plan.Results * (if plan.scoped() { 4 } else { 1 })}
+}
+
+// Locals is the paragraphs that the plan shows of those that the store gave, by
+// the authors of its books. Of books with one code the last says the author.
+func Locals(plan Plan, books []writings.Publication, given []writings.Passage) []Local {
+	let mut authors = Map[string, string]{}
+	for book in books { authors[strings.ToUpper(book.Code)] = book.Author }
+	let mut out = []Local{}
+	for each in given {
+		let named = authors.Get(strings.ToUpper(each.Publication.Code))
+		if len(out) < plan.Results && plan.by(named.GetOr("")) { out = out.Append(Local{Passage: each, Author: named.GetOr(each.Publication.Title)}) }
+	}
+	out
+}
+
+func citedAs(p writings.Passage) string { p.Paragraph.Refcode.GetOr("[" + p.Publication.Code + "]") }
+
+// shortest is how much of a paragraph is shown, in JavaScript's units.
+let shortest = 220
+
+func clipped(text string) string { if len(javascript.Units(text)) > shortest { javascript.Cut(text, shortest) + "…" } else { text } }
+
+// FoundText is the store's paragraphs for a reader.
+func FoundText(plan Plan, found []Local) string {
+	if len(found) == 0 { return "No local hits for \"" + plan.Subject + "\"" + (if plan.scoped() { " under the author filter" } else { "" }) + ". Try `manna egw search <subject>` with simpler terms.\n" }
+	let mut out = strings.NewBuilder()
+	out.WriteString("Local hits for \"\(plan.Subject)\" (\(len(found))" + (if plan.scoped() { ", author-scoped" } else { "" }) + ", across the installed corpus):\n\n")
+	for each in found { out.WriteString("  " + citedAs(each.Passage) + " — " + each.Author + "\n    " + clipped(hits.OneLine(writings.TextOf(each.Passage.Paragraph))) + "\n\n") }
+	out.String()
+}
+
+// Corpus is the store's paragraphs as a document of Markdown, each with its
+// reference code.
+func Corpus(plan Plan, found []Local) string {
+	let mut out = strings.NewBuilder()
+	out.WriteString("# EGW study corpus — \"" + plan.Subject + "\"\n\n_Generated by `manna egw study`")
+	if plan.scoped() { out.WriteString(" (author filter: " + strings.Join(plan.Authors, ", ") + ")") }
+	out.WriteString(". \(len(found)) local hit(s) across the installed corpus. " + (if plan.Full { "Full paragraph text — verify the refcode before quoting." } else { "Leading-text snippets (run with --full for whole paragraphs) — verify against the refcode." }) + "_\n\n")
+	let mut last = ""
+	for each in found {
+		if each.Author != last {
+			out.WriteString("\n## " + each.Author + "\n\n")
+			last = each.Author
+		}
+		let text = hits.OneLine(writings.TextOf(each.Passage.Paragraph))
+		out.WriteString("> " + (if plan.Full { text } else { clipped(text) }) + "\n> — **" + citedAs(each.Passage) + "** (" + each.Passage.Publication.Title + ")\n\n")
+	}
+	out.String()
+}
+
+func ExportedText(plan Plan, found []Local, path string) string { "\nExported \(len(found)) hit(s)" + (if plan.Full { " (full text)" } else { "" }) + " → " + path + "\n" }

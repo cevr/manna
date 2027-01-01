@@ -90,7 +90,7 @@ The script does not touch the command. It prints two lines and keeps both in
 **the way back**, which puts the link where it was.
 
 What stays in TypeScript: the commands whose file in `cmd/manna/` says
-`command.Unported`, `egw search --remote`, `--version`, `--completions`, `--log-level`, `--help` on a
+`command.Unported`, `--version`, `--completions`, `--log-level`, `--help` on a
 terminal, and any line that names no command. So the TypeScript checkout stays,
 built, where `bin/manna-ts` leads: a build there is what those lines run next.
 It keeps the documents too: `outputs` is the folder above that binary's own, for

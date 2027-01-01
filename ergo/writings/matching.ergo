@@ -1,0 +1,7 @@
+// Match refuses a passage that nothing can cite, or whose publication lacks
+// what names it.
+func Match(p Passage) Passage fails Unavailable {
+	try check(p.Publication)
+	try sound(p.Paragraph)
+	p
+}

@@ -28,14 +28,14 @@ let egwSearchForm = arguments.Form{
 	Commands: []arguments.Form{},
 }
 
-func egwSearch(values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func egwSearch(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
 	let query = egwWords(values, "query")
 	if query == "" {
 		io.NewHost().Print("Usage: manna egw search <query> [--book CODE] [--remote] [--limit N] [--full]\n")
 		return
 	}
 	if values.On("remote") {
-		try command.Original.Answer(call.Line)
+		try egwSearchRemote(values, query)
 		return
 	}
 	let limit = values.Number("limit").GetOr(20)
