@@ -1,0 +1,165 @@
+// Package reprints finds the paragraphs that are one text printed more than
+// once.
+
+import manna/javascript
+import slices
+import strings
+
+// run is how many words in a row two paragraphs must share for those words to
+// count as the same text, ownInRun how many of them must be the paragraph's own,
+// and scriptureRun how many in a row are a quotation of the Scripture.
+let run = 8
+
+let ownInRun = 4
+
+let scriptureRun = 5
+
+// Printed is a paragraph: its text, its book and the ref it is cited by.
+type Printed { Text string, Book int, Ref string }
+
+// read is a paragraph as the grouping reads it: its words as numbers, the
+// numbers that it prints in figures, which of its words are its own, how many
+// are, and the set of its words two in a row (setOf).
+type read { Words []int, Figures []string, Own []bool, Owned int, Pairs []int }
+
+// worded is a text's words with their places, and its figures.
+type worded { Words []int, Places []int, Figures []string }
+
+// reader gives each word its number. verses is the runs of the Scripture.
+type reader { numbers Map[string, int], verses Map[int, bool] }
+
+func newReader(scripture []string) reader {
+	let mut r = reader{numbers: Map[string, int]{}, verses: Map[int, bool]{}}
+	for text in scripture { for each in runsOf(r.wordsOf(text).Words, scriptureRun) { r.verses[each] = true } }
+	r
+}
+
+// wordsOf is a text's words: runs of letters and digits, and letters that an
+// apostrophe joins to one.
+func wordsOf(r mut reader, text string) worded {
+	let letters = javascript.Letters(text)
+	let mut out = worded{Words: []int{}, Places: []int{}, Figures: []string{}}
+	let mut i = 0
+	let mut place = 0
+	for i < len(letters) {
+		let start = place
+		let mut word = strings.NewBuilder()
+		let mut figure = true
+		for i < len(letters) && (javascript.Letter(letters[i]) || javascript.Digit(letters[i])) {
+			figure = figure && javascript.Digit(letters[i])
+			word.WriteString(letters[i])
+			place += len(letters[i])
+			i += 1
+		}
+		if place == start {
+			place += len(letters[i])
+			i += 1
+			continue
+		}
+		for i+1 < len(letters) && (letters[i] == "’" || letters[i] == "'") && javascript.Letter(letters[i+1]) {
+			figure = false
+			place += len(letters[i])
+			i += 1
+			for i < len(letters) && javascript.Letter(letters[i]) {
+				word.WriteString(letters[i])
+				place += len(letters[i])
+				i += 1
+			}
+		}
+		if figure {
+			if !slices.Contains(out.Figures, word.String()) { out.Figures = out.Figures.Append(word.String()) }
+			continue
+		}
+		let lower = javascript.Lower(word.String())
+		let number = r.numbers.Get(lower).GetOr(r.numbers.Len() + 1)
+		r.numbers[lower] = number
+		out.Words = out.Words.Append(number)
+		out.Places = out.Places.Append(start)
+	}
+	out
+}
+
+func readOf(r mut reader, text string) read {
+	let found = r.wordsOf(text)
+	let mut own = []bool{true}.Repeat(len(found.Words))
+	for from, each in runsOf(found.Words, scriptureRun) {
+		if r.verses.Get(each) != None { for i in from..from+scriptureRun { own[i] = false } }
+	}
+	let spans = quotations(text)
+	let mut span = 0
+	for i, place in found.Places {
+		for span < len(spans) && spans[span].End < place { span += 1 }
+		if span < len(spans) && spans[span].Start < place { own[i] = false }
+	}
+	read{Words: found.Words, Figures: found.Figures, Own: own, Owned: len(slices.Filter(own, func(one bool) bool { one })), Pairs: setOf(runsOf(found.Words, 2))}
+}
+
+type stretch { Start int, End int }
+
+// quotations is the outermost curly quotations of a text, each from its opening
+// mark to its closing one, or to the end when it runs on.
+func quotations(text string) []stretch {
+	let mut out = []stretch{}
+	let mut depth = 0
+	let mut from = 0
+	for i in 0..len(text) {
+		if text[i] != 0xe2 { continue }
+		let mark = strings.Slice(text, i, i+3)
+		if mark == "“" {
+			if depth == 0 { from = i }
+			depth += 1
+		} else if mark == "”" && depth > 0 {
+			depth -= 1
+			if depth == 0 { out = out.Append(stretch{Start: from, End: i}) }
+		}
+	}
+	if depth > 0 { out.Append(stretch{Start: from, End: len(text)}) } else { out }
+}
+
+// runsOf is a hash below 2^53 of each length words in a row. It is the
+// original's: two runs with one hash are the same run there too.
+func runsOf(words []int, length int) []int {
+	let mut out = []int{}
+	for from in 0..len(words)-length+1 {
+		let mut high = 0x811c9dc5
+		let mut low = 0x1234567
+		for i in from..from+length {
+			high = ((high ^ words[i]) * 0x01000193) & 0xffffffff
+			high = high ^ (high >> 15)
+			low = ((low ^ words[i]) * 0x5bd1e995) & 0xffffffff
+			low = low ^ (low >> 13)
+		}
+		out = out.Append(high<<21 + low&0x1fffff)
+	}
+	out
+}
+
+// ownRuns is the hash of each run of a paragraph that holds ownInRun of its own
+// words, -1 for another.
+func ownRuns(r read) []int {
+	let mut out = runsOf(r.Words, run)
+	for from in 0..len(out) {
+		let mut held = 0
+		for i in from..from+run { if r.Own[i] { held += 1 } }
+		if held < ownInRun { out[from] = -1 }
+	}
+	out
+}
+
+// setOf is the numbers of a list in order, each once.
+func setOf(all []int) []int {
+	let mut out = []int{}
+	for each in slices.Sort(all) { if len(out) == 0 || out[len(out)-1] != each { out = out.Append(each) } }
+	out
+}
+
+// holds tells whether a set has a number.
+func holds(set []int, one int) bool {
+	let mut from = 0
+	let mut to = len(set)
+	for from < to {
+		let middle = (from + to) / 2
+		if set[middle] < one { from = middle + 1 } else { to = middle }
+	}
+	from < len(set) && set[from] == one
+}

@@ -31,7 +31,7 @@ func Toggle[R](screen Screen[R], message string, yes string, no string) bool fai
 	try ask(screen, asked[bool, bool]{
 		start: true,
 		draw:  func(state) { cursorHide + i.heading(message, both(state, cyan)) },
-		plain: func(_) { plain(message, yes + " / " + no) },
+		plain: func(_) { plain(message, yes+" / "+no) },
 		wrong: func(_) { "" },
 		press: toggling,
 		done:  func(state, _) { i.answered(message, both(state, white)) + "\n" },

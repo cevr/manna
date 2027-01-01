@@ -60,9 +60,11 @@ func zshCommand(out mut lines, c Command, path []string) {
 		out.add(slices.Transform(c.Commands, func(sub) { "    '" + zshText(sub.Name) + ":" + zshText(sub.About) + "'" }))
 		out.add([]string{"  )", "", "  local -a specs", "  specs=("})
 		out.add(flags)
-		if len(arguments) > 0 { out.add([]string{"    -", "    parent-arguments"})
-out.add(arguments)
-out.add([]string{"    -", "    subcommands"}) }
+		if len(arguments) > 0 {
+			out.add([]string{"    -", "    parent-arguments"})
+			out.add(arguments)
+			out.add([]string{"    -", "    subcommands"})
+		}
 		out.add([]string{
 			"    '1:command:->command'",
 			"    '*::arg:->args'",
@@ -79,7 +81,7 @@ out.add([]string{"    -", "    subcommands"}) }
 		})
 		for sub in c.Commands { out.add([]string{"        " + sub.Name + ")", "          " + function(path.Append(sub.Name)), "          ;;"}) }
 		out.add([]string{"      esac", "      ;;", "  esac"})
-	} else if len(flags) + len(arguments) > 0 {
+	} else if len(flags)+len(arguments) > 0 {
 		out.add([]string{"  local -a specs", "  specs=("})
 		out.add(flags)
 		out.add(arguments)

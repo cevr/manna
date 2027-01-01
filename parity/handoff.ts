@@ -29,9 +29,10 @@ echo problem >&2
 exit 7
 `;
 
-/** The search of the publisher's service stays the TypeScript CLI's own, so these
- *  lines are handed on whichever commands are ported. */
+/** The two that search the publisher's service, the only commands that stay the
+ *  TypeScript CLI's own. */
 const REMOTE = ['egw', 'search', '--remote'];
+const STUDY = ['egw', 'study', 'the sanctuary', '--dry-run', '--limit', '3'];
 const ARGS = [...REMOTE, '', 'a b', "'q'", 'é', '*', '-', '--', '--x=1', '--help'];
 const ENV = { PATH: '/usr/bin:/bin', HOME: '/nonexistent', EQUALS: 'a=b', EMPTY: '', ACCENT: 'é' };
 
@@ -98,6 +99,7 @@ const check = Effect.fn('check')(function* (binary: string) {
   yield* fs.symlink(installed, linked);
   const given = yield* observe([stub, ...ARGS]);
   const handed = yield* observe([installed, ...ARGS]);
+  const study = [yield* observe([stub, ...STUDY]), yield* observe([installed, ...STUDY])] as const;
   const throughLink = yield* observe([linked, ...ARGS]);
   const onTerminal = yield* observe([
     '/bin/sh',
@@ -111,6 +113,7 @@ const check = Effect.fn('check')(function* (binary: string) {
   yield* fs.remove(stub);
   const missing = yield* observe([installed, ...REMOTE, 'x']);
   const held = {
+    'a study': Equal.equals(study[0].result, study[1].result) && study[1].samePid,
     'arguments, input, output, status, environment or folder': Equal.equals(
       given.result,
       handed.result,

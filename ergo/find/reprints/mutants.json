@@ -1,0 +1,40 @@
+{
+  "mutants": [
+    {
+      "name": "a-word-more-is-another-text",
+      "file": "alike.ergo",
+      "from": "let share = 0.6",
+      "to": "let share = 1.0",
+      "killers": [
+        "ATextPrintedAgainIsOneGroup"
+      ]
+    },
+    {
+      "name": "a-short-text-stays-alone",
+      "file": "groups.ergo",
+      "from": "\tlet mut next = alike",
+      "to": "\tlet mut next = []pair{}",
+      "killers": [
+        "AShortTextIsTiedBesideALongOne"
+      ]
+    },
+    {
+      "name": "rows-of-a-list-are-tied",
+      "file": "alike.ergo",
+      "from": "\tfewest > 0 && 2*",
+      "to": "\tfewest > 9 && 2*",
+      "killers": [
+        "TheRowsOfAListAreNotOneText"
+      ]
+    },
+    {
+      "name": "what-they-quote-is-nothing",
+      "file": "alike.ergo",
+      "from": "let leastQuoted = 5",
+      "to": "let leastQuoted = 500",
+      "killers": [
+        "ThoseThatQuoteDifferentTextsAreApart"
+      ]
+    }
+  ]
+}

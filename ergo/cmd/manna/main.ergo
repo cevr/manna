@@ -17,7 +17,6 @@ func main() fails os.Exit needs os.Ambient | go.Foreign {
 	signal.Ignore([]gos.Signal{syscall.SIGPIPE})
 	let line = os.NewHost().Args()
 	with context { command.Original: typescript.Beside() } {
-		if command.HandedOn(line, commands) { try command.Original.Answer(line) }
 		readEnvironment()
 		try answer(line)
 	}
@@ -50,8 +49,6 @@ func run(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | comman
 		match named.Value.Answer {
 		case command.Ported as ported:
 			try ported.Run(call)
-		case command.Unported:
-			try command.Original.Answer(call.Line)
 		}
 	case None:
 		io.NewHost().Print(overview)

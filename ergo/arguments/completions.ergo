@@ -28,7 +28,7 @@ func taken(k Kind) completions.Value {
 		completions.Integer
 	case File, Files, Found:
 		completions.File
-	case Folder:
+	case Folder, FoundFolder:
 		completions.Folder
 	case Choice as choice:
 		completions.Choice{Words: strings.Fields(choice.Words)}

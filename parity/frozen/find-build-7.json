@@ -1,0 +1,168 @@
+{
+  "header": {
+    "reference": "69847ce35bb0cbeb0076310457396fddb2094c71",
+    "stores": {}
+  },
+  "cases": {
+    "corpus one#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/one/find-verses.db)\nbuilt the pioneer co-citation index: 124 kept paragraphs of 117 texts in 877 kept books citing 203 verses in T s ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/one/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one:one/find-verses.db": {
+      "out": "1f65041d65e4c2795825e6563d394fb20759a1e3fd4c03704e97143060db6529",
+      "err": "",
+      "code": 0
+    },
+    "corpus one:one/find-pioneer.db": {
+      "out": "eef3b016a747328a5756a1487d5dfdd1490bac785625c4440368d9b27dd8717b",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/two/find-verses.db)\nbuilt the pioneer co-citation index: 290 kept paragraphs of 260 texts in 877 kept books citing 466 verses in T s ($WORLD/two/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/two/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/two/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two:two/find-verses.db": {
+      "out": "02abfaeb5bf1879e8ccf4e4073c68ffaa027232867dfaf9a086cd58dc44eb331",
+      "err": "",
+      "code": 0
+    },
+    "corpus two:two/find-pioneer.db": {
+      "out": "f067c12dcaa5b5c972be0706e0b2e6f6d4331c69572b6caa46f608a3684252c0",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/three/find-verses.db)\nbuilt the pioneer co-citation index: 161 kept paragraphs of 155 texts in 877 kept books citing 260 verses in T s ($WORLD/three/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/three/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/three/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three:three/find-verses.db": {
+      "out": "08b2cee3c75ee58a75489b5414900073d5502d5d0a5cc6d6dd4cb7e533219281",
+      "err": "",
+      "code": 0
+    },
+    "corpus three:three/find-pioneer.db": {
+      "out": "068d571a247dcc57ba139f3131a480e7087361ab930a9465ce081c966e087b8f",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/one/find-verses.db)\nbuilt the pioneer co-citation index: 124 kept paragraphs of 117 texts in 877 kept books citing 203 verses in T s ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/one/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line:one/find-verses.db": {
+      "out": "1f65041d65e4c2795825e6563d394fb20759a1e3fd4c03704e97143060db6529",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line:one/find-pioneer.db": {
+      "out": "eef3b016a747328a5756a1487d5dfdd1490bac785625c4440368d9b27dd8717b",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/old/find-verses.db)\nbuilt the pioneer co-citation index: 46 kept paragraphs of 45 texts in 877 kept books citing 75 verses in T s ($WORLD/old/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none#1": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/broken/find-verses.db)\nbuilt the pioneer co-citation index: 46 kept paragraphs of 45 texts in 877 kept books citing 75 verses in T s ($WORLD/broken/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:old/find-verses.db": {
+      "out": "b68f987946a887cabfafb8786ca5bd23e0e2e10751b961f5d274b6d31c5f3838",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:old/find-pioneer.db": {
+      "out": "cb986287af787bb8078d8354f560272ad40c66d70f7140c35e61e42908f0d246",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:broken/find-verses.db": {
+      "out": "b68f987946a887cabfafb8786ca5bd23e0e2e10751b961f5d274b6d31c5f3838",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:broken/find-pioneer.db": {
+      "out": "cb986287af787bb8078d8354f560272ad40c66d70f7140c35e61e42908f0d246",
+      "err": "",
+      "code": 0
+    },
+    "a list that does not match#0": {
+      "out": "embedding 200 verses ...\n  0/200\n",
+      "err": "manna find: the pioneer list does not match the corpus: no row for 999999 NEW; rows for books it lacks: none\n",
+      "code": 1
+    },
+    "a list that does not match:stranger/find-verses.db": {
+      "out": "82b48182d3fcfaac25ada116837ffde153d54737d62f537a14b65c006e1d390b",
+      "err": "",
+      "code": 0
+    },
+    "no stores#0": {
+      "out": "",
+      "err": "manna find: cannot read $WORLD/nowhere/bible.db; install it with `manna init`\n",
+      "code": 1
+    },
+    "no stores#1": {
+      "out": "embedding 200 verses ...\n  0/200\n",
+      "err": "manna find: cannot read $WORLD/no-writings/egw-paragraphs.db; install it with `manna init`\n",
+      "code": 1
+    },
+    "no stores:no-writings/find-verses.db": {
+      "out": "b68f987946a887cabfafb8786ca5bd23e0e2e10751b961f5d274b6d31c5f3838",
+      "err": "",
+      "code": 0
+    },
+    "no rows#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "no model#0": {
+      "out": "embedding 200 verses ...\n",
+      "err": "manna find: the embedding model onnx-community/embeddinggemma-300m-ONNX is unavailable: TypeError: undefined is not an object (evaluating 'tokenizerConfig.tokenizer_class')\n",
+      "code": 1
+    },
+    "no model#1": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/one/find-verses.db)\nbuilt the pioneer co-citation index: 124 kept paragraphs of 117 texts in 877 kept books citing 203 verses in T s ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "no model:one/find-verses.db": {
+      "out": "1f65041d65e4c2795825e6563d394fb20759a1e3fd4c03704e97143060db6529",
+      "err": "",
+      "code": 0
+    },
+    "no model:one/find-pioneer.db": {
+      "out": "eef3b016a747328a5756a1487d5dfdd1490bac785625c4440368d9b27dd8717b",
+      "err": "",
+      "code": 0
+    }
+  }
+}

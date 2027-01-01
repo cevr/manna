@@ -1,0 +1,207 @@
+// Package build makes the rows of the pioneer index: which paragraphs of the
+// corpus are the pioneers', the verses that each cites, and which of them are
+// one text printed more than once.
+
+import manna/egw/citations
+import manna/find/quoted
+import manna/find/reprints
+import manna/find/worded
+import manna/pioneers
+import manna/pioneers/reader
+import slices
+import strings
+
+// Book is a book as the corpus lists it.
+type Book { ID int, Code string, Title string, Author string }
+
+// Kind is how a paragraph cites a verse: the publisher links it, the paragraph
+// prints its reference, or it has the verse's words in quotation marks, which
+// start at At in its text, and names it nowhere.
+type Kind = Linked{} | Printed{} | Quoted{At int}
+
+// Ref is a verse that a paragraph cites: the paragraph's number in the corpus,
+// its book and its place there, and the verse's key.
+type Ref { Paragraph int, Book int, Order int, Verse int, Kind Kind }
+
+// Para is a paragraph of the index. Writer is who wrote it where that is not
+// its book's author. Witness is the first printing of its text and Place how
+// many came before it.
+type Para { ID int, Text string, Book int, Ref string, Writer string, Witness int, Place int }
+
+// Counted is a book of the corpus with its row's ruling, and how many of its
+// paragraphs cite how many verses.
+type Counted { Book Book, Verdict string, Reason string, Detail string, Paragraphs int, Refs int }
+
+// Index is the rows. Kept is how many books of the corpus are the pioneers',
+// Texts how many texts the paragraphs print.
+type Index { Paras []Para, Refs []Ref, Books []Counted, Kept int, Texts int }
+
+// List is the pioneer list with what a reader of its books needs beside.
+type List { Line pioneers.Line, Rows Map[int, reader.Row] }
+
+func Committed() List { List{Line: pioneers.Committed(), Rows: reader.Rows()} }
+
+func rowOf(list List, book int) reader.Row { list.Rows.Get(book).GetOr(reader.NoRow) }
+
+// Maker takes the books one after another.
+type Maker { list List, scripture quoted.Scripture, verses []string, citations citations.Reader, worded worded.Reader, read reader.Reader, paras Map[int, Para], refs []Ref, counts Map[int, count] }
+
+type count { paragraphs Map[int, bool], refs int }
+
+// NewMaker is a Maker with no book yet. scripture is the King James Version's
+// verses.
+func NewMaker(list List, scripture []quoted.Verse) Maker {
+	Maker{
+		list:      list,
+		scripture: quoted.NewScripture(scripture),
+		verses:    slices.Transform(scripture, func(verse quoted.Verse) string { verse.Text }),
+		citations: citations.NewReader(None),
+		worded:    worded.NewReader(),
+		read:      reader.NewReader(),
+		paras:     Map[int, Para]{},
+		refs:      []Ref{},
+		counts:    Map[int, count]{},
+	}
+}
+
+// Kept tells whether a book is on the line, so its paragraphs are to be added.
+func Kept(m Maker, book int) bool {
+	match m.list.Line.BookOf(book) {
+	case Some as row:
+		row.Value.Kept
+	case None:
+		false
+	}
+}
+
+func counted(m mut Maker, refs []Ref) {
+	for ref in refs {
+		let mut of = m.counts.Get(ref.Book).GetOr(count{paragraphs: Map[int, bool]{}, refs: 0})
+		of.paragraphs[ref.Paragraph] = true
+		of.refs += 1
+		m.counts[ref.Book] = of
+	}
+}
+
+// Skip counts the links of a book that is not on the line.
+func Skip(m mut Maker, linked []Ref) { m.counted(linked) }
+
+// Add reads a book that is on the line. linked is the verses that the corpus
+// links to its paragraphs.
+func Add(m mut Maker, id int, paragraphs []reader.Paragraph, linked []Ref) {
+	let book = match m.list.Line.BookOf(id) {
+	case Some as row:
+		row.Value
+	case None:
+		return
+	}
+	let row = m.list.rowOf(id)
+	let kept = m.read.Read(book, row, paragraphs)
+	let refs = m.refsOf(id, paragraphs, linked, kept)
+	m.counted(refs)
+	let writers = reader.Writers(row, paragraphs)
+	let mut cited = Map[int, string]{}
+	for each in paragraphs { cited[each.Order] = each.Ref }
+	for ref in refs {
+		match kept.Get(ref.Order) {
+		case Some as text:
+			m.refs = m.refs.Append(ref)
+			if m.paras.Get(ref.Paragraph) == None { m.paras[ref.Paragraph] = Para{ID: ref.Paragraph, Text: text.Value, Book: id, Ref: cited.Get(ref.Order).GetOr(""), Writer: writers.Get(ref.Order).GetOr(""), Witness: ref.Paragraph, Place: 0} }
+		case None:
+		}
+	}
+}
+
+// refsOf is the verses that a book's paragraphs cite, each by the first kind
+// that finds it: linked; printed, in a book with no links; quoted, in the words
+// that the line keeps of it, a standing line apart. One that is quoted where
+// the paragraph prints its reference without a link is printed.
+func refsOf(m Maker, book int, paragraphs []reader.Paragraph, linked []Ref, kept Map[int, string]) []Ref {
+	let mut links = Map[int, []Ref]{}
+	for ref in linked { links[ref.Order] = links.Get(ref.Order).GetOr([]Ref{}).Append(ref) }
+	let standing = quoted.StandingLines(kept)
+	let mut out = []Ref{}
+	for each in paragraphs {
+		let mut cited = Map[int, bool]{}
+		for ref in links.Get(each.Order).GetOr([]Ref{}) {
+			out = out.Append(ref)
+			cited[ref.Verse] = true
+		}
+		if len(linked) == 0 {
+			for verse in m.printed(each.Text) {
+				out = out.Append(Ref{Paragraph: each.ID, Book: book, Order: each.Order, Verse: verse, Kind: Printed})
+				cited[verse] = true
+			}
+		}
+		if standing.Get(each.Order) != None { continue }
+		let quotes = slices.Filter(m.scripture.In(kept.Get(each.Order).GetOr("")), func(one quoted.Quoted) bool { cited.Get(one.Key) == None })
+		if len(quotes) == 0 { continue }
+		let named = m.printed(each.Text)
+		for one in quotes {
+			out = out.Append(Ref{Paragraph: each.ID, Book: book, Order: each.Order, Verse: one.Key, Kind: if slices.Contains(named, one.Key) { Printed } else { Quoted{At: one.At} }})
+		}
+	}
+	out
+}
+
+// Key is a verse as one number, in the order of the canon.
+func Key(book int, chapter int, verse int) int { book*1000000 + chapter*1000 + verse }
+
+// printed is the verses that a text names, in figures or in words, each once.
+func printed(m Maker, text string) []int {
+	let mut out = []int{}
+	for each in m.citations.Read(text, None, []citations.Placed{}).Citations { for verse in each.Verses { out = out.Append(Key(each.Book, verse.Chapter, verse.Number)) } }
+	for each in m.worded.In(text) { out = out.Append(Key(each.Book, each.Chapter, each.Verse)) }
+	let mut once = []int{}
+	for each in out { if !slices.Contains(once, each) { once = once.Append(each) } }
+	once
+}
+
+// Made is the index of the books that were added, out of all those of the
+// corpus.
+func Made(m Maker, corpus []Book) Index {
+	let mut paras = []Para{}
+	for _, each in m.paras { paras = paras.Append(each) }
+	paras = slices.SortStableFunc(paras, func(a Para, b Para) int { a.ID - b.ID })
+	let groups = reprints.Groups(slices.Transform(paras, func(one Para) reprints.Printed { reprints.Printed{Text: one.Text, Book: one.Book, Ref: one.Ref} }), m.verses)
+	let mut texts = len(paras)
+	for group in groups {
+		let printings = slices.SortStableFunc(slices.Transform(group, func(at int) printing { printing{at: at, on: m.printedOn(paras[at])} }), func(a printing, b printing) int { if a.on == b.on { paras[a.at].ID - paras[b.at].ID } else { strings.Compare(a.on, b.on) } })
+		texts -= len(printings) - 1
+		for place, each in printings {
+			paras[each.at].Witness = paras[printings[0].at].ID
+			paras[each.at].Place = place
+		}
+	}
+	let mut kept = 0
+	let mut books = []Counted{}
+	for book in corpus {
+		if m.Kept(book.ID) { kept += 1 }
+		books = books.Append(m.countedOf(book))
+	}
+	Index{Paras: paras, Refs: m.refs, Books: books, Kept: kept, Texts: texts}
+}
+
+type printing { at int, on string }
+
+func printedOn(m Maker, para Para) string {
+	match m.list.Line.BookOf(para.Book) {
+	case Some as book:
+		reader.PrintedOn(book.Value, m.list.rowOf(para.Book), para.Ref)
+	case None:
+		"9999"
+	}
+}
+
+func countedOf(m Maker, book Book) Counted {
+	let held = m.counts.Get(book.ID).GetOr(count{paragraphs: Map[int, bool]{}, refs: 0})
+	let mut out = Counted{Book: book, Verdict: "unlisted", Reason: "no row in the pioneer list", Detail: "", Paragraphs: held.paragraphs.Len(), Refs: held.refs}
+	match m.list.Line.BookOf(book.ID) {
+	case Some as row:
+		out.Verdict = row.Value.Ruling
+		out.Reason = row.Value.Rule
+		out.Detail = pioneers.ShownYear(row.Value, "").GetOr("")
+	case None:
+	}
+	out
+}

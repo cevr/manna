@@ -17,7 +17,7 @@ func Presses(bytes string) []Press {
 	let mut at = 0
 	for at < len(bytes) {
 		let n = term.Cut(bytes[at:len(bytes)], true)
-		out = out.Append(pressed(bytes[at:at+n]))
+		out = out.Append(pressed(bytes[at : at+n]))
 		at += n
 	}
 	out

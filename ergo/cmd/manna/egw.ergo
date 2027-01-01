@@ -66,10 +66,8 @@ func egwAnswer(name string, values arguments.Values, call command.Call) fails os
 		try egwRelink(values)
 	} else if name == "report" {
 		try egwReport(values)
-	} else if name == "vectors" {
-		try egwVectors(values)
 	} else {
-		try command.Original.Answer(call.Line)
+		try egwVectors(values)
 	}
 }
 

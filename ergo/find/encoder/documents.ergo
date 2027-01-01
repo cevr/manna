@@ -1,0 +1,51 @@
+import manna/embed
+import manna/javascript
+import os
+import slices
+
+// batch is how many texts go through the model at once, and heard after how many
+// batches it is said how far it is.
+let batch = 16
+
+let heard = 125
+
+// Rows is every text as a row of the verse index, row after row: the shortest
+// first through the model, batch by batch, as the original does it, since a row
+// depends, in its last bits, on those beside it. progress hears how many texts
+// were done before the batch that is done. A text that has no vector is zeros.
+func Rows[R](t embed.Tokenizer, texts []string, progress func(done int) needs R) []int8 fails Unavailable needs embed.Model | R {
+	let mut order = []sized{}
+	for row, text in texts { order = order.Append(sized{row: row, length: len(javascript.Units(text))}) }
+	order = slices.SortStableFunc(order, func(a sized, b sized) int { a.length - b.length })
+	let mut out = []int8{0}.Repeat(len(texts) * embed.Width)
+	let mut at = 0
+	for at < len(order) {
+		let some = order.Slice(at, if at+batch < len(order) { at + batch } else { len(order) })
+		let ids = slices.Transform(some, func(one sized) []int { embed.Tokens(t, embed.Find, embed.Document, texts[one.row]) })
+		let sentences = embed.Model.Sentences(embed.BatchOf(ids)) catch {
+		case embed.Unavailable as e:
+			return unavailable(e.Reason)
+		}
+		for i, sentence in sentences {
+			let row = embed.Stored(embed.Find, sentence) catch {
+			case embed.Unusable:
+				continue
+			}
+			for axis, value in row { out[some[i].row*embed.Width+axis] = value }
+		}
+		if at/batch%heard == 0 { progress(at) }
+		at += batch
+	}
+	out
+}
+
+type sized { row int, length int }
+
+// DocumentRows is Rows by the model in files, which is loaded for it and freed
+// after.
+func DocumentRows[R](files Files, texts []string, progress func(done int) needs R) []int8 fails Unavailable needs os.Ambient | go.Foreign | R {
+	let loaded = try Load(files, threads)
+	let rows = with context { embed.Model: loaded.Model } { try Rows(loaded.Tokenizer, texts, progress) }
+	loaded.Shutdown()
+	rows
+}

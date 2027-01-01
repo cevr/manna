@@ -29,10 +29,10 @@ let findForm = arguments.Form{
 
 let findAbouts = []arguments.About{arguments.About{Argument: "query", Text: "What you remember: an idea, a headline, or half a wording"}}
 
-func findVerses(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func findVerses(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let values = call.Values
 	if values.On("build") {
-		try command.Original.Answer(call.Line)
+		try buildIndexes()
 		return
 	}
 	let query = javascript.Trim(strings.Join(values.Texts("query"), " "))

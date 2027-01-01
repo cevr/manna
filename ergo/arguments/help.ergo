@@ -93,7 +93,7 @@ func kindName(k Kind) string {
 		"boolean"
 	case File, Files, Found:
 		"file"
-	case Folder:
+	case Folder, FoundFolder:
 		"directory"
 	case Choice:
 		"choice"

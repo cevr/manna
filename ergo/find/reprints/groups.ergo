@@ -1,0 +1,167 @@
+import slices
+
+// shortShare is the part of each one's pairs of words that must stand in the
+// other for a paragraph with fewer than leastOwn words of its own.
+let shortShare = 0.8
+
+// reach is how many paragraphs on from one of two alike a short one may stand to
+// be read beside it, and longForRow the words at which a paragraph is too long
+// to be a row of a list.
+let reach = 8
+
+let longForRow = 40
+
+// grouping is one list of paragraphs as it is read: who is alike to whom, each
+// to itself too.
+type grouping { paragraphs []Printed, reads []read, kin Map[int, Map[int, bool]] }
+
+// bonds is who is tied to whom, in the order of the ties. Every function of it
+// takes it in place: a copy for each pair would be the whole cost of a corpus.
+type bonds { of Map[int, []int] }
+
+// Groups is the paragraphs that are one text printed more than once, each group
+// the places of its paragraphs in order. Two are tied when each holds share of
+// the other's own words, and they neither quote different texts nor are two rows
+// of one list. A short one is tied to another where the two stand on the same
+// side of two that are tied, and are nearly the same. A page that is filed under
+// two books is tied whatever its length. Each tie joins two groups, unless one
+// of the one is a stranger to one of the other.
+func Groups(paragraphs []Printed, scripture []string) [][]int {
+	let mut words = newReader(scripture)
+	let mut reads = []read{}
+	for each in paragraphs { reads = reads.Append(words.readOf(each.Text)) }
+	let alike = alikeIn(reads)
+	let g = grouping{paragraphs: paragraphs, reads: reads, kin: kinOf(alike)}
+	let mut ties = bonds{of: Map[int, []int]{}}
+	let mut pages = Map[string, int]{}
+	for place, each in paragraphs {
+		let page = each.Ref + "\t" + each.Text
+		match pages.Get(page) {
+		case Some as first:
+			ties.tie(first.Value, place)
+		case None:
+			pages[page] = place
+		}
+	}
+	for each in alike { if !g.apart(each.A, each.B) && !g.listed(each.A, each.B) { ties.tie(each.A, each.B) } }
+	let around = steps()
+	let mut next = alike
+	for len(next) > 0 {
+		let mut found = []pair{}
+		for each in next {
+			for side in []int{-1, 1} {
+				match ties.beside(g, each, side, around) {
+				case Some as tied:
+					ties.tie(tied.Value.A, tied.Value.B)
+					found = found.Append(tied.Value)
+				case None:
+				}
+			}
+		}
+		next = found
+	}
+	g.joined(ties.of)
+}
+
+// steps is every two distances up to reach, the nearest first.
+func steps() []pair {
+	let mut out = []pair{}
+	for a in 1..reach+1 { for b in 1..reach+1 { out = out.Append(pair{A: a, B: b}) } }
+	slices.SortStableFunc(out, func(x pair, y pair) int { if x.A+x.B == y.A+y.B { far(x.A-x.B) - far(y.A-y.B) } else { x.A + x.B - y.A - y.B } })
+}
+
+func far(n int) int { if n < 0 { -n } else { n } }
+
+func kinOf(alike []pair) Map[int, Map[int, bool]] {
+	let mut kin = Map[int, Map[int, bool]]{}
+	for each in alike {
+		for one in []pair{each, pair{A: each.B, B: each.A}} {
+			let mut of = kin.Get(one.A).GetOr(Map[int, bool]{one.A: true})
+			of[one.B] = true
+			kin[one.A] = of
+		}
+	}
+	kin
+}
+
+func tie(ties mut bonds, a int, b int) {
+	ties.of[a] = added(ties.of.Get(a), b)
+	ties.of[b] = added(ties.of.Get(b), a)
+}
+
+func added(held Option[[]int], one int) []int {
+	let all = held.GetOr([]int{})
+	if slices.Contains(all, one) { all } else { all.Append(one) }
+}
+
+func tied(ties mut bonds, a int, b int) bool { slices.Contains(ties.of.Get(a).GetOr([]int{}), b) }
+
+func oneBook(g grouping, a int, b int) bool { a >= 0 && a < len(g.paragraphs) && b < len(g.paragraphs) && g.paragraphs[a].Book == g.paragraphs[b].Book }
+
+func listed(g grouping, a int, b int) bool { g.oneBook(a, b) && len(g.reads[a].Words) < longForRow && len(g.reads[b].Words) < longForRow && numberedApart(g.reads[a], g.reads[b]) }
+
+// apart tells whether what two paragraphs quote keeps them apart: not where a
+// printing alike to both stands whole in both, for then one only adds to it.
+func apart(g grouping, a int, b int) bool {
+	let one = g.reads[a]
+	let other = g.reads[b]
+	if !quoteApart(one, other) { return false }
+	let beside = g.kin.Get(b).GetOr(Map[int, bool]{})
+	for place, _ in g.kin.Get(a).GetOr(Map[int, bool]{}) {
+		if beside.Get(place) != None && standsWhole(g.reads[place], one) && standsWhole(g.reads[place], other) { return false }
+	}
+	true
+}
+
+// nearlySame tells whether two paragraphs are the same nearly word for word.
+func nearlySame(g grouping, a int, b int) bool {
+	let first = g.reads[a].Pairs
+	let second = g.reads[b].Pairs
+	let most = if len(first) > len(second) { len(first) } else { len(second) }
+	let least = if shortShare*float64(most) > 1.0 { shortShare * float64(most) } else { 1.0 }
+	float64(lesser(len(first), len(second))) >= least && float64(shared(first, second)) >= least
+}
+
+// beside is the nearest two paragraphs on one side of two that are alike that
+// are to be tied: one of them is short.
+func beside(ties mut bonds, g grouping, of pair, side int, around []pair) Option[pair] {
+	for step in around {
+		let a = of.A + side*step.A
+		let b = of.B + side*step.B
+		if a == b || a < 0 || b < 0 || !g.oneBook(a, of.A) || !g.oneBook(b, of.B) { continue }
+		if ties.tied(a, b) { return None }
+		if g.reads[a].Owned >= leastOwn && g.reads[b].Owned >= leastOwn { continue }
+		if g.listed(a, b) || !g.nearlySame(a, b) { continue }
+		return Some[pair]{Value: pair{A: a, B: b}}
+	}
+	None
+}
+
+func stranger(g grouping, ties Map[int, []int], a int, b int) bool {
+	if slices.Contains(ties.Get(a).GetOr([]int{}), b) { return false }
+	if g.oneBook(a, b) && (g.listed(a, b) || !g.nearlySame(a, b)) { return true }
+	g.apart(a, b) || !holdAlike(g.reads[a], g.reads[b])
+}
+
+func joined(g grouping, ties Map[int, []int]) [][]int {
+	let mut all = []int{}
+	for place, _ in ties { all = all.Append(place) }
+	all = slices.Sort(all)
+	let mut groups = [][]int{}
+	let mut of = Map[int, int]{}
+	for i, place in all {
+		groups = groups.Append([]int{place})
+		of[place] = i
+	}
+	for place in all {
+		for other in ties.Get(place).GetOr([]int{}) {
+			let here = of.Get(place).GetOr(0)
+			let there = of.Get(other).GetOr(0)
+			if here == there || slices.Any(groups[here], func(a int) bool { slices.Any(groups[there], func(b int) bool { g.stranger(ties, a, b) }) }) { continue }
+			for one in groups[there] { of[one] = here }
+			groups[here] = groups[here].Concat(groups[there])
+			groups[there] = []int{}
+		}
+	}
+	slices.Transform(slices.Filter(groups, func(each []int) bool { len(each) > 1 }), func(each []int) []int { slices.Sort(each) })
+}

@@ -2,10 +2,9 @@ import os
 
 func answered(_ Call) fails os.Exit needs os.Ambient | go.Foreign | Original {}
 
-let portedBooks = Command{Words: []string{"egw", "books"}, Answer: Ported{Run: answered}}
-let unportedGroup = Command{Words: []string{"egw"}, Answer: Unported}
-let portedGroup = Command{Words: []string{"egw"}, Answer: Ported{Run: answered}}
-let unportedBooks = Command{Words: []string{"egw", "books"}, Answer: Unported}
+let group = Command{Words: []string{"egw"}, Answer: Ported{Run: answered}}
+
+let books = Command{Words: []string{"egw", "books"}, Answer: Ported{Run: answered}}
 
 // named is the words of the command that path names.
 func named(path []string, known []Command) []string {
@@ -17,18 +16,10 @@ func named(path []string, known []Command) []string {
 	}
 }
 
-// AnUnportedCommandIsHandedOn: whatever follows an unported command, a help
-// flag included, is the original's.
-law AnUnportedCommandIsHandedOn(rest []string) {
-	let mut line = []string{"--verbose", "egw", "books"}
-	for arg in rest { line = line.Append(arg) }
-	HandedOn(line, []Command{portedGroup, unportedBooks}) && !HandedOn(line, []Command{unportedGroup, portedBooks})
-}
-
 test TheCommandWithTheMostWordsAnswers {
-	assert named([]string{"egw", "books", "x"}, []Command{unportedGroup, portedBooks}) == []string{"egw", "books"}
-	assert named([]string{"egw", "books", "x"}, []Command{portedBooks, unportedGroup}) == []string{"egw", "books"}
-	assert named([]string{"egw", "GC 1"}, []Command{portedGroup, unportedBooks}) == []string{"egw"}
-	assert named([]string{"eg"}, []Command{portedGroup}) == []string{}
-	assert named([]string{}, []Command{portedGroup}) == []string{}
+	assert named([]string{"egw", "books", "x"}, []Command{group, books}) == []string{"egw", "books"}
+	assert named([]string{"egw", "books", "x"}, []Command{books, group}) == []string{"egw", "books"}
+	assert named([]string{"egw", "GC 1"}, []Command{group, books}) == []string{"egw"}
+	assert named([]string{"eg"}, []Command{group}) == []string{}
+	assert named([]string{}, []Command{group}) == []string{}
 }

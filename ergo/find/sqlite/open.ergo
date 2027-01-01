@@ -33,14 +33,23 @@ type part { key string, name string, now string }
 // built from something that has changed since: the verses' first, so the bible.db
 // they were built from is the one the pioneers' must be built from too.
 func Open(paths Paths, line pioneers.Line) Store fails Unready needs go.Foreign | os.Ambient {
-	let verses = try checked(paths, "find-verses.db", "bible.db", func(file store.Store) []part fails store.Unavailable {
-		[]part{part{key: "format", name: "the index format", now: versesFormat}, part{key: "bible", name: "bible.db", now: try stamp(file, "SELECT key || char(9) || coalesce(value, '') FROM meta ORDER BY key")}, part{key: "vectors", name: "the model or width", now: vectorsStamp}}
-	})
-	let pioneer = try checked(paths, "find-pioneer.db", "egw-paragraphs.db", func(file store.Store) []part fails store.Unavailable {
-		[]part{part{key: "format", name: "the index format", now: pioneerFormat}, part{key: "list", name: "books.json", now: line.List}, part{key: "reader", name: "the pioneer reader", now: line.Reader}, part{key: "writings", name: "egw-paragraphs.db", now: try writingsStamp(file)}, part{key: "bible", name: "bible.db", now: try builtFrom(verses, "bible")}}
-	})
+	let verses = try checked(paths, "find-verses.db", "bible.db", versesParts)
+	let pioneer = try checked(paths, "find-pioneer.db", "egw-paragraphs.db", func(file store.Store) []part fails store.Unavailable { try pioneerParts(file, line, try builtFrom(verses, "bible")) })
 	Store{Verses: verses, Pioneer: pioneer}
 }
+
+// versesParts is what the verses' index is built from, a bible.db.
+func versesParts(bible store.Store) []part fails store.Unavailable {
+	[]part{part{key: "format", name: "the index format", now: versesFormat}, part{key: "bible", name: "bible.db", now: try bibleStamp(bible)}, part{key: "vectors", name: "the model or width", now: vectorsStamp}}
+}
+
+// pioneerParts is what the pioneers' index is built from: the writings, the
+// list, and the Bible of that stamp.
+func pioneerParts(writings store.Store, line pioneers.Line, bible string) []part fails store.Unavailable {
+	[]part{part{key: "format", name: "the index format", now: pioneerFormat}, part{key: "list", name: "books.json", now: line.List}, part{key: "reader", name: "the pioneer reader", now: line.Reader}, part{key: "writings", name: "egw-paragraphs.db", now: try writingsStamp(writings)}, part{key: "bible", name: "bible.db", now: bible}}
+}
+
+func bibleStamp(bible store.Store) string fails store.Unavailable { try stamp(bible, "SELECT key || char(9) || coalesce(value, '') FROM meta ORDER BY key") }
 
 // builtFrom is what an index says one part of it was when it was built, "" when
 // it says nothing of it.
@@ -64,6 +73,14 @@ func checked(paths Paths, name string, source string, wanted func(file store.Sto
 	case store.Unavailable:
 		return stale(shown, slices.Transform(parts, func(p part) string { p.name }))
 	}
+	let changed = changes(index, parts)
+	if len(changed) > 0 { return stale(shown, changed) }
+	index
+}
+
+// changes is the names of the parts that an index was not built from as they
+// are.
+func changes(index store.Store, parts []part) []string {
 	let rows = index.Query("SELECT key, value FROM built_from", []sql.Value{}) catch {
 	case store.Unavailable:
 		[]sql.Row{}
@@ -74,8 +91,7 @@ func checked(paths Paths, name string, source string, wanted func(file store.Sto
 		for row in rows { same = same || (store.Text(row, 0) == each.key && store.Text(row, 1) == each.now) }
 		if !same { changed = changed.Append(each.name) }
 	}
-	if len(changed) > 0 { return stale(shown, changed) }
-	index
+	changed
 }
 
 func now(source string, wanted func(file store.Store) []part fails store.Unavailable) []part fails store.Unavailable needs go.Foreign { try wanted(try store.Open(source)) }

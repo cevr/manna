@@ -70,7 +70,7 @@ let cursorHide = "\x1b[?25l"
 
 // cleared erases a prompt's text and the error under it.
 func cleared(text string, wrong string, columns int) string {
-	let under = if wrong == "" { "" } else { "\x1b[\(rows(wrong, columns))B" + erased("\n" + wrong, columns) }
+	let under = if wrong == "" { "" } else { "\x1b[\(rows(wrong, columns))B" + erased("\n"+wrong, columns) }
 	under + erased(text, columns) + "\x1b[2K\x1b[G"
 }
 
@@ -88,7 +88,7 @@ func erased(text string, columns int) string {
 		let width = len(javascript.Units(line))
 		n += 1 + (if width == 0 { 0 } else { (width - 1) / columns })
 	}
-	strings.Repeat("\x1b[2K\x1b[1A", n - 1) + "\x1b[2K\x1b[G"
+	strings.Repeat("\x1b[2K\x1b[1A", n-1) + "\x1b[2K\x1b[G"
 }
 
 // ink is the colours of a screen's texts.

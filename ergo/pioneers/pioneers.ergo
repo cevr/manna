@@ -9,8 +9,9 @@ import strings
 // for the list itself, Reader for the rules that read a book by it.
 type Line { Books []Book, List string, Reader string, places Map[int, int] }
 
-// Book is one book's row. Kept is whether it is on the line.
-type Book { ID int, Code string, Title string, Author string, Kept bool, Year Year }
+// Book is one book's row. Kept is whether it is on the line; Ruling is the word
+// for that and Rule what it was ruled by.
+type Book { ID int, Code string, Title string, Author string, Kept bool, Ruling string, Rule string, Year Year }
 
 // Year is where a book's year comes from. Dated is a book whose items each name
 // their own; Else is what the row says for an item that names none.
@@ -50,6 +51,8 @@ func bookOf(cells []string) Book {
 		Title:  cells[2],
 		Author: cells[3],
 		Kept:   cells[4] == "kept",
+		Ruling: cells[4],
+		Rule:   cells[5],
 		Year:   if dated(cells[5]) && cells[6] != "imprint" { Dated{Else: printed} } else { Whole{Printed: printed} },
 	}
 }
@@ -126,5 +129,15 @@ func yearText(printed Printed) Option[string] {
 		Some[string]{Value: strconv.Itoa(bound.Year) + " or later"}
 	case Between as span:
 		Some[string]{Value: strconv.Itoa(span.First) + "–" + strconv.Itoa(span.Last)}
+	}
+}
+
+// Itemed is whether each item of a book dates itself.
+func Itemed(book Book) bool {
+	match book.Year {
+	case Dated:
+		true
+	case Whole:
+		false
 	}
 }

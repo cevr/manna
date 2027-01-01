@@ -1,0 +1,32 @@
+let long = "The sanctuary in heaven is the very center of the work of Christ in behalf of men and it concerns every soul living upon the earth"
+
+let other = "Patience is a grace that few have learned to prize until the long day of their trouble has come upon them and gone again"
+
+func printed(text string, book int) Printed { Printed{Text: text, Book: book, Ref: text} }
+
+func groups(all []Printed) [][]int { Groups(all, []string{"And the evening and the morning were the third day"}) }
+
+test ATextPrintedAgainIsOneGroup {
+	assert groups([]Printed{printed(long, 1), printed(other, 1), printed(long+" indeed", 2)}) == [][]int{[]int{0, 2}}
+	assert groups([]Printed{printed(long, 1), printed(other, 1)}) == [][]int{}
+}
+
+test AShortTextIsTiedBesideALongOne {
+	assert groups([]Printed{printed(long, 1), printed("A short line of it.", 1), printed(long+" indeed", 2), printed("A short line of it", 2)}) == [][]int{[]int{0, 2}, []int{1, 3}}
+	assert groups([]Printed{printed("A short line of it.", 1), printed(other, 1), printed("A short line of it", 2)}) == [][]int{}
+}
+
+test TheRowsOfAListAreNotOneText {
+	let row = " men gave to the work of the press in the mission at the city by the sea this year"
+	assert groups([]Printed{printed("In 1881 there were 12"+row, 1), printed("In 1882 there were 13"+row, 1)}) == [][]int{}
+	assert groups([]Printed{printed("In 1881 there were 12"+row, 1), printed("In 1882 there were 13"+row, 2)}) == [][]int{[]int{0, 1}}
+}
+
+test ThoseThatQuoteDifferentTextsAreApart {
+	let first = long + " “the harvest is past and the summer is ended now”"
+	let second = long + " “come unto me all ye that labour and are heavy”"
+	assert groups([]Printed{printed(first, 1), printed(second, 2)}) == [][]int{}
+	assert groups([]Printed{printed(first, 1), printed(second, 2), printed(long, 3)}) == [][]int{[]int{0, 1, 2}}
+}
+
+test APageUnderTwoBooksIsOneText { assert groups([]Printed{printed("Amen.", 1), printed("Amen.", 2)}) == [][]int{[]int{0, 1}} }

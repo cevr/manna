@@ -11,7 +11,7 @@ func traits(k Kind) trait {
 		trait{..traits(needed.Kind), Needed: true}
 	case Texts, Files:
 		trait{Kind: k, Letter: "", Needed: false, Repeats: true}
-	case Text, Whole, Positive, Within, Switch, File, Folder, Found, Choice:
+	case Text, Whole, Positive, Within, Switch, File, Folder, FoundFolder, Found, Choice:
 		trait{Kind: k, Letter: "", Needed: false, Repeats: false}
 	}
 }

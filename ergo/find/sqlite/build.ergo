@@ -1,0 +1,161 @@
+import filepath
+import fs
+import manna/embed
+import manna/find/build
+import manna/find/quoted
+import manna/javascript
+import manna/pioneers/reader
+import manna/store
+import os
+import scope
+import slices
+import sql
+import strconv
+import time
+
+// Failed is an index that could not be built. Reason is what to say of it.
+type Failed { Reason string }
+
+// Built is an index file and what was done for it.
+type Built { File string, Said string }
+
+let versesSchema = embedded[string]("verses.sql")
+
+let pioneerSchema = embedded[string]("pioneer.sql")
+
+// Build makes the two indexes, each only when what it is built from has changed:
+// the verses with their vectors first, since a quotation in the pioneers' index
+// is found by the words in it. say hears how far it is; vectors is the model,
+// which gives every text's row, one after another. A store that lacks a table is
+// Unavailable, and the unfinished file stays.
+func Build[R](paths Paths, list build.List, say func(line string) needs R, vectors func(texts []string, progress func(done int) needs R) []int8 fails Failed needs R) []Built fails Failed | store.Unavailable needs go.Foreign | os.Ambient | time.Clock | R {
+	fs.NewHost().MkdirAll(paths.Dir) catch {
+	case fs.Denied, fs.Failed:
+		return Failed{Reason: "cannot make " + paths.Shown}
+	}
+	let verses = try paths.built("find-verses.db", "the verse index", try paths.partsOf("bible.db", versesParts), func(index store.Live) string fails Failed | store.Unavailable needs go.Foreign | R {
+		let bible = try store.Open(paths.Dir + "/bible.db")
+		let rows = try bible.Query("SELECT book, chapter, verse, text FROM verses WHERE version_code = 'KJV' ORDER BY book, chapter, verse", []sql.Value{})
+		let mut all = []quoted.Verse{}
+		for row in rows { all = all.Append(quoted.Verse{Key: build.Key(store.Integer(row, 0), store.Integer(row, 1), store.Integer(row, 2)), Text: store.Text(row, 3)}) }
+		try store.Run(index, versesSchema, []sql.Value{})
+		try store.Run(index, "BEGIN", []sql.Value{})
+		for verse in all { try store.Run(index, "INSERT INTO verses (key, text) VALUES (?, ?)", []sql.Value{number(verse.Key), sql.Text{S: verse.Text}}) }
+		try store.Run(index, "COMMIT", []sql.Value{})
+		try store.Run(index, "INSERT INTO verses_fts (verses_fts) VALUES ('rebuild')", []sql.Value{})
+		let count = strconv.Itoa(len(all))
+		say("embedding " + count + " verses ...")
+		let data = try vectors(slices.Transform(all, func(verse quoted.Verse) string { verse.Text }), func(done int) needs R { say("  " + strconv.Itoa(done) + "/" + count) })
+		try store.Run(index, "INSERT INTO vectors (width, data) VALUES (?, ?)", []sql.Value{number(embed.Width), sql.Bytes{B: slices.Transform(data, func(n int8) byte { byte(int(n) & 0xff) })}})
+		count + " verses, their vectors " + vectorsStamp
+	})
+	let bible = try paths.partsOf("bible.db", func(file store.Store) []part fails store.Unavailable { []part{part{key: "bible", name: "", now: try bibleStamp(file)}} })
+	let pioneer = try paths.built("find-pioneer.db", "the pioneer co-citation index", try paths.partsOf("egw-paragraphs.db", func(file store.Store) []part fails store.Unavailable { try pioneerParts(file, list.Line, bible[0].now) }), func(index store.Live) string fails Failed | store.Unavailable needs go.Foreign {
+		let writings = try store.Open(paths.Dir + "/egw-paragraphs.db")
+		let corpus = slices.Transform(try writings.Query("SELECT book_id, book_code, book_title, book_author FROM books", []sql.Value{}), func(row sql.Row) build.Book { build.Book{ID: store.Integer(row, 0), Code: store.Text(row, 1), Title: store.Text(row, 2), Author: store.Text(row, 3)} })
+		match try build.Mismatch(list, corpus, func(book int) []reader.Paragraph fails store.Unavailable { try paragraphsOf(writings, book) }) {
+		case Some as wrong:
+			return Failed{Reason: wrong.Value}
+		case None:
+		}
+		let scripture = slices.Transform(try (try store.Open(paths.Dir + "/find-verses.db")).Query("SELECT key, text FROM verses ORDER BY key", []sql.Value{}), func(row sql.Row) quoted.Verse { quoted.Verse{Key: store.Integer(row, 0), Text: store.Text(row, 1)} })
+		let made = try madeOf(writings, corpus, list, scripture)
+		try written(index, made)
+		strconv.Itoa(len(made.Paras)) + " kept paragraphs of " + strconv.Itoa(made.Texts) + " texts in " + strconv.Itoa(made.Kept) + " kept books citing " + strconv.Itoa(len(made.Refs)) + " verses"
+	})
+	[]Built{verses, pioneer}
+}
+
+func number(n int) sql.Value { sql.Int{N: int64(n)} }
+
+// partsOf is what an index is built from, as the store of that name is now.
+func partsOf(paths Paths, name string, wanted func(file store.Store) []part fails store.Unavailable) []part fails Failed needs go.Foreign {
+	now(paths.Dir+"/"+name, wanted) catch {
+	case store.Unavailable:
+		return Failed{Reason: "cannot read " + filepath.Join([]string{paths.Shown, name}) + "; install it with `manna init`"}
+	}
+}
+
+// built makes one index, unless there is one that was built from the same. It
+// is written beside its place and moved there when it is whole.
+func built[R](paths Paths, name string, what string, parts []part, body func(index store.Live) string fails Failed | store.Unavailable needs R) Built fails Failed | store.Unavailable needs go.Foreign | os.Ambient | time.Clock | R {
+	let files = fs.NewHost()
+	let file = paths.Dir + "/" + name
+	let shown = paths.Shown + "/" + name
+	if current(file, parts) { return Built{File: shown, Said: what + " is current; nothing to do"} }
+	files.Remove(file + ".part") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+	}
+	let started = time.Clock.Now()
+	let said = try filled(file+".part", parts, body)
+	files.Rename(file+".part", file) catch {
+	case fs.NotFound, fs.Denied, fs.Failed, fs.CrossDevice:
+		return Failed{Reason: "cannot move " + shown + ".part to " + shown}
+	}
+	Built{File: shown, Said: "built " + what + ": " + said + " in " + javascript.Fixed(float64(int64(time.Since(started))/int64(1ms))/1000.0, 1) + " s"}
+}
+
+func current(file string, parts []part) bool needs go.Foreign | os.Ambient {
+	let _ = fs.NewHost().Stat(file) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	let index = store.Open(file) catch {
+	case store.Unavailable:
+		return false
+	}
+	len(changes(index, parts)) == 0
+}
+
+// filled is the file at path with all that body writes and the stamps of what
+// it was built from. It is closed when that fails too.
+func filled[R](path string, parts []part, body func(index store.Live) string fails Failed | store.Unavailable needs R) string fails Failed | store.Unavailable needs go.Foreign | R {
+	let index = try store.OpenPart(path)
+	scope.OnExit() { index.Shut() }
+	let said = try body(index)
+	for each in parts { try store.Run(index, "INSERT INTO built_from (key, value) VALUES (?, ?)", []sql.Value{sql.Text{S: each.key}, sql.Text{S: each.now}}) }
+	said
+}
+
+func paragraphsOf(writings store.Store, book int) []reader.Paragraph fails store.Unavailable {
+	slices.Transform(try writings.Query("SELECT rowid, ref_code, coalesce(refcode_short, ref_code), puborder, coalesce(page_number, 0), coalesce(content_text, '') FROM paragraphs WHERE book_id = ? ORDER BY puborder", []sql.Value{number(book)}), func(row sql.Row) reader.Paragraph { reader.Paragraph{ID: store.Integer(row, 0), Code: store.Text(row, 1), Ref: store.Text(row, 2), Order: store.Integer(row, 3), Page: store.Integer(row, 4), Text: store.Text(row, 5)} })
+}
+
+// madeOf reads the corpus, a book at a time.
+func madeOf(writings store.Store, corpus []build.Book, list build.List, scripture []quoted.Verse) build.Index fails store.Unavailable {
+	let mut linked = Map[int, []build.Ref]{}
+	for row in try writings.Query("SELECT p.rowid, p.book_id, p.puborder, r.bible_book * 1000000 + r.bible_chapter * 1000 + r.bible_verse FROM paragraph_bible_refs r JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code WHERE r.bible_verse IS NOT NULL", []sql.Value{}) {
+		let ref = build.Ref{Paragraph: store.Integer(row, 0), Book: store.Integer(row, 1), Order: store.Integer(row, 2), Verse: store.Integer(row, 3), Kind: build.Linked}
+		linked[ref.Book] = linked.Get(ref.Book).GetOr([]build.Ref{}).Append(ref)
+	}
+	let mut maker = build.NewMaker(list, scripture)
+	for book in corpus {
+		let links = linked.Get(book.ID).GetOr([]build.Ref{})
+		if maker.Kept(book.ID) { maker.Add(book.ID, try paragraphsOf(writings, book.ID), links) } else { maker.Skip(links) }
+	}
+	maker.Made(corpus)
+}
+
+func written(index store.Live, made build.Index) fails store.Unavailable needs go.Foreign {
+	try store.Run(index, pioneerSchema, []sql.Value{})
+	try store.Run(index, "BEGIN", []sql.Value{})
+	for each in made.Paras { try store.Run(index, "INSERT INTO paras (id, text, book, ref, writer, witness, place) VALUES (?, ?, ?, ?, ?, ?, ?)", []sql.Value{number(each.ID), sql.Text{S: each.Text}, number(each.Book), sql.Text{S: each.Ref}, sql.Text{S: each.Writer}, number(each.Witness), number(each.Place)}) }
+	for each in made.Refs {
+		let (kind, at) = kindOf(each.Kind)
+		try store.Run(index, "INSERT INTO refs (para, verse, kind, at) VALUES (?, ?, ?, ?)", []sql.Value{number(each.Paragraph), number(each.Verse), sql.Text{S: kind}, at})
+	}
+	for each in made.Books { try store.Run(index, "INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", []sql.Value{sql.Text{S: each.Book.Code}, sql.Text{S: each.Book.Title}, sql.Text{S: each.Book.Author}, sql.Text{S: each.Verdict}, sql.Text{S: each.Reason}, sql.Text{S: each.Detail}, number(each.Paragraphs), number(each.Refs), number(each.Book.ID)}) }
+	try store.Run(index, "COMMIT", []sql.Value{})
+	for statement in []string{"CREATE INDEX refs_para ON refs (para)", "CREATE INDEX refs_verse ON refs (verse)", "CREATE INDEX paras_witness ON paras (witness, place)", "INSERT INTO paras_fts (paras_fts) VALUES ('rebuild')"} { try store.Run(index, statement, []sql.Value{}) }
+}
+
+func kindOf(kind build.Kind) (string, sql.Value) {
+	match kind {
+	case build.Linked:
+		("linked", sql.Null)
+	case build.Printed:
+		("printed", sql.Null)
+	case build.Quoted as quote:
+		("quoted", number(quote.At))
+	}
+}

@@ -14,8 +14,12 @@ import { root } from './world.ts';
 /** The seeds every suite is recorded with. */
 const SEEDS = [42, 7];
 
+/** The programs of `ergo/cmd` that a command's checks ask beside the CLI. */
+const DRIVERS = new Map([['egw-report', ['notes-text']]]);
+
 /** The checks of a command beside its suite. */
 const MORE = new Map([
+  ['egw-report', ['notes-text.ts']],
   ['egw-vectors', ['egw-vectors-stop.ts']],
   ['init', ['init-packaged.ts']],
   ['lines', ['wizard.ts', 'sync-built.ts']],
@@ -46,13 +50,14 @@ const prove = Effect.fn('prove')(function* ({
   const step = Effect.fn('step')(function* (
     [command, ...args]: readonly [string, ...ReadonlyArray<string>],
     env: Readonly<Record<string, string>> = {},
+    folder = '.',
   ) {
     const line = [path.basename(command), ...args].join(' ');
     yield* Console.log(`law: ${line}`);
     const began = yield* Clock.currentTimeMillis;
     const code = yield* spawner.exitCode(
       ChildProcess.make(command, args, {
-        cwd: base,
+        cwd: path.join(base, folder),
         env,
         extendEnv: true,
         stdin: 'ignore',
@@ -68,11 +73,25 @@ const prove = Effect.fn('prove')(function* ({
   const bun = process.execPath;
 
   yield* step([bun, 'run', '--cwd', 'packages/cli', 'build']);
+  const head = yield* spawner.string(
+    ChildProcess.make('git', ['rev-parse', '--short', 'HEAD'], {
+      cwd: base,
+      forceKillAfter: '5 seconds',
+    }),
+  );
   yield* Effect.scoped(
     Effect.gen(function* () {
       const scratch = yield* fs.makeTempDirectoryScoped({ prefix: 'manna-law-' });
       const ergo = yield* compiler(base, scratch);
-      yield* step(['/bin/sh', 'scripts/ergo-build.sh'], { ERGO: ergo, GOMAXPROCS: '4' });
+      yield* step(['/bin/sh', 'scripts/ergo-build.sh'], {
+        ERGO: ergo,
+        GOMAXPROCS: '4',
+        COMMIT: head.trim(),
+      });
+      for (const driver of names.flatMap((name) => DRIVERS.get(name) ?? [])) {
+        const built = path.join(base, 'bin', driver);
+        yield* step([ergo, 'build', '-o', built, `./cmd/${driver}`], { GOMAXPROCS: '4' }, 'ergo');
+      }
     }),
   );
   for (const name of names) {

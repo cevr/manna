@@ -1,0 +1,27 @@
+import io
+import manna/find/build
+import manna/find/encoder
+import manna/find/sqlite
+import manna/store
+import os
+import time
+
+// buildIndexes is `manna find --build`.
+func buildIndexes() fails os.Exit needs os.Ambient | go.Foreign {
+	let paths = try indexPaths()
+	let model = encoder.Files{Models: models(), Libraries: encoder.Folders()}
+	with context { io.Stdout: io.NewHost(), time.Clock: time.NewHost() } {
+		let built = sqlite.Build(paths, build.Committed(), func(line string) needs io.Stdout { io.Stdout.Println(line) }, func(texts []string, progress func(done int) needs io.Stdout | os.Ambient | go.Foreign) []int8 fails sqlite.Failed needs io.Stdout | os.Ambient | go.Foreign {
+			encoder.DocumentRows(model, texts, progress) catch {
+			case encoder.Unavailable as e:
+				return sqlite.Failed{Reason: e.Reason}
+			}
+		}) catch {
+		case sqlite.Failed as e:
+			return refusal("find", e.Reason)
+		case store.Unavailable as e:
+			return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+		}
+		for each in built { io.Stdout.Println(each.Said + " (" + each.File + ")") }
+	}
+}

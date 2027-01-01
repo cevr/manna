@@ -1,0 +1,136 @@
+import slices
+
+// leastOwn is the least words of its own that a paragraph needs to be told a
+// reprint by them, and share the part of each one's own words that must stand in
+// the other. A run that more paragraphs than common hold is a form, not a text.
+let leastOwn = 12
+
+let share = 0.6
+
+let common = 60
+
+// heldShare is the part of the words of the one with fewer that must stand in
+// the other for two to be one text by the printings between them. Below
+// quotedShare of the pairs of words they quote, two quote different texts;
+// leastQuoted pairs tell a quotation from another.
+let heldShare = 0.5
+
+let quotedShare = 0.25
+
+let leastQuoted = 5
+
+// pair is two paragraphs by their places, A before B.
+type pair { A int, B int }
+
+// places is more than there are paragraphs: two of them are one number.
+let places = 1 << 20
+
+// candidates is the pairs of paragraphs that share a run of ownRuns, in order.
+func candidates(reads []read) []pair {
+	let mut marks = []int{}
+	for place, each in reads {
+		if each.Owned < leastOwn { continue }
+		let mut before = -1
+		for one in slices.Sort(ownRuns(each)) {
+			if one >= 0 && one != before { marks = marks.Append((one&0x1ffffffff)<<20 | place) }
+			before = one
+		}
+	}
+	marks = slices.Sort(marks)
+	let mut pairs = []int{}
+	let mut from = 0
+	for from < len(marks) {
+		let mut to = from + 1
+		for to < len(marks) && marks[to]>>20 == marks[from]>>20 { to += 1 }
+		if to-from <= common {
+			for a in from..to { for b in a+1..to { if marks[a] != marks[b] { pairs = pairs.Append((marks[a]%places)<<20 | marks[b]%places) } } }
+		}
+		from = to
+	}
+	pairs = slices.Sort(pairs)
+	let mut out = []pair{}
+	for i, each in pairs { if i == 0 || pairs[i-1] != each { out = out.Append(pair{A: each >> 20, B: each % places}) } }
+	out
+}
+
+// shareIn is the part of a paragraph's own words in a run that the other holds
+// too.
+func shareIn(r read, runs []int, other []int) float64 {
+	let mut covered = 0
+	let mut to = 0
+	for from, each in runs {
+		if each < 0 || !holds(other, each) { continue }
+		for i in (if from > to { from } else { to })..from+run { if r.Own[i] { covered += 1 } }
+		to = from + run
+	}
+	float64(covered) / float64(r.Owned)
+}
+
+// alikeIn is the pairs of paragraphs of which each holds share of the other's
+// own words.
+func alikeIn(reads []read) []pair {
+	let mut out = []pair{}
+	let mut at = -1
+	let mut runs = []int{}
+	let mut held = []int{}
+	for each in candidates(reads) {
+		if each.A != at {
+			at = each.A
+			runs = ownRuns(reads[at])
+			held = setOf(runs)
+		}
+		let others = ownRuns(reads[each.B])
+		if shareIn(reads[each.B], others, held) >= share && shareIn(reads[at], runs, setOf(others)) >= share { out = out.Append(each) }
+	}
+	out
+}
+
+// numberedApart tells whether the numbers that two paragraphs print in figures
+// are those of two rows of a list: at most half of the fewer stand in the other.
+func numberedApart(a read, b read) bool {
+	let fewest = lesser(len(a.Figures), len(b.Figures))
+	fewest > 0 && 2*len(slices.Filter(a.Figures, func(one string) bool { slices.Contains(b.Figures, one) })) <= fewest
+}
+
+func lesser(a int, b int) int { if a < b { a } else { b } }
+
+// quotedPairs is each two words in a row of a paragraph that are both quoted.
+func quotedPairs(r read) []int {
+	let mut out = []int{}
+	for i, each in runsOf(r.Words, 2) { if !r.Own[i] && !r.Own[i+1] { out = out.Append(each) } }
+	setOf(out)
+}
+
+// quoteApart tells whether two paragraphs quote different texts. A quotation
+// that one of them leaves out or cuts short tells nothing.
+func quoteApart(a read, b read) bool {
+	let first = quotedPairs(a)
+	let second = quotedPairs(b)
+	if lesser(len(first), len(second)) < leastQuoted { return false }
+	partIn(first, b) < quotedShare && partIn(second, a) < quotedShare
+}
+
+func partIn(pairs []int, other read) float64 { float64(shared(pairs, other.Pairs)) / float64(len(pairs)) }
+
+// shared is how many numbers stand in both of two sets.
+func shared(a []int, b []int) int {
+	let mut both = 0
+	let mut at = 0
+	for each in a {
+		for at < len(b) && b[at] < each { at += 1 }
+		if at < len(b) && b[at] == each { both += 1 }
+	}
+	both
+}
+
+func holdAlike(a read, b read) bool {
+	let first = setOf(a.Words)
+	let second = setOf(b.Words)
+	float64(shared(first, second)) >= heldShare*float64(lesser(len(first), len(second)))
+}
+
+// standsWhole tells whether every word of one paragraph stands in another.
+func standsWhole(one read, other read) bool {
+	let held = setOf(other.Words)
+	slices.All(one.Words, func(word int) bool { holds(held, word) })
+}

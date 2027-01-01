@@ -1,0 +1,40 @@
+import manna/pioneers
+
+func book(rule string) pioneers.Book { pioneers.Read("7\tRH\tA\tB\tkept\t" + rule + "\ttext\t1888\t0\t0\n").Books[0] }
+
+let plain = "lifetime edition"
+
+let dated = "her periodical articles, each dated"
+
+func para(order int, ref string, text string) Paragraph { Paragraph{ID: order, Code: "7." + pioneers.Months[order], Ref: ref, Order: order, Page: order * 10, Text: text} }
+
+func of(rows string) Row { rowsOf(rows).Get(7).GetOr(NoRow) }
+
+test ABookIsItsParagraphs { assert NewReader().Read(book(plain), NoRow, []Paragraph{para(0, "RH 1", " one "), para(1, "RH 2", "two")}) == Map[int, string]{0: "one", 1: "two"} }
+
+test ALaterNoteIsCut {
+	let read = NewReader().Read(book(plain), NoRow, []Paragraph{para(0, "RH 1", "one [Retyped in 1958] more"), para(1, "RH 1", "[CD-ROM edition]"), para(2, "RH 1", "a [see White"), para(3, "RH 1", "Estate files] b"), para(4, "RH 1", "c [his note] d")})
+	assert read == Map[int, string]{0: "one  more", 2: "a", 3: "b", 4: "c [his note] d"}
+}
+
+test AnItemAfterItsAuthorsDeathIsLeft {
+	let row = of("7\tuntil\t1915-07-16\n")
+	assert NewReader().Read(book(plain), row, []Paragraph{para(0, "RH July 16, 1915, par. 1", "a"), para(1, "RH July 17, 1915, par. 1", "b"), para(2, "RH 1916, par. 1", "c")}) == Map[int, string]{0: "a"}
+}
+
+test AnItemIsDatedByItsHeading {
+	assert NewReader().Read(book(dated), NoRow, []Paragraph{para(0, "RH 1", "a"), para(1, "RH 1", "July 4, 1888."), para(2, "RH 1", "b")}) == Map[int, string]{1: "July 4, 1888.", 2: "b"}
+}
+
+test WhatALaterPrintingAddedIsLeft {
+	let row = of("7\tapparatus\t7.January\t7.February\n7\tpages\t30\t40\n7\twriter\t7.March\t7.March\tUriah Smith\n")
+	let all = []Paragraph{para(0, "1", "a"), para(1, "1", "b"), para(2, "1", "c"), para(3, "1", "d")}
+	assert NewReader().Read(book(plain), row, all) == Map[int, string]{2: "c"}
+	assert Writers(row, all) == Map[int, string]{2: "Uriah Smith"}
+	assert Missing(row, all.Slice(1, 4)) == ([]string{"7.January"}, []string{})
+}
+
+test ADatedItemIsBeforeABookOfItsYear {
+	assert PrintedOn(book(dated), of("7\tyear\t1888\n"), "RH July 4, 1888, par. 2") == "1888-07-04"
+	assert PrintedOn(book(plain), of("7\tyear\t1888\n"), "RH July 4, 1888, par. 2") == "1888-99-99"
+}

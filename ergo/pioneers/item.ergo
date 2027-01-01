@@ -1,17 +1,29 @@
 import manna/javascript
+import strconv
 import strings
 
-let months = []string{"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
+// Months is their names.
+let Months = []string{"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
 
-// ItemYear is the year of the item a ref names: that of its first full date
-// ("RH July 16, 1915, par. 3"), else of the first year that stands alone ("Lt
-// 12, 1915, par. 1").
+// ItemYear is the year of the item a ref names.
 func ItemYear(ref string) Option[string] {
+	match ItemDate(ref) {
+	case Some as date:
+		Some[string]{Value: strings.Slice(date.Value, 0, 4)}
+	case None:
+		None
+	}
+}
+
+// ItemDate is the day of the item a ref names, "1915-07-16": that of its first
+// full date ("RH July 16, 1915, par. 3"), else the first year that stands alone
+// ("Lt 12, 1915, par. 1").
+func ItemDate(ref string) Option[string] {
 	let runes = javascript.Runes(ref)
 	for at in 0..len(runes) {
 		match datedAt(runes, at) {
-		case Some as year:
-			return year
+		case Some as date:
+			return date
 		case None:
 		}
 	}
@@ -22,12 +34,17 @@ func ItemYear(ref string) Option[string] {
 	None
 }
 
-// datedAt is the year of the date that begins at at: a month, a full stop or
+// datedAt is the date that begins at at: a month, a full stop or
 // none, white space, a day of one or two digits, a comma, a year.
 func datedAt(runes []rune, at int) Option[string] {
+	if runes[at] < 'A' || runes[at] > 'S' { return None }
 	let mut i = at
-	for month in months {
-		if at+len(month) <= len(runes) && textOf(runes, at, at+len(month)) == month { i = at + len(month) }
+	let mut number = 0
+	for m, month in Months {
+		if at+len(month) <= len(runes) && textOf(runes, at, at+len(month)) == month {
+			i = at + len(month)
+			number = m + 1
+		}
 	}
 	if i == at { return None }
 	if i < len(runes) && runes[i] == '.' { i += 1 }
@@ -36,9 +53,12 @@ func datedAt(runes []rune, at int) Option[string] {
 	i = day
 	for i < len(runes) && i < day+2 && digit(runes[i]) { i += 1 }
 	if i == day || i == len(runes) || runes[i] != ',' { return None }
+	let printed = textOf(runes, day, i)
 	i = pastSpace(runes, i+1)
-	if isYear(runes, i) { Some[string]{Value: textOf(runes, i, i+4)} } else { None }
+	if isYear(runes, i) { Some[string]{Value: textOf(runes, i, i+4) + "-" + twoDigits(strconv.Itoa(number)) + "-" + twoDigits(printed)} } else { None }
 }
+
+func twoDigits(number string) string { if len(number) < 2 { "0" + number } else { number } }
 
 func pastSpace(runes []rune, at int) int {
 	let mut i = at

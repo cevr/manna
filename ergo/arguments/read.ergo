@@ -261,7 +261,7 @@ func settled[R](form Form, words []string, flags []given, place func(kind Kind, 
 // wrong is what a kind expects of a text that is none of it.
 func wrong(k Kind, text string) Option[string] {
 	match k {
-	case Text, Texts, File, Files, Folder, Found:
+	case Text, Texts, File, Files, Folder, FoundFolder, Found:
 		None
 	case Short as short:
 		wrong(short.Kind, text)

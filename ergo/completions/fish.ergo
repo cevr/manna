@@ -42,20 +42,20 @@ func fishValue(takes Value) string {
 func fishCommand(out mut lines, c Command, path []string) {
 	let when = fishWhen(c, path)
 	if !slices.Any(c.Arguments, func(a) { a.Takes == File || a.Takes == Folder }) { out.line(fishLine(when, "-f")) }
-	for sub in c.Commands { out.line(fishLine(when, "-f -a '" + sub.Name + "'" + fishAbout(sub.About))) }
+	for sub in c.Commands { out.line(fishLine(when, "-f -a '"+sub.Name+"'"+fishAbout(sub.About))) }
 	for f in c.Flags {
 		let unused = if f.Takes == Nothing { fishUnused(f) } else { "begin; " + fishUnused(f) + "; or contains -- (commandline -poc)[-1] " + strings.Join(named(f), " ") + "; end" }
 		let at = strings.Join(slices.Filter([]string{when, if f.Again { "" } else { unused }}, func(part) { part != "" }), "; and ")
-		out.line(fishLine(at, "-l " + f.Name + (if f.Letter == "" { "" } else { " -s " + f.Letter }) + fishAbout(f.About) + fishValue(f.Takes)))
-		if f.Takes == Nothing { out.line(fishLine(at, "-l no-" + f.Name + fishDisable(f))) }
+		out.line(fishLine(at, "-l "+f.Name+(if f.Letter == "" { "" } else { " -s " + f.Letter })+fishAbout(f.About)+fishValue(f.Takes)))
+		if f.Takes == Nothing { out.line(fishLine(at, "-l no-"+f.Name+fishDisable(f))) }
 	}
 	for f in c.Flags {
 		let at = (if when == "" { "" } else { when + "; and " }) + "not string match -q -- \"-*\" (commandline -ct)" + (if f.Again { "" } else { "; and " + fishUnused(f) })
-		out.line(fishLine(at, "-f -a '--" + f.Name + "'" + fishAbout(f.About)))
-		if f.Takes == Nothing { out.line(fishLine(at, "-f -a '--no-" + f.Name + "'" + fishDisable(f))) }
+		out.line(fishLine(at, "-f -a '--"+f.Name+"'"+fishAbout(f.About)))
+		if f.Takes == Nothing { out.line(fishLine(at, "-f -a '--no-"+f.Name+"'"+fishDisable(f))) }
 	}
 	for a in c.Arguments {
-		if a.Takes != Text && a.Takes != Integer { out.line(fishLine(when, strings.TrimPrefix(fishValue(a.Takes), " ") + fishAbout(a.About))) }
+		if a.Takes != Text && a.Takes != Integer { out.line(fishLine(when, strings.TrimPrefix(fishValue(a.Takes), " ")+fishAbout(a.About))) }
 	}
 	for sub in c.Commands { fishCommand(&out, sub, path.Append(sub.Name)) }
 }

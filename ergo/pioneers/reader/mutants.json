@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "only-its-own-notes-are-read",
+      "file": "reader.ergo",
+      "from": "opensLater && i == len(runs)-1",
+      "to": "false",
+      "killers": ["ALaterNoteIsCut"]
+    },
+    {
+      "name": "a-dead-author-goes-on",
+      "file": "reader.ergo",
+      "from": "!afterDeath && ",
+      "to": "(!afterDeath || row.Until != \"\") && ",
+      "killers": ["AnItemAfterItsAuthorsDeathIsLeft"]
+    },
+    {
+      "name": "a-heading-dates-nothing",
+      "file": "reader.ergo",
+      "from": "<= 40 &&",
+      "to": "<= 0 &&",
+      "killers": ["AnItemIsDatedByItsHeading"]
+    },
+    {
+      "name": "a-later-foreword-is-read",
+      "file": "reader.ergo",
+      "from": "!within(apparatus, each.Order) && ",
+      "to": "!within(apparatus, -1) && ",
+      "killers": ["WhatALaterPrintingAddedIsLeft"]
+    },
+    {
+      "name": "a-book-is-before-its-items",
+      "file": "reader.ergo",
+      "from": "\"-99-99\"",
+      "to": "\"-00-00\"",
+      "killers": ["ADatedItemIsBeforeABookOfItsYear"]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ func Text[R](screen Screen[R], message string) string fails Quit needs R {
 	let value = func(state writing, style string) string { if len(state.text) == 0 { "" } else { i.drawn(javascript.FromUnits(state.text), style) } }
 	try ask(screen, asked[writing, string]{
 		start: writing{text: []int{}, cursor: 0},
-		draw:  func(state) { i.heading(message, value(state, underlined + cyan)) + moved(state.cursor - len(state.text)) },
+		draw:  func(state) { i.heading(message, value(state, underlined+cyan)) + moved(state.cursor-len(state.text)) },
 		plain: func(state) { plain(message, javascript.FromUnits(state.text)) },
 		wrong: func(_) { "" },
 		press: typing,
@@ -36,7 +36,7 @@ func typing(state writing, press Press) step[writing, string] {
 	}
 	match press.Name {
 	case "backspace":
-		if at == 0 { Beep } else { Next{State: writing{text: state.text[0:at-1].Concat(state.text[at:end]), cursor: at - 1}} }
+		if at == 0 { Beep } else { Next{State: writing{text: state.text[0 : at-1].Concat(state.text[at:end]), cursor: at - 1}} }
 	case "left":
 		if at == 0 { Beep } else { Next{State: writing{..state, cursor: at - 1}} }
 	case "right":

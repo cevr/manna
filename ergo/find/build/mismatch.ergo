@@ -1,0 +1,36 @@
+import manna/pioneers
+import manna/pioneers/reader
+import slices
+import strconv
+import strings
+
+// Mismatch is what is wrong between the list and the corpus: the books that
+// have no row, the rows whose book the corpus lacks, and the codes that the
+// rows name and a book's paragraphs lack. None when nothing is.
+func Mismatch[E, R](list List, corpus []Book, paragraphsOf func(book int) []reader.Paragraph fails E needs R) Option[string] fails E needs R {
+	let mut held = Map[int, bool]{}
+	for book in corpus { held[book.ID] = true }
+	let unlisted = slices.Filter(corpus, func(book Book) bool { list.Line.BookOf(book.ID) == None })
+	let gone = slices.Filter(list.Line.Books, func(book pioneers.Book) bool { held.Get(book.ID) == None && !list.rowOf(book.ID).Local })
+	let mut apparatus = []string{}
+	let mut writers = []string{}
+	for book in list.Line.Books {
+		let row = list.rowOf(book.ID)
+		if len(row.Apparatus) == 0 && len(row.Writers) == 0 { continue }
+		let (later, others) = reader.Missing(row, try paragraphsOf(book.ID))
+		for code in later { apparatus = apparatus.Append(name(book.ID, book.Code) + " " + code) }
+		for code in others { writers = writers.Append(name(book.ID, book.Code) + " " + code) }
+	}
+	if len(unlisted) == 0 && len(gone) == 0 && len(apparatus) == 0 && len(writers) == 0 { return None }
+	let mut parts = []string{
+		"no row for " + named(slices.Transform(unlisted, func(book Book) string { name(book.ID, book.Code) })),
+		"rows for books it lacks: " + named(slices.Transform(gone, func(book pioneers.Book) string { name(book.ID, book.Code) })),
+	}
+	if len(apparatus) > 0 { parts = parts.Append("apparatus ref codes the corpus lacks: " + strings.Join(apparatus, ", ")) }
+	if len(writers) > 0 { parts = parts.Append("writers ref codes the corpus lacks: " + strings.Join(writers, ", ")) }
+	Some[string]{Value: "the pioneer list does not match the corpus: " + strings.Join(parts, "; ")}
+}
+
+func name(id int, code string) string { strconv.Itoa(id) + " " + code }
+
+func named(all []string) string { if len(all) == 0 { "none" } else { strings.Join(all, ", ") } }

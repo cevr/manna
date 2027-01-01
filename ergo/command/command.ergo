@@ -13,7 +13,7 @@ type Command {
 
 // Answer is who answers a command: this binary (Ported), or the TypeScript
 // binary (Unported), which gets the whole command line.
-type Answer = Ported{Run func(call Call) fails os.Exit needs os.Ambient | go.Foreign | Original} | Unported{}
+type Answer = Ported{Run func(call Call) fails os.Exit needs os.Ambient | go.Foreign | Original}
 
 // Call is one use of a command: the words that name it, those of a command
 // that it groups too, and what it was given. Line is the whole command line

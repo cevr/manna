@@ -16,6 +16,8 @@ export interface Step {
   readonly usage?: boolean;
   readonly fails?: boolean;
   readonly logs?: boolean;
+  /** It says how many seconds it took, which are not compared. */
+  readonly timed?: boolean;
   /** A file under the world: once it is there, the step's processes are killed. */
   readonly killed?: string;
 }

@@ -36,20 +36,20 @@ func selecting(at int, n int, press Press) step[int, int] {
 // list goes on.
 func listed(i ink, choices []Choice, at int) string {
 	let n = len(choices)
-	let middle = at - shown / 2
+	let middle = at - shown/2
 	let end = if n > shown { n - shown } else { 0 }
 	let first = if middle < 0 { 0 } else if middle > end { end } else { middle }
-	let last = if first + shown > n { n } else { first + shown }
+	let last = if first+shown > n { n } else { first + shown }
 	let mut lines = []string{}
 	for index in first..last {
-		let more = if index == first && first > 0 { "↑" } else if index == last - 1 && last < n { "↓" } else { " " }
+		let more = if index == first && first > 0 { "↑" } else if index == last-1 && last < n { "↓" } else { " " }
 		let choice = choices[index]
 		if index != at {
 			lines = lines.Append(more + " " + choice.Title + " ")
 			continue
 		}
-		let about = if choice.About == "" { "" } else { i.drawn("- " + choice.About, gray) }
-		lines = lines.Append(i.drawn("❯", cyan) + more + i.drawn(choice.Title, underlined + cyan) + " " + about)
+		let about = if choice.About == "" { "" } else { i.drawn("- "+choice.About, gray) }
+		lines = lines.Append(i.drawn("❯", cyan) + more + i.drawn(choice.Title, underlined+cyan) + " " + about)
 	}
 	strings.Join(lines, "\n")
 }

@@ -1,5 +1,3 @@
-import strings
-
 // Of is the command that the first words of path name: the one that is named by
 // the most of them.
 func Of(path []string, known []Command) Option[Command] {
@@ -13,26 +11,6 @@ func Of(path []string, known []Command) Option[Command] {
 		}
 	}
 	found
-}
-
-// HandedOn reports whether a line names a command that the original answers,
-// whatever its flags are: this binary does not know them.
-func HandedOn(line []string, known []Command) bool {
-	let mut words = []string{}
-	for arg in line {
-		if !strings.HasPrefix(arg, "-") { words = words.Append(arg) }
-	}
-	match Of(words, known) {
-	case Some as command:
-		match command.Value.Answer {
-		case Unported:
-			true
-		case Ported:
-			false
-		}
-	case None:
-		false
-	}
 }
 
 func startsWith(line []string, words []string) bool { line.Len() >= words.Len() && line[0:words.Len()] == words }

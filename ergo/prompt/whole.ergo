@@ -11,7 +11,7 @@ func Whole[R](screen Screen[R], message string, start string, least Option[int])
 	try ask(screen, asked[counting, string]{
 		start: counting{text: start, wrong: ""},
 		draw:  func(state) {
-			let under = if state.wrong == "" { "" } else { "\x1b[s\n" + i.drawn("›", red) + " " + i.drawn(state.wrong, "\x1b[3m" + red) + "\x1b[u" }
+			let under = if state.wrong == "" { "" } else { "\x1b[s\n" + i.drawn("›", red) + " " + i.drawn(state.wrong, "\x1b[3m"+red) + "\x1b[u" }
 			i.heading(message, i.drawn(state.text, if state.wrong == "" { underlined + cyan } else { red })) + under
 		},
 		plain: func(state) { plain(message, state.text) },
@@ -25,7 +25,7 @@ func numbering(text string, press Press, least Option[int]) step[counting, strin
 	if press.Ctrl && press.Name == "u" { return now("") }
 	match press.Name {
 	case "backspace":
-		if text == "" { Beep } else { now(strings.Slice(text, 0, len(text) - 1)) }
+		if text == "" { Beep } else { now(strings.Slice(text, 0, len(text)-1)) }
 	case "k", "up":
 		now(stepped(text, 1.0))
 	case "j", "down":
@@ -66,7 +66,7 @@ func whole(text string) Option[float64] {
 	let mut n = 0.0
 	let mut at = 0
 	for at < len(digits) && digits[at] >= '0' && digits[at] <= '9' {
-		n = n * 10.0 + float64(int(digits[at]) - 48)
+		n = n*10.0 + float64(int(digits[at])-48)
 		at += 1
 	}
 	if at == 0 { None } else { Some[float64]{Value: if minus { -n } else { n }} }
