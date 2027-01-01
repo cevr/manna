@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The 1260 years, from 538 to 1798</title>
+<rect x="0.0" y="0.0" width="640.0" height="340.0" fill="#000"/>
+<path d="M70 170 H570" fill="none" stroke="#d9a93f" stroke-width="18"/>
+<path d="M70 140 v60 M570 140 v60" fill="none" stroke="#fff" stroke-width="4"/>
+<text x="70.0" y="112.0" font-size="40" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">538</text>
+<text x="570.0" y="112.0" font-size="40" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">1798</text>
+<text x="320.0" y="138.0" font-size="30" fill="#2b2a26" style="fill:#fff" text-anchor="middle">1260 years</text>
+<text x="70.0" y="240.0" font-size="24" fill="#2b2a26" style="fill:#fff" text-anchor="middle">They begin.</text>
+<text x="570.0" y="240.0" font-size="24" fill="#2b2a26" style="fill:#fff" text-anchor="middle">They end.</text>
+</svg>

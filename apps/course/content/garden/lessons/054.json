@@ -1,0 +1,36 @@
+{
+  "picture": {
+    "file": "pictures/054-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "Dusk in Rome. French soldiers in blue and white coats lead an old man in a white robe and a red cloak down the steps of a great round fortress, toward a carriage with its lamps lit.",
+    "caption": "“They shall take away his dominion.” Daniel 7:26"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "dar",
+      "where": "Chapter 7, “The Four Beasts”, pages 113–144",
+      "text": "Some startling events relative to the papacy, filling up the prophecies uttered in this chapter concerning that power, have taken place within a few years of the present time. Commencing in 1798, where the first great blow fell upon the papacy, what have been the chief characteristics of its history?",
+      "ref": "DAR 144.1"
+    },
+    {
+      "book": "dar",
+      "where": "Chapter 11, “A Literal Prophecy”, pages 222–292",
+      "text": "The downfall of the papacy, which marked the termination of the 1260 years, and, according to verse 35, showed the commencement of the time of the end, occurred on the 10th of February, 1798, when Rome fell into the hands of Berthier, the general of the French.",
+      "ref": "DAR 275.1"
+    },
+    {
+      "book": "sdp",
+      "where": "Chapter 17, “The Work of the Mystery of Iniquity (Chapter 11:32-45)”, pages 235–248",
+      "text": "It was Berthier, who in 1798 made the pope a prisoner, thus fulfilling the prophecy concerning the 1260 years of papal supremacy.",
+      "ref": "SDP 244.2"
+    },
+    {
+      "book": "gc",
+      "where": "Chapter 15, “The Bible and the French Revolution”, pages 265–288",
+      "text": "The 1260 years of papal supremacy began in A.D. 538, and would therefore terminate in 1798. (See Appendix note for page 54.) At that time a French army entered Rome and made the pope a prisoner, and he died in exile. Though a new pope was soon afterward elected, the papal hierarchy has never since been able to wield the power which it before possessed.",
+      "ref": "GC 266.3"
+    }
+  ]
+}

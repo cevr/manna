@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The French enter Rome, the pope is made a prisoner, and he dies far from home</title>
+<rect x="0.0" y="0.0" width="350.0" height="432.3" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-30 40 V-22 H-20 V-34 H-8 V-22 H8 V-34 H20 V-22 H30 V-34 H42 V-22 H54 V40 Z" fill="#a39c8c" /><path d="M0 40 V10 Q12 -10 24 10 V40 Z" fill="#3a332a" /><g transform="translate(-62 14) scale(0.95)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#54708a" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g><g transform="translate(-42 16) scale(0.95)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#54708a" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g></g>
+<text x="128.0" y="62.9" font-size="17" fill="#2b2a26" font-weight="700" >The French take Rome</text>
+<text x="128.0" y="84.2" font-size="17" fill="#2b2a26" >10 February 1798</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 208.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-46 42 V-40 H46 V42 Z" fill="#a39c8c" /><path d="M-28 30 V-10 Q0 -40 28 -10 V30 Z" fill="#2f3b46" /><g transform="translate(0 4) scale(.8)"><g transform="translate(0 0) scale(1.1)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#f6ecd2" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g></g><path d="M-14 30 V-20 M0 30 V-26 M14 30 V-20 M-28 6 H28" fill="none" stroke="#c9ced1" stroke-width="4"/></g>
+<text x="128.0" y="181.7" font-size="17" fill="#2b2a26" font-weight="700" >The pope is a</text>
+<text x="128.0" y="202.9" font-size="17" fill="#2b2a26" font-weight="700" >prisoner</text>
+<text x="128.0" y="224.2" font-size="17" fill="#2b2a26" >General Berthier’s</text>
+<text x="128.0" y="245.4" font-size="17" fill="#2b2a26" >soldiers hold him.</text>
+<path d="M175 268 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="292.0" width="326.0" height="128.3" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 356.1) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 40 L-28 -34 L-8 2 L14 -44 L62 40 Z" fill="#54708a" /><path d="M-36 -16 L-28 -34 L-19 -17 L-28 -10 Z M4 -24 L14 -44 L25 -24 L14 -16 Z" fill="#fff" /><g transform="translate(-6 8) scale(.8)"><path d="M-16 40 V14 H16 V40 Z" fill="#e6d3ad" /><path d="M-22 15 L0 -4 L22 15 Z" fill="#8a4322" /><path d="M-5 40 V26 H5 V40 Z" fill="#f5cf6a" /></g></g>
+<text x="128.0" y="319.1" font-size="17" fill="#2b2a26" font-weight="700" >He dies in exile</text>
+<text x="128.0" y="340.4" font-size="17" fill="#2b2a26" >He never comes home to</text>
+<text x="128.0" y="361.6" font-size="17" fill="#2b2a26" >rule.</text>
+<text x="128.0" y="382.9" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >The Great Controversy,</text>
+<text x="128.0" y="404.1" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >266</text>
+</svg>

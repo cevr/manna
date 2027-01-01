@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 319" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The 1260 years, from 538 to 1798, with the Waldenses and the Reformers in them</title>
+<rect x="0.0" y="0.0" width="640.0" height="319.0" fill="#f7f2e7"/>
+<path d="M52.8 110 H587.2" fill="none" stroke="#2b2a26" stroke-width="24.200000000000003"/>
+<path d="M52.8 110 H587.2" fill="none" stroke="#d9a93f" stroke-width="17.6"/>
+<path d="M52.8 88 v44 M587.2 88 v44" fill="none" stroke="#2b2a26" stroke-width="4"/>
+<text x="52.8" y="77.0" font-size="28.6" fill="#2b2a26" font-weight="700" text-anchor="middle">538</text>
+<text x="587.2" y="77.0" font-size="28.6" fill="#2b2a26" font-weight="700" text-anchor="middle">1798</text>
+<text x="320.0" y="85.8" font-size="26.4" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#8a4322" >1,260 years</text>
+<path d="M192 123.2 V143" fill="none" stroke="#2b2a26" stroke-width="2"/>
+<g transform="translate(192.0 198.0) scale(0.9)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 0)"><path d="M-62 40 L-28 -34 L-8 2 L14 -44 L62 40 Z" fill="#54708a" /><path d="M-36 -16 L-28 -34 L-19 -17 L-28 -10 Z M4 -24 L14 -44 L25 -24 L14 -16 Z" fill="#fff" /></g></g>
+<text x="192.0" y="270.6" font-size="22" fill="#2b2a26" text-anchor="middle">The Waldenses</text>
+<text x="192.0" y="298.1" font-size="22" fill="#2b2a26" text-anchor="middle">in the hills</text>
+<path d="M460.79999999999995 123.2 V143" fill="none" stroke="#2b2a26" stroke-width="2"/>
+<g transform="translate(460.8 198.0) scale(0.9)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<text x="460.8" y="270.6" font-size="22" fill="#2b2a26" text-anchor="middle">The Reformers and</text>
+<text x="460.8" y="298.1" font-size="22" fill="#2b2a26" text-anchor="middle">the open Bible</text>
+</svg>
