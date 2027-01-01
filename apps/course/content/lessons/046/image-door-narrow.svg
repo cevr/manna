@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 498" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A man bows to an idol in a temple, and then to an image in a church</title>
+<rect x="0.0" y="0.0" width="350.0" height="498.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="232.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(175.0 100.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 -28 L0 -58 L62 -28 Z" fill="#e6d8b4" /><path d="M-58 -28 V44 M-48 -28 V44 M58 -28 V44 M48 -28 V44" fill="none" /><path d="M-66 44 H66" fill="none" /><g transform="translate(-18 0)"><path d="M-16 44 V30 H16 V44 Z" fill="#a39c8c" /><path d="M-10 30 Q-13 -8 0 -10 Q13 -8 10 30 Z" fill="#d8cfbb" /><circle cx="0" cy="-19" r="9" fill="#d8cfbb"/></g><g transform="translate(36 0)"><path d="M14 44 Q16 24 -2 22 Q-18 22 -22 36 L-24 44 Z" fill="#54708a" /><circle cx="-26" cy="33" r="8" fill="#d9ab84"/></g></g>
+<text x="175.0" y="208.3" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle">In the temple: an idol</text>
+<text x="175.0" y="230.4" font-size="17" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Exodus 20:4, 5</text>
+<rect x="12.0" y="254.0" width="326.0" height="232.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(175.0 342.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 44 V-16 Q0 -70 62 -16 V44 Z" fill="#f1e6cc" /><path d="M-3 -43 H3 V-52 H11 V-57 H3 V-65 H-3 V-57 H-11 V-52 H-3 Z" fill="#d9a93f" /><path d="M-66 44 H66" fill="none" /><g transform="translate(-18 0)"><path d="M-16 44 V30 H16 V44 Z" fill="#a39c8c" /><path d="M-10 30 Q-13 -8 0 -10 Q13 -8 10 30 Z" fill="#d8cfbb" /><circle cx="0" cy="-19" r="9" fill="#d8cfbb"/></g><g transform="translate(36 0)"><path d="M14 44 Q16 24 -2 22 Q-18 22 -22 36 L-24 44 Z" fill="#54708a" /><circle cx="-26" cy="33" r="8" fill="#d9ab84"/></g></g>
+<text x="175.0" y="450.3" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle">In the church: an image</text>
+<text x="175.0" y="472.4" font-size="17" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Exodus 20:4, 5</text>
+</svg>

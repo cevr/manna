@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A.D. 303 to 313 hunted under Diocletian, then flattered under Constantine: the Sunday law in 321, the new city in 330</title>
+<rect x="0.0" y="0.0" width="640.0" height="308.0" fill="#f7f2e7"/>
+<rect x="91.6" y="96.0" width="172.0" height="54.0" fill="#737a80" stroke="#2b2a26" stroke-width="2"/>
+<rect x="263.6" y="96.0" width="335.4" height="54.0" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/>
+<text x="177.6" y="131.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >Hunted</text>
+<text x="478.6" y="131.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Flattered</text>
+<text x="177.6" y="46.0" font-size="22" fill="#2b2a26" text-anchor="middle">Diocletian</text>
+<text x="431.3" y="46.0" font-size="22" fill="#2b2a26" text-anchor="middle">Constantine</text>
+<path d="M91.6 84 V168" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="91.6" y="194.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">A.D. 303</text>
+<path d="M263.6 84 V168" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="263.6" y="194.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">313</text>
+<path d="M401.2 84 V168" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="401.2" y="194.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">321</text>
+<path d="M556.0 84 V168" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="556.0" y="194.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">330</text>
+<text x="401.2" y="222.0" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Sunday law</text>
+<text x="556.0" y="250.0" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >New city</text>
+<path d="M556 204 v22" fill="none" stroke="#5b574c" stroke-width="1.5"/>
+<path d="M40 280 h172 m0 -7 v14 M40 273 v14" fill="none" stroke="#2b2a26" stroke-width="2"/>
+<text x="226.0" y="287.0" font-size="22" fill="#2b2a26" >10 years</text>
+</svg>

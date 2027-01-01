@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 514" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The church hunted under Diocletian, and flattered under Constantine</title>
+<rect x="0.0" y="0.0" width="640.0" height="513.6" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="303.0" height="136.0" fill="#dfe2e4" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(163.5 68.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-5 -48 L0 -56 L5 -48 V18 H-5 Z" fill="#c9ced1" /><path d="M-20 18 H20 V25 H-20 Z" fill="#d9a93f" /><path d="M-5 25 H5 V44 H-5 Z" fill="#8c5a3a" /></g>
+<text x="163.5" y="134.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Hunted</text>
+<rect x="325.0" y="12.0" width="303.0" height="136.0" fill="#f6e3ae" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(476.5 68.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-36 24 V-22 L-16 0 L0 -32 L16 0 L36 -22 V24 Z" fill="#d9a93f" /><path d="M-36 24 H36 V34 H-36 Z" fill="#b98147" /></g>
+<text x="476.5" y="134.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Flattered</text>
+<rect x="12.0" y="158.0" width="616.0" height="35.2" fill="#5b574c"/>
+<text x="320.0" y="182.9" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >Who was emperor?</text>
+<rect x="12.0" y="193.2" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163.5" y="221.8" font-size="22" fill="#2b2a26" text-anchor="middle">Diocletian</text>
+<rect x="325.0" y="193.2" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="476.5" y="221.8" font-size="22" fill="#2b2a26" text-anchor="middle">Constantine</text>
+<rect x="12.0" y="245.4" width="616.0" height="35.2" fill="#5b574c"/>
+<text x="320.0" y="270.3" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >What did he give them?</text>
+<rect x="12.0" y="280.6" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163.5" y="309.2" font-size="22" fill="#2b2a26" text-anchor="middle">Prison and death</text>
+<rect x="325.0" y="280.6" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="476.5" y="309.2" font-size="22" fill="#2b2a26" text-anchor="middle">Honour and riches</text>
+<rect x="12.0" y="332.8" width="616.0" height="35.2" fill="#5b574c"/>
+<text x="320.0" y="357.7" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >Where was the danger?</text>
+<rect x="12.0" y="368.0" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163.5" y="396.6" font-size="22" fill="#2b2a26" text-anchor="middle">Outside the church</text>
+<rect x="325.0" y="368.0" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="476.5" y="396.6" font-size="22" fill="#2b2a26" text-anchor="middle">Inside the church</text>
+<rect x="12.0" y="420.2" width="616.0" height="35.2" fill="#5b574c"/>
+<text x="320.0" y="445.1" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >What did many do?</text>
+<rect x="12.0" y="455.4" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="163.5" y="484.0" font-size="22" fill="#2b2a26" text-anchor="middle">Held on to Jesus</text>
+<rect x="325.0" y="455.4" width="303.0" height="41.8" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="476.5" y="484.0" font-size="22" fill="#2b2a26" text-anchor="middle">Began to let go</text>
+</svg>

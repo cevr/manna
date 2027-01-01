@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Four years: A.D. 303, 313, 321 and 330</title>
+<rect x="0.0" y="0.0" width="640.0" height="360.0" fill="#000"/>
+<path d="M60 150 H580" fill="none" stroke="#8a8a8a" stroke-width="4"/>
+<circle cx="90" cy="150" r="13" fill="#9aa1a6"/>
+<text x="90.0" y="112.0" font-size="26" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">A.D. 303</text>
+<text x="90.0" y="200.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">The ten</text>
+<text x="90.0" y="228.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">years begin</text>
+<circle cx="243" cy="150" r="13" fill="#9aa1a6"/>
+<text x="243.0" y="112.0" font-size="26" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">313</text>
+<text x="243.0" y="200.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">The hunt</text>
+<text x="243.0" y="228.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">is over</text>
+<circle cx="396" cy="150" r="13" fill="#d9a93f"/>
+<text x="396.0" y="112.0" font-size="26" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">321</text>
+<text x="396.0" y="200.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">The first</text>
+<text x="396.0" y="228.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">Sunday law</text>
+<circle cx="549" cy="150" r="13" fill="#d9a93f"/>
+<text x="549.0" y="112.0" font-size="26" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">330</text>
+<text x="549.0" y="200.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">The new</text>
+<text x="549.0" y="228.0" font-size="22" fill="#2b2a26" style="fill:#e8e8e8" text-anchor="middle">city</text>
+</svg>

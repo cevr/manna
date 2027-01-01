@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Stephen in Jerusalem, then Nero in Rome, then Diocletian in all the empire</title>
+<rect x="0.0" y="0.0" width="640.0" height="400.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="616.0" height="108.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(90.0 68.0) scale(1.1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 V-6 H-30 V-16 H-16 V-6 H16 V-16 H30 V-6 H44 V30 Z" fill="#d8c8a4" /><path d="M-10 30 V12 Q0 0 10 12 V30 Z" fill="#4a3a2a" /></g>
+<text x="190.0" y="60.5" font-size="22" fill="#2b2a26" font-weight="700" >Stephen is killed</text>
+<text x="190.0" y="89.1" font-size="22" fill="#2b2a26" >in one city, Jerusalem.</text>
+<text x="612.0" y="73.7" font-size="22" fill="#2b2a26" text-anchor="end" style="fill:#8a4322" >Acts 7:58</text>
+<path d="M320 123 v18 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3"/>
+<rect x="12.0" y="146.0" width="616.0" height="108.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(90.0 202.0) scale(1.1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0.0 0.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 42 V8 H-18 V42 Z" fill="#e6d3ad" /><path d="M-58 10 L-35 -8 L-12 10 Z" fill="#8a4322" /><path d="M6 42 V14 H46 V42 Z" fill="#e6d3ad" /><path d="M0 16 L26 -4 L52 16 Z" fill="#8a4322" /><path d="M-38 -4 Q-52 -24 -34 -44 Q-32 -30 -24 -26 Q-22 -40 -10 -50 Q-10 -32 2 -24 Q8 -36 20 -46 Q20 -28 32 -20 Q42 -8 30 2 L26 -4 L8 8 L-12 8 L-35 -8 Z" fill="#e58a2e" /><path d="M-22 -6 Q-28 -18 -16 -28 Q-10 -16 -4 -10 Q-2 0 -10 4 Z" fill="#f5cf6a" /></g></g>
+<text x="190.0" y="194.5" font-size="22" fill="#2b2a26" font-weight="700" >Nero hunts Christians</text>
+<text x="190.0" y="223.1" font-size="22" fill="#2b2a26" >in Rome, after the fire.</text>
+<path d="M320 257 v18 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3"/>
+<rect x="12.0" y="280.0" width="616.0" height="108.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(90.0 336.0) scale(1.1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0.0 0.0) scale(0.5)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 V-6 H-30 V-16 H-16 V-6 H16 V-16 H30 V-6 H44 V30 Z" fill="#d8c8a4" /><path d="M-10 30 V12 Q0 0 10 12 V30 Z" fill="#4a3a2a" /></g><g transform="translate(-34 20)"><g transform="translate(0.0 0.0) scale(0.5)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 V-6 H-30 V-16 H-16 V-6 H16 V-16 H30 V-6 H44 V30 Z" fill="#d8c8a4" /><path d="M-10 30 V12 Q0 0 10 12 V30 Z" fill="#4a3a2a" /></g></g><g transform="translate(34 20)"><g transform="translate(0.0 0.0) scale(0.5)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 V-6 H-30 V-16 H-16 V-6 H16 V-16 H30 V-6 H44 V30 Z" fill="#d8c8a4" /><path d="M-10 30 V12 Q0 0 10 12 V30 Z" fill="#4a3a2a" /></g></g><g transform="translate(0 -26)"><g transform="translate(0.0 0.0) scale(0.5)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 V-6 H-30 V-16 H-16 V-6 H16 V-16 H30 V-6 H44 V30 Z" fill="#d8c8a4" /><path d="M-10 30 V12 Q0 0 10 12 V30 Z" fill="#4a3a2a" /></g></g></g>
+<text x="190.0" y="328.5" font-size="22" fill="#2b2a26" font-weight="700" >Diocletian hunts them</text>
+<text x="190.0" y="357.1" font-size="22" fill="#2b2a26" >in all the empire.</text>
+<text x="612.0" y="341.7" font-size="22" fill="#2b2a26" text-anchor="end" style="fill:#8a4322" >A.D. 303</text>
+</svg>
