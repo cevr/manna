@@ -1,5 +1,4 @@
 #!/usr/bin/env bun
-/* oxlint-disable effect/noNodeBuiltinImport -- the raw lines of a Unix socket */
 
 import { connect } from 'node:net';
 
