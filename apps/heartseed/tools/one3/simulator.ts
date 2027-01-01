@@ -5,15 +5,15 @@
  * v2 leaves it: the file v2 keeps in its container, in v2's own table.
  */
 
-import { Duration, Effect, FileSystem, Option, Path, Schema } from 'effect';
+import { Duration, Effect, FileSystem, Option, Path, Schema, Stream } from 'effect';
 import { ChildProcessSpawner } from 'effect/process';
 
-import { agentDevice, hold, Mute, simctl, simctlStill } from '@manna/sim/mute';
+import { agentDevice, hold, Mute, recorder, simctl, simctlStill } from '@manna/sim/mute';
 import { SET } from '@manna/sim/poster-setting';
 import { succeed } from '@manna/sim/tools';
 
 import { BESIDE } from '../../app-one3/config/beside';
-import { type Ground, must, type Phone, pictureOf, StepFailed } from './phone';
+import { type Ground, must, type Phone, type Picture, pictureOf, StepFailed } from './phone';
 
 const NAME = 'verify-heartseed-one3';
 const BUNDLE = BESIDE.bundleId;
@@ -68,6 +68,19 @@ export const v2Store = (store: Ground['store']) =>
         `INSERT INTO one_kv (key, value) VALUES (${quoted(key)}, ${quoted(value)});`,
     ),
   ].join(' ');
+
+/** A simulator's phone, whose screen can be filmed. */
+export interface Simulator extends Phone<StepFailed> {
+  /**
+   * A film of the screen's top `height` points that began before `act` and
+   * ended after it: a frame for each time the screen changed, in order.
+   */
+  readonly filmed: (
+    name: string,
+    height: number,
+    act: Effect.Effect<unknown, StepFailed>,
+  ) => Effect.Effect<ReadonlyArray<Picture>, StepFailed>;
+}
 
 /** The simulator's phone over the app built in `root`, its screenshots in `out`. */
 export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, out: string) {
@@ -127,7 +140,53 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
   );
   const app = path.join(root, 'app-one3/.one/native/ios-simulator', `${BESIDE.name}.app`);
 
-  const phone: Phone<StepFailed> = {
+  const filmed: Simulator['filmed'] = (name, height, act) =>
+    Effect.gen(function* () {
+      const video = path.join(out, `${name}.mp4`);
+      const dir = path.join(out, `${name}-frames`);
+      yield* tool(fs.makeDirectory(dir, { recursive: true }));
+      yield* Effect.scoped(
+        Effect.gen(function* () {
+          const film = yield* spawner
+            .spawn(recorder(udid, video))
+            .pipe(Effect.mapError((error) => StepFailed.make({ message: String(error) })));
+          yield* tool(
+            film.stderr.pipe(
+              Stream.decodeText(),
+              Stream.splitLines,
+              Stream.filter((line) => line.includes('Recording started')),
+              Stream.runHead,
+              Effect.flatMap(Effect.fromOption),
+              Effect.timeout(SHORT),
+            ),
+          );
+          yield* act;
+          yield* tool(film.kill({ killSignal: 'SIGINT' }));
+        }),
+      );
+      const crop = `crop=iw:iw*${Math.ceil(height)}/${POINTS}:0:0`;
+      yield* tool(
+        succeed(
+          'ffmpeg',
+          [
+            ...['-loglevel', 'error', '-i', video, '-fps_mode', 'passthrough'],
+            ...['-vf', crop, path.join(dir, '%05d.png')],
+          ],
+          LONG,
+        ),
+      );
+      const names = yield* tool(fs.readDirectory(dir));
+      return yield* Effect.forEach(names.toSorted(), (each) =>
+        pictureOf(path.join(dir, each), POINTS),
+      );
+    }).pipe(
+      Effect.ensuring(
+        Effect.ignore(fs.remove(path.join(out, `${name}-frames`), { recursive: true })),
+      ),
+    );
+
+  const phone: Simulator = {
+    filmed,
     launch: ({ store, scheme, text }) =>
       Effect.gen(function* () {
         yield* must(text === 'usual', 'text sizes are read on Peach');
@@ -141,6 +200,8 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
         yield* drive('settings', 'appearance', scheme);
       }),
     relaunch: Effect.asVoid(drive('open', BUNDLE, '--relaunch')),
+    away: Effect.asVoid(drive('home')),
+    back: Effect.asVoid(drive('open', BUNDLE)),
     seen: drive('snapshot', '--json').pipe(
       Effect.flatMap((said) => tool(Schema.decodeEffect(Snapshot)(said.slice(said.indexOf('{'))))),
       Effect.map(({ data }) =>

@@ -2172,13 +2172,26 @@ unit fills.
   (`PressArea.ios.tsx`) allows the move of a real finger. Text grows by
   iOS's own curve for its size, so a title grows less than body text does,
   where v2 grew both by body text's.
+- **Home** (`app-one3/home`): `known.ts` decides what it shows, over
+  `src/home`'s rules and the services' answers; `HomeOver.tsx` joins it to
+  the atoms it is given, with its two sheets as parts, so a test mounts it
+  over a launch of its own; `Field.tsx` draws it. `KeptScroll` opens where
+  the reader left it: on the phone (`KeptScroll.ios.tsx`) the offset is put
+  back once the content is laid out, since a scroll view with no content yet
+  stays at its top. iOS loads a picture after it has painted the screen that
+  asks for it, so the root holds home's pictures loaded beside every screen
+  (`HeldIcons.tsx`), and home keeps its pending frame until they are in.
+  `/probe/home` tells what it shows as text
+  (`probe-lines.ts`), in the dev server alone.
 - **The checks**: `bun tools/ios-one3.ts run <unit>` runs a unit's steps
   (`tools/ios-steps/<unit>.ts`). Each runs on a headless Peach phone over
   the dev server, but one that names what Peach lacks, which runs on the
   muted simulator `verify-heartseed-one3` over a release build, behind
   `/tmp/manna-ios-build.lock`. `--on peach` runs the first kind alone,
   `--only <text>` the steps whose name holds the text, and `--no-build`
-  takes the app last built. A unit with no step fails.
+  takes the app last built. A unit with no step fails. Peach's phones share
+  one text size, so a second Peach run beside a step of the largest text
+  changes its size under it: run one at a time.
 - **Types**: `bun run typecheck:one3`, which needs One 3, so `typecheck`
   reads `app-one3/state` alone; `test:slow` runs both.
 - **On the phone**: `bun run build:app-one3:device` (`tools/device-one3.ts`)
@@ -3703,6 +3716,11 @@ unit fills.
     list anew once they are read). The converting units run it; it is no
     part of the gate, since an edit that moves a cited line asks for the row
     to be cited again.
+  - `test:one3-home`: `app-one3/home`, under the preload: home mounted over
+    the app's own services on a stand-in phone, what it shows, where each
+    control leads and when it reads anew (`home.test.tsx`); its parts drawn
+    to markup (`parts.test.tsx`); and coming back to the app, over the
+    services alone (`wake.test.tsx`).
   - `test:one3-store`: `app-one3/state`, under the preload, the store One 3
     opens (`app-one3/state/store.ts`) over a stand-in database: when it
     opens, reads, writes, refuses and closes (`store.test.ts`), and v2's own

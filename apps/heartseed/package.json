@@ -229,6 +229,7 @@
     "test:handbook-build": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/handbook",
     "test:mirror": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./infra",
     "test:ledger": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./tools",
+    "test:one3-home": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/home",
     "test:one3-store": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/state",
     "test:one3-ui": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/ui",
     "test:slow": "bun run typecheck && bun run typecheck:one3 && bun test --pass-with-no-tests .slow.test."

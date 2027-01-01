@@ -1,7 +1,7 @@
 import type { Effect } from 'effect';
 
 import type { Peach } from './peach';
-import type { Phone } from './phone';
+import type { Simulator } from './simulator';
 
 /**
  * One check of a unit, on the phone that can make it. Peach is the first
@@ -17,5 +17,5 @@ export type Step =
       readonly on: 'simulator';
       readonly name: string;
       readonly lacks: string;
-      readonly run: (phone: Phone<unknown>) => Effect.Effect<void, unknown>;
+      readonly run: (phone: Simulator) => Effect.Effect<void, unknown>;
     };

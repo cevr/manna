@@ -5046,6 +5046,18 @@
       "outputs": [],
       "inputs": ["$TURBO_ROOT$/tsconfig.json", "package.json", "tools/**"]
     },
+    "test:one3-home": {
+      "dependsOn": ["^transit"],
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.json",
+        "$TURBO_ROOT$/packages/core/assets/kjv.json",
+        "!src/**/*.test.*",
+        "!app-one3/{state,ui}/**/*.test.*",
+        "!{scripts,tools,vite,infra}/**/*.test.*"
+      ]
+    },
     "test:one3-store": {
       "dependsOn": ["^transit"],
       "outputs": [],
@@ -5054,7 +5066,7 @@
         "$TURBO_ROOT$/tsconfig.json",
         "$TURBO_ROOT$/packages/core/assets/kjv.json",
         "!src/**/*.test.*",
-        "!app-one3/ui/**/*.test.*",
+        "!app-one3/{home,ui}/**/*.test.*",
         "!{scripts,tools,vite,infra}/**/*.test.*"
       ]
     },
@@ -5066,7 +5078,7 @@
         "$TURBO_ROOT$/tsconfig.json",
         "$TURBO_ROOT$/packages/core/assets/kjv.json",
         "!src/**/*.test.*",
-        "!app-one3/state/**/*.test.*",
+        "!app-one3/{home,state}/**/*.test.*",
         "!{scripts,tools,vite,infra}/**/*.test.*"
       ]
     },
@@ -5327,6 +5339,7 @@
         "test:handbook-build",
         "test:mirror",
         "test:ledger",
+        "test:one3-home",
         "test:one3-store",
         "test:one3-ui"
       ]

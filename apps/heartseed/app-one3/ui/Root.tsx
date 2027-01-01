@@ -23,6 +23,7 @@ import { Chooser } from '../chooser/Chooser';
 import { FirstMinute } from '../first/FirstMinute';
 import { Grows } from '../first/Grows';
 import { Welcome } from '../first/Welcome';
+import { HeldIcons } from '../home/HeldIcons';
 import { Home } from '../home/Home';
 import { List } from '../list/List';
 import { atoms } from '../live/app';
@@ -38,7 +39,18 @@ const screenAt = (opening: Opening): Screen => {
   return 'today';
 };
 
+/** The screens, with home's pictures held beside whichever shows. */
 export function Root() {
+  const [pictured, setPictured] = useState(false);
+  return (
+    <>
+      <Screens pictured={pictured} />
+      <HeldIcons onHeld={() => setPictured(true)} />
+    </>
+  );
+}
+
+function Screens({ pictured }: { readonly pictured: boolean }) {
   const listening = screenOf(AsyncResult.value(useAtomValue(atoms.sayItView))).listening;
   const appearance = AsyncResult.value(useAtomValue(atoms.appearanceView));
   const garden = openingOf(AsyncResult.value(useAtomValue(atoms.gardenView)));
@@ -82,6 +94,7 @@ export function Root() {
   const home = (
     <Home
       adding={screen === 'add'}
+      pictured={pictured}
       tips={tour === 'tips'}
       scrolled={homeAt.current}
       onScrolled={(offset) => {
