@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 276" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Pagan Rome with its temple becomes papal Rome with its church</title>
+<rect x="0.0" y="0.0" width="350.0" height="276.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.66)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 -16 L0 -46 L52 -16 Z" fill="#a39c8c" /><path d="M-46 -14 H46 V-6 H-46 Z M-42 -6 h12 V34 h-12 Z M-18 -6 h12 V34 h-12 Z M6 -6 h12 V34 h-12 Z M30 -6 h12 V34 h-12 Z M-52 34 H52 V44 H-52 Z" fill="#a39c8c" /></g>
+<text x="128.0" y="62.9" font-size="17" fill="#2b2a26" font-weight="700" >Pagan Rome</text>
+<text x="128.0" y="84.2" font-size="17" fill="#2b2a26" >prayed to many gods</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 208.0) scale(0.66)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 44 V-2 L-8 -26 V44 Z" fill="#a39c8c" /><path d="M-8 44 V-34 L16 -56 L40 -34 V44 Z" fill="#a39c8c" /><path d="M6 44 V18 Q16 4 26 18 V44 Z" fill="#4a3a2a" /><path d="M16 -56 V-74 M9 -67 H23" fill="none" stroke="#2b2a26" stroke-width="4"/><path d="M-34 20 h12 v14 h-12 Z" fill="#54708a" /></g>
+<text x="128.0" y="202.9" font-size="17" fill="#2b2a26" font-weight="700" >Papal Rome</text>
+<text x="128.0" y="224.2" font-size="17" fill="#2b2a26" >ruled by the pope</text>
+</svg>

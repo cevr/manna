@@ -1,0 +1,18 @@
+chapter = "A new horn now came into the vision"
+key = "Stop before Daniel 8:13"
+outline = "The Horn That Grew Very Great"
+source = "Uriah Smith, DAR 151.4"
+slides = "Slides 58. The Horn That Grew Very Great"
+pictures = 21
+wide = 13
+marks = [2, 1, 2, 2, 2, 5, 2]
+lookBack = 3
+notes = ["daniel", "rome"]
+
+[[deeper]]
+chapter = "sdp-9"
+at = "sdp-109-2"
+
+[[deeper]]
+chapter = "dar-8"
+at = "dar-153-3"
