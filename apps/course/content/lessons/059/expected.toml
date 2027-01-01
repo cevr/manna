@@ -1,0 +1,22 @@
+chapter = "two holy ones from heaven began to talk"
+key = "We give the learner no dates in this lesson"
+outline = "How Long?"
+source = "GC 409.1"
+slides = "Slides 59. How Long?"
+pictures = 18
+wide = 10
+marks = [5, 1, 1, 2, 1, 2]
+lookBack = 3
+notes = ["daniel"]
+
+[[deeper]]
+chapter = "sdp-9"
+at = "sdp-114-1"
+
+[[deeper]]
+chapter = "dar-8"
+at = "dar-156-3"
+
+[[deeper]]
+chapter = "gc-23"
+at = "gc-409-1"
