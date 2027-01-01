@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNodeBuiltinImport -- a host boundary: only Node's raw response can drop its line half sent, where Bun's own server ends the answer as a whole one. */
+/* oxlint-disable effect/noNodeBuiltinImport -- a host boundary: only Node's raw response can drop its line half sent, where Bun's own server ends the answer as a whole one. */
 
 /**
  * The natural voice's checks. Its download runs on Peach, from a server of
