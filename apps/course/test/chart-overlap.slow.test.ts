@@ -14,7 +14,7 @@
  */
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
-import type { Browser, BrowserContext, Page } from '@playwright/test';
+import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 
 import { journey, TO_COME } from '../src/chart/journey.ts';
 import { collisions, openingFaults, quiet } from './collisions.ts';
@@ -120,11 +120,17 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     expect(await openingFaults(page, drawnIn('scroll'))).toEqual([]);
   });
 
-  test('the events to come: nothing in the sideways scroller is cut for good, and the keyboard scrolls it', async () => {
+  /** The braid of the events to come, standing still. */
+  const braidShown = async () => {
     await page.goto(`${server.url.href}chart?step=${String(journey.stations.length - 1)}&draw=2d`);
     const braid = page.locator('.procession .braid');
     await braid.waitFor({ state: 'visible', timeout: 3000 });
     await quiet(page);
+    return braid;
+  };
+
+  test('the events to come: nothing in the sideways scroller is cut for good, and the keyboard scrolls it', async () => {
+    const braid = await braidShown();
     expect(await neverWhole(page, '.procession .braid')).toEqual([]);
     if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
     await braid.focus();
@@ -132,6 +138,11 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     await page.waitForFunction(
       () => (document.querySelector('.procession .braid')?.scrollLeft ?? 0) > 0,
     );
+  });
+
+  test('the events to come: a piece wider than the sideways scroller is read as cut for good', async () => {
+    const braid = await braidShown();
+    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
     await braid.evaluate((el) => {
       const piece = document.createElement('p');
       piece.dataset['piece'] = '';
@@ -140,6 +151,11 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       el.firstElementChild?.append(piece);
     });
     expect(await neverWhole(page, '.procession .braid')).toEqual(['wider than the view']);
+  });
+
+  test('the events to come: words in a box that does not scroll are read as cut by it', async () => {
+    const braid = await braidShown();
+    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
     await page.locator('.procession-head').evaluate((el) => {
       const held = document.createElement('div');
       held.style.cssText = 'overflow:hidden;width:60px;white-space:nowrap';
@@ -153,11 +169,12 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     );
   });
 
-  test('the events to come: a box the sideways scroller cuts meets what lies over the part it shows, and nothing past its edge', async () => {
+  /** The events to come with a box laid in the sideways scroller, most of it past the edge; none where the scroller holds it all. */
+  const cutBox = async () => {
     await page.goto(`${server.url.href}chart?step=${String(journey.stations.length - 1)}&draw=2d`);
     const braid = page.locator('.procession .braid');
     await braid.waitFor({ state: 'visible', timeout: 3000 });
-    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
+    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return [];
     await page.locator('.corner-map .map-says').first().waitFor({ timeout: 3000 });
     await braid.evaluate((el) => {
       el.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -176,12 +193,15 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       await quiet(page);
       return (await collisions(page)).filter((hit) => /cut-box|over-both/.test(hit));
     };
-    const isOnWords = (hit: string) => /p\.(?:map-says|map-event|by|note) /.test(hit);
-    const onMap = (hit: string) => hit.includes('cut-box') && isOnWords(hit);
-    const onPiece = (hit: string) => hit.includes('cut-box') && hit.includes('over-both');
-    expect((await hits()).filter(onMap)).toEqual([]);
+    return [{ braid, hits }];
+  };
+  const isOnWords = (hit: string) => /p\.(?:map-says|map-event|by|note) /.test(hit);
+  const onMap = (hit: string) => hit.includes('cut-box') && isOnWords(hit);
+  const onPiece = (hit: string) => hit.includes('cut-box') && hit.includes('over-both');
 
-    await braid.evaluate((el) => {
+  /** Lays a piece over what is seen of the cut box and over the words of the map. */
+  const layOver = (braid: Locator) =>
+    braid.evaluate((el) => {
       const says = document.querySelector('.corner-map .map-says')?.getBoundingClientRect();
       const right = el.getBoundingClientRect().right;
       const frame = document.querySelector('.chart1844')?.getBoundingClientRect().top ?? 0;
@@ -191,32 +211,53 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       piece.style.cssText = `position:fixed;z-index:99;margin:0;overflow:visible;white-space:nowrap;top:${String((says?.top ?? 0) - frame)}px;left:${String(right - 60)}px`;
       document.querySelector('.procession')?.append(piece);
     });
-    const over = await hits();
-    expect(over.filter(onPiece).length).toBeGreaterThan(0);
-    expect(over.some((hit) => hit.includes('over-both') && isOnWords(hit))).toBe(true);
 
-    await page.locator('.over-both').evaluate((piece) => {
-      piece.textContent = 'over the box';
-      const right = document.querySelector('.braid')?.getBoundingClientRect().right ?? 0;
-      piece.style.left = `${String(right - 100)}px`;
-    });
-    await braid.evaluate((el) => {
-      el.scrollTo({ left: 240, behavior: 'instant' });
-    });
-    expect((await hits()).filter(onPiece).length).toBeGreaterThan(0);
-
-    await braid.evaluate((el) => {
-      el.scrollTo({ left: 0, behavior: 'instant' });
-      el.style.overflow = 'visible';
-    });
-    expect((await hits()).filter(onMap).length).toBeGreaterThan(0);
+  test('the events to come: a box the sideways scroller cuts does not meet what lies past its edge', async () => {
+    for (const { hits } of await cutBox()) {
+      expect((await hits()).filter(onMap)).toEqual([]);
+    }
   });
 
-  test('the events to come: the map’s words at the foot of the screen are cut when the map is held there, and not while it scrolls', async () => {
+  test('the events to come: a box the sideways scroller cuts meets what lies over the part it shows', async () => {
+    for (const { braid, hits } of await cutBox()) {
+      await layOver(braid);
+      const over = await hits();
+      expect(over.filter(onPiece).length).toBeGreaterThan(0);
+      expect(over.some((hit) => hit.includes('over-both') && isOnWords(hit))).toBe(true);
+    }
+  });
+
+  test('the events to come: a box the sideways scroller cuts meets it still when scrolled along', async () => {
+    for (const { braid, hits } of await cutBox()) {
+      await layOver(braid);
+      await page.locator('.over-both').evaluate((piece) => {
+        piece.textContent = 'over the box';
+        const right = document.querySelector('.braid')?.getBoundingClientRect().right ?? 0;
+        piece.style.left = `${String(right - 100)}px`;
+      });
+      await braid.evaluate((el) => {
+        el.scrollTo({ left: 240, behavior: 'instant' });
+      });
+      expect((await hits()).filter(onPiece).length).toBeGreaterThan(0);
+    }
+  });
+
+  test('the events to come: a box the sideways scroller cuts meets the words of the map once the scroller cuts nothing', async () => {
+    for (const { braid, hits } of await cutBox()) {
+      await braid.evaluate((el) => {
+        el.scrollTo({ left: 0, behavior: 'instant' });
+        el.style.overflow = 'visible';
+      });
+      expect((await hits()).filter(onMap).length).toBeGreaterThan(0);
+    }
+  });
+
+  /** The events to come with the map's words lying across the foot of the screen; none where no map stands. */
+  const mapAtFoot = async () => {
     await page.goto(`${server.url.href}chart?step=${String(journey.stations.length - 1)}&draw=2d`);
     await page.locator('.procession .braid').waitFor({ timeout: 3000 });
     const words = page.locator('.corner-map .map-says').first();
-    if (!(await words.isVisible())) return;
+    if (!(await words.isVisible())) return [];
     await words.evaluate((el) => {
       const box = el.getBoundingClientRect();
       document
@@ -227,17 +268,28 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       await quiet(page);
       return (await collisions(page)).filter((hit) => /^cut by the screen: p\.map-/.test(hit));
     };
-    expect(await cut()).toEqual([]);
-    const across = await words.evaluate((el) => {
-      const box = el.getBoundingClientRect();
-      return box.top < innerHeight && box.bottom > innerHeight;
-    });
-    expect(across).toBe(true);
-    await page.locator('.corner-map').evaluate((el) => {
-      const edge = document.querySelector('.scroller')?.getBoundingClientRect().top ?? 0;
-      el.style.top = `${String(el.getBoundingClientRect().top - edge)}px`;
-    });
-    expect((await cut()).length).toBeGreaterThan(0);
+    return [{ words, cut }];
+  };
+
+  test('the events to come: the map’s words at the foot of the screen are not cut while the map scrolls', async () => {
+    for (const { cut } of await mapAtFoot()) {
+      expect(await cut()).toEqual([]);
+    }
+  });
+
+  test('the events to come: the map’s words at the foot of the screen are cut when the map is held there', async () => {
+    for (const { words, cut } of await mapAtFoot()) {
+      const across = await words.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return box.top < innerHeight && box.bottom > innerHeight;
+      });
+      expect(across).toBe(true);
+      await page.locator('.corner-map').evaluate((el) => {
+        const edge = document.querySelector('.scroller')?.getBoundingClientRect().top ?? 0;
+        el.style.top = `${String(el.getBoundingClientRect().top - edge)}px`;
+      });
+      expect((await cut()).length).toBeGreaterThan(0);
+    }
   });
 
   /**
