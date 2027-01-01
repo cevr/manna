@@ -39,12 +39,20 @@ const compare = Effect.fn('compare')(function* (input: {
   readonly seed: number;
   readonly binary: string;
   readonly session: Option.Option<string>;
+  readonly alone: boolean;
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const candidate = path.resolve(yield* root, input.binary);
-  if (!(yield* fs.exists(candidate))) {
-    return yield* ParityFailed.make({ reason: `no candidate binary ${candidate}` });
+  const built = path.resolve(yield* root, input.binary);
+  if (!(yield* fs.exists(built))) {
+    return yield* ParityFailed.make({ reason: `no candidate binary ${built}` });
+  }
+  let candidate = built;
+  if (input.alone) {
+    const folder = yield* fs.makeTempDirectoryScoped({ prefix: 'manna-alone-' });
+    candidate = path.join(folder, path.basename(built));
+    yield* fs.copyFile(built, candidate);
+    yield* fs.symlink(path.join(path.dirname(built), 'data'), path.join(folder, 'data'));
   }
   const suite = yield* suiteNamed(input.name);
   const frozen = yield* readFrozen(input.name, input.seed);
@@ -85,15 +93,21 @@ const compare = Effect.fn('compare')(function* (input: {
     return yield* ParityFailed.make({ reason: summary });
   }
   yield* Console.log(`PARITY EXIT: 0 (${summary})`);
-});
+}, Effect.scoped);
 
 const session = Flag.String('session').pipe(
   Flag.withDescription('Only this session of the suite'),
   Flag.optional,
 );
 
-Command.make('run', { name: caseFlag, seed: seedFlag, binary: binaryFlag, session }, compare).pipe(
-  Command.run({ version: '1' }),
-  Effect.provide(BunServices.layer),
-  BunRuntime.runMain,
+/** A command that Ergo answers itself does not miss the other program. */
+const alone = Flag.Boolean('alone').pipe(
+  Flag.withDescription('Run a copy of the binary with no TypeScript binary beside it'),
+  Flag.withDefault(false),
 );
+
+Command.make(
+  'run',
+  { name: caseFlag, seed: seedFlag, binary: binaryFlag, session, alone },
+  compare,
+).pipe(Command.run({ version: '1' }), Effect.provide(BunServices.layer), BunRuntime.runMain);

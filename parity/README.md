@@ -19,7 +19,8 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   and the sha256 of every store file the suite reads.
 - `run.ts --case=<suite> --seed=N [--binary=bin/manna-ergo]`: refuses to run when
   a store differs from the header, then compares stdout, stderr and the exit
-  status byte for byte. A usage step compares only its exit status and that
+  status byte for byte. With `--alone` a copy of the binary runs with no TypeScript
+  binary beside it, so a command that is handed on fails. A usage step compares only its exit status and that
   stderr is not empty (help layout is Ergo's own). A step that `fails` compares
   also all that was printed before the failure's own words.
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
@@ -49,6 +50,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   and without, each answering as it does alone; and what a line does at a lock that
   outlasts its wait. `egw add` needs the TypeScript binary as `manna-ts` beside
   `--binary`.
+- `egw-vectors-stop.ts [--binary=…]`: `egw vectors` stopped by SIGINT and by SIGTERM
+  as it embeds, then run again: its status, what it kept, and the same index as the
+  compiled TypeScript binary makes without a stop.
 - `surroundings.ts [--law=dotenv|folder] [--seed=N]`: 30 generated folders of `.env`
   files read as the compiled TypeScript binary reads them; and the lines that need
   the documents' folder when no TypeScript binary says where it is.

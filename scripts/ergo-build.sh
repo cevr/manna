@@ -9,6 +9,8 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 out="$root/bin/manna-ergo"
 mkdir -p "$root/bin"
 ln -sf ../packages/cli/bin/manna "$root/bin/manna-ts"
+# The library that the embedding model runs in.
+[ -e "$root/bin/data" ] || ln -sf ../packages/cli/bin/data "$root/bin/data"
 rm -f "$out"
 cd "$root/ergo"
 case ${1:-go} in

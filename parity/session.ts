@@ -1,3 +1,5 @@
+import { Database } from 'bun:sqlite';
+
 import { Array as Arr, Effect, Equal, FileSystem, Order, Path } from 'effect';
 
 import { execute, Result } from './process.ts';
@@ -25,6 +27,39 @@ const listed = Effect.fn('listed')(function* (folder: string, counted: (name: st
     }),
   );
   return entries.join('\n--\n');
+});
+
+/** The sha256 of a file, of a store's rows in the order of their keys, or nothing
+ *  where there is no file. Two builds of SQLite lay the same rows out differently. */
+export const digestOf = Effect.fn('digestOf')(function* (file: string) {
+  const fs = yield* FileSystem.FileSystem;
+  if (!(yield* fs.exists(file))) return '';
+  const bytes = yield* fs.readFile(file);
+  const sum = new Bun.CryptoHasher('sha256');
+  if (!Buffer.from(bytes.subarray(0, 15)).equals(Buffer.from('SQLite format 3')))
+    return sum.update(bytes).digest('hex');
+  return yield* Effect.acquireUseRelease(
+    Effect.sync(() => new Database(file)),
+    (db) =>
+      Effect.sync(() => {
+        const tables = db
+          .query<{ readonly name: string; readonly sql: string }, []>(
+            "SELECT name, sql FROM sqlite_master WHERE type = 'table' ORDER BY name",
+          )
+          .all();
+        for (const { name, sql } of tables) {
+          sum.update(`${sql}\n`);
+          for (const row of db.query(`SELECT * FROM "${name}" ORDER BY 1`).values())
+            for (const cell of row) {
+              let part = Buffer.from(String(cell));
+              if (cell instanceof Uint8Array) part = Buffer.from(cell);
+              sum.update(`${String(part.length)}:`).update(part);
+            }
+        }
+        return sum.digest('hex');
+      }),
+    (db) => Effect.sync(() => db.close()),
+  );
 });
 
 /** A failure's result without its wording: the TypeScript CLI logs it on stdout
@@ -97,7 +132,15 @@ export const runSessionBy = Effect.fn('runSessionBy')(function* <E, R>(
       result: Result.make({ out: out.replaceAll(world.dir, '$WORLD'), err: '', code: 0 }),
     })),
   );
-  return [...steps, ...watched, ...trees];
+  const digests = yield* Effect.forEach(session.digests ?? [], (file) =>
+    Effect.map(digestOf(path.join(world.dir, file)), (out) => ({
+      key: `${session.name}:${file}`,
+      args: ['the digest', file],
+      usage: false,
+      result: Result.make({ out, err: '', code: 0 }),
+    })),
+  );
+  return [...steps, ...watched, ...trees, ...digests];
 }, Effect.scoped);
 
 /** Runs a session's steps on `program`, as `runSessionBy` does. */
