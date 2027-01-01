@@ -14,6 +14,10 @@
     "seeds": "bun scripts/seed-search.ts",
     "plan": "alchemy plan alchemy.run.ts --stage prod",
     "deploy": "turbo run typecheck test --filter=@manna/heartseed && turbo run test:slow --filter=@manna/heartseed && alchemy deploy alchemy.run.ts --stage prod",
+    "build:app-one3": "bun vite/one3-gen.ts && cd app-one3 && sh ../../hymnal/scripts/one3-bin.sh build --outdir .one/web",
+    "build:app-one3:ios": "bun vite/one3-gen.ts && cd app-one3 && sh ../../hymnal/scripts/one3-xcode.sh sh ../../hymnal/scripts/one3-bin.sh build --target ios-simulator",
+    "build:app-one3:device": "sh ../hymnal/scripts/one3-xcode.sh bun tools/device-one3.ts",
+    "typecheck:one3": "sh ../hymnal/scripts/one3-bin.sh --version >/dev/null && bun vite/one3-gen.ts && (cd app-one3 && sh ../../hymnal/scripts/one3-bin.sh check --no-types && tsc --noEmit -p . --incremental --tsBuildInfoFile ../node_modules/.cache/tsc/one3.tsbuildinfo && tsc --noEmit -p tsconfig.web.json --incremental --tsBuildInfoFile ../node_modules/.cache/tsc/one3-web.tsbuildinfo)",
     "models:copy": "bun infra/models/copy.ts",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo && tsc --noEmit -p app-one3/state/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/one3-state.tsbuildinfo",
     "test:matcher": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/matcher.property.test.ts",
@@ -226,7 +230,8 @@
     "test:mirror": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./infra",
     "test:ledger": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./tools",
     "test:one3-store": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/state",
-    "test:slow": "bun run typecheck && bun test --pass-with-no-tests .slow.test."
+    "test:one3-ui": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/ui",
+    "test:slow": "bun run typecheck && bun run typecheck:one3 && bun test --pass-with-no-tests .slow.test."
   },
   "dependencies": {
     "@effect/atom-react": "catalog:",
