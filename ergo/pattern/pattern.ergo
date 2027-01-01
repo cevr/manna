@@ -10,8 +10,13 @@
 
 import strings
 
-// Pattern is a compiled expression.
-type Pattern { code []int, tables []bool, sets []set, slots int, names []string, first []bool, anywhere bool, opens bool, marked int }
+// Pattern is a compiled expression. Its program is behind a function: a value
+// that holds lists is copied with them, and the rules of a reader are some
+// hundred patterns that it hands on for every text.
+type Pattern { search func(text string, from int) Option[Match] }
+
+// program is what the matcher runs.
+type program { code []int, tables []bool, sets []set, slots int, names []string, first []bool, anywhere bool, opens bool, marked int }
 
 // Match is where a pattern matched: Start and End, and each group's.
 type Match { Text string, Start int, End int, places []int, names []string }
@@ -31,7 +36,8 @@ func compiled(source string, folds bool) Pattern {
 		for one in s.ASCII { tables = tables.Append(one) }
 	}
 	let (first, empty) = firsts(tree)
-	Pattern{code: c.code, tables: tables, sets: c.sets, slots: c.slots, names: parser.names, first: first, anywhere: empty, opens: opens(tree), marked: c.marked}
+	let made = program{code: c.code, tables: tables, sets: c.sets, slots: c.slots, names: parser.names, first: first, anywhere: empty, opens: opens(tree), marked: c.marked}
+	Pattern{search: func(text, from) { search(made, text, from) }}
 }
 
 // Test tells whether p matches somewhere in text.
@@ -41,7 +47,9 @@ func Test(p Pattern, text string) bool { p.Find(text) != None }
 func Find(p Pattern, text string) Option[Match] { p.FindFrom(text, 0) }
 
 // FindFrom is the first match that starts at an offset or after it.
-func FindFrom(p Pattern, text string, from int) Option[Match] {
+func FindFrom(p Pattern, text string, from int) Option[Match] { p.search(text, from) }
+
+func search(p program, text string, from int) Option[Match] {
 	let mut slots = []int{-1}.Repeat(p.slots)
 	let mut stack = []int{}
 	let mut at = from
@@ -202,7 +210,7 @@ let manySplits = 500
 // on, at which offset, and how far back a run of units may still be cut short
 // (-1 for none; -2 and less for one that reads towards the start). A first
 // number below zero is a slot to set back.
-func run(p Pattern, text string, start int, from int, slots mut []int, stack mut []int) int {
+func run(p program, text string, start int, from int, slots mut []int, stack mut []int) int {
 	let floor = len(*stack)
 	let mut pc = start
 	let mut at = from

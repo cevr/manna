@@ -1,6 +1,6 @@
 # Bench
 
-What the Ergo port of manna costs on six commands of daily use, and the budgets
+What the Ergo port of manna costs on seven commands of daily use, and the budgets
 that hold each number to what it was.
 
 ```sh
@@ -31,6 +31,7 @@ Megabytes are millions of bytes.
 | `egw-search`                               | 181.7           | 2039       | 10.9     | 92.7       | 5124        | 17.7          | 16.1      | 135        |
 | `egw-vectors`                              | 2824.2          | 10113      | 151.6    | 292.0      | 390324      | 209.8         | 419.7     | 1064       |
 | `egw-vectors-again`                        | 3451.1          | 13573      | 71.4     | 96.2       | 1715259     | 376.6         | 254.0     | 1452       |
+| `egw-add`                                  | 1413.3          | 3152       | 41.8     | 89.2       | 439514      | 51.8          | 73.4      | 154        |
 | `vector-scan`                              | 2118.8          | 5384       | 102.2    | 467.0      | 964184      | 140.4         | 135.1     | 453        |
 
 | Binary, bytes    | Ergo       | TypeScript |
@@ -39,6 +40,9 @@ Megabytes are millions of bytes.
 | manna            | 12,349,554 | 94,542,818 |
 | vector-scan      | 2,316,162  | 89,358,050 |
 
+- `egw-add` reads a book of 600 paragraphs and 1,200 citations and plans it
+  against the store. It writes nothing (`--dry-run`), so every run meets the same
+  stores.
 - `egw-search` is by words, with no vectors and no daemon. Its row was measured
   later than the others, when it was ported, and its limits come from 20 series
   with no added load. `results.json` holds the numbers from before.

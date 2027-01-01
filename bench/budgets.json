@@ -104,6 +104,24 @@
         "limit": 17665376
       }
     },
+    "egw-add": {
+      "instructions": {
+        "measured": 1413384254,
+        "limit": 1414312013
+      },
+      "peak": {
+        "measured": 41779848,
+        "limit": 41796280
+      },
+      "allocations": {
+        "measured": 439514,
+        "limit": 439514
+      },
+      "allocated": {
+        "measured": 51827424,
+        "limit": 51827888
+      }
+    },
     "vector-scan": {
       "instructions": {
         "measured": 2114846298,

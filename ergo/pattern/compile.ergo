@@ -27,8 +27,8 @@ func here(c compiler) int { len(c.code) }
 func emit(c mut compiler, op int, x int, y int, z int) { c.code = c.code.Append(op).Append(x).Append(y).Append(z) }
 
 func setNumber(c mut compiler, s set) int {
-	for i, each in c.sets {
-		if each == s { return i }
+	for i in 0..len(c.sets) {
+		if c.sets[i] == s { return i }
 	}
 	c.sets = c.sets.Append(s)
 	len(c.sets) - 1

@@ -9,15 +9,16 @@ import { Command } from 'effect/cli';
 import { seedFlag } from './flags.ts';
 import { generator } from './suite.ts';
 
-const WHOLE = [
+const WHOLE: readonly [string, ...ReadonlyArray<string>] = [
   '{"a":1,"b":[true,false,null],"c":{"d":"x\\u00e9\\n","e":-1.5e+3}}',
   '[{"book_id":130,"title":"Steps \\"to\\" Christ"},{"cover":{},"n":0.25}]',
   '[ [ ] , { } , "" , 12 , tru , {"k" : foo} ]',
   '{\'a\': 1, b: 2, "c": 01, "d": 1., "e": 1e, "f": "\\x", "g": "\\u12G4"}',
   '<!DOCTYPE html>\n<p class="x">Sign in é 😀</p>',
 ];
-const PIECES = [
-  ...'[]{},:;=.()"\'\\/<>-+0179eEtnf_$#@é😀\t\n\u0001 ',
+const PIECES: readonly [string, ...ReadonlyArray<string>] = [
+  '[',
+  ...']{},:;=.()"\'\\/<>-+0179eEtnf_$#@é😀\t\n\u0001 ',
   'true',
   'null',
   'nul',

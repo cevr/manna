@@ -27,13 +27,12 @@ func runesOf(source string) []rune {
 
 func is(p parser, r rune) bool { p.at < len(p.source) && p.source[p.at] == r }
 
-// takes moves past text where the source has it.
+// takes moves past text, which is ASCII, where the source has it.
 func takes(p mut parser, text string) bool {
-	let runes = runesOf(text)
-	for i, r in runes {
-		if p.at+i >= len(p.source) || p.source[p.at+i] != r { return false }
+	for i in 0..len(text) {
+		if p.at+i >= len(p.source) || p.source[p.at+i] != rune(text[i]) { return false }
 	}
-	p.at += len(runes)
+	p.at += len(text)
 	true
 }
 
