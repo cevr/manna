@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 398" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Families on the road, no soldiers, and God’s hand on them</title>
+<rect x="0.0" y="0.0" width="350.0" height="398.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 71.0) scale(0.759)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="-34" cy="-18" r="11" fill="#a9835a"/><path d="M-50 40 L-43 -4 H-25 L-18 40 Z" fill="#54708a" /><circle cx="0" cy="-18" r="11" fill="#a9835a"/><path d="M-16 40 L-9 -4 H9 L16 40 Z" fill="#54708a" /><circle cx="34" cy="-18" r="11" fill="#a9835a"/><path d="M18 40 L25 -4 H43 L50 40 Z" fill="#54708a" /></g>
+<text x="132.0" y="65.9" font-size="17" fill="#2b2a26" font-weight="700" >Families</text>
+<text x="132.0" y="87.2" font-size="17" fill="#2b2a26" >with their children</text>
+<rect x="12.0" y="140.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 199.0) scale(0.759)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -44 V44" fill="none" stroke="#2b2a26" stroke-width="4"/><path d="M-9 -26 L0 -48 L9 -26 Z" fill="#a39c8c" /><path d="M-38 -38 L38 38" fill="none" stroke="#8a4322" stroke-width="6"/></g>
+<text x="132.0" y="193.9" font-size="17" fill="#2b2a26" font-weight="700" >No soldiers</text>
+<text x="132.0" y="215.2" font-size="17" fill="#2b2a26" >Ezra 8:22</text>
+<rect x="12.0" y="268.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 327.0) scale(0.759)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 42 Q-36 8 -10 -10 Q6 -14 12 2 L16 18 L40 22 Q46 42 30 42 Z" fill="#54708a" /><circle cx="2" cy="-26" r="14" fill="#d9ab84"/><path d="M6 -4 L32 -14 L34 -6 L12 8 Z" fill="#d9ab84" /></g>
+<text x="132.0" y="321.9" font-size="17" fill="#2b2a26" font-weight="700" >They prayed</text>
+<text x="132.0" y="343.1" font-size="17" fill="#2b2a26" >Ezra 8:23</text>
+</svg>

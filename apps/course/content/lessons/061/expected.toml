@@ -1,0 +1,46 @@
+chapter = "there lived a priest who loved the word of God"
+key = "Two years are taught, 457 B.C. for Artaxerxes"
+outline = "The Third Decree: Artaxerxes and Ezra"
+source = "GC 326.3"
+slides = "Slides 61. The Third Decree: Artaxerxes and Ezra"
+pictures = 20
+wide = 12
+marks = [2, 2, 2, 2]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "pk-50"
+at = "pk-607-1"
+
+[[deeper]]
+chapter = "pk-52"
+at = "pk-628-1"
+
+[[deeper]]
+chapter = "sdp-10"
+at = "sdp-126-1"
+
+[[deeper]]
+chapter = "dar-9"
+at = "dar-197-2"
+
+[[deeper]]
+chapter = "gc-18"
+at = "gc-327-1"
+
+[[deeper]]
+chapter = "cis-27"
+at = "cis-194-3"
+
+[[deeper]]
+chapter = "pk-51"
+at = "pk-618-1"
+
+[[deeper]]
+chapter = "pk-53"
+at = "pk-640-1"
+
+[[deeper]]
+chapter = "sdp-13"
+at = "sdp-176-3"
