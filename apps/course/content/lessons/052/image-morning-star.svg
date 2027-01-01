@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 306" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Night, then a morning star, then the sunrise</title>
+<rect x="0.0" y="0.0" width="640.0" height="305.5" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="182.7" height="281.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(103.3 83.0) scale(1.1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#26323f" /><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="103.3" y="161.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Night</text>
+<text x="103.3" y="189.3" font-size="22" fill="#2b2a26" text-anchor="middle">The Bible was</text>
+<text x="103.3" y="216.8" font-size="22" fill="#2b2a26" text-anchor="middle">locked up.</text>
+<path d="M199.66666666666666 152.75 h23 m-9 -8 l9 8 l-9 8" fill="none" stroke="#8a4322" stroke-width="4"/>
+<rect x="228.7" y="12.0" width="182.7" height="281.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(320.0 83.0) scale(1.1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#54708a" /><g transform="translate(12 -14) scale(1)"><path d="M0 -24 L5 -5 L24 0 L5 5 L0 24 L-5 5 L-24 0 L-5 -5 Z" fill="#fbe08a" stroke="none"/></g><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="320.0" y="161.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">The morning</text>
+<text x="320.0" y="189.3" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">star</text>
+<text x="320.0" y="216.8" font-size="22" fill="#2b2a26" text-anchor="middle">Wycliffe</text>
+<text x="320.0" y="244.3" font-size="22" fill="#2b2a26" text-anchor="middle">opened it.</text>
+<text x="320.0" y="271.8" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Page 80</text>
+<path d="M416.3333333333333 152.75 h23 m-9 -8 l9 8 l-9 8" fill="none" stroke="#8a4322" stroke-width="4"/>
+<rect x="445.3" y="12.0" width="182.7" height="281.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(536.7 83.0) scale(1.1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#f3d79a" /><circle cx="8" cy="18" r="17" fill="#f0a830"/><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="536.7" y="161.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">The sunrise</text>
+<text x="536.7" y="189.3" font-size="22" fill="#2b2a26" text-anchor="middle">The</text>
+<text x="536.7" y="216.8" font-size="22" fill="#2b2a26" text-anchor="middle">Reformation</text>
+<text x="536.7" y="244.3" font-size="22" fill="#2b2a26" text-anchor="middle">came.</text>
+</svg>

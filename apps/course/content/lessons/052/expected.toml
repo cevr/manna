@@ -1,0 +1,22 @@
+chapter = "throw the Book open for everyone"
+key = "the system that burned them, not the people in it"
+outline = "The Word of God Returns"
+source = "men were moved by the Spirit of God to search for the truth"
+slides = "Slides 52. Wycliffe, Huss and Jerome"
+pictures = 24
+wide = 15
+marks = [5, 1, 2, 4, 1, 1, 2, 2]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "gc-5"
+at = "gc-88-2"
+
+[[deeper]]
+chapter = "gc-6"
+at = "gc-115-2"
+
+[[deeper]]
+chapter = "sdp-17"
+at = "sdp-239-1"

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 380" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Wycliffe, Huss and Jerome, and what each one gave</title>
+<rect x="0.0" y="0.0" width="350.0" height="380.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-40 -2 H24 V40 H-40 Z" fill="#f6ecd2" /><path d="M-32 10 H6 M-32 19 H2 M-32 28 H-8" fill="none" stroke="#5b574c" stroke-width="3"/><path d="M4 22 Q10 -20 46 -44 Q42 -8 14 16 Z" fill="#fff" /></g>
+<text x="128.0" y="52.3" font-size="17" fill="#2b2a26" font-weight="700" >John Wycliffe</text>
+<text x="128.0" y="73.5" font-size="17" fill="#2b2a26" >He gave the Bible in</text>
+<text x="128.0" y="94.8" font-size="17" fill="#2b2a26" >English.</text>
+<rect x="12.0" y="134.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 190.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<text x="128.0" y="174.3" font-size="17" fill="#2b2a26" font-weight="700" >John Huss</text>
+<text x="128.0" y="195.5" font-size="17" fill="#2b2a26" >He preached it in the</text>
+<text x="128.0" y="216.8" font-size="17" fill="#2b2a26" >tongue of his people.</text>
+<rect x="12.0" y="256.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 312.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 36 C-62 -6 -36 -48 0 -18 C36 -48 62 -6 0 36 Z" fill="#8a4322" /></g>
+<text x="128.0" y="285.6" font-size="17" fill="#2b2a26" font-weight="700" >Jerome</text>
+<text x="128.0" y="306.9" font-size="17" fill="#2b2a26" >He brought Wycliffe’s</text>
+<text x="128.0" y="328.1" font-size="17" fill="#2b2a26" >writings, and he gave</text>
+<text x="128.0" y="349.4" font-size="17" fill="#2b2a26" >his life.</text>
+</svg>

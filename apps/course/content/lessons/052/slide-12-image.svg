@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">England, then Bohemia, then the dawn</title>
+<rect x="0.0" y="0.0" width="640.0" height="360.0" fill="#000"/>
+<rect x="10.0" y="26.0" width="193.3" height="200.0" fill="#f7f2e7"/>
+<g transform="translate(106.7 126.0) scale(1.35)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#26323f" /><g transform="translate(12 -14) scale(0.7)"><path d="M0 -24 L5 -5 L24 0 L5 5 L0 24 L-5 5 L-24 0 L-5 -5 Z" fill="#fbe08a" stroke="none"/></g><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="106.7" y="259.0" font-size="22" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">England</text>
+<text x="106.7" y="285.4" font-size="18.7" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">Wycliffe</text>
+<rect x="223.3" y="26.0" width="193.3" height="200.0" fill="#f7f2e7"/>
+<g transform="translate(320.0 126.0) scale(1.35)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#54708a" /><g transform="translate(12 -14) scale(1)"><path d="M0 -24 L5 -5 L24 0 L5 5 L0 24 L-5 5 L-24 0 L-5 -5 Z" fill="#fbe08a" stroke="none"/></g><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="320.0" y="259.0" font-size="22" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">Bohemia</text>
+<text x="320.0" y="285.4" font-size="18.7" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">Huss and Jerome</text>
+<rect x="436.7" y="26.0" width="193.3" height="200.0" fill="#f7f2e7"/>
+<g transform="translate(533.3 126.0) scale(1.35)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 -40 H50 V38 H-50 Z" fill="#f3d79a" /><circle cx="8" cy="18" r="17" fill="#f0a830"/><path d="M-50 38 V22 Q-20 10 6 22 Q30 30 50 18 V38 Z" fill="#39483d" /></g>
+<text x="533.3" y="259.0" font-size="22" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">The dawn</text>
+<text x="533.3" y="285.4" font-size="18.7" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">still to come</text>
+</svg>

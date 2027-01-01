@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Wycliffe writes in England, Jerome carries the writings, and Huss reads them in Prague</title>
+<rect x="0.0" y="0.0" width="350.0" height="469.8" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-40 -2 H24 V40 H-40 Z" fill="#f6ecd2" /><path d="M-32 10 H6 M-32 19 H2 M-32 28 H-8" fill="none" stroke="#5b574c" stroke-width="3"/><path d="M4 22 Q10 -20 46 -44 Q42 -8 14 16 Z" fill="#fff" /></g>
+<text x="128.0" y="62.9" font-size="17" fill="#2b2a26" font-weight="700" >Wycliffe</text>
+<text x="128.0" y="84.2" font-size="17" fill="#2b2a26" >He wrote in England.</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="149.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 226.8) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(-16 10) scale(1.5)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#a9835a" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g><g transform="translate(28 10)"><path d="M-16 -11 H16 V11 H-16 Z" fill="#f6ecd2" /><path d="M-20 -14 H-14 V14 H-20 Z M14 -14 H20 V14 H14 Z" fill="#8c5a3a" /></g><path d="M-54 56 H54" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="128.0" y="179.2" font-size="17" fill="#2b2a26" font-weight="700" >Jerome</text>
+<text x="128.0" y="200.4" font-size="17" fill="#2b2a26" >He brought the</text>
+<text x="128.0" y="221.7" font-size="17" fill="#2b2a26" >writings home to</text>
+<text x="128.0" y="242.9" font-size="17" fill="#2b2a26" >Prague.</text>
+<text x="128.0" y="264.1" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >The Great Controversy,</text>
+<text x="128.0" y="285.4" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >99</text>
+<path d="M175 305.5 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="329.5" width="326.0" height="128.3" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 393.6) scale(0.6930000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<text x="128.0" y="356.6" font-size="17" fill="#2b2a26" font-weight="700" >Huss</text>
+<text x="128.0" y="377.9" font-size="17" fill="#2b2a26" >He read them, and he</text>
+<text x="128.0" y="399.1" font-size="17" fill="#2b2a26" >preached God’s word.</text>
+<text x="128.0" y="420.4" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >The Great Controversy,</text>
+<text x="128.0" y="441.6" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >99, 100</text>
+</svg>
