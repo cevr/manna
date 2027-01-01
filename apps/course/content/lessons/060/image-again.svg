@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 452" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The work stopped; God spoke; they began again</title>
+<rect x="0.0" y="0.0" width="640.0" height="452.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="616.0" height="124.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(106.0 74.0) scale(1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 44 V4 H-30 V-14 H-8 V10 H14 V-4 H32 V44 Z" fill="#a39c8c" /><path d="M-50 24 H32 M-30 4 V24 M-8 24 V44 M14 10 V24" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="212.0" y="67.4" font-size="22" fill="#2b2a26" font-weight="700" >The work stopped</text>
+<text x="212.0" y="94.9" font-size="22" fill="#2b2a26" >Ezra 4</text>
+<path d="M320 140 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="164.0" width="616.0" height="124.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(106.0 226.0) scale(1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<text x="212.0" y="219.4" font-size="22" fill="#2b2a26" font-weight="700" >God spoke</text>
+<text x="212.0" y="246.9" font-size="22" fill="#2b2a26" >Haggai 1</text>
+<path d="M320 292 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="316.0" width="616.0" height="124.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(106.0 378.0) scale(1)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 44 V-14 L0 -42 L34 -14 V44 Z" fill="#a39c8c" /><path d="M-10 44 V8 H10 V44 Z" fill="#d9a93f" /><path d="M-34 -14 H34 M-34 16 H-10 M10 16 H34" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="212.0" y="371.4" font-size="22" fill="#2b2a26" font-weight="700" >They began again</text>
+<text x="212.0" y="398.9" font-size="22" fill="#2b2a26" >Ezra 5</text>
+</svg>

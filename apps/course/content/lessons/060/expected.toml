@@ -1,0 +1,34 @@
+chapter = "Cyrus, and he was the king of Persia"
+key = "Keep the third place on the line empty"
+outline = "Home Again: Cyrus and Darius"
+source = "PK 557.2"
+slides = "Slides 60. Home Again: Cyrus and Darius"
+pictures = 20
+wide = 12
+marks = [4, 1, 2, 2, 1, 1, 1]
+lookBack = 3
+notes = ["nebuchadnezzar"]
+
+[[deeper]]
+chapter = "pk-45"
+at = "pk-557-2"
+
+[[deeper]]
+chapter = "pk-46"
+at = "pk-573-3"
+
+[[deeper]]
+chapter = "pk-49"
+at = "pk-598-2"
+
+[[deeper]]
+chapter = "sdp-10"
+at = "sdp-125-3"
+
+[[deeper]]
+chapter = "sdp-13"
+at = "sdp-167-1"
+
+[[deeper]]
+chapter = "dar-9"
+at = "dar-197-2"
