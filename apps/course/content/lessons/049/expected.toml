@@ -1,0 +1,26 @@
+chapter = "So the little horn is found."
+key = "The learner meets no new year here."
+outline = "The Four Marks of the Little Horn"
+source = "Uriah Smith, DAR 136.3"
+slides = "Slides 49. Great Words and Hurt Saints"
+pictures = 23
+wide = 15
+marks = [4, 5, 6, 5, 5, 1, 1]
+lookBack = 3
+notes = ["daniel"]
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-95-1"
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-136-3"
+
+[[deeper]]
+chapter = "gc-3"
+at = "gc-50-3"
+
+[[deeper]]
+chapter = "gc-4"
+at = "gc-78-1"
