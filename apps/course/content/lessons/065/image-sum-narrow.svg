@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 416" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Seven weeks and sixty-two weeks are sixty-nine weeks, and sixty-nine times seven is 483 years</title>
+<rect x="0.0" y="0.0" width="350.0" height="416.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.627)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="19.439999999999998" font-size="54" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">69</text></g>
+<text x="128.0" y="52.3" font-size="17" fill="#2b2a26" font-weight="700" >7 weeks + 62 weeks</text>
+<text x="128.0" y="73.5" font-size="17" fill="#2b2a26" >= 69 weeks</text>
+<text x="128.0" y="94.8" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Daniel 9:25</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 208.0) scale(0.627)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="15.12" font-size="42" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">x 7</text></g>
+<text x="128.0" y="202.9" font-size="17" fill="#2b2a26" font-weight="700" >7 days in each week</text>
+<text x="128.0" y="224.2" font-size="17" fill="#2b2a26" >69 x 7 = 483 days</text>
+<path d="M175 268 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="292.0" width="326.0" height="112.0" fill="#f6e3ae" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 348.0) scale(0.627)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="15.12" font-size="42" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">483</text></g>
+<text x="128.0" y="332.3" font-size="17" fill="#2b2a26" font-weight="700" >483 years</text>
+<text x="128.0" y="353.5" font-size="17" fill="#2b2a26" >a day for a year</text>
+<text x="128.0" y="374.8" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Ezekiel 4:6</text>
+</svg>

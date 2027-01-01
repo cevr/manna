@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A line from 457 B.C. across 1 B.C. and A.D. 1 to A.D. 27</title>
+<rect x="0.0" y="0.0" width="640.0" height="265.1" fill="#f7f2e7"/>
+<text x="227.8" y="57.2" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >457 years</text>
+<rect x="89.6" y="72.6" width="276.5" height="24.2" fill="#f0d58b" stroke="#2b2a26" stroke-width="2"/>
+<text x="458.2" y="57.2" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >26 years</text>
+<rect x="366.1" y="72.6" width="184.3" height="24.2" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<path d="M89.60000000000001 67.6 V106.8" fill="none" stroke="#2b2a26" stroke-width="4"/>
+<text x="89.6" y="129.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >457 B.C.</text>
+<text x="89.6" y="156.2" font-size="22" fill="#2b2a26" text-anchor="middle" >autumn: the</text>
+<text x="89.6" y="182.6" font-size="22" fill="#2b2a26" text-anchor="middle" >decree</text>
+<path d="M366.08 67.6 V106.8" fill="none" stroke="#2b2a26" stroke-width="4"/>
+<text x="366.1" y="129.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >A.D. 1</text>
+<text x="366.1" y="156.2" font-size="22" fill="#2b2a26" text-anchor="middle" >There is no</text>
+<text x="366.1" y="182.6" font-size="22" fill="#2b2a26" text-anchor="middle" >year 0.</text>
+<path d="M550.4 67.6 V106.8" fill="none" stroke="#8a4322" stroke-width="6"/>
+<text x="550.4" y="129.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >A.D. 27</text>
+<text x="550.4" y="156.2" font-size="22" fill="#2b2a26" text-anchor="middle" >autumn: the</text>
+<text x="550.4" y="182.6" font-size="22" fill="#2b2a26" text-anchor="middle" >Messiah</text>
+<text x="550.4" y="209.0" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Daniel 9:25</text>
+<text x="320.0" y="242.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >457 + 26 = 483 years</text>
+</svg>
