@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Five events from 1517 to 1529</title>
+<rect x="0.0" y="0.0" width="640.0" height="350.0" fill="#000"/>
+<path d="M70 196 H570" fill="none" stroke="#d9a93f" stroke-width="14"/>
+<text x="70.0" y="290.0" font-size="36" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">1517</text>
+<text x="570.0" y="290.0" font-size="36" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">1529</text>
+<text x="70.0" y="326.0" font-size="22" fill="#2b2a26" style="fill:#fff" text-anchor="middle">The theses</text>
+<text x="562.0" y="326.0" font-size="22" fill="#2b2a26" style="fill:#fff" text-anchor="middle">The Protest</text>
+<rect x="16.0" y="40.0" width="108.0" height="120.0" fill="#f7f2e7"/>
+<g transform="translate(70.0 102.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 42 V-16 Q-34 -46 0 -46 Q34 -46 34 -16 V42 Z" fill="#8c5a3a" /><path d="M0 -46 V42" fill="none" stroke="#2b2a26" stroke-width="3"/><path d="M-22 -18 H22 V24 H-22 Z" fill="#f6ecd2" /><path d="M-14 -8 H14 M-14 2 H14 M-14 12 H6" fill="none" stroke="#5b574c" stroke-width="2.5"/></g>
+<circle cx="70" cy="196" r="9" fill="#fff"/>
+<rect x="141.0" y="40.0" width="108.0" height="120.0" fill="#f7f2e7"/>
+<g transform="translate(195.0 102.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-26 40 Q-44 12 -16 -14 Q-14 0 -4 -4 Q-10 -30 10 -46 Q8 -22 24 -12 Q44 14 26 40 Z" fill="#e58a2e" /><path d="M-10 40 Q-20 24 -2 8 Q16 24 10 40 Z" fill="#f5cf6a" /></g>
+<circle cx="195" cy="196" r="9" fill="#fff"/>
+<rect x="266.0" y="40.0" width="108.0" height="120.0" fill="#f7f2e7"/>
+<g transform="translate(320.0 102.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 8) scale(1.5)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#4a3a2a" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g><path d="M-44 50 H44" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<circle cx="320" cy="196" r="9" fill="#fff"/>
+<rect x="391.0" y="40.0" width="108.0" height="120.0" fill="#f7f2e7"/>
+<g transform="translate(445.0 102.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<circle cx="445" cy="196" r="9" fill="#fff"/>
+<rect x="516.0" y="40.0" width="108.0" height="120.0" fill="#f7f2e7"/>
+<g transform="translate(570.0 102.0) scale(0.82)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(-36 14) scale(1.1)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#8a4322" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g><g transform="translate(0 14) scale(1.1)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#d9a93f" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g><g transform="translate(36 14) scale(1.1)"><path d="M-13 30 Q-14 2 0 0 Q14 2 13 30 Z" fill="#54708a" /><circle cx="0" cy="-9" r="9" fill="#d9ab84"/></g><path d="M-60 50 H60" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<circle cx="570" cy="196" r="9" fill="#fff"/>
+</svg>

@@ -1,0 +1,22 @@
+chapter = "He was born in Germany, the son of a miner."
+key = "Keep the book in the middle."
+outline = "Luther and the Open Bible"
+source = "Luther discovered a Latin Bible"
+slides = "Slides 53. Luther and the open Bible"
+pictures = 25
+wide = 17
+marks = [4, 2, 2, 4, 1, 1, 1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "gc-7"
+at = "gc-122-2"
+
+[[deeper]]
+chapter = "gc-8"
+at = "gc-160-2"
+
+[[deeper]]
+chapter = "gc-11"
+at = "gc-197-1"

@@ -1,0 +1,30 @@
+{
+  "picture": {
+    "file": "pictures/053-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "Luther stands alone before the emperor at the Diet of Worms, steady and calm, with his books piled on a table before him. Princes and bishops fill the hall around him.",
+    "caption": "“We ought to obey God rather than men.” Acts 5:29"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "gc",
+      "where": "Chapter 7, “Luther’s Separation From Rome”, pages 120–144",
+      "text": "While one day examining the books in the library of the university, Luther discovered a Latin Bible. Such a book he had never before seen. He was ignorant even of its existence. He had heard portions of the Gospels and Epistles, which were read to the people at public worship, and he supposed that these were the entire Bible. Now, for the first time, he looked upon the whole of God’s word. With mingled awe and wonder he turned the sacred pages; with quickened pulse and throbbing heart he read for himself the words of life, pausing now and then to exclaim: “O that God would give me such a book for myself!”",
+      "ref": "GC 122.2"
+    },
+    {
+      "book": "gc",
+      "where": "Chapter 8, “Luther Before the Diet”, pages 145–170",
+      "text": "The Reformer answered: “Since your most serene majesty and your high mightinesses require from me a clear, simple, and precise answer, I will give you one, and it is this: I cannot submit my faith either to the pope or to the councils, because it is clear as the day that they have frequently erred and contradicted each other. Unless therefore I am convinced by the testimony of Scripture or by the clearest reasoning, unless I am persuaded by means of the passages I have quoted, and unless they thus render my conscience bound by the word of God, I cannot and I will not retract, for it is unsafe for a Christian to speak against his conscience. Here I stand, I can do no other; may God help me. Amen.”",
+      "ref": "GC 160.2"
+    },
+    {
+      "book": "gc",
+      "where": "Chapter 11, “Protest of the Princes”, pages 197–210",
+      "text": "One of the noblest testimonies ever uttered for the Reformation was the Protest offered by the Christian princes of Germany at the Diet of Spires in 1529. The courage, faith, and firmness of those men of God gained for succeeding ages liberty of thought and of conscience. Their Protest gave to the reformed church the name of Protestant; its principles are “the very essence of Protestantism.”",
+      "ref": "GC 197.1"
+    }
+  ]
+}
