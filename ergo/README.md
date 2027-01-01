@@ -74,8 +74,9 @@ ERGO_ROOT=<an Ergo checkout> scripts/ergo-install.sh
 
 builds the program and installs it into `~/.local/share/manna` (`--prefix`),
 which needs no checkout of the port: `bin/manna`, `bin/manna-ts` (a link to the
-compiled TypeScript CLI that the `manna` command runs today, or `--ts`), and
-`data/onnxruntime`, the library that `find` runs its model with. The folder is
+compiled TypeScript CLI that the `manna` command runs today, or `--ts`), and in
+`data` the library that `find` runs its model with and the stores that `init`
+installs from. The folder is
 swapped in whole, and the install it replaces is kept as `manna.previous`.
 
 The script does not touch the command. It prints two lines and keeps both in

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Installs the Ergo manna built from this checkout into a folder that needs no
-# checkout: the program, a link to the TypeScript manna that answers what is not
-# ported, and the library that `find` runs its model with.
+# checkout: the program, a link to the TypeScript manna whose folder keeps the
+# documents, the library that `find` runs its model with, and the stores that
+# `init` installs from.
 #   ERGO_ROOT=<an Ergo checkout> scripts/ergo-install.sh [--prefix DIR] [--link PATH] [--ts PATH] [--built FILE]
 #     --prefix  the folder to install into (~/.local/share/manna)
 #     --link    the link that is the manna command (the one on the PATH)
@@ -85,6 +86,12 @@ clone "$built" "$new/bin/manna"
 chmod 755 "$new/bin/manna"
 ln -s "$ts" "$new/bin/manna-ts"
 clone "$library" "$new/data/onnxruntime/libonnxruntime.1.dylib"
+# The stores that `manna init` installs from, where the TypeScript build ships them.
+for name in webster.db webster.manifest.json webster1828-LICENSE.txt webster1828-NOTICE.md topics.db; do
+  for folder in "$(dirname "$ts")/data" "$(dirname "$ts")/../data"; do
+    if [ ! -e "$new/data/$name" ] && [ -f "$folder/$name" ]; then clone "$folder/$name" "$new/data/$name"; fi
+  done
+done
 printf %s "$old" >"$new/link-was"
 
 switch="ln -sfn $(quoted "$prefix/bin/manna") $(quoted "$link")"
@@ -92,7 +99,7 @@ if [ -n "$old" ]; then back="ln -sfn $(quoted "$old") $(quoted "$link")"; else b
 cat >"$new/SWITCH.md" <<END
 # manna in Ergo, installed
 
-Built from commit $(git -C "$root" rev-parse --short HEAD). What is not ported is answered by the TypeScript manna:
+Built from commit $(git -C "$root" rev-parse --short HEAD). It keeps the documents above the folder of the TypeScript manna:
 $ts
 
 Make this the manna command:

@@ -13,6 +13,7 @@ import {
   install,
   INSTALLED,
   type Original,
+  SHIPPED,
   shell,
 } from './installed-world.ts';
 import { execute } from './process.ts';
@@ -73,7 +74,7 @@ const throughLink = (side: Side, original: (world: World) => Original) => {
     const result = yield* execute([link], { ...step, env }, asInstalled(world));
     const strays = yield* Effect.forEach([...prefixes], (prefix) =>
       Effect.map(fs.readDirectory(prefix, { recursive: true }), (names) =>
-        names.filter((name) => !INSTALLED.includes(name)),
+        names.filter((name) => ![...INSTALLED, ...SHIPPED].includes(name)),
       ),
     );
     return {
