@@ -1,7 +1,16 @@
 /* oxlint-disable effect/noNodeBuiltinImport -- a cut answer and a proxy's whole address need the connection itself. */
 import http from 'node:http';
 
-import { Array as Arr, Effect, FileSystem, Path, Predicate, Schema, Semaphore } from 'effect';
+import {
+  Array as Arr,
+  Effect,
+  FileSystem,
+  Option,
+  Path,
+  Predicate,
+  Schema,
+  Semaphore,
+} from 'effect';
 
 import type { Suite } from './suite.ts';
 
@@ -38,9 +47,34 @@ const bytesOf = (answer: Answer): Uint8Array => {
   return new TextEncoder().encode(answer.body ?? encodeJson(answer.json));
 };
 
-/** How long a request that is held waits before the world is told: time for the
- *  CLI to write what it has. */
-const HOLD = 1500;
+/** How many looks in a row, a tenth of a second apart, find the files of `home`
+ *  as they were before a held request is told: the CLI has written what it has. */
+const QUIET_LOOKS = 15;
+
+/** Waits until nothing in the world's `home` has changed for a while. */
+const untilQuiet = Effect.fn('untilQuiet')(function* (home: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const look = Effect.gen(function* () {
+    const names = yield* fs.readDirectory(home, { recursive: true });
+    const sizes = yield* Effect.forEach(names.toSorted(), (name) =>
+      fs.stat(path.join(home, name)).pipe(
+        Effect.map(
+          ({ size, mtime }) => `${name} ${size} ${Option.getOrElse(mtime, () => 0).valueOf()}`,
+        ),
+        Effect.orElseSucceed(() => `${name} gone`),
+      ),
+    );
+    return sizes.join('\n');
+  });
+  let before = '';
+  for (let same = 0; same < QUIET_LOOKS; same += 1) {
+    yield* Effect.sleep('100 millis');
+    const now = yield* look;
+    if (now !== before) same = -1;
+    before = now;
+  }
+});
 
 /** The library as the CLI's proxy, and variables of an account that is nobody's.
  *  A page that it lacks is a 404 with a body. */
@@ -49,7 +83,7 @@ export const serving = (libraryOf: (session: string) => Library): NonNullable<Su
     const library = libraryOf(session);
     const path = yield* Path.Path;
     const fs = yield* FileSystem.FileSystem;
-    const write = Effect.runForkWith(yield* Effect.context<FileSystem.FileSystem>());
+    const write = Effect.runForkWith(yield* Effect.context<FileSystem.FileSystem | Path.Path>());
     const oneWriteAtATime = yield* Semaphore.make(1);
     const asked: Array<string> = [];
     const times = new Map<string, number>();
@@ -84,7 +118,7 @@ export const serving = (libraryOf: (session: string) => Library): NonNullable<Su
               fs.writeFileString(path.join(dir, ASKED), asked.toSorted().join('')),
             ).pipe(Semaphore.withPermits(oneWriteAtATime, 1));
             if (answer.held === true) {
-              yield* Effect.sleep(HOLD);
+              yield* untilQuiet(path.join(dir, 'home'));
               return yield* fs.writeFileString(path.join(dir, HELD), '');
             }
             yield* Effect.sleep(answer.wait ?? 0);

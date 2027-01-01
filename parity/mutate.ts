@@ -65,6 +65,7 @@ Effect.gen(function* () {
   const [command = '', ...prefix] = rest.slice(0, split);
   const child = yield* spawner.spawn(
     ChildProcess.make(command, [...prefix, ...handedOn(mutant, rest.slice(split + 1))], {
+      detached: false,
       stdin: 'inherit',
       forceKillAfter: '5 seconds',
     }),

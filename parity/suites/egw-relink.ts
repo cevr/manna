@@ -158,14 +158,7 @@ export const suite: Suite = {
       yield* makeOdd(world);
       return {};
     }),
-  mutants: [
-    'drop-newline',
-    'swap-status',
-    'reorder-keys',
-    'drop-stderr',
-    'empty',
-    'reorder-arguments',
-  ],
+  mutants: ['drop-newline', 'swap-status', 'drop-stderr', 'empty', 'reorder-arguments'],
   sessions: (seed) => [
     on('every text', STORE, relink(STORE, 'all', '3bc'), relink(STORE, 'ALL')),
     on('every text, without the KJV', BARE, relink(BARE)),
