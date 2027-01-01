@@ -12,7 +12,7 @@ export const POLL_MS = 1_000;
 
 /**
  * A task of `bun run test:slow` alive past this is a hang: over twice its
- * slowest task, chart1844's `test:slow`, which takes 25 min alone.
+ * slowest task, course's `test:slow`, which takes 25 min alone.
  */
 export const SLOW_TASK_BOUND_MS = 60 * 60_000;
 

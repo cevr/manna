@@ -76,7 +76,9 @@ describe.each(WRITTEN)('written lesson $n', (own) => {
     const { chapter, guide, key, outline, slides } = lesson;
     const tallOf = (address: string) =>
       [...site.pictures.keys()]
-        .filter((name) => name.startsWith(`${address.replace(/-\w+\.svg$/, '')}-narrow-`))
+        .filter((name) =>
+          name.startsWith(`${address.replace(/-\w+(?:-\d+x\d+)?\.svg$/, '')}-narrow-`),
+        )
         .map((name) => `<source media="${NARROW_SCREEN}" srcset="/course/${name}">`)
         .join('');
     const words = [chapter, guide, key, outline, slides].map((form) => form.html).join('\n');

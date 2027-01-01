@@ -6,6 +6,7 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import type { Block, Target, Tie } from '../content/schema.ts';
+import { sizeIn } from '../content/screen.ts';
 import { passagesOf } from './blocks.ts';
 import { BOOKS } from './books.ts';
 import { content, textOf } from './fixtures.ts';
@@ -343,6 +344,13 @@ describe('a drawing of a written lesson', () => {
     const file = site.pictures.get(address.replace('/course/', '')) ?? '';
     return Number(/viewBox="0 0 (\d+) /.exec(readFileSync(join(CONTENT, file), 'utf8'))?.[1]);
   };
+
+  test('is served at an address that ends with its size, its tall form too', () => {
+    const unsized = drawings
+      .flatMap(({ address, narrow }) => [address, narrow ?? address])
+      .filter((address) => Number(sizeIn(address).width) !== acrossOf(address));
+    expect(unsized).toEqual([]);
+  });
 
   test('wider than a phone has a tall form no wider than one', () => {
     const wide = drawings.filter(({ address }) => acrossOf(address) > NARROW);

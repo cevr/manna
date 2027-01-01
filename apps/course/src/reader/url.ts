@@ -1,8 +1,9 @@
-/** The reader's addresses: the front page and where it opens, the chart, a lesson, a book, a chapter of it and its study, a note. */
+/** The reader's addresses: the front page and where it opens, the tour and its stops, the chart, a lesson, a book, a chapter of it and its study, a note. */
 import { Codec, Field, parseHref, Place } from '@manna/url-state';
 import { Option, Schema } from 'effect';
 
 import { BookId, type Front, type Target } from '../content/schema.ts';
+import { stopAt, stopHref, type StopLink, StopPlace } from '../stops/address.ts';
 
 const Whole = Codec.Int.pipe((whole) => whole.check(Schema.isGreaterThan(0)));
 
@@ -17,12 +18,16 @@ export const places = {
       at: Field.key(Codec.literals(SECTIONS), { default: '', history: 'push' }),
     }),
   }),
-  /** The chart, whose view and open record are the chart's own to read (`Chart`, @manna/chart1844). */
+  /** The list of the tour's stops. */
+  tour: Place.make({ path: '/stops' }),
+  stop: StopPlace,
+  /** The chart, whose view, open record and chapter of the story are the chart's own to read (`Chart`, `src/chart/url.ts`). */
   chart: Place.make({
     path: '/chart',
     query: Field.struct({
       view: Field.key(Codec.Text, { default: '', history: 'push' }),
       at: Field.key(Codec.Text, { default: '', history: 'push' }),
+      chapter: Field.key(Codec.Text, { default: '', history: 'push' }),
     }),
   }),
   lesson: Place.make({ path: '/lessons/:lesson', params: { lesson: Whole } }),
@@ -42,11 +47,28 @@ export const places = {
   note: Place.make({ path: '/notes/:note', params: { note: Codec.Segment } }),
 } as const;
 
+const chartAt = (query: {
+  readonly view?: string;
+  readonly at?: string;
+  readonly chapter?: string;
+}) =>
+  Place.href(places.chart, {
+    path: {},
+    query: { view: '', at: '', chapter: '', ...query },
+    hash: {},
+  });
+
 /** The addresses, written: a link is made here and read by `routeOf`, from one declaration. */
 export const to = {
   front: (at: Section = '') => Place.href(places.front, { path: {}, query: {}, hash: { at } }),
   /** The chart with its years across: its own bare address opens the story told on it. */
-  chart: () => Place.href(places.chart, { path: {}, query: { view: 'scroll', at: '' }, hash: {} }),
+  chart: () => chartAt({ view: 'scroll' }),
+  /** A record open on the chart. */
+  record: (at: string) => chartAt({ at }),
+  /** A chapter of the story told on the chart. */
+  told: (chapter: string) => chartAt({ chapter }),
+  tour: () => Place.href(places.tour, { path: {}, query: {}, hash: {} }),
+  stop: stopHref,
   lesson: (lesson: number) => Place.href(places.lesson, { path: { lesson }, query: {}, hash: {} }),
   book: (book: BookId) => Place.href(places.book, { path: { book }, query: {}, hash: {} }),
   chapter: (book: BookId, chapter: number, at = '') =>
@@ -87,6 +109,8 @@ export const hrefOf = (target: Target, at = ''): Option.Option<string> => {
 export type Route =
   | { readonly _tag: 'Front'; readonly at: Section }
   | { readonly _tag: 'Chart' }
+  | { readonly _tag: 'Tour' }
+  | ({ readonly _tag: 'Stop' } & StopLink)
   | { readonly _tag: 'Lesson'; readonly lesson: number }
   | { readonly _tag: 'Book'; readonly book: BookId }
   | {
@@ -106,6 +130,8 @@ export const routeOf = (front: Pick<Front, 'last' | 'books' | 'notes'>, href: st
   const readings: ReadonlyArray<Option.Option<Route>> = [
     Option.map(Place.decode(places.front, href), ({ hash }) => ({ _tag: 'Front', ...hash })),
     Option.map(Place.decode(places.chart, href), () => ({ _tag: 'Chart' })),
+    Option.map(Place.decode(places.tour, href), () => ({ _tag: 'Tour' })),
+    Option.map(stopAt(href), (link) => ({ _tag: 'Stop', ...link })),
     Option.map(
       Option.filter(Place.decode(places.lesson, href), ({ path }) => path.lesson <= front.last),
       ({ path }) => ({ _tag: 'Lesson', ...path }),
@@ -144,6 +170,8 @@ export const CHART = '/chart';
 export const pageOf = (route: Route): string => {
   if (route._tag === 'Front') return to.front();
   if (route._tag === 'Chart') return CHART;
+  if (route._tag === 'Tour') return to.tour();
+  if (route._tag === 'Stop') return to.stop({ stop: route.stop, to: '' });
   if (route._tag === 'Lesson') return to.lesson(route.lesson);
   if (route._tag === 'Book') return to.book(route.book);
   if (route._tag === 'Chapter') return to.chapter(route.book, route.chapter);

@@ -449,6 +449,27 @@ describe.each([{ width: 390 }, { width: 1280 }])('the reader at $width px', (loo
     });
   });
 
+  test('stands where it stood after a reload, before its drawings have come', async () => {
+    await visit(look, PAGES.lesson, async (page) => {
+      await page.getByRole('button', { name: 'Show the answer' }).last().click();
+      const left = await viewOf(page);
+      const held = Promise.withResolvers<true>();
+      let drawings = 0;
+      await page.route(/\/course\/read-.+\.svg$/, async (route) => {
+        drawings += 1;
+        await held.promise;
+        await route.continue();
+      });
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('.opened').waitFor();
+      expect(await viewOf(page)).toEqual(left);
+      held.resolve(true);
+      await page.waitForLoadState('networkidle');
+      expect(await viewOf(page)).toEqual(left);
+      expect(drawings).toBeGreaterThan(0);
+    });
+  });
+
   test('opens a verse and a note beside the line, and goes back to the link on Escape', async () => {
     await visit(look, PAGES.lesson, async (page) => {
       const verse = page.locator('.text button.ref').first();

@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction -- a browser harness, a host boundary: it starts the process that holds Chromium and connects to it through Playwright's promises. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noNewPromise -- a browser harness, a host boundary: it starts the process that holds Chromium and connects to it through Playwright's promises. */
 
 import { chromium, type Browser } from '@playwright/test';
 
@@ -20,4 +20,20 @@ export const launch = async (args: ReadonlyArray<string>): Promise<Browser> => {
     void host.stdin.end();
   });
   return browser;
+};
+
+/**
+ * Opens `href` once in `browser` and closes it: the first page a browser draws starts its graphics
+ * and compiles the page's scripts, which no case should pay for. It waits 4 s at most, under the 5 s
+ * Bun gives a hook, and checks nothing: a page slow to come leaves the browser to every case.
+ */
+export const warm = async (browser: Browser, href: string) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const drawn = async () => {
+    const page = await context.newPage();
+    await page.goto(href, { waitUntil: 'commit', timeout: 1_000 });
+    await page.waitForSelector('.chart', { timeout: 3_000 });
+  };
+  await Promise.allSettled([drawn()]);
+  await context.close();
 };

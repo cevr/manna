@@ -1,0 +1,8 @@
+/* The face the look names that the site does not already serve, which comes with the first page set in it and never with the opening. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('./fonts/archivo.woff2') format('woff2');
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}

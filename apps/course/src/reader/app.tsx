@@ -14,12 +14,15 @@ import {
   useContext,
 } from 'solid-js';
 
+import type { StopId } from '@manna/reckonings/stop-ids';
 import { ChartPage } from '../chart/chart.tsx';
-import { Fetched, fetched } from '../chart/fetched.tsx';
+import { Fetched, fetched } from '../parts/fetched.tsx';
 import { fileName } from '../content/names.ts';
-import type { Front } from '../content/schema.ts';
+import type { Front, SiteFile, TourFile } from '../content/schema.ts';
 import { File } from '../parts/file.tsx';
+import { fileAtom } from '../parts/files.ts';
 import { isPlain } from '../parts/link.tsx';
+import { hasStop, StopOpening } from '../stops/stop-opening.tsx';
 import { seatAgain, seatsOf } from './beside.ts';
 import { FaceChoice } from './face.tsx';
 import { go, Link } from './go.ts';
@@ -49,8 +52,8 @@ import {
 /** The front page's view. Each view comes in a file of the build apart (`VIEWS` in `vite.config.ts`), so a page downloads none that it does not draw. */
 const front = fetched(Effect.tryPromise(() => import('./front.tsx')));
 
-/** The views of every page that is read: a lesson, a book, its chapters and their study, a note. */
-const reading = fetched(
+/** The views of every page that is read: a lesson, a book, its chapters and their study, a note, the list of the tour. */
+const loadReading = () =>
   Effect.all(
     [
       Effect.tryPromise(() => import('./lesson.tsx')),
@@ -58,26 +61,66 @@ const reading = fetched(
       Effect.tryPromise(() => import('./chapter.tsx')),
       Effect.tryPromise(() => import('./study.tsx')),
       Effect.tryPromise(() => import('./note.tsx')),
+      Effect.tryPromise(() => import('./tour.tsx')),
     ],
     { concurrency: 'unbounded' },
   ).pipe(
-    Effect.map(([{ LessonPage }, { BookPage }, { ChapterPage }, study, { NotePage }]) => ({
+    Effect.map(([{ LessonPage }, { BookPage }, { ChapterPage }, study, { NotePage }, tour]) => ({
       LessonPage,
       BookPage,
       ChapterPage,
       StudyPage: study.StudyPage,
       TURN_PASSAGE: study.TURN_PASSAGE,
       NotePage,
+      TourPage: tour.TourPage,
+      UnwrittenPage: tour.UnwrittenPage,
     })),
-  ),
-);
+  );
+const reading = fetched(loadReading());
+
+type Views = Effect.Success<ReturnType<typeof loadReading>>;
+
+/** A page that is read: its view and its file asked for side by side, and drawn once both are here. */
+const Read = <K extends SiteFile['_tag']>(props: {
+  readonly name: string;
+  readonly kind: K;
+  readonly children: (views: Views, file: Extract<SiteFile, { readonly _tag: K }>) => JSX.Element;
+}) => {
+  useAtomValue(() => fileAtom(props.name));
+  return (
+    <Fetched code={reading}>
+      {(views) => (
+        <File name={props.name} kind={props.kind}>
+          {(file) => props.children(views, file)}
+        </File>
+      )}
+    </Fetched>
+  );
+};
+
+/** What says a reader is about to follow a link: his pointer on it or down on it, or the focus. */
+const INTENTS = ['pointerover', 'pointerdown', 'focusin'];
+
+/** The stop a route opens, once it is written: any other has a page that says so. */
+const stopOf = (route: Route): Option.Option<StopId> => {
+  if (route._tag !== 'Stop' || !hasStop(route.stop)) return Option.none();
+  return Option.some(route.stop);
+};
+
+/** Whether the page at a route is drawn by the views of the pages that are read. */
+const isRead = (route: Route) =>
+  !['Front', 'Chart', 'Nowhere'].includes(route._tag) && Option.isNone(stopOf(route));
+
+const titleIn = (tour: TourFile, stop: StopId) =>
+  tour.stops.find(({ id }) => id === stop)?.title ?? '';
 
 const NAME = 'Prophecy and History';
 
-/** The head's own entries: a section of the front page each, and the chart, which is a page. */
-const NAV: ReadonlyArray<{ readonly text: string; readonly at: Section | 'chart' }> = [
+/** The head's own entries: a section of the front page each, and the tour and the chart, which are pages. */
+const NAV: ReadonlyArray<{ readonly text: string; readonly at: Section | 'Tour' | 'Chart' }> = [
   { text: 'The path', at: 'path' },
-  { text: 'The chart', at: 'chart' },
+  { text: 'The tour', at: 'Tour' },
+  { text: 'The chart', at: 'Chart' },
   { text: 'Books', at: 'books' },
   { text: 'Index', at: 'index' },
 ];
@@ -284,10 +327,17 @@ export const App = (props: { readonly front: Front }) => {
       if (onScreen === own) onScreen = Option.none();
     };
   };
+  /** Asks for the views of a page that is read as the reader is about to follow a link to it. */
+  const intend = (event: Event) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link === null || link.origin !== window.location.origin) return;
+    if (isRead(routeOf(props.front, link.href))) registry.get(reading);
+  };
   const letGo = (event: Event) => {
     if (event.isTrusted) landing = { page: landing.page, goal: Goal.Stay() };
   };
   onCleanup(heard(LEAVINGS, leave));
+  onCleanup(heard(INTENTS, intend));
   onCleanup(heard(MOVES, letGo));
   /** The letters of a page may come after it is drawn, and move its lines: a return lands again. */
   const landLettered = () => {
@@ -302,6 +352,7 @@ export const App = (props: { readonly front: Front }) => {
     const now = route();
     return isAt(now, tag) ? now : undefined;
   };
+  const writtenStop = createMemo(() => Option.getOrUndefined(stopOf(route())));
   createEffect(
     () => entry(),
     ({ href: here, key, navigation }, before) => {
@@ -337,8 +388,11 @@ export const App = (props: { readonly front: Front }) => {
         <nav aria-label="Site">
           <For each={NAV}>
             {({ text, at: part }) =>
-              part === 'chart' ? (
-                <Link href={to.chart()} current={route()._tag === 'Chart'}>
+              part === 'Tour' || part === 'Chart' ? (
+                <Link
+                  href={part === 'Tour' ? to.tour() : to.chart()}
+                  current={route()._tag === part}
+                >
                   {text}
                 </Link>
               ) : (
@@ -397,82 +451,92 @@ export const App = (props: { readonly front: Front }) => {
                 )}
               </ChartPage>
             </Match>
+            <Match when={at('Tour')}>
+              <Read name={fileName.tour} kind="Tour">
+                {({ TourPage }, tour) => (
+                  <Titled page={to.tour()} title="The tour">
+                    <TourPage tour={tour} />
+                  </Titled>
+                )}
+              </Read>
+            </Match>
+            <Match when={writtenStop()} keyed>
+              {(stop) => (
+                <div class="chart1844">
+                  <StopOpening stop={stop} />
+                </div>
+              )}
+            </Match>
+            <Match when={at('Stop')}>
+              {(now) => (
+                <Read name={fileName.tour} kind="Tour">
+                  {({ UnwrittenPage }, tour) => (
+                    <Titled
+                      page={to.stop({ stop: now().stop, to: '' })}
+                      title={titleIn(tour, now().stop)}
+                    >
+                      <UnwrittenPage tour={tour} stop={now().stop} />
+                    </Titled>
+                  )}
+                </Read>
+              )}
+            </Match>
             <Match when={at('Lesson')}>
               {(now) => (
-                <Fetched code={reading}>
-                  {({ LessonPage }) => (
-                    <File name={fileName.readLesson(now().lesson)} kind="ReadLesson">
-                      {(lesson) => (
-                        <Titled page={to.lesson(lesson.n)} title={lesson.title}>
-                          <LessonPage lesson={lesson} />
-                        </Titled>
-                      )}
-                    </File>
+                <Read name={fileName.readLesson(now().lesson)} kind="ReadLesson">
+                  {({ LessonPage }, lesson) => (
+                    <Titled page={to.lesson(lesson.n)} title={lesson.title}>
+                      <LessonPage lesson={lesson} />
+                    </Titled>
                   )}
-                </Fetched>
+                </Read>
               )}
             </Match>
             <Match when={at('Book')}>
               {(now) => (
-                <Fetched code={reading}>
-                  {({ BookPage }) => (
-                    <File name={fileName.book(now().book)} kind="Book">
-                      {(book) => (
-                        <Titled page={to.book(book.id)} title={book.title}>
-                          <BookPage book={book} />
-                        </Titled>
-                      )}
-                    </File>
+                <Read name={fileName.book(now().book)} kind="Book">
+                  {({ BookPage }, book) => (
+                    <Titled page={to.book(book.id)} title={book.title}>
+                      <BookPage book={book} />
+                    </Titled>
                   )}
-                </Fetched>
+                </Read>
               )}
             </Match>
             <Match when={at('Chapter')}>
               {(now) => (
-                <Fetched code={reading}>
-                  {({ ChapterPage }) => (
-                    <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
-                      {(chapter) => (
-                        <Titled page={to.chapter(chapter.book.id, chapter.n)} title={chapter.title}>
-                          <ChapterPage chapter={chapter} />
-                        </Titled>
-                      )}
-                    </File>
+                <Read name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
+                  {({ ChapterPage }, chapter) => (
+                    <Titled page={to.chapter(chapter.book.id, chapter.n)} title={chapter.title}>
+                      <ChapterPage chapter={chapter} />
+                    </Titled>
                   )}
-                </Fetched>
+                </Read>
               )}
             </Match>
             <Match when={at('Study')}>
               {(now) => (
-                <Fetched code={reading}>
-                  {({ StudyPage }) => (
-                    <File name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
-                      {(chapter) => (
-                        <Titled
-                          page={to.study(chapter.book.id, chapter.n)}
-                          title={`Study: ${chapter.title}`}
-                        >
-                          <StudyPage chapter={chapter} />
-                        </Titled>
-                      )}
-                    </File>
+                <Read name={fileName.readChapter(now().book, now().chapter)} kind="ReadChapter">
+                  {({ StudyPage }, chapter) => (
+                    <Titled
+                      page={to.study(chapter.book.id, chapter.n)}
+                      title={`Study: ${chapter.title}`}
+                    >
+                      <StudyPage chapter={chapter} />
+                    </Titled>
                   )}
-                </Fetched>
+                </Read>
               )}
             </Match>
             <Match when={at('Note')}>
               {(now) => (
-                <Fetched code={reading}>
-                  {({ NotePage }) => (
-                    <File name={fileName.note(now().note)} kind="Note">
-                      {(note) => (
-                        <Titled page={to.note(note.id)} title={note.title}>
-                          <NotePage note={note} />
-                        </Titled>
-                      )}
-                    </File>
+                <Read name={fileName.note(now().note)} kind="Note">
+                  {({ NotePage }, note) => (
+                    <Titled page={to.note(note.id)} title={note.title}>
+                      <NotePage note={note} />
+                    </Titled>
                   )}
-                </Fetched>
+                </Read>
               )}
             </Match>
           </Switch>

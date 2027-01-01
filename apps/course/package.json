@@ -2,7 +2,7 @@
   "name": "@manna/course",
   "version": "0.1.0",
   "private": true,
-  "description": "The prophecy and history site: its lessons, notes and old books to read, and the workshop that follows the work, compiled from the course's own files",
+  "description": "The prophecy and history site: its lessons, notes and old books to read, the 1843 and 1844 charts and the stops of the tour drawn from @manna/reckonings, and the workshop that follows the work, compiled from the course's own files",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,7 +23,12 @@
     "test:copy": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/copy.test.ts",
     "test:books": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/library.test.ts",
     "test:reader": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/reader",
-    "test:slow": "bun run typecheck && bun run test:law && bun run test:scripts && bun run test:guides && bun run test:study && bun run test:site && bun run test:written && bun run test:page && bun run test:garden && bun run test:change && bun run test:plan && bun run test:notes && bun run test:copy && bun run test:books && bun run test:reader && bun run build && bun test .slow.test.",
+    "test:chart": "bun test --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/chart/sheet.test.ts --path-ignore-patterns=src/chart/url.test.ts ./src/chart",
+    "test:sheet": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/chart/sheet.test.ts",
+    "test:chart-url": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/chart/url.test.ts",
+    "test:stops": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/stops",
+    "test:tour": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/compile/tour.test.ts",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:scripts && bun run test:guides && bun run test:study && bun run test:site && bun run test:written && bun run test:page && bun run test:garden && bun run test:change && bun run test:plan && bun run test:notes && bun run test:copy && bun run test:books && bun run test:reader && bun run test:chart && bun run test:sheet && bun run test:chart-url && bun run test:stops && bun run test:tour && bun run build && bun test .slow.test.",
     "questions": "bun scripts/check-questions.ts",
     "ssp-questions": "bun scripts/ssp-questions.ts",
     "export-books": "bun scripts/export-books.ts"
@@ -31,7 +36,6 @@
   "dependencies": {
     "@effect/platform-bun": "catalog:",
     "@manna/atom-solid": "workspace:*",
-    "@manna/chart1844": "workspace:*",
     "@manna/reckonings": "workspace:*",
     "@manna/ui": "workspace:*",
     "@manna/url-state": "workspace:*",
@@ -43,6 +47,7 @@
   "devDependencies": {
     "@manna/core": "workspace:*",
     "@playwright/test": "1.65.1",
+    "@webgpu/types": "0.1.74",
     "effect-bun-test": "catalog:",
     "marked": "18.2.1",
     "vite": "^8.3.8",

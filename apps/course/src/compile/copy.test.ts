@@ -47,9 +47,18 @@ describe('the copy', () => {
     ]);
     expect([
       ...new Set(
-        [...site.keys()].map((file) => file.replace(/^(\.\.\/src\/(?:reader|parts))\/.+$/, '$1/')),
+        [...site.keys()].map((file) =>
+          file.replace(/^(\.\.\/src\/(?:reader|parts|chart|stops))\/.+$/, '$1/'),
+        ),
       ),
-    ]).toEqual(['../index.html', '../src/reader/', '../src/parts/', '../src/compile/garden.ts']);
+    ]).toEqual([
+      '../index.html',
+      '../src/reader/',
+      '../src/parts/',
+      '../src/chart/',
+      '../src/stops/',
+      '../src/compile/garden.ts',
+    ]);
   });
 
   test('of every page a learner or his teacher reads has none of the marks of machine-written prose', () => {
@@ -99,6 +108,18 @@ describe('the copy', () => {
       '`The printed note, ',
       '`This note explains the word, ',
       'src/reader/row.tsx:150',
+    ],
+    [
+      '../src/chart/app.tsx',
+      'Close the index',
+      'This index paves the way',
+      'src/chart/app.tsx:1357',
+    ],
+    [
+      '../src/stops/stop-view.tsx',
+      'Back to the text',
+      'A deep dive into the text',
+      'src/stops/stop-view.tsx:358',
     ],
     [
       '../src/compile/garden.ts',

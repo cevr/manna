@@ -13,7 +13,11 @@ import { CONTENT, readContent, readPages } from './src/compile/read-content.ts';
 import { compileGarden } from './src/compile/garden.ts';
 import { heldQuestions } from './src/compile/questions-law.ts';
 import { compileSite } from './src/compile/site.ts';
-import { Front } from './src/content/schema.ts';
+import { tour } from './src/compile/tour.ts';
+import { fileName } from './src/content/names.ts';
+import { Front, SiteFile } from './src/content/schema.ts';
+
+const encodeFile = Schema.encodeSync(Schema.fromJsonString(SiteFile));
 
 /** The compiled modules: each app's opening data, and the mark every served file's address carries. */
 const MODULES = {
@@ -29,7 +33,7 @@ const compile = () => {
   Effect.runSync(heldQuestions(content));
   const { home, files: worked, pictures: shown } = Effect.runSync(compileSite(content));
   const garden = Effect.runSync(compileGarden(content));
-  const files = new Map([...worked, ...garden.texts()]);
+  const files = new Map([...worked, ...garden.texts(), [fileName.tour, encodeFile(tour)]]);
   const pictures = new Map([...shown, ...garden.pictures]);
   const mark = createHash('sha256')
     .update(JSON.stringify([...files]))
@@ -136,7 +140,7 @@ const VIEWS = [
   { name: 'front', test: /\/course\/src\/reader\/(?:front|years)\.tsx$/ },
   {
     name: 'reading',
-    test: /\/course\/src\/reader\/(?:lesson|book|chapter|study|note|text|great-image)\.tsx$|\/course\/src\/reader\/(?:study-machine|marks)\.ts$/,
+    test: /\/course\/src\/reader\/(?:lesson|book|chapter|study|note|tour|text|great-image)\.tsx$|\/course\/src\/reader\/(?:study-machine|marks)\.ts$/,
   },
 ];
 
@@ -147,9 +151,9 @@ const SHARED = {
   test: /\/node_modules\/|\/packages\/(?:atom-solid|url-state)\/|\/course\/src\/(?:content|parts)\//,
 };
 
-/** Asks for the view a page opens with beside its opening script, not after it: the front page's at `/`, none on the chart or at an old address of it. */
+/** Asks for the view a page opens with beside its opening script, not after it: the front page's at `/`, none on the chart or an old address of it, nor on a stop, which has its own. */
 const ahead = (files: Readonly<Record<string, ReadonlyArray<string>>>) =>
-  `{const{pathname:p,search:s}=location;for(const f of(${JSON.stringify(files)})[p==='/'?s?'':'front':/^\\/chart\\/?$/.test(p)?'':'reading']??[])document.head.append(Object.assign(document.createElement('link'),{rel:'modulepreload',href:'/'+f}))}`;
+  `{const{pathname:p,search:s}=location;for(const f of(${JSON.stringify(files)})[p==='/'?s?'':'front':/^\\/(chart\\/?$|stops\\/.)/.test(p)?'':'reading']??[])document.head.append(Object.assign(document.createElement('link'),{rel:'modulepreload',href:'/'+f}))}`;
 
 const viewsAhead: Plugin = {
   name: 'course-views-ahead',

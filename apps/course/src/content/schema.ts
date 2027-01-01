@@ -2,6 +2,7 @@
  * What the page reads: the shape of each file the build compiles from `content/` and serves by
  * its name. The compiler writes these and the page decodes them, so the two cannot drift.
  */
+import { STOP_IDS } from '@manna/reckonings/stop-ids';
 import { Schema } from 'effect';
 
 /** Text already rendered to HTML by the build, from the course's own Markdown. */
@@ -575,6 +576,19 @@ export const Front = Schema.Struct({
 });
 export type Front = typeof Front.Type;
 
+/** The stops of the tour in order. One not written yet is told by a `chapter` of the story on the chart. */
+const TourFile = Schema.TaggedStruct('Tour', {
+  stops: Schema.Array(
+    Schema.Struct({
+      id: Schema.Literals(STOP_IDS),
+      title: Schema.String,
+      isWritten: Schema.Boolean,
+      chapter: Schema.String,
+    }),
+  ),
+});
+export type TourFile = typeof TourFile.Type;
+
 /** Any file the page fetches. */
 export const SiteFile = Schema.Union([
   LessonsFile,
@@ -591,5 +605,6 @@ export const SiteFile = Schema.Union([
   ReadChapterFile,
   BookFile,
   NoteFile,
+  TourFile,
 ]);
 export type SiteFile = typeof SiteFile.Type;

@@ -194,14 +194,14 @@ describe.each([390, 1280])('the built workshop at %d px', (width) => {
         expect(await lesson.getByText(answer).count()).toBe(0);
         expect(await drawn()).toEqual(pictures(guide.html));
         await page.getByRole('button', { name: "Teacher's key" }).click();
-        await lesson.getByText(answer).waitFor();
+        await lesson.getByText(answer).first().waitFor();
         expect(new URL(page.url()).search).toBe('?form=guide&teacher=1');
         await page.getByRole('link', { name: 'Outline study' }).click();
-        await page.getByRole('heading', { name: outline.title }).waitFor();
+        await page.getByRole('heading', { name: outline.title, exact: true }).waitFor();
         const extra = lesson.locator('.extra');
         expect(await extra.textContent()).toContain('You can teach the lesson without them.');
         await extra.getByRole('link', { name: 'Slides' }).click();
-        await page.getByRole('heading', { name: slides.title }).waitFor();
+        await page.getByRole('heading', { name: slides.title, exact: true }).waitFor();
         expect(await drawn()).toEqual(pictures(slides.html));
       });
     },

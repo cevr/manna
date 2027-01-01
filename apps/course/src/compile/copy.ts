@@ -81,7 +81,14 @@ export const REACH = {
     plan: /^course\.md$/,
     questions: /^\w+-questions\/(?:\w+-key|\d{3})\.jsonl$/,
   },
-  site: ['index.html', 'src/reader', 'src/parts', 'src/compile/garden.ts'],
+  site: [
+    'index.html',
+    'src/reader',
+    'src/parts',
+    'src/chart',
+    'src/stops',
+    'src/compile/garden.ts',
+  ],
 } as const;
 
 /** Whether the law reads a file of the content. */

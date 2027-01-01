@@ -8,8 +8,17 @@ import type { Content } from './site.ts';
 /** Where the course's own files are kept. */
 export const CONTENT = join(import.meta.dirname, '../../content');
 
-/** What a picture's address carries, so that a changed picture has a new one. */
-const markOf = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex').slice(0, 8);
+/**
+ * What a picture's address carries: a mark of its bytes, so that a changed picture has a new one, and
+ * a drawing's own size, `1a2b3c4d-640x480`, so that its page keeps its room before it has loaded.
+ */
+const markOf = (bytes: Buffer) => {
+  const mark = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
+  const sides = [
+    ...bytes.toString('utf8', 0, 1024).matchAll(/^<svg [^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"/g),
+  ].map(([, ...box]) => box.map((side) => Math.round(Number(side))).join('x'));
+  return [mark, ...sides].join('-');
+};
 
 /** A chapter of an old book, or the questions written on one. */
 const IS_CHAPTER = /^(?:books\/\w+|\w+-questions)\/\d{3}\.jsonl$/;
