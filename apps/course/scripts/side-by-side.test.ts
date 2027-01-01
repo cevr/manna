@@ -40,6 +40,23 @@ test('at lesson 45 the fourth row alone has changed: it is Rome, with ten toes a
     ).toEqual([[], [], [], ['Rome', 'Iron legs, ten toes', 'Beast with ten horns']]);
   }).pipe(Effect.provide(BunServices.layer), Effect.runPromise));
 
+test('at lesson 58 Daniel 8 is filled with the ram, the goat and the little horn, and the lesson shows it', () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    yield* Effect.forEach(
+      sideBySideFiles(58).filter(({ copy }) => copy === 'full'),
+      ({ copy, size, file }) =>
+        Effect.map(fs.readFileString(`${import.meta.dirname}/../content/${file}`), (drawn) =>
+          expect(drawn).toBe(drawSideBySide(SIDE_BY_SIDE, 58, size, copy)),
+        ),
+    );
+    expect(
+      SIDE_BY_SIDE.rows.map(({ cells }) =>
+        cells.filter(({ chapter }) => chapter === 8).map(({ said, verse }) => [said, verse]),
+      ),
+    ).toEqual([[], [['Ram', '8:20']], [['Goat', '8:21']], [['Little horn', '8:9']]]);
+  }).pipe(Effect.provide(BunServices.layer), Effect.runPromise));
+
 test('what a later lesson teaches changes no earlier picture, and takes the place of the earlier word after', () => {
   const later = { lesson: 45, said: 'Rome' };
   const grown = {

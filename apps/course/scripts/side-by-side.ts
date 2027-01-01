@@ -67,6 +67,19 @@ export const FIGURES = {
     }),
     '<path d="M-38 6 Q-40 -14 -22 -17 Q0 -23 22 -17 Q40 -14 38 6 Q36 32 22 46 H-22 Q-36 32 -38 6 Z" fill="#4a4640"/><path d="M-22 -2 l13 5 M22 -2 l-13 5" stroke="#d8743a" stroke-width="5"/><path d="M-26 16 H26 L19 40 H-19 Z" fill="#1d1a17"/><path d="M-26 16 l6.5 11 l6.5 -11 l6.5 11 l6.5 -11 l6.5 11 l6.5 -11 l6.5 11 l6.5 -11 Z M-19 40 l6.3 -9 l6.3 9 l6.4 -9 l6.4 9 l6.3 -9 l6.3 9 Z" fill="#9fb0b8" stroke-width="1.5"/>',
   ].join(''),
+  ram: [
+    ...Arr.map(
+      [
+        'M-10 -18 Q-26 -40 -42 -22 Q-50 4 -32 10 Q-20 8 -25 -4',
+        'M10 -18 Q26 -52 46 -28 Q56 8 33 16 Q18 12 25 -3',
+      ],
+      (horn) =>
+        `<path d="${horn}" fill="none" stroke="#2b2a26" stroke-width="15"/><path d="${horn}" fill="none" stroke="#cdb98c" stroke-width="10"/>`,
+    ),
+    '<path d="M-17 -18 Q0 -30 17 -18 L13 22 Q0 44 -13 22 Z" fill="#efe3c6"/><path d="M-6 27 L0 31 L6 27 M0 31 V36"/><path d="M-8 -3 h.1 M8 -3 h.1" stroke-width="7"/>',
+  ].join(''),
+  goat: '<path d="M-7 -16 Q-8 -40 6 -54 Q12 -34 7 -16 Z" fill="#cdb98c"/><path d="M-14 -12 Q-34 -16 -42 2 Q-26 8 -14 0 Z M14 -12 Q34 -16 42 2 Q26 8 14 0 Z" fill="#8a7458"/><path d="M-8 30 L0 50 L8 30 Z" fill="#e6d8b4"/><path d="M-16 -16 Q0 -26 16 -16 L12 24 Q0 42 -12 24 Z" fill="#a78d68"/><path d="M-6 26 L0 30 L6 26"/><path d="M-8 -2 h.1 M8 -2 h.1" stroke-width="7"/>',
+  horn: '<path d="M-26 46 Q-36 4 4 -18 Q28 -32 30 -54 Q54 -12 28 14 Q12 30 18 46 Z" fill="#cdb98c"/><path d="M-27 26 Q-6 18 14 30 M-20 8 Q2 4 20 20 M-5 -12 Q14 -8 32 8 M14 -25 Q28 -20 40 -8" fill="none"/><path d="M-44 46 H40"/>',
 } as const;
 const Figure = Schema.Literals([
   'head',
@@ -79,6 +92,9 @@ const Figure = Schema.Literals([
   'fourth',
   'feet',
   'horned',
+  'ram',
+  'goat',
+  'horn',
 ]);
 
 /** What a lesson teaches of a row: a later lesson's entry takes the place of an earlier one. */

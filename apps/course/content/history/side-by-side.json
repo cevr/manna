@@ -48,6 +48,13 @@
           "figure": "bear",
           "said": "Bear",
           "verse": "7:5"
+        },
+        {
+          "chapter": 8,
+          "lesson": 57,
+          "figure": "ram",
+          "said": "Ram",
+          "verse": "8:20"
         }
       ]
     },
@@ -73,6 +80,13 @@
           "figure": "leopard",
           "said": "Leopard",
           "verse": "7:6"
+        },
+        {
+          "chapter": 8,
+          "lesson": 57,
+          "figure": "goat",
+          "said": "Goat",
+          "verse": "8:21"
         }
       ]
     },
@@ -116,6 +130,13 @@
           "figure": "horned",
           "said": "Beast with ten horns",
           "verse": "7:7, 24"
+        },
+        {
+          "chapter": 8,
+          "lesson": 58,
+          "figure": "horn",
+          "said": "Little horn",
+          "verse": "8:9"
         }
       ]
     }
