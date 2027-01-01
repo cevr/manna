@@ -59,7 +59,7 @@ const judge = Effect.fn('judge')(function* (input: {
       ),
       { includeStderr: true },
     );
-    return Match.value(printed).pipe(
+    const verdict = Match.value(printed).pipe(
       Match.when(
         (text: string) => text.includes('PARITY EXIT: 0'),
         () => 'passed' as const,
@@ -70,6 +70,8 @@ const judge = Effect.fn('judge')(function* (input: {
       ),
       Match.orElse(() => 'broke' as const),
     );
+    if (verdict === 'broke') yield* Console.error(printed.trimEnd().slice(-2000));
+    return verdict;
   });
   const judged = yield* Effect.forEach(
     [

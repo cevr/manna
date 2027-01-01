@@ -39,6 +39,18 @@ const groupOf = Effect.fn('groupOf')(function* (group: number) {
   });
 });
 
+/** What still runs of a step's group at its end. What a kill reached is gone a
+ *  moment after the first of them is, so a killed group is given five seconds. */
+const leftIn = (group: number, killed: boolean) => {
+  const now = groupOf(group);
+  if (!killed) return now;
+  return Effect.repeat(now, {
+    until: (processes) => processes.length === 0,
+    schedule: Schedule.spaced('100 millis'),
+    times: 50,
+  }).pipe(Effect.andThen(now));
+};
+
 /** Runs one step in a process group of its own, which ends with the call. The
  *  world's folder reads as `$WORLD` in the output, since each run has its own,
  *  and `$WORLD` in a variable of the step is that folder. */
@@ -88,7 +100,7 @@ export const execute = Effect.fn('execute')(function* (
     ],
     { concurrency: 3 },
   ).pipe(Effect.timeout('2 minutes'));
-  const processes = yield* groupOf(Number(child.pid));
+  const processes = yield* leftIn(Number(child.pid), Predicate.isNotUndefined(step.killed));
   if (processes.length > 0) return yield* LeftRunning.make({ args: step.args, processes });
   return Result.make({
     out: out.replaceAll(dir, '$WORLD'),
