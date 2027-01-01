@@ -1,0 +1,20 @@
+import strings
+
+let scoped = Form{Name: "search", About: "", Arguments: []Argument{}, Flags: []Flag{Flag{Name: "scope", Kind: Choice{Words: "egw pioneer all"}, About: "Whose"}}, Commands: []Form{}}
+
+// AChoiceIsOneOfItsWords, and its words are in the help and in each refusal.
+test AChoiceIsOneOfItsWords {
+	assert Read(scoped, false, []string{"--scope", "all"}) == Use{Path: []string{"search"}, Values: Values{given: []given{given{Name: "scope", Text: "all"}}}}
+	assert strings.Contains(HelpText(scoped, []string{"search"}), "  --scope choice    Whose (choices: egw, pioneer, all)\n")
+	assert strings.Contains(refusedWith([]string{"--scope=al"}), "Invalid value for flag --scope: \"al\". Expected: \"egw\" | \"pioneer\" | \"all\"")
+	assert strings.Contains(refusedWith([]string{"--scope"}), "Missing value for flag --scope. Expected: egw | pioneer | all")
+}
+
+func refusedWith(args []string) string {
+	match Read(scoped, false, args) {
+	case Refused as r:
+		r.Message
+	case _:
+		""
+	}
+}

@@ -121,7 +121,7 @@ func take(got mut level, f flag, tokens []token, next int) int {
 			return if literal { 1 } else { 0 }
 		}
 		if !isWord(tokens, next) {
-			got.faults = got.faults.Append(badFlag(name, "", "Expected: "+kindName(found.Value.Flag.Kind)))
+			got.faults = got.faults.Append(badFlag(name, "", "Expected: "+expected(found.Value.Flag.Kind)))
 			return 0
 		}
 		got.given = got.given.Append(given{Name: name, Text: following})
@@ -222,6 +222,8 @@ func wrong(k Kind, text string) Option[string] {
 		if isLiteral(text) { None } else { Some[string]{Value: "Expected " + quotedLiterals()} }
 	case Positive:
 		positive(text)
+	case Choice as choice:
+		amongst(choice.Words, text)
 	case Within as bounds:
 		within(bounds.Least, bounds.Most, text)
 	case Whole:
