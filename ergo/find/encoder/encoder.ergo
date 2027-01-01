@@ -6,6 +6,7 @@ import fs
 import manna/embed
 import manna/embed/gemma
 import os
+import tasks
 
 // Files is where the model and the library may be: Models is the cache of
 // models; Libraries is the folders that may hold the library, the first that
@@ -44,30 +45,18 @@ func Folders() []string needs os.Ambient {
 	[]string{filepath.Join([]string{folder, "data", "onnxruntime"}), filepath.Join([]string{filepath.Dir(folder), "data", "onnxruntime"}), scratch}
 }
 
+// Encoder is the loaded model with its tokenizer.
+type Encoder { Tokenizer embed.Tokenizer, Model gemma.Model }
+
+// Shutdown frees the model.
+func Shutdown(e Encoder) needs go.Foreign { e.Model.Shutdown() }
+
 // QueryVector is a query as a row of the verse index. The model is loaded for
 // it and freed after.
 func QueryVector(files Files, query string) []int8 fails Unavailable needs os.Ambient | go.Foreign {
-	let folder = files.Models + "/" + model
-	for part in parts { if !there(folder + "/" + part) { return unavailable(missing(part)) } }
-	let mut found = ""
-	for each in files.Libraries {
-		if found == "" && there(each+"/"+library) { found = each + "/" + library }
-	}
-	if found == "" { return unavailable("no " + library + " beside manna, in data/onnxruntime") }
-	let text = fs.NewHost().ReadFile(folder + "/tokenizer.json") catch {
-	case fs.NotFound, fs.Denied, fs.Failed:
-		return unavailable("tokenizer.json does not read")
-	}
-	let tokenizer = embed.ParseTokenizer(text) catch {
-	case embed.Malformed as e:
-		return unavailable("tokenizer.json: " + e.Reason)
-	}
-	let loaded = gemma.Load(found, folder, threads) catch {
-	case embed.Unavailable as e:
-		return unavailable(e.Reason)
-	}
-	let row = with context { embed.Model: loaded } {
-		embed.Embed(tokenizer, embed.Find, embed.Query, query) catch {
+	let loaded = try Load(files, threads)
+	let row = with context { embed.Model: loaded.Model } {
+		embed.Embed(loaded.Tokenizer, embed.Find, embed.Query, query) catch {
 		case embed.Unavailable as e:
 			return unavailable(e.Reason)
 		case embed.Unusable as e:
@@ -76,6 +65,57 @@ func QueryVector(files Files, query string) []int8 fails Unavailable needs os.Am
 	}
 	loaded.Shutdown()
 	row
+}
+
+// Load loads the model and its tokenizer. Each run of the model takes so many
+// threads.
+func Load(files Files, threads int) Encoder fails Unavailable needs os.Ambient | go.Foreign {
+	let folder = files.Models + "/" + model
+	for part in parts { if !there(folder + "/" + part) { return unavailable(missing(part)) } }
+	let mut found = ""
+	for each in files.Libraries {
+		if found == "" && there(each+"/"+library) { found = each + "/" + library }
+	}
+	if found == "" { return unavailable("no " + library + " beside manna, in data/onnxruntime") }
+	// The two take as long as each other, and the original misses the tokenizer
+	// first.
+	let halves = tasks.Transform([]bool{true, false}, 2, func(words bool) half needs os.Ambient | go.Foreign { if words { tokens(folder) } else { weights(found, folder, threads) } })
+	match (halves[0], halves[1]) {
+	case (read as t, loaded as m):
+		Encoder{Tokenizer: t.Tokenizer, Model: m.Model}
+	case (lacking as none, loaded as m):
+		m.Model.Shutdown()
+		unavailable(none.Reason)
+	case (lacking as none, _):
+		unavailable(none.Reason)
+	case (_, lacking as none):
+		unavailable(none.Reason)
+	case _:
+		unavailable("the model does not load")
+	}
+}
+
+// half is one of the two parts of an Encoder, or why it is not there.
+type half = read{Tokenizer embed.Tokenizer} | loaded{Model gemma.Model} | lacking{Reason string}
+
+func tokens(folder string) half needs os.Ambient {
+	let text = fs.NewHost().ReadFile(folder + "/tokenizer.json") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return lacking{Reason: "tokenizer.json does not read"}
+	}
+	let tokenizer = embed.ParseTokenizer(text) catch {
+	case embed.Malformed as e:
+		return lacking{Reason: "tokenizer.json: " + e.Reason}
+	}
+	read{Tokenizer: tokenizer}
+}
+
+func weights(library string, folder string, threads int) half needs go.Foreign {
+	let model = gemma.Load(library, folder, threads) catch {
+	case embed.Unavailable as e:
+		return lacking{Reason: e.Reason}
+	}
+	loaded{Model: model}
 }
 
 func there(path string) bool needs os.Ambient {

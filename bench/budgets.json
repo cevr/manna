@@ -88,20 +88,20 @@
     },
     "egw-search": {
       "instructions": {
-        "measured": 29704104,
-        "limit": 30037292
+        "measured": 181657907,
+        "limit": 183970327
       },
       "peak": {
-        "measured": 4555352,
-        "limit": 4588216
+        "measured": 10863216,
+        "limit": 10912368
       },
       "allocations": {
-        "measured": 907,
-        "limit": 908
+        "measured": 5124,
+        "limit": 5125
       },
       "allocated": {
-        "measured": 16942888,
-        "limit": 16943144
+        "measured": 17659824,
+        "limit": 17665376
       }
     },
     "vector-scan": {

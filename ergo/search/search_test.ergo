@@ -1,0 +1,110 @@
+import slices
+
+// store is a corpus of these rows, each of a book of its own number, with no
+// back matter.
+type store { Held []Row, Crowd bool } implements Corpus
+
+func Crowded(s store, terms string, limit int) bool fails Unavailable { s.Crowd }
+
+func Scored(s store, terms string, ask Ask, limit int) []Row fails Unavailable { s.Held }
+
+func Named(s store, ids []string, ask Ask) []Row fails Unavailable { slices.Transform(ids, func(id string) Row { rowOf(id, 0.0) }) }
+
+func Cited(s store, ref string) Option[Target] fails Unavailable { None }
+
+func Outline(s store, books []int) []Heading fails Unavailable { []Heading{} }
+
+func Books(s store, ask Ask) []Book fails Unavailable { []Book{} }
+
+func Over(s store, places []Place) []Above fails Unavailable { []Above{} }
+
+// model finds these paragraphs near every query.
+type model { IDs []string, Scanned int } implements Meaning
+
+func Nearest(m model, words string, books Option[[]Book], top int) Near fails Unread { Near{IDs: m.IDs, Scanned: m.Scanned} }
+
+func Model(m model) string { "m" }
+
+func rowOf(id string, score float64) Row {
+	Row{ID: id, Raw: None, Place: Place{Book: 1, Order: 1}, Ref: None, Code: "GC", Title: "", Author: "", Text: "", Heading: id == "heading", Furniture: false, Score: score}
+}
+
+func asked(query string) Ask { Ask{Query: query, Scope: White, Book: None, Apparatus: false, Limit: 20} }
+
+func found(result Result) []string { slices.Transform(result.Hits, func(hit Hit) string { hit.Row.ID }) }
+
+test AQueryGoesByItsForm {
+	assert RouteOf("\"the law\"") == Phrase{Words: "the law"}
+	assert RouteOf("“the law”") == Phrase{Words: "the law"}
+	assert RouteOf("gc 425.2") == Locate{Ref: "GC 425.2"}
+	assert RouteOf("1888 2") == Hybrid{Words: "1888 2", Wordy: false}
+	assert RouteOf("GC 2.") == Hybrid{Words: "GC 2.", Wordy: false}
+	assert RouteOf("the\u00a0law endures") == Hybrid{Words: "the\u00a0law endures", Wordy: true}
+	assert RouteOf("\"\"") == Hybrid{Words: "\"\"", Wordy: false}
+}
+
+test AQuerysSignsAreNoOperators {
+	assert Terms(RouteOf("faith* (OR) well-known")) == "\"faith\" \"OR\" \"well-known\""
+	assert Terms(RouteOf("\"a \"b\" c\"")) == "\"a \"\"b\"\" c\""
+	assert Terms(RouteOf("!!!")) == "\"\""
+}
+
+test ADecisiveMatchNeedsNoMeaning {
+	with context { Corpus: store{Held: []Row{rowOf("a", 9.0), rowOf("b", 1.0)}, Crowd: false}, Meaning: model{IDs: []string{"c"}, Scanned: 3} } {
+		let result = Search(asked("the law endures"))
+		assert result.Vectors == Decisive
+		assert found(result) == []string{"a", "b"}
+	}
+	with context { Corpus: store{Held: []Row{rowOf("a", 9.0), rowOf("b", 8.0)}, Crowd: false}, Meaning: model{IDs: []string{"c"}, Scanned: 3} } {
+		let result = Search(asked("the law endures"))
+		assert result.Vectors == Ran{Model: "m", Scanned: 3}
+		assert found(result) == []string{"a", "c", "b"}
+	}
+}
+
+test HeadingsGoBelowTheProse {
+	with context { Corpus: store{Held: []Row{rowOf("heading", 2.0), rowOf("a", 2.0)}, Crowd: false}, Meaning: model{IDs: []string{"c"}, Scanned: 3} } {
+		assert found(Search(asked("the law endures"))) == []string{"c", "a", "heading"}
+	}
+}
+
+test CommonWordsAreNotRanked {
+	with context { Corpus: store{Held: []Row{rowOf("a", 2.0)}, Crowd: true}, Meaning: model{IDs: []string{"c"}, Scanned: 3} } {
+		let result = Search(asked("and the of"))
+		assert result.Common
+		assert found(result) == []string{"c"}
+	}
+}
+
+test AScopeWithoutVectorsHasNoIndex {
+	with context { Corpus: store{Held: []Row{}, Crowd: false}, Meaning: model{IDs: []string{}, Scanned: 0} } {
+		let result = Search(Ask{Query: "the law endures", Scope: Pioneer, Book: None, Apparatus: false, Limit: 20})
+		assert result.Vectors == NoIndex
+	}
+}
+
+test TheBacksOfBooksAreNamed {
+	for title in []string{"Appendix", "Appendix A: Unauthenticated Visions", "Appendix—Solemn Warnings", "Table of Contents", "Contents.", "Index of Scriptures Quoted", "EGW Scripture Index Vol. 1-4", "Bibliography of Works Cited", "List of Illustrations.", "Glossary"} {
+		assert BackMatterTitle(title)
+	}
+	for title in []string{"Words Are an Index, September 27", "Notes of Travel", "Contents of the Ark", "Appendicitis and Its Treatment", "List of Mapsellers"} {
+		assert !BackMatterTitle(title)
+	}
+}
+
+func headed(book int, order int, level int, title string) Heading { Heading{Book: book, Order: order, Level: level, Title: title} }
+
+// TheTailOfABookIsItsBack: a front list covers its own lines and no letter after
+// it, and what follows the last prose belongs to the back whatever divides it.
+test TheTailOfABookIsItsBack {
+	let outline = []Heading{headed(1, 1, 1, "Letters"), headed(1, 10, 3, "List of Illustrations"), headed(1, 50, 3, "Sketches"), headed(1, 70, 3, "Appendix A"), headed(1, 90, 3, "List of Correspondents"), headed(2, 1, 2, "Appendix"), headed(2, 20, 2, "The Loud Cry")}
+	let places = slices.Transform([]int{0, 12, 31, 55, 75, 95}, func(order int) Place { Place{Book: 1, Order: order} })
+	let over = []Above{
+		Above{Place: places[1], Heading: outline[1]},
+		Above{Place: places[2], Heading: headed(1, 30, 4, "Lt 1, 1845")},
+		Above{Place: places[3], Heading: outline[2]},
+		Above{Place: places[4], Heading: headed(1, 72, 4, "Note 3")},
+		Above{Place: places[5], Heading: headed(1, 93, 4, "L")},
+	}
+	assert BackMatter(places, outline, over) == []bool{false, true, false, false, true, true}
+}

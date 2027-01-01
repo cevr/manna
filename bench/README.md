@@ -27,7 +27,7 @@ Megabytes are millions of bytes.
 | `concordance`                              | 52.4            | 1613       | 11.1     | 82.0       | 4229        | 18.3          | 6.0       | 125        |
 | `egw-lookup`                               | 34.1            | 1716       | 4.9      | 83.0       | 1524        | 17.0          | 4.2       | 126        |
 | `egw-commentary`                           | 148.2           | 2116       | 33.7     | 92.9       | 46919       | 38.0          | 13.5      | 145        |
-| `egw-search`                               | 29.7            | 2018       | 4.5      | 90.5       | 907         | 16.9          | 4.0       | 151        |
+| `egw-search`                               | 181.7           | 2039       | 10.9     | 92.7       | 5124        | 17.7          | 16.1      | 135        |
 | `vector-scan`                              | 2118.8          | 5384       | 102.2    | 467.0      | 964184      | 140.4         | 135.1     | 453        |
 
 | Binary, bytes    | Ergo       | TypeScript |
@@ -36,10 +36,9 @@ Megabytes are millions of bytes.
 | manna            | 12,349,554 | 94,542,818 |
 | vector-scan      | 2,316,162  | 89,358,050 |
 
-- `egw-search` is not ported. Its Ergo numbers are the port's part alone: it
-  reads the line and looks for the TypeScript binary to become. The bench puts
-  none there. The search itself is the TypeScript column, by words, with no
-  vectors and no daemon.
+- `egw-search` is by words, with no vectors and no daemon. Its row was measured
+  later than the others, when it was ported, and its limits come from 20 series
+  with no added load. `results.json` holds the numbers from before.
 - No command of the port reaches the scan of `vectors.bvi` yet, so `vector-scan`
   is `ergo/cmd/vector-scan`, on one task: it reads the artifact and answers one
   question. The TypeScript one is `parity/vectors-original.ts`, compiled.

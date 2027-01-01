@@ -1,0 +1,70 @@
+import fs
+import manna/content
+import manna/content/sqlite
+import manna/search
+import manna/store
+import manna/topics
+import catalog manna/topics/sqlite
+import os
+import sql
+
+// Topics is at most five pages of the wiki whose name holds query: those that
+// were written, from the topics' file at written, and then the Bible's own from the
+// file at bible. When either file is broken, or the Bible's is not there, there
+// are none.
+func Topics(written string, bible string, query string) []search.Topic needs os.Ambient | go.Foreign {
+	topicsOf(written, bible, query) catch {
+	case store.Unavailable:
+		[]search.Topic{}
+	}
+}
+
+func topicsOf(written string, bible string, query string) []search.Topic fails store.Unavailable needs os.Ambient | go.Foreign {
+	let text = topics.Plain(query)
+	let mut found = try writtenOf(written, text)
+	let mut taken = Map[string, bool]{}
+	for topic in found { taken[topic.Slug] = true }
+	with context { topics.Catalog: try catalogOf(bible) } {
+		let listed = topics.List(text, "") catch {
+		case topics.Unavailable as e:
+			return store.Unavailable{Reason: e.Reason}
+		}
+		for topic in listed {
+			if topic.ID == "" { return store.Unavailable{Reason: "a topic has no name"} }
+			if taken.Get(topic.ID) == None { found = found.Append(search.Topic{Slug: topic.ID, Title: topic.Name, Status: "catalog"}) }
+		}
+	}
+	if len(found) > 5 { found[0:5] } else { found }
+}
+
+func catalogOf(path string) catalog.Store fails store.Unavailable needs go.Foreign {
+	catalog.Open(path) catch {
+	case topics.Unavailable as e:
+		return store.Unavailable{Reason: e.Reason}
+	}
+}
+
+// writtenOf is the pages in the topics' file at path, none when there is no
+// such file or a later manna made it.
+func writtenOf(path string, text string) []search.Topic fails store.Unavailable needs os.Ambient | go.Foreign {
+	let _ = fs.NewHost().Stat(path) catch {
+	case fs.NotFound:
+		return []search.Topic{}
+	case fs.Denied, fs.Failed:
+		return store.Unavailable{Reason: "it cannot be read: " + path}
+	}
+	let file = try store.Open(path)
+	match try sqlite.Major(file) {
+	case Some as major:
+		if major.Value > content.TopicsFloor.SchemaMajor { return []search.Topic{} }
+	case None:
+		return store.Unavailable{Reason: "it does not say its schema"}
+	}
+	let like = sql.Text{S: "%" + text + "%"}
+	let mut out = []search.Topic{}
+	for row in try file.Query("SELECT slug, title FROM topics WHERE title LIKE ? OR slug LIKE ? ORDER BY position", []sql.Value{like, like}) {
+		if store.Text(row, 0) == "" { return store.Unavailable{Reason: "a page has no name"} }
+		out = out.Append(search.Topic{Slug: store.Text(row, 0), Title: store.Text(row, 1), Status: "flagship"})
+	}
+	out
+}

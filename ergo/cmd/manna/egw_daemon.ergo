@@ -1,4 +1,136 @@
+import exec
+import fs
+import io
+import manna/arguments
 import manna/command
+import manna/search
+import manna/search/daemon
+import manna/search/parts
+import manna/search/sqlite
+import manna/store
+import net
+import os
+import signal
+import tasks
+import time
 
 // `manna egw daemon`.
-let egwDaemonCommand = command.Command{Words: []string{"egw", "daemon"}, Answer: command.Unported}
+let egwDaemonCommand = command.Command{Words: []string{"egw", "daemon"}, Answer: command.Ported{Run: func(call) { try egwAs("daemon", call) }}}
+
+let egwDaemonForm = arguments.Form{
+	Name:      "daemon",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "stop", Kind: arguments.Switch, About: "Ask the running daemon to exit"},
+		arguments.Flag{Name: "idle-minutes", Kind: arguments.Whole, About: "Exit after this long without a request (default: 15)"},
+	},
+	Commands: []arguments.Form{},
+}
+
+func egwDaemon(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let socket = installed("search-daemon.sock")
+	if values.On("stop") {
+		io.NewHost().Print(stopDaemon(socket) + "\n")
+		return
+	}
+	io.NewErrors().Eprint("search daemon listening on " + socket + "\n")
+	let ended = signal.UntilStop(signal.Watch([]signal.Stop{signal.Interrupt, signal.Terminate, signal.Hangup}), func() string fails os.Exit needs os.Ambient | go.Foreign { try serveDaemon(socket, time.Times(1m, values.Number("idle-minutes").GetOr(15))) }) catch {
+	case signal.Stopped as stopped:
+		removed(socket)
+		return os.Exit{Code: signal.StatusOf(stopped.Kind), Message: ""}
+	case os.Exit as e:
+		return e
+	}
+	io.NewErrors().Eprint("search daemon exiting (" + ended + ")\n")
+}
+
+func stopDaemon(socket string) string needs os.Ambient {
+	with context { net.UnixNetwork: net.NewHost(), time.Scheduler: NewLiveScheduler() } {
+		match daemon.Running(socket) {
+		case Some as status:
+			daemon.End(socket)
+			"Search daemon (pid \(status.Value.Pid)) asked to exit."
+		case None:
+			"No search daemon is running."
+		}
+	}
+}
+
+// serveDaemon answers at socket until the daemon ends, and tells why it did.
+func serveDaemon(socket string, idle duration) string fails os.Exit needs os.Ambient | go.Foreign {
+	let shared = parts.NewShared()
+	with context { daemon.Answers: answers{Shared: shared}, net.UnixNetwork: net.NewHost(), time.Scheduler: NewLiveScheduler(), time.Clock: time.NewHost() } {
+		if daemon.Running(socket) != None { return "already-running" }
+		removed(socket)
+		let ended = tasks.Race([]func() daemon.Ended fails daemon.Unserved needs os.Ambient | go.Foreign | daemon.Answers | net.UnixNetwork | time.Scheduler | time.Clock{
+			func() daemon.Ended fails daemon.Unserved needs os.Ambient | go.Foreign | daemon.Answers | net.UnixNetwork | time.Scheduler | time.Clock { try daemon.Serve(socket, idle, os.NewHost().Pid()) },
+			func() daemon.Ended needs os.Ambient | go.Foreign {
+				shared.Keep(vectorParts())
+				daemon.Retired
+			},
+		}) catch {
+		case daemon.Unserved as e:
+			return refusal("egw daemon", e.Reason+": "+socket)
+		}
+		removed(socket)
+		match ended {
+		case daemon.Idle:
+			"idle"
+		case daemon.Retired:
+			"retired"
+		}
+	}
+}
+
+// lockWait is how long, in milliseconds, a read waits for a writer of the store.
+let lockWait = 5000
+
+// answers opens the store for each ask: a file held open would show it as it
+// was, and keep its log from being written back.
+type answers { Shared parts.Shared } implements daemon.Answers
+
+func Answer(a answers, ask search.Ask) Option[search.Result] needs os.Ambient | go.Foreign {
+	Some[search.Result]{Value: store.Shared(installed("egw-paragraphs.db"), lockWait, func(file) {
+		with context { search.Corpus: sqlite.Corpus{File: file}, search.Meaning: a.Shared } { search.Search(ask) }
+	}) catch {
+	case store.Unavailable:
+		return None
+	}}
+}
+
+func removed(path string) needs os.Ambient {
+	fs.NewHost().Remove(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+	}
+}
+
+// daemonAnswer is what this program's daemon answers, None when there is none.
+// A daemon of another program or model is asked to end.
+func daemonAnswer(ask search.Ask) Option[search.Result] needs os.Ambient {
+	let socket = installed("search-daemon.sock")
+	with context { net.UnixNetwork: net.NewHost(), time.Scheduler: NewLiveScheduler() } {
+		let print = daemon.Running(socket).MapOr("", func(status daemon.Status) string { status.Print })
+		if print == "" { return None }
+		if print != daemon.Print {
+			daemon.End(socket)
+			return None
+		}
+		Some[search.Result]{Value: daemon.Ask(socket, ask) catch {
+		case daemon.Lost:
+			return None
+		}}
+	}
+}
+
+// spawnDaemon starts this program's daemon, which outlives this search.
+func spawnDaemon() needs os.Ambient {
+	let program = os.NewHost().Executable() catch {
+	case os.NoDir:
+		return
+	}
+	exec.NewHost().InheritEnv(os.NewHost().Environ()).Spawn(exec.New(program, []string{"egw", "daemon"}), exec.Streams{Stdout: exec.Discard, Stderr: exec.Discard}) catch {
+	case exec.NotFound, exec.Denied, exec.Failed:
+		return
+	}
+}

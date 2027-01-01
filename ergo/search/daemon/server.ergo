@@ -1,0 +1,105 @@
+import manna/javascript
+import manna/search
+import net
+import strings
+import sync
+import tasks
+import time
+
+// Ended is why a daemon ended: it had no request for its idle time, or it was
+// asked to.
+type Ended = Idle{} | Retired{}
+
+// Unserved is a socket that cannot be made.
+type Unserved { Reason string }
+
+// life is what a daemon's tasks share: the moment of the last request, and
+// that it was asked to end.
+type life { last sync.Ref[time.Time], retired sync.Deferred[bool] }
+
+// Answers is who answers a search, with None when the store does not open.
+type Answers { Answer(ask search.Ask) Option[search.Result] }
+
+// Serve answers each search at socket until the daemon ends.
+func Serve(socket string, idle duration, pid int) Ended fails Unserved needs Answers | net.UnixNetwork | time.Scheduler | time.Clock {
+	let shared = life{last: sync.NewRef(time.Clock.Now()), retired: sync.NewDeferred[bool]()}
+	try tasks.Race([]func() Ended fails Unserved needs Answers | net.UnixNetwork | time.Scheduler | time.Clock{
+		func() Ended fails Unserved needs Answers | net.UnixNetwork | time.Scheduler | time.Clock {
+			let listener = net.UnixNetwork.ListenUnix(socket) catch {
+			case net.ListenFailed as e:
+				return Unserved{Reason: e.Reason}
+			case net.Denied, net.Unsupported:
+				return Unserved{Reason: "the system allows no socket there"}
+			}
+			try admit(listener, shared, pid)
+		},
+		func() Ended needs time.Scheduler {
+			shared.retired.Wait()
+			time.Scheduler.Sleep(150ms)
+			Retired
+		},
+		func() Ended needs time.Scheduler | time.Clock {
+			for {
+				time.Scheduler.Sleep(if idle < 50ms { 50ms } else if idle > 1m { 1m } else { idle })
+				if time.Clock.Now().Sub(shared.last.Get()) >= idle { return Idle }
+			}
+		},
+	})
+}
+
+// admit answers each client of listener on a task of its own. Only a stop or a
+// socket that breaks ends it.
+func admit(listener own net.UnixListener, shared life, pid int) Ended fails Unserved needs Answers | time.Clock {
+	let peers = tasks.NewSet[Unserved](tasks.LogFailures)
+	for {
+		let peer = listener.Accept() catch {
+		case net.Failed as e:
+			return Unserved{Reason: e.Reason}
+		case net.Unsupported:
+			return Unserved{Reason: "the system takes no connection there"}
+		}
+		tasks.Go(peers) { heard(peer, shared, pid) } catch {
+		case tasks.Closed:
+		}
+	}
+}
+
+// heard answers what one client sends, line by line, until it hangs up.
+func heard(peer net.UnixConn, shared life, pid int) needs Answers | time.Clock {
+	let mut held = ""
+	for {
+		let more = peer.Read() catch {
+		case net.Failed, net.Unsupported:
+			return
+		}
+		if more == "" { return }
+		held += more
+		for strings.Contains(held, "\n") {
+			let (text, rest) = strings.CutOrAll(held, "\n")
+			held = rest
+			if text == "" { continue }
+			let said = match wantedOf(text) {
+			case status as it:
+				shared.last.Set(time.Clock.Now())
+				done(it.ID, javascript.Compact(Status{Pid: pid, Print: Print}))
+			case query as it:
+				shared.last.Set(time.Clock.Now())
+				match Answers.Answer(it.Ask) {
+				case Some as result:
+					done(it.ID, javascript.Compact(search.Wire(result.Value)))
+				case None:
+					died(it.ID, "the store of the writings does not open")
+				}
+			case end as it:
+				let _ = shared.retired.Complete(true)
+				done(it.ID, "null")
+			case reply as it:
+				it.Text
+			}
+			peer.Write(said) catch {
+			case net.Failed, net.Unsupported:
+				return
+			}
+		}
+	}
+}

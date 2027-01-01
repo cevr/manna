@@ -1,4 +1,88 @@
+import io
+import manna/arguments
 import manna/command
+import manna/find/encoder
+import manna/search
+import manna/search/parts
+import manna/search/sqlite
+import manna/store
+import os
 
 // `manna egw search`.
-let egwSearchCommand = command.Command{Words: []string{"egw", "search"}, Answer: command.Unported}
+let egwSearchCommand = command.Command{Words: []string{"egw", "search"}, Answer: command.Ported{Run: func(call) { try egwAs("search", call) }}}
+
+let egwSearchForm = arguments.Form{
+	Name:      "search",
+	About:     "",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "query", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "book", Kind: arguments.Text, About: "Scope to a single book code (local search only)"},
+		arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Max results (default: 20)"},
+		arguments.Flag{Name: "remote", Kind: arguments.Switch, About: "Hit the EGW API instead of the local FTS index"},
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output raw JSON (especially useful with --remote)"},
+		arguments.Flag{Name: "lang", Kind: arguments.Text, About: "Language code for --remote (default: en)"},
+		arguments.Flag{Name: "scope", Kind: arguments.Choice{Words: "egw pioneer all"}, About: "Corpus scope: egw, pioneer, or all (default: egw)"},
+		arguments.Flag{Name: "full", Kind: arguments.Switch, About: "Print each result’s full paragraph instead of a 200-character snippet"},
+		arguments.Flag{Name: "apparatus", Kind: arguments.Switch, About: "Include dictionaries and topical/scripture indexes (excluded by default)"},
+	},
+	Commands: []arguments.Form{},
+}
+
+func egwSearch(values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+	let query = egwWords(values, "query")
+	if query == "" {
+		io.NewHost().Print("Usage: manna egw search <query> [--book CODE] [--remote] [--limit N] [--full]\n")
+		return
+	}
+	if values.On("remote") {
+		try command.Original.Answer(call.Line)
+		return
+	}
+	let limit = values.Number("limit").GetOr(20)
+	if limit < 1 { return refusal("egw search", "--limit must be 1 or more") }
+	let books = values.Texts("book")
+	if len(books) > 0 && books[0] == "" { return refusal("egw search", "--book needs the code of a book") }
+	let scopes = values.Texts("scope")
+	let ask = search.Ask{
+		Query:     query,
+		Scope:     if len(scopes) == 0 { search.White } else { search.ScopeNamed(scopes[0]) },
+		Book:      if len(books) == 0 { None } else { Some[string]{Value: books[0]} },
+		Apparatus: values.On("apparatus"),
+		Limit:     limit,
+	}
+	let (result, spawns) = try egwAnswerTo(ask)
+	io.NewHost().Print(if values.On("json") { search.JSON(result) } else { search.Text(result, values.On("full"), sqlite.Topics(installed("topics.db"), installed("bible.db"), query)) })
+	if spawns { spawnDaemon() }
+}
+
+// egwAnswerTo is the answer of the search daemon or, without one, this
+// program's. Only a query to read by its meaning is worth a daemon: the model
+// takes most of such a search, and a daemon has it loaded. It tells also whether
+// to start one for the next search: when the model was loaded for this one.
+func egwAnswerTo(ask search.Ask) (search.Result, bool) fails os.Exit needs os.Ambient | go.Foreign {
+	let asks = search.Meant(ask) && os.NewHost().Getenv("BIBLE_SEARCH_DAEMON") != Some[string]{Value: "off"}
+	if asks {
+		match daemonAnswer(ask) {
+		case Some as result:
+			return (result.Value, false)
+		case None:
+		}
+	}
+	let result = with context { search.Corpus: sqlite.Corpus{File: try searched()}, search.Meaning: vectorParts() } { search.Search(ask) }
+	match result.Vectors {
+	case search.Ran:
+		(result, asks)
+	case search.Absence:
+		(result, false)
+	}
+}
+
+// vectorParts is where the vectors and the model are installed.
+func vectorParts() parts.Installed needs os.Ambient { parts.Installed{Index: installed("vectors.bvi"), Files: encoder.Files{Models: models(), Libraries: encoder.Folders()}} }
+
+// searched is the store of the writings that a search reads, whatever
+// EGW_PARAGRAPH_DB says: the vectors beside it are of no other.
+func searched() store.Store fails os.Exit needs os.Ambient | go.Foreign {
+	let library = try writingsAt(installed("egw-paragraphs.db"))
+	library.File()
+}

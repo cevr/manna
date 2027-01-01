@@ -22,13 +22,13 @@ let egwForm = arguments.Form{
 		egwNamed("catalog", ""),
 		egwNamed("download", ""),
 		egwStudyForm,
-		egwNamed("search", ""),
+		egwSearchForm,
 		egwLookupForm,
 		egwCommentaryForm,
 		egwNamed("sync", "Mirror the remote EGW catalog into the local corpus"),
 		egwNamed("relink", "Read the Bible links of installed books again from their paragraphs"),
 		egwReportForm,
-		egwNamed("daemon", ""),
+		egwDaemonForm,
 		egwNamed("add", "Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus"),
 		egwNamed("remove", "Remove a book that egw add added; a library book is refused"),
 		egwNamed("vectors", "Build the index egw search finds paragraphs by meaning in"),
@@ -39,7 +39,7 @@ let egwForm = arguments.Form{
 // it.
 func egwNamed(name string, about string) arguments.Form { arguments.Form{Name: name, About: about, Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}} }
 
-let egwTheirs = []string{"catalog", "download", "search", "sync", "relink", "daemon", "add", "remove", "vectors"}
+let egwTheirs = []string{"catalog", "download", "sync", "relink", "add", "remove", "vectors"}
 
 func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
 	for arg in call.Args {
@@ -87,6 +87,10 @@ func egwAnswer(name string, values arguments.Values, call command.Call) fails os
 		try egwCommentary(values)
 	} else if name == "study" {
 		try egwStudy(values, call)
+	} else if name == "daemon" {
+		try egwDaemon(values)
+	} else if name == "search" {
+		try egwSearch(values, call)
 	} else if name == "report" {
 		try egwReport(values, call)
 	} else {
@@ -122,8 +126,10 @@ func egwOpen(text string, call command.Call) fails os.Exit needs os.Ambient | go
 	}
 }
 
-func openWritings() sqlite.Library fails os.Exit needs os.Ambient | go.Foreign {
-	sqlite.Open(try storeAt("EGW_PARAGRAPH_DB", "egw-paragraphs.db")) catch {
+func openWritings() sqlite.Library fails os.Exit needs os.Ambient | go.Foreign { try writingsAt(try storeAt("EGW_PARAGRAPH_DB", "egw-paragraphs.db")) }
+
+func writingsAt(path string) sqlite.Library fails os.Exit needs os.Ambient | go.Foreign {
+	sqlite.Open(path) catch {
 	case writings.Unavailable as e:
 		return noWritings(e)
 	}

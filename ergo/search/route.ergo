@@ -1,0 +1,96 @@
+import manna/javascript
+import strings
+
+// Route is where a query goes. A text in quotation marks is a Phrase, a reference
+// code is one to Locate, and all others are read by their words, and when they
+// have three or more (Wordy) by their meaning too.
+type Route = Phrase{Words string} | Locate{Ref string} | Hybrid{Words string, Wordy bool}
+
+// wordy is how many words a query needs to have a meaning to look for.
+let wordy = 3
+
+type quotation { Open string, Close string }
+
+let quotations = []quotation{quotation{Open: "\"", Close: "\""}, quotation{Open: "“", Close: "”"}, quotation{Open: "‘", Close: "’"}, quotation{Open: "'", Close: "'"}}
+
+func RouteOf(text string) Route {
+	let trimmed = javascript.Trim(text)
+	for marks in quotations {
+		if len(trimmed) > len(marks.Open)+len(marks.Close) && strings.HasPrefix(trimmed, marks.Open) && strings.HasSuffix(trimmed, marks.Close) {
+			let inner = javascript.Trim(strings.Slice(trimmed, len(marks.Open), len(trimmed)-len(marks.Close)))
+			if inner != "" { return Phrase{Words: inner} }
+		}
+	}
+	let ref = refcode(trimmed)
+	if ref != "" { return Locate{Ref: ref} }
+	Hybrid{Words: trimmed, Wordy: len(javascript.Fields(trimmed)) >= wordy}
+}
+
+// Meant tells whether ask is one to read by its meaning too.
+func Meant(ask Ask) bool {
+	match RouteOf(ask.Query) {
+	case Hybrid as r:
+		r.Wordy
+	case _:
+		false
+	}
+}
+
+// refcode is text as a reference code, "GC 425.2" or "GC 425", or "" for none.
+func refcode(text string) string {
+	let parts = javascript.Fields(text)
+	if len(parts) != 2 { return "" }
+	let (page, paragraph) = strings.CutOrAll(parts[1], ".")
+	let numbered = digits(page, 4) && (!strings.Contains(parts[1], ".") || digits(paragraph, 3))
+	if numbered && coded(parts[0]) { strings.ToUpper(parts[0]) + " " + parts[1] } else { "" }
+}
+
+// coded tells whether text may be a book's code: one to eight letters and digits
+// of ASCII, one letter at least.
+func coded(text string) bool {
+	let mut lettered = false
+	for i in 0..len(text) {
+		let c = text[i]
+		let letter = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+		if !letter && !(c >= '0' && c <= '9') { return false }
+		if letter { lettered = true }
+	}
+	lettered && len(text) <= 8
+}
+
+func digits(text string, most int) bool {
+	for i in 0..len(text) {
+		if text[i] < '0' || text[i] > '9' { return false }
+	}
+	text != "" && len(text) <= most
+}
+
+// Terms is a route as SQLite's text index reads a query: the whole phrase or
+// code, or every word. A query without a letter or a digit is the empty phrase,
+// which nothing matches.
+func Terms(route Route) string {
+	match route {
+	case Phrase as r:
+		quoted(r.Words)
+	case Locate as r:
+		quoted(r.Ref)
+	case Hybrid as r:
+		let mut terms = []string{}
+		for word in javascript.Fields(r.Words) {
+			let term = bare(word)
+			if term != "" { terms = terms.Append("\"" + term + "\"") }
+		}
+		if len(terms) == 0 { "\"\"" } else { strings.Join(terms, " ") }
+	}
+}
+
+func quoted(text string) string { "\"" + strings.ReplaceAll(text, "\"", "\"\"") + "\"" }
+
+// bare is word without what is no letter, digit, apostrophe or hyphen.
+func bare(word string) string {
+	let mut out = strings.NewBuilder()
+	for letter in javascript.Letters(word) {
+		if letter == "'" || letter == "-" || javascript.Letter(letter) || javascript.Digit(letter) { out.WriteString(letter) }
+	}
+	out.String()
+}

@@ -1,0 +1,28 @@
+import slices
+import strings
+
+// amongst is what a Choice expects of a text that is none of its words.
+func amongst(words string, text string) Option[string] {
+	let all = strings.Fields(words)
+	if slices.Contains(all, text) { None } else { Some[string]{Value: "Expected: \"" + strings.Join(all, "\" | \"") + "\""} }
+}
+
+// listed is how a help text lists a flag's choices after what it is for.
+func listed(k Kind) string {
+	match k {
+	case Choice as choice:
+		" (choices: " + strings.Join(strings.Fields(choice.Words), ", ") + ")"
+	case _:
+		""
+	}
+}
+
+// expected is what a flag that is given without its value misses.
+func expected(k Kind) string {
+	match k {
+	case Choice as choice:
+		strings.Join(strings.Fields(choice.Words), " | ")
+	case _:
+		kindName(k)
+	}
+}

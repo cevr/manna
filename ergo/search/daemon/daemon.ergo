@@ -1,0 +1,75 @@
+// Package daemon is the search daemon: a program that keeps the model that
+// reads a query loaded, and answers the searches of others through a socket in
+// the home folder. It speaks the TypeScript manna's protocol, so that either
+// manna may ask the other's daemon: one JSON value a line, each Request with an
+// Exit that has its id.
+
+import json
+import manna/javascript
+import manna/search
+import manna/vectors
+
+// Print names the model and the protocol. A search asks a daemon of its own
+// Print alone, and ends any other.
+let Print = vectors.Model + "+wire.2"
+
+// Status is who a daemon is.
+type Status { Pid int "pid", Print string "fingerprint" }
+
+// head is what every frame has. What a Request is for is its Name.
+type head { Tag string "_tag", ID json.Optional[json.Value] "id", Name json.Optional[string] "tag" }
+
+type queried { Payload search.QueryWire "payload" }
+
+// asked and told are the two Exits that a client reads, of a status and of a
+// query.
+type asked { Exit known "exit" }
+
+type known { Value Status "value" }
+
+type told { Exit found "exit" }
+
+type found { Value search.ResultWire "value" }
+
+// request is a frame that asks for name, with a payload in JSON.
+func request(name string, payload string) string { "{\"_tag\":\"Request\",\"id\":0,\"tag\":\"" + name + "\",\"payload\":" + payload + ",\"headers\":[]}\n" }
+
+// done answers the Request id with a value in JSON.
+func done(id json.Value, value string) string { exit(id, "{\"_tag\":\"Success\",\"value\":"+value+"}") }
+
+// died answers the Request id with why there is no value.
+func died(id json.Value, why string) string { exit(id, "{\"_tag\":\"Failure\",\"cause\":[{\"_tag\":\"Die\",\"defect\":"+javascript.Compact(why)+"}]}") }
+
+func exit(id json.Value, how string) string { "{\"_tag\":\"Exit\",\"requestId\":" + javascript.Compact(id) + ",\"exit\":" + how + "}\n" }
+
+// wanted is what a frame asks of a daemon.
+type wanted = status{ID json.Value} | query{ID json.Value, Ask search.Ask} | end{ID json.Value} | reply{Text string}
+
+// wantedOf reads one line that a client sent. One that asks nothing has an
+// empty reply.
+func wantedOf(text string) wanted {
+	let frame = json.Decode(json.Codec[head]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return reply{Text: "{\"_tag\":\"Defect\",\"defect\":\"the frame is no JSON of this protocol\"}\n"}
+	}
+	if frame.Tag == "Ping" { return reply{Text: "{\"_tag\":\"Pong\"}\n"} }
+	match (frame.ID, frame.Name) {
+	case (json.Present as id, json.Present as name):
+		if frame.Tag != "Request" { return reply{Text: ""} }
+		if name.Value == "daemon.status" { return status{ID: id.Value} }
+		if name.Value == "daemon.shutdown" { return end{ID: id.Value} }
+		if name.Value != "search.query" { return reply{Text: died(id.Value, "Unknown request tag: "+name.Value)} }
+		let sent = json.Decode(json.Codec[queried]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+		case _:
+			return reply{Text: died(id.Value, "the query does not read")}
+		}
+		match search.AskOf(sent.Payload) {
+		case Some as ask:
+			query{ID: id.Value, Ask: ask.Value}
+		case None:
+			reply{Text: died(id.Value, "the query is none that this daemon answers")}
+		}
+	case _:
+		reply{Text: ""}
+	}
+}

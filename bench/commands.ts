@@ -6,10 +6,6 @@ export interface Command {
   readonly program: 'manna' | 'vector-scan';
   readonly args: ReadonlyArray<string>;
   readonly says: string;
-  /** Not ported yet: manna reads the line and becomes the TypeScript binary beside
-   *  it. The bench puts none there, so manna ends with 1 where it would become
-   *  that program, and the row is the port's own part. */
-  readonly handedOn?: true;
 }
 
 export const commands: ReadonlyArray<Command> = [
@@ -31,8 +27,7 @@ export const commands: ReadonlyArray<Command> = [
     name: 'egw-search',
     program: 'manna',
     args: ['egw', 'search', 'sanctuary cleansed', '--limit', '10'],
-    says: 'the TypeScript manna is missing',
-    handedOn: true,
+    says: 'Results for "sanctuary cleansed"',
   },
   { name: 'vector-scan', program: 'vector-scan', args: [], says: String(961_253) },
 ];
