@@ -1,0 +1,30 @@
+{
+  "picture": {
+    "file": "pictures/057-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "Evening at a river. Daniel stands on the near bank and looks across the water, where a ram with two horns and a goat with one horn stand face to face.",
+    "caption": "“The ram which thou sawest having two horns are the kings of Media and Persia. And the rough goat is the king of Grecia”. Daniel 8:20, 21"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "sdp",
+      "where": "Chapter 9, “The Eighth of Daniel”, pages 104–116",
+      "text": "Daniel was transported to the river Ulai, by the side of which stood a ram having two horns, one higher than the other, and the higher came up last. In his previous vision the second kingdom had been represented by a bear which raised itself on one side and had three ribs in its mouth. Both symbols apply to the double nature of the kingdom of the Medes and Persians, but the uneven horns of the ram give a more specific description; for while the Median kingdom was the older of the two, the Persian excelled it in strength, and its position in history must be attributed to the line of Persian kings which began with Cyrus the Great. The definiteness with which this symbol is interpreted is an illustration of the fact that the Scriptures are their own best commentaries. Said the angel, “The ram which thou sawest having two horns are the kings of Media and Persia.”",
+      "ref": "SDP 105.1"
+    },
+    {
+      "book": "dar",
+      "where": "Chapter 8, “Vision of the Ram, He-Goat and Little Horn”, pages 145–182",
+      "text": "The notable horn between his eyes. This is explained in verse 21 to be the first king of the Macedonian empire. This king was Alexander the Great.",
+      "ref": "DAR 148.4"
+    },
+    {
+      "book": "cis",
+      "where": "Chapter 27, “A Wonderful Prophecy”, pages 187–197",
+      "text": "“The ram which thou sawest having two horns are the kings of Media and Persia, and the rough goat is the king of Grecia: and the great horn that is between his eyes is the first king [Alexander the Great].”",
+      "ref": "CIS 190.1"
+    }
+  ]
+}

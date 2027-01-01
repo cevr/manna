@@ -1,0 +1,22 @@
+chapter = "had seen four beasts come up from the sea"
+key = "We give the learner no dates in this lesson"
+outline = "The Ram and the Goat"
+source = "Uriah Smith, DAR 148.3"
+slides = "Slides 57. The Ram and the Goat"
+pictures = 20
+wide = 12
+marks = [1, 2, 2, 2, 4, 2]
+lookBack = 3
+notes = ["daniel", "medo-persia", "greece"]
+
+[[deeper]]
+chapter = "sdp-9"
+at = "sdp-105-1"
+
+[[deeper]]
+chapter = "dar-8"
+at = "dar-148-4"
+
+[[deeper]]
+chapter = "cis-27"
+at = "cis-190-1"

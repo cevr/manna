@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 270" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Two old coins: a king with a goat’s horn, and a goat</title>
+<rect x="0.0" y="0.0" width="350.0" height="270.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 71.0) scale(0.8580000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="50" fill="#d9a93f"/><circle r="43" fill="none" stroke-dasharray="2 5" stroke-width="2"/><path d="M-14 38 Q-16 20 -10 14 Q-26 12 -24 -2 L-29 -4 L-22 -18 Q-18 -34 2 -34 Q24 -32 24 -8 Q24 10 14 18 L18 38 Z" fill="#f0dca8" /><path d="M-20 -20 Q-4 -40 14 -32 Q28 -22 24 2 Q18 -12 4 -16 Q-8 -14 -20 -20 Z" fill="#b98147" /><path d="M6 -32 Q14 -50 34 -42 Q20 -38 18 -26 Z" fill="#e6d8b4" /><path d="M-15 -8 h.1" fill="none" stroke="#2b2a26" stroke-width="5"/></g>
+<text x="132.0" y="65.9" font-size="17" fill="#2b2a26" font-weight="700" >A king’s head</text>
+<text x="132.0" y="87.2" font-size="17" fill="#2b2a26" >with a goat’s horn</text>
+<rect x="12.0" y="140.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 199.0) scale(0.8580000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="50" fill="#c9ced1"/><circle r="43" fill="none" stroke-dasharray="2 5" stroke-width="2"/><path d="M-34 22 L-30 -4 Q-10 -12 10 -8 L22 -26 L34 -22 L32 -6 L24 0 L20 22 M-18 22 L-16 8 M8 22 L10 8" fill="#f0dca8" /><path d="M24 -26 Q16 -44 0 -42 Q14 -36 18 -22 Z" fill="#e6d8b4" /><path d="M-36 26 H30" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="132.0" y="183.3" font-size="17" fill="#2b2a26" font-weight="700" >The goats’ people</text>
+<text x="132.0" y="204.5" font-size="17" fill="#2b2a26" >an old name for</text>
+<text x="132.0" y="225.8" font-size="17" fill="#2b2a26" >Alexander’s people</text>
+</svg>
