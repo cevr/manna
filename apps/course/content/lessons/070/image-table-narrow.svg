@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A table with the year 1844 stands on four legs; a stick with 2520 leans against it</title>
+<rect x="0.0" y="0.0" width="350.0" height="399.6" fill="#f7f2e7"/>
+<rect x="21.0" y="84.0" width="259.0" height="38.0" fill="#c9964f" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="150.5" y="110.0" font-size="19.549999999999997" fill="#2b2a26" font-weight="700" text-anchor="middle" >Autumn, 1844</text>
+<rect x="34.4" y="122.0" width="38.0" height="196.0" fill="#e0b877" stroke="#2b2a26" stroke-width="2"/>
+<text transform="translate(59.3 220.0) rotate(-90)" font-size="17" font-weight="700" text-anchor="middle" fill="#2b2a26">2300 days</text>
+<rect x="99.1" y="122.0" width="38.0" height="196.0" fill="#e0b877" stroke="#2b2a26" stroke-width="2"/>
+<text transform="translate(124.1 220.0) rotate(-90)" font-size="17" font-weight="700" text-anchor="middle" fill="#2b2a26">457 B.C.</text>
+<rect x="163.9" y="122.0" width="38.0" height="196.0" fill="#e0b877" stroke="#2b2a26" stroke-width="2"/>
+<text transform="translate(188.8 220.0) rotate(-90)" font-size="17" font-weight="700" text-anchor="middle" fill="#2b2a26">His baptism</text>
+<rect x="228.6" y="122.0" width="38.0" height="196.0" fill="#e0b877" stroke="#2b2a26" stroke-width="2"/>
+<text transform="translate(253.6 220.0) rotate(-90)" font-size="17" font-weight="700" text-anchor="middle" fill="#2b2a26">The cross</text>
+<path d="M10 318 H340" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<path d="M334.25 318 L283 92" fill="none" stroke="#7b5a36" stroke-width="8"/>
+<text x="329.0" y="51.7" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="end">2520</text>
+<text x="329.0" y="72.1" font-size="17" fill="#2b2a26" text-anchor="end">a stick that leans on it</text>
+<path d="M315 77.2 L306.25 154.56" fill="none" stroke="#8a4322" stroke-width="2"/>
+<text x="175.0" y="345.2" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >Take the stick away: the table</text>
+<text x="175.0" y="366.4" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >stands.</text>
+<text x="175.0" y="387.7" font-size="17" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Daniel 8:14; 9:25-27</text>
+</svg>
