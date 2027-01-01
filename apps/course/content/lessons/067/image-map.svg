@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 564" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The good news goes from Jerusalem to Samaria, Caesarea and Antioch</title>
+<rect x="0.0" y="0.0" width="640.0" height="563.9" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="616.0" height="494.8" fill="#dce6ea"/>
+<path d="M283 120 248 145 245 152 247 157 252 163 253 165 255 170 247 171 239 171 235 171 231 171 218 185 212 189 203 192 195 194 191 194 187 195 185 199 185 202 184 204 179 204 177 199 174 197 166 198 162 198 149 193 145 191 143 187 136 173 135 162 141 165 147 161 153 156 159 154 163 155 168 156 175 154 178 146 179 136 192 139 204 141 215 141 225 139 256 130 265 124 270 122 280 117 290 114 283 120ZM628 12 628 507 12 507 12 460 17 460 41 452 38 455 16 464 26 465 35 462 46 460 48 457 50 450 52 449 59 450 82 461 88 461 104 455 107 454 112 457 124 470 120 470 107 459 106 464 99 474 108 479 115 480 119 486 122 491 129 489 134 482 131 478 129 474 132 474 137 477 151 490 156 493 162 492 173 489 176 489 192 485 194 488 196 492 209 488 229 488 245 484 264 473 265 472 278 459 284 450 285 450 298 425 307 400 315 365 320 348 325 336 327 327 331 320 334 312 337 301 343 292 355 261 362 248 364 231 375 215 383 210 387 206 387 199 382 181 381 173 381 164 385 150 383 144 383 140 382 134 372 122 377 99 381 93 385 86 381 73 376 61 380 53 391 43 401 32 401 25 401 20 398 16 393 12 390 12 382 16 375 22 370 23 365 26 363 32 357 37 347 39 332 34 316 26 307 20 300 19 293 22 272 36 253 58 248 62 231 71 219 74 213 74 190 78 178 78 169 83 151 78 141 71 134 64 124 49 116 42 99 36 70 20 63 18 43 16 22 15 18 20 16 43 12 49 12 52 12 12Z" fill="#efe4c8" stroke="#8d8570" stroke-width="1.2"/>
+<path d="" fill="none" stroke="#54708a" stroke-width="3"/>
+<path d="M335.1 427.6 L333.7 401.2" fill="none" stroke="#8a4322" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M327.1 416.9 L333.7 401.2 L341.9 416.1" fill="none" stroke="#8a4322" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326.8 429.3 L315.2 384.7" fill="none" stroke="#8a4322" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M311.9 401.4 L315.2 384.7 L326.2 397.7" fill="none" stroke="#8a4322" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339.2 386.4 L402.1 234.6 L396.7 82.1" fill="none" stroke="#8a4322" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M389.8 97.7 L396.7 82.1 L404.6 97.1" fill="none" stroke="#8a4322" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="224.2" y="201.7" font-size="22" fill="#2b2a26" text-anchor="middle" stroke="#dce6ea" stroke-width="5" paint-order="stroke" stroke-linejoin="round" style="fill:#3c5a72" font-style="italic">The Great</text>
+<text x="224.2" y="227.0" font-size="22" fill="#2b2a26" text-anchor="middle" stroke="#dce6ea" stroke-width="5" paint-order="stroke" stroke-linejoin="round" style="fill:#3c5a72" font-style="italic">Sea</text>
+<circle cx="335.7" cy="434.2" r="6.6" fill="#2b2a26"/>
+<text x="348.9" y="441.9" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" >Jerusalem</text>
+<circle cx="333.0" cy="393.0" r="6.6" fill="#2b2a26"/>
+<text x="346.2" y="400.7" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" >Samaria</text>
+<circle cx="313.2" cy="374.8" r="6.6" fill="#2b2a26"/>
+<text x="300.0" y="382.5" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" text-anchor="end">Caesarea</text>
+<circle cx="399.4" cy="69.7" r="6.6" fill="#2b2a26"/>
+<text x="412.6" y="77.4" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" >Antioch</text>
+<text x="320.0" y="536.4" font-size="22" fill="#2b2a26" text-anchor="middle" >Acts 8:5; 10:24; 11:19, 20</text>
+</svg>

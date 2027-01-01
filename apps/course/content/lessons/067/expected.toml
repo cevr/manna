@@ -1,0 +1,32 @@
+chapter = "Blow on a dandelion"
+key = "Our writers place it here because the count ends here"
+outline = "The end of the seventy weeks"
+source = "GC 328.1"
+slides = "Slides 67. The end of the seventy weeks"
+pictures = 18
+wide = 10
+marks = [2, 1, 1, 1, 1, 2]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "aa-10"
+at = "aa-100-3"
+
+[[deeper]]
+chapter = "gc-18"
+at = "gc-328-1"
+
+[[deeper]]
+chapter = "dar-9"
+at = "dar-204-3"
+
+[[deeper]]
+chapter = "cis-27"
+at = "cis-195-2"
+
+[[deeper]]
+chapter = "aa-11"
+
+[[deeper]]
+chapter = "aa-12"
