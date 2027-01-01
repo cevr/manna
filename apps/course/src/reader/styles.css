@@ -756,6 +756,10 @@ body {
   figure {
     margin: 2.25rem 0;
   }
+  picture img {
+    width: 100%;
+    height: auto;
+  }
   figcaption {
     color: var(--soft);
     font-size: var(--t-s);

@@ -277,14 +277,6 @@ const closeRecord = async (page: Page, by: 'keyboard' | 'tap') => {
   await page.locator('.reader').waitFor({ state: 'detached', timeout: 2000 });
 };
 
-/** Reads the open record through every depth, each chosen by keyboard or by tap, and closes it the same way. */
-const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
-  await isOpen(page, id);
-  for (const depth of DEPTHS) await turnDepth(page, depth, by);
-  await readsItsSources(page, id);
-  await closeRecord(page, by);
-};
-
 /** Turns to `view` by its toggle and waits until it stands still. */
 const turnTo = async (page: Page, view: Setting['view']) => {
   if ((await page.locator('.chart').getAttribute('data-view')) === view) return;
@@ -400,13 +392,22 @@ describe.each(thorough)('every record at $width wide, $draw, $view, $scheme', (s
     await context.close();
   });
 
-  test.each(entries.map((entry) => [entry.id]))(
-    '%s opens from the Index by keyboard and by tap, through every depth',
-    async (id) => {
-      await fromIndex(page, id, 'keyboard');
-      await readThrough(page, id, 'keyboard');
-      await fromIndex(page, id, 'tap');
-      await readThrough(page, id, 'tap');
+  describe.each(entries.flatMap(({ id }) => [[id, 'keyboard'] as const, [id, 'tap'] as const]))(
+    '%s, from the Index by %s',
+    (id, by) => {
+      test('opens', async () => {
+        await fromIndex(page, id, by);
+        await isOpen(page, id);
+      });
+
+      test.each(DEPTHS)('turns to its %s', async (depth) => {
+        await turnDepth(page, depth, by);
+      });
+
+      test('shows its sources word for word, and closes', async () => {
+        await readsItsSources(page, id);
+        await closeRecord(page, by);
+      });
     },
   );
 
@@ -621,16 +622,20 @@ describe.each([
     await page.locator('.reader .close').tap();
   });
 
-  test('the wheel travels time forward, the year rising, each start announced as it passes', async () => {
+  const seen: number[] = [];
+
+  test('Travel begins the journey', async () => {
     await page.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
     await page.locator('.chart[data-mode="Opening"]').waitFor();
+  });
+
+  test.each([1, 2, 3, 4])('the wheel travels time forward, part %i of 4', async (part) => {
     const box = await page.locator('.stage').boundingBox();
     await page.mouse.move(
       (box?.x ?? 0) + (box?.width ?? 0) / 2,
       (box?.y ?? 0) + (box?.height ?? 0) - 40,
     );
-    const seen: number[] = [];
-    for (let turn = 0; turn < 12; turn += 1) {
+    for (let turn = 0; turn < 3; turn += 1) {
       await page.mouse.wheel(0, 500);
       await page.evaluate(
         () =>
@@ -638,6 +643,11 @@ describe.each([
       );
       seen.push(await step());
     }
+    expect(seen.length).toBe(part * 3);
+  });
+
+  test('the year rose with the wheel, each start announced as it passed', () => {
+    expect(seen.length).toBe(12);
     expect(seen.at(-1) ?? 0).toBeGreaterThan(2);
     expect(seen).toEqual(seen.toSorted((a, b) => a - b));
     const begins = journey.stations.findIndex((station) => station.kind === 'begins');

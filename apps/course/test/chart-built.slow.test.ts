@@ -31,6 +31,15 @@ const files = readdirSync(dist, { recursive: true, withFileTypes: true })
 const contains = (haystack: Uint8Array, needle: Uint8Array) =>
   Buffer.from(haystack).indexOf(Buffer.from(needle)) >= 0;
 
+/** A lesson's drawing as built, for the reader or the workshop: it may carry the paintings it is drawn over. */
+const DRAWING = /\/course\/(?:lesson|read)-\d+-image-[^/]+\.svg$/;
+
+/** The photographs and paintings a built file carries inside itself, decoded. */
+const inlinedIn = (built: Buffer) =>
+  [
+    ...built.toString('latin1').matchAll(/data:image\/(?:jpe?g|png|webp)(?:;base64,([\w+/=]*))?/gi),
+  ].map(([, text]) => Buffer.from(text ?? '', 'base64'));
+
 /**
  * The most the chart's own scripts, those the site's opening does not name, may weigh gzipped, in
  * bytes (`Bun.gzipSync`, level 6): 77,773 when this was set, and a twentieth more. What the chart
@@ -222,16 +231,21 @@ describe('the built page', () => {
     ).toEqual([true]);
   });
 
-  test('names no host or path of the 1850 scan and inlines no image', () => {
+  test('names no host or path of the 1850 scan', () => {
     const cited = /\/course\/research-\d+-[^/]+\.json$/;
-    const named = files.filter((file) => {
-      if (cited.test(file)) return false;
-      const text = readFileSync(file, 'latin1');
-      return /centerforadventistresearch|full-image\.php|local\/1850|1850\.jpg|data:image\/(?:jpe?g|png|webp)/i.test(
-        text,
-      );
-    });
+    const named = files.filter(
+      (file) =>
+        !cited.test(file) &&
+        /centerforadventistresearch|full-image\.php|local\/1850|1850\.jpg/i.test(
+          readFileSync(file, 'latin1'),
+        ),
+    );
     expect(named).toEqual([]);
+  });
+
+  test('inlines no image but in the drawings of the lessons', () => {
+    const inlining = files.filter((file) => inlinedIn(readFileSync(file)).length > 0);
+    expect(inlining.filter((file) => !DRAWING.test(file))).toEqual([]);
   });
 
   test('holds no slice of the 1850 scan, where it has been fetched', () => {
@@ -247,7 +261,9 @@ describe('the built page', () => {
       );
     const holding = files.filter((file) => {
       const built = readFileSync(file);
-      return slices.some((slice) => contains(built, slice));
+      return [built, ...inlinedIn(built)].some((bytes) =>
+        slices.some((slice) => contains(bytes, slice)),
+      );
     });
     expect(holding).toEqual([]);
   });
