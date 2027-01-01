@@ -141,6 +141,8 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
         yield* drive('settings', 'appearance', scheme);
       }),
     relaunch: Effect.asVoid(drive('open', BUNDLE, '--relaunch')),
+    away: Effect.asVoid(drive('home')),
+    back: Effect.asVoid(drive('open', BUNDLE)),
     seen: drive('snapshot', '--json').pipe(
       Effect.flatMap((said) => tool(Schema.decodeEffect(Snapshot)(said.slice(said.indexOf('{'))))),
       Effect.map(({ data }) =>

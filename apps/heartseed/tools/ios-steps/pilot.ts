@@ -13,7 +13,7 @@ import {
   press,
   shows,
 } from '../one3/phone';
-import type { Peach } from '../one3/peach';
+import { type Peach, up } from '../one3/peach';
 import type { Step } from '../one3/step';
 
 /** A recital as v2 keeps it: its key and its record. */
@@ -34,8 +34,9 @@ const recital = (reference: string, startedAt: number) =>
   ] as const;
 
 const APPEARANCE = 'heartseed/appearance';
-const SAID = 'John 11:35: seed, said 1';
-const held = Object.fromEntries([recital('John 11:35', 900_000_000)]);
+/** The app’s own verse once said: unsaid it stands on home as `not planted`, and home with it alone is short enough that Settings clears the home indicator. */
+const SAID = 'Isaiah 41:10, seed';
+const held = Object.fromEntries([recital('Isaiah 41:10', 900_000_000)]);
 /** Enough verses held that home is longer than the phone. */
 const long = Object.fromEntries(
   Arr.range(1, 12).map((verse) => recital(`Psalms 119:${verse}`, 900_000_000 + verse)),
@@ -46,6 +47,14 @@ const on = (store: Ground['store'], scheme: Ground['scheme'] = 'light'): Ground 
   scheme,
   text: 'usual',
 });
+
+/** Home over `held`: the verse a seed, said on its one day. */
+const readsHeld = (phone: Phone<unknown>) =>
+  Effect.andThen(find(phone, SAID), find(phone, '1 day sown'));
+
+/** Opens Settings' sheet and waits out its rise. */
+const openSettings = (phone: Phone<unknown>) =>
+  Effect.andThen(press(phone, 'Settings'), Effect.sleep('1 second'));
 
 /** The iPhone's notch and home indicator, in points: what a screen's fixed parts clear. */
 const SAFE = { top: 59, bottom: 34 } as const;
@@ -63,12 +72,15 @@ const groundIs = (phone: Phone<unknown>, name: string, colour: string) =>
 const darkChosen = (phone: Phone<unknown>) =>
   Effect.gen(function* () {
     yield* phone.launch(on(held));
-    yield* find(phone, 'Appearance: system');
+    yield* find(phone, 'Your field');
     const before = yield* groundIs(phone, 'chosen-before', theme.light.ground);
     yield* must(!clockIsLight(before), 'the clock is light over a light ground');
+    yield* openSettings(phone);
     yield* press(phone, 'Appearance: system');
     yield* press(phone, 'Appearance: light');
     yield* find(phone, 'Appearance: dark');
+    yield* press(phone, 'Done');
+    yield* Effect.sleep('1 second');
     const after = yield* groundIs(phone, 'chosen-dark', theme.dark.ground);
     yield* must(clockIsLight(after), 'the clock stayed dark over the dark ground');
     yield* must(
@@ -80,6 +92,9 @@ const darkChosen = (phone: Phone<unknown>) =>
     const again = yield* groundIs(phone, 'chosen-relaunched', theme.dark.ground);
     yield* must(clockIsLight(again), 'the clock is dark after the relaunch');
   });
+
+/** The head of the list the app teaches, a row of home that opens another screen. */
+const LIST = 'Open Protection & Fear';
 
 const DONE_MARGIN = 8;
 
@@ -102,7 +117,7 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
         Effect.gen(function* () {
           yield* peach.launch(on(held));
           yield* find(peach, 'Your field');
-          yield* find(peach, SAID);
+          yield* readsHeld(peach);
         }),
     ],
     [
@@ -157,15 +172,7 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
       (peach) =>
         Effect.gen(function* () {
           yield* peach.launch(on(held));
-          const pill = middle(yield* find(peach, 'Appearance: system'));
-          const row = yield* find(peach, 'Today');
-          const pillHeld = yield* peach.holding(pill.x, pill.y, peach.picture('pill-held'));
-          const edge = yield* find(peach, 'Appearance: system');
-          const fill = pillHeld.at(edge.x + 12, pill.y);
-          yield* must(
-            fill !== theme.light.card && fill !== theme.light.ground,
-            `the held pill is ${fill}, as it stands`,
-          );
+          const row = yield* find(peach, LIST);
           const rowHeld = yield* peach.holding(
             middle(row).x,
             middle(row).y,
@@ -173,7 +180,16 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
           );
           const filled = rowHeld.at(row.x + row.width - 20, middle(row).y);
           yield* must(filled === theme.light.hearing, `the held row is ${filled}`);
-          yield* find(peach, 'Settings');
+          yield* openSettings(peach);
+          const pill = middle(yield* find(peach, 'Appearance: system'));
+          const pillHeld = yield* peach.holding(pill.x, pill.y, peach.picture('pill-held'));
+          const edge = yield* find(peach, 'Appearance: system');
+          const fill = pillHeld.at(edge.x + 12, pill.y);
+          yield* must(
+            fill !== theme.light.card && fill !== theme.light.ground,
+            `the held pill is ${fill}, as it stands`,
+          );
+          yield* find(peach, 'Appearance: system');
         }),
     ],
     [
@@ -181,14 +197,10 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
       (peach) =>
         Effect.gen(function* () {
           yield* peach.launch(on(long));
-          const pill = middle(yield* find(peach, 'Psalms 119:12'));
-          yield* peach.touch(pill.x, pill.y, [
-            { wait: 0.05, dx: 0, dy: -60 },
-            { wait: 0.05, dx: 0, dy: -260 },
-            { wait: 0.3, dx: 0, dy: -260 },
-          ]);
+          const plant = middle(yield* find(peach, 'Psalms 34:7'));
+          yield* peach.touch(plant.x, plant.y, up(100));
           yield* Effect.sleep('1 second');
-          const row = yield* find(peach, 'Today');
+          const row = yield* find(peach, LIST);
           yield* peach.touch(middle(row).x, middle(row).y, [
             { wait: 0.05, dx: 2, dy: 10 },
             { wait: 0.05, dx: 2, dy: 20 },
@@ -196,15 +208,15 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
             { wait: 0.3, dx: 2, dy: 30 },
           ]);
           yield* Effect.sleep('1 second');
-          const dragged = yield* find(peach, 'Today');
+          const dragged = yield* find(peach, LIST);
           yield* must(dragged.y > row.y + 5, `the drag moved the row ${dragged.y - row.y} pt`);
-          yield* must(yield* shows(peach, 'Settings'), 'the drag opened Today');
+          yield* must(yield* shows(peach, LIST), 'the drag opened the list');
           yield* peach.touch(middle(dragged).x, middle(dragged).y, [
             { wait: 0.05, dx: 2, dy: 3 },
             { wait: 0.05, dx: 3, dy: 5 },
           ]);
           yield* Effect.sleep('1 second');
-          yield* must(!(yield* shows(peach, 'Settings')), 'the drifting press opened nothing');
+          yield* must(!(yield* shows(peach, LIST)), 'the drifting press opened nothing');
         }),
     ],
     [
@@ -223,6 +235,9 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
             `the button ends at ${foot.y + foot.height} of ${height}`,
           );
           yield* peach.launch({ store: held, scheme: 'light', text: 'largest' });
+          yield* find(peach, 'Your field');
+          yield* Effect.forEach(Arr.range(1, 14), () => peach.touch(200, 600, up(300)));
+          yield* Effect.sleep('1 second');
           const row = yield* find(peach, 'How Heartseed works');
           yield* peach.picture('largest-home');
           yield* must(row.height > 52, `the row is ${row.height} pt tall`);
@@ -261,7 +276,7 @@ export const pilot: ReadonlyArray<Step> = [
     run: (phone) =>
       Effect.gen(function* () {
         yield* phone.launch(on(held));
-        yield* find(phone, SAID);
+        yield* readsHeld(phone);
       }),
   },
   {

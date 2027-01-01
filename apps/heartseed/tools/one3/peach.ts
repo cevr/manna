@@ -40,6 +40,12 @@ const QUIET = {
   PEACH_UPDATE_CHECK: 'off',
 } as const;
 
+/** The app under test, as Peach's own home screen names it. */
+const GUEST = 'connect';
+
+/** How long Peach's shell is given to settle, in milliseconds. */
+const SETTLE = '1000';
+
 /** The largest accessibility text size against the usual one, as Peach names it. */
 const LARGEST = 3.571;
 
@@ -67,6 +73,13 @@ const freePort = Effect.sync(() => {
   void server.stop(true);
   return String(port);
 });
+
+/** A drag of a finger up the screen by `by` points, held at its end so nothing glides on. */
+export const up = (by: number): ReadonlyArray<Move> => [
+  { wait: 0.05, dx: 0, dy: -by / 4 },
+  { wait: 0.05, dx: 0, dy: -by },
+  { wait: 0.3, dx: 0, dy: -by },
+];
 
 /** Peach's phone over the app in `root`, its screenshots and the server's log in `out`. */
 export const peachOn = Effect.fn('One3.peach')(function* (root: string, out: string) {
@@ -147,6 +160,8 @@ export const peachOn = Effect.fn('One3.peach')(function* (root: string, out: str
         yield* reload;
       }).pipe(Effect.asVoid),
     relaunch: Effect.asVoid(reload),
+    away: Effect.asVoid(on('shell', 'home', SETTLE)),
+    back: Effect.asVoid(on('shell', 'launch', GUEST, SETTLE)),
     seen: read('get', 'a11y', '--json').pipe(
       Effect.map((said) => said.slice(Math.max(said.indexOf('['), 0)) || '[]'),
       Effect.flatMap(Schema.decodeEffect(Nodes)),

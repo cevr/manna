@@ -44,6 +44,10 @@ export interface Phone<E> {
   readonly launch: (ground: Ground) => Effect.Effect<void, E>;
   /** Ends the app and opens it again over the store it left. */
   readonly relaunch: Effect.Effect<void, E>;
+  /** Goes to the phone's home screen, which puts the app in the background. */
+  readonly away: Effect.Effect<void, E>;
+  /** Comes back to the running app from `away`. */
+  readonly back: Effect.Effect<void, E>;
   readonly seen: Effect.Effect<ReadonlyArray<Seen>, E>;
   /** A short press at a point. */
   readonly tap: (x: number, y: number) => Effect.Effect<void, E>;
