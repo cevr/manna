@@ -1,6 +1,6 @@
 # Bench
 
-What the Ergo port of manna costs on eight commands of daily use, and the budgets
+What the Ergo port of manna costs on commands of daily use, and the budgets
 that hold each number to what it was.
 
 ```sh
