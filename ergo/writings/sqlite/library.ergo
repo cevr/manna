@@ -11,7 +11,7 @@ import os
 import sql
 
 // Library is an open store of the writings, which others may be writing to.
-type Library { file store.Store } implements writings.Library
+type Library { file store.Store } implements writings.Library, writings.Words
 
 // layout is the schema this build reads, by the number the store holds.
 let layout = 3
@@ -84,6 +84,11 @@ func removed(files fs.Host, folder string) {
 		case fs.NotFound, fs.Denied, fs.Failed:
 		}
 	}
+}
+// OpenWritten opens the store at path as Open does, when there is one.
+func OpenWritten(path string) Library fails writings.Unavailable needs os.Ambient | go.Foreign {
+	if try sizeOf(path) == None { return writings.Unavailable{Reason: "there is none: " + path} }
+	try Open(path)
 }
 
 // sizeOf is the bytes of a file, None when there is none.
@@ -160,19 +165,30 @@ func On(l Library, book int, chapter int, verse int) []writings.Passage fails wr
 	))
 }
 
-// Holding is the best paragraphs of those that match terms, as SQLite's text
-// index reads them, the best first. One without an id of its own refuses them
-// all: it has no address.
-func Holding(l Library, terms string, limit int) []writings.Passage fails writings.Unavailable {
-	let rows = try l.query(
-		"SELECT "+paragraphColumns+", "+publicationColumns+" FROM paragraphs AS p JOIN paragraphs_fts AS fts ON p.rowid = fts.rowid JOIN books AS b ON p.book_id = b.book_id WHERE paragraphs_fts MATCH ? AND (b.book_subtype IS NULL OR b.book_subtype <> 'ModernEnglish') ORDER BY bm25(paragraphs_fts) LIMIT ?",
-		[]sql.Value{sql.Text{S: terms}, sql.Int{N: int64(limit)}},
-	)
+// indexed is the paragraphs that match terms, of the authors that are meant.
+func indexed(by writings.Authors) string {
+	let white = "b.book_author IN ('Ellen Gould White', 'Ellen G. White Estate')"
+	"FROM paragraphs AS p JOIN paragraphs_fts AS fts ON p.rowid = fts.rowid JOIN books AS b ON p.book_id = b.book_id WHERE paragraphs_fts MATCH ? AND (b.book_subtype IS NULL OR b.book_subtype <> 'ModernEnglish')" + (match by {
+	case writings.Anyone:
+		""
+	case writings.White:
+		" AND " + white
+	case writings.Others:
+		" AND NOT " + white
+	})
+}
+
+// Holding refuses all of the paragraphs when one has no id of its own: it has no
+// address.
+func Holding(l Library, terms string, by writings.Authors, limit int) []writings.Passage fails writings.Unavailable {
+	let rows = try l.query("SELECT "+paragraphColumns+", "+publicationColumns+" "+indexed(by)+" ORDER BY bm25(paragraphs_fts) LIMIT ?", []sql.Value{sql.Text{S: terms}, sql.Int{N: int64(limit)}})
 	for row in rows {
 		if store.Optional(row, 0) == None { return writings.Unavailable{Reason: "paragraph \(store.Integer(row, 1)) has no stable paragraph identifier"} }
 	}
 	passages(rows)
 }
+
+func Count(l Library, terms string, by writings.Authors) int fails writings.Unavailable { store.Integer((try l.query("SELECT count(*) "+indexed(by), []sql.Value{sql.Text{S: terms}}))[0], 0) }
 
 func paragraphs(rows []sql.Row) []writings.Paragraph fails writings.Unavailable {
 	let mut out = []writings.Paragraph{}

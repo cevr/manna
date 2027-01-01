@@ -65,7 +65,7 @@ func egwWorded(text string) fails os.Exit needs os.Ambient | go.Foreign {
 	case None:
 		return os.Exit{Code: 1, Message: "manna: \"" + text + "\" has no word to look for"}
 	}
-	let found = library.Holding(terms, 20) catch {
+	let found = library.Holding(terms, writings.Anyone, 20) catch {
 	case writings.Unavailable as e:
 		return noWritings(e)
 	}

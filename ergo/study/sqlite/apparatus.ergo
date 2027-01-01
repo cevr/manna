@@ -45,8 +45,7 @@ func Words(a Apparatus, book int, chapter int, verse int) []study.Word fails bib
 	out
 }
 
-// numbers is the Strong's numbers of a word, a JSON array of them and of the
-// variants that no dictionary has an entry for, such as "H1234a".
+// numbers is a word's Strong's numbers, a JSON array.
 func numbers(listed Option[string]) []string fails bible.Unavailable {
 	let text = match listed {
 	case Some as t:
@@ -54,19 +53,10 @@ func numbers(listed Option[string]) []string fails bible.Unavailable {
 	case None:
 		return []string{}
 	}
-	let given = json.Decode(json.Codec[[]string]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	json.Decode(json.Codec[[]string]{MaxBytes: 0, MaxDepth: 0}, text) catch {
 	case _:
 		return bible.Unavailable{Reason: "the Strong's numbers of a word do not read: " + text}
 	}
-	let mut out = []string{}
-	for each in given {
-		match study.NumberOf(each) {
-		case Some as number:
-			out = out.Append(number.Value)
-		case None:
-		}
-	}
-	out
 }
 
 func References(a Apparatus, book int, chapter int, verse int) []study.Reference fails bible.Unavailable {

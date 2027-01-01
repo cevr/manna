@@ -1,0 +1,31 @@
+// Authors is whose writings are meant: anyone's, Ellen White's and those that her
+// estate compiled of hers, or the others'.
+type Authors = Anyone{} | White{} | Others{}
+
+// ByWhite tells whether an author's writings are Ellen White's.
+func ByWhite(author string) bool { author == "Ellen Gould White" || author == "Ellen G. White Estate" }
+
+// Words is the index of the words in a store of the writings. Terms are as
+// SQLite's text index reads them. A book in modern English is not in it: it says
+// what its original says.
+type Words {
+	// Holding is the best paragraphs that match terms, the best first.
+	Holding(terms string, by Authors, limit int) []Passage fails Unavailable,
+	// Count is how many paragraphs match terms.
+	Count(terms string, by Authors) int fails Unavailable,
+}
+
+// Sound refuses a passage that nothing can cite.
+func Sound(each Passage) fails Unavailable {
+	try check(each.Publication)
+	try sound(each.Paragraph)
+}
+
+// Whole tells whether a publication has all that names it.
+func Whole(p Publication) bool {
+	check(p) catch {
+	case Unavailable:
+		return false
+	}
+	true
+}

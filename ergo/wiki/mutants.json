@@ -1,0 +1,53 @@
+{
+  "mutants": [
+    {
+      "name": "the-shortest-phrase-wins",
+      "file": "phrases.ergo",
+      "from": "int { b - a }",
+      "to": "int { a - b }",
+      "killers": ["TheLongestPhraseWins"]
+    },
+    {
+      "name": "a-phrase-starts-in-a-word",
+      "file": "phrases.ergo",
+      "from": "if !open(of, at-1) { return None }",
+      "to": "if at < 0 { return None }",
+      "killers": ["APhraseIsWholeWords"]
+    },
+    {
+      "name": "a-phrase-is-said-again",
+      "file": "phrases.ergo",
+      "from": "if !slices.Contains(said, each.Alias) {",
+      "to": "if len(said) >= 0 {",
+      "killers": ["APhraseIsSaidOnce"]
+    },
+    {
+      "name": "two-letters-are-enough",
+      "file": "lookup.ergo",
+      "from": "(strings.Join(selected, \" \"))) < 3",
+      "to": "(strings.Join(selected, \" \"))) < 2",
+      "killers": ["ACutWordIsLikeAPhrase"]
+    },
+    {
+      "name": "a-passage-runs-back",
+      "file": "sections.ergo",
+      "from": "if !before(start, end) { return None }",
+      "to": "if before(start, start) { return None }",
+      "killers": ["APassageIsNamedByItsEnds"]
+    },
+    {
+      "name": "a-zeroth-verse-is-named",
+      "file": "sections.ergo",
+      "from": "if found.Chapter < 1 || found.Verse < 1 {",
+      "to": "if found.Chapter < 0 || found.Verse < 0 {",
+      "killers": ["NoVerseIsTheZeroth"]
+    },
+    {
+      "name": "a-heading-of-five",
+      "file": "blocks.ergo",
+      "from": "for whole in 2..5 {",
+      "to": "for whole in 2..6 {",
+      "killers": ["AHeadingHasALevel"]
+    }
+  ]
+}

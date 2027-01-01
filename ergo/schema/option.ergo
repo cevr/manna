@@ -1,0 +1,14 @@
+import json
+
+// OptionJSON is an Option as the original's JSON writes it:
+// {"_id": "Option", "_tag": "Some", "value": ...}.
+type OptionJSON[T] { ID string "_id", Tag string "_tag", Value json.Optional[T] }
+
+func OptionOf[T](value Option[T]) OptionJSON[T] {
+	match value {
+	case Some[T] as given:
+		OptionJSON[T]{ID: "Option", Tag: "Some", Value: json.Present[T]{Value: given.Value}}
+	case None:
+		OptionJSON[T]{ID: "Option", Tag: "None", Value: json.Absent}
+	}
+}

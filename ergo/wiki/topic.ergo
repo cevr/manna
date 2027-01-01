@@ -1,0 +1,59 @@
+import manna/bible
+import manna/study
+import manna/topics
+import manna/writings
+
+// Topic is a page. Sections is None when the other stores are not installed.
+// Closed is why the written pages are not to be read. Wrong is how many names of
+// passages in the topical index are none.
+type Topic { Slug string, Title string, Core Option[Core], Sections Option[Sections], Closed Option[string], Wrong int }
+
+// Open is the page of slug with what every store holds on it: a topic that no one
+// wrote a page for, or that is none, has a page too.
+func Open(slug string) Topic fails Unavailable needs Pages | topics.Catalog | bible.Corpus | study.Apparatus | writings.Library | writings.Words {
+	let page = try alone(slug)
+	let of = match page.Core {
+	case Some:
+		subject{Slug: page.Slug, Title: page.Title, Core: page.Core, CatalogID: page.CatalogID}
+	case None:
+		subject{Slug: slug, Title: titled(slug), Core: None, CatalogID: slug}
+	}
+	if of.Title == "" { return Unavailable{Reason: "the topic " + slug + " has no name"} }
+	let (found, wrong) = try sections(of)
+	Topic{Slug: of.Slug, Title: of.Title, Core: of.Core, Sections: Some[Sections]{Value: found}, Closed: page.Closed, Wrong: wrong}
+}
+
+// OpenAlone is the page of slug where the other stores are not installed.
+func OpenAlone(slug string) Topic fails Unavailable needs Pages {
+	let page = try alone(slug)
+	Topic{Slug: page.Slug, Title: page.Title, Core: page.Core, Sections: None, Closed: page.Closed, Wrong: 0}
+}
+
+// bare is what was written for a page, if anything.
+type bare { Slug string, Title string, Core Option[Core], CatalogID string, Closed Option[string] }
+
+func alone(slug string) bare fails Unavailable needs Pages {
+	if slug == "" { return Unavailable{Reason: "a topic's name cannot be empty"} }
+	let closed = try Pages.Closed()
+	let found = if closed == None { try Pages.Page(slug) } else { None }
+	match found {
+	case Some as page:
+		bare{Slug: page.Value.Slug, Title: page.Value.Title, Core: Some[Core]{Value: page.Value.Core}, CatalogID: page.Value.CatalogID.GetOr(""), Closed: None}
+	case None:
+		bare{Slug: slug, Title: slug, Core: None, CatalogID: slug, Closed: closed}
+	}
+}
+
+// titled is the name that the topical index has for a topic, or its slug.
+func titled(slug string) string needs topics.Catalog {
+	let found = topics.Catalog.Topic(slug) catch {
+	case topics.Unavailable:
+		None
+	}
+	match found {
+	case Some as topic:
+		topic.Value.Name
+	case None:
+		slug
+	}
+}
