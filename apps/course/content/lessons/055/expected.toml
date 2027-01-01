@@ -1,0 +1,22 @@
+chapter = "the seats of the judges"
+key = "Accept any answer that has the main point."
+outline = "The Judgment and the Books"
+source = "Haskell, SDP 88.2"
+slides = "Slides 55. The Judgment Sits"
+pictures = 26
+wide = 18
+marks = [2, 2, 8, 6, 3, 4, 1]
+lookBack = 3
+notes = ["daniel"]
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-88-2"
+
+[[deeper]]
+chapter = "gc-28"
+at = "gc-479-2"
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-122-3"
