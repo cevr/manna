@@ -22,7 +22,7 @@ const MORE = new Map([
   ['egw-report', ['notes-text.ts']],
   ['egw-vectors', ['egw-vectors-stop.ts']],
   ['init', ['init-packaged.ts']],
-  ['lines', ['wizard.ts', 'sync-built.ts']],
+  ['lines', ['wizard.ts', 'built.ts']],
 ]);
 
 class LawFailed extends Schema.TaggedError<LawFailed>()('LawFailed', {

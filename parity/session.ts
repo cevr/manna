@@ -82,9 +82,9 @@ const failed = (result: typeof Result.Type): typeof Result.Type => {
 /** The log lines of a search, which the TypeScript CLI writes among its answer. */
 const LOGGED = /^\[(?:info|warn)\] search\..*\n/gm;
 
-/** The line of `--version` with the commit it was built from, which a record
- *  outlives; "dev", the stamp of a build that names none, is left and differs. */
-const STAMPED = /^(manna v[\d.]+) \([\da-f]{7,40}\)$/m;
+/** The line of `--version` with the commit it was built from, "dev" from source,
+ *  which a record outlives; `built.ts` compares the commits. */
+const STAMPED = /^(manna v[\d.]+) \((?:dev|[\da-f]{7,40})\)$/m;
 
 const answered = (step: Step, result: typeof Result.Type) => {
   if (step.fails === true) return failed(result);

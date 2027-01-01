@@ -165,7 +165,7 @@ export const initSuite = (input: {
   return {
     stores: {},
     bare: true,
-    setup: (world) =>
+    setup: (world, session) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
@@ -195,7 +195,7 @@ export const initSuite = (input: {
         return yield* replaying({
           [HYMNAL_URL]: { body, ...input.answer },
           'https://github.com/*': { status: '404 Not Found' },
-        })(world);
+        })(world, session);
       }),
     mutants: ['drop-newline', 'swap-status', 'drop-stderr', 'empty', 'reorder-arguments'],
     sessions: (seed) => {

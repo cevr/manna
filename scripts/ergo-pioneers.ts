@@ -51,16 +51,16 @@ const fact = (name: string, value?: string | number | true) =>
 /** What the reader of a book needs beside its name and its year
  *  (ergo/pioneers/reader): a fact on each line. */
 const rows = [
-  ...pioneerLine().books.flatMap((book) => {
-    return [
+  ...pioneerLine().books.flatMap((book) =>
+    [
       ...fact('year', book.year ?? book.yearRange?.[1]),
       ...fact('until', book.until),
       ...fact('local', book.local),
       ...(book.overlap?.pages ?? []).map((pages) => ['pages', ...pages]),
       ...(book.apparatus ?? []).map(({ from, to }) => ['apparatus', from, to]),
       ...(book.writers ?? []).map(({ from, to, author }) => ['writer', from, to, author]),
-    ].map((cells) => [book.id, ...cells].join('\t'));
-  }),
+    ].map((cells) => [book.id, ...cells].join('\t')),
+  ),
   '',
 ].join('\n');
 

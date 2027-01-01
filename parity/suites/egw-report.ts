@@ -59,7 +59,7 @@ export const suite: Suite = {
   stores: {},
   files: {},
   mutants: ['drop-newline', 'swap-status', 'drop-stderr', 'empty', 'reorder-arguments'],
-  setup: (world) => {
+  setup: (world, session) => {
     const pages = [42, 7].flatMap((seed) => {
       const g = generator(seed);
       return Array.from(
@@ -73,7 +73,7 @@ export const suite: Suite = {
         Object.entries(ODD).map(([name, page]) => [`${SITE}/${name}.md`, page]),
       ),
       ...Object.fromEntries(pages),
-    })(world);
+    })(world, session);
   },
   sessions: (seed) => [
     {

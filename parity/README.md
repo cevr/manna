@@ -58,6 +58,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `egw-vectors-stop.ts [--binary=…]`: `egw vectors` stopped by SIGINT and by SIGTERM
   among the texts of a tier, then run again: its status, what it kept, and the same
   index as without a stop, by a model that gives a text one vector in every batch.
+- `built.ts`, `wizard.ts`, `init-packaged.ts`: what the records, made from source, do not
+  hold of the two built programs: the commit `--version` names and how `sync` ends; the
+  questions of `--wizard` on a terminal; and what `init` finds beside an install.
 - `surroundings.ts [--law=dotenv|folder] [--seed=N]`: 30 generated folders of `.env`
   files read as the compiled TypeScript binary reads them; and the lines that need
   the documents' folder when no TypeScript binary says where it is.

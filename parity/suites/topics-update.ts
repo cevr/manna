@@ -72,7 +72,7 @@ export const suite: Suite = {
     '../homes/older/.bible/topics.db.provenance.json': '{}',
     '../homes/older/.bible/topics.db.building': 'left by another',
   },
-  setup: (world) =>
+  setup: (world, session) =>
     Effect.gen(function* () {
       const releases = Object.entries(RELEASES).map(([name, sql]) => [`pages/${name}.db`, sql]);
       const homes = Object.entries(HOMES).map(([name, sql]) => [
@@ -120,7 +120,7 @@ export const suite: Suite = {
           [`${SITE}/${name}.db`, { body, ...answer }],
         ] as const;
       });
-      return yield* replaying(Object.fromEntries(pages))(world);
+      return yield* replaying(Object.fromEntries(pages))(world, session);
     }),
   mutants: ['drop-newline', 'swap-status', 'reorder-keys', 'empty', 'reorder-arguments'],
   sessions: (seed) => {
