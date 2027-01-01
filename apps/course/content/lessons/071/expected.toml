@@ -1,0 +1,28 @@
+chapter = "they had started the clock at the wrong hour"
+key = "they sat on roofs in white robes"
+outline = "The great hope of 1844"
+source = "GC 401.1"
+slides = "Slides 71. The great hope of 1844"
+pictures = 17
+wide = 9
+marks = [1, 1, 1, 1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "gc-20"
+at = "gc-355-1"
+
+[[deeper]]
+chapter = "gc-22"
+at = "gc-398-4"
+
+[[deeper]]
+chapter = "ssp-4"
+at = "ssp-77-2"
+
+[[deeper]]
+chapter = "gc-21"
+
+[[deeper]]
+chapter = "LDT 146–193"
