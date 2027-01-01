@@ -85,7 +85,7 @@ The title and the four verses were painted new, in one hand with the paintings o
 ## 11. Diagram: the two pictures of Prague
 
 - **Words:** Christ, meek, Matthew 21:5 / A pope in a crown
-- **Picture:** `slide-11-image.svg`. Christ on a donkey, and a pope on a horse, side by side.
+- **Picture:** `slide-11-image.svg`. A donkey with a light on its back, for Christ, and a pope on a horse, side by side.
 - **Say:** Which one is the Master, and which one said he served Him?
 
 ## 12. Diagram: the road of the word
