@@ -71,7 +71,7 @@ export const styles = {
     border: `1.5px solid ${role('ink')}`,
   },
   strong: { alignSelf: 'stretch', minHeight: HEIGHTS.tall, backgroundColor: role('ink') },
-  controlText: { fontSize: 15, fontWeight: 600, color: role('ink') },
+  controlText: { fontSize: 15, fontWeight: 600, color: role('ink'), whiteSpace: 'nowrap' },
   strongText: { color: role('onInk') },
   furrow: { ...column, gap: 8 },
   open: { ...row, alignItems: 'center', gap: 8, minHeight: HEIGHTS.control, borderRadius: 12 },

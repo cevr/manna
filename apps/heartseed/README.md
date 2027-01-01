@@ -2178,7 +2178,10 @@ unit fills.
   over a launch of its own; `Field.tsx` draws it. `KeptScroll` opens where
   the reader left it: on the phone (`KeptScroll.ios.tsx`) the offset is put
   back once the content is laid out, since a scroll view with no content yet
-  stays at its top. `/probe/home` tells what it shows as text
+  stays at its top. iOS loads a picture after it has painted the screen that
+  asks for it, so the root holds home's pictures loaded beside every screen
+  (`HeldIcons.tsx`), and home keeps its pending frame until they are in.
+  `/probe/home` tells what it shows as text
   (`probe-lines.ts`), in the dev server alone.
 - **The checks**: `bun tools/ios-one3.ts run <unit>` runs a unit's steps
   (`tools/ios-steps/<unit>.ts`). Each runs on a headless Peach phone over

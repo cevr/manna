@@ -1,6 +1,6 @@
 /**
  * Home over the app's atoms, whichever tree's they are: the pending frame
- * until all it draws has answered, then the field. Its first show begins
+ * until all it draws has answered and its pictures are loaded, then the field. Its first show begins
  * the session, which makes the launch's plan at that instant and never
  * again by a later show.
  */
@@ -21,6 +21,8 @@ import { readOf, shownOf } from './known';
 export interface HomeProps {
   readonly adding: boolean;
   readonly tips: boolean;
+  /** Whether the pictures home draws are loaded (`HeldIcons`); until then it shows the pending frame. */
+  readonly pictured: boolean;
   readonly scrolled: number;
   readonly onScrolled: (offset: number) => void;
   readonly onToday: () => void;
@@ -65,7 +67,7 @@ export function HomeOver({
   useEffect(() => {
     if (read) begin();
   }, [read, begin]);
-  if (Option.isNone(shown)) return <Pending />;
+  if (Option.isNone(shown) || !props.pictured) return <Pending />;
   return (
     <>
       <Field

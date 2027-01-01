@@ -162,10 +162,10 @@ export const launch = (disk: Disk, time: Time, { unread = new Set() }: Given = {
 export type Launch = ReturnType<typeof launch>;
 
 /** What a screen may give home in place of its own. */
-type Props = Partial<Pick<HomeProps, 'scrolled' | 'tips' | 'adding'>>;
+type Props = Partial<Pick<HomeProps, 'scrolled' | 'tips' | 'adding' | 'pictured'>>;
 
-/** Home mounted over `app`, every way on told in `went` and every frame's text kept in `frames`. */
-export const mount = async (app: Launch, given: Props = {}) => {
+/** Home mounted over `app` until `first` is drawn, every way on told in `went` and every frame's text kept in `frames`. */
+export const mount = async (app: Launch, given: Props = {}, first = 'h1') => {
   const host = Option.getOrThrow(Option.fromNullishOr(document.body));
   const went: Array<string> = [];
   const frames: Array<string> = [];
@@ -182,6 +182,7 @@ export const mount = async (app: Launch, given: Props = {}) => {
           sheets={{ add: <p>the Add sheet</p>, settings: () => <p>the Settings sheet</p> }}
           adding={false}
           tips={false}
+          pictured
           scrolled={0}
           onScrolled={(offset) => void went.push(`scrolled ${offset}`)}
           onToday={go('today')}
@@ -197,7 +198,7 @@ export const mount = async (app: Launch, given: Props = {}) => {
       </RegistryContext.Provider>,
     );
   await app.until(
-    () => host.querySelector('h1') !== null,
+    () => host.querySelector(first) !== null,
     () => draw(given),
   );
   const button = (name: string) =>

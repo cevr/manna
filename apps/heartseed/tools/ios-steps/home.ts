@@ -1,6 +1,6 @@
 /* oxlint-disable effect/noGlobals -- a recital's record is written as v2's store holds it, plain JSON, apart from the app's own codec, so the step reads the app against the file's text, and the phone's hour is the host's. */
 
-import { Array as Arr, Clock, Effect } from 'effect';
+import { Array as Arr, Clock, Effect, Option, Schedule } from 'effect';
 
 import { type Scheme, theme } from '../../src/theme';
 import {
@@ -15,6 +15,7 @@ import {
   shows,
 } from '../one3/phone';
 import { type Peach, up } from '../one3/peach';
+import type { Simulator } from '../one3/simulator';
 import type { Step } from '../one3/step';
 
 const DAY = 86_400_000;
@@ -182,33 +183,98 @@ const planAgain = (phone: Phone<unknown>) =>
 
 const aSecond = Effect.sleep('1 second');
 
-/** Launches over and over in shots as close as the phone gives them: in none do the greeting's words stand without its icon, and some were taken before them. */
-const launchShots = (phone: Phone<unknown>) =>
+const channels = (colour: string) =>
+  [1, 3, 5].map((at) => Number.parseInt(colour.slice(at, at + 2), 16));
+
+/** How far `colour` lies from `ground`, by the channel it lies furthest in. */
+const farFrom = (ground: string) => (colour: string) =>
+  Math.max(...Arr.zipWith(channels(colour), channels(ground), (a, b) => Math.abs(a - b)));
+
+/** How much redder than blue `colour` is: the greeting's gold is, and ink is not. */
+const gold = (colour: string) => {
+  const [red = 0, , blue = 0] = channels(colour);
+  return red - blue;
+};
+
+const most = (colours: ReadonlySet<string>, by: (colour: string) => number) =>
+  Math.max(0, ...[...colours].map(by));
+
+/** The part of its full gold the greeting's words have in the first frame counted as holding them. */
+const FAINT = 0.15;
+
+/**
+ * Fails when a frame holds the greeting's gold words without its icon. The
+ * splash fades off over home, so each is measured as a part of what it is in
+ * the last frame, where both must stand whole: an icon under half as far
+ * along as its words is missing. A film with no frame from before the words
+ * missed the moment, and fails.
+ */
+const neverBare = (
+  name: string,
+  words: { readonly x: number; readonly top: number },
+  frames: ReadonlyArray<Picture>,
+) =>
+  Effect.gen(function* () {
+    const { ground, ink, sun } = theme.light;
+    const far = farFrom(ground);
+    const drawn = frames.map((picture) => ({
+      words: most(inkOf(picture, words.x, words.top, 28, ground), gold) - gold(ground),
+      icon: most(inkOf(picture, words.x - 36, words.top, 28, ground), far),
+    }));
+    const last = Option.getOrElse(Arr.last(drawn), () => ({ words: 0, icon: 0 }));
+    const parts = drawn.map((each) => ({
+      words: each.words / last.words,
+      icon: each.icon / last.icon,
+    }));
+    const before = parts.filter((each) => each.words < FAINT).length;
+    yield* must(
+      before > 0 && last.words > 0.8 * (gold(sun) - gold(ground)) && last.icon > 0.8 * far(ink),
+      `the film of ${name} missed the greeting: ${frames.length} frames, ${before} before it, the last ${JSON.stringify(last)}`,
+    );
+    const bare = parts.filter((each) => each.words >= FAINT && each.icon < each.words / 2).length;
+    yield* must(
+      bare === 0,
+      `the greeting stood without its icon in ${bare} of ${frames.length} frames of ${name}`,
+    );
+  });
+
+/**
+ * A launch, and home come back to from a list's page, each under a film
+ * that began before it and ends once a screenshot holds the greeting whole:
+ * from the launch screen on, its words never stand without their icon.
+ */
+const greetingFilmed = (phone: Simulator) =>
   Effect.gen(function* () {
     yield* phone.launch(on(yield* tended));
-    const words = yield* find(phone, 'Good ');
-    const top = middle(words).y - 14;
-    const [, shots] = yield* Effect.all(
-      [
-        phone.relaunch,
-        Effect.forEach(Arr.range(1, 40), (shot) => phone.picture(`launch-${shot}`), {
-          concurrency: 2,
-        }),
-      ],
-      { concurrency: 2 },
+    const greeting = yield* find(phone, 'Good ');
+    const words = { x: greeting.x, top: middle(greeting).y - 14 };
+    const { ground, ink, sun } = theme.light;
+    const far = farFrom(ground);
+    const whole = phone.picture('greeting').pipe(
+      Effect.flatMap((picture) =>
+        must(
+          inkOf(picture, words.x, words.top, 28, ground).has(sun) &&
+            inkOf(picture, words.x - 36, words.top, 28, ground).has(ink),
+          'the greeting never stood whole',
+        ),
+      ),
+      Effect.retry({ times: 40, schedule: Schedule.spaced('250 millis') }),
     );
-    const drawn = shots.map((shot) => ({
-      words: inkOf(shot, words.x, top, 28, theme.light.ground).has(theme.light.sun),
-      icon: inkOf(shot, words.x - 36, top, 28, theme.light.ground).has(theme.light.ink),
-    }));
-    yield* must(
-      drawn.some((shot) => !shot.words) && drawn.some((shot) => shot.words),
-      `the shots missed the launch: ${JSON.stringify(drawn)}`,
+    /** The launch screen where the greeting will be: nothing but ground, as a film's codec keeps it. */
+    const blank = (picture: Picture) =>
+      most(inkOf(picture, words.x - 36, words.top, 64, ground), far) <= 8;
+    const height = words.top + 68;
+    const launch = yield* phone.filmed('launch', height, Effect.andThen(phone.relaunch, whole));
+    yield* neverBare(
+      'a launch',
+      words,
+      Arr.dropWhile(launch, (picture) => !blank(picture)),
     );
-    yield* must(
-      drawn.every((shot) => shot.icon || !shot.words),
-      `the greeting stood without its icon: ${JSON.stringify(drawn)}`,
-    );
+    yield* press(phone, 'Open Protection & Fear');
+    yield* find(phone, 'Your field');
+    yield* must(!(yield* shows(phone, 'Good ')), 'home still stands');
+    const back = Effect.andThen(press(phone, 'Your field'), whole);
+    yield* neverBare('a return', words, yield* phone.filmed('return', height, back));
   });
 
 /** Each of home's sheets opens after the other was closed, and after itself. */
@@ -477,9 +543,9 @@ const peachSteps: ReadonlyArray<readonly [string, (peach: Peach) => Effect.Effec
 export const home: ReadonlyArray<Step> = [
   {
     on: 'simulator',
-    name: 'no shot of a launch shows the greeting without its icon (B12)',
+    name: 'no frame of a launch, or of a return to home, shows the greeting without its icon (B12)',
     lacks: 'a launch’s first frames: it holds the old screen until the new one is painted',
-    run: launchShots,
+    run: greetingFilmed,
   },
   {
     on: 'simulator',

@@ -4,13 +4,18 @@ import { expect, test } from 'bun:test';
 import { Option } from 'effect';
 import { constVoid } from 'effect/Function';
 import * as AsyncResult from 'effect/reactivity/AsyncResult';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import passage from 'virtual:heartseed-passage';
 
 import { LIMIT_LINE } from '~/chooser';
+import type { HomeIcon } from '~/home';
 import { LISTS_KEY, PASSAGES_KEY } from '~/passages';
 import { DAY } from '~/test/garden-model';
 import { recallOf } from '~/test/field-model';
 
+import { HeldIcons } from './HeldIcons';
+import { iconUrl } from './Icon';
 import { shownOf } from './known';
 import { type Disk, launch, type Launch, mount } from './test/rig';
 
@@ -133,6 +138,39 @@ test('until the day’s plan is made home shows nothing, though all else it draw
     );
     expect(Option.isSome(shownOf(views()))).toBe(true);
   }));
+
+test('home waits on its pictures: the pending frame until they are loaded, with the plan made meanwhile (B12, C28)', () =>
+  over(new Map(), async (app) => {
+    const home = await mount(app, { pictured: false }, 'p');
+    await app.until(() => Option.isSome(app.session().plan));
+    await app.turn();
+    expect(text(home.host)).toBe(OWN);
+    await home.again({ pictured: true });
+    expect(text(home.host)).toContain('Good morning');
+    await home.leave();
+  }));
+
+test('home’s pictures are held unseen and unheard, and told of once, when the last of them has loaded or failed (B12)', async () => {
+  const host = Option.getOrThrow(Option.fromNullishOr(document.body));
+  const root = createRoot(host);
+  const told: Array<string> = [];
+  await act(async () => root.render(<HeldIcons onHeld={() => void told.push('held')} />));
+  const pictures = [...host.querySelectorAll('[aria-hidden="true"] > img[aria-hidden="true"]')];
+  const drawn: ReadonlyArray<HomeIcon> = ['sun', 'moon', 'add'];
+  expect(pictures.map((each) => each.getAttribute('src'))).toEqual(
+    drawn.flatMap((name) => [iconUrl(name, 'light'), iconUrl(name, 'dark')]),
+  );
+  const [failing, ...loading] = pictures;
+  const last = loading.pop();
+  await act(async () => {
+    failing?.dispatchEvent(new Event('error'));
+    for (const each of loading) each.dispatchEvent(new Event('load'));
+  });
+  expect(told).toEqual([]);
+  await act(async () => void last?.dispatchEvent(new Event('load')));
+  expect(told).toEqual(['held']);
+  await act(async () => root.unmount());
+});
 
 test('over unread passages: no add, no limit, no plant ready or starting, and a card that is Start alone (C27, C29, C7)', () =>
   over(
