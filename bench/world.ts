@@ -33,6 +33,10 @@ export interface Programs {
   readonly original: Option.Option<string>;
 }
 
+/** The log of a search, which the TypeScript CLI prints among its answer
+ *  (ergo/search/DIFFERENCES.md). */
+const LOGGED = /^\[(?:info|warn)\] search\..*\n/gm;
+
 const Metered = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Finite));
 
 class WrongAnswer extends Schema.TaggedError<WrongAnswer>()('WrongAnswer', {
@@ -146,8 +150,7 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
     const lanes: Readonly<Record<Which, () => ReadonlyArray<Lane>>> = {
       ergo: () =>
         wanted.flatMap((command) => {
-          const exit = Number(command.handedOn === true);
-          const row = { program: 'ergo', command: command.name, exit };
+          const row = { program: 'ergo', command: command.name, exit: 0 };
           return [
             { ...row, line: lineOf(programs.ship, command, ['1']), counts: false },
             { ...row, line: lineOf(programs.twins, command, ['1']), counts: true },
@@ -203,8 +206,9 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
         if (!said.includes(command.says)) {
           return yield* WrongAnswer.make({ line: command.name, why: `no ${command.says}` });
         }
-        if (!beside || Option.isNone(programs.original) || command.handedOn === true) return;
-        if ((yield* answer(programs.original.value, 'plain')) !== said) {
+        if (!beside || Option.isNone(programs.original)) return;
+        const theirs = yield* answer(programs.original.value, 'plain');
+        if (theirs.replace(LOGGED, '') !== said) {
           return yield* WrongAnswer.make({ line: command.name, why: 'TypeScript differs' });
         }
       }),

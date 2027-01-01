@@ -21,6 +21,7 @@ import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { builder, compiler } from '../bench/build.ts';
+import { run } from '../bench/shell.ts';
 import { makeHomes, TIED } from './egw-search-world.ts';
 import type { Environment } from './suite.ts';
 import { root } from './world.ts';
@@ -233,7 +234,6 @@ const crossed = Effect.fn('crossed')(function* (
 const law = Effect.fn('law')(function* (input: { readonly binary: Option.Option<string> }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const spawner = yield* ChildProcessSpawner;
   const base = yield* root;
   const dir = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: 'egws-' }));
   const built = yield* Option.match(input.binary, {
@@ -243,14 +243,7 @@ const law = Effect.fn('law')(function* (input: { readonly binary: Option.Option<
         const ergo = yield* compiler(base, dir);
         const program = path.join(dir, 'manna-ergo');
         yield* builder(ergo, path.join(base, 'ergo'), dir).ship('manna', program);
-        yield* spawner.exitCode(
-          ChildProcess.make('bun', ['run', '--cwd', 'packages/cli', 'build'], {
-            cwd: base,
-            stdout: 'inherit',
-            stderr: 'inherit',
-            forceKillAfter: '5 seconds',
-          }),
-        );
+        yield* run(['bun', 'run', '--cwd', 'packages/cli', 'build'], { cwd: base });
         return program;
       }),
   });
