@@ -463,3 +463,7 @@ func once(verses []Verse) []Verse {
 	for cited in verses { if !slices.Contains(out, cited) { out = out.Append(cited) } }
 	out
 }
+
+// WaitingText is the line that says how many links wait for the King James
+// Version, nothing when none does.
+func WaitingText(n int) string { if n == 0 { "" } else { "\(n) link(s) that print only verse numbers were read without the KJV and name fewer verses than they list: run `manna egw download --id 1965` if the corpus lacks it, then `manna egw relink`\n" } }

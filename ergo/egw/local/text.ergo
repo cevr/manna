@@ -1,0 +1,62 @@
+import json
+import manna/egw/links
+import manna/javascript
+import strings
+
+type unreadOut { RefCode string "refCode", Printed string "printed" }
+type optionOut { ID string "_id", Tag string "_tag", Value json.Optional[string] "value" }
+type unlinkedOut { RefCode string "refCode", Printed string "printed", Candidate optionOut "candidate" }
+type addedOut {
+	Code       string "code",
+	ID         int "bookId",
+	Outcome    string "outcome",
+	Paragraphs int "paragraphs",
+	Citations  int "citations",
+	Converted  int "converted",
+	OwnLinks   int "ownLinks",
+	Links      int "links",
+	Waiting    int "waiting",
+	Unread     []unreadOut "unread",
+	Unlinked   []unlinkedOut "unlinked",
+	Digest     string "digest",
+}
+
+func optionOf(given Option[string]) optionOut {
+	match given {
+	case Some as text:
+		optionOut{ID: "Option", Tag: "Some", Value: json.Present[string]{Value: text.Value}}
+	case None:
+		optionOut{ID: "Option", Tag: "None", Value: json.Absent}
+	}
+}
+
+// JSON is the report for a program.
+func JSON(a Added) string {
+	let mut unread = []unreadOut{}
+	for miss in a.Unread { unread = unread.Append(unreadOut{RefCode: miss.Refcode, Printed: miss.Printed}) }
+	let mut unlinked = []unlinkedOut{}
+	for miss in a.Unlinked { unlinked = unlinked.Append(unlinkedOut{RefCode: miss.Refcode, Printed: miss.Printed, Candidate: optionOf(miss.Candidate)}) }
+	javascript.JSON(addedOut{Code: a.Code, ID: a.ID, Outcome: a.Outcome, Paragraphs: a.Paragraphs, Citations: a.Citations, Converted: a.Converted, OwnLinks: a.OwnLinks, Links: a.Links, Waiting: a.Waiting, Unread: unread, Unlinked: unlinked, Digest: a.Digest})
+}
+
+// Report is the report for a person.
+func Report(a Added) string {
+	let mut lines = []string{"\(a.Outcome) \(a.Code) (id \(a.ID)): \(a.Paragraphs) paragraphs, \(a.Citations) citations, \(a.OwnLinks) verse links read"}
+	if a.Outcome == "added" || a.Outcome == "replaced" { lines = lines.Append("relink wrote \(a.Links) links") }
+	if a.Converted > 0 { lines = lines.Append("\(a.Converted) Roman chapters written in Arabic") }
+	if len(a.Unlinked) > 0 { lines = lines.Append("\(len(a.Unlinked)) relative citations left unlinked: nothing in their paragraph says which chapter") }
+	let mut guessed = 0
+	for miss in a.Unlinked { if miss.Candidate != None { guessed += 1 } }
+	if guessed > 0 { lines = lines.Append("\(guessed) of them with a candidate from an explicit citation before them: declare its place (placed) to link it") }
+	for miss in a.Unread { lines = lines.Append("  unread citation at " + miss.Refcode + ": " + miss.Printed) }
+	for miss in a.Unlinked {
+		let perhaps = match miss.Candidate {
+		case Some as place:
+			", perhaps " + place.Value
+		case None:
+			""
+		}
+		lines = lines.Append("  unlinked relative citation at " + miss.Refcode + ": " + miss.Printed + perhaps)
+	}
+	strings.Join(lines, "\n") + "\n" + links.WaitingText(a.Waiting)
+}

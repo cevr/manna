@@ -1,0 +1,212 @@
+import strings
+
+// scan reads a JSON text as Bun's JSON.parse does, to say what is wrong in its
+// words. kind is the last token's: a bracket, comma, colon or the like as it is
+// written, or one of the kinds below.
+type scan { text string, at int, kind string, word string, wrong string }
+
+let scanEnd = ""
+let scanWord = "word"
+let scanValue = "value"
+let scanString = "string"
+
+// NotJSON is why a text is no JSON, as Bun's JSON.parse says it, and None for
+// one that is.
+func NotJSON(text string) Option[string] {
+	let mut s = scan{text: text, at: 0, kind: "", word: "", wrong: ""}
+	s.next()
+	s.value()
+	if s.wrong == "" && s.kind != scanEnd { s.wrong = "Unable to parse JSON string" }
+	if s.wrong == "" { None } else { Some[string]{Value: s.wrong} }
+}
+
+func byteAt(s scan, at int) byte { if at < len(s.text) { s.text[at] } else { 0 } }
+
+func digitAt(s scan, at int) bool { at < len(s.text) && s.text[at] >= '0' && s.text[at] <= '9' }
+
+func wordStart(c byte) bool { c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c == '_' || c == '$' }
+
+// next reads a token. After a wrong there is none.
+func next(s mut scan) {
+	if s.wrong != "" { return }
+	for s.at < len(s.text) && (s.text[s.at] == ' ' || s.text[s.at] == '\t' || s.text[s.at] == '\n' || s.text[s.at] == '\r') { s.at += 1 }
+	if s.at >= len(s.text) {
+		s.kind = scanEnd
+		return
+	}
+	let c = s.text[s.at]
+	if strings.Contains("[](){},:;=.", strings.Slice(s.text, s.at, s.at+1)) {
+		s.kind = strings.Slice(s.text, s.at, s.at+1)
+		s.at += 1
+	} else if c == '"' {
+		s.quoted()
+	} else if c == '-' || s.digitAt(s.at) {
+		s.numeral()
+	} else if wordStart(c) {
+		s.name()
+	} else if c == '\'' {
+		s.wrong = "Single quotes (') are not allowed in JSON"
+	} else {
+		s.wrong = "Unrecognized token '" + firstUnit(strings.Slice(s.text, s.at, len(s.text))) + "'"
+	}
+}
+
+// firstUnit is the first character of a text. Half of one that JavaScript
+// writes as two is none.
+func firstUnit(text string) string {
+	let first = Runes(strings.Slice(text, 0, if len(text) < 4 { len(text) } else { 4 }))[0]
+	if first > '\uffff' { "\ufffd" } else { OfRune(first) }
+}
+
+func name(s mut scan) {
+	for known in []string{"true", "false", "null"} {
+		if strings.HasPrefix(strings.Slice(s.text, s.at, len(s.text)), known) {
+			s.kind = scanValue
+			s.at += len(known)
+			return
+		}
+	}
+	let from = s.at
+	for s.at < len(s.text) && (wordStart(s.text[s.at]) || s.digitAt(s.at)) { s.at += 1 }
+	s.kind = scanWord
+	s.word = strings.Slice(s.text, from, s.at)
+}
+
+func numeral(s mut scan) {
+	s.kind = scanValue
+	if s.text[s.at] == '-' { s.at += 1 }
+	if !s.digitAt(s.at) {
+		s.wrong = "Invalid number"
+		return
+	}
+	if s.text[s.at] == '0' { s.at += 1 } else { s.digits() }
+	if s.byteAt(s.at) == '.' {
+		s.at += 1
+		if !s.digitAt(s.at) {
+			s.wrong = "Invalid digits after decimal point"
+			return
+		}
+		s.digits()
+	}
+	if s.byteAt(s.at) == 'e' || s.byteAt(s.at) == 'E' {
+		let sign = if s.byteAt(s.at+1) == '+' || s.byteAt(s.at+1) == '-' { 1 } else { 0 }
+		if s.digitAt(s.at + 1 + sign) {
+			s.at += 1 + sign
+			s.digits()
+		}
+	}
+}
+
+func digits(s mut scan) { for s.digitAt(s.at) { s.at += 1 } }
+
+func quoted(s mut scan) {
+	s.kind = scanString
+	s.at += 1
+	for s.wrong == "" {
+		let c = s.byteAt(s.at)
+		if c < ' ' {
+			s.wrong = "Unterminated string"
+		} else if c == '"' {
+			s.at += 1
+			return
+		} else if c == '\\' {
+			s.escape()
+		} else {
+			s.at += 1
+		}
+	}
+}
+
+func escape(s mut scan) {
+	let c = s.byteAt(s.at + 1)
+	if s.at+1 >= len(s.text) {
+		s.wrong = "Unterminated string"
+	} else if c == 'u' {
+		let most = s.at + 2 + 16
+		let units = Units(strings.Slice(s.text, s.at+2, if most < len(s.text) { most } else { len(s.text) }))
+		if len(units) < 4 {
+			s.wrong = "\\u must be followed by 4 hex digits"
+			return
+		}
+		let code = FromUnits(units[0:4])
+		for at in 0..len(code) { if !strings.Contains("0123456789abcdefABCDEF", strings.Slice(code, at, at+1)) { s.wrong = "\"\\u" + code + "\" is not a valid unicode escape" } }
+		s.at += 6
+	} else if strings.Contains("\"\\/bfnrt", strings.Slice(s.text, s.at+1, s.at+2)) {
+		s.at += 2
+	} else {
+		s.wrong = "Invalid escape character " + firstUnit(strings.Slice(s.text, s.at+1, len(s.text)))
+	}
+}
+
+func value(s mut scan) {
+	if s.wrong != "" { return }
+	if s.kind == scanValue || s.kind == scanString {
+		s.next()
+	} else if s.kind == "[" {
+		s.list()
+	} else if s.kind == "{" {
+		s.object()
+	} else if s.kind == scanEnd {
+		s.wrong = "Unexpected EOF"
+	} else if s.kind == scanWord {
+		s.wrong = "Unexpected identifier \"" + s.word + "\""
+	} else {
+		s.wrong = "Unexpected token '" + s.kind + "'"
+	}
+}
+
+func list(s mut scan) {
+	s.next()
+	if s.wrong == "" && s.kind == "]" {
+		s.next()
+		return
+	}
+	for s.wrong == "" {
+		s.value()
+		if s.wrong != "" { return }
+		if s.kind == "]" {
+			s.next()
+			return
+		}
+		if s.kind != "," {
+			s.wrong = "Expected ']'"
+			return
+		}
+		s.next()
+		if s.wrong == "" && s.kind == "]" { s.wrong = "Unexpected comma at the end of array expression" }
+	}
+}
+
+func object(s mut scan) {
+	s.next()
+	if s.wrong != "" { return }
+	if s.kind == "}" {
+		s.next()
+		return
+	}
+	if s.kind != scanString {
+		s.wrong = "Expected '}'"
+		return
+	}
+	for s.wrong == "" {
+		s.next()
+		if s.wrong != "" { return }
+		if s.kind != ":" {
+			s.wrong = "Expected ':' before value in object property definition"
+			return
+		}
+		s.next()
+		s.value()
+		if s.wrong != "" { return }
+		if s.kind == "}" {
+			s.next()
+			return
+		}
+		if s.kind != "," {
+			s.wrong = "Expected '}'"
+			return
+		}
+		s.next()
+		if s.wrong == "" && s.kind != scanString { s.wrong = "Property name must be a string literal" }
+	}
+}

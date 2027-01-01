@@ -1,4 +1,113 @@
+import filepath
+import fs
+import io
+import manna/arguments
 import manna/command
+import manna/egw/local
+import manna/egw/shelf
+import manna/store
+import os
+import strings
+import time
 
 // `manna egw add`.
-let egwAddCommand = command.Command{Words: []string{"egw", "add"}, Answer: command.Unported}
+let egwAddCommand = command.Command{Words: []string{"egw", "add"}, Answer: command.Ported{Run: func(call) { try egwAs("add", call) }}}
+
+let egwStoreFlag = arguments.Flag{Name: "db", Kind: arguments.Text, About: "Paragraph database to write (default: EGW_PARAGRAPH_DB, else ~/.bible/egw-paragraphs.db)"}
+let egwLocalJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output the report as JSON"}
+
+let egwAddForm = arguments.Form{
+	Name:      "add",
+	About:     "Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "folder", Kind: arguments.Folder, Count: arguments.One}},
+	Flags:     []arguments.Flag{egwStoreFlag, arguments.Flag{Name: "dry-run", Kind: arguments.Switch, About: "Check and plan the book, write nothing"}, egwLocalJSON},
+	Commands:  []arguments.Form{},
+}
+
+// egwWriterHelp is a help text with what the arguments of the commands that
+// write are for, and relink's whole description, which the form of a command
+// does not say.
+func egwWriterHelp(help string) string {
+	let mut out = help
+	for said in [][]string{
+		[]string{"\n  folder directory    ", "A local-book folder: book.json and paragraphs.jsonl"},
+		[]string{"egw remove [flags] <code>\n\nARGUMENTS\n  code string    ", "The local book's code"},
+		[]string{"\n  code... string    ", "Book codes to relink (default: every installed book)"},
+		[]string{"DESCRIPTION\n  " + egwRelinkForm.About, egwRelinkMore},
+	} {
+		out = strings.ReplaceAll(out, said[0], said[0]+said[1])
+	}
+	out
+}
+
+let egwRelinkMore = ". Run it when a download, a sync or an add says links wait for the KJV, once the KJV (book 1965) is in the corpus, and after a new version changes how links are read"
+
+// egwPlaced is where the folder of a book is. One that is missing is found out
+// when it is read.
+func egwPlaced(path string) arguments.Place needs os.Ambient {
+	let folder = os.NewHost().Getwd() catch {
+	case os.NoWorkdir:
+		return arguments.NoFile{Reason: "a path from the working directory, which cannot be found"}
+	}
+	let whole = filepath.AbsFrom(folder, path)
+	let info = fs.NewHost().Stat(whole) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return arguments.At{Path: whole}
+	}
+	if info.Dir { arguments.At{Path: whole} } else { arguments.NoFile{Reason: "Path is not a directory: " + whole} }
+}
+
+// egwStore is the store that `--db` names, or the one that every egw command
+// reads.
+func egwStore(values arguments.Values) string fails os.Exit needs os.Ambient | go.Foreign {
+	let named = values.Texts("db")
+	if len(named) == 0 { return try storeAt("EGW_PARAGRAPH_DB", "egw-paragraphs.db") }
+	let folder = os.NewHost().Getwd() catch {
+	case os.NoWorkdir as e:
+		return os.Exit{Code: 1, Message: "manna: cannot find the working directory: " + e.Message}
+	}
+	filepath.AbsFrom(folder, named[0])
+}
+
+func egwAdd(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let db = try egwStore(values)
+	let report = egwAdded(values.Texts("folder")[0], db, values.On("dry-run")) catch {
+	case local.Malformed as e:
+		return os.Exit{Code: 1, Message: e.Path + ": " + e.Reason}
+	case local.Refused as e:
+		return os.Exit{Code: 1, Message: e.Reason}
+	case store.Unavailable as e:
+		return os.Exit{Code: 1, Message: "cannot read the paragraph database \(db): \(e.Reason)"}
+	case shelf.Damaged as e:
+		return os.Exit{Code: 1, Message: "the paragraph database \(db) holds a row it cannot read, at \(e.Where)"}
+	}
+	io.NewHost().Print(if values.On("json") { report.JSON() } else { report.Report() })
+}
+
+// egwAdded checks the book against the store by reads alone, and then writes
+// it, so that a dry run or a refusal writes nothing.
+func egwAdded(folder string, db string, dry bool) local.Added fails local.Malformed | local.Refused | store.Unavailable | shelf.Damaged needs os.Ambient | go.Foreign {
+	let book = try local.ReadBook(fs.NewHost(), folder)
+	let found = try local.Check(try egwReadOnly(db), book)
+	if dry { return found.Planned() }
+	let file = try shelf.Ready(try store.OpenWriter(db))
+	with context { time.Clock: time.NewHost() } { try local.Add(file, found) }
+}
+
+// egwReadOnly opens the store for reading. One that is missing is empty, and a
+// file that is no store of the writings is refused.
+func egwReadOnly(db string) store.Writer fails local.Refused | store.Unavailable needs os.Ambient | go.Foreign {
+	if !present(db) { return try store.OpenNothing() }
+	let file = try store.OpenAsIs(db, !present(db+"-wal") && !present(db+"-shm"))
+	try local.Require(file, db)
+	file
+}
+
+// present says whether there is something at path.
+func present(path string) bool needs os.Ambient {
+	let _ = fs.NewHost().Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	true
+}

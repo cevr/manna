@@ -1,0 +1,127 @@
+import json
+import manna/bible
+import manna/egw
+import manna/egw/links
+import manna/javascript
+import manna/store
+import sql
+import strings
+
+// KingJames is the King James Version's id in the library.
+let KingJames = 1965
+
+// KingJamesRefcode is the reference code of a verse of it, by the verse's name
+// in this CLI: "Psalms 23:1" is "KJV — Psalm 23:1".
+func KingJamesRefcode(title string) string {
+	let at = strings.LastIndex(title, " ")
+	if at < 0 { return "KJV — " + title }
+	"KJV — " + printed(strings.Slice(title, 0, at)) + strings.Slice(title, at, len(title))
+}
+
+func printed(name string) string {
+	for book in bible.Books { if book.Name == name { return closed(name) } }
+	name
+}
+
+func closed(name string) string { if name == "Psalms" { "Psalm" } else { strings.ReplaceAll(name, " ", "") } }
+
+// Quotations is the words of the King James Version by their verses, where the
+// store holds it.
+func Quotations(file store.Writer) Option[bible.Quotations] fails store.Unavailable {
+	let mut books = Map[string, int]{}
+	for book in bible.Books { books[closed(book.Name)] = book.Number }
+	let mut places = []bible.Place{}
+	let mut texts = []string{}
+	for row in try file.Read("SELECT refcode_short, content_text FROM paragraphs WHERE book_id = ?", []sql.Value{number(KingJames)}) {
+		match placeOf(books, store.Text(row, 0)) {
+		case Some as place:
+			places = places.Append(place.Value)
+			texts = texts.Append(store.Text(row, 1))
+		case None:
+		}
+	}
+	if len(places) == 0 { None } else { Some[bible.Quotations]{Value: bible.NewQuotations(places, texts)} }
+}
+
+// placeOf is the verse of a code like "KJV — Genesis 1:1".
+func placeOf(books Map[string, int], refcode string) Option[bible.Place] {
+	let head = "KJV — "
+	if !strings.HasPrefix(refcode, head) { return None }
+	let rest = strings.Slice(refcode, len(head), len(refcode))
+	let at = strings.LastIndex(rest, " ")
+	let colon = strings.LastIndex(rest, ":")
+	if at < 1 || colon < at { return None }
+	match books.Get(strings.Slice(rest, 0, at)) {
+	case Some as book:
+		match (digits(strings.Slice(rest, at+1, colon)), digits(strings.Slice(rest, colon+1, len(rest)))) {
+		case (Some as chapter, Some as verse):
+			Some[bible.Place]{Value: bible.Place{Book: book.Value, Chapter: chapter.Value, Verse: verse.Value}}
+		case _:
+			None
+		}
+	case None:
+		None
+	}
+}
+
+func digits(written string) Option[int] {
+	if written == "" { return None }
+	for at in 0..len(written) { if written[at] < '0' || written[at] > '9' { return None } }
+	javascript.Natural(written)
+}
+
+// Link is a paragraph's link to a verse, or to a whole chapter.
+type Link { Refcode string, Book int, Chapter int, Verse Option[int] }
+
+// LinksOf is the links of the verses that a paragraph cites.
+func LinksOf(refcode string, verses []links.Verse) []Link {
+	let mut out = []Link{}
+	for cited in verses { out = out.Append(Link{Refcode: refcode, Book: cited.Book, Chapter: cited.Chapter, Verse: if cited.Number == links.WholeChapter { None } else { Some[int]{Value: cited.Number} }}) }
+	out
+}
+
+// mark says that the links have changed.
+func mark(file store.Writer) fails store.Unavailable {
+	let _ = try file.Write(linksScript, none)
+	let _ = try file.Write("INSERT OR REPLACE INTO link_revision (id, value) VALUES (1, lower(hex(randomblob(16))))", none)
+}
+
+// Relinked counts what a reading of links again went over and wrote. Waiting
+// is the links that only the King James Version could settle.
+type Relinked { Books int, Paragraphs int, Links int, Waiting int }
+
+// Relink reads the links of the books of some codes again from their
+// paragraphs, of all books when there is no code.
+func Relink(s Shelf, codes []string, held Option[bible.Quotations]) Relinked fails store.Unavailable | Damaged {
+	let mut books = []Book{}
+	if len(codes) == 0 { books = try s.Books() }
+	for code in codes { books = books.Concat(try s.Coded(code)) }
+	let mut all = Relinked{Books: 0, Paragraphs: 0, Links: 0, Waiting: 0}
+	for book in books {
+		let one = try s.relinkBook(book, held)
+		all = Relinked{Books: all.Books + 1, Paragraphs: all.Paragraphs + one.Paragraphs, Links: all.Links + one.Links, Waiting: all.Waiting + one.Waiting}
+	}
+	all
+}
+
+func relinkBook(s Shelf, book Book, held Option[bible.Quotations]) Relinked fails store.Unavailable | Damaged {
+	let mut reader = links.NewReader(book.Code, held)
+	let mut found = []Link{}
+	let rows = try s.File.Read("SELECT ref_code, nodes_json, element_type FROM paragraphs WHERE book_id = ? ORDER BY puborder", []sql.Value{number(book.ID)})
+	for row in rows {
+		let refcode = store.Text(row, 0)
+		let nodes = json.Decode(json.Codec[[]egw.Node]{MaxBytes: 0, MaxDepth: 0}, store.Text(row, 1)) catch {
+		case _:
+			return Damaged{Where: "paragraphs(\(book.ID):\(refcode)).nodes_json"}
+		}
+		found = found.Concat(LinksOf(refcode, reader.Read(links.Paragraph{Nodes: nodes, ElementType: store.Text(row, 2)})))
+	}
+	try s.File.Whole() func(inside store.Writer) fails store.Unavailable {
+		let _ = try inside.Write("DELETE FROM paragraph_bible_refs WHERE para_book_id = ?", []sql.Value{number(book.ID)})
+		for link in found {
+			let _ = try inside.Write("INSERT OR IGNORE INTO paragraph_bible_refs (para_book_id, para_ref_code, bible_book, bible_chapter, bible_verse) VALUES (?, ?, ?, ?, ?)", []sql.Value{number(book.ID), text(link.Refcode), number(link.Book), number(link.Chapter), store.Number(link.Verse)})
+		}
+		try mark(inside)
+	}
+	Relinked{Books: 1, Paragraphs: len(rows), Links: len(found), Waiting: reader.Waiting}
+}

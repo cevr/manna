@@ -1,0 +1,88 @@
+// Package shelf writes the store of the writings, `~/.bible/egw-paragraphs.db`:
+// its layout, a book that comes in, the Bible links of its paragraphs, and how
+// the fetching of each book went. It leaves the file as the TypeScript CLI
+// does: the text of every table, index and trigger is the original's, and so
+// is the order of the writes, so that a killed program leaves the same.
+
+import manna/store
+import sql
+import strconv
+import strings
+import time
+
+// Shelf is the store, open for writing, with the links of its paragraphs read
+// by what it holds of the King James Version.
+type Shelf { File store.Writer }
+
+// Damaged is a row that does not read as what it must be. Where says which.
+type Damaged { Where string }
+
+let layoutName = "egw_paragraphs"
+
+// layout is the layout of this build. A store of another one loses its texts,
+// and every book of it is fetched again.
+let layout = 3
+
+let versionsScript = embedded[string]("versions.sql")
+let olderScript = embedded[string]("older.sql")
+let booksScript = embedded[string]("books.sql")
+let textsScript = embedded[string]("texts.sql")
+let linksScript = embedded[string]("links.sql")
+let incomingScript = embedded[string]("incoming.sql")
+
+let none = []sql.Value{}
+
+func text(s string) sql.Value { sql.Text{S: s} }
+func number(n int) sql.Value  { sql.Int{N: int64(n)} }
+
+// Ready gives the file this build's layout, where it has another or none.
+func Ready(file store.Writer) Shelf fails store.Unavailable {
+	let _ = try file.Write(versionsScript, none)
+	let mut held = 0
+	for row in try file.Read("SELECT version FROM schema_versions WHERE name = ?", []sql.Value{text(layoutName)}) { held = store.Integer(row, 0) }
+	if held != 0 && held != layout {
+		let _ = try file.Write(olderScript, none)
+		if try file.Holds("sync_status") { let _ = try file.Write("UPDATE sync_status SET status = 'pending'", none) }
+	}
+	let _ = try file.Write(booksScript, none)
+	try grown(file, "books", []string{"book_type TEXT", "book_subtype TEXT", "folder_id INTEGER", "section TEXT"})
+	let _ = try file.Write(textsScript, none)
+	try grown(file, "sync_status", []string{"source TEXT", "revision TEXT", "digest TEXT"})
+	let _ = try file.Write("CREATE INDEX IF NOT EXISTS idx_sync_status ON sync_status(status)", none)
+	let _ = try file.Write("INSERT INTO schema_versions (name, version) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET version = excluded.version", []sql.Value{text(layoutName), number(layout)})
+	Shelf{File: file}
+}
+
+// grown gives a table of an older build the columns it lacks.
+func grown(file store.Writer, table string, columns []string) fails store.Unavailable {
+	let mut held = Map[string, bool]{}
+	for row in try file.Read("PRAGMA table_info(\(table))", none) { held[store.Text(row, 1)] = true }
+	for column in columns {
+		let mut named = ""
+		for at in 0..len(column) { if column[at] == ' ' && named == "" { named = strings.Slice(column, 0, at) } }
+		if !held.Get(named).GetOr(false) { let _ = try file.Write("ALTER TABLE \(table) ADD COLUMN \(column)", none) }
+	}
+}
+
+// Now is the time as JavaScript's toISOString writes it.
+func Now() string needs time.Clock {
+	let at = time.Clock.Now()
+	let whole = at.Format(time.RFC3339)
+	let part = strconv.Itoa(1000 + int(time.Milliseconds(at)%1000))
+	strings.TrimSuffix(whole, "Z") + "." + strings.Slice(part, 1, 4) + "Z"
+}
+
+// Book is a book as the store lists it.
+type Book { ID int, Code string, Paragraphs int }
+
+func booksOf(rows []sql.Row) []Book {
+	let mut out = []Book{}
+	for row in rows { out = out.Append(Book{ID: store.Integer(row, 0), Code: store.Text(row, 1), Paragraphs: store.Integer(row, 2)}) }
+	out
+}
+
+// Books is every book, by author and title.
+func Books(s Shelf) []Book fails store.Unavailable { booksOf(try s.File.Read("SELECT book_id, book_code, paragraph_count FROM books ORDER BY book_author, book_title", none)) }
+
+// Coded is the books of a code, in any case of its letters.
+func Coded(s Shelf, code string) []Book fails store.Unavailable { booksOf(try s.File.Read("SELECT book_id, book_code, paragraph_count FROM books WHERE book_code = ? COLLATE NOCASE ORDER BY book_id", []sql.Value{text(code)})) }

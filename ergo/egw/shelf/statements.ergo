@@ -1,0 +1,165 @@
+// stageRows and stageLinks take a list as JSON into the tables that a book
+// waits in.
+let stageRows = `
+  INSERT INTO paragraphs_incoming (
+    book_id, ref_code, para_id, refcode_short, refcode_long,
+    nodes_json, content_text, puborder, element_type, element_subtype,
+    page_number, paragraph_number, is_chapter_heading,
+    created_at, updated_at
+  )
+  SELECT
+    ?1,
+    json_extract(value, '$.ref_code'),
+    json_extract(value, '$.para_id'),
+    json_extract(value, '$.refcode_short'),
+    json_extract(value, '$.refcode_long'),
+    json_extract(value, '$.nodes_json'),
+    json_extract(value, '$.content_text'),
+    json_extract(value, '$.puborder'),
+    json_extract(value, '$.element_type'),
+    json_extract(value, '$.element_subtype'),
+    json_extract(value, '$.page_number'),
+    json_extract(value, '$.paragraph_number'),
+    json_extract(value, '$.is_chapter_heading'),
+    json_extract(value, '$.created_at'),
+    json_extract(value, '$.updated_at')
+  FROM json_each(?2)
+`
+
+let stageLinks = `
+  INSERT INTO paragraph_bible_refs_incoming (
+    para_book_id, para_ref_code, bible_book, bible_chapter, bible_verse
+  )
+  SELECT
+    ?1,
+    json_extract(value, '$.para_ref_code'),
+    json_extract(value, '$.bible_book'),
+    json_extract(value, '$.bible_chapter'),
+    json_extract(value, '$.bible_verse')
+  FROM json_each(?2)
+`
+
+// keepChanges keeps what a book's new text changes: a paragraph is the same
+// one by its id. A book that was not held has no changes.
+let keepChanges = `
+  WITH
+    before AS MATERIALIZED (
+      SELECT COALESCE(para_id, ref_code) AS match_key, ref_code, para_id, refcode_short,
+        content_text, puborder
+      FROM paragraphs WHERE book_id = ?1
+    ),
+    after AS MATERIALIZED (
+      SELECT COALESCE(para_id, ref_code) AS match_key, ref_code, para_id, refcode_short,
+        content_text, puborder
+      FROM paragraphs_incoming WHERE book_id = ?1
+    ),
+    previous AS (SELECT revision FROM sync_status WHERE book_id = ?1)
+  INSERT OR IGNORE INTO paragraph_changes (
+    book_id, ref_code, para_id, refcode_short, kind,
+    before_text, after_text, puborder, from_revision, to_revision, recorded_at
+  )
+  SELECT
+    ?1, a.ref_code, a.para_id, a.refcode_short, 'edited',
+    b.content_text, a.content_text, a.puborder,
+    (SELECT revision FROM previous), ?2, ?3
+  FROM before b
+  JOIN after a ON a.match_key = b.match_key
+  WHERE b.content_text <> a.content_text
+  UNION ALL
+  SELECT
+    ?1, b.ref_code, b.para_id, b.refcode_short, 'removed',
+    b.content_text, NULL, b.puborder,
+    (SELECT revision FROM previous), ?2, ?3
+  FROM before b
+  WHERE NOT EXISTS (SELECT 1 FROM after a WHERE a.match_key = b.match_key)
+  UNION ALL
+  SELECT
+    ?1, a.ref_code, a.para_id, a.refcode_short, 'added',
+    NULL, a.content_text, a.puborder,
+    (SELECT revision FROM previous), ?2, ?3
+  FROM after a
+  WHERE EXISTS (SELECT 1 FROM before)
+    AND NOT EXISTS (SELECT 1 FROM before b WHERE b.match_key = a.match_key)
+`
+
+// swaps put a book's new paragraphs and links in the place of the old: what is
+// gone goes, and, once the book has its row, what differs is changed and what
+// is new is added.
+let swaps = []string{
+	`
+  DELETE FROM paragraph_bible_refs
+  WHERE para_book_id = ?1
+    AND NOT EXISTS (
+        SELECT 1 FROM paragraph_bible_refs_incoming i
+        WHERE i.para_book_id = paragraph_bible_refs.para_book_id
+          AND i.para_ref_code = paragraph_bible_refs.para_ref_code
+          AND i.bible_book = paragraph_bible_refs.bible_book
+          AND i.bible_chapter = paragraph_bible_refs.bible_chapter
+          AND i.bible_verse IS paragraph_bible_refs.bible_verse
+    )
+`,
+	`
+  DELETE FROM paragraphs
+  WHERE book_id = ?1
+    AND NOT EXISTS (
+      SELECT 1 FROM paragraphs_incoming i
+      WHERE i.book_id = paragraphs.book_id AND i.ref_code = paragraphs.ref_code
+    )
+`,
+	`
+  UPDATE paragraphs SET
+    para_id = i.para_id,
+    refcode_short = i.refcode_short,
+    refcode_long = i.refcode_long,
+    nodes_json = i.nodes_json,
+    content_text = i.content_text,
+    puborder = i.puborder,
+    element_type = i.element_type,
+    element_subtype = i.element_subtype,
+    page_number = i.page_number,
+    paragraph_number = i.paragraph_number,
+    is_chapter_heading = i.is_chapter_heading,
+    updated_at = i.updated_at
+  FROM paragraphs_incoming i
+  WHERE paragraphs.book_id = ?1
+    AND i.book_id = paragraphs.book_id
+    AND i.ref_code = paragraphs.ref_code
+    AND (paragraphs.para_id IS NOT i.para_id OR paragraphs.refcode_short IS NOT i.refcode_short OR paragraphs.refcode_long IS NOT i.refcode_long OR paragraphs.nodes_json IS NOT i.nodes_json OR paragraphs.content_text IS NOT i.content_text OR paragraphs.puborder IS NOT i.puborder OR paragraphs.element_type IS NOT i.element_type OR paragraphs.element_subtype IS NOT i.element_subtype OR paragraphs.page_number IS NOT i.page_number OR paragraphs.paragraph_number IS NOT i.paragraph_number OR paragraphs.is_chapter_heading IS NOT i.is_chapter_heading)
+`,
+	`
+  INSERT INTO paragraphs (
+    book_id, ref_code, para_id, refcode_short, refcode_long,
+    nodes_json, content_text, puborder, element_type, element_subtype,
+    page_number, paragraph_number, is_chapter_heading,
+    created_at, updated_at
+  )
+  SELECT
+    book_id, ref_code, para_id, refcode_short, refcode_long,
+    nodes_json, content_text, puborder, element_type, element_subtype,
+    page_number, paragraph_number, is_chapter_heading,
+    created_at, updated_at
+  FROM paragraphs_incoming i
+  WHERE book_id = ?1
+    AND NOT EXISTS (
+      SELECT 1 FROM paragraphs p
+      WHERE p.book_id = i.book_id AND p.ref_code = i.ref_code
+    )
+  ORDER BY puborder
+`,
+	`
+  INSERT INTO paragraph_bible_refs (
+    para_book_id, para_ref_code, bible_book, bible_chapter, bible_verse
+  )
+  SELECT para_book_id, para_ref_code, bible_book, bible_chapter, bible_verse
+  FROM paragraph_bible_refs_incoming i
+  WHERE para_book_id = ?1
+    AND NOT EXISTS (
+        SELECT 1 FROM paragraph_bible_refs p
+        WHERE p.para_book_id = i.para_book_id
+          AND p.para_ref_code = i.para_ref_code
+          AND p.bible_book = i.bible_book
+          AND p.bible_chapter = i.bible_chapter
+          AND p.bible_verse IS i.bible_verse
+    )
+`,
+}

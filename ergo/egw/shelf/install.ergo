@@ -1,0 +1,198 @@
+import json
+import manna/egw
+import manna/javascript
+import manna/store
+import sql
+import time
+
+// Classified is where the library puts a book.
+type Classified { Section Option[string], Type string, Subtype Option[string], Folder int }
+
+// Publication is a book as it comes in.
+type Publication { ID int, Code string, Title string, Author string, Classified Option[Classified] }
+
+// Provenance is where a book's text came from, and which one it is.
+type Provenance { Source string, Revision string, Digest Option[string] }
+
+// incomingRow is a paragraph of a book as it comes in.
+type incomingRow {
+	Refcode   string "ref_code",
+	ID        string "para_id",
+	Short     json.Nullable[string] "refcode_short",
+	Long      json.Nullable[string] "refcode_long",
+	Nodes     string "nodes_json",
+	Text      string "content_text",
+	Order     int "puborder",
+	Element   json.Nullable[string] "element_type",
+	Subtype   json.Nullable[string] "element_subtype",
+	Page      json.Nullable[int] "page_number",
+	Number    json.Nullable[int] "paragraph_number",
+	Heading   int "is_chapter_heading",
+	BookID    int "book_id",
+	CreatedAt string "created_at",
+	UpdatedAt string "updated_at",
+}
+
+// Text is a paragraph before its row is made.
+type Text { ID string, Refcode string, Short Option[string], Nodes []egw.Node, Order int, Element Option[string], Subtype Option[string], Page Option[int], Number Option[int] }
+
+type incomingLink { Refcode string "para_ref_code", Book int "bible_book", Chapter int "bible_chapter", Verse json.Nullable[int] "bible_verse" }
+
+// mostBytes is how much of the paragraphs, as JSON, one statement takes, and
+// mostLinks how many links.
+let mostBytes = 1000000
+let mostLinks = 5000
+
+// Stage is a book on its way in. Its paragraphs wait in tables beside those
+// that are read, until all are there.
+type Stage { shelf Shelf, book Publication, at string, refcodes Map[string, bool], rows []incomingRow, bytes int, links []incomingLink, Count int }
+
+func nullable[T](given Option[T]) json.Nullable[T] {
+	match given {
+	case Some as one:
+		json.NonNull[T]{Value: one.Value}
+	case None:
+		json.Null
+	}
+}
+
+// Start begins to take a book in, and drops what an earlier try left of it.
+func Start(s Shelf, book Publication) Stage fails store.Unavailable needs time.Clock {
+	let _ = try s.File.Write(incomingScript, none)
+	let at = Now()
+	try s.forget(s.File, book.ID)
+	Stage{shelf: s, book: book, at: at, refcodes: Map[string, bool]{}, rows: []incomingRow{}, bytes: 0, links: []incomingLink{}, Count: 0}
+}
+
+// forget empties the tables that books wait in of one book.
+func forget(_ Shelf, file store.Writer, id int) fails store.Unavailable {
+	let _ = try file.Write("DELETE FROM paragraphs_incoming WHERE book_id = ?", []sql.Value{number(id)})
+	let _ = try file.Write("DELETE FROM paragraph_bible_refs_incoming WHERE para_book_id = ?", []sql.Value{number(id)})
+}
+
+// Add takes in a chapter: its paragraphs and their links.
+func Add(stage mut Stage, paragraphs []Text, links []Link) fails store.Unavailable | Damaged {
+	for paragraph in paragraphs {
+		if stage.refcodes.Get(paragraph.Refcode).GetOr(false) { return Damaged{Where: "publication(\(stage.book.ID)).duplicate-refcode"} }
+		stage.refcodes[paragraph.Refcode] = true
+	}
+	for link in links {
+		if !stage.refcodes.Get(link.Refcode).GetOr(false) { return Damaged{Where: "publication(\(stage.book.ID)).bible-reference"} }
+	}
+	for paragraph in paragraphs {
+		let row = stage.rowOf(paragraph)
+		let cost = len(javascript.Compact([]incomingRow{row})) - 1
+		if stage.bytes+cost > mostBytes { try stage.flushRows() }
+		stage.rows = stage.rows.Append(row)
+		stage.bytes += cost
+		stage.Count += 1
+	}
+	for link in links {
+		stage.links = stage.links.Append(incomingLink{Refcode: link.Refcode, Book: link.Book, Chapter: link.Chapter, Verse: nullable(link.Verse)})
+		if len(stage.links) >= mostLinks { try stage.flushLinks() }
+	}
+}
+
+func rowOf(stage Stage, p Text) incomingRow {
+	incomingRow{
+		Refcode:   p.Refcode,
+		ID:        p.ID,
+		Short:     nullable(p.Short),
+		Long:      json.Null,
+		Nodes:     egw.NodesJSON(p.Nodes),
+		Text:      egw.PlainText(p.Nodes),
+		Order:     p.Order,
+		Element:   nullable(p.Element),
+		Subtype:   nullable(p.Subtype),
+		Page:      nullable(p.Page),
+		Number:    nullable(p.Number),
+		Heading:   if egw.IsChapterHeading(p.Element.GetOr("")) { 1 } else { 0 },
+		BookID:    stage.book.ID,
+		CreatedAt: stage.at,
+		UpdatedAt: stage.at,
+	}
+}
+
+func flushRows(stage mut Stage) fails store.Unavailable {
+	if len(stage.rows) == 0 { return }
+	let _ = try stage.shelf.File.Write(stageRows, []sql.Value{number(stage.book.ID), text(javascript.Compact(stage.rows))})
+	stage.rows = []incomingRow{}
+	stage.bytes = 0
+}
+
+func flushLinks(stage mut Stage) fails store.Unavailable {
+	if len(stage.links) == 0 { return }
+	let _ = try stage.shelf.File.Write(stageLinks, []sql.Value{number(stage.book.ID), text(javascript.Compact(stage.links))})
+	stage.links = []incomingLink{}
+}
+
+// Finish puts the book in the place of the one held, as one write, and gives
+// how many paragraphs it has. Only what differs is written, and what changed
+// from the text held before is kept under the new revision.
+func Finish(stage mut Stage, from Provenance) int fails store.Unavailable | Damaged {
+	try stage.flushRows()
+	try stage.flushLinks()
+	let id = number(stage.book.ID)
+	let mut counted = -1
+	for row in try stage.shelf.File.Read("SELECT COUNT(*) AS count FROM paragraphs_incoming WHERE book_id = ?", []sql.Value{id}) { counted = store.Integer(row, 0) }
+	if counted != stage.Count { return Damaged{Where: "publication(\(stage.book.ID)).staged-count"} }
+	let whole = *stage
+	try stage.shelf.File.Whole() func(inside store.Writer) fails store.Unavailable {
+		let _ = try inside.Write(keepChanges, []sql.Value{id, text(from.Revision), text(whole.at)})
+		for statement in swaps[0:2] { let _ = try inside.Write(statement, []sql.Value{id}) }
+		try writeBook(inside, whole)
+		for statement in swaps[2:] { let _ = try inside.Write(statement, []sql.Value{id}) }
+		let _ = try inside.Write(
+			"INSERT INTO sync_status (book_id, book_code, status, error_message, last_attempt, paragraph_count, source, revision, digest) VALUES (?, ?, 'success', NULL, ?, ?, ?, ?, ?) ON CONFLICT(book_id) DO UPDATE SET book_code = excluded.book_code, status = excluded.status, error_message = NULL, last_attempt = excluded.last_attempt, paragraph_count = excluded.paragraph_count, source = excluded.source, revision = excluded.revision, digest = excluded.digest",
+			[]sql.Value{id, text(whole.book.Code), text(whole.at), number(whole.Count), text(from.Source), text(from.Revision), store.Words(from.Digest)},
+		)
+		try whole.shelf.forget(inside, whole.book.ID)
+	}
+	stage.Count
+}
+
+func writeBook(file store.Writer, stage Stage) fails store.Unavailable {
+	let book = stage.book
+	let plain = []sql.Value{number(book.ID), text(book.Code), text(book.Title), text(book.Author), number(stage.Count), text(stage.at)}
+	match book.Classified {
+	case Some as placed:
+		let p = placed.Value
+		let _ = try file.Write(
+			"INSERT INTO books (book_id, book_code, book_title, book_author, paragraph_count, created_at, book_type, book_subtype, folder_id, section) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "+renewed+", book_type = excluded.book_type, book_subtype = excluded.book_subtype, folder_id = excluded.folder_id, section = excluded.section",
+			plain.Concat([]sql.Value{text(p.Type), store.Words(p.Subtype), number(p.Folder), store.Words(p.Section)}),
+		)
+	case None:
+		let _ = try file.Write("INSERT INTO books (book_id, book_code, book_title, book_author, paragraph_count, created_at) VALUES (?, ?, ?, ?, ?, ?) "+renewed, plain)
+	}
+}
+
+let renewed = "ON CONFLICT(book_id) DO UPDATE SET book_code = excluded.book_code, book_title = excluded.book_title, book_author = excluded.book_author, paragraph_count = excluded.paragraph_count"
+
+// Status is how the last fetching of a book went.
+type Status { ID int, Done bool, Provenance Provenance }
+
+// Statuses is the status of every book that has one.
+func Statuses(s Shelf) []Status fails store.Unavailable { statusesOf(try s.File.Read("SELECT book_id, status, source, revision, digest FROM sync_status ORDER BY book_code", none)) }
+
+func statusesOf(rows []sql.Row) []Status {
+	let mut out = []Status{}
+	for row in rows {
+		let from = Provenance{Source: store.Text(row, 2), Revision: store.Text(row, 3), Digest: store.Optional(row, 4)}
+		out = out.Append(Status{ID: store.Integer(row, 0), Done: store.Text(row, 1) == "success", Provenance: from})
+	}
+	out
+}
+
+// Holds says whether the store has a book's text from there already.
+func Holds(s Shelf, id int, from Provenance) bool fails store.Unavailable {
+	for status in statusesOf(try s.File.Read("SELECT book_id, status, source, revision, digest FROM sync_status WHERE book_id = ?", []sql.Value{number(id)})) {
+		let held = status.Provenance
+		return status.Done && held.Source == from.Source && held.Revision == from.Revision && (from.Digest == None || held.Digest == from.Digest)
+	}
+	false
+}
+
+// Failed keeps why a book could not be fetched.
+func Failed(s Shelf, id int, code string, reason string) fails store.Unavailable needs time.Clock {
+	let _ = try s.File.Write("INSERT INTO sync_status (book_id, book_code, status, error_message, last_attempt, paragraph_count) VALUES (?, ?, 'failed', ?, ?, 0) ON CONFLICT(book_id) DO UPDATE SET status = excluded.status, error_message = excluded.error_message, last_attempt = excluded.last_attempt, paragraph_count = excluded.paragraph_count", []sql.Value{number(id), text(code), text(reason), text(Now())})
+}

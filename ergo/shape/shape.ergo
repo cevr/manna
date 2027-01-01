@@ -1,0 +1,166 @@
+// Package shape reads untyped JSON as a record expects it and, where it is not
+// that, says so in the words of Effect's Schema, which the TypeScript CLI
+// prints and keeps in its stores.
+
+import json
+import manna/javascript
+import math
+import strconv
+import strings
+
+// Value is a part of a JSON text, and the way to it.
+type Value { of json.Value, path string }
+
+// Wrong is why a part is not what it must be.
+type Wrong { Expected string, Path string }
+
+// NotJSON is a text that is no JSON, in the words of Bun's JSON.parse.
+type NotJSON { Reason string }
+
+// Words is a Wrong as Schema writes it.
+func Words(w Wrong) string { if w.Path == "" { w.Expected } else { w.Expected + "\n  at " + w.Path } }
+
+// Missing is what an absent value may be, in Schema's words: Needed may not be
+// absent, OrNull may be null, Optional may be left out, and Nullable may be either.
+type Missing string where matches(it, "( [|] null)?( [|] undefined)?")
+let Needed Missing = ""
+let OrNull Missing = " | null"
+let Optional Missing = " | undefined"
+let Nullable Missing = " | null | undefined"
+
+func Parse(text string) Value fails NotJSON {
+	match javascript.NotJSON(text) {
+	case Some as reason:
+		return NotJSON{Reason: reason.Value}
+	case None:
+	}
+	Value{of: json.Literal(text), path: ""}
+}
+
+// Expect is a Wrong about v itself.
+func Expect(v Value, expected string) Wrong { Wrong{Expected: expected, Path: v.path} }
+
+// Field is the member of a record, None where it is left out. Of a repeated
+// key the last counts.
+func Field(v Value, name string) Option[Value] fails Wrong {
+	let mut found Option[Value] = None
+	match v.of {
+	case json.Object as record:
+		for member in record.Members { if member.Key == name { found = Some[Value]{Value: Value{of: member.Value, path: v.path + "[\"" + name + "\"]"}} } }
+	case _:
+		return v.Expect("Expected object")
+	}
+	found
+}
+
+// Must is a member that a record has to have.
+func Must(v Value, name string) Value fails Wrong {
+	match try v.Field(name) {
+	case Some as found:
+		found.Value
+	case None:
+		return Wrong{Expected: "Missing key", Path: v.path + "[\"" + name + "\"]"}
+	}
+}
+
+// Given is a member that may be left out and, where missing says so, be null.
+func Given(v Value, name string, missing Missing) Option[Value] fails Wrong {
+	match try v.Field(name) {
+	case Some as found:
+		if missing == Nullable && found.Value.of == json.Null { None } else { found }
+	case None:
+		None
+	}
+}
+
+// Text, Number, Flag and List are v as what each is named for. missing is what
+// else the record would take there.
+func Text(v Value, missing Missing) string fails Wrong {
+	match v.of {
+	case json.Str as text:
+		text.Value
+	case _:
+		return v.Expect("Expected string" + string(missing))
+	}
+}
+
+func Number(v Value, missing Missing) float64 fails Wrong {
+	match v.of {
+	case json.Num as n:
+		let read = strconv.ParseFloat(n.Wire()) catch {
+		case _:
+			return v.Expect("Expected a finite number")
+		}
+		if math.IsInf(read, 0) { return v.Expect("Expected a finite number") }
+		read
+	case _:
+		return v.Expect("Expected number" + string(missing))
+	}
+}
+
+func Flag(v Value, missing Missing) bool fails Wrong {
+	match v.of {
+	case json.Boolean as flag:
+		flag.Value
+	case _:
+		return v.Expect("Expected boolean" + string(missing))
+	}
+}
+
+func List(v Value, missing Missing) []Value fails Wrong {
+	match v.of {
+	case json.Array as list:
+		let mut out = []Value{}
+		for at, item in list.Items { out = out.Append(Value{of: item, path: v.path + "[" + strconv.Itoa(at) + "]"}) }
+		out
+	case _:
+		return v.Expect("Expected array" + string(missing))
+	}
+}
+
+// most is the greatest whole number that JavaScript counts to one by one.
+let most = 9007199254740991.0
+
+// Whole is v as a whole number.
+func Whole(v Value) int fails Wrong {
+	let n = try v.Number(Needed)
+	if n != math.Floor(n) || n > most || n < -most { return v.Expect("Expected an integer") }
+	int(n)
+}
+
+// Above is v as a whole number of more than 0.
+func Above(v Value) int fails Wrong {
+	let n = try v.Whole()
+	if n <= 0 { return v.Expect("Expected a value greater than 0") }
+	n
+}
+
+// Trimmed is v as a text that has some and neither starts nor ends with space.
+func Trimmed(v Value) string fails Wrong {
+	let text = try v.Text(Needed)
+	if javascript.Trim(text) != text { return v.Expect("Expected a string with no leading or trailing whitespace") }
+	if text == "" { return v.Expect("Expected a value with a length of at least 1") }
+	text
+}
+
+// Like is v as a text that fits, where pattern is how the original writes what
+// fits.
+func Like(v Value, pattern string, fits func(text string) bool) string fails Wrong {
+	let text = try v.Text(Needed)
+	if !fits(text) { return v.Expect("Expected a string matching the RegExp " + pattern) }
+	text
+}
+
+// OneOf is v as one of some texts.
+func OneOf(v Value, texts []string) string fails Wrong {
+	let mut named = []string{}
+	for text in texts { named = named.Append("\"" + text + "\"") }
+	let wrong = v.Expect("Expected " + strings.Join(named, " | "))
+	match v.of {
+	case json.Str as given:
+		for text in texts { if given.Value == text { return text } }
+		return wrong
+	case _:
+		return wrong
+	}
+}

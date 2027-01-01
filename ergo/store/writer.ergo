@@ -1,0 +1,133 @@
+import github.com/cevr/ergo/modules/sqlite/sqlite
+import scope
+import sql
+import strings
+import sync
+
+// Writer is an open file that this process writes to, in a transaction or
+// not. It is never closed: the process holds it to its end, and the log of
+// last writes stays beside the file, as the TypeScript CLI leaves it.
+// Tasks share it: one writes at a time, and a transaction is one write.
+type Writer { db sql.DB, gate sync.Semaphore, held Option[sql.Conn] }
+
+// memory is a store that no file holds.
+let memory = ":memory:"
+
+// options are those of @effect/sql-sqlite-bun, and Bun's own: a wait of five
+// seconds at a lock, and no check of foreign keys. Only a store that is
+// written to keeps a log of last writes.
+func options(log bool) sqlite.Options { sqlite.Options{BusyTimeoutMs: 5000, WAL: log, ForeignKeys: false, Synchronous: if log { "NORMAL" } else { "" }} }
+
+// OpenWriter opens the file at path, an absolute one, and makes it where there
+// is none.
+func OpenWriter(path string) Writer fails Unavailable needs go.Foreign { try opened("file:"+escaped(path), true) }
+
+// OpenExisting opens the file at path to write to it, and makes none.
+func OpenExisting(path string) Writer fails Unavailable needs go.Foreign { try opened("file:"+escaped(path)+"?mode=rw", true) }
+
+// OpenAsIs opens the file at path for reading only. quiet says that no log
+// lies beside it: nothing is then written there, not even a lock.
+func OpenAsIs(path string, quiet bool) Writer fails Unavailable needs go.Foreign { try opened("file:"+escaped(path)+"?mode=ro"+if quiet { "&immutable=1" } else { "" }, false) }
+
+// OpenNothing is an empty store in memory.
+func OpenNothing() Writer fails Unavailable needs go.Foreign { try opened(memory, false) }
+
+func opened(name string, log bool) Writer fails Unavailable needs go.Foreign {
+	let db = sqlite.OpenWith(name, options(log)) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return plain(e)
+	}
+	Writer{db: db, gate: sync.NewSemaphore(1), held: None}
+}
+
+// plain is a failure in SQLite's own words, without the driver's: a kind
+// before them, the code after them.
+func plain(e sql.Failure) Unavailable {
+	let said = unavailable(e).Reason
+	let code = strings.LastIndex(said, " (")
+	let words = if code >= 0 && strings.HasSuffix(said, ")") { strings.Slice(said, 0, code) } else { said }
+	Unavailable{Reason: strings.TrimPrefix(words, "SQL logic error: ")}
+}
+
+// Write runs a statement, or a script without args, and gives how many rows it changed.
+func Write(w Writer, statement string, args []sql.Value) int fails Unavailable {
+	let result = match w.held {
+	case Some as held:
+		held.Value.Exec(statement, args) catch {
+		case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+			return plain(e)
+		}
+	case None:
+		sync.With(w.gate) { try w.db.Exec(statement, args) } catch {
+		case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+			return plain(e)
+		}
+	}
+	int(result.Affected)
+}
+
+// Read is the rows a statement gives.
+func Read(w Writer, statement string, args []sql.Value) []sql.Row fails Unavailable {
+	match w.held {
+	case Some as held:
+		held.Value.Query(statement, args) catch {
+		case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+			return plain(e)
+		}
+	case None:
+		sync.With(w.gate) { try w.db.Query(statement, args) } catch {
+		case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+			return plain(e)
+		}
+	}
+}
+
+// Whole runs body as one transaction of w: all of what it writes, or, when it
+// fails, nothing. A transaction within another is part of that one.
+func Whole[T, E, R](w Writer, body func(inside Writer) T fails E needs R) T fails E | Unavailable needs R {
+	match w.held {
+	case Some:
+		try body(w)
+	case None:
+		try sync.With(w.gate) { try transaction(w, body) }
+	}
+}
+
+func transaction[T, E, R](w Writer, body func(inside Writer) T fails E needs R) T fails E | Unavailable needs R {
+	let held = w.db.Begin() catch {
+	case sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return plain(e)
+	}
+	let mut ended = false
+	scope.OnExit() { if !ended { held.Rollback() } }
+	let value = try body(Writer{db: w.db, gate: w.gate, held: Some[sql.Conn]{Value: held}})
+	ended = true
+	held.Commit() catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return plain(e)
+	}
+	value
+}
+
+// Holds says whether the store has a table of that name.
+func Holds(w Writer, table string) bool fails Unavailable { len(try w.Read("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?", []sql.Value{sql.Text{S: table}})) > 0 }
+
+// Words and Number are a value as a statement takes it, and an absent one as
+// NULL.
+func Words(text Option[string]) sql.Value {
+	match text {
+	case Some as given:
+		sql.Text{S: given.Value}
+	case None:
+		sql.Null
+	}
+}
+
+func Number(n Option[int]) sql.Value {
+	match n {
+	case Some as given:
+		sql.Int{N: int64(given.Value)}
+	case None:
+		sql.Null
+	}
+}

@@ -1,0 +1,184 @@
+// Package local is a book that the library does not have: a folder with the
+// book as JSON, its plan as the store's rows, and the book in the store.
+
+import filepath
+import fs
+import json
+import manna/egw/citations
+import manna/javascript
+import manna/shape
+import strconv
+import strings
+
+// Paragraph is a paragraph as its editor gives it: the page it starts on, and
+// what its text leaves open about the chapter it cites.
+type Paragraph {
+	Page   int "page",
+	Kind   string "kind",
+	Text   string "text",
+	Level  json.Optional[int] "level",
+	Place  json.Optional[string] "place",
+	Placed json.Optional[[]Placed] "placed",
+}
+
+// Placed is the chapter of a citation that does not print it.
+type Placed { Printed string "printed", Place string "place" }
+
+type Source { URL string "url", SHA256 string "sha256", Note json.Optional[string] "note" }
+
+// Meta is what the book is.
+type Meta { Code string "code", Title string "title", Author string "author", Year int "year", Publisher string "publisher", Shelf string "shelf", Source Source "source" }
+
+// Book is a book in its folder.
+type Book { Meta Meta "meta", Paragraphs []Paragraph "paragraphs" }
+
+// Malformed is a file, or a line of it, that is not what a book's must be.
+type Malformed { Path string, Reason string }
+
+let metaFile = "book.json"
+let textFile = "paragraphs.jsonl"
+let kinds = []string{"heading", "paragraph", "question", "answer", "table", "note"}
+
+// ReadBook reads the book in a folder.
+func ReadBook(files fs.Host, folder string) Book fails Malformed {
+	let metaPath = filepath.Join([]string{folder, metaFile})
+	let textPath = filepath.Join([]string{folder, textFile})
+	let reader = citations.NewReader(None)
+	let meta = metaOf(try parsed(try fileText(files, metaPath), metaPath)) catch {
+	case shape.Wrong as e:
+		return Malformed{Path: metaPath, Reason: e.Words()}
+	}
+	let mut paragraphs = []Paragraph{}
+	for at, line in strings.Split(try fileText(files, textPath), "\n") {
+		if javascript.Trim(line) == "" { continue }
+		let where = textPath + ":" + strconv.Itoa(at+1)
+		let paragraph = paragraphOf(reader, try parsed(line, where)) catch {
+		case shape.Wrong as e:
+			return Malformed{Path: where, Reason: e.Words()}
+		}
+		paragraphs = paragraphs.Append(paragraph)
+	}
+	if len(paragraphs) == 0 { return wrongBook(folder, "Expected a value with a length of at least 1") }
+	for at in 1..len(paragraphs) {
+		if paragraphs[at].Page < paragraphs[at-1].Page { return wrongBook(folder, "pages run in reading order: a paragraph never starts on an earlier page than the one before it") }
+	}
+	Book{Meta: meta, Paragraphs: paragraphs}
+}
+
+func wrongBook(folder string, expected string) Malformed { Malformed{Path: folder, Reason: shape.Wrong{Expected: expected, Path: "[\"paragraphs\"]"}.Words()} }
+
+func fileText(files fs.Host, path string) string fails Malformed {
+	let bytes = files.ReadFile(path) catch {
+	case fs.NotFound:
+		return unread(path, "NotFound")
+	case fs.Denied:
+		return unread(path, "PermissionDenied")
+	case fs.Failed:
+		return unread(path, "BadResource")
+	}
+	javascript.Decoded(bytes)
+}
+
+func unread(path string, why string) Malformed { Malformed{Path: path, Reason: why + ": FileSystem.readFile (" + path + ")"} }
+
+func parsed(text string, path string) shape.Value fails Malformed {
+	shape.Parse(text) catch {
+	case shape.NotJSON:
+		return Malformed{Path: path, Reason: "Expected a valid JSON string"}
+	}
+}
+
+func metaOf(v shape.Value) Meta fails shape.Wrong {
+	let code = try (try v.Must("code")).Like("^[A-Za-z0-9][A-Za-z0-9-]{0,15}$", codeFits)
+	let title = try (try v.Must("title")).Trimmed()
+	let author = try (try v.Must("author")).Trimmed()
+	let printed = try v.Must("year")
+	let year = try printed.Whole()
+	if year < 1 || year > 9999 { return printed.Expect("Expected a value between 1 and 9999") }
+	let publisher = try (try v.Must("publisher")).Trimmed()
+	let shelf = try (try v.Must("shelf")).Like("^[a-z][a-z0-9-]*$", shelfFits)
+	let source = try v.Must("source")
+	let url = try (try source.Must("url")).Like("^https?:\\/\\/\\S+$", urlFits)
+	let sum = try (try source.Must("sha256")).Like("^[a-f0-9]{64}$", sumFits)
+	let note = match try source.Given("note", shape.Optional) {
+	case Some as given:
+		json.Present[string]{Value: try given.Value.Text(shape.Optional)}
+	case None:
+		json.Absent
+	}
+	Meta{Code: code, Title: title, Author: author, Year: year, Publisher: publisher, Shelf: shelf, Source: Source{URL: url, SHA256: sum, Note: note}}
+}
+
+func small(c byte) bool { c >= 'a' && c <= 'z' }
+func digit(c byte) bool { c >= '0' && c <= '9' }
+
+func codeFits(text string) bool {
+	for at in 0..len(text) {
+		let c = text[at]
+		if !small(c) && !(c >= 'A' && c <= 'Z') && !digit(c) && (c != '-' || at == 0) { return false }
+	}
+	len(text) >= 1 && len(text) <= 16
+}
+
+func shelfFits(text string) bool {
+	for at in 0..len(text) {
+		let c = text[at]
+		if !small(c) && (at == 0 || !digit(c) && c != '-') { return false }
+	}
+	text != ""
+}
+
+func sumFits(text string) bool {
+	for at in 0..len(text) { if !digit(text[at]) && !(text[at] >= 'a' && text[at] <= 'f') { return false } }
+	len(text) == 64
+}
+
+func urlFits(text string) bool {
+	let rest = strings.TrimPrefix(strings.TrimPrefix(text, "https://"), "http://")
+	rest != "" && rest != text && len(javascript.Fields(rest)) == 1 && javascript.Trim(rest) == rest
+}
+
+func paragraphOf(reader citations.Reader, v shape.Value) Paragraph fails shape.Wrong {
+	let page = try (try v.Must("page")).Above()
+	let kind = try (try v.Must("kind")).OneOf(kinds)
+	let text = try (try v.Must("text")).Trimmed()
+	let level = match try v.Given("level", shape.Optional) {
+	case Some as given:
+		json.Present[int]{Value: try levelOf(given.Value)}
+	case None:
+		json.Absent
+	}
+	let place = match try v.Given("place", shape.Optional) {
+	case Some as given:
+		json.Present[string]{Value: try placeOf(reader, given.Value, shape.Optional)}
+	case None:
+		json.Absent
+	}
+	let placed = match try v.Given("placed", shape.Optional) {
+	case Some as given:
+		let mut all = []Placed{}
+		for one in try given.Value.List(shape.Optional) {
+			let printed = try (try one.Must("printed")).Trimmed()
+			all = all.Append(Placed{Printed: printed, Place: try placeOf(reader, try one.Must("place"), shape.Needed)})
+		}
+		json.Present[[]Placed]{Value: all}
+	case None:
+		json.Absent
+	}
+	Paragraph{Page: page, Kind: kind, Text: text, Level: level, Place: place, Placed: placed}
+}
+
+func levelOf(v shape.Value) int fails shape.Wrong {
+	let n = v.Number(shape.Needed) catch {
+	case shape.Wrong:
+		return v.Expect("Expected 1 | 2 | 3 | undefined")
+	}
+	if n != 1.0 && n != 2.0 && n != 3.0 { return v.Expect("Expected 1 | 2 | 3") }
+	int(n)
+}
+
+func placeOf(reader citations.Reader, v shape.Value, missing shape.Missing) string fails shape.Wrong {
+	let text = try v.Text(missing)
+	if reader.PlaceOf(text) == None { return v.Expect("a chapter the KJV has, as \"Exodus 16\"") }
+	text
+}

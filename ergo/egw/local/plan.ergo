@@ -1,0 +1,99 @@
+import json
+import manna/bible
+import manna/egw
+import manna/egw/citations
+import manna/javascript
+import strconv
+
+// Miss is a citation that a book prints and no link is made of: where it is,
+// and the chapter that it may be of.
+type Miss { Refcode string, Printed string, Candidate Option[string] }
+
+// row is a paragraph as the store keeps it.
+type row { Refcode string, Nodes []egw.Node, Order int, Element string, Subtype Option[string], Page int, Number Option[int], Heading bool }
+
+// plan is a book as the store keeps it, with what its reading found.
+type plan { ID int, Code string, Rows []row, Citations int, Converted int, OwnLinks int, Unread []Miss, Unlinked []Miss }
+
+// firstID starts the ids of local books: the library's own are far below.
+let firstID = 900000000
+let manyIDs = 90000000
+
+// idOf is the id of a local book, a hash of its code.
+func idOf(code string) int {
+	let mut hash = 0x811c9dc5
+	for unit in javascript.Units(upper(code)) { hash = ((hash ^ unit) * 0x01000193) & 0xffffffff }
+	firstID + hash%manyIDs
+}
+
+// upper is a code with its small letters as capitals: it has no others.
+func upper(code string) string {
+	let mut out = []byte{}
+	for at in 0..len(code) { out = out.Append(if small(code[at]) { code[at] - 'a' + 'A' } else { code[at] }) }
+	out.Text()
+}
+
+func planOf(book Book, held Option[bible.Quotations]) plan {
+	let reader = citations.NewReader(held)
+	let code = book.Meta.Code
+	let mut onPage = Map[int, int]{}
+	let mut made = plan{ID: idOf(code), Code: code, Rows: []row{}, Citations: 0, Converted: 0, OwnLinks: 0, Unread: []Miss{}, Unlinked: []Miss{}}
+	for at, paragraph in book.Paragraphs {
+		let heading = paragraph.Kind == "heading"
+		let mut short = code + " " + strconv.Itoa(paragraph.Page)
+		let mut number Option[int] = None
+		if !heading {
+			let next = onPage.Get(paragraph.Page).GetOr(0) + 1
+			onPage[paragraph.Page] = next
+			number = Some[int]{Value: next}
+			short = short + "." + strconv.Itoa(next)
+		}
+		let reading = readingOf(reader, paragraph)
+		made.Citations += len(reading.Citations)
+		for cited in reading.Citations { if cited.Converted { made.Converted += 1 } }
+		made.OwnLinks += linksOf(reading)
+		for printed in reading.Unread { made.Unread = made.Unread.Append(Miss{Refcode: short, Printed: printed, Candidate: None}) }
+		for missed in reading.Unlinked { made.Unlinked = made.Unlinked.Append(Miss{Refcode: short, Printed: missed.Printed, Candidate: missed.Candidate}) }
+		made.Rows = made.Rows.Append(row{
+			Refcode: short,
+			Nodes:   reading.Nodes,
+			Order:   at + 1,
+			Element: if heading { "h" + strconv.Itoa(json.OptionOf(paragraph.Level).GetOr(2)) } else if paragraph.Kind == "table" { "table" } else { "p" },
+			Subtype: if heading { None } else if paragraph.Kind == "table" { Some[string]{Value: "table1"} } else { Some[string]{Value: "standard-indented"} },
+			Page:    paragraph.Page,
+			Number:  number,
+			Heading: heading,
+		})
+	}
+	made
+}
+
+func readingOf(reader citations.Reader, paragraph Paragraph) citations.Reading {
+	if paragraph.Kind == "table" { return reader.ReadTable(paragraph.Text) }
+	let start = match paragraph.Place {
+	case json.Present as named:
+		reader.PlaceOf(named.Value)
+	case json.Absent:
+		None
+	}
+	let mut placed = []citations.Placed{}
+	for one in json.OptionOf(paragraph.Placed).GetOr([]Placed{}) {
+		match reader.PlaceOf(one.Place) {
+		case Some as at:
+			placed = placed.Append(citations.Placed{Printed: one.Printed, At: at.Value})
+		case None:
+		}
+	}
+	reader.Read(paragraph.Text, start, placed)
+}
+
+// linksOf counts the verses and whole chapters that a paragraph cites, each
+// once.
+func linksOf(reading citations.Reading) int {
+	let mut seen = Map[string, bool]{}
+	for cited in reading.Citations {
+		for verse in cited.Verses { seen["\(cited.Book).\(verse.Chapter).\(verse.Number)"] = true }
+		for chapter in cited.Chapters { seen["\(cited.Book).\(chapter)."] = true }
+	}
+	seen.Len()
+}

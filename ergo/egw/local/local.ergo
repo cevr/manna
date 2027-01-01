@@ -1,0 +1,172 @@
+import hex
+import manna/bible
+import manna/egw
+import manna/egw/links
+import manna/egw/shelf
+import manna/javascript
+import manna/store
+import sha256
+import sql
+import strings
+import time
+
+// Refused is a book that is not added or removed, and why.
+type Refused { Reason string }
+
+// Added is how the adding of a book went. Outcome is "added", "replaced",
+// "unchanged" or "dry-run", and Waiting counts the links that only the King
+// James Version could settle.
+type Added { Code string, ID int, Outcome string, Paragraphs int, Citations int, Converted int, OwnLinks int, Links int, Waiting int, Unread []Miss, Unlinked []Miss, Digest string }
+
+// Removed is what went with a book.
+type Removed { Code string "code", ID int "bookId", Paragraphs int "paragraphs", Links int "links" }
+
+// Found is a book read, checked against a store, and not yet added.
+type Found { book Book, plan plan, held Option[bible.Quotations], digest string, waiting int }
+
+type localBook { ID int, Code string, Digest string }
+
+let none = []sql.Value{}
+
+func text(s string) sql.Value { sql.Text{S: s} }
+func number(n int) sql.Value  { sql.Int{N: int64(n)} }
+
+// Require refuses a file that is not a store of the writings. name is what to
+// call it.
+func Require(file store.Writer, name string) fails Refused | store.Unavailable {
+	for table in []string{"books", "paragraphs"} { if !try file.Holds(table) { return Refused{Reason: name + " is not a paragraph database: it has no books and paragraphs tables"} } }
+}
+
+// Check reads a book as the store would hold it, and refuses one that takes
+// the code or the id of another.
+func Check(file store.Writer, book Book) Found fails Refused | store.Unavailable {
+	let held = if try file.Holds("paragraphs") { try shelf.Quotations(file) } else { None }
+	let plan_ = planOf(book, held)
+	let mut reader = links.NewReader(plan_.Code, held)
+	for one in plan_.Rows { let _ = reader.Read(links.Paragraph{Nodes: one.Nodes, ElementType: one.Element}) }
+	let digest = "sha256:" + hex.Encode(sha256.Sum(javascript.Compact(book)))
+	let _ = try before(file, plan_)
+	Found{book: book, plan: plan_, held: held, digest: digest, waiting: reader.Waiting}
+}
+
+// before is the local book that a plan takes the place of.
+func before(file store.Writer, plan_ plan) Option[localBook] fails Refused | store.Unavailable {
+	let local = if try file.Holds("local_books") { localOf(try file.Read("SELECT book_id, book_code, digest FROM local_books", none)) } else { []localBook{} }
+	let mut others = []string{}
+	if try file.Holds("books") {
+		for row in try file.Read("SELECT book_id, book_code FROM books WHERE book_id = ? OR lower(book_code) = lower(?)", []sql.Value{number(plan_.ID), text(plan_.Code)}) {
+			let id = store.Integer(row, 0)
+			if id != plan_.ID || withID(local, id) == None { others = others.Append("\(store.Text(row, 1)) (id \(id))") }
+		}
+	}
+	if len(others) > 0 { return Refused{Reason: plan_.Code + " collides with " + strings.Join(others, ", ") + ": a local book never shares a code or an id with another book"} }
+	withID(local, plan_.ID)
+}
+
+func localOf(rows []sql.Row) []localBook {
+	let mut out = []localBook{}
+	for row in rows { out = out.Append(localBook{ID: store.Integer(row, 0), Code: store.Text(row, 1), Digest: store.Text(row, 2)}) }
+	out
+}
+
+func withID(local []localBook, id int) Option[localBook] {
+	for book in local { if book.ID == id { return Some[localBook]{Value: book} } }
+	None
+}
+
+// Planned is what adding the book would do.
+func Planned(f Found) Added { f.report("dry-run", 0) }
+
+func report(f Found, outcome string, links_ int) Added {
+	let p = f.plan
+	Added{Code: p.Code, ID: p.ID, Outcome: outcome, Paragraphs: len(p.Rows), Citations: p.Citations, Converted: p.Converted, OwnLinks: p.OwnLinks, Links: links_, Waiting: f.waiting, Unread: p.Unread, Unlinked: p.Unlinked, Digest: f.digest}
+}
+
+// Add writes the book as one write, in the place of the one that had its code.
+func Add(s shelf.Shelf, f Found) Added fails Refused | store.Unavailable | shelf.Damaged needs time.Clock {
+	let old = try before(s.File, f.plan)
+	match old {
+	case Some as same:
+		if same.Value.Digest == f.digest { return f.report("unchanged", 0) }
+	case None:
+	}
+	let at = shelf.Now()
+	let wrote = try s.File.Whole() func(inside store.Writer) int fails store.Unavailable | shelf.Damaged {
+		let meta = f.book.Meta
+		let _ = try inside.Write(localScript, none)
+		try deleted(inside, f.plan.ID)
+		try writeRows(inside, f, at)
+		let _ = try inside.Write(
+			"INSERT INTO local_books (book_id, book_code, digest, year, publisher, source_url, source_sha256, added_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+			[]sql.Value{number(f.plan.ID), text(meta.Code), text(f.digest), number(meta.Year), text(meta.Publisher), text(meta.Source.URL), text(meta.Source.SHA256), text(at)},
+		)
+		(try shelf.Shelf{File: inside}.Relink([]string{meta.Code}, f.held)).Links
+	}
+	f.report(if old == None { "added" } else { "replaced" }, wrote)
+}
+
+let localScript = embedded[string]("local_books.sql")
+
+func deleted(file store.Writer, id int) fails store.Unavailable {
+	for statement in []string{"DELETE FROM paragraph_bible_refs WHERE para_book_id = ?", "DELETE FROM paragraphs WHERE book_id = ?", "DELETE FROM books WHERE book_id = ?", "DELETE FROM local_books WHERE book_id = ?"} { let _ = try file.Write(statement, []sql.Value{number(id)}) }
+}
+
+func writeRows(file store.Writer, f Found, at string) fails store.Unavailable {
+	let meta = f.book.Meta
+	let mut verses = Map[string, string]{}
+	for row in try file.Read("SELECT refcode_short, para_id FROM paragraphs WHERE book_id = ?", []sql.Value{number(shelf.KingJames)}) { verses[store.Text(row, 0)] = store.Text(row, 1) }
+	let _ = try file.Write(
+		"INSERT INTO books (book_id, book_code, book_title, book_author, paragraph_count, created_at, book_type, book_subtype, folder_id, section) VALUES (?, ?, ?, ?, ?, ?, 'book', NULL, NULL, ?)",
+		[]sql.Value{number(f.plan.ID), text(meta.Code), text(meta.Title), text(meta.Author), number(len(f.plan.Rows)), text(at), text(meta.Shelf)},
+	)
+	for one in f.plan.Rows {
+		let refcode = text("\(f.plan.ID).\(one.Order)")
+		let nodes = withLinks(one.Nodes, verses)
+		let _ = try file.Write(
+			"INSERT INTO paragraphs (book_id, ref_code, para_id, refcode_short, refcode_long, nodes_json, content_text, puborder, element_type, element_subtype, page_number, paragraph_number, is_chapter_heading, created_at, updated_at) VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+			[]sql.Value{number(f.plan.ID), refcode, refcode, text(one.Refcode), text(egw.NodesJSON(nodes)), text(egw.PlainText(one.Nodes)), number(one.Order), text(one.Element), store.Words(one.Subtype), number(one.Page), store.Number(one.Number), number(if one.Heading { 1 } else { 0 }), text(at), text(at)},
+		)
+	}
+}
+
+// withLinks is nodes whose links name the verse's paragraph of the King James
+// Version, where the store holds it.
+func withLinks(nodes []egw.Node, verses Map[string, string]) []egw.Node {
+	let mut out = []egw.Node{}
+	for node in nodes {
+		out = out.Append(match node {
+		case egw.ScriptureRef as link:
+			egw.ScriptureRef{..link, DataLink: verses.Get(shelf.KingJamesRefcode(link.Title)).GetOr("")}
+		case _:
+			node
+		})
+	}
+	out
+}
+
+// Removable is the local book of a code. Any other is refused.
+func Removable(file store.Writer, code string) Removed fails Refused | store.Unavailable {
+	let local = if try file.Holds("local_books") { localOf(try file.Read("SELECT book_id, book_code, digest FROM local_books WHERE lower(book_code) = lower(?)", []sql.Value{text(code)})) } else { []localBook{} }
+	if len(local) > 0 { return Removed{Code: local[0].Code, ID: local[0].ID, Paragraphs: 0, Links: 0} }
+	let others = try file.Read("SELECT book_id FROM books WHERE lower(book_code) = lower(?)", []sql.Value{text(code)})
+	return Refused{Reason: if len(others) > 0 { code + " was not added locally: only a book `manna egw add` added can be removed" } else { "no local book has the code " + code }}
+}
+
+// Remove takes the local book of a code out of the store, as one write.
+func Remove(file store.Writer, code string) Removed fails Refused | store.Unavailable {
+	let found = try Removable(file, code)
+	try file.Whole() func(inside store.Writer) Removed fails store.Unavailable {
+		let id = []sql.Value{number(found.ID)}
+		let paragraphs = try countOf(inside, "SELECT count(*) FROM paragraphs WHERE book_id = ?", id)
+		let gone = try countOf(inside, "SELECT count(*) FROM paragraph_bible_refs WHERE para_book_id = ?", id)
+		try deleted(inside, found.ID)
+		if try countOf(inside, "SELECT count(*) FROM local_books", none) == 0 { let _ = try inside.Write("DROP TABLE local_books", none) }
+		Removed{..found, Paragraphs: paragraphs, Links: gone}
+	}
+}
+
+func countOf(file store.Writer, statement string, args []sql.Value) int fails store.Unavailable {
+	let mut n = 0
+	for row in try file.Read(statement, args) { n = store.Integer(row, 0) }
+	n
+}

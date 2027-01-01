@@ -1,0 +1,20 @@
+import embed
+import json
+import strings
+
+let brokenTexts = embedded[embed.FS]("testdata")
+
+// BrokenJSONIsSaidAsBunSaysIt: why each text that
+// parity/broken-json-record.ts recorded is no JSON.
+test BrokenJSONIsSaidAsBunSaysIt {
+	let mut read = 0
+	let mut wrong = []string{}
+	for line in strings.Split(strings.TrimSpace(try brokenTexts.ReadFile("testdata/broken.jsonl")), "\n") {
+		let pair = try json.Decode(json.Codec[[]string]{MaxBytes: 0, MaxDepth: 0}, line)
+		read += 1
+		let said = NotJSON(pair[0]).GetOr("")
+		if said != pair[1] && len(wrong) < 20 { wrong = wrong.Append(line + " " + said) }
+	}
+	assert strings.Join(wrong, "\n") == ""
+	assert read > 3000
+}

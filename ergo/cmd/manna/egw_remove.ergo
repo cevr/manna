@@ -1,4 +1,37 @@
+import io
+import manna/arguments
 import manna/command
+import manna/egw/local
+import manna/javascript
+import manna/store
+import os
 
 // `manna egw remove`.
-let egwRemoveCommand = command.Command{Words: []string{"egw", "remove"}, Answer: command.Unported}
+let egwRemoveCommand = command.Command{Words: []string{"egw", "remove"}, Answer: command.Ported{Run: func(call) { try egwAs("remove", call) }}}
+
+let egwRemoveForm = arguments.Form{
+	Name:      "remove",
+	About:     "Remove a book that egw add added; a library book is refused",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "code", Kind: arguments.Text, Count: arguments.One}},
+	Flags:     []arguments.Flag{egwStoreFlag, egwLocalJSON},
+	Commands:  []arguments.Form{},
+}
+
+// egwRemove finds a missing store and a refused code by reads alone, so that
+// neither writes.
+func egwRemove(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let db = try egwStore(values)
+	if !present(db) { return os.Exit{Code: 1, Message: "no paragraph database at " + db} }
+	let gone = egwRemoved(values.Texts("code")[0], db) catch {
+	case local.Refused as e:
+		return os.Exit{Code: 1, Message: e.Reason}
+	case store.Unavailable as e:
+		return os.Exit{Code: 1, Message: "cannot read the paragraph database \(db): \(e.Reason)"}
+	}
+	io.NewHost().Print(if values.On("json") { javascript.JSON(gone) } else { "removed \(gone.Code) (id \(gone.ID)): \(gone.Paragraphs) paragraphs, \(gone.Links) links\n" })
+}
+
+func egwRemoved(code string, db string) local.Removed fails local.Refused | store.Unavailable needs os.Ambient | go.Foreign {
+	let _ = try local.Removable(try egwReadOnly(db), code)
+	try local.Remove(try store.OpenExisting(db), code)
+}

@@ -1,4 +1,51 @@
+import filepath
+import fs
+import io
+import manna/arguments
 import manna/command
+import manna/egw/links
+import manna/egw/shelf
+import manna/store
+import os
 
 // `manna egw relink`.
-let egwRelinkCommand = command.Command{Words: []string{"egw", "relink"}, Answer: command.Unported}
+let egwRelinkCommand = command.Command{Words: []string{"egw", "relink"}, Answer: command.Ported{Run: func(call) { try egwAs("relink", call) }}}
+
+let egwRelinkForm = arguments.Form{
+	Name:      "relink",
+	About:     "Read the Bible links of installed books again from their paragraphs",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "code", Kind: arguments.Text, Count: arguments.Any}},
+	Flags:     []arguments.Flag{},
+	Commands:  []arguments.Form{},
+}
+
+func egwRelink(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let file = try egwShelf()
+	let done = relinked(file, values.Texts("code")) catch {
+	case store.Unavailable as e:
+		return noShelf(e)
+	case shelf.Damaged as e:
+		return os.Exit{Code: 1, Message: "manna: the store of the writings holds a row that cannot be read, at " + e.Where}
+	}
+	io.NewHost().Print("Relinked \(done.Books) book(s): \(done.Paragraphs) paragraphs, \(done.Links) links\n" + links.WaitingText(done.Waiting))
+}
+
+func relinked(file shelf.Shelf, codes []string) shelf.Relinked fails store.Unavailable | shelf.Damaged { try file.Relink(codes, try shelf.Quotations(file.File)) }
+
+// egwShelf opens the store of the writings to write to it, and makes what is
+// missing of it.
+func egwShelf() shelf.Shelf fails os.Exit needs os.Ambient | go.Foreign {
+	let path = try storeAt("EGW_PARAGRAPH_DB", "egw-paragraphs.db")
+	fs.NewHost().MkdirAll(filepath.Dir(path)) catch {
+	case fs.Denied, fs.Failed:
+		return os.Exit{Code: 1, Message: "manna: cannot make the folder " + filepath.Dir(path)}
+	}
+	ready(path) catch {
+	case store.Unavailable as e:
+		return noShelf(e)
+	}
+}
+
+func ready(path string) shelf.Shelf fails store.Unavailable needs go.Foreign { try shelf.Ready(try store.OpenWriter(path)) }
+
+func noShelf(e store.Unavailable) os.Exit { os.Exit{Code: 1, Message: "manna: the store of the writings cannot be written: " + e.Reason} }
