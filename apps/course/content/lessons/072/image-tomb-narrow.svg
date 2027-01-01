@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 270" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A closed grave at night, and an open grave at sunrise</title>
+<rect x="0.0" y="0.0" width="350.0" height="270.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 71.0) scale(0.627)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 44 Q-58 -40 -10 -46 Q44 -48 60 44 Z" fill="#6d6a66" /><path d="M-22 44 V2 Q-22 -22 2 -22 Q26 -22 26 2 V44 Z" fill="#35322e" /><circle cx="2" cy="16" r="28" fill="#8b867d"/><circle cx="-42" cy="-52" r="9" fill="#e9e6da"/><path d="M-70 44 H70" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="132.0" y="55.3" font-size="17" fill="#2b2a26" font-weight="700" >Saturday night</text>
+<text x="132.0" y="76.5" font-size="17" fill="#2b2a26" >“Weeping may endure</text>
+<text x="132.0" y="97.8" font-size="17" fill="#2b2a26" >for a night”</text>
+<rect x="12.0" y="140.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 199.0) scale(0.627)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 44 Q-58 -40 -10 -46 Q44 -48 60 44 Z" fill="#cdbf9f" /><path d="M-22 44 V2 Q-22 -22 2 -22 Q26 -22 26 2 V44 Z" fill="#fbe7a6" /><circle cx="46" cy="16" r="28" fill="#b3a685"/><g transform="translate(-40 -56) scale(.7)"><path d="M18.0 0.0 L30.0 0.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M14.6 10.6 L24.3 17.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M5.6 17.1 L9.3 28.5" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-5.6 17.1 L-9.3 28.5" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-14.6 10.6 L-24.3 17.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-18.0 0.0 L-30.0 0.0" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-14.6 -10.6 L-24.3 -17.6" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M-5.6 -17.1 L-9.3 -28.5" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M5.6 -17.1 L9.3 -28.5" fill="none" stroke="#e5a52e" stroke-width="4"/><path d="M14.6 -10.6 L24.3 -17.6" fill="none" stroke="#e5a52e" stroke-width="4"/><circle r="14" fill="#fbe08a" stroke="#e5a52e"/></g><path d="M-70 44 H70" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="132.0" y="172.7" font-size="17" fill="#2b2a26" font-weight="700" >Sunday morning</text>
+<text x="132.0" y="193.9" font-size="17" fill="#2b2a26" >“but joy cometh in</text>
+<text x="132.0" y="215.2" font-size="17" fill="#2b2a26" >the morning.”</text>
+<text x="132.0" y="236.4" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >Psalm 30:5</text>
+</svg>

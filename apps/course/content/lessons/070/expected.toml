@@ -1,0 +1,16 @@
+chapter = "lean a stick against it"
+key = "Do not begin a debate"
+outline = "Miller's seven times"
+source = "DAR 736.3"
+slides = "Slides 70. Miller's seven times"
+pictures = 18
+wide = 10
+marks = [2, 2, 1, 1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "MWV2 250–264"
+
+[[deeper]]
+chapter = "DAR1909 784.3"

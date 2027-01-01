@@ -1,0 +1,30 @@
+{
+  "picture": {
+    "file": "pictures/073-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "In a barn a young farmer draws a long chalk line on the dark wall, and his friend sits on a barrel and watches.",
+    "caption": "“Unto two thousand and three hundred days; then shall the sanctuary be cleansed.” Daniel 8:14"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "gc",
+      "where": "Chapter 23, “What is the Sanctuary?”, pages 409–422",
+      "text": "With this reckoning, all was clear and harmonious, except that it was not seen that any event answering to the cleansing of the sanctuary had taken place in 1844. To deny that the days ended at that time was to involve the whole question in confusion, and to renounce positions which had been established by unmistakable fulfillments of prophecy.",
+      "ref": "GC 410.2"
+    },
+    {
+      "book": "cis",
+      "where": "Chapter 27, “A Wonderful Prophecy”, pages 187–197",
+      "text": "The seventy weeks, or four hundred ninety years, ended in A.D. 34. Four hundred ninety years taken from the entire period of two thousand three hundred years, leaves eighteen hundred ten years of the period remaining in A.D. 34 [2,300-490 = 1810]. This added to A.D. 34 brings us to eighteen hundred and forty-four A.D. [34 +1810 = 1844].",
+      "ref": "CIS 195.3"
+    },
+    {
+      "book": "sdp",
+      "where": "Chapter 10, “The History of the Jews (Chapter 9)”, pages 118–133",
+      "text": "There can be no question as to the accuracy of the date 457 B. C. as the beginning of the seventy weeks, for it is established by four events: The decree of Artaxerxes; the baptism of Christ; the crucifixion; and the spread of the gospel among the Gentiles. History established the date 457 B. C. as the seventh of Artaxerxes by more than twenty eclipses. The four hundred and ninety years can be reckoned backward from the New Testament history, or forward from the decree to restore and build Jerusalem.",
+      "ref": "SDP 131.1"
+    }
+  ]
+}

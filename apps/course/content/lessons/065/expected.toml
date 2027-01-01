@@ -1,0 +1,30 @@
+chapter = "the oil would not come from a horn"
+key = "Stop at the start of the last week"
+outline = '"The time is fulfilled"'
+source = "GC 327.1"
+slides = 'Slides 65. "The time is fulfilled"'
+pictures = 18
+wide = 10
+marks = [2, 2, 1, 4]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "da-23"
+at = "da-233-1"
+
+[[deeper]]
+chapter = "da-11"
+at = "da-111-2"
+
+[[deeper]]
+chapter = "gc-18"
+at = "gc-327-1"
+
+[[deeper]]
+chapter = "dar-9"
+at = "dar-201-2"
+
+[[deeper]]
+chapter = "sdp-10"
+at = "sdp-128-1"

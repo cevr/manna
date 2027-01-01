@@ -1,0 +1,38 @@
+chapter = "keep your Bible open"
+key = "Listen longer than you speak"
+outline = "The great disappointment"
+source = "GC 352.3"
+slides = "Slides 72. The great disappointment"
+pictures = 17
+wide = 9
+marks = [1, 1, 1, 1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "gc-19"
+at = "gc-352-3"
+
+[[deeper]]
+chapter = "gc-22"
+at = "gc-403-2"
+
+[[deeper]]
+chapter = "da-83"
+at = "da-796-3"
+
+[[deeper]]
+chapter = "ssp-11"
+at = "ssp-189-1"
+
+[[deeper]]
+chapter = "da-80"
+at = "da-772-3"
+
+[[deeper]]
+chapter = "da-81"
+at = "da-785-2"
+
+[[deeper]]
+chapter = "da-82"
+at = "da-794-2"

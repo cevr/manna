@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 507" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A line with the baptism and four Passovers, the last one the cross</title>
+<rect x="0.0" y="0.0" width="350.0" height="507.1" fill="#f7f2e7"/>
+<text x="175.0" y="31.4" font-size="17.85" fill="#2b2a26" font-weight="700" text-anchor="middle" >From the baptism to the cross</text>
+<rect x="42.0" y="55.3" width="11.9" height="72.9" fill="#f0d58b" stroke="#2b2a26" stroke-width="2"/>
+<rect x="42.0" y="128.2" width="11.9" height="93.7" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<rect x="42.0" y="221.9" width="11.9" height="93.7" fill="#f0d58b" stroke="#2b2a26" stroke-width="2"/>
+<rect x="42.0" y="315.5" width="11.9" height="93.7" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<circle cx="47.95" cy="55.25" r="10.54" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="74.3" y="61.2" font-size="17" fill="#2b2a26" font-weight="700" >A.D. 27</text>
+<text x="74.3" y="81.9" font-size="17" fill="#2b2a26" >autumn</text>
+<circle cx="47.95" cy="128.18" r="10.54" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="74.3" y="134.1" font-size="17" fill="#2b2a26" font-weight="700" >28</text>
+<text x="74.3" y="154.9" font-size="17" fill="#2b2a26" >first</text>
+<text x="74.3" y="175.6" font-size="17" fill="#2b2a26" style="fill:#8a4322" >John 2:13</text>
+<circle cx="47.95" cy="221.85000000000002" r="10.54" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="74.3" y="227.8" font-size="17" fill="#2b2a26" font-weight="700" >29</text>
+<text x="74.3" y="248.5" font-size="17" fill="#2b2a26" >second</text>
+<text x="74.3" y="269.3" font-size="17" fill="#2b2a26" style="fill:#8a4322" >John 5:1</text>
+<circle cx="47.95" cy="315.52000000000004" r="10.54" fill="#fffdf7" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="74.3" y="321.5" font-size="17" fill="#2b2a26" font-weight="700" >30</text>
+<text x="74.3" y="342.2" font-size="17" fill="#2b2a26" >third</text>
+<text x="74.3" y="363.0" font-size="17" fill="#2b2a26" style="fill:#8a4322" >John 6:4</text>
+<circle cx="47.95" cy="409.19000000000005" r="10.54" fill="#e58a2e" stroke="#2b2a26" stroke-width="2.5"/>
+<text x="74.3" y="415.1" font-size="17" fill="#2b2a26" font-weight="700" >31</text>
+<text x="74.3" y="435.9" font-size="17" fill="#2b2a26" >fourth: the cross</text>
+<text x="74.3" y="456.6" font-size="17" fill="#2b2a26" style="fill:#8a4322" >John 13:1</text>
+<text x="175.0" y="485.9" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" >3 1/2 years</text>
+</svg>

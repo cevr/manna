@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 262" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Seven boxes for the last seven years, with A.D. 27 at the start and two empty places</title>
+<rect x="0.0" y="0.0" width="350.0" height="261.8" fill="#f7f2e7"/>
+<text x="175.0" y="32.3" font-size="18.700000000000003" fill="#2b2a26" font-weight="700" text-anchor="middle" >The seventieth week: seven years</text>
+<rect x="31.5" y="54.4" width="41.0" height="51.0" fill="#f0d58b" stroke="#2b2a26" stroke-width="2"/>
+<text x="52.0" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >1</text>
+<rect x="72.5" y="54.4" width="41.0" height="51.0" fill="#f0d58b" stroke="#2b2a26" stroke-width="2"/>
+<text x="93.0" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >2</text>
+<rect x="113.5" y="54.4" width="41.0" height="51.0" fill="#f0d58b" stroke="#2b2a26" stroke-width="2"/>
+<text x="134.0" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >3</text>
+<rect x="154.5" y="54.4" width="20.5" height="51.0" fill="#f0d58b"/><rect x="175.0" y="54.4" width="20.5" height="51.0" fill="#b9d3e6"/><rect x="154.5" y="54.4" width="41.0" height="51.0" fill="none" stroke="#2b2a26" stroke-width="2"/>
+<text x="164.3" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >4</text>
+<rect x="195.5" y="54.4" width="41.0" height="51.0" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="216.0" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >5</text>
+<rect x="236.5" y="54.4" width="41.0" height="51.0" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="257.0" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >6</text>
+<rect x="277.5" y="54.4" width="41.0" height="51.0" fill="#b9d3e6" stroke="#2b2a26" stroke-width="2"/>
+<text x="298.0" y="85.9" font-size="17" fill="#2b2a26" text-anchor="middle" >7</text>
+<path d="M31.5 46.4 V117.4" fill="none" stroke="#8a4322" stroke-width="5"/>
+<path d="M175 46.4 V117.4" fill="none" stroke="#8a4322" stroke-width="6"/>
+<path d="M318.5 46.4 V117.4" fill="none" stroke="#8a4322" stroke-width="5"/>
+<text x="56.8" y="134.3" font-size="17" fill="#2b2a26" text-anchor="middle" font-weight="700" >A.D. 27</text>
+<text x="56.8" y="154.7" font-size="17" fill="#2b2a26" text-anchor="middle" >autumn:</text>
+<text x="56.8" y="175.1" font-size="17" fill="#2b2a26" text-anchor="middle" >Jesus is</text>
+<text x="56.8" y="195.5" font-size="17" fill="#2b2a26" text-anchor="middle" >anointed</text>
+<text x="175.0" y="134.3" font-size="17" fill="#2b2a26" text-anchor="middle" font-weight="700" >?</text>
+<text x="175.0" y="154.7" font-size="17" fill="#2b2a26" text-anchor="middle" >the middle</text>
+<text x="293.2" y="134.3" font-size="17" fill="#2b2a26" text-anchor="middle" font-weight="700" >?</text>
+<text x="293.2" y="154.7" font-size="17" fill="#2b2a26" text-anchor="middle" >the end</text>
+<text x="175.0" y="221.0" font-size="17" fill="#2b2a26" text-anchor="middle" >Lessons 66 and 67 will fill the two</text>
+<text x="175.0" y="242.3" font-size="17" fill="#2b2a26" text-anchor="middle" >empty places.</text>
+</svg>

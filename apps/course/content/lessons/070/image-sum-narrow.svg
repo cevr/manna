@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 556" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Seven years of 360 days are 2520; less 677 is 1843</title>
+<rect x="0.0" y="0.0" width="350.0" height="556.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 68.0) scale(0.561)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="19.439999999999998" font-size="54" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">7</text></g>
+<text x="128.0" y="62.9" font-size="17" fill="#2b2a26" font-weight="700" >seven times</text>
+<text x="128.0" y="84.2" font-size="17" fill="#2b2a26" >7 years of 360 days</text>
+<path d="M175 128 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="152.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 208.0) scale(0.561)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="12.959999999999999" font-size="36" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">2520</text></g>
+<text x="128.0" y="202.9" font-size="17" fill="#2b2a26" font-weight="700" >2520 days</text>
+<text x="128.0" y="224.2" font-size="17" fill="#2b2a26" >taken as years</text>
+<path d="M175 268 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="292.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 348.0) scale(0.561)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="15.12" font-size="42" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">677</text></g>
+<text x="128.0" y="321.6" font-size="17" fill="#2b2a26" font-weight="700" >less 677</text>
+<text x="128.0" y="342.9" font-size="17" fill="#2b2a26" >Manasseh is taken, 677</text>
+<text x="128.0" y="364.1" font-size="17" fill="#2b2a26" >B.C.</text>
+<text x="128.0" y="385.4" font-size="17" fill="#2b2a26"  style="fill:#8a4322" >2 Chronicles 33:11</text>
+<path d="M175 408 v19 m-7 -7 l7 7 l7 -7" fill="none" stroke="#8a4322" stroke-width="3.5"/>
+<rect x="12.0" y="432.0" width="326.0" height="112.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(66.0 488.0) scale(0.561)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="54" fill="#fffdf7"/><text x="0" y="12.959999999999999" font-size="36" text-anchor="middle" font-weight="700" stroke="none" fill="#54708a">1843</text></g>
+<text x="128.0" y="482.9" font-size="17" fill="#2b2a26" font-weight="700" >1843</text>
+<text x="128.0" y="504.1" font-size="17" fill="#2b2a26" >the year on the chart</text>
+</svg>
