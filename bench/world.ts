@@ -1,4 +1,6 @@
-import { Array as Arr, Effect, FileSystem, Option, Path, Record, Schema } from 'effect';
+import { Array as Arr, Effect, FileSystem, Option, Path, Record, Schedule, Schema } from 'effect';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { onnxNativeDir } from '../packages/cli/scripts/compile.ts';
 import { builder, COUNTS } from './build.ts';
@@ -22,6 +24,7 @@ interface Lane {
   readonly exit: number;
   readonly counts: boolean;
   readonly corpus: Corpus;
+  readonly daemon: boolean;
 }
 
 /** The programs the bench measures: their folders, all in its scratch folder. */
@@ -53,6 +56,22 @@ class WrongAnswer extends Schema.TaggedError<WrongAnswer>()('WrongAnswer', {
 /** A shell line that shows all a program says, and does not mind how it ends. */
 const SHOWN = '"$@" <"$0" 2>&1 || true';
 
+/** What makes manna worse for `--worse`, at its start: a list of 2,000 numbers
+ *  that is made again for each, 16 MB in all. */
+const PLANTED = {
+  at: '\treadEnvironment()\n',
+  cost: `	let mut planted = []int{}
+	for each in 0..2000 { planted = []int{each}.Concat(planted) }
+	if len(planted) != 2000 { return os.Exit{Code: 1, Message: ""} }
+`,
+};
+
+class NoPlace extends Schema.TaggedError<NoPlace>()('NoPlace', {}) {
+  override get message() {
+    return 'cmd/manna/main.ergo no longer reads its environment in one line, where --worse plants';
+  }
+}
+
 /** Runs of each lane that are not counted: they bring the files into memory. */
 const WARM = 2;
 
@@ -63,6 +82,8 @@ export const buildPrograms = Effect.fn('buildPrograms')(function* (options: {
   readonly scratch: string;
   readonly ergo: string;
   readonly original: Option.Option<string>;
+  /** Whether PLANTED is in manna. */
+  readonly worse: boolean;
 }) {
   const { root, scratch, ergo } = options;
   const fs = yield* FileSystem.FileSystem;
@@ -72,6 +93,12 @@ export const buildPrograms = Effect.fn('buildPrograms')(function* (options: {
   yield* Effect.forEach([ship, twins, original], (folder) => fs.makeDirectory(folder));
 
   yield* run(['cp', '-cR', path.join(root, 'ergo'), at('ergo')], { cwd: root });
+  if (options.worse) {
+    const file = at('ergo/cmd/manna/main.ergo');
+    const before = yield* fs.readFileString(file);
+    if (before.split(PLANTED.at).length !== 2) return yield* NoPlace.make({});
+    yield* fs.writeFileString(file, before.replace(PLANTED.at, PLANTED.at + PLANTED.cost));
+  }
   const port = builder(ergo, at('ergo'), scratch);
   yield* Effect.forEach(['manna', 'vector-scan'], (name) =>
     Effect.andThen(port.ship(name, path.join(ship, name)), port.twin(name, path.join(twins, name))),
@@ -148,11 +175,23 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
     BIBLE_SEARCH_DAEMON: 'off',
     [COUNTS]: at('counts'),
   };
+  type Need = Pick<Lane, 'corpus' | 'daemon'>;
+  const needOf = ({ corpus = 'none', daemon = false }: Command): Need => ({ corpus, daemon });
   /** What a command's process is given. One that has a corpus finds it in a
-   *  folder of its own, and an unbuilt one is put back first. */
-  const placeOf = Effect.fn('placeOf')(function* (corpus: Corpus) {
+   *  folder of its own, and an unbuilt one is put back first. One that asks the
+   *  daemon is given no model: without the daemon it would give another answer, and
+   *  would start one that outlives the bench. */
+  const placeOf = Effect.fn('placeOf')(function* ({ corpus, daemon }: Need) {
     const place = { cwd: at('work'), env, alone: true };
     if (corpus === 'none') return place;
+    if (corpus === 'searched' || corpus === 'found') {
+      const own = { ...env, HOME: at(corpus), BIBLE_MODEL_CACHE: at('models') };
+      if (!daemon) return { ...place, env: own };
+      return {
+        ...place,
+        env: { ...own, BIBLE_SEARCH_DAEMON: 'on', BIBLE_MODEL_CACHE: at('none') },
+      };
+    }
     let folder = at(corpus);
     if (corpus === 'unbuilt') {
       folder = at('fresh');
@@ -180,7 +219,7 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
             program: 'ergo',
             command: command.name,
             exit: 0,
-            corpus: command.corpus ?? 'none',
+            ...needOf(command),
           };
           return [
             { ...row, line: lineOf(programs.ship, command, ['1']), counts: false },
@@ -188,7 +227,13 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
           ];
         }),
       empty: () => {
-        const row = { program: 'empty', command: 'empty', exit: 0, corpus: 'none' } as const;
+        const row = {
+          program: 'empty',
+          command: 'empty',
+          exit: 0,
+          corpus: 'none',
+          daemon: false,
+        } as const;
         return [
           { ...row, line: [path.join(programs.ship, 'empty')], counts: false },
           { ...row, line: [path.join(programs.twins, 'empty')], counts: true },
@@ -202,15 +247,16 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
             line: lineOf(folder, command, ['plain']),
             exit: 0,
             counts: false,
-            corpus: command.corpus ?? 'none',
+            ...needOf(command),
           })),
         ),
     };
     return which.flatMap((each) => lanes[each]());
   };
 
-  const once = Effect.fn('once')(function* ({ line, exit, counts, corpus }: Lane) {
-    const place = yield* placeOf(corpus);
+  const once = Effect.fn('once')(function* (lane: Lane) {
+    const { line, exit, counts } = lane;
+    const place = yield* placeOf(lane);
     const seen = yield* Schema.decodeEffect(Metered)(
       yield* run([path.join(scratch, 'meter'), at('question'), ...line], place),
     );
@@ -226,21 +272,61 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
     return { allocations, allocated };
   });
 
+  /** Makes, with the shipped program, what the wanted commands read: the indexes of
+   *  the writings in `built` and `searched`, the indexes of `found`, and the
+   *  search daemon, which ends with the scope. */
+  const prepare = Effect.fn('prepare')(function* (wanted: ReadonlyArray<Command>) {
+    const shipped = path.join(programs.ship, 'manna');
+    const needs = wanted.map(needOf);
+    const has = (corpus: Corpus) => needs.some((need) => need.corpus === corpus);
+    const indexed = ['egw', 'vectors', '--threads', '1'] as const;
+    if (has('built'))
+      yield* run([shipped, ...indexed], yield* placeOf({ corpus: 'built', daemon: false }));
+    if (has('searched')) {
+      yield* run(['cp', '-cR', at('home'), at('searched')], { cwd: dir });
+      yield* run([shipped, ...indexed], yield* placeOf({ corpus: 'searched', daemon: false }));
+    }
+    if (has('found')) {
+      const place = yield* placeOf({ corpus: 'found', daemon: false });
+      yield* run([shipped, 'find', '--build'], place);
+    }
+    if (!needs.some(({ daemon }) => daemon)) return;
+    const place = yield* placeOf({ corpus: 'searched', daemon: false });
+    const spawner = yield* ChildProcessSpawner;
+    yield* spawner.spawn(
+      ChildProcess.make(shipped, ['egw', 'daemon', '--idle-minutes', '240'], {
+        ...place,
+        extendEnv: false,
+        stdin: 'ignore',
+        stdout: 'ignore',
+        stderr: 'ignore',
+        forceKillAfter: '5 seconds',
+      }),
+    );
+    const listens = fs.stat(at('searched/.bible/search-daemon.sock'));
+    yield* listens.pipe(
+      Effect.retry(Schedule.max([Schedule.spaced('50 millis'), Schedule.recurs(400)])),
+    );
+  });
+
   /** Fails unless every shipped program gives its command's answer, and the
-   *  TypeScript one the same bytes when `beside`. The first answer over a `built`
-   *  corpus is the build of its index, which the rows are measured without. */
-  const answers = Effect.fn('answers')(function* (beside: boolean) {
-    yield* Effect.forEach(commands, (command) =>
+   *  TypeScript one the same bytes when `beside`. */
+  const answers = Effect.fn('answers')(function* (beside: boolean, only: ReadonlyArray<string>) {
+    const wanted = commands.filter(({ name }) => only.length === 0 || only.includes(name));
+    yield* prepare(wanted);
+    yield* Effect.forEach(wanted, (command) =>
       Effect.gen(function* () {
         const answer = Effect.fnUntraced(function* (folder: string, more: string) {
           const line = lineOf(folder, command, [more]);
-          const place = yield* placeOf(command.corpus ?? 'none');
+          const place = yield* placeOf(needOf(command));
           return yield* run(['/bin/sh', '-c', SHOWN, at('question'), ...line], place);
         });
-        if (command.corpus === 'built') yield* answer(programs.ship, '1');
         const said = yield* answer(programs.ship, '1');
         if (!said.includes(command.says)) {
-          return yield* WrongAnswer.make({ line: command.name, why: `no ${command.says}` });
+          return yield* WrongAnswer.make({
+            line: command.name,
+            why: `no ${command.says} in ${said.slice(0, 400)}`,
+          });
         }
         if (!beside || Option.isNone(programs.original)) return;
         const theirs = yield* answer(programs.original.value, 'plain');
