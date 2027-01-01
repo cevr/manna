@@ -1,0 +1,30 @@
+chapter = "like a clock in a quiet house"
+key = "Let the learner hold the pencil"
+outline = "2300 years"
+source = "DAR 206.3"
+slides = "Slides 68. 2300 years"
+pictures = 17
+wide = 9
+marks = [1, 2, 2]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "dar-9"
+at = "dar-206-3"
+
+[[deeper]]
+chapter = "gc-18"
+at = "gc-328-2"
+
+[[deeper]]
+chapter = "gc-23"
+at = "gc-410-1"
+
+[[deeper]]
+chapter = "cis-27"
+at = "cis-195-3"
+
+[[deeper]]
+chapter = "sdp-10"
+at = "sdp-131-1"
