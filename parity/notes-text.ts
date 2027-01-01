@@ -8,7 +8,7 @@ import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { question } from './egw-stores.ts';
-import { filed, marked, names, quoting, words, written } from './notes-words.ts';
+import { filed, marked, names, quoting, words, wrapped, written } from './notes-words.ts';
 import { generator } from './suite.ts';
 
 const SEEDS = [42, 7];
@@ -40,6 +40,14 @@ const characters = Arr.range(0x80, 0x1ffff)
       ...kept(/[\p{P}\p{S}]/u.test(it), `a*${it}b${it}*d ${it}*c*`),
     ];
   });
+
+/** Whether a document has none of what ergo/bunmarkdown/DIFFERENCES.md names:
+ *  a table, a wiki link, JavaScript, or an address without brackets. */
+const drawable = (text: string) =>
+  !/^[ \t>]*(?::-+:?|-+:)[ \t]*$/m.test(text) &&
+  !/\||\[\[|[`~]{3} *(?:[cm]?[jt]s|[jt]sx|(?:java|type)script)\b|(?<![<a-z])(?:https?:|ftp:|www\.)|\w@\w/i.test(
+    text,
+  );
 
 /** The answer of a driver that stopped before the question. */
 const MISSING = 'no answer';
@@ -119,6 +127,12 @@ const main = Effect.fn('main')(function* (flags: {
     yield* judge(
       `Markdown, seed ${seed}`,
       asks(['note'], () => marked(g)),
+    );
+    yield* judge(
+      `for a terminal, seed ${seed}`,
+      [...Arr.makeBy(flags.cases, () => marked(g)), ...Arr.makeBy(flags.cases, () => wrapped(g))]
+        .filter(drawable)
+        .map((text) => question('drawn', text)),
     );
     yield* judge(
       `quotations, seed ${seed}`,

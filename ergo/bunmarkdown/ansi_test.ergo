@@ -1,0 +1,30 @@
+import strings
+
+// ADrawingTakesNoMoreThanItsColumns: whatever the words are, no line of a
+// drawing is wider than the terminal.
+law ADrawingTakesNoMoreThanItsColumns(picks []uint8) {
+	let pieces = []string{"a", "**of**", "in the beginning ", "was **the word** ", "~~and~~ it was with ", "漢字", "é́", "[x](http://a.b/c) ", "`a b` ", strings.Repeat("y", 90), "\n", "\n\n> ", "\n- "}
+	let mut text = "> "
+	for pick in picks { text += pieces[int(pick)%len(pieces)] }
+	let mut fits = true
+	for line in strings.Split(ANSI(text, false), "\n") { if columnsOf(line) > screenColumns { fits = false } }
+	fits
+}
+
+// AWordIsNotPartedByItsStyles: the line breaks at the space before all of it,
+// where no style was on.
+test AWordIsNotPartedByItsStyles {
+	let words = strings.Repeat("words ", 13)
+	assert ANSI(words+"a**bcd**", false) == words[0:77]+"\na"+bold+"bcd"+notDim+reset+"\n"
+	let long = strings.Repeat("y", 76)
+	assert ANSI(words+"ab**cd** "+long, false) == words[0:77]+"\nab"+bold+"cd"+notDim+"\n"+long+reset+"\n"
+}
+
+test AQuotationIsMarkedInEachLine { assert ANSI("> "+strings.Repeat("words ", 13)+"on", false) == grey+"│ "+uncoloured+strings.Repeat("words ", 12)+"words\n"+grey+"│ "+uncoloured+"on"+reset+"\n" }
+
+test ControlCharactersAreNotWritten { assert ANSI("a\x07b\x7fc\u009bd", false) == "abcd"+reset+"\n" }
+
+test ACodeSpanIsPaintedForTheBackground {
+	assert strings.Contains(ANSI("`a`", false), "\x1b[48;5;236m")
+	assert strings.Contains(ANSI("`a`", true), "\x1b[48;5;254m")
+}

@@ -4,6 +4,7 @@
 // program over the TypeScript CLI's own functions.
 import io
 import json
+import manna/bunmarkdown
 import manna/frontmatter
 import manna/javascript
 import manna/notes
@@ -67,6 +68,9 @@ func sections(text string) string {
 
 func note(text string) string { list([]string{notes.Title(text).GetOr("no title"), notes.Body(text)}) }
 
+// drawn is text for a terminal with a dark and with a light background.
+func drawn(text string) string { list([]string{bunmarkdown.ANSI(text, false), bunmarkdown.ANSI(text, true)}) }
+
 func citations(text string) string needs go.Foreign {
 	let mut out = []string{}
 	for each in quotations.Citations(text) {
@@ -92,6 +96,8 @@ func answer(line string) string fails NoQuestion needs go.Foreign {
 		sections(try decoded[string](first))
 	case "note":
 		note(try decoded[string](first))
+	case "drawn":
+		drawn(try decoded[string](first))
 	case "citations":
 		citations(try decoded[string](first))
 	case "appears":

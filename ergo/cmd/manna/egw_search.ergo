@@ -6,6 +6,7 @@ import manna/search
 import manna/search/parts
 import manna/search/sqlite
 import manna/store
+import manna/writings
 import os
 
 // `manna egw search`.
@@ -53,6 +54,22 @@ func egwSearch(values arguments.Values) fails os.Exit needs os.Ambient | go.Fore
 	let (result, spawns) = try egwAnswerTo(ask)
 	io.NewHost().Print(if values.On("json") { search.JSON(result) } else { search.Text(result, values.On("full"), sqlite.Topics(installed("topics.db"), installed("bible.db"), query)) })
 	if spawns { spawnDaemon() }
+}
+
+// egwWorded prints the paragraphs of any book that hold every word of text.
+func egwWorded(text string) fails os.Exit needs os.Ambient | go.Foreign {
+	let library = try openWritings()
+	let terms = match search.Worded(text) {
+	case Some as words:
+		words.Value
+	case None:
+		return os.Exit{Code: 1, Message: "manna: \"" + text + "\" has no word to look for"}
+	}
+	let found = library.Holding(terms, 20) catch {
+	case writings.Unavailable as e:
+		return noWritings(e)
+	}
+	io.NewHost().Print(search.WordedText(text, found))
 }
 
 // egwAnswerTo is the answer of the search daemon or, without one, this

@@ -14,10 +14,12 @@ import term
 func wizard(path []string, typed []string) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
 	let coloured = io.NewHost().IsTerminal() && variable("NO_COLOR") == ""
 	let s = sheet{coloured: coloured}
-	say(s.drawn("manna", "\x1b[1m\x1b[96m") + " " + s.drawn("v" + version, "\x1b[37m") + " " + s.drawn("· Command wizard", "\x1b[1m\x1b[37m") + "\n" + s.drawn("Build a command interactively. Press Ctrl+C to cancel.", "\x1b[90m") + "\n")
+	say(s.drawn("manna", "\x1b[1m\x1b[96m") + " " + s.drawn("v"+version, "\x1b[37m") + " " + s.drawn("· Command wizard", "\x1b[1m\x1b[37m") + "\n" + s.drawn("Build a command interactively. Press Ctrl+C to cancel.", "\x1b[90m") + "\n")
 	let terminal = term.NewHost()
 	let raw = io.NewStdin().IsTerminal()
-	if raw { terminal.SetMode(term.RawMode) catch { case term.NotTerminal: } }
+	if raw {
+		terminal.SetMode(term.RawMode) catch { case term.NotTerminal: }
+	}
 	let line = asking(s, path, typed) catch {
 	case prompt.Quit:
 		if raw { terminal.Restore() }
@@ -75,13 +77,13 @@ func asking(s sheet, path []string, typed []string) Option[[]string] fails promp
 // told is the values that the person gives to a flag or an argument.
 func told(screen prompt.Screen[os.Ambient | go.Foreign], q arguments.Question) []string fails prompt.Quit needs os.Ambient | go.Foreign {
 	let mut values = []string{}
-	if q.Optional && !(try prompt.Confirm(screen, "Set " + q.Label + "?", "(y/N)", "yes", "no")) {
+	if q.Optional && !(try prompt.Confirm(screen, "Set "+q.Label+"?", "(y/N)", "yes", "no")) {
 		say("")
 		return values
 	}
 	let count = match q.Least {
 	case Some as least:
-		javascript.Natural(try prompt.Whole(screen, q.Label + " count", "\(least.Value)", q.Least)).GetOr(0)
+		javascript.Natural(try prompt.Whole(screen, q.Label+" count", "\(least.Value)", q.Least)).GetOr(0)
 	case None:
 		1
 	}
@@ -145,14 +147,14 @@ func block(s sheet, title string, line []string, colour string, ink string) stri
 	let mut current = "  $ manna"
 	for arg in line {
 		let word = shellWord(arg)
-		if len(javascript.Units(current)) + 1 + len(javascript.Units(word)) > 88 {
-			lines = lines.Append(s.drawn(current + " \\", ink))
+		if len(javascript.Units(current))+1+len(javascript.Units(word)) > 88 {
+			lines = lines.Append(s.drawn(current+" \\", ink))
 			current = "    " + word
 		} else {
 			current = current + " " + word
 		}
 	}
-	s.drawn(title, "\x1b[1m" + colour) + "\n" + strings.Join(lines.Append(s.drawn(current, ink)), "\n") + "\n"
+	s.drawn(title, "\x1b[1m"+colour) + "\n" + strings.Join(lines.Append(s.drawn(current, ink)), "\n") + "\n"
 }
 
 func shellWord(arg string) string {

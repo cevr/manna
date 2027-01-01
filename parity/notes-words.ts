@@ -602,3 +602,64 @@ export const names = (g: Generator): string =>
       `${some(g, 4, () => g.pick('2026-01-02', '2025-12-31', 'a', 'A', 'b', 'é', 'e', 'E', 'É', 'ñ', 'n', '-', '_', ' ', '.', '1', '10', '9', '(', "'", '’', '—', '&', '+', 'z', 'Z', 'ö', 'o', ',', '!', '#', '@', '~', '$'))}.md`,
     '\n',
   );
+
+type Marks = readonly [string, string];
+const LONG = [
+  ...['In', 'the', 'beginning', 'God', 'created', 'of', 'a', 'to', 'Jehovah', 'righteousness'],
+  ...[
+    '\\(1\\.2\\)',
+    'AT&T',
+    '&amp;',
+    '—',
+    '“all',
+    'things”',
+    'é\u0301a',
+    '漢字',
+    '👍🏽',
+    '\\*\\*\\*',
+  ],
+  ...[
+    'https://a\\.b/c',
+    'a\\_b',
+    '\u0007',
+    '\u001b[31mred',
+    '\t',
+    '&#10;',
+    'x'.repeat(41),
+    'y'.repeat(97),
+  ],
+] as const;
+const SPANS: readonly [Marks, ...ReadonlyArray<Marks>] = [
+  ['**', '**'],
+  ['~~', '~~'],
+  ['*', '*'],
+  ['`', '`'],
+  ['[', '](https://egw.cvr.im/sync/20261018T090012Z.md)'],
+  ['![', '](a.png "t")'],
+  ['', ''],
+];
+
+/** Markdown of long lines, as the corpus sync's report writes it: headings,
+ *  lists and quotations whose words are bold, struck or linked. */
+export const wrapped = (g: Generator): string => {
+  const line = (most: number): string =>
+    some(
+      g,
+      most,
+      () => {
+        const [open, close] = g.pick(...SPANS);
+        return `${open}${some(g, 9, () => g.pick(...LONG), ' ')}${close}`;
+      },
+      ' ',
+    );
+  return some(
+    g,
+    5,
+    () =>
+      g.pick('# ', '## ', '### ', '', '', '- ', '> ', '> ', '> > ', '1. ', '- - ', '    ') +
+      line(6) +
+      g.pick('', '', '\\\n') +
+      g.pick('', `\n- ${line(2)}`, `\n${line(3)}`),
+    '\n\n',
+  );
+};

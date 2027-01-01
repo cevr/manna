@@ -1,0 +1,590 @@
+import strings
+
+// screenColumns is how wide `Bun.markdown.ansi` writes when no width is given,
+// and ruleColumns the most that a rule takes.
+let screenColumns = 80
+let ruleColumns = 60
+
+// mostIndent is the most columns that quotations and lists take from a line.
+let mostIndent = 128
+
+let reset = "\x1b[0m"
+let bold = "\x1b[1m"
+let dim = "\x1b[2m"
+let italic = "\x1b[3m"
+let underscored = "\x1b[4m"
+let struckOut = "\x1b[9m"
+let notDim = "\x1b[22m"
+let blue = "\x1b[34m"
+let magenta = "\x1b[35m"
+let cyan = "\x1b[36m"
+let green = "\x1b[32m"
+let grey = "\x1b[38;5;242m"
+let uncoloured = "\x1b[39m"
+let unpainted = "\x1b[39m\x1b[49m"
+let headingColours = []string{magenta, cyan, "\x1b[33m", green, blue, "\x1b[37m"}
+
+// styles is how the words being written stand out.
+type styles { Emphasis bool, Strong bool, Struck bool, Spelled bool, Linked bool }
+
+let plainly = styles{Emphasis: false, Strong: false, Struck: false, Spelled: false, Linked: false}
+
+// gap is the last space that a line can break at: the column after it and the
+// styles there.
+type gap { Column int, Styles styles }
+
+// nested is an open quotation, list or item, with the columns it takes. Next
+// is a list's next number.
+type nested { Kind kind, Indent int, Next int }
+
+// screen is the text being written for a terminal. After is what follows the
+// last gap in its line, that space first, and Ends the last two bytes.
+type screen {
+	out     strings.Builder,
+	After   string,
+	Gap     Option[gap],
+	Ends    string,
+	Column  int,
+	Fresh   bool,
+	Blank   bool,
+	Styles  styles,
+	Href    string,
+	Heading int,
+	Title   strings.Builder,
+	Picture int,
+	Label   strings.Builder,
+	Nested  []nested,
+	Light   bool,
+}
+
+// ANSI is Markdown as `Bun.markdown.ansi(text)` writes it for a terminal whose
+// background is light or dark. Tables, the colours of JavaScript, wiki links
+// and addresses without brackets are declared differences.
+func ANSI(markdown string, light bool) string {
+	let text = strings.TrimPrefix(markdown, "\uFEFF")
+	let p = parse(text)
+	let mut inline = tellingOf(text)
+	let mut s = screen{out: strings.NewBuilder(), After: "", Gap: None, Ends: "", Column: 0, Fresh: true, Blank: false, Styles: plainly, Href: "", Heading: 0, Title: strings.NewBuilder(), Picture: 0, Label: strings.NewBuilder(), Nested: []nested{}, Light: light}
+	let mut loose = []bool{}
+	for each in p.blocks {
+		if each.Opens {
+			s.opened(each)
+			if each.Kind != item { loose = loose.Append(each.Loose || each.Kind == quotation) }
+			continue
+		}
+		if each.Closes {
+			if each.Kind != item { loose = loose[0 : len(loose)-1] }
+			s.Nested = s.Nested[0 : len(s.Nested)-1]
+			s.freshLine()
+			continue
+		}
+		// What held definitions alone is gone.
+		if len(each.Lines) == 0 && (each.Kind == paragraph || each.Under) { continue }
+		let tight = len(loose) > 0 && !loose[len(loose)-1]
+		match each.Kind {
+		case rule:
+			s.ruled()
+		case heading:
+			s.blankLine()
+			s.Heading = if each.Data < 6 { each.Data } else { 6 }
+			p.says(&inline, &s, each)
+			s.titled()
+		case code:
+			s.boxed(p.text, each)
+		case markup:
+			s.freshLine()
+			for line in each.Lines {
+				for _ in 0..line.Indent { s.faint(" ") }
+				s.faint(p.text[line.Beg:line.End])
+				s.faint("\n")
+			}
+			s.freshLine()
+		case _:
+			if !tight && !(s.within(item) && s.Column > 0) {
+				s.blankLine()
+				s.indent()
+			}
+			p.says(&inline, &s, each)
+			if !tight {
+				s.emit(reset)
+				s.freshLine()
+				s.Column = 0
+			}
+		}
+	}
+	s.out.String() + s.After
+}
+
+func says(p parser, inline mut telling, s mut screen, b block) {
+	let text = joined(p.text, b.Lines)
+	p.inline(inline, text[0:withoutBlanks(text, 0, len(text))])
+	for each in inline.pieces { s.said(each) }
+}
+
+func within(s screen, of kind) bool { len(s.Nested) > 0 && s.Nested[len(s.Nested)-1].Kind == of }
+
+func opened(s mut screen, b block) {
+	match b.Kind {
+	case quotation:
+		s.blankLine()
+		s.Nested = s.Nested.Append(nested{Kind: quotation, Indent: 2, Next: 0})
+	case item:
+		s.freshLine()
+		s.indent()
+		let list = len(s.Nested) - 1
+		let (colour, glyph) = if b.Data == int(' ') { (dim, "☐ ") } else if b.Data != 0 { (green, "☒ ") } else if s.Nested[list].Kind == numbers { (cyan, "\(s.Nested[list].Next). ") } else { (cyan, "• ") }
+		s.Nested[list].Next += 1
+		s.lay(colour, glyph)
+		s.emit(reset)
+		s.Nested = s.Nested.Append(nested{Kind: item, Indent: columnsOf(glyph), Next: 0})
+	case _:
+		s.freshLine()
+		s.Nested = s.Nested.Append(nested{Kind: b.Kind, Indent: if b.Kind == numbers { 3 } else { 2 }, Next: b.Data})
+	}
+}
+
+func ruled(s mut screen) {
+	s.blankLine()
+	s.indent()
+	let width = ruleColumns - indentOf(s.Nested)
+	s.write(dim + strings.Repeat("─", if width > 0 { width } else { 0 }) + reset + "\n")
+	s.Fresh = true
+	s.Column = 0
+}
+
+// titled writes the heading that was held back, with a line under the first two
+// levels.
+func titled(s mut screen) {
+	let level = s.Heading
+	let text = s.Title.String()
+	s.Heading = 0
+	s.Title = strings.NewBuilder()
+	s.indent()
+	s.write(bold + headingColours[level-1] + text + reset + "\n")
+	s.Column = 0
+	if level <= 2 {
+		s.indent()
+		let width = columnsOf(text)
+		let room = screenColumns - indentOf(s.Nested)
+		let under = if width < 3 { 3 } else { width }
+		s.write(dim + strings.Repeat(if level == 1 { "═" } else { "─" }, if under < room { under } else if room > 0 { room } else { 0 }) + reset + "\n")
+		s.Column = 0
+	}
+	s.Fresh = true
+}
+
+// boxed writes a code block within a frame that names its language.
+func boxed(s mut screen, text string, b block) {
+	s.blankLine()
+	s.write(dim)
+	s.indent()
+	let mut end = b.Data
+	if b.Fenced { for end < len(text) && !blankOrLineEnd(text[end]) { end += 1 } }
+	let language = if b.Fenced { printable(text[b.Data:end]) } else { "" }
+	s.write((if language == "" { dim + "┌─" } else { "┌─ " + reset + dim + italic + language }) + reset + "\n")
+	let mut count = len(b.Lines)
+	if !b.Fenced { for count > 0 && b.Lines[count-1].Beg >= b.Lines[count-1].End { count -= 1 } }
+	let mut lines = []string{}
+	for i in 0..count { lines = lines.Append(strings.Repeat(" ", b.Lines[i].Indent) + printable(text[b.Lines[i].Beg:b.Lines[i].End])) }
+	if count == 0 { lines = []string{""} }
+	for line in lines {
+		s.indent()
+		s.write(dim + "│ " + reset + line + "\n")
+	}
+	s.indent()
+	s.write(dim + "└─" + reset + "\n")
+	s.Column = 0
+	s.Fresh = true
+}
+
+func said(s mut screen, what piece) {
+	match what {
+	case told as it:
+		s.content(printable(it.Text))
+	case tagged as it:
+		s.faint(it.Text)
+	case turned as it:
+		s.content(if it.Hard { "\n" } else { " " })
+	case spelled as it:
+		s.Styles.Spelled = true
+		s.emit(spelling(s.Light))
+		s.lay("", printable(it.Text))
+		s.Styles.Spelled = false
+		s.emit(unpainted)
+		s.restyle()
+	case starts as it:
+		s.styled(it.Of, true)
+		s.emit(match it.Of {
+		case emphasis:
+			italic
+		case strong:
+			bold
+		case struck:
+			struckOut
+		})
+	case ends as it:
+		s.styled(it.Of, false)
+		s.emit(match it.Of {
+		case emphasis:
+			"\x1b[23m"
+		case strong:
+			notDim
+		case struck:
+			"\x1b[29m"
+		})
+		if s.Heading > 0 { s.restyle() }
+	case leads as it:
+		s.Styles.Linked = true
+		s.Href = printable(it.Href)
+		s.emit(blue + underscored)
+	case led:
+		s.Styles.Linked = false
+		s.emit("\x1b[24m" + uncoloured)
+		s.restyle()
+		if s.Href == "" || s.Picture > 0 { return }
+		s.lay(dim, " (")
+		s.lay("", s.Href)
+		s.lay(dim, ")")
+		s.emit(uncoloured + notDim)
+		s.restyle()
+	case shows:
+		if s.Picture == 0 { s.Label = strings.NewBuilder() }
+		s.Picture += 1
+	case shown as it:
+		s.Picture -= 1
+		if s.Picture > 0 { return }
+		let label = s.Label.String()
+		let title = printable(it.Title)
+		s.lay(magenta, "📷 ")
+		s.content(if label != "" { label } else if title != "" { title } else { "(image)" })
+		s.emit(reset)
+		s.restyle()
+	}
+}
+
+func styled(s mut screen, of span, on bool) {
+	match of {
+	case emphasis:
+		s.Styles.Emphasis = on
+	case strong:
+		s.Styles.Strong = on
+	case struck:
+		s.Styles.Struck = on
+	}
+}
+
+func spelling(light bool) string { if light { "\x1b[48;5;254m\x1b[38;5;124m" } else { "\x1b[48;5;236m\x1b[38;5;215m" } }
+
+func faint(s mut screen, text string) {
+	s.emit(dim)
+	s.content(printable(text))
+	s.emit(notDim)
+	s.restyle()
+}
+
+// restyle turns on again the styles that the end of another turned off.
+func restyle(s mut screen) {
+	if s.Heading > 0 { s.emit(bold + headingColours[s.Heading-1]) }
+	if s.Styles.Strong { s.emit(bold) }
+	if s.Styles.Emphasis { s.emit(italic) }
+	if s.Styles.Struck { s.emit(struckOut) }
+	if s.Styles.Spelled { s.emit(spelling(s.Light)) }
+	if s.Styles.Linked { s.emit(blue + underscored) }
+}
+
+// emit writes codes, which take no column. A picture's label has none.
+func emit(s mut screen, codes string) {
+	if s.Picture > 0 { return }
+	if s.Heading > 0 { s.Title.WriteString(codes) } else { s.write(codes) }
+}
+
+// write adds text to the page as it is.
+func write(s mut screen, text string) {
+	if text == "" { return }
+	let ends = s.Ends + text
+	s.Ends = ends[(if len(ends) > 2 { len(ends) - 2 } else { 0 }):len(ends)]
+	if s.Gap == None {
+		s.out.WriteString(text)
+		return
+	}
+	s.After += text
+	if strings.Contains(text, "\n") { s.settle() }
+}
+
+// settle gives up the last gap.
+func settle(s mut screen) {
+	s.out.WriteString(s.After)
+	s.After = ""
+	s.Gap = None
+}
+
+// held takes text for a picture's label or a heading, which are written when
+// they end, and tells whether there is one.
+func held(s mut screen, text string) bool {
+	if s.Picture > 0 {
+		s.Label.WriteString(text)
+		return true
+	}
+	if s.Heading > 0 {
+		s.Title.WriteString(text)
+		return true
+	}
+	false
+}
+
+// put writes words that fit in the line.
+func put(s mut screen, words string) {
+	s.write(words)
+	s.Column += columnsOf(words)
+	s.Fresh = false
+}
+
+// content writes words, and breaks the lines between them.
+func content(s mut screen, text string) {
+	if s.held(text) { return }
+	let indent = indentOf(s.Nested)
+	let mut at = 0
+	for at < len(text) {
+		if text[at] == '\n' || text[at] == ' ' && s.Column >= screenColumns {
+			let spaces = text[at] == ' '
+			s.turn()
+			at += 1
+			if spaces { for at < len(text) && text[at] == ' ' { at += 1 } }
+			continue
+		}
+		let end = wordEnd(text, at)
+		let word = text[at:end]
+		let width = columnsOf(word)
+		if indent < screenColumns && width > screenColumns-indent {
+			s.broken(word)
+		} else {
+			if s.Column != 0 && s.Column+width > screenColumns && s.Column > indent { s.breakBefore(width) }
+			s.write(word)
+			s.Column += width
+			s.Fresh = word == ""
+		}
+		at = end
+		if at < len(text) && text[at] == ' ' {
+			let mut next = at
+			for next < len(text) && text[next] == ' ' { next += 1 }
+			let ahead = columnsOf(text[next:wordEnd(text, next)])
+			if s.Column != 0 && s.Column+1+ahead > screenColumns && s.Column > indent && indent+ahead <= screenColumns {
+				s.turn()
+			} else {
+				s.settle()
+				s.Gap = Some{Value: gap{Column: s.Column + 1, Styles: s.Styles}}
+				s.write(" ")
+				s.Column += 1
+				s.Fresh = false
+			}
+			at = next
+		}
+	}
+}
+
+func wordEnd(text string, from int) int {
+	let mut end = from
+	for end < len(text) && text[end] != ' ' && text[end] != '\n' { end += 1 }
+	end
+}
+
+// broken writes a word that no line can hold.
+func broken(s mut screen, word string) {
+	let mut rest = word
+	for rest != "" {
+		if s.Column >= screenColumns {
+			s.breakLine()
+			continue
+		}
+		let fits = prefixWithin(rest, screenColumns-s.Column)
+		let cut = if fits == 0 { runeSize(rest) } else { fits }
+		s.put(rest[0:cut])
+		rest = rest[cut:len(rest)]
+		if rest != "" { s.breakLine() }
+	}
+}
+
+// lay writes a text of one piece after codes: it breaks where a line is full.
+func lay(s mut screen, codes string, text string) {
+	let flows = s.Picture == 0 && s.Heading == 0
+	let width = columnsOf(text)
+	let indent = indentOf(s.Nested)
+	if flows && width > 0 && s.Column > indent && s.Column+width > screenColumns { s.breakBefore(width) }
+	s.emit(codes)
+	if text == "" || s.held(text) { return }
+	let mut rest = text
+	for rest != "" {
+		let starts = s.Column <= indent
+		let room = screenColumns - s.Column
+		let fits = if room > 0 { prefixWithin(rest, room) } else { 0 }
+		if fits == len(rest) || room <= 0 && starts {
+			s.put(rest)
+			return
+		}
+		if fits == 0 && !starts {
+			s.breakLine()
+			continue
+		}
+		let two = if fits == 0 { prefixWithin(rest, 2) } else { fits }
+		let cut = if two == 0 { runeSize(rest) } else { two }
+		s.put(rest[0:cut])
+		rest = rest[cut:len(rest)]
+		if rest != "" { s.breakLine() }
+	}
+}
+
+// breakBefore breaks the line for a text of so many columns: at the last gap,
+// when what follows that fits with the text in one line.
+func breakBefore(s mut screen, width int) {
+	let last = match s.Gap {
+	case Some as it:
+		it.Value
+	case None:
+		s.breakLine()
+		return
+	}
+	let moved = s.Column - last.Column
+	if moved < 0 || moved > 0 && moved+width > screenColumns-indentOf(s.Nested) {
+		s.settle()
+		s.breakLine()
+		return
+	}
+	let after = s.After[1:len(s.After)]
+	s.After = ""
+	s.Gap = None
+	let now = s.Styles
+	s.Styles = last.Styles
+	s.breakLine()
+	s.Styles = now
+	s.write(after)
+	s.Column += moved
+	s.Fresh = moved == 0
+}
+
+// breakLine goes on in the next line with the same styles.
+func breakLine(s mut screen) {
+	let plain = s.Styles == plainly
+	if !plain { s.write(unpainted) }
+	s.turn()
+	if !plain { s.restyle() }
+}
+
+// turn starts the next line.
+func turn(s mut screen) {
+	s.write("\n")
+	s.Column = 0
+	s.indent()
+	s.Fresh = true
+}
+
+// bars is how many quotations are marked at a line's start, and how many
+// columns lists take after those.
+func bars(open []nested) (int, int) {
+	let mut quotations = 0
+	let mut lists = 0
+	for each in open { if each.Kind == quotation { quotations += 1 } else { lists += each.Indent } }
+	let marked = if quotations < mostIndent/2 { quotations } else { mostIndent / 2 }
+	(marked, if lists < mostIndent-2*marked { lists } else { mostIndent - 2*marked })
+}
+
+func indentOf(open []nested) int {
+	let (quotations, lists) = bars(open)
+	2*quotations + lists
+}
+
+func indent(s mut screen) {
+	s.Blank = false
+	let (quotations, lists) = bars(s.Nested)
+	if quotations > 0 {
+		s.write(grey + strings.Repeat("│ ", quotations) + uncoloured)
+		s.restyle()
+	}
+	s.write(strings.Repeat(" ", lists))
+	s.Column += 2*quotations + lists
+}
+
+func freshLine(s mut screen) {
+	if s.Fresh { return }
+	s.write("\n")
+	s.Column = 0
+	s.Fresh = true
+}
+
+// blankLine leaves a line between two blocks, unless one is there.
+func blankLine(s mut screen) {
+	s.freshLine()
+	if s.Blank || s.Ends == "" || s.Ends == "\n" || s.Ends == "\n\n" { return }
+	let (quotations, _) = bars(s.Nested)
+	if quotations > 0 { s.write(grey + strings.Repeat("│", quotations) + uncoloured) }
+	s.write("\n")
+	s.Column = 0
+	s.Blank = true
+}
+
+// printable is text without what would steer a terminal: control characters
+// and the sequences that one of them starts.
+func printable(text string) string {
+	let mut out = strings.NewBuilder()
+	let mut start = 0
+	let mut at = 0
+	for at < len(text) {
+		let end = if text[at] == '\x1b' { sequenceEnd(text, at) } else if text[at] == 0xC2 && byteAt(text, at+1) >= 0x80 && byteAt(text, at+1) <= 0x9F { at + 2 } else if text[at] < ' ' && text[at] != '\n' && text[at] != '\t' || text[at] == 0x7F { at + 1 } else { at }
+		if end == at {
+			at += 1
+			continue
+		}
+		out.WriteString(text[start:at])
+		at = end
+		start = end
+	}
+	out.WriteString(text[start:len(text)])
+	out.String()
+}
+
+// sequenceEnd is where the escape sequence that starts at a place ends.
+func sequenceEnd(text string, from int) int {
+	let mut at = from + 1
+	if at >= len(text) { return at }
+	let kind = text[at]
+	at += 1
+	if kind == '[' {
+		for at < len(text) && (text[at] < 0x40 || text[at] > 0x7E) { at += 1 }
+		return if at < len(text) { at + 1 } else { at }
+	}
+	if kind != ']' { return at }
+	for at < len(text) {
+		if text[at] == 7 { return at + 1 }
+		if text[at] == '\x1b' && byteAt(text, at+1) == '\\' { return at + 2 }
+		at += 1
+	}
+	at
+}
+
+func columnsOfRune(r rune) int { if r < ' ' || r == '\x7f' { 0 } else if r < 128 { 1 } else if within(columnless, int(r)) { 0 } else if within(twoColumns, int(r)) { 2 } else { 1 } }
+
+// columnsOf is how many columns text takes, its escape sequences none.
+func columnsOf(text string) int {
+	let mut count = 0
+	let mut skipped = 0
+	for i, r in text {
+		if i < skipped { continue }
+		if r == '\x1b' { skipped = sequenceEnd(text, i) } else { count += columnsOfRune(r) }
+	}
+	count
+}
+
+// prefixWithin is where the longest start of text that takes at most so many
+// columns ends.
+func prefixWithin(text string, most int) int {
+	let mut count = 0
+	for i, r in text {
+		count += columnsOfRune(r)
+		if count > most { return i }
+	}
+	len(text)
+}
+
+func runeSize(text string) int {
+	for i, _ in text { if i > 0 { return i } }
+	len(text)
+}

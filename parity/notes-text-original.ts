@@ -104,6 +104,9 @@ const note = (text: string) =>
     ).trim(),
   ]);
 
+const drawn = (text: string) =>
+  JSON.stringify([Bun.markdown.ansi(text), Bun.markdown.ansi(text, { light: true })]);
+
 const citations = (text: string) =>
   citationsIn(text)
     .map((cited) => {
@@ -121,6 +124,7 @@ const ANSWERS = new Map<string, (text: string, more: string) => string>([
   ['updated', updated],
   ['sections', sections],
   ['note', note],
+  ['drawn', drawn],
   ['citations', citations],
   ['appears', (source, quote) => String(quotationAppearsIn(source, quote))],
   ['sorted', (text) => JSON.stringify(text.split('\n').toSorted((a, b) => a.localeCompare(b)))],

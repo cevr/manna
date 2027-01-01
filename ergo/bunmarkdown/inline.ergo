@@ -1,8 +1,27 @@
-// level is a text being written: the whole one, or a link's label in it.
+import strings
+
+// span is how words stand out.
+type span = emphasis{} | strong{} | struck{}
+
+// piece is the next part of a text: words, a tag as it stands, the end of a
+// line, a code span's text, or the start or the end of a span, a link or a
+// picture, whose label comes between. An address and a title are as written,
+// with their escapes, but for an Exact address, which has none.
+type piece = told{Text string} | tagged{Text string} | turned{Hard bool} | spelled{Text string} | starts{Of span} | ends{Of span} | leads{Href string, Title string, Exact bool} | led{} | shows{Href string} | shown{Title string}
+
+// telling is the pieces of a text, and what definitions may still write.
+type telling { pieces []piece, allowance int }
+
+// tellingOf is for a document: what its definitions write is held to sixteen
+// times its size, so that a short text cannot make an endless page.
+func tellingOf(text string) telling { telling{pieces: []piece{}, allowance: 16 * (if len(text) < 65536 { len(text) } else { 65536 })} }
+
+// level is a text being told: the whole one, or a link's label in it.
 type level { Beg int, End int, At int, Plain int, Runs []run, Next int, Picture bool, Title string, Link bool }
 
-// inline writes a text with its spans. A picture's label gives its text only.
-func inline(p parser, out mut page, whole string) {
+// inline tells a text with its spans.
+func inline(p parser, out mut telling, whole string) {
+	out.pieces = []piece{}
 	let found = p.spansOf(whole)
 	let mut outer = []level{}
 	let mut now = level{Beg: 0, End: len(whole), At: 0, Plain: 0, Runs: runsOf(whole, found, 0, 0, false), Next: 0, Picture: false, Title: "", Link: false}
@@ -24,16 +43,16 @@ func inline(p parser, out mut page, whole string) {
 					hard = at-end >= 2
 					end = if hard { withoutBlanks(text, now.Plain, end) } else { at }
 				}
-				out.escape(text[now.Plain:end])
-				out.write(if out.pictured { " " } else if hard { "<br />\n" } else { "\n" })
+				out.words(text[now.Plain:end])
+				out.pieces = out.pieces.Append(turned{Hard: hard})
 				now.At = at + 1
 				now.Plain = now.At
 				continue
 			}
 			if escaped(text, at) {
-				out.escape(text[now.Plain:at])
+				out.words(text[now.Plain:at])
 				now.Plain = at + 1
-				out.escape(text[at+1 : at+2])
+				out.words(text[at+1 : at+2])
 				now.At = at + 2
 				now.Plain = now.At
 				continue
@@ -41,7 +60,7 @@ func inline(p parser, out mut page, whole string) {
 			if c == '`' || c == '<' {
 				for cover < len(found.Hidden) && found.Hidden[cover].Beg < now.Beg+at { cover += 1 }
 				if cover < len(found.Hidden) && found.Hidden[cover].Beg == now.Beg+at && found.Hidden[cover].End <= now.End {
-					out.escape(text[now.Plain:at])
+					out.words(text[now.Plain:at])
 					now.At = found.Hidden[cover].End - now.Beg
 					now.Plain = now.At
 					out.cover(text[at:now.At], found.Hidden[cover].What)
@@ -51,7 +70,7 @@ func inline(p parser, out mut page, whole string) {
 			if c == '*' || c == '_' || c == '~' {
 				for now.Next < len(now.Runs) && now.Runs[now.Next].At < at { now.Next += 1 }
 				if now.Next < len(now.Runs) && now.Runs[now.Next].At == at {
-					out.escape(text[now.Plain:at])
+					out.words(text[now.Plain:at])
 					out.marked(now.Runs[now.Next], text)
 					now.At = at + now.Runs[now.Next].Count
 					now.Plain = now.At
@@ -62,8 +81,8 @@ func inline(p parser, out mut page, whole string) {
 			if c == '&' {
 				let end = entityEnd(text, at)
 				if end >= 0 {
-					out.escape(text[now.Plain:at])
-					out.escape(entityText(text[at:end]))
+					out.words(text[now.Plain:at])
+					out.words(entityText(text[at:end]))
 					now.At = end
 					now.Plain = end
 					continue
@@ -71,7 +90,7 @@ func inline(p parser, out mut page, whole string) {
 			}
 			let picture = c == '!' && byteAt(text, at+1) == '['
 			if c == '[' || picture {
-				out.escape(text[now.Plain:at])
+				out.words(text[now.Plain:at])
 				now.Plain = at
 				let open = if picture { at + 1 } else { at }
 				match p.entering(text, open, now.Beg, picture, found, out) {
@@ -81,22 +100,21 @@ func inline(p parser, out mut page, whole string) {
 					now.At = it.End
 					now.Plain = it.End
 					outer = outer.Append(now)
-					let shown = !out.pictured
-					if shown { if picture { out.picture(it.To) } else { out.linked(it.To) } }
-					now = level{Beg: now.Beg + open + 1, End: close, At: 0, Plain: 0, Runs: runsOf(whole[now.Beg+open+1:close], found, now.Beg+open+1, cover, true), Next: 0, Picture: shown && picture, Title: it.To.Title, Link: shown && !picture}
+					out.pieces = out.pieces.Append(if picture { shows{Href: it.To.Dest} } else { leads{Href: it.To.Dest, Title: it.To.Title, Exact: false} })
+					now = level{Beg: now.Beg + open + 1, End: close, At: 0, Plain: 0, Runs: runsOf(whole[now.Beg+open+1:close], found, now.Beg+open+1, cover, true), Next: 0, Picture: picture, Title: it.To.Title, Link: !picture}
 					entered = true
 				case None:
 				}
 				if entered { break }
 				// A mark that makes no link stands as text of its own.
-				out.escape(text[at : at+1])
+				out.words(text[at : at+1])
 				now.At = at + 1
 				now.Plain = now.At
 				continue
 			}
 			if c == 0 {
-				out.escape(text[now.Plain:at])
-				out.write("\uFFFD")
+				out.words(text[now.Plain:at])
+				out.words("\uFFFD")
 				now.At = at + 1
 				now.Plain = now.At
 				continue
@@ -104,10 +122,10 @@ func inline(p parser, out mut page, whole string) {
 			now.At = at + 1
 		}
 		if entered { continue }
-		out.escape(text[now.Plain:len(text)])
+		out.words(text[now.Plain:len(text)])
 		if len(outer) == 0 { break }
-		if now.Picture { out.pictureEnd(now.Title) }
-		if now.Link { out.write("</a>") }
+		if now.Picture { out.pieces = out.pieces.Append(shown{Title: now.Title}) }
+		if now.Link { out.pieces = out.pieces.Append(led) }
 		now = outer[len(outer)-1]
 		outer = outer[0 : len(outer)-1]
 	}
@@ -123,9 +141,8 @@ func closeOf(found spans, open int) int {
 }
 
 // entering is the link or the picture that a bracket within a text starts,
-// read again in that text alone. What definitions write is held to the
-// allowance, so that a short text cannot make an endless page.
-func entering(p parser, text string, open int, base int, picture bool, found spans, out mut page) Option[link] {
+// read again in that text alone.
+func entering(p parser, text string, open int, base int, picture bool, found spans, out mut telling) Option[link] {
 	let pair = match found.bracketAt(base + open) {
 	case Some as it:
 		it.Value
@@ -148,4 +165,43 @@ func entering(p parser, text string, open int, base int, picture bool, found spa
 	}
 	out.allowance -= size
 	Some{Value: it}
+}
+
+func words(out mut telling, text string) { if text != "" { out.pieces = out.pieces.Append(told{Text: text}) } }
+
+func cover(out mut telling, text string, what hiding) {
+	match what {
+	case coded as it:
+		out.pieces = out.pieces.Append(spelled{Text: unpadded(text[it.Ticks : len(text)-it.Ticks])})
+	case ticks:
+		out.words(text)
+	case tag:
+		out.pieces = out.pieces.Append(tagged{Text: text})
+	case address as it:
+		let inner = text[1 : len(text)-1]
+		out.pieces = out.pieces.Append(leads{Href: (if it.Email { "mailto:" } else { "" }) + inner, Title: "", Exact: true})
+		out.words(inner)
+		out.pieces = out.pieces.Append(led)
+	}
+}
+
+// marked tells the spans that a run of markers closes, the markers that are
+// left, and the spans that it opens.
+func marked(out mut telling, it run, text string) {
+	for size in it.Closed { out.pieces = out.pieces.Append(ends{Of: spanOf(it, size)}) }
+	out.words(text[it.At : it.At+it.Left])
+	let mut i = len(it.Opened) - 1
+	for i >= 0 {
+		out.pieces = out.pieces.Append(starts{Of: spanOf(it, it.Opened[i])})
+		i -= 1
+	}
+}
+
+func spanOf(it run, size int) span { if it.Of == '~' { struck } else if size == 2 { strong } else { emphasis } }
+
+// unpadded is a code span's text without one space at each end, when both are
+// there and it is more than spaces.
+func unpadded(text string) string {
+	let padded = len(text) >= 2 && (text[0] == ' ' || text[0] == '\n') && (text[len(text)-1] == ' ' || text[len(text)-1] == '\n')
+	if padded && strings.TrimLeft(text, " \n") != "" { text[1 : len(text)-1] } else { text }
 }

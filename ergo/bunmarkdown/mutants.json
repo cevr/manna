@@ -2,7 +2,7 @@
   "mutants": [
     {
       "name": "a-run-of-three-opens-strong-first",
-      "file": "render.ergo",
+      "file": "inline.ergo",
       "from": "\tlet mut i = len(it.Opened) - 1",
       "to": "\tlet mut i = len(it.Opened) - 2",
       "killers": ["EmphasisRunsAreMatched"]
@@ -27,6 +27,27 @@
       "from": "if size >= out.allowance {",
       "to": "if false {",
       "killers": ["AShortTextMakesNoLongPage"]
+    },
+    {
+      "name": "a-line-breaks-at-no-gap",
+      "file": "ansi.ergo",
+      "from": "\ts.Styles = last.Styles\n",
+      "to": "",
+      "killers": ["AWordIsNotPartedByItsStyles"]
+    },
+    {
+      "name": "moved-words-take-no-column",
+      "file": "ansi.ergo",
+      "from": "\ts.Column += moved\n",
+      "to": "",
+      "killers": ["AWordIsNotPartedByItsStyles"]
+    },
+    {
+      "name": "a-control-character-is-written",
+      "file": "ansi.ergo",
+      "from": "|| text[at] == 0x7F { at + 1 }",
+      "to": "|| text[at] == 0x7F { at }",
+      "killers": ["ControlCharactersAreNotWritten"]
     }
   ]
 }
