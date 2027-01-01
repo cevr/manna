@@ -1,0 +1,110 @@
+import manna/javascript
+import slices
+import strings
+
+// Heading is a heading of a book: where it stands, 1 to 3 for how deep, and its
+// text.
+type Heading { Book int, Order int, Level int, Title string }
+
+// Place is where a paragraph stands.
+type Place { Book int, Order int }
+
+// Above is a place and the nearest heading of any depth at it or before it.
+type Above { Place Place, Heading Heading }
+
+let titles = []string{"contents", "table of contents", "index", "general index", "glossary", "notes", "endnotes", "bibliography", "selected bibliography", "selective bibliography", "appendixes", "appendices"}
+
+let lists = []string{"illustrations", "maps", "correspondents", "abbreviations"}
+
+let indexes = []string{"scripture index", "scriptural index", "topical index", "subject index"}
+
+// BackMatterTitle tells whether a heading's text is that of a book's contents,
+// notes, appendix, glossary, index or bibliography.
+func BackMatterTitle(title string) bool {
+	let text = strings.TrimSuffix(javascript.Lower(javascript.Trim(title)), ".")
+	if slices.Contains(titles, text) { return true }
+	if strings.HasPrefix(text, "appendix") {
+		let rest = javascript.Runes(strings.TrimPrefix(text, "appendix"))
+		if len(rest) == 0 || javascript.Space(rest[0]) || slices.Contains([]rune{'—', '–', ':', '-'}, rest[0]) { return true }
+	}
+	for name in []string{"index of", "bibliography of"} {
+		let rest = javascript.Runes(strings.TrimPrefix(text, name))
+		if strings.HasPrefix(text, name) && len(rest) > 0 && javascript.Space(rest[0]) { return true }
+	}
+	for name in lists { if strings.HasPrefix(text, "list of "+name) && !wordAt(text, len("list of "+name)) { return true } }
+	for name in indexes {
+		let mut from = 0
+		for from <= len(text) {
+			let at = strings.Index(strings.Slice(text, from, len(text)), name)
+			if at < 0 { break }
+			if !wordAt(text, from+at-1) && !wordAt(text, from+at+len(name)) { return true }
+			from += at + 1
+		}
+	}
+	false
+}
+
+// wordAt tells whether text has a letter, a digit or an underscore of ASCII at i.
+func wordAt(text string, i int) bool { i >= 0 && i < len(text) && (text[i] == '_' || (text[i] >= '0' && text[i] <= '9') || (text[i] >= 'a' && text[i] <= 'z') || (text[i] >= 'A' && text[i] <= 'Z')) }
+
+// mark is a heading and what stands over it, itself included: a title of back
+// matter, and one that no heading of prose as high follows.
+type mark { order int, under bool, tail bool }
+
+// open is a heading whose part of the book goes on, and what stands over that.
+type open { level int, under bool, tail bool }
+
+// marks is the marks of one book's headings, in the book's order.
+func marks(headings []Heading) []mark {
+	let ordered = slices.SortStableFunc(headings, func(a Heading, b Heading) int { a.Order - b.Order })
+	// prose is the highest heading of prose after each heading, a depth below all
+	// others when there is none.
+	let mut prose = slices.Repeat([]int{9}, len(ordered)+1)
+	for back in 0..len(ordered) {
+		let i = len(ordered) - 1 - back
+		prose[i] = if !BackMatterTitle(ordered[i].Title) && ordered[i].Level < prose[i+1] { ordered[i].Level } else { prose[i+1] }
+	}
+	let mut above = []open{}
+	let mut out = []mark{}
+	for i, heading in ordered {
+		for len(above) > 0 && above[len(above)-1].level >= heading.Level { above = above[0 : len(above)-1] }
+		let over = if len(above) == 0 { open{level: 0, under: false, tail: false} } else { above[len(above)-1] }
+		let matter = BackMatterTitle(heading.Title)
+		let now = open{level: heading.Level, under: over.under || matter, tail: over.tail || matter && prose[i+1] > heading.Level}
+		above = above.Append(now)
+		out = out.Append(mark{order: heading.Order, under: now.under, tail: now.tail})
+	}
+	out
+}
+
+// BackMatter tells for each place whether it stands in the back matter of its
+// book. outline is the headings of those books. Under a title of back matter that
+// more of the book follows, it does only when the heading nearest to it is no
+// small one of its own.
+func BackMatter(places []Place, outline []Heading, nearest []Above) []bool {
+	let mut books = Map[int, []Heading]{}
+	for heading in outline { books[heading.Book] = books.Get(heading.Book).GetOr([]Heading{}).Append(heading) }
+	let mut marked = Map[int, []mark]{}
+	for book, headings in books { marked[book] = marks(headings) }
+	let mut closest = Map[Place, Heading]{}
+	for each in nearest { closest[each.Place] = each.Heading }
+	slices.Transform(places, func(place Place) bool {
+		let mut at Option[mark] = None
+		for each in marked.Get(place.Book).GetOr([]mark{}) {
+			if each.order <= place.Order { at = Some[mark]{Value: each} }
+		}
+		match at {
+		case None:
+			false
+		case Some as found:
+			if !found.Value.under { return false }
+			if found.Value.tail { return true }
+			match closest.Get(place) {
+			case Some as heading:
+				heading.Value.Level <= 3 || BackMatterTitle(heading.Value.Title)
+			case None:
+				false
+			}
+		}
+	})
+}

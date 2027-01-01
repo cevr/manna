@@ -28,6 +28,30 @@ func Open(path string) Store fails Unavailable needs go.Foreign { Store{db: try 
 // is whole.
 func OpenShared(path string, waitMs int) Store fails Unavailable needs go.Foreign {
 	let db = try open(path, "", waitMs)
+	try from(db)
+}
+
+// Shared is what read makes of the file at path, opened as OpenShared does and
+// closed after: for a program that outlives its reads.
+func Shared[T, R](path string, waitMs int, read func(file Store) T needs R) T fails Unavailable needs go.Foreign | R {
+	let db = try open(path, "", waitMs)
+	let file = from(db) catch {
+	case Unavailable as e:
+		db.CloseQuietly()
+		return e
+	}
+	let found = read(file)
+	match file.moment {
+	case Some as conn:
+		conn.Value.Rollback()
+	case None:
+	}
+	db.CloseQuietly()
+	found
+}
+
+// from is the store as it is now.
+func from(db sqlite.DB) Store fails Unavailable needs go.Foreign {
 	let moment = sqlite.ReadOnly(db).Begin() catch {
 	case sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
 		return unavailable(e)

@@ -1,0 +1,222 @@
+// Package search is `manna egw search`: paragraphs of the writings by their
+// words and by their meaning. Two rankings are fused, SQLite's of the
+// paragraphs that hold the words and that of the vectors nearest to the query's, and
+// headings and back matter go below the prose.
+
+import manna/fusion
+import slices
+
+// Scope is whose writings are searched: Ellen White's, all but hers, or all.
+type Scope = White{} | Pioneer{} | Whole{}
+
+// Ask is a query. Apparatus is whether dictionaries and indexes are searched too.
+type Ask { Query string, Scope Scope, Book Option[string], Apparatus bool, Limit int }
+
+// Row is a paragraph that was found. Score is SQLite's, larger for a better one.
+type Row {
+	ID        string,
+	Raw       Option[string],
+	Place     Place,
+	Ref       Option[string],
+	Code      string,
+	Title     string,
+	Author    string,
+	Text      string,
+	Heading   bool,
+	Furniture bool,
+	Score     float64,
+}
+
+// Book is a book that the vectors are of. Type is "" when its kind is not known.
+type Book { Code string, Author string, Type string }
+
+// Target is the paragraph that a reference code names.
+type Target { Ref string, Code string, Title string, ID string, Book int, Raw Option[string] }
+
+// Unavailable is a store that cannot answer.
+type Unavailable { Reason string }
+
+// Corpus is the paragraphs and the index of their words.
+type Corpus {
+	// Crowded tells whether more than limit paragraphs match terms (Terms).
+	Crowded(terms string, limit int) bool fails Unavailable,
+	// Scored is the best paragraphs of those that match terms and that ask may
+	// see, the best first.
+	Scored(terms string, ask Ask, limit int) []Row fails Unavailable,
+	// Named is the paragraphs with these ids that ask may see, its book aside.
+	Named(ids []string, ask Ask) []Row fails Unavailable,
+	// Cited is the first paragraph with a reference code.
+	Cited(ref string) Option[Target] fails Unavailable,
+	// Outline is the headings of these books that are 1 to 3 deep.
+	Outline(books []int) []Heading fails Unavailable,
+	// Books is the books whose vectors ask may see: by its scope and their kinds,
+	// or all with the code that it names.
+	Books(ask Ask) []Book fails Unavailable,
+	// Over is the nearest heading over each place that has one.
+	Over(places []Place) []Above fails Unavailable,
+}
+
+// Absence is why the meaning was not looked for: no index is installed, another
+// model made it, no model is installed, the best match was decisive, or a query of
+// this kind has none.
+type Absence = NoIndex{} | OtherModel{} | NoModel{} | Decisive{} | NotAsked{}
+
+// Ran is the model that read the query, and how many vectors were compared.
+type Ran { Model string, Scanned int }
+
+// Near is the ids of the paragraphs nearest to a query, the nearest first.
+type Near { IDs []string, Scanned int }
+
+// Unread is a query whose meaning was not looked for.
+type Unread { Why Absence }
+
+// Meaning is the model and the vectors of the paragraphs.
+type Meaning {
+	// Nearest is at most top paragraphs of books, or of all.
+	Nearest(words string, books Option[[]Book], top int) Near fails Unread,
+	// Model names the model.
+	Model() string,
+}
+
+// Hit is a paragraph of an answer, with its rank among the words' and the
+// vectors', each from 1.
+type Hit { Row Row, BackMatter bool, Score float64, Text Option[int], Vector Option[int] }
+
+// Vectors is what became of the search by meaning.
+type Vectors = Ran | Absence
+
+// Result is the answer to an Ask. Common is whether its words are in so many
+// paragraphs that they were not ranked.
+type Result { Ask Ask, Route Route, Target Option[Target], Hits []Hit, Vectors Vectors, Common bool }
+
+// common is how many matches are too many to rank.
+let common = 750000
+
+// Search answers ask. A store that cannot answer one question leaves out what
+// it would have told.
+func Search(ask Ask) Result needs Corpus | Meaning {
+	let route = RouteOf(ask.Query)
+	let terms = Terms(route)
+	let top = candidates(ask.Limit)
+	let tooMany = Corpus.Crowded(terms, common) catch {
+	case Unavailable:
+		false
+	}
+	let worded = if tooMany {
+		[]Row{}
+	} else {
+		Corpus.Scored(terms, ask, top) catch {
+		case Unavailable:
+			[]Row{}
+		}
+	}
+	let (near, vectors) = meant(route, ask, worded, top)
+	let held = slices.Transform(worded, func(row Row) string { row.ID })
+	let missing = slices.Filter(near, func(id string) bool { !slices.Contains(held, id) })
+	let others = if len(missing) == 0 {
+		[]Row{}
+	} else {
+		Corpus.Named(missing, ask) catch {
+		case Unavailable:
+			[]Row{}
+		}
+	}
+	let all = worded.Concat(others)
+	Result{Ask: ask, Route: route, Target: target(route), Hits: ranked(worded, near, all, matter(all), ask.Limit), Vectors: vectors, Common: tooMany}
+}
+
+// candidates is how many of each ranking are fused for so many hits.
+func candidates(limit int) int { if limit*3 < 30 { 30 } else if limit*3 > 600 { 600 } else { limit * 3 } }
+
+func target(route Route) Option[Target] needs Corpus {
+	match route {
+	case Locate as r:
+		Corpus.Cited(r.Ref) catch {
+		case Unavailable:
+			None
+		}
+	case _:
+		None
+	}
+}
+
+// meant is the ids of the paragraphs nearest in meaning, or none and why.
+func meant(route Route, ask Ask, worded []Row, top int) ([]string, Vectors) needs Corpus | Meaning {
+	let words = match route {
+	case Hybrid as r:
+		if !r.Wordy { return ([]string{}, NotAsked) }
+		r.Words
+	case _:
+		return ([]string{}, NotAsked)
+	}
+	if decisive(worded) { return ([]string{}, Decisive) }
+	let books = visible(ask)
+	let near = Meaning.Nearest(words, books, top) catch {
+	case Unread as it:
+		return ([]string{}, it.Why)
+	}
+	if ask.Scope == Pioneer && near.Scanned == 0 { return ([]string{}, NoIndex) }
+	(near.IDs, Ran{Model: Meaning.Model(), Scanned: near.Scanned})
+}
+
+func visible(ask Ask) Option[[]Book] needs Corpus {
+	let books = Corpus.Books(ask) catch {
+	case Unavailable:
+		return None
+	}
+	Some[[]Book]{Value: books}
+}
+
+// decisive tells whether the best row leaves no doubt: its score, as a part of
+// one, is 0.85 or more and far from the next.
+func decisive(rows []Row) bool {
+	if len(rows) == 0 || part(rows[0].Score) < 0.85 { return false }
+	len(rows) == 1 || part(rows[0].Score)-part(rows[1].Score) >= 0.15
+}
+
+func part(score float64) float64 {
+	let size = if score < 0.0 { -score } else { score }
+	size / (1.0 + size)
+}
+
+func matter(rows []Row) []bool needs Corpus {
+	let none = slices.Repeat([]bool{false}, len(rows))
+	if len(rows) == 0 { return none }
+	let places = slices.Transform(rows, func(row Row) Place { row.Place })
+	let mut books = []int{}
+	for place in places { if !slices.Contains(books, place.Book) { books = books.Append(place.Book) } }
+	let outline = Corpus.Outline(books) catch {
+	case Unavailable:
+		return none
+	}
+	let over = Corpus.Over(places) catch {
+	case Unavailable:
+		return none
+	}
+	BackMatter(places, outline, over)
+}
+
+// ranked is the hits of both rankings fused, the words' weighing twice the
+// vectors', prose before headings and furniture, and those before back matter.
+func ranked(worded []Row, near []string, all []Row, back []bool, limit int) []Hit {
+	let text = slices.Transform(worded, func(row Row) string { row.ID })
+	let mut at = Map[string, int]{}
+	for i, row in all { at[row.ID] = i }
+	let mut tiers = [][]Hit{[]Hit{}, []Hit{}, []Hit{}}
+	for fused in fusion.Fuse([]fusion.Ranked[string]{fusion.Ranked[string]{Keys: text, Weight: 2.0}, fusion.Ranked[string]{Keys: near, Weight: 1.0}}) {
+		match at.Get(fused.Key) {
+		case None:
+		case Some as i:
+			let row = all[i.Value]
+			let tier = if back[i.Value] { 2 } else if row.Heading || row.Furniture { 1 } else { 0 }
+			tiers[tier] = tiers[tier].Append(Hit{Row: row, BackMatter: back[i.Value], Score: fused.Score, Text: rankOf(text, fused.Key), Vector: rankOf(near, fused.Key)})
+		}
+	}
+	let hits = tiers[0].Concat(tiers[1]).Concat(tiers[2])
+	if len(hits) > limit { hits[0:limit] } else { hits }
+}
+
+func rankOf(ids []string, id string) Option[int] {
+	let i = slices.Index(ids, id)
+	if i < 0 { None } else { Some[int]{Value: i + 1} }
+}

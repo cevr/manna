@@ -97,6 +97,9 @@ func sizeOf(path string) Option[int] fails writings.Unavailable needs os.Ambient
 	Some[int]{Value: int(stat.Size)}
 }
 
+// File is the open file, for what else is read from it.
+func File(l Library) store.Store { l.file }
+
 func query(l Library, statement string, args []sql.Value) []sql.Row fails writings.Unavailable {
 	l.file.Query(statement, args) catch {
 	case store.Unavailable as e:

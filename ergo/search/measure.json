@@ -1,0 +1,11 @@
+{
+  "suite": "egw-search",
+  "env": {
+    "BIBLE_SEARCH_DAEMON": "off"
+  },
+  "commands": [
+    ["egw", "search", "law grace"],
+    ["egw", "search", "what is the patience of the saints"],
+    ["egw", "search", "GC 2.1", "--json"]
+  ]
+}

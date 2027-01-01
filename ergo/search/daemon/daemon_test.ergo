@@ -1,0 +1,32 @@
+// said is what wantedOf makes of a frame, in a word: a reply is itself.
+func said(text string) string {
+	match wantedOf(text) {
+	case status:
+		"status"
+	case query as it:
+		"search " + it.Ask.Query
+	case end:
+		"end"
+	case reply as it:
+		it.Text
+	}
+}
+
+func asks(name string, payload string) string { said("{\"_tag\":\"Request\",\"id\":\"7\",\"tag\":\"" + name + "\",\"payload\":" + payload + "}") }
+
+test AFrameIsReadByItsTag {
+	assert asks("daemon.status", "null") == "status"
+	assert asks("daemon.shutdown", "null") == "end"
+	assert asks("no.such", "null") == "{\"_tag\":\"Exit\",\"requestId\":\"7\",\"exit\":{\"_tag\":\"Failure\",\"cause\":[{\"_tag\":\"Die\",\"defect\":\"Unknown request tag: no.such\"}]}}\n"
+	assert said("{\"_tag\":\"Ping\"}") == "{\"_tag\":\"Pong\"}\n"
+	assert said("{\"_tag\":\"Eof\"}") == ""
+}
+
+// AFilterThisDaemonLacksIsRefused: an answer that left the filter out would
+// look like one of the filtered search.
+test AFilterThisDaemonLacksIsRefused {
+	let plain = "{\"include\":[],\"exclude\":[]}"
+	let filtered = func(section string) string { asks("search.query", "{\"text\":\"grace\",\"scope\":{\"_tag\":\"None\"},\"bookCode\":{\"_tag\":\"None\"},\"filter\":{\"section\":"+section+",\"type\":"+plain+",\"subtype\":"+plain+",\"excludeApparatus\":true},\"limit\":{\"_tag\":\"Some\",\"value\":2}}") }
+	assert filtered(plain) == "search grace"
+	assert filtered("{\"include\":[\"a\"],\"exclude\":[]}") != "search grace"
+}

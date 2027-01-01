@@ -1,0 +1,97 @@
+import json
+import slices
+
+// QueryWire is an Ask as a search sends it to the daemon.
+type QueryWire {
+	Text   string "text",
+	Scope  maybe[string] "scope",
+	Book   maybe[string] "bookCode",
+	Filter json.Optional[filterWire] "filter",
+	Limit  maybe[int] "limit",
+}
+
+type filterWire { Section choiceWire "section", Type choiceWire "type", Subtype choiceWire "subtype", Plain bool "excludeApparatus" }
+
+type choiceWire { Include []string "include", Exclude []string "exclude" }
+
+let anyOne = choiceWire{Include: []string{}, Exclude: []string{}}
+
+func QueryOf(ask Ask) QueryWire {
+	QueryWire{
+		Text:   ask.Query,
+		Scope:  maybeOf(false, Some[string]{Value: ScopeName(ask.Scope)}),
+		Book:   maybeOf(false, ask.Book),
+		Filter: json.Present[filterWire]{Value: filterWire{Section: anyOne, Type: anyOne, Subtype: anyOne, Plain: !ask.Apparatus}},
+		Limit:  maybeOf(false, Some[int]{Value: ask.Limit}),
+	}
+}
+
+// AskOf is the Ask that a search sent, None for one that no `manna egw search`
+// sends: an empty text, a limit below 1, or a choice of the library's sections.
+func AskOf(query QueryWire) Option[Ask] {
+	let filter = match query.Filter {
+	case json.Present as some:
+		some.Value
+	case json.Absent:
+		filterWire{Section: anyOne, Type: anyOne, Subtype: anyOne, Plain: false}
+	}
+	let limit = given(query.Limit).GetOr(20)
+	if query.Text == "" || limit < 1 || filter.Section != anyOne || filter.Type != anyOne || filter.Subtype != anyOne { return None }
+	Some[Ask]{Value: Ask{Query: query.Text, Scope: ScopeNamed(given(query.Scope).GetOr("egw")), Book: given(query.Book), Apparatus: !filter.Plain, Limit: limit}}
+}
+
+// Answered is the Result that the daemon sent for ask.
+func Answered(ask Ask, wire ResultWire) Result {
+	Result{
+		Ask:    ask,
+		Route:  RouteOf(ask.Query),
+		Target: match given(wire.Target) {
+		case Some as target:
+			let t = target.Value
+			Some[Target]{Value: Target{Ref: t.Ref, Code: t.Code, Title: t.Title, ID: t.ID, Book: t.Book, Raw: given(t.Raw)}}
+		case None:
+			None
+		},
+		Hits:    slices.Transform(wire.Hits, hitFrom),
+		Vectors: vectorsFrom(wire.Vectors),
+		Common:  wire.Common,
+	}
+}
+
+// hitFrom is a hit without its Order, which no reader of an answer needs.
+func hitFrom(hit hitWire) Hit {
+	Hit{
+		Row: Row{
+			ID:        hit.ID,
+			Raw:       given(hit.Raw),
+			Place:     Place{Book: hit.Book, Order: 0},
+			Ref:       given(hit.Ref),
+			Code:      hit.Code,
+			Title:     hit.Title,
+			Author:    hit.Author,
+			Text:      hit.Text,
+			Heading:   hit.Heading,
+			Furniture: hit.Furniture,
+			Score:     0.0,
+		},
+		BackMatter: hit.BackMatter,
+		Score:      hit.Score,
+		Text:       given(hit.TextRank),
+		Vector:     given(hit.VectorRank),
+	}
+}
+
+func vectorsFrom(wire vectorsWire) Vectors {
+	match (wire.Model, wire.Scanned) {
+	case (json.Present as model, json.Present as scanned):
+		return Ran{Model: model.Value, Scanned: scanned.Value}
+	case _:
+	}
+	let reason = match wire.Reason {
+	case json.Present as some:
+		some.Value
+	case json.Absent:
+		""
+	}
+	if reason == "absent" { NoIndex } else if reason == "fingerprint" { OtherModel } else if reason == "embedder" { NoModel } else if reason == "short-circuit" { Decisive } else { NotAsked }
+}

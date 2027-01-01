@@ -1,0 +1,72 @@
+import manna/javascript
+import strings
+
+// Topic is a page of the wiki whose name holds the query. Status is "flagship"
+// for one that was written, and "catalog" for one of the Bible's topics.
+type Topic { Slug string, Title string, Status string }
+
+// Text is what `manna egw search` prints. Each hit has its paragraph, or with
+// whole not set the first 200 units of it.
+func Text(result Result, whole bool, topics []Topic) string {
+	let mut lines = []string{}
+	match result.Target {
+	case Some as target:
+		lines = lines.Append("Reference: \(target.Value.Ref) — \(target.Value.Title) (\(target.Value.Code))").Append("")
+	case None:
+	}
+	if len(topics) > 0 {
+		lines = lines.Append("Topics (\(len(topics))):")
+		for topic in topics { lines = lines.Append("  • \(topic.Title) [\(topic.Status)] — /wiki/\(topic.Slug)") }
+		lines = lines.Append("")
+	}
+	if len(result.Hits) == 0 {
+		lines = lines.Append("No results for \"\(result.Ask.Query)\".")
+	} else {
+		lines = lines.Append("Results for \"\(result.Ask.Query)\" (\(len(result.Hits))):").Append("")
+		for i, hit in result.Hits { lines = lines.Append(hitText(hit, i+1, whole)) }
+	}
+	strings.Join(lines.Append("").Append(vectorsText(result.Vectors)), "\n") + "\n"
+}
+
+func hitText(hit Hit, number int, whole bool) string {
+	let mut ranks = []string{}
+	match hit.Text {
+	case Some as rank:
+		ranks = ranks.Append("text #\(rank.Value)")
+	case None:
+	}
+	match hit.Vector {
+	case Some as rank:
+		ranks = ranks.Append("vector #\(rank.Value)")
+	case None:
+	}
+	let row = hit.Row
+	let kind = (if row.Heading { " [chapter]" } else { "" }) + (if hit.BackMatter { " [back matter]" } else { "" })
+	"  \(number). \(row.Ref.GetOr(row.Code))\(kind) (\(row.Title) — \(row.Author))  [\(strings.Join(ranks, ", "))]\n     \(snippet(row.Text, whole))"
+}
+
+func snippet(text string, whole bool) string {
+	if text == "" { return "(no content)" }
+	if whole || len(text) <= 200 || len(javascript.Units(text)) <= 200 { return text }
+	javascript.Cut(text, 200) + "…"
+}
+
+func vectorsText(vectors Vectors) string {
+	match vectors {
+	case Ran as ran:
+		"hybrid — \(ran.Scanned) vectors scanned (\(ran.Model))"
+	case Absence as absence:
+		"lexical only — " + (match absence {
+		case NoIndex:
+			"no vector index installed (build one with `manna egw vectors`)"
+		case OtherModel:
+			"the installed vector index was built by a different model"
+		case NoModel:
+			"the embedding model is not available on this machine"
+		case Decisive:
+			"the top lexical hit was decisive, so the vector leg was skipped"
+		case NotAsked:
+			"this query routes straight to the text index"
+		})
+	}
+}
