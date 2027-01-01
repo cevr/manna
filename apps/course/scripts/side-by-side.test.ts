@@ -14,6 +14,32 @@ test('the pictures of lesson 44 are the ones the data draws', () =>
     );
   }).pipe(Effect.provide(BunServices.layer), Effect.runPromise));
 
+test('at lesson 45 the fourth row alone has changed: it is Rome, with ten toes and ten horns', () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    yield* Effect.forEach(
+      sideBySideFiles(45).filter(({ copy }) => copy === 'full'),
+      ({ copy, size, file }) =>
+        Effect.map(fs.readFileString(`${import.meta.dirname}/../content/${file}`), (drawn) =>
+          expect(drawn).toBe(drawSideBySide(SIDE_BY_SIDE, 45, size, copy)),
+        ),
+    );
+    const said = SIDE_BY_SIDE.rows.map(({ names, cells }) => [
+      ...Option.toArray(taughtAt(names, 45)),
+      ...[2, 7].flatMap((chapter) =>
+        Option.toArray(
+          taughtAt(
+            cells.filter((cell) => cell.chapter === chapter),
+            45,
+          ),
+        ),
+      ),
+    ]);
+    expect(
+      said.map((row) => row.filter(({ lesson }) => lesson === 45).map((each) => each.said)),
+    ).toEqual([[], [], [], ['Rome', 'Iron legs, ten toes', 'Beast with ten horns']]);
+  }).pipe(Effect.provide(BunServices.layer), Effect.runPromise));
+
 test('what a later lesson teaches changes no earlier picture, and takes the place of the earlier word after', () => {
   const later = { lesson: 45, said: 'Rome' };
   const grown = {

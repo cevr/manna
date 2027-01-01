@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Four of the old names that are still on the map of Europe</title>
+<rect x="0.0" y="0.0" width="350.0" height="310.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="138.0" height="64.0" fill="#54708a" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="81.0" y="50.0" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">Franks</text>
+<path d="M160 44 h18 m-8 -8 l8 8 l-8 8" fill="none" stroke="#8a4322" stroke-width="3"/>
+<rect x="188.0" y="12.0" width="150.0" height="64.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="263.0" y="50.0" font-size="17" fill="#2b2a26" text-anchor="middle">France</text>
+<rect x="12.0" y="86.0" width="138.0" height="64.0" fill="#8c5a3a" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="81.0" y="124.0" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">Anglo-Saxons</text>
+<path d="M160 118 h18 m-8 -8 l8 8 l-8 8" fill="none" stroke="#8a4322" stroke-width="3"/>
+<rect x="188.0" y="86.0" width="150.0" height="64.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="263.0" y="124.0" font-size="17" fill="#2b2a26" text-anchor="middle">England</text>
+<rect x="12.0" y="160.0" width="138.0" height="64.0" fill="#7a4b4b" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="81.0" y="197.9" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">Burgundians</text>
+<path d="M160 192 h18 m-8 -8 l8 8 l-8 8" fill="none" stroke="#8a4322" stroke-width="3"/>
+<rect x="188.0" y="160.0" width="150.0" height="64.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="263.0" y="187.3" font-size="17" fill="#2b2a26" text-anchor="middle">Burgundy,</text>
+<text x="263.0" y="208.6" font-size="17" fill="#2b2a26" text-anchor="middle">in France</text>
+<rect x="12.0" y="234.0" width="138.0" height="64.0" fill="#5f7a63" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="81.0" y="271.9" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff">Lombards</text>
+<path d="M160 266 h18 m-8 -8 l8 8 l-8 8" fill="none" stroke="#8a4322" stroke-width="3"/>
+<rect x="188.0" y="234.0" width="150.0" height="64.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="263.0" y="261.3" font-size="17" fill="#2b2a26" text-anchor="middle">Lombardy,</text>
+<text x="263.0" y="282.6" font-size="17" fill="#2b2a26" text-anchor="middle">in Italy</text>
+</svg>
