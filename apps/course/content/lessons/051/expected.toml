@@ -1,0 +1,14 @@
+chapter = "In a dark and dangerous age, God kept a safe place for His church."
+key = "Stop at the Waldenses."
+outline = "The Waldenses and the Word of God"
+source = "Waldenses were the first of all the peoples of Europe"
+slides = "Slides 51. The Church in the Hills"
+pictures = 20
+wide = 12
+marks = [2, 1, 1, 1, 1, 1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "gc-4"
+at = "gc-67-1"
