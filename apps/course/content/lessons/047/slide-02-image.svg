@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Two letters: Jesus will come, but not at once</title>
+<rect x="0.0" y="0.0" width="640.0" height="360.0" fill="#000"/>
+<rect x="35.0" y="30.0" width="260.0" height="220.0" fill="#f7f2e7"/>
+<g transform="translate(165.0 140.0) scale(1.6)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -40 H34 V34 H-34 Z" fill="#f6ecd2" /><path d="M-42 -48 H42 V-36 H-42 Z M-42 32 H42 V44 H-42 Z" fill="#8c5a3a" /><text x="0" y="13" font-size="40" text-anchor="middle" font-weight="700" fill="#8a4322" stroke="none">1</text></g>
+<text x="165.0" y="290.0" font-size="26" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">Jesus will come</text>
+<text x="165.0" y="324.0" font-size="22" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">1 Thessalonians 4:16</text>
+<rect x="345.0" y="30.0" width="260.0" height="220.0" fill="#f7f2e7"/>
+<g transform="translate(475.0 140.0) scale(1.6)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -40 H34 V34 H-34 Z" fill="#f6ecd2" /><path d="M-42 -48 H42 V-36 H-42 Z M-42 32 H42 V44 H-42 Z" fill="#8c5a3a" /><text x="0" y="13" font-size="40" text-anchor="middle" font-weight="700" fill="#8a4322" stroke="none">2</text></g>
+<text x="475.0" y="290.0" font-size="26" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle">Not at once</text>
+<text x="475.0" y="324.0" font-size="22" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle">2 Thessalonians 2:3</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 498" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">An open Bible, and a lamp that burns while we watch</title>
+<rect x="0.0" y="0.0" width="350.0" height="498.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="232.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(175.0 100.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="scale(1.25)"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g></g>
+<text x="175.0" y="208.3" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle">Hold on to God’s word.</text>
+<text x="175.0" y="230.4" font-size="17" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Acts 20:32</text>
+<rect x="12.0" y="254.0" width="326.0" height="232.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(175.0 342.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 20) scale(2.2)"><circle cx="0" cy="-7" r="13" fill="#f5cf6a" opacity=".45" stroke="none"/><path d="M-8 0 h16 l-4 6 h-8 Z" fill="#b98147" /><path d="M0 0 q-5 -6 0 -12 q5 6 0 12 Z" fill="#f0a830" stroke-width="1.5"/></g></g>
+<text x="175.0" y="450.3" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle">Watch, and remember.</text>
+<text x="175.0" y="472.4" font-size="17" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Acts 20:31</text>
+</svg>
