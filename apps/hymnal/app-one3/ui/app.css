@@ -1,3 +1,7 @@
+:root {
+  color-scheme: light dark;
+}
+
 .hymn-row:active {
   background-color: var(--soft);
 }

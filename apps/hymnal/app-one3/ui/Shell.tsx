@@ -13,6 +13,8 @@ import { sansFamily } from './platform';
 import { schemeOf } from './scheme';
 import { themeVars } from './tokens';
 
+import './app.css';
+
 const vars = themeVars();
 
 export function Shell({ children }: { readonly children: ReactNode }) {
