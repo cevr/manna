@@ -1,0 +1,25 @@
+chapter = "teach an empty chair"
+key = "Look for a verse that says so"
+outline = "Review 5: and what is the sanctuary?"
+source = "SYNPT 25.1"
+slides = "Slides 73. Review 5: and what is the sanctuary?"
+pictures = 19
+wide = 11
+marks = [1]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "gc-23"
+at = "gc-410-2"
+
+[[deeper]]
+chapter = "cis-27"
+at = "cis-195-3"
+
+[[deeper]]
+chapter = "sdp-10"
+at = "sdp-131-1"
+
+[[deeper]]
+chapter = "SYNPT 22–27"
