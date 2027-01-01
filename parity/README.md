@@ -23,6 +23,10 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   binary beside it, so a command that is handed on fails. A usage step compares only its exit status and that
   stderr is not empty (help layout is Ergo's own). A step that `fails` compares
   also all that was printed before the failure's own words.
+- `law.sh --case=<suite>`: the whole proof of one command, from a clone with nothing
+  built. It installs the packages, builds the compiler that `ergo-toolchain.json` pins
+  (or takes `ERGO`) and both programs, then runs `run.ts --alone` and `mutants.ts` with
+  both seeds, `handoff.ts`, and the suite's own checks (`MORE` in `law.ts`).
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
   `mutate.ts` (drops the last newline, swaps the exit status, reorders JSON keys,
   drops stderr, empties stdout, reverses the arguments); each must fail `run.ts`, and the unchanged

@@ -3,7 +3,7 @@ import { Config, Console, Effect, FileSystem, Option, Path, Schema } from 'effec
 import { run } from './shell.ts';
 
 /** How many threads a build may take. */
-const THREADS = '6';
+const THREADS = '4';
 
 /** The variable that names the file a counting twin writes "OBJECTS BYTES" to. */
 export const COUNTS = 'MANNA_BENCH_COUNTS';
