@@ -1,4 +1,105 @@
+import filepath
+import fs
+import io
+import manna/arguments
 import manna/command
+import manna/find/encoder
+import manna/vectors/build
+import manna/vectors/build/documents
+import manna/vectors/build/sqlite
+import net
+import os
+import signal
+import strings
+import time
+import timeout
 
 // `manna egw vectors`.
-let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Answer: command.Unported}
+let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Answer: command.Ported{Run: func(call) { try egwAs("vectors", call) }}}
+
+let egwVectorsForm = arguments.Form{
+	Name:      "vectors",
+	About:     "Build the index egw search finds paragraphs by meaning in",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output what the build did as JSON; its progress goes to stderr"},
+		arguments.Flag{Name: "threads", Kind: arguments.Whole, About: "Threads the model may use (default 4)"},
+		arguments.Flag{Name: "skip-reference", Kind: arguments.Switch, About: "Leave the dictionaries, indexes and Bibles for a later run"},
+	},
+	Commands: []arguments.Form{},
+}
+
+// egwVectorsHelp is a help text with the long description of the command where
+// the help is its own.
+func egwVectorsHelp(help string) string {
+	strings.ReplaceAll(help, "DESCRIPTION\n  "+egwVectorsForm.About+"\n", "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n")
+}
+
+func egwVectors(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let built = buildVectors(values) catch {
+	case build.Unavailable as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+	case signal.Stopped:
+		return os.Exit{Code: signal.StatusOf(signal.Interrupt), Message: ""}
+	case os.Exit as e:
+		return e
+	}
+	if built.Written { retireDaemon(installed("search-daemon.sock")) }
+	io.NewHost().Print(if values.On("json") { build.BuiltJSON(built) } else { build.BuiltText(built) })
+}
+
+// buildVectors brings the index up to the corpus. Asked to stop, it keeps what
+// it has: the next run goes on from there.
+func buildVectors(values arguments.Values) build.Built fails build.Unavailable | signal.Stopped | os.Exit needs os.Ambient | go.Foreign {
+	let files = fs.NewHost()
+	let index = try storeAt("BIBLE_DATA_DIR", ".")
+	files.MkdirAll(index) catch {
+	case fs.Denied, fs.Failed:
+		return build.Unavailable{Reason: "cannot make " + index}
+	}
+	let stops = signal.Watch([]signal.Stop{signal.Interrupt, signal.Terminate})
+	let named = variable("EGW_PARAGRAPH_DB")
+	let corpus = try sqlite.OpenCorpus(if named == "" { filepath.Join([]string{index, "egw-paragraphs.db"}) } else { try storeAt("EGW_PARAGRAPH_DB", ".") })
+	let store = try sqlite.OpenVectors(filepath.Join([]string{index, "vectors.db"}))
+	let built = with context { build.Corpus: corpus, build.Store: store, io.Stderr: io.NewErrors(), time.Clock: time.NewHost() } {
+		let mut made = try build.Start(build.Ask{Index: filepath.Join([]string{index, "vectors.bvi"}), SkipReference: values.On("skip-reference")}, files, stops)
+		if build.Texts(made) > 0 {
+			// A run of the model on one thread, and as many runs at once as threads
+			// were given, does about twice the work of one run on them all. 0 lets
+			// the library choose.
+			let threads = values.Number("threads").GetOr(4)
+			if threads < 0 { return build.Unavailable{Reason: "the model cannot run on \(threads) threads"} }
+			let model = encoder.Load(encoder.Files{Models: models(), Libraries: encoder.Folders()}, if threads > 0 { 1 } else { 0 }) catch {
+			case encoder.Unavailable as e:
+				return build.Unavailable{Reason: e.Reason}
+			}
+			made = with context { build.Embedder: documents.Embedder{Encoder: model} } { try build.Embed(made, if threads > 0 { threads } else { 1 }) }
+			model.Shutdown()
+		}
+		try build.Finish(made)
+	}
+	store.Shut()
+	built
+}
+
+// retireDaemon asks the search daemon at a socket to end, when one is there: it
+// holds the old index. One that does not answer in time is left.
+func retireDaemon(socket string) needs os.Ambient | go.Foreign {
+	with context { time.Scheduler: NewLiveScheduler() } {
+		timeout.After(1500ms) { try askToEnd(net.NewHost(), socket) } catch {
+		case timeout.Expired, net.Failed, net.DialFailed, net.Denied, net.Unsupported:
+		}
+	}
+}
+
+// askToEnd sends the one request and waits for its answer, a line.
+func askToEnd(host net.Host, socket string) fails net.Failed | net.DialFailed | net.Denied | net.Unsupported {
+	let daemon = try host.DialUnix(socket)
+	try daemon.Write("{\"_tag\":\"Request\",\"id\":0,\"tag\":\"daemon.shutdown\",\"payload\":null,\"headers\":[]}\n")
+	let mut answer = ""
+	for !strings.Contains(answer, "\n") {
+		let more = try daemon.Read()
+		if more == "" { return }
+		answer += more
+	}
+}

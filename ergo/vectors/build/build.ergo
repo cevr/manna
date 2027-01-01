@@ -1,0 +1,474 @@
+import fs
+import hex
+import io
+import manna/pioneers
+import manna/vectors
+import set
+import sha256
+import signal
+import slices
+import strconv
+import strings
+import sync
+import tasks
+import time
+
+// Unavailable is a corpus, a store, a file or a model that cannot be read or
+// written, with why.
+type Unavailable { Reason string }
+
+// Corpus is the books and their paragraphs, which others may be writing to.
+type Corpus {
+	// Rows is every book, by its id.
+	Rows() []Row fails Unavailable,
+	// Local is the codes of the books added on this machine.
+	Local() []string fails Unavailable,
+	// Paragraphs is a book's, in its order.
+	Paragraphs(book int) []Paragraph fails Unavailable,
+	// Edition is a number that is another one once somebody else has written.
+	Edition() int fails Unavailable,
+}
+
+// Vector is a stored vector and its key.
+type Vector { Hash string, Row string }
+
+// Store is each text's vector by the text's hash, and what builds have said of
+// the files they wrote.
+type Store {
+	Said(key string) Option[string] fails Unavailable,
+	Say(key string, value string) fails Unavailable,
+	// Hashes is every key that has a vector.
+	Hashes() []string fails Unavailable,
+	// Keep stores vectors. Of many, one that fails may have stored some.
+	Keep(vectors []Vector) fails Unavailable,
+	// Vectors is the stored ones of these keys, in no order.
+	Vectors(hashes []string) []Vector fails Unavailable,
+}
+
+// Embedder is the model: a vector for each text, in their order. Several tasks
+// ask it at once.
+type Embedder { Vectors(texts []string) []string fails Unavailable }
+
+// listing is what a build keeps of a book's documents: no text, so that a corpus
+// of millions fits: each name, and the keys one after another.
+type listing { names []string, keys string }
+
+func key(l listing, at int) string { strings.Slice(l.keys, at*hashBytes, (at+1)*hashBytes) }
+
+// Build is a build under way.
+type Build {
+	files      fs.Host,
+	index      string,
+	tiers      int,
+	stops      signal.Watched,
+	books      []Book,
+	listed     []listing,
+	edition    int,
+	held       set.Set[string],
+	wanting    []Book,
+	texts      int,
+	units      int,
+	adopted    int,
+	embedded   int,
+	paragraphs int,
+	written    bool,
+}
+
+// Ask is what to build: Index is the file of Ellen White's books, SkipReference
+// leaves the reference works' missing vectors for another run.
+type Ask { Index string, SkipReference bool }
+
+// readers is how many books are read at once.
+let readers = 4
+
+// Start takes the vectors of an index that is already there into a new store,
+// and says what is left to embed.
+func Start(ask Ask, files fs.Host, stops signal.Watched) Build fails Unavailable | signal.Stopped needs Corpus | Store | io.Stderr {
+	let books = Placed(try Corpus.Rows(), pioneers.Committed(), try Corpus.Local())
+	let mut build = Build{files: files, index: ask.Index, tiers: if ask.SkipReference { len(Tiers) - 1 } else { len(Tiers) }, stops: stops, books: books, listed: []listing{}, edition: 0, held: set.New[string](), wanting: []Book{}, texts: 0, units: 0, adopted: 0, embedded: 0, paragraphs: 0, written: false}
+	build.adopted = try adopt(build)
+	build.held = set.Of(try Store.Hashes())
+	let found = try plan(build)
+	io.Stderr.Eprint(plannedText(found.coverage, found.texts))
+	build.listed = found.listed
+	build.edition = found.edition
+	build.wanting = found.wanting
+	build.texts = found.texts
+	build.units = found.units
+	build
+}
+
+// Texts is how many texts a build has to embed.
+func Texts(build Build) int { build.texts }
+
+func stopped(stops signal.Watched) fails signal.Stopped {
+	match stops.Poll() {
+	case Some as stop:
+		fail signal.Stopped{Kind: stop.Value}
+	case None:
+	}
+}
+
+func documents(book Book) []Document fails Unavailable needs Corpus {
+	let mut out = []Document{}
+	for row in try Corpus.Paragraphs(book.ID) {
+		match documentOf(book.Code, row) {
+		case Some as document:
+			out = out.Append(document.Value)
+		case None:
+		}
+	}
+	out
+}
+
+type planned { coverage []Coverage, wanting []Book, listed []listing, edition int, texts int, units int }
+
+// lacking is a text with no vector, by its key and its length.
+type lacking { hash string, units int }
+
+type looked { listed listing, held int, lacks []lacking }
+
+// plan reads the whole corpus: how much of each tier has its vector, each book
+// that has a text to embed, and how many texts and units those are, a text that
+// stands in several books counting once.
+func plan(build Build) planned fails Unavailable | signal.Stopped needs Corpus {
+	let edition = try Corpus.Edition()
+	let held = build.held
+	let stops = build.stops
+	let tiers = build.tiers
+	let looks = try tasks.Transform(build.books, readers, func(book Book) looked fails Unavailable | signal.Stopped needs Corpus {
+		try stopped(stops)
+		let mut names = []string{}
+		let mut keys = strings.NewBuilder()
+		let mut lacks = []lacking{}
+		let mut count = 0
+		for each in try documents(book) {
+			names = names.Append(each.Name)
+			keys.WriteString(each.Hash)
+			if held.Has(each.Hash) {
+				count += 1
+			} else if book.Tier < tiers {
+				lacks = lacks.Append(lacking{hash: each.Hash, units: length(each.Text)})
+			}
+		}
+		looked{listed: listing{names: names, keys: keys.String()}, held: count, lacks: lacks}
+	})
+	let mut coverage = slices.Transform(Tiers, func(tier string) Coverage { Coverage{Tier: tier, Books: 0, Paragraphs: 0, Held: 0} })
+	let mut missing = set.New[string]()
+	let mut wanting = []Book{}
+	let mut units = 0
+	for i, look in looks {
+		let book = build.books[i]
+		coverage[book.Tier].Books += 1
+		coverage[book.Tier].Paragraphs += len(look.listed.names)
+		coverage[book.Tier].Held += look.held
+		if len(look.lacks) > 0 { wanting = wanting.Append(book) }
+		for each in look.lacks {
+			if missing.Has(each.hash) { continue }
+			missing = missing.Add(each.hash)
+			units += each.units
+		}
+	}
+	planned{coverage: coverage, wanting: wanting, listed: slices.Transform(looks, func(l looked) listing { l.listed }), edition: edition, texts: missing.Len(), units: units}
+}
+
+// adopt takes the vectors of an index already there into an empty store, once:
+// each paragraph's under the hash of its text today, unless the corpus changed it
+// after the file was written.
+func adopt(build Build) int fails Unavailable | signal.Stopped needs Corpus | Store | io.Stderr {
+	match try Store.Said("adopted") {
+	case Some:
+		return 0
+	case None:
+	}
+	let mut paragraphs = 0
+	let mut changed = 0
+	for part in 0..len(parts) {
+		let (took, left) = try adoptPart(build, part)
+		paragraphs += took
+		changed += left
+	}
+	try Store.Say("adopted", strconv.Itoa(paragraphs))
+	if paragraphs+changed > 0 { io.Stderr.Eprint(adoptedText(paragraphs, changed)) }
+	paragraphs
+}
+
+// adoptPart takes the vectors of one file. An index from before it had parts has
+// the books of each, so every book is looked for.
+func adoptPart(build Build, part int) (int, int) fails Unavailable | signal.Stopped needs Corpus | Store {
+	let path = PartFile(build.index, part)
+	let before = match try writtenAt(build.files, path) {
+	case Some as at:
+		at.Value
+	case None:
+		return (0, 0)
+	}
+	let index = vectors.Open(build.files, path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return Unavailable{Reason: "cannot read " + path}
+	case vectors.Malformed, vectors.OtherModel:
+		return (0, 0)
+	}
+	let mut rows = Map[string, int]{}
+	let mut codes = Map[string, bool]{}
+	for row, name in index.Paragraphs {
+		rows[name] = row
+		for code in codesIn(name) { codes[code] = true }
+	}
+	let mut took = 0
+	let mut changed = 0
+	for book in build.books {
+		if codes.Get(book.Code) == None { continue }
+		try stopped(build.stops)
+		let mut kept = []Vector{}
+		for each in try documents(book) {
+			match rows.Get(each.Name) {
+			case Some as row:
+				if each.Updated < before { kept = kept.Append(Vector{Hash: each.Hash, Row: index.RowBytes(row.Value)}) } else { changed += 1 }
+			case None:
+			}
+		}
+		try Store.Keep(kept)
+		took += len(kept)
+	}
+	(took, changed)
+}
+
+// codesIn is the codes of the books that a paragraph of this name may be of: a
+// code may have a colon in it, as an id may.
+func codesIn(name string) []string {
+	let mut out = []string{}
+	for i in 0..len(name) { if name[i] == 58 { out = out.Append(strings.Slice(name, 0, i)) } }
+	out
+}
+
+// writtenAt is when the file at path was last written, as JavaScript's
+// toISOString writes it, or none where there is no file.
+func writtenAt(files fs.Host, path string) Option[string] fails Unavailable {
+	let real = files.Resolve(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}
+	let entry = files.ReadEntry(real) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}
+	Some[string]{Value: entry.ModTime.Format(time.Custom{Text: "2006-01-02T15:04:05.000Z"})}
+}
+
+// window is how many new texts are gathered before they are sorted by length and
+// embedded: enough that a batch holds texts of one length, few enough that a
+// stopped build leaves few books in part.
+let window = 1024
+
+// sayEvery is how often a build says how far it is.
+let sayEvery = 60s
+
+// progress is what the tasks of a build tell each other.
+type progress { done int, units int, said time.Time }
+
+// Embed embeds each text that has no vector, tier by tier, keeping every batch as
+// it is made, and writes the index at the end of each tier. Runs is how many
+// batches the model is given at once. Asked to stop, it ends the batches that are
+// under way and writes the index over what it has.
+func Embed(start Build, runs int) Build fails Unavailable | signal.Stopped needs Corpus | Store | Embedder | io.Stderr | time.Clock {
+	let mut build = start
+	let from = time.Clock.Now()
+	let state = sync.NewRef(progress{done: 0, units: 0, said: from})
+	for tier in 0..build.tiers {
+		let own = slices.Filter(build.wanting, func(b Book) bool { b.Tier == tier })
+		if len(own) == 0 { continue }
+		let mut gathered = []Document{}
+		let mut names = set.New[string]()
+		for book in own {
+			for each in try documents(book) {
+				if names.Has(each.Hash) || build.held.Has(each.Hash) { continue }
+				names = names.Add(each.Hash)
+				gathered = gathered.Append(each)
+				if len(gathered) < window { continue }
+				build = try embedded(build, gathered, runs, state, from, tier)
+				gathered = []Document{}
+				names = set.New[string]()
+			}
+		}
+		build = try embedded(build, gathered, runs, state, from, tier)
+		build = try write(build)
+	}
+	build
+}
+
+// embedded is a build with the vectors of these texts. The longest batch goes
+// first, so that no run is left alone with it at the end.
+func embedded(start Build, texts []Document, runs int, state sync.Ref[progress], from time.Time, tier int) Build fails Unavailable | signal.Stopped needs Corpus | Store | Embedder | io.Stderr | time.Clock {
+	let mut build = start
+	let stop = sync.NewRef[Option[signal.Stop]](None)
+	let store = sync.NewSemaphore(sync.Permits(1))
+	let stops = start.stops
+	let all = start.texts
+	let allUnits = start.units
+	let made = try tasks.Transform(slices.Reverse(batchesOf(texts)), runs, func(batch []Document) []string fails Unavailable needs Store | Embedder | io.Stderr | time.Clock {
+		match stops.Poll() {
+		case Some as asked:
+			stop.Set(asked)
+		case None:
+		}
+		if stop.Get() != None { return []string{} }
+		let hashes = slices.Transform(batch, func(d Document) string { d.Hash })
+		let rows = try Embedder.Vectors(slices.Transform(batch, func(d Document) string { d.Text }))
+		if len(rows) != len(batch) { return Unavailable{Reason: "the model answered \(len(rows)) of \(len(batch)) texts"} }
+		let mut units = 0
+		let mut kept = []Vector{}
+		for i, row in rows {
+			units += length(batch[i].Text)
+			kept = kept.Append(Vector{Hash: hashes[i], Row: row})
+		}
+		try sync.With(store, func() fails Unavailable needs Store | io.Stderr | time.Clock {
+			try Store.Keep(kept)
+			let now = time.Clock.Now()
+			let was = state.Get()
+			let say = now.Sub(was.said) >= sayEvery
+			state.Set(progress{done: was.done + len(rows), units: was.units + units, said: if say { now } else { was.said }})
+			if say { io.Stderr.Eprint(paceText(pace{done: was.done + len(rows), texts: all, units: was.units + units, allUnits: allUnits, seconds: float64(time.Count(now.Sub(from), 1ms)) / 1000.0}, Tiers[tier])) }
+		})
+		hashes
+	})
+	for hashes in made {
+		for hash in hashes { build.held = build.held.Add(hash) }
+		build.embedded += len(hashes)
+	}
+	match stop.Get() {
+	case Some as asked:
+		let _ = try write(build)
+		fail signal.Stopped{Kind: asked.Value}
+	case None:
+	}
+	build
+}
+
+// Finish writes the index and is what the build did.
+func Finish(start Build) Built fails Unavailable | signal.Stopped needs Corpus | Store | io.Stderr {
+	let build = try write(start)
+	let coverage = if build.edition == (try Corpus.Edition()) { covered(build) } else { (try plan(build)).coverage }
+	Built{Adopted: build.adopted, Embedded: build.embedded, Paragraphs: build.paragraphs, Written: build.written, Coverage: coverage}
+}
+
+// covered is the coverage of the corpus as it was last read.
+func covered(build Build) []Coverage {
+	let mut out = slices.Transform(Tiers, func(tier string) Coverage { Coverage{Tier: tier, Books: 0, Paragraphs: 0, Held: 0} })
+	for i, book in build.books {
+		out[book.Tier].Books += 1
+		out[book.Tier].Paragraphs += len(build.listed[i].names)
+		for at in 0..len(build.listed[i].names) {
+			if build.held.Has(build.listed[i].key(at)) { out[book.Tier].Held += 1 }
+		}
+	}
+	out
+}
+
+// write writes each part of the index over every vector the store has for its
+// books. A corpus that somebody changed since it was read is read again.
+func write(start Build) Build fails Unavailable | signal.Stopped needs Corpus | Store | io.Stderr {
+	let mut build = start
+	if build.edition != (try Corpus.Edition()) {
+		let again = try plan(build)
+		build.listed = again.listed
+		build.edition = again.edition
+	}
+	let mut paragraphs = 0
+	let mut written = false
+	for part in 0..len(parts) {
+		let (count, wrote) = try writePart(build, part)
+		paragraphs += count
+		written = written || wrote
+	}
+	build.paragraphs = paragraphs
+	if written {
+		build.written = true
+		io.Stderr.Eprint(writtenText(paragraphs))
+	}
+	build
+}
+
+// writePart writes a part beside the old one and then in its place, and nothing
+// when it already holds exactly these paragraphs with these texts.
+func writePart(build Build, part int) (int, bool) fails Unavailable needs Store {
+	let path = PartFile(build.index, part)
+	let digest = sha256.New()
+	let mut ranges = []vectors.Book{}
+	let mut names = []string{}
+	let mut hashes = []string{}
+	let mut code = ""
+	for at in byCode(build.books, part) {
+		let book = build.books[at]
+		let from = len(names)
+		for i, name in build.listed[at].names {
+			let hash = build.listed[at].key(i)
+			if !build.held.Has(hash) { continue }
+			digest.Write(name + "\n" + hash)
+			names = names.Append(name)
+			hashes = hashes.Append(hash)
+		}
+		let count = len(names) - from
+		if count == 0 { continue }
+		if len(ranges) > 0 && code == book.Code { ranges[len(ranges)-1].Count += count } else { ranges = ranges.Append(vectors.Book{Code: book.Code, Offset: from, Count: count}) }
+		code = book.Code
+	}
+	let key = "index " + parts[part]
+	let sum = hex.Encode(digest.Digest())
+	let head = vectors.Head(vectors.Model, ranges, names)
+	let size = match sizeOf(build.files, path) {
+	case Some as there:
+		there.Value
+	case None:
+		-1
+	}
+	if size < 0 && len(names) == 0 { return (0, false) }
+	if size == len(head)+len(names)*vectors.Dimensions && (try Store.Said(key)).GetOr("") == sum { return (len(names), false) }
+	try filed(build.files, path, head, hashes)
+	try Store.Say(key, sum)
+	(len(names), true)
+}
+
+func sizeOf(files fs.Host, path string) Option[int] {
+	let info = files.Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}
+	Some[int]{Value: info.Size}
+}
+
+// fetched is how many vectors are read from the store at once.
+let fetched = 512
+
+func filed(files fs.Host, path string, head string, hashes []string) fails Unavailable needs Store {
+	let half = path + ".part"
+	files.Remove(half) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+	}
+	let file = files.CreateNew(half, fs.Shared()) catch {
+	case fs.NotFound, fs.Denied, fs.Failed, fs.Exists:
+		return unwritten(path)
+	}
+	file.Write(head) catch {
+	case fs.Denied, fs.Failed:
+		return unwritten(path)
+	}
+	for some in slices.Chunks(hashes, fetched) {
+		let mut rows = Map[string, string]{}
+		for each in try Store.Vectors(some) { rows[each.Hash] = each.Row }
+		file.Write(strings.Join(slices.Transform(some, func(hash string) string { rows.Get(hash).GetOr("") }), "")) catch {
+		case fs.Denied, fs.Failed:
+			return unwritten(path)
+		}
+	}
+	file.Sync() catch {
+	case fs.Denied, fs.Failed:
+		return unwritten(path)
+	}
+	files.Rename(half, path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed, fs.CrossDevice:
+		return unwritten(path)
+	}
+}
+
+func unwritten(path string) Unavailable { Unavailable{Reason: "cannot write " + path} }

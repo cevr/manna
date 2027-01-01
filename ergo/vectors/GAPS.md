@@ -70,3 +70,7 @@ func main() needs Ambient {
 ## Not gaps of this package
 
 There is a memory map: `fs.MapFile`, which `Open` uses. The native route's other limits on this Mac (no C calls, Go modules not found) are in `../store/GAPS.md`.
+
+## `fs.Stat` does not say when a file was last written
+
+`fs.NewHost().Stat(path)` gives an `fs.Info` with no such field; `ReadEntry(path)` has `ModTime`, but of a link itself. So `writtenAt` (`build/build.ergo`) asks `Resolve` for the file first. Seen at 5b4af7e2ab.

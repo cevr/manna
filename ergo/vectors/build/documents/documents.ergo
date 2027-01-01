@@ -1,0 +1,32 @@
+// Package documents is the model as a build of the vector index asks it: the
+// vector of each text, as the prompt for a document and the geometry of
+// `egw search` make it.
+
+import manna/embed
+import manna/find/encoder
+import manna/vectors/build
+
+// Embedder is the loaded model.
+type Embedder { Encoder encoder.Encoder } implements build.Embedder
+
+// Vectors is the rows the model answers a batch with. The texts are one batch
+// whatever their number: a row depends, in its last bits, on those beside it.
+func Vectors(e Embedder, texts []string) []string fails build.Unavailable needs go.Foreign {
+	let mut ids = [][]int{}
+	for text in texts { ids = ids.Append(embed.Tokens(e.Encoder.Tokenizer, embed.Search, embed.Document, text)) }
+	let sentences = e.Encoder.Model.Sentences(embed.BatchOf(ids)) catch {
+	case embed.Unavailable as failed:
+		return build.Unavailable{Reason: "the embedding model failed: " + failed.Reason}
+	}
+	let mut out = []string{}
+	for sentence in sentences {
+		let row = embed.Stored(embed.Search, sentence) catch {
+		case embed.Unusable as failed:
+			return build.Unavailable{Reason: "the embedding model failed: " + failed.Reason}
+		}
+		let mut bytes = []byte{}
+		for n in row { bytes = bytes.Append(byte(int(n) & 0xff)) }
+		out = out.Append(bytes.Text())
+	}
+	out
+}

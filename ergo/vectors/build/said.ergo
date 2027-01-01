@@ -1,0 +1,54 @@
+import manna/javascript
+import strconv
+import strings
+
+// Coverage is how many of a tier's paragraphs the index can hold, and how many
+// have their vector.
+type Coverage { Tier string "tier", Books int "books", Paragraphs int "paragraphs", Held int "held" }
+
+// Built is what a build did, as `--json` prints it.
+type Built { Adopted int "adopted", Embedded int "embedded", Paragraphs int "paragraphs", Written bool "written", Coverage []Coverage "coverage" }
+
+// BuiltJSON is what a build did as JSON.
+func BuiltJSON(built Built) string { javascript.JSON(built) }
+
+// BuiltText is what a build did, in words.
+func BuiltText(built Built) string { "embedded " + whole(built.Embedded) + " texts; the index holds " + whole(built.Paragraphs) + " paragraphs\n" + coverageText(built.Coverage) }
+
+func coverageText(coverage []Coverage) string {
+	let mut out = ""
+	for tier in coverage {
+		if tier.Books > 0 { out += "  " + tier.Tier + ": " + whole(tier.Held) + " of " + whole(tier.Paragraphs) + " paragraphs have a vector (" + whole(tier.Books) + " books)\n" }
+	}
+	out
+}
+
+func adoptedText(paragraphs int, changed int) string { "took " + whole(paragraphs) + " vectors from the installed index; " + whole(changed) + " paragraphs changed since it was built\n" }
+
+func plannedText(coverage []Coverage, texts int) string { coverageText(coverage) + whole(texts) + " texts to embed\n" }
+
+func writtenText(paragraphs int) string { "index written: " + whole(paragraphs) + " paragraphs\n" }
+
+// pace is how far a build is: texts and their units, done and in all, and for how
+// many seconds it has run.
+type pace { done int, texts int, units int, allUnits int, seconds float64 }
+
+func paceText(p pace, tier string) string {
+	let left = float64(p.allUnits-p.units) * p.seconds / float64(p.units) / 3600.0
+	"  " + whole(p.done) + "/" + whole(p.texts) + " texts, " + fixed(float64(p.done)/p.seconds) + "/s, " + fixed(left) + " h left (" + tier + ")\n"
+}
+
+// fixed has one digit after the point. More may be left than the plan said, when
+// the corpus grew meanwhile.
+func fixed(f float64) string { if f < 0.0 { "-" + javascript.Fixed(-f, 1) } else { javascript.Fixed(f, 1) } }
+
+// whole is a number from 0 up with a comma before each three digits.
+func whole(n int) string {
+	let digits = strconv.Itoa(n)
+	let mut out = strings.NewBuilder()
+	for i in 0..len(digits) {
+		if i > 0 && (len(digits)-i)%3 == 0 { out.WriteString(",") }
+		out.WriteString(strings.Slice(digits, i, i+1))
+	}
+	out.String()
+}

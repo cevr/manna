@@ -1,0 +1,50 @@
+import github.com/cevr/ergo/modules/sqlite/sqlite
+import sql
+
+// Live is an open store of which each read sees what is there by then: for a
+// command that runs for hours beside others.
+type Live { db sqlite.DB }
+
+// OpenLive opens the file at path, an absolute one, for reading only, and waits
+// so many milliseconds at a lock of another process.
+func OpenLive(path string, waitMs int) Live fails Unavailable needs go.Foreign { Live{db: try open(path, "", waitMs)} }
+
+// OpenOwn opens the file at path to write to, and makes it where there is none.
+// It is this process's until it is closed: another that opens it is told that it
+// is locked. A power cut can lose its last commits and nothing before them.
+func OpenOwn(path string) Live fails Unavailable needs go.Foreign {
+	let db = sqlite.OpenWith("file:"+escaped(path)+"?_pragma=journal_mode(WAL)&_pragma=locking_mode(EXCLUSIVE)", sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: "NORMAL"}) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	Live{db: db}
+}
+
+// Rows is the rows a statement gives.
+func Rows(s Live, statement string, args []sql.Value) []sql.Row fails Unavailable needs go.Foreign {
+	s.db.Query(statement, args) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+}
+
+// Run runs a statement that gives no rows.
+func Run(s Live, statement string, args []sql.Value) fails Unavailable needs go.Foreign {
+	let _ = s.db.Exec(statement, args) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+}
+
+// Shut closes the store, its log taken into the file.
+func Shut(s Live) needs go.Foreign { s.db.CloseQuietly() }
+
+// Bytes is a row's column of bytes, as a text of them.
+func Bytes(row sql.Row, at int) string {
+	match row.Values[at] {
+	case sql.Bytes as b:
+		b.B.Text()
+	case _:
+		""
+	}
+}

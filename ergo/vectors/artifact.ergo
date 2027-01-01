@@ -47,6 +47,12 @@ type Index {
 // Close unmaps the file.
 func Close(index Index) {}
 
+// RowBytes is the bytes of one row.
+func RowBytes(index Index, row int) string {
+	let from = index.rowsAt + row*Dimensions
+	fs.Clone(index.file.Text()[from : from+Dimensions])
+}
+
 // Count is how many rows the index has.
 func Count(index Index) int { len(index.Paragraphs) }
 
@@ -178,13 +184,17 @@ func repeated(texts []string) int {
 
 // Encode is the artifact of these books, paragraphs and rows, the rows one
 // after another.
-func Encode(model string, books []Book, paragraphs []string, rows []byte) string {
+func Encode(model string, books []Book, paragraphs []string, rows []byte) string { Head(model, books, paragraphs) + rows.Text() }
+
+// Head is the artifact of these books and paragraphs up to its rows, which come
+// after it.
+func Head(model string, books []Book, paragraphs []string) string {
 	let form = manifestWire{Books: slices.Transform(books, func(b Book) bookWire { bookWire{Code: b.Code, Offset: float64(b.Offset), Count: float64(b.Count)} }), Paragraphs: paragraphs}
 	let manifest = javascript.Compact(form)
 	let mut out = []byte{}.AppendString(magic)
 	out = numbered(numbered(numbered(out, formatMajor, 2), Dimensions, 2), len(paragraphs), 4)
 	out = numbered(numbered(out, len(model), 2), len(manifest), 4)
-	out.AppendString(model).AppendString(manifest).Text() + rows.Text()
+	out.AppendString(model).AppendString(manifest).Text()
 }
 
 // numbered is out with n after it, as number reads it.
