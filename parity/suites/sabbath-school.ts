@@ -208,8 +208,8 @@ const replayed = replaying(PAGES);
 
 export const suite: Suite = {
   stores: {},
-  setup: Effect.fn('setup')(function* (world) {
-    return { ...(yield* notes(world)), ...(yield* replayed(world)) };
+  setup: Effect.fn('setup')(function* (world, session) {
+    return { ...(yield* notes(world, session)), ...(yield* replayed(world, session)) };
   }),
   mutants: ['drop-newline', 'swap-status', 'drop-stderr', 'empty', 'reorder-arguments'],
   sessions,

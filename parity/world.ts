@@ -35,7 +35,7 @@ const installed = Effect.gen(function* () {
 /** A fresh world for a session: a scratch HOME with clones of the suite's
  *  stores, no colour, no network and no host programs. Of the caller's
  *  environment only PATH reaches the CLI. It is removed with the scope. */
-export const worldFor = Effect.fn('worldFor')(function* (suite: Suite) {
+export const worldFor = Effect.fn('worldFor')(function* (suite: Suite, session = '') {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const spawner = yield* ChildProcessSpawner;
@@ -74,7 +74,7 @@ export const worldFor = Effect.fn('worldFor')(function* (suite: Suite) {
     ),
   };
   const setup = suite.setup ?? (() => Effect.succeed({}));
-  const world: World = { dir, env: { ...env, ...(yield* setup({ dir, env })) } };
+  const world: World = { dir, env: { ...env, ...(yield* setup({ dir, env }, session)) } };
   return world;
 });
 

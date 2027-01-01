@@ -1,0 +1,353 @@
+{
+  "header": {
+    "reference": "c778c2c2765fc5b206450a9b7422ce3ef24220cc",
+    "stores": {}
+  },
+  "cases": {
+    "the lists#0": {
+      "out": "5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#1": {
+      "out": "1 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#2": {
+      "out": "2 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#3": {
+      "out": "No catalog results.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#4": {
+      "out": "No catalog results.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#5": {
+      "out": "5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#6": {
+      "out": "[\n  {\n    \"book_id\": 127,\n    \"code\": \"AA\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"subtype\": null,\n    \"title\": \"The Acts of the Apostles “é” 😀\",\n    \"first_para\": \"127.1\",\n    \"author\": \"Ellen Gould White\",\n    \"description\": \"About </p> & more \",\n    \"npages\": 602.5,\n    \"isbn\": \"\",\n    \"publisher\": \"A Press\",\n    \"pub_year\": \"1890\",\n    \"buy_link\": \"https://x\",\n    \"folder_id\": 4,\n    \"folder_color_group\": \"blue\",\n    \"cover\": {\n      \"small\": null,\n      \"large\": \"https://l\"\n    },\n    \"files\": {\n      \"mp3\": null,\n      \"pdf\": \"p\",\n      \"epub\": \"e\",\n      \"mobi\": \"m\"\n    },\n    \"download\": \"https://x/download?a=1#hash=ABCDEF01\",\n    \"last_modified\": \"2024-01-01\",\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"cite\": null,\n    \"original_book\": null,\n    \"translated_into\": [\n      \"es\",\n      \"fr\"\n    ],\n    \"nelements\": 3000\n  },\n  {\n    \"book_id\": 84,\n    \"code\": \"PP\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"The Title of PP\",\n    \"author\": \"Ellen Gould White\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  },\n  {\n    \"book_id\": 1965,\n    \"code\": \"KJV\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"The Title of KJV\",\n    \"author\": \"King James and a very great number of scholars\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  },\n  {\n    \"book_id\": 1234567,\n    \"code\": \"ALONGERCODE\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"\",\n    \"author\": \"É. 😀 Writer of thirty-one or more ŝ\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  },\n  {\n    \"book_id\": 85,\n    \"code\": \"\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"The Title of \",\n    \"author\": \"\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  }\n]\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#7": {
+      "out": "2 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#8": {
+      "out": "1 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#9": {
+      "out": "No catalog results.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#10": {
+      "out": "[]\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#11": {
+      "out": "1 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#12": {
+      "out": "No catalog results.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#13": {
+      "out": "5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists#14": {
+      "out": "[\n  {\n    \"book_id\": 127,\n    \"code\": \"AA\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"subtype\": null,\n    \"title\": \"The Acts of the Apostles “é” 😀\",\n    \"first_para\": \"127.1\",\n    \"author\": \"Ellen Gould White\",\n    \"description\": \"About </p> & more \",\n    \"npages\": 602.5,\n    \"isbn\": \"\",\n    \"publisher\": \"A Press\",\n    \"pub_year\": \"1890\",\n    \"buy_link\": \"https://x\",\n    \"folder_id\": 4,\n    \"folder_color_group\": \"blue\",\n    \"cover\": {\n      \"small\": null,\n      \"large\": \"https://l\"\n    },\n    \"files\": {\n      \"mp3\": null,\n      \"pdf\": \"p\",\n      \"epub\": \"e\",\n      \"mobi\": \"m\"\n    },\n    \"download\": \"https://x/download?a=1#hash=ABCDEF01\",\n    \"last_modified\": \"2024-01-01\",\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"cite\": null,\n    \"original_book\": null,\n    \"translated_into\": [\n      \"es\",\n      \"fr\"\n    ],\n    \"nelements\": 3000\n  },\n  {\n    \"book_id\": 84,\n    \"code\": \"PP\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"The Title of PP\",\n    \"author\": \"Ellen Gould White\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  },\n  {\n    \"book_id\": 1965,\n    \"code\": \"KJV\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"The Title of KJV\",\n    \"author\": \"King James and a very great number of scholars\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  },\n  {\n    \"book_id\": 1234567,\n    \"code\": \"ALONGERCODE\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"\",\n    \"author\": \"É. 😀 Writer of thirty-one or more ŝ\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  },\n  {\n    \"book_id\": 85,\n    \"code\": \"\",\n    \"lang\": \"en\",\n    \"type\": \"book\",\n    \"title\": \"The Title of \",\n    \"author\": \"\",\n    \"npages\": 10,\n    \"pub_year\": \"1890\",\n    \"folder_id\": 4,\n    \"cover\": {},\n    \"files\": {},\n    \"permission_required\": \"public\",\n    \"sort\": 1,\n    \"is_audiobook\": false,\n    \"nelements\": 3\n  }\n]\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=en&limit=1\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=2\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=9\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=9\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&search=a+b%26c%3Dd%2B%C3%A9%F0%9F%98%80%2F%7E*%27%28%29%21%25&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&search=none&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?page=2\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?page=2\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?page=3\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?page=3\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?page=4\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?page=4\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "the lists:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "a second try#0": {
+      "out": "5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "[error] Error response body: a bad day\n[error] Error response body: {\"detail\":\"wait\"}\n",
+      "code": 0
+    },
+    "a second try#1": {
+      "out": "1 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nF          | 1      | Ellen Gould White               | The Title of F\n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "a second try:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=es&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=es&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=es&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=fr&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=fr&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "a second try:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "a first token#0": {
+      "out": "[info] -> req POST http://sign-in.library.test/connect/token\n[info] <- res 200 POST http://sign-in.library.test/connect/token\n5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "a first token#1": {
+      "out": "1 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "a first token:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=en&limit=1\",\"Bearer fresh\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer fresh\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"POST http://sign-in.library.test/connect/token\",\"Basic bm9ib2R5Om5vdGhpbmc=\",\"Bun/1.4.4\",\"application/json\",\"application/x-www-form-urlencoded\",\"grant_type=client_credentials&scope=writings+search\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "a first token:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"fresh\",\"expiresAt\":\"60 minutes\",\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "a new token#0": {
+      "out": "[info] -> req POST http://sign-in.library.test/connect/token\n[info] <- res 200 POST http://sign-in.library.test/connect/token\n5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "a new token:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer fresh\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"POST http://sign-in.library.test/connect/token\",\"Basic bm9ib2R5Om5vdGhpbmc=\",\"Bun/1.4.4\",\"application/json\",\"application/x-www-form-urlencoded\",\"grant_type=client_credentials&scope=writings+search\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "a new token:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"fresh\",\"expiresAt\":\"60 minutes\",\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "renewed#0": {
+      "out": "[info] -> req POST http://sign-in.library.test/connect/token\n[info] <- res 200 POST http://sign-in.library.test/connect/token\n5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "renewed:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer renewed\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"POST http://sign-in.library.test/connect/token\",\"Basic bm9ib2R5Om5vdGhpbmc=\",\"Bun/1.4.4\",\"application/json\",\"application/x-www-form-urlencoded\",\"grant_type=refresh_token&refresh_token=again%26%C3%A9\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "renewed:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"renewed\",\"refreshToken\":\"another \\\"one\\\"\",\"expiresAt\":\"120 minutes\",\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "renewed without another#0": {
+      "out": "[info] -> req POST http://sign-in.library.test/connect/token\n[info] <- res 200 POST http://sign-in.library.test/connect/token\n5 catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\nAA         | 127    | Ellen Gould White               | The Acts of the Apostles “é” 😀\nPP         | 84     | Ellen Gould White               | The Title of PP\nKJV        | 1965   | King James and a very great …   | The Title of KJV\nALONGERCODE | 1234567 | É. 😀 Writer of thirty-one o…   | \n           | 85     |                                 | The Title of \n\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n",
+      "err": "",
+      "code": 0
+    },
+    "renewed without another:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=en&limit=50\",\"Bearer n\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"POST http://sign-in.library.test/connect/token\",\"Basic bm9ib2R5Om5vdGhpbmc=\",\"Bun/1.4.4\",\"application/json\",\"application/x-www-form-urlencoded\",\"grant_type=refresh_token&refresh_token=again\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "renewed without another:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"n\",\"refreshToken\":\"again\",\"expiresAt\":\"1 minutes\",\"scope\":\"\"}",
+      "err": "",
+      "code": 0
+    },
+    "refused#0": {
+      "out": "[info] -> req POST http://sign-in.library.test/connect/token\n[info] <- res 401 POST http://sign-in.library.test/connect/token\n",
+      "err": "[error] Error response body: {\"error\":\"no\"}\n(failed)\n",
+      "code": 1
+    },
+    "refused:home/asked-the-library": {
+      "out": "[\"POST http://sign-in.library.test/connect/token\",\"Basic bm9ib2R5Om5vdGhpbmc=\",\"Bun/1.4.4\",\"application/json\",\"application/x-www-form-urlencoded\",\"grant_type=client_credentials&scope=writings+search\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "refused:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"old\",\"expiresAt\":1,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "an odd grant#0": {
+      "out": "[info] -> req POST http://sign-in.library.test/connect/token\n[info] <- res 200 POST http://sign-in.library.test/connect/token\n",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "an odd grant:home/asked-the-library": {
+      "out": "[\"POST http://sign-in.library.test/connect/token\",\"Basic bm9ib2R5Om5vdGhpbmc=\",\"Bun/1.4.4\",\"application/json\",\"application/x-www-form-urlencoded\",\"grant_type=client_credentials&scope=writings+search\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "an odd grant:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"old\",\"expiresAt\":1,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "no token#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "no token:home/asked-the-library": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "no token:work/data/tokens.json": {
+      "out": "not json",
+      "err": "",
+      "code": 0
+    },
+    "half a token#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "half a token:home/asked-the-library": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "half a token:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"\"}",
+      "err": "",
+      "code": 0
+    },
+    "nobody#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "nobody:home/asked-the-library": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "nobody:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "wrong: de#0": {
+      "out": "",
+      "err": "[error] Error response body: always\n[error] Error response body: always\n[error] Error response body: always\n(failed)\n",
+      "code": 1
+    },
+    "wrong: de:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=de&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=de&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=de&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "wrong: de:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "wrong: it#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "wrong: it:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=it&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=it&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=it&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "wrong: it:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "wrong: pt#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "wrong: pt:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=pt&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=pt&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=pt&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "wrong: pt:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "wrong: ru#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "wrong: ru:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=ru&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=ru&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=ru&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "wrong: ru:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "wrong: nowhere#0": {
+      "out": "",
+      "err": "[error] Error response body: {\"detail\":\"Not found.\"}\n[error] Error response body: {\"detail\":\"Not found.\"}\n[error] Error response body: {\"detail\":\"Not found.\"}\n(failed)\n",
+      "code": 1
+    },
+    "wrong: nowhere:home/asked-the-library": {
+      "out": "[\"GET http://api.library.test/content/books?lang=nowhere&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=nowhere&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n[\"GET http://api.library.test/content/books?lang=nowhere&limit=50\",\"Bearer kept\",\"manna-parity/1.0\",\"application/json\",null,\"\"]\n",
+      "err": "",
+      "code": 0
+    },
+    "wrong: nowhere:work/data/tokens.json": {
+      "out": "{\"accessToken\":\"kept\",\"expiresAt\":4102444800000,\"scope\":\"writings\"}",
+      "err": "",
+      "code": 0
+    },
+    "usage#0": {
+      "out": "",
+      "err": "",
+      "code": 1
+    },
+    "usage#1": {
+      "out": "",
+      "err": "",
+      "code": 1
+    },
+    "usage#2": {
+      "out": "",
+      "err": "",
+      "code": 1
+    },
+    "usage#3": {
+      "out": "",
+      "err": "",
+      "code": 1
+    },
+    "usage#4": {
+      "out": "USAGE\n  manna egw catalog [flags]\n\nFLAGS\n  --lang string          Language code (default: en)\n  --search, -q string    Title search substring\n  --author string        Filter results by author substring (client-side)\n  --limit integer        Max results to display (default: 50)\n  --json                 Output raw JSON\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    }
+  }
+}

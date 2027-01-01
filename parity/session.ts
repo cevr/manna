@@ -1,8 +1,9 @@
 import { Database } from 'bun:sqlite';
 
-import { Array as Arr, Effect, Equal, FileSystem, Order, Path } from 'effect';
+import { Array as Arr, Clock, Effect, Option, Equal, FileSystem, Order, Path } from 'effect';
 
 import { execute, Result } from './process.ts';
+import { rowsOf } from './store-rows.ts';
 import type { Session, Step, Suite, World } from './suite.ts';
 import { worldFor } from './world.ts';
 
@@ -104,7 +105,14 @@ export const runSessionBy = Effect.fn('runSessionBy')(function* <E, R>(
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const world = yield* worldFor(suite);
+  const world = yield* worldFor(suite, session.name);
+  const began = yield* Clock.currentTimeMillis;
+  yield* Effect.forEach(Object.entries(session.files ?? {}), ([name, text]) =>
+    Effect.andThen(
+      fs.makeDirectory(path.dirname(path.join(world.dir, name)), { recursive: true }),
+      fs.writeFileString(path.join(world.dir, name), text),
+    ),
+  );
   const steps = yield* Effect.forEach(session.steps, (step, index) =>
     Effect.map(run(step, world), (result) => ({
       key: `${session.name}#${index}`,
@@ -140,8 +148,37 @@ export const runSessionBy = Effect.fn('runSessionBy')(function* <E, R>(
       result: Result.make({ out, err: '', code: 0 }),
     })),
   );
-  return [...steps, ...watched, ...trees, ...digests];
+  const databases = yield* Effect.forEach(session.databases ?? [], (file) =>
+    Effect.map(rowsOf(path.join(world.dir, file), began), (out) => ({
+      key: `${session.name}:${file}`,
+      args: ['the store', file],
+      usage: false,
+      result: Result.make({ out: out.replaceAll(world.dir, '$WORLD'), err: '', code: 0 }),
+    })),
+  );
+  const tokens = yield* Effect.forEach(
+    Option.toArray(Option.fromUndefinedOr(session.tokens)),
+    (file) =>
+      fs.readFileString(path.join(world.dir, file)).pipe(
+        Effect.catchReason('PlatformError', 'NotFound', () => Effect.succeed('')),
+        Effect.map((text) => ({
+          key: `${session.name}:${file}`,
+          args: ['the token', file],
+          usage: false,
+          result: Result.make({ out: fromStart(text, began), err: '', code: 0 }),
+        })),
+      ),
+  );
+  return [...steps, ...watched, ...trees, ...digests, ...databases, ...tokens];
 }, Effect.scoped);
+
+/** A token's file with its expiry as whole minutes after `began`. */
+const fromStart = (text: string, began: number): string =>
+  text.replace(/"expiresAt":(\d{13})\b/, (kept, at: string) => {
+    const minutes = Math.floor((Number(at) - began) / 60_000);
+    if (minutes > 24 * 60) return kept;
+    return `"expiresAt":"${minutes} minutes"`;
+  });
 
 /** Runs a session's steps on `program`, as `runSessionBy` does. */
 export const runSession = (

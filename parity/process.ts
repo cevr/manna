@@ -1,4 +1,4 @@
-import { Effect, Record, Schema, Stream } from 'effect';
+import { Effect, FileSystem, Predicate, Record, Schedule, Schema, Stream } from 'effect';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
@@ -10,6 +10,9 @@ export const Result = Schema.Struct({
   err: Schema.String,
   code: Schema.Finite,
 });
+
+/** The status of a step whose processes a signal ended. */
+const KILLED = -1;
 
 /** A process outlived the command line that started it. */
 class LeftRunning extends Schema.TaggedError<LeftRunning>()('LeftRunning', {
@@ -45,6 +48,7 @@ export const execute = Effect.fn('execute')(function* (
   { dir, env }: World,
 ) {
   const spawner = yield* ChildProcessSpawner;
+  const fs = yield* FileSystem.FileSystem;
   const child = yield* spawner.spawn(
     ChildProcess.make(command, [...prefix, ...step.args], {
       cwd: `${dir}/work`,
@@ -58,8 +62,30 @@ export const execute = Effect.fn('execute')(function* (
       forceKillAfter: '5 seconds',
     }),
   );
+  if (Predicate.isNotUndefined(step.killed)) {
+    const file = `${dir}/${step.killed}`;
+    yield* Effect.forkScoped(
+      fs.exists(file).pipe(
+        Effect.repeat({
+          until: (there) => there,
+          schedule: Schedule.spaced('20 millis'),
+        }),
+        Effect.andThen(
+          spawner.exitCode(
+            ChildProcess.make('kill', ['-s', 'KILL', `-${child.pid}`], {
+              forceKillAfter: '1 second',
+            }),
+          ),
+        ),
+      ),
+    );
+  }
   const [out, err, code] = yield* Effect.all(
-    [text(child.stdout), text(child.stderr), child.exitCode],
+    [
+      text(child.stdout),
+      text(child.stderr),
+      Effect.orElseSucceed(Effect.map(child.exitCode, Number), () => KILLED),
+    ],
     { concurrency: 3 },
   ).pipe(Effect.timeout('2 minutes'));
   const processes = yield* groupOf(Number(child.pid));
@@ -67,6 +93,6 @@ export const execute = Effect.fn('execute')(function* (
   return Result.make({
     out: out.replaceAll(dir, '$WORLD'),
     err: err.replaceAll(dir, '$WORLD'),
-    code: Number(code),
+    code,
   });
 }, Effect.scoped);

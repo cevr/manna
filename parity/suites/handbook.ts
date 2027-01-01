@@ -397,7 +397,8 @@ const world = (dir: string) =>
 
 export const suite: Suite = {
   stores: {},
-  setup: (given) => Effect.tap(world(given.dir)(given), () => answerPipe(given.dir)),
+  setup: (given, session) =>
+    Effect.tap(world(given.dir)(given, session), () => answerPipe(given.dir)),
   mutants: ['drop-newline', 'swap-status', 'drop-stderr', 'empty', 'reorder-arguments'],
   sessions,
 };

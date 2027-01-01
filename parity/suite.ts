@@ -16,6 +16,8 @@ export interface Step {
   readonly usage?: boolean;
   readonly fails?: boolean;
   readonly logs?: boolean;
+  /** A file under the world: once it is there, the step's processes are killed. */
+  readonly killed?: string;
 }
 
 /** Environment variables, or files, by name. */
@@ -32,6 +34,14 @@ export interface Session {
   readonly watch?: ReadonlyArray<string>;
   readonly trees?: ReadonlyArray<string>;
   readonly digests?: ReadonlyArray<string>;
+  /** Paragraph stores under the world, whose tables, rows and side files are
+   *  compared (store-rows.ts). */
+  readonly databases?: ReadonlyArray<string>;
+  /** A file of the CLI's token: compared with its expiry as minutes after the
+   *  session's start. */
+  readonly tokens?: string;
+  /** Text files of this session, written under the world before its first step. */
+  readonly files?: Environment;
 }
 
 /** The scratch folder a session runs in. */
@@ -61,9 +71,10 @@ export interface Suite {
   /** Text files written into the working directory, by path. */
   readonly files?: Environment;
   /** Work before a session's first step, such as a server that replays recorded
-   *  answers; it gives variables for the CLI and is released after the session. */
+   *  answers to the session of that name; it gives variables for the CLI and is released after the session. */
   readonly setup?: (
     world: World,
+    session: string,
   ) => Effect.Effect<
     Environment,
     PlatformError.PlatformError,
