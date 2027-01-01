@@ -72,7 +72,7 @@ The title and the four verses were painted new, in one hand with the paintings o
 ## 9. Painting: John 19:15
 
 - **Words:** none
-- **Picture:** The pavement before the governor's hall. Pilate leans from his seat and holds out his hand towards Jesus, who stands bound and quiet. The chief priests refuse Him. Made: `slide-09.jpg`.
+- **Picture:** The pavement before the governor's hall. Pilate points from his seat to the bright arch, where Jesus is seen far off as a dark shape against the morning. The chief priests refuse Him, and soldiers stand by. Made: `slide-09.jpg`.
 - **Say:** Who is the true King in this picture?
 
 ## 10. Verse: John 19:15 (panel left)

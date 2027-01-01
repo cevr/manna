@@ -72,7 +72,7 @@ The title and the four verses were painted new, in one hand with the paintings o
 ## 9. Painting: Matthew 20:26
 
 - **Words:** none
-- **Picture:** Jesus kneels by a basin in a lamplit room and washes Peter's feet. The other disciples look on. Made: `slide-09.jpg`.
+- **Picture:** Peter sits with his feet in a basin of water, a towel over its rim, and light falls across the floor. Other disciples look on. Jesus is not shown. Made: `slide-09.jpg`.
 - **Say:** Who is the greatest in this room? What is He doing?
 
 ## 10. Verse: Matthew 20:26 (panel left)

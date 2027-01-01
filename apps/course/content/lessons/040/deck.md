@@ -9,7 +9,7 @@ form: deck
 
 Eleven slides, 1920 x 1080, black ground. Four verses, each shown twice: first the painting alone, edge to edge, then the same painting in a panel (750 x 903) with the verse beside it. The panel changes sides from verse to verse. Only pictures and Scripture go on the screen. The "Say" line is for the teacher and is never shown.
 
-The painting of Daniel among the lions was already ours, from an earlier deck on the angels. The title and the other three verses were painted new to go with it.
+The painting of Daniel among the lions follows one from an earlier deck on the angels, with the angel painted again. The title and the other three verses were painted new to go with it.
 
 | Slide | Kind | Verse | Panel |
 |---|---|---|---|
@@ -60,7 +60,7 @@ The painting of Daniel among the lions was already ours, from an earlier deck on
 ## 7. Painting: Daniel 6:22
 
 - **Words:** none
-- **Picture:** Daniel kneels in the den with folded hands. Light pours in from above. An angel in shining white rests a hand on a lion's head, and the other lions lie quiet around them. Made: `slide-07.jpg`.
+- **Picture:** Daniel kneels in the den with folded hands. Light pours in from above. A young angel with white wings rests a hand on a lion's head, and the other lions lie quiet around them. Made: `slide-07.jpg`.
 - **Say:** What are the lions doing?
 
 ## 8. Verse: Daniel 6:22 (panel right)

@@ -9,7 +9,7 @@ form: deck
 
 Eleven slides, 1920 x 1080, black ground. Four verses, each shown twice: first the painting alone, edge to edge, then the same painting in a panel (750 x 903) with the verse beside it. The panel changes sides from verse to verse. Only pictures and Scripture go on the screen. The "Say" line is for the teacher and is never shown.
 
-The painting of the four men in the fire was already ours, from an earlier deck on the angels. The title and the other three verses were painted new to go with it.
+The painting of the men in the fire follows one from an earlier deck on the angels, with the fourth painted again as light. The title and the other three verses were painted new to go with it.
 
 | Slide | Kind | Verse | Panel |
 |---|---|---|---|
@@ -60,7 +60,7 @@ The painting of the four men in the fire was already ours, from an earlier deck 
 ## 7. Painting: Daniel 3:25
 
 - **Words:** none
-- **Picture:** The king, in his crown and dark red robe, throws up his hands before the arched mouth of the furnace. Inside, three young men walk in the flames, and beside them walks a fourth in shining white. Soldiers stare from the shadows. Made: `slide-07.jpg`.
+- **Picture:** The king, in his crown and dark red robe, throws up his hands before the arched mouth of the furnace. Inside, three young men walk in the flames, and beside them stands a tall pillar of bright light, for the fourth. Soldiers stare from the shadows. Made: `slide-07.jpg`.
 - **Say:** How many men did the king throw in? Count them now.
 
 ## 8. Verse: Daniel 3:25 (panel right)
