@@ -108,7 +108,7 @@ The year 1844 stands on Daniel 8 and 9 alone: the 2300 days, the decree in 457 B
 
 ![Two friends with one Bible](image-friends.svg)
 
-*Is there someone with whom you disagree? Open the Bible together this week, and listen first.*
+*Open the Bible this week with someone you disagree with, and listen first.*
 
 > "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."
 > (Proverbs 27:17)

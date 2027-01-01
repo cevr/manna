@@ -5,7 +5,7 @@ source = "GC 327.1"
 slides = 'Slides 65. "The time is fulfilled"'
 pictures = 18
 wide = 10
-marks = [2, 2, 1, 3, 1]
+marks = [2, 2, 1, 4]
 lookBack = 3
 notes = []
 

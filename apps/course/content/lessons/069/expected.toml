@@ -5,7 +5,7 @@ source = "GC 319.2"
 slides = "Slides 69. A farmer studies the Bible"
 pictures = 17
 wide = 9
-marks = [1, 1, 2, 1, 1]
+marks = [1, 3, 1, 1]
 lookBack = 3
 notes = []
 

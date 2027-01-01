@@ -28,7 +28,7 @@ You will draw one line in five steps. At each step, say aloud what you know befo
 
 ^[[verse:daniel-8-13-14|Daniel 8:13-14]]
 
-**Begin with the question that Daniel heard: "How long?"** He had seen a ram, a goat and a little horn that fought against God's people ([[lesson:57|lessons 57]] to [[lesson:59|59]]). Tell your friend about them in three sentences. The ram was Media and Persia. The goat was Greece. The little horn was Rome, and it cast the truth to the ground. Then write the answer at the top of the wall.
+**Begin with the question that Daniel heard.** It was "How long?" He had seen a ram, a goat and a little horn that fought against God's people ([[lesson:57|lessons 57]] to [[lesson:59|59]]). Tell your friend about them in three sentences. The ram was Media and Persia. The goat was Greece. The little horn was Rome, and it cast the truth to the ground. Then write the answer at the top of the wall.
 
 > "Unto two thousand and three hundred days; then shall the sanctuary be cleansed."
 > (Daniel 8:14)
@@ -43,7 +43,7 @@ A day stands for a year. Now draw a long line under the number, with nothing on 
 
 ^[[verse:daniel-9-24-25|Daniel 9:24-25]] ^[[verse:ezra-7-13|Ezra 7:13]]
 
-**Put the first mark at the left end, and write 457 B.C.** Gabriel came back to explain the time. He said that seventy weeks were cut off for Daniel's people, and that the count began with a command to build Jerusalem again ([[lesson:61|lesson 61]]). Artaxerxes gave it, and Ezra carried it. It went into effect in the autumn.
+**Put the first mark at the left end of the line.** Write 457 B.C. under it. Gabriel came back to explain the time. He said that seventy weeks were cut off for Daniel's people, and that the count began with a command to build Jerusalem again ([[lesson:61|lesson 61]]). Artaxerxes gave it, and Ezra carried it. It went into effect in the autumn.
 
 ![Step 2: the start](image-step-2.svg)
 
@@ -53,7 +53,7 @@ Your friend may ask why both times begin there. Break the chalk in two. The shor
 
 ^[[verse:daniel-9-25|Daniel 9:25]] ^[[verse:luke-3-21-22|Luke 3:21-22]]
 
-**Count sixty-nine weeks, and write A.D. 27.** Sixty-nine weeks are 483 days, and so 483 years. They reach "unto the Messiah the Prince". In the autumn of that year Jesus was baptized, and the Spirit came down on Him ([[lesson:65|lesson 65]]).
+**Count sixty-nine weeks, and make the second mark.** Write A.D. 27 under it. Sixty-nine weeks are 483 days, and so 483 years. They reach "unto the Messiah the Prince". In the autumn of that year Jesus was baptized, and the Spirit came down on Him ([[lesson:65|lesson 65]]).
 
 ![Step 3: to the Messiah](image-step-3.svg)
 
@@ -103,7 +103,7 @@ Is there another one? The believers of 1844 asked just this. They took their Bib
 
 ![A door that stands open a little way](image-door.svg)
 
-*Ask God tonight to show you what the sanctuary is. Then look for the word as you read.*
+*Ask God tonight to show you what the sanctuary is, and look for the word as you read.*
 
 > "Thy way, O God, is in the sanctuary: who is so great a God as our God?"
 > (Psalm 77:13)

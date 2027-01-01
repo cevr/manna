@@ -31,7 +31,7 @@ Seven and sixty-two make sixty-nine. Each week is seven years long, so we multip
 
 ^[[verse:daniel-9-25|Daniel 9:25]] ^[[verse:ezra-6-14|Ezra 6:14]]
 
-**The 483 years end in the autumn of A.D. 27.** They begin in the autumn of 457 B.C., when the third decree went into effect. From there we walk forward.
+**The 483 years begin in an autumn, and they end in an autumn.** They begin in the autumn of 457 B.C., when the third decree went into effect. They end in the autumn of A.D. 27. From the first year we walk forward.
 
 ![From the decree to the Messiah](image-line.svg)
 
@@ -67,7 +67,7 @@ When Andrew found his brother Simon, he told him, "We have found the Messias, wh
 
 ^[[verse:luke-3-21-22|Luke 3:21-22]] ^[[verse:mark-1-10|Mark 1:10]]
 
-**In the autumn of A.D. 27 Jesus was baptized, and the Holy Spirit came down on Him.** John the Baptist was preaching by the river Jordan. Crowds came to him from the whole land, and he baptized those who were sorry for their sins.
+**Jesus was baptized, and the Holy Spirit came down on Him.** It was the autumn of A.D. 27. John the Baptist was preaching by the river Jordan. Crowds came to him from the whole land, and he baptized those who were sorry for their sins.
 
 ![John preaches at the Jordan.](image-john.svg)
 

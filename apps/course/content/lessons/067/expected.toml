@@ -5,7 +5,7 @@ source = "GC 328.1"
 slides = "Slides 67. The end of the seventy weeks"
 pictures = 18
 wide = 10
-marks = [2, 1, 1, 1, 1, 2]
+marks = [2, 1, 2, 1, 2]
 lookBack = 3
 notes = []
 
@@ -27,6 +27,8 @@ at = "cis-195-2"
 
 [[deeper]]
 chapter = "aa-11"
+at = "aa-105-2"
 
 [[deeper]]
 chapter = "aa-12"
+at = "aa-116-1"

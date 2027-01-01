@@ -75,7 +75,7 @@ The lambs could only point forward. John the Baptist knew to whom they pointed. 
 
 ^[[verse:matthew-27-45|Matthew 27:45]] ^[[verse:matthew-27-50-51|Matthew 27:50-51]]
 
-**On a Friday in the spring of A.D. 31, Jesus died on the cross.** Soldiers nailed Him there between two robbers. At noon the sky grew dark, and the darkness lasted for three hours. Ellen White wrote that it was "as deep as midnight without moon or stars" (*The Desire of Ages*, page 753).
+**On a Friday in the spring, Jesus died on the cross.** The year was A.D. 31. Soldiers nailed Him there between two robbers. At noon the sky grew dark, and the darkness lasted for three hours. Ellen White wrote that it was "as deep as midnight without moon or stars" (*The Desire of Ages*, page 753).
 
 ![Darkness at noon](image-dark.svg)
 

@@ -1157,7 +1157,7 @@ Two chapters, one count. The history of the three decrees and the life of Christ
 - **After it the learner can:** say what Miller taught and why Smith disagreed.
 - **Needs first:** 69
 - **Scripture:** Leviticus 26:23-24, 28
-- **Sources:** MWV2 250-264; DAR1909 784.3; DAR 736.3
+- **Sources:** MWV2 250-264; DAR1909 784.3
 - **History:** Shown on the 1843 chart
 - **Types:** none
 - **Visuals:** V71 The 1843 chart (found)

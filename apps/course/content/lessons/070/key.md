@@ -65,7 +65,7 @@ Read his case as he gave it, before you read the answer. He reasons from the sev
 
 ### Smith's answer
 
-It is in the appendix of his book (DAR 736.3 to 737.2). He grants that the chapter is about real punishments that really came. What he denies is that it has a count of years in it. The words, he says, do "not denote a period of duration" (DAR 736.6). A period of duration is a length of time.
+It is in the appendix of his book (DAR 736.3 to 737.2). DAR is the printing of 1897. The printing of 1909 has the first paragraph at DAR1909 784.3, word for word the same but for capital letters and the spelling of "fulfilment". He grants that the chapter is about real punishments that really came. What he denies is that it has a count of years in it. The words, he says, do "not denote a period of duration" (DAR 736.6). A period of duration is a length of time.
 
 The next help is ours and not Smith's. Daniel 3:19 says that the furnace was to be heated "seven times more than it was wont to be heated". Nobody takes that for years.
 

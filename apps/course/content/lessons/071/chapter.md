@@ -93,7 +93,7 @@ Most Jews kept the day in September that year. But a small group of Jews, the Ka
 
 ^[[verse:matthew-25-6-7|Matthew 25:6-7]]
 
-**"Behold, the bridegroom cometh!" went from town to town like a great wave.** It was August when it began. Farmers left their crops in the fields, and workmen laid down their tools. They confessed their sins to God, and parents and children made peace with each other. There was little shouting. Miller wrote: "all are of one heart and of one mind" (*The Great Controversy*, page 401).
+**The midnight cry went from town to town like a great wave.** "Behold, the bridegroom cometh!" It was August when it began. Farmers left their crops in the fields, and workmen laid down their tools. They confessed their sins to God, and parents and children made peace with each other. There was little shouting. Miller wrote: "all are of one heart and of one mind" (*The Great Controversy*, page 401).
 
 ![They go out to meet Him.](image-lanterns.svg)
 
@@ -109,7 +109,7 @@ And so the morning of the 22nd of October came. In farmhouses and meeting halls 
 
 **When you hope to see Jesus, you get ready to see Him.** These people were wrong about the day, as we shall see. But they loved Him, and that love made them honest and kind. Every morning they asked first of all whether anything stood between them and God.
 
-*If you knew that you would see Jesus this week, what would you put right? Put it right today.*
+*Put right today what you would put right if you knew that you would see Jesus this week.*
 
 > "And every man that hath this hope in him purifieth himself, even as he is pure."
 > (1 John 3:3)

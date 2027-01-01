@@ -5,7 +5,7 @@ source = "DA 757.1"
 slides = "Slides 66. The middle of the week"
 pictures = 17
 wide = 9
-marks = [1, 1, 2, 1, 3, 1, 1]
+marks = [2, 2, 4, 1, 1]
 lookBack = 3
 notes = []
 
@@ -27,3 +27,4 @@ at = "sdp-130-1"
 
 [[deeper]]
 chapter = "da-79"
+at = "da-758-1"

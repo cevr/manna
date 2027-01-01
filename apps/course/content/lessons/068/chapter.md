@@ -38,7 +38,7 @@ A day stood for a year in the seventy weeks. It must stand for a year in the who
 
 ^[[verse:daniel-8-14|Daniel 8:14]] ^[[verse:daniel-9-24|Daniel 9:24]]
 
-**Take away the years that are past, and add the rest to A.D. 34.** Do it on paper, one step at a time.
+**Take away the years that are past, and count the rest from where they end.** Do it on paper, one step at a time.
 
 ![The whole sum in four steps](image-steps.svg)
 

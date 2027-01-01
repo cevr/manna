@@ -103,7 +103,7 @@ And so they came to the word *sanctuary*. They had always said that it was the e
 
 ![Saturday night, and Sunday morning](image-tomb.svg)
 
-*Tell God today about a hope of yours that did not come true. He will not be angry.*
+*Tell God today about a hope of yours that did not come true, for He will not be angry.*
 
 > "weeping may endure for a night, but joy cometh in the morning."
 > (Psalm 30:5)

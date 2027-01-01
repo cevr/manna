@@ -124,7 +124,7 @@ First to the Jews, and then to everyone: it was the order that Gabriel's count h
 *Believe the good news today, and tell it to one person who has not heard it.*
 
 > "Of a truth I perceive that God is no respecter of persons: But in every nation he that feareth him, and worketh righteousness, is accepted with him."
-> (Acts 10:34, 35)
+> (Acts 10:34-35)
 
 ^ Perceive: see clearly
 ^ Respecter of persons: one who has favourites
