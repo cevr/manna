@@ -51,6 +51,22 @@ export const FIGURES = {
   ].join(''),
   fourth:
     '<path d="M-46 44 Q-50 10 -34 -6 Q-36 -30 -14 -38 Q4 -50 22 -36 Q40 -28 36 -6 Q50 12 46 44 Z" fill="#3a3733"/><path d="M-18 -14 l12 5 M20 -14 l-12 5" stroke="#d8743a" stroke-width="5"/><path d="M-40 44 q8 -14 16 0 q8 -16 16 0 q8 -14 16 0 q8 -16 16 0 q8 -12 14 0" fill="#7d8f98"/>',
+  feet: [
+    '<g fill="#737a80"><path d="M-35 -46 H-13 L-10 8 Q-4 20 -5 30 H-47 Q-47 18 -38 8 Z M35 -46 H13 L10 8 Q4 20 5 30 H47 Q47 18 38 8 Z"/></g><path d="M-36 6 Q-28 18 -20 10 Q-12 14 -8 20 L-6 30 H-28 Q-34 20 -42 20 Z M36 6 Q28 18 20 10 Q12 14 8 20 L6 30 H28 Q34 20 42 20 Z" fill="#b5754a"/>',
+    ...Arr.makeBy(
+      10,
+      (toe) =>
+        `<ellipse cx="${String(toe * 8.4 - 43 + Math.floor(toe / 5) * 10.4)}" cy="35" rx="4.2" ry="${String([6, 7, 8, 9, 10, 10, 9, 8, 7, 6][toe])}" fill="${['#737a80', '#b5754a'][toe % 2] ?? ''}"/>`,
+    ),
+  ].join(''),
+  horned: [
+    ...Arr.makeBy(10, (horn) => {
+      const foot = horn * 7 - 31.5;
+      const tip = { x: foot * 1.55, y: Math.abs(horn - 4.5) * 3.4 - 52 };
+      return `<path d="M${String(foot - 3.5)} -8 L${tip.x.toFixed(1)} ${tip.y.toFixed(1)} L${String(foot + 3.5)} -8 Z" fill="#e6d8b4" stroke-width="1.5"/>`;
+    }),
+    '<path d="M-38 6 Q-40 -14 -22 -17 Q0 -23 22 -17 Q40 -14 38 6 Q36 32 22 46 H-22 Q-36 32 -38 6 Z" fill="#4a4640"/><path d="M-22 -2 l13 5 M22 -2 l-13 5" stroke="#d8743a" stroke-width="5"/><path d="M-26 16 H26 L19 40 H-19 Z" fill="#1d1a17"/><path d="M-26 16 l6.5 11 l6.5 -11 l6.5 11 l6.5 -11 l6.5 11 l6.5 -11 l6.5 11 l6.5 -11 Z M-19 40 l6.3 -9 l6.3 9 l6.4 -9 l6.4 9 l6.3 -9 l6.3 9 Z" fill="#9fb0b8" stroke-width="1.5"/>',
+  ].join(''),
 } as const;
 const Figure = Schema.Literals([
   'head',
@@ -61,6 +77,8 @@ const Figure = Schema.Literals([
   'bear',
   'leopard',
   'fourth',
+  'feet',
+  'horned',
 ]);
 
 /** What a lesson teaches of a row: a later lesson's entry takes the place of an earlier one. */

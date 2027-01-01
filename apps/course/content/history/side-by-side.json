@@ -82,6 +82,10 @@
         {
           "lesson": 44,
           "said": "The fourth kingdom"
+        },
+        {
+          "lesson": 45,
+          "said": "Rome"
         }
       ],
       "cells": [
@@ -98,6 +102,20 @@
           "figure": "fourth",
           "said": "Fourth beast",
           "verse": "7:7, 23"
+        },
+        {
+          "chapter": 2,
+          "lesson": 45,
+          "figure": "feet",
+          "said": "Iron legs, ten toes",
+          "verse": "2:40, 42"
+        },
+        {
+          "chapter": 7,
+          "lesson": 45,
+          "figure": "horned",
+          "said": "Beast with ten horns",
+          "verse": "7:7, 24"
         }
       ]
     }

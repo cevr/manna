@@ -1,0 +1,25 @@
+chapter = "One beast he had to ask about"
+key = "We have left that for lesson 48, where it is taught."
+outline = "Ten Kings That Shall Arise"
+source = "Haskell, SSP 192.1"
+slides = "Slides 45. The Fourth Beast and the Ten Horns"
+pictures = 18
+wide = 10
+marks = [3, 2, 1, 2, 2]
+lookBack = 3
+notes = ["daniel", "rome"]
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-93-2"
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-118-2"
+
+[[deeper]]
+chapter = "ssp-12"
+at = "ssp-192-1"
+
+[[deeper]]
+chapter = "BHB 120.5, 120.8"
