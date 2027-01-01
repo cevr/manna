@@ -1,0 +1,146 @@
+import json
+import manna/frontmatter
+import manna/javascript
+import strings
+
+let deckPathJavaScript = embedded[string]("deck-path.jxa")
+let deckOpenJavaScript = embedded[string]("deck-open.jxa")
+let listJavaScript = embedded[string]("list.jxa")
+
+// Slide is a slide of a deck, as Keynote has it.
+type Slide {
+	Index   float64,
+	Caption string,
+	Image   json.Nullable[string],
+	Notes   string,
+}
+
+// Answer is what the list script says: the deck's slides, or why there are none.
+type Answer = Listed{Deck string, Slides []Slide} | Failed{Reason string}
+
+// ListScript is JavaScript for Automation.
+func ListScript(deck Deck) string {
+	let find = match deck.Path {
+	case Some as path:
+		filled(deckPathJavaScript, []slot{slot{Name: "path", Text: javascript.Compact(path.Value)}, slot{Name: "name", Text: javascript.Compact(Base(path.Value))}})
+	case None:
+		filled(deckOpenJavaScript, []slot{slot{Name: "deck", Text: javascript.Compact(deck.Given)}})
+	}
+	filled(listJavaScript, []slot{slot{Name: "deck", Text: find}})
+}
+
+// ReadAnswer reads what the script printed: none when it is no answer of it.
+func ReadAnswer(text string) Option[Answer] {
+	let whole = frontmatter.Parse(text) catch {
+	case frontmatter.Unreadable:
+		return None
+	}
+	match shown(whole) {
+	case Some as slides:
+		Some[Answer]{Value: slides.Value}
+	case None:
+		match saidUnder(whole, "error") {
+		case Some as reason:
+			Some[Answer]{Value: Failed{Reason: reason.Value}}
+		case None:
+			None
+		}
+	}
+}
+
+// shown is the slides of an answer that has all that a deck must have.
+func shown(whole frontmatter.Parsed) Option[Answer] {
+	match whole.Named("ok") {
+	case Some as ok:
+		if !ok.Value.Affirmed() { return None }
+	case None:
+		return None
+	}
+	let deck = saidUnder(whole, "deck")
+	let given = match whole.Named("slides") {
+	case Some as found:
+		found.Value.List()
+	case None:
+		None
+	}
+	if deck == None { return None }
+	match given {
+	case Some as rows:
+		let mut slides = []Slide{}
+		for row in rows.Value {
+			match slide(row) {
+			case Some as read:
+				slides = slides.Append(read.Value)
+			case None:
+				return None
+			}
+		}
+		Some[Answer]{Value: Listed{Deck: deck.GetOr(""), Slides: slides}}
+	case None:
+		None
+	}
+}
+
+func slide(row frontmatter.Parsed) Option[Slide] {
+	let index = match row.Named("index") {
+	case Some as found:
+		found.Value.Counted()
+	case None:
+		None
+	}
+	let image = match row.Named("image") {
+	case Some as found:
+		if !found.Value.IsNull() && found.Value.Said() == None { return None }
+		found.Value.Said()
+	case None:
+		return None
+	}
+	let caption = saidUnder(row, "caption")
+	let notes = saidUnder(row, "notes")
+	if index == None || caption == None || notes == None { return None }
+	Some[Slide]{Value: Slide{Index: index.GetOr(0), Caption: caption.GetOr(""), Image: nullable(image), Notes: notes.GetOr("")}}
+}
+
+func nullable(value Option[string]) json.Nullable[string] {
+	match value {
+	case Some as s:
+		json.NonNull[string]{Value: s.Value}
+	case None:
+		json.Null
+	}
+}
+
+// saidUnder is the text that an object has under a name.
+func saidUnder(of frontmatter.Parsed, name string) Option[string] {
+	match of.Named(name) {
+	case Some as found:
+		found.Value.Said()
+	case None:
+		None
+	}
+}
+
+// Table is a deck's slides, one in a line.
+func Table(deck string, slides []Slide) string {
+	let mut out = strings.NewBuilder()
+	out.WriteString("idx  caption                                                       image\n")
+	for each in slides {
+		let index = javascript.Numeral(each.Index)
+		out.WriteString(javascript.PadStart(index, 3) + "  " + javascript.PadEnd(short(each.Caption), 58) + "  ")
+		out.WriteString(match each.Image {
+		case json.NonNull as image:
+			Base(image.Value)
+		case json.Null:
+			"∅"
+		})
+		out.WriteString("\n")
+	}
+	out.WriteString("\n\(len(slides)) slide(s) in " + deck + "\n")
+	out.String()
+}
+
+// short is a caption's first line, in 58 units at most.
+func short(caption string) string {
+	let first = strings.Split(caption, "\n")[0]
+	if len(javascript.Units(first)) > 58 { javascript.Cut(first, 57) + "…" } else { first }
+}

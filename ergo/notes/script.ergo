@@ -71,10 +71,15 @@ func NewOsascript() Osascript needs os.Ambient { Osascript{programs: exec.NewHos
 
 // Run fails when osascript ends with another status than 0. The original takes
 // that for a script that printed nothing.
-func Run(o Osascript, script string) string fails Refused {
-	let result = o.programs.Run(exec.New("osascript", []string{"-e", script}).WithEnvFrom(o.process.Environ())) catch {
+func Run(o Osascript, script string) string fails Refused { try o.ran([]string{"-e", script}) }
+
+// Automate runs a script in JavaScript for Automation.
+func Automate(o Osascript, script string) string fails Refused { try o.ran([]string{"-l", "JavaScript", "-e", script}) }
+
+func ran(o Osascript, words []string) string fails Refused {
+	let result = o.programs.Run(exec.New("osascript", words).WithEnvFrom(o.process.Environ())) catch {
 	case exec.NotFound:
-		return Refused{Reason: "osascript is not on the PATH (Apple Notes needs macOS)"}
+		return Refused{Reason: "osascript is not on the PATH (it comes with macOS)"}
 	case exec.Denied:
 		return Refused{Reason: "osascript may not be run"}
 	case exec.Failed as e:

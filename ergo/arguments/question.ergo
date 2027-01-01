@@ -9,7 +9,7 @@ type Question {
 	Kind     Kind,
 	Optional bool,
 	// Least is the fewest values, when several may be given.
-	Least    Option[int],
+	Least Option[int],
 }
 
 // FlagQuestions is the questions for the flags of f.

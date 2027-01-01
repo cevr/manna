@@ -1,3 +1,5 @@
+import math
+
 // Parsed is a value of a JSON text, read as `JSON.parse` reads it: of a name
 // that an object says twice the last value stands.
 type Parsed { value Value, nodes []node }
@@ -62,6 +64,25 @@ func Said(p Parsed) Option[string] {
 	match p.value {
 	case Text as text:
 		Some[string]{Value: text.Of}
+	case _:
+		None
+	}
+}
+
+// IsNull reports whether it is null.
+func IsNull(p Parsed) bool { p.value == Null }
+
+// Affirmed reports whether it is true.
+func Affirmed(p Parsed) bool { p.value == Bool{On: true} }
+
+// Denied reports whether it is false.
+func Denied(p Parsed) bool { p.value == Bool{On: false} }
+
+// Counted is the number that it is, if it is one that is finite.
+func Counted(p Parsed) Option[float64] {
+	match p.value {
+	case Number as number:
+		if math.IsInf(number.Of, 0) { None } else { Some[float64]{Value: number.Of} }
 	case _:
 		None
 	}

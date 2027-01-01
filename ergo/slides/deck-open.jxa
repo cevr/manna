@@ -1,0 +1,5 @@
+
+  var ds = kn.documents.whose({ name: { _contains: «deck» } })();
+  if (ds.length === 0) { return JSON.stringify({ error: 'deck not found' }); }
+  doc = ds[0];
+  

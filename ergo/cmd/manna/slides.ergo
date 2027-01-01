@@ -1,8 +1,17 @@
+import filepath
+import fs
+import io
 import manna/arguments
 import manna/command
+import manna/javascript
+import manna/notes
+import manna/schema
+import manna/slides
+import os
+import strings
 
 // `manna slides`.
-let slidesCommand = command.Command{Words: []string{"slides"}, Answer: command.Unported}
+let slidesCommand = command.Command{Words: []string{"slides"}, Answer: command.Ported{Run: runSlides}}
 
 let slidesForm = arguments.Form{
 	Name:      "slides",
@@ -13,9 +22,9 @@ let slidesForm = arguments.Form{
 		arguments.Form{
 			Name:      "build",
 			About:     "",
-			Arguments: []arguments.Argument{arguments.Argument{Name: "beat-sheet", Kind: arguments.File, Count: arguments.One}},
+			Arguments: []arguments.Argument{arguments.Argument{Name: "beat-sheet", Kind: arguments.Found, Count: arguments.One}},
 			Flags:     []arguments.Flag{
-				arguments.Flag{Name: "out", Kind: arguments.Text, About: "Output .key path (required). A bare name is written as <name>.key next to the beat-sheet."},
+				arguments.Flag{Name: "out", Kind: arguments.Needed{Kind: arguments.Text}, About: "Output .key path (required). A bare name is written as <name>.key next to the beat-sheet."},
 				arguments.Flag{Name: "theme", Kind: arguments.Text, About: "Keynote document theme"},
 				arguments.Flag{Name: "master", Kind: arguments.Text, About: "Master slide name per beat"},
 				arguments.Flag{Name: "open", Kind: arguments.Switch, About: "Leave the deck open in Keynote after build"},
@@ -43,7 +52,7 @@ let slidesForm = arguments.Form{
 		arguments.Form{
 			Name:      "interleave",
 			About:     "",
-			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "verses", Kind: arguments.File, Count: arguments.One}},
+			Arguments: []arguments.Argument{arguments.Argument{Name: "deck", Kind: arguments.Text, Count: arguments.One}, arguments.Argument{Name: "verses", Kind: arguments.Found, Count: arguments.One}},
 			Flags:     []arguments.Flag{
 				arguments.Flag{Name: "master", Kind: arguments.Text, About: "Master slide for the inserted text slides (must be black)"},
 			},
@@ -90,5 +99,147 @@ func slidesAbouts(name string) []arguments.About {
 		[]arguments.About{deckAbout, arguments.About{Argument: "caption", Text: "Caption substring of the slide to MOVE"}, arguments.About{Argument: "anchor", Text: "Caption substring of the slide to move it relative to"}}
 	case _:
 		[]arguments.About{deckAbout}
+	}
+}
+
+// slidesUsage is the original's own text for the command alone.
+let slidesUsage = embedded[string]("slides.txt")
+
+func runSlides(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
+	if len(call.Path) == 1 {
+		io.NewHost().Print(slidesUsage)
+		return
+	}
+	let values = call.Values
+	match call.Path[1] {
+	case "build":
+		try buildDeck(values)
+	case "swap":
+		try asked(slides.SwapScript(try deckOf(values), text(values, "caption"), try pictureOf(values)))
+	case "interleave":
+		let verses = slides.ReadVerses(try jsonText(text(values, "verses"))) catch {
+		case schema.Unfit as e:
+			return complained("Could not parse verses JSON: SchemaError(" + e.Reason + ")")
+		}
+		if len(verses) == 0 { return complained("verses file has no entries.") }
+		try asked(slides.InterleaveScript(try deckOf(values), verses, given(values, "master").GetOr("Blank")))
+	case "insert":
+		try asked(slides.InsertScript(try deckOf(values), slides.Insertion{After: text(values, "after"), Image: try pictureOf(values), Caption: text(values, "caption"), Note: text(values, "note"), Master: given(values, "master").GetOr("Blank")}))
+	case "move":
+		try asked(slides.MoveScript(try deckOf(values), text(values, "caption"), text(values, "anchor"), values.On("before")))
+	case _:
+		try listDeck(try deckOf(values), values.On("json"))
+	}
+}
+
+// text is the text of an argument, or of a flag that is empty when not given.
+func text(values arguments.Values, name string) string { given(values, name).GetOr("") }
+
+// complained says why a command does nothing, in the original's words.
+func complained(message string) os.Exit needs os.Ambient {
+	complain(message + "\n")
+	os.Exit{Code: 1, Message: ""}
+}
+
+// under is a path from a folder, which is the working directory's when it is
+// relative itself.
+func under(folder string, path string) string fails os.Exit needs os.Ambient {
+	let here = os.NewHost().Getwd() catch {
+	case os.NoWorkdir as e:
+		return os.Exit{Code: 1, Message: "manna: cannot find the working directory: " + e.Message}
+	}
+	filepath.AbsFrom(filepath.AbsFrom(here, folder), path)
+}
+
+func deckOf(values arguments.Values) slides.Deck fails os.Exit needs os.Ambient {
+	let deck = text(values, "deck")
+	slides.Deck{Given: deck, Path: if slides.IsFile(deck) { Some[string]{Value: try under("", deck)} } else { None }}
+}
+
+// pictureOf is where the image is that the line names: a whole path stays as it
+// was written.
+func pictureOf(values arguments.Values) string fails os.Exit needs os.Ambient {
+	let image = text(values, "image")
+	if strings.HasPrefix(image, "/") { image } else { try under(text(values, "image-dir"), image) }
+}
+
+func jsonText(path string) string fails os.Exit needs os.Ambient {
+	javascript.Decoded(notes.NewDisk(fs.NewHost()).Read(path) catch {
+	case notes.Lost as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Path + ": " + e.Reason}
+	})
+}
+
+// keynote is what Keynote answers a script.
+func keynote(script string) string fails os.Exit needs os.Ambient {
+	javascript.Trim(notes.NewOsascript().Run(script) catch {
+	case notes.Refused as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+	})
+}
+
+// asked runs a script that answers in one line, which is an error when it says so.
+func asked(script string) fails os.Exit needs os.Ambient {
+	let answer = try keynote(script)
+	if strings.HasPrefix(answer, "ERROR") { return complained(answer) }
+	io.NewHost().Print(answer + "\n")
+}
+
+func buildDeck(values arguments.Values) fails os.Exit needs os.Ambient {
+	let sheet = try under("", text(values, "beat-sheet"))
+	let beats = slides.ReadSheet(try jsonText(sheet)) catch {
+	case schema.Unfit as e:
+		return complained("Could not parse beat-sheet JSON: SchemaError(" + e.Reason + ")")
+	}
+	if len(beats) == 0 { return complained("beat-sheet has no beats.") }
+	let folder = filepath.Dir(sheet)
+	let mut pictured = []slides.Pictured{}
+	let mut missing = 0
+	let mut noteless = 0
+	for beat in beats {
+		let image = if beat.Awaited() { None } else { try standing(try under(folder, beat.Image)) }
+		if image == None { missing += 1 }
+		if beat.Note == "" { noteless += 1 }
+		pictured = pictured.Append(slides.Pictured{Beat: beat, Image: image})
+	}
+	let named = text(values, "out")
+	let out = if strings.HasSuffix(named, ".key") { try under("", named) } else { try under(folder, named+".key") }
+	// Keynote says what is wrong with a folder that cannot be made.
+	fs.NewHost().MkdirAll(filepath.Dir(out)) catch {
+	case fs.Denied, fs.Failed:
+	}
+	let how = slides.Build{Out: out, Theme: given(values, "theme").GetOr("Basic Black"), Master: given(values, "master").GetOr("Blank"), Open: values.On("open")}
+	io.NewHost().Print((try keynote(slides.BuildScript(pictured, how))) + "\n  beats: \(len(beats)), missing-image markers: \(missing)\n")
+	if missing > 0 { complain("  WARNING: \(missing) slide(s) rendered a [MISSING IMAGE] marker (image was \"NEW\" or not found).\n") }
+	if noteless > 0 { complain("  NOTE: \(noteless) beat(s) had no \"note\" field — presenter notes left blank. The beat-sheet's \"scene\" is a label, not narration; add a \"note\" field per beat for speaker notes.\n") }
+}
+
+// standing is a path that something is at.
+func standing(path string) Option[string] fails os.Exit needs os.Ambient {
+	let _ = fs.NewHost().Stat(path) catch {
+	case fs.NotFound:
+		return None
+	case fs.Denied, fs.Failed:
+		return os.Exit{Code: 1, Message: "manna: cannot look at " + path}
+	}
+	Some[string]{Value: path}
+}
+
+func listDeck(deck slides.Deck, asJSON bool) fails os.Exit needs os.Ambient {
+	let said = notes.NewOsascript().Automate(slides.ListScript(deck)) catch {
+	case notes.Refused as e:
+		return os.Exit{Code: 1, Message: "manna: " + e.Reason}
+	}
+	let answer = match slides.ReadAnswer(javascript.Trim(said)) {
+	case Some as read:
+		read.Value
+	case None:
+		return complained("Could not parse Keynote output.")
+	}
+	match answer {
+	case slides.Listed as listed:
+		io.NewHost().Print(if asJSON { javascript.JSON(listed.Slides) } else { slides.Table(listed.Deck, listed.Slides) })
+	case slides.Failed as failed:
+		return complained("ERROR: " + failed.Reason)
 	}
 }

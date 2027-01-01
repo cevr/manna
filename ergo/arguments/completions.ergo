@@ -26,7 +26,7 @@ func taken(k Kind) completions.Value {
 		completions.Text
 	case Whole, Positive, Within:
 		completions.Integer
-	case File, Files:
+	case File, Files, Found:
 		completions.File
 	case Folder:
 		completions.Folder

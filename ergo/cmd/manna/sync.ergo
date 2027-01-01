@@ -1,7 +1,17 @@
+import io
 import manna/arguments
 import manna/command
+import os
 
 // `manna sync`.
-let syncCommand = command.Command{Words: []string{"sync"}, Answer: command.Unported}
+let syncCommand = command.Command{Words: []string{"sync"}, Answer: command.Ported{Run: func(_) { try unsynced() }}}
 
 let syncForm = acting("sync", []arguments.Flag{arguments.Flag{Name: "force", Kind: arguments.Switch, About: ""}})
+
+// unsynced says where the Bible's store is made. The original makes it of the
+// JSON in a checkout's `packages/core/assets`, which a built program has not: it
+// fails there after its first line.
+func unsynced() fails os.Exit needs os.Ambient {
+	io.NewHost().Print("=== Bible Database Sync ===\n\n")
+	return os.Exit{Code: 1, Message: "manna: the Bible's store is made in a checkout: bun run --cwd packages/core sync:bible"}
+}

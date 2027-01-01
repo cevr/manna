@@ -91,7 +91,7 @@ func kindName(k Kind) string {
 		"integer"
 	case Switch:
 		"boolean"
-	case File, Files:
+	case File, Files, Found:
 		"file"
 	case Folder:
 		"directory"

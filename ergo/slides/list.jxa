@@ -1,0 +1,29 @@
+(function(){
+  var kn = Application('Keynote');
+  var openedByUs = false;
+  var doc;
+  «deck»
+  var out = [];
+  var slides = doc.slides();
+  for (var i = 0; i < slides.length; i++) {
+    var s = slides[i];
+    var tis = s.textItems();
+    var capParts = []; var marker = null;
+    for (var j = 0; j < tis.length; j++) {
+      var t = tis[j].objectText();
+      if (t === null || t === undefined || t === '') continue;
+      if (t.indexOf('[MISSING IMAGE:') === 0) { marker = t; continue; }
+      capParts.push(t);
+    }
+    var imgs = s.images();
+    var image = null;
+    if (imgs.length > 0) { try { image = imgs[0].fileName(); } catch (e) { image = '(image)'; } }
+    else if (marker) { image = marker; }
+    var notes = '';
+    try { notes = s.presenterNotes(); } catch (e) { notes = ''; }
+    out.push({ index: i + 1, caption: capParts.join(' / '), image: image, notes: notes });
+  }
+  var deckName = doc.name();
+  if (openedByUs) { try { doc.close({ saving: 'no' }); } catch (e) {} }
+  return JSON.stringify({ ok: true, deck: deckName, slides: out });
+})();

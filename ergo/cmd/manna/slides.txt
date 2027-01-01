@@ -1,0 +1,8 @@
+Usage: manna slides <build|swap|list> [options]
+
+  build      <beat-sheet.json> --out <deck.key> [--theme] [--master] [--open]
+  swap       <deck> <caption> <image> [--image-dir <dir>]
+  list       <deck> [--json]
+  interleave <deck> <verses.json> [--master]   insert text-only verse slides
+  insert     <deck> <after> <image> [--caption] [--note] [--image-dir]
+  move       <deck> <caption> <anchor> [--before]   reorder a slide

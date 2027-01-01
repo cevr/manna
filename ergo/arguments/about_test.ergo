@@ -32,5 +32,5 @@ test AColouredHelpIsPaddedAsAPlainOne {
 	let own = HelpText(under(found), []string{"find"}, guided, Coloured)
 	assert strings.Contains(own, "\x1b[1mUSAGE\x1b[0m\n  \x1b[36mmanna find [flags] [<query...>]\x1b[0m\n")
 	assert strings.Contains(own, "  \x1b[32mquery...\x1b[0m \x1b[2mstring\x1b[0m    What it is\x1b[2m (optional)\x1b[0m\n")
-	assert strings.Contains(own, "  \x1b[32m--help\x1b[0m, \x1b[32m-h\x1b[0m" + strings.Repeat(" ", 58) + "Show help information\n")
+	assert strings.Contains(own, "  \x1b[32m--help\x1b[0m, \x1b[32m-h\x1b[0m"+strings.Repeat(" ", 58)+"Show help information\n")
 }

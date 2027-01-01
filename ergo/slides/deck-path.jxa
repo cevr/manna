@@ -1,0 +1,6 @@
+
+  var existing = kn.documents.whose({ name: { _equals: «name» } })();
+  if (existing.length > 0) { doc = existing[0]; }
+  else { doc = kn.open(Path(«path»)); openedByUs = true; if (!doc) { var after = kn.documents.whose({ name: { _equals: «name» } })(); doc = after.length>0?after[0]:null; } }
+  if (!doc) { return JSON.stringify({ error: 'could not open deck' }); }
+  

@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    {
+      "name": "a-mark-ends-the-text",
+      "file": "script.ergo",
+      "from": "strings.ReplaceAll(strings.ReplaceAll(line, \"\\\\\", \"\\\\\\\\\"), \"\\\"\", \"\\\\\\\"\")",
+      "to": "strings.ReplaceAll(line, \"\\\\\", \"\\\\\\\\\")",
+      "killers": ["ATextCannotLeaveItsQuotes"]
+    },
+    {
+      "name": "a-return-is-kept",
+      "file": "script.ergo",
+      "from": "strings.ReplaceAll(strings.ReplaceAll(text, \"\\r\\n\", \"\\n\"), \"\\r\", \"\\n\")",
+      "to": "text",
+      "killers": ["ATextCannotLeaveItsQuotes"]
+    },
+    {
+      "name": "a-long-caption-stays",
+      "file": "list.ergo",
+      "from": "> 58 {",
+      "to": "> 580 {",
+      "killers": ["ALongCaptionIsCut"]
+    }
+  ]
+}

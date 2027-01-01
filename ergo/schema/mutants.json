@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "a-null-is-refused",
+      "file": "schema.ergo",
+      "from": "if found.Value.IsNull() { return None }",
+      "to": "if false { return None }",
+      "killers": ["ANullableTextMayBeNull"]
+    }
+  ]
+}

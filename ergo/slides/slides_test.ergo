@@ -1,0 +1,22 @@
+import json
+import strings
+
+test ATextCannotLeaveItsQuotes {
+	assert said("a \"b\" \\ c") == "\"a \\\"b\\\" \\\\ c\""
+	assert said("one\r\ntwo\rthree") == "\"one\" & linefeed & \"two\" & linefeed & \"three\""
+}
+
+// ATextIsNoSlot: what fills one slot is not read for another.
+test ATextIsNoSlot { assert filled("«a», «b»", []slot{slot{Name: "a", Text: "«b»"}, slot{Name: "b", Text: "x"}}) == "«b», x" }
+
+test ADeckIsAFileOrAPartOfAName {
+	assert IsFile("talk.key")
+	assert IsFile("~talk")
+	assert IsFile("a/b")
+	assert !IsFile("talk")
+}
+
+test ALongCaptionIsCut {
+	let table = Table("d", []Slide{Slide{Index: 1, Caption: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nb", Image: json.Null, Notes: ""}})
+	assert strings.Contains(table, "  1  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…  ∅\n")
+}

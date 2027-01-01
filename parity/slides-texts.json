@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "{\"ok\":true,\"deck\":\"Straße « 1 ».key\",\"slides\":[{\"index\":1,\"caption\":\"Grace\",\"image\":\"/Users/x/pictures/one.png\",\"notes\":\"said \\\"aloud\\\"\\n twice\"},{\"index\":2,\"caption\":\"\",\"image\":null,\"notes\":\"\"},{\"index\":3,\"caption\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\",\"image\":\"plain.png\",\"notes\":\"\"},{\"index\":4,\"caption\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\",\"image\":\"[MISSING IMAGE: NEW]\",\"notes\":\"\"},{\"index\":5,\"caption\":\"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééé🙂\",\"image\":\"a/\",\"notes\":\"\"},{\"index\":6,\"caption\":\"漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢漢🙂🙂\",\"image\":\"\",\"notes\":\"\"},{\"index\":1000,\"caption\":\"first\\nsecond\",\"image\":\"x\",\"notes\":\"\"},{\"index\":1.5,\"caption\":\"\\nsecond\\r\",\"image\":\"x\",\"notes\":\"\\b\\f\\t\\u0001\"}]}",
+    "{\"ok\":true,\"deck\":\"\",\"slides\":[]}",
+    "{\"slides\":[{\"notes\":\"n\",\"image\":null,\"caption\":\"c\",\"index\":2,\"more\":1}],\"deck\":\"d\",\"ok\":true}",
+    "{\"error\":\"deck not found\"}",
+    "{\"ok\":true,\"error\":\"both\"}",
+    "{\"ok\":false,\"deck\":\"d\",\"slides\":[],\"error\":\"\"}",
+    "{\"ok\":true,\"deck\":\"d\",\"slides\":[{\"index\":1,\"caption\":\"c\",\"image\":null,\"notes\":\"\"},{\"index\":2}]}",
+    "{\"ok\":true,\"deck\":\"d\",\"slides\":[{\"index\":\"1\",\"caption\":\"c\",\"image\":null,\"notes\":\"\"}]}",
+    "{\"ok\":true,\"deck\":\"d\",\"slides\":[{\"index\":1,\"caption\":\"c\",\"image\":3,\"notes\":\"\"}]}",
+    "{\"ok\":true,\"deck\":\"d\",\"slides\":[{\"index\":1e999,\"caption\":\"\",\"image\":null,\"notes\":\"\"}]}",
+    "",
+    "null",
+    "[]",
+    "{",
+    "{}",
+    "deck",
+    "{\"error\":1}"
+  ],
+  "sheets": {
+    "sheets/whole.json": "{\"deck\":\"The well\",\"beats\":[{\"id\":\"1\",\"section\":\"s\",\"line\":\"He said \\\"come\\\"\",\"scene\":\"x\",\"note\":\"Slowly.\\r\\nThen\\rgo\",\"image\":\"one.png\",\"subject\":null},{\"line\":\"back\\\\slash\",\"image\":\"new\",\"subject\":\"us\"},{\"line\":\"\",\"image\":\"missing.png\",\"note\":\"\"},{\"line\":\"é 🙂 «theme»\",\"image\":\"../work/sheets/one.png\"},{\"line\":\"folder\",\"image\":\"pictures\"},{\"line\":\"whole\",\"image\":\"/nowhere/x.png\",\"note\":\"n\"},{\"line\":\"none\",\"image\":null},{\"line\":\"empty\",\"image\":\"\"},{\"line\":\"none at all\"}]}",
+    "sheets/clean.json": "﻿{\"beats\":[{\"line\":\"a\",\"note\":\"b\",\"image\":\"./one.png\"}]}",
+    "sheets/one.png": "png",
+    "sheets/pictures/two.png": "png",
+    "sheets/wrong-0.json": "",
+    "sheets/wrong-1.json": "[]",
+    "sheets/wrong-2.json": "{}",
+    "sheets/wrong-3.json": "{\"beats\":null}",
+    "sheets/wrong-4.json": "{\"beats\":[]}",
+    "sheets/wrong-5.json": "{\"beats\":[1]}",
+    "sheets/wrong-6.json": "{\"beats\":[{}]}",
+    "sheets/wrong-7.json": "{\"deck\":1,\"beats\":[]}",
+    "sheets/wrong-8.json": "{\"beats\":[{\"line\":\"a\",\"image\":3}]}",
+    "sheets/wrong-9.json": "{\"beats\":[{\"line\":\"a\",\"subject\":[]}]}",
+    "sheets/wrong-10.json": "{\"beats\":[{\"line\":\"a\"},{\"line\":\"a\",\"id\":null}]}",
+    "sheets/wrong-11.json": "{\"beats\":[{\"line\":\"a\",\"note\":1,\"image\":1}]}",
+    "sheets/wrong-12.json": "{\"beats\":[{\"section\":1}]}",
+    "sheets/wrong-13.json": "{\"beats\":[{\"line\":\"a\",\"scene\":{},\"note\":1}]}",
+    "sheets/wrong-14.json": "{\"beats\":[{\"line\":\"a\",\"image\":\"one.png/under\"}]}"
+  },
+  "verses": {
+    "verses/some.json": "[{\"after\":\"Grace \\\"x\\\"\",\"ref\":\"Römer 3:16 straße ﬁ ŉ\",\"text\":\"For God\\nso loved\"},{\"ref\":\"\",\"text\":\"\",\"after\":\"\",\"more\":1}]",
+    "verses/wrong-0.json": "",
+    "verses/wrong-1.json": "{}",
+    "verses/wrong-2.json": "[]",
+    "verses/wrong-3.json": "null",
+    "verses/wrong-4.json": "[1]",
+    "verses/wrong-5.json": "[{}]",
+    "verses/wrong-6.json": "[{\"after\":\"a\",\"ref\":1,\"text\":\"t\"}]",
+    "verses/wrong-7.json": "[{\"after\":\"a\",\"ref\":\"r\"}]"
+  }
+}

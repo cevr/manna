@@ -1,0 +1,4 @@
+test ACapitalMayBeMoreLetters {
+	assert Upper("Straße 3:16") == "STRASSE 3:16"
+	assert Upper("ﬁn ŉ é") == "FIN ʼN É"
+}

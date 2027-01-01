@@ -18,7 +18,7 @@ const SEEDS = [42, 7];
 const MORE = new Map([
   ['egw-vectors', ['egw-vectors-stop.ts']],
   ['init', ['init-packaged.ts']],
-  ['lines', ['wizard.ts']],
+  ['lines', ['wizard.ts', 'sync-built.ts']],
 ]);
 
 class LawFailed extends Schema.TaggedError<LawFailed>()('LawFailed', {

@@ -19,9 +19,10 @@ func within(least Option[int], most Option[int], text string) Option[string] {
 	}
 }
 
-// folder is the path that an argument's text is, a Folder's where place finds it.
+// folder is the path that an argument's text is, a Folder's or a Found's where
+// place finds it.
 func folder[R](a Argument, text string, place func(kind Kind, path string) Place needs R) string fails Unfit needs R {
-	if a.Kind != Folder { return text }
+	if a.Kind != Folder && a.Kind != Found { return text }
 	match place(a.Kind, text) {
 	case At as found:
 		found.Path

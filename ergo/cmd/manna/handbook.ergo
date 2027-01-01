@@ -7,6 +7,7 @@ import manna/command
 import manna/handbook
 import manna/javascript
 import manna/notes
+import manna/schema
 import os
 import time
 
@@ -56,7 +57,7 @@ func saveHandbook(values arguments.Values) fails os.Exit needs os.Ambient | go.F
 	let path = given(values, "manifest").GetOr(folder + "/handbook.json")
 	if !disk.There(path) { return refuseHandbook("No manifest found at " + path + ".\nPass --manifest <path>, or drop a handbook.json in the sections dir. Shape:\n  { \"title\", \"thesis\", \"method\", \"outPath\", \"sections\": [ { \"file\", \"part\" } ] }") }
 	let manifest = handbook.ReadManifest(try handbookText(disk, path)) catch {
-	case handbook.Unfit as e:
+	case schema.Unfit as e:
 		return refuseHandbook("Could not parse handbook manifest: SchemaError(" + e.Reason + ")")
 	}
 	if len(manifest.Sections) == 0 { return refuseHandbook("Manifest has no sections[].") }

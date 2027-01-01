@@ -1,11 +1,26 @@
 import filepath
 import fs
 import manna/arguments
+import manna/artifact
 import manna/typescript
 import os
 
 // placed is where a path is, by the kind of what it should name.
-func placed(kind arguments.Kind, path string) arguments.Place needs os.Ambient { if kind == arguments.Folder { handbookFolder(path) } else { placedFile(path) } }
+func placed(kind arguments.Kind, path string) arguments.Place needs os.Ambient {
+	match kind {
+	case arguments.Folder:
+		handbookFolder(path)
+	case arguments.Found:
+		match placedFile(path) {
+		case arguments.At as file:
+			if artifact.Present(file.Path) { file } else { arguments.NoFile{Reason: "Path does not exist: " + file.Path} }
+		case arguments.NoFile as none:
+			none
+		}
+	case _:
+		placedFile(path)
+	}
+}
 
 // placedFile is where a path that a flag names is, from the working directory.
 // What is there and is no file is refused; a file may be missing.
