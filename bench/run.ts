@@ -134,6 +134,7 @@ const SCRATCH = { directory: '/private/tmp', prefix: 'manna-bench-' };
 const main = Effect.fn('main')(function* (flags: {
   readonly check: boolean;
   readonly set: Option.Option<number>;
+  readonly quiet: boolean;
   readonly original: Option.Option<string>;
   readonly only: Option.Option<string>;
   readonly place: Option.Option<string>;
@@ -185,9 +186,9 @@ const main = Effect.fn('main')(function* (flags: {
 
   if (Option.isSome(flags.set)) {
     const all = yield* Effect.forEach(Arr.range(1, flags.set.value), (turn) => {
-      const one = ours([]);
+      const one = ours(only);
       const said = Console.log(`bench: series ${turn}`);
-      if (turn % 2 === 0)
+      if (turn % 2 === 0 && !flags.quiet)
         return said.pipe(Effect.andThen(busy), Effect.andThen(one), Effect.scoped);
       return Effect.andThen(said, one);
     });
@@ -199,7 +200,11 @@ const main = Effect.fn('main')(function* (flags: {
       all.map((seen) => ({ ...bytes, ...seen })),
       before,
     );
-    const text = yield* Schema.encodeEffect(Budgets)({ ergo: head, machine, rows });
+    const text = yield* Schema.encodeEffect(Budgets)({
+      ergo: head,
+      machine,
+      rows: { ...before, ...rows },
+    });
     return yield* fs.writeFileString(budgetsFile, `${text}\n`);
   }
 
@@ -259,6 +264,10 @@ Command.make(
         'Measure so many series, each second one on a busy machine, and tighten budgets.json; it raises no limit',
       ),
       Flag.optional,
+    ),
+    quiet: Flag.Boolean('quiet').pipe(
+      Flag.withDescription('With --set: keep no core busy beside any series'),
+      Flag.withDefault(false),
     ),
     original: Flag.String('original').pipe(
       Flag.withDescription('A compiled TypeScript manna to measure beside this one'),

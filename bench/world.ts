@@ -1,7 +1,8 @@
 import { Array as Arr, Effect, FileSystem, Option, Path, Record, Schema } from 'effect';
 
+import { onnxNativeDir } from '../packages/cli/scripts/compile.ts';
 import { builder, COUNTS } from './build.ts';
-import { type Command, commands } from './commands.ts';
+import { type Command, commands, type Corpus } from './commands.ts';
 import { run } from './shell.ts';
 import { makeStores } from './stores.ts';
 
@@ -20,6 +21,7 @@ interface Lane {
   readonly line: readonly [string, ...ReadonlyArray<string>];
   readonly exit: number;
   readonly counts: boolean;
+  readonly corpus: Corpus;
 }
 
 /** The programs the bench measures: their folders, all in its scratch folder. */
@@ -82,6 +84,15 @@ export const buildPrograms = Effect.fn('buildPrograms')(function* (options: {
   yield* floor.ship('floor', path.join(ship, 'empty'));
   yield* floor.twin('floor', path.join(twins, 'empty'));
 
+  /** The library the model runs in, where each program looks: the port's above its folder. */
+  const library = onnxNativeDir(path.join(root, 'packages/cli'));
+  yield* Effect.forEach([at('data'), path.join(original, 'data')], (data) =>
+    Effect.andThen(
+      fs.makeDirectory(data, { recursive: true }),
+      run(['cp', '-cR', library, path.join(data, 'onnxruntime')], { cwd: root }),
+    ),
+  );
+
   const meter = path.join(import.meta.dir, 'meter.c');
   yield* run(['cc', '-O2', '-Wall', '-o', at('meter'), meter], { cwd: scratch });
 
@@ -100,7 +111,7 @@ export const buildPrograms = Effect.fn('buildPrograms')(function* (options: {
 export const sizesOf = Effect.fn('sizesOf')(function* (folder: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const names = yield* fs.readDirectory(folder);
+  const names = (yield* fs.readDirectory(folder)).filter((name) => name !== 'data');
   const sizes = yield* Effect.forEach(names.toSorted(), (name) =>
     Effect.map(fs.stat(path.join(folder, name)), ({ size }) => [name, Number(size)] as const),
   );
@@ -137,7 +148,22 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
     BIBLE_SEARCH_DAEMON: 'off',
     [COUNTS]: at('counts'),
   };
-  const place = { cwd: at('work'), env, alone: true };
+  /** What a command's process is given. One that has a corpus finds it in a
+   *  folder of its own, and an unbuilt one is put back first. */
+  const placeOf = Effect.fn('placeOf')(function* (corpus: Corpus) {
+    const place = { cwd: at('work'), env, alone: true };
+    if (corpus === 'none') return place;
+    let folder = at(corpus);
+    if (corpus === 'unbuilt') {
+      folder = at('fresh');
+      yield* fs.remove(folder, { recursive: true, force: true });
+      yield* run(['cp', '-cR', at(corpus), folder], { cwd: dir });
+    }
+    return {
+      ...place,
+      env: { ...env, BIBLE_DATA_DIR: folder, BIBLE_MODEL_CACHE: at('models') },
+    };
+  });
 
   const lineOf = (folder: string, { program, args }: Command, more: ReadonlyArray<string>) => {
     const file = path.join(folder, program);
@@ -150,14 +176,19 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
     const lanes: Readonly<Record<Which, () => ReadonlyArray<Lane>>> = {
       ergo: () =>
         wanted.flatMap((command) => {
-          const row = { program: 'ergo', command: command.name, exit: 0 };
+          const row = {
+            program: 'ergo',
+            command: command.name,
+            exit: 0,
+            corpus: command.corpus ?? 'none',
+          };
           return [
             { ...row, line: lineOf(programs.ship, command, ['1']), counts: false },
             { ...row, line: lineOf(programs.twins, command, ['1']), counts: true },
           ];
         }),
       empty: () => {
-        const row = { program: 'empty', command: 'empty', exit: 0 };
+        const row = { program: 'empty', command: 'empty', exit: 0, corpus: 'none' } as const;
         return [
           { ...row, line: [path.join(programs.ship, 'empty')], counts: false },
           { ...row, line: [path.join(programs.twins, 'empty')], counts: true },
@@ -171,13 +202,15 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
             line: lineOf(folder, command, ['plain']),
             exit: 0,
             counts: false,
+            corpus: command.corpus ?? 'none',
           })),
         ),
     };
     return which.flatMap((each) => lanes[each]());
   };
 
-  const once = Effect.fn('once')(function* ({ line, exit, counts }: Lane) {
+  const once = Effect.fn('once')(function* ({ line, exit, counts, corpus }: Lane) {
+    const place = yield* placeOf(corpus);
     const seen = yield* Schema.decodeEffect(Metered)(
       yield* run([path.join(scratch, 'meter'), at('question'), ...line], place),
     );
@@ -194,14 +227,17 @@ export const makeWorld = Effect.fn('makeWorld')(function* (options: {
   });
 
   /** Fails unless every shipped program gives its command's answer, and the
-   *  TypeScript one the same bytes when `beside`. */
+   *  TypeScript one the same bytes when `beside`. The first answer over a `built`
+   *  corpus is the build of its index, which the rows are measured without. */
   const answers = Effect.fn('answers')(function* (beside: boolean) {
     yield* Effect.forEach(commands, (command) =>
       Effect.gen(function* () {
-        const answer = (folder: string, more: string) => {
+        const answer = Effect.fnUntraced(function* (folder: string, more: string) {
           const line = lineOf(folder, command, [more]);
-          return run(['/bin/sh', '-c', SHOWN, at('question'), ...line], place);
-        };
+          const place = yield* placeOf(command.corpus ?? 'none');
+          return yield* run(['/bin/sh', '-c', SHOWN, at('question'), ...line], place);
+        });
+        if (command.corpus === 'built') yield* answer(programs.ship, '1');
         const said = yield* answer(programs.ship, '1');
         if (!said.includes(command.says)) {
           return yield* WrongAnswer.make({ line: command.name, why: `no ${command.says}` });

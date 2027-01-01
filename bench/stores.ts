@@ -3,6 +3,8 @@
 import { Database, type Statement } from 'bun:sqlite';
 import { Effect, FileSystem, Path } from 'effect';
 
+import { makeCorpus, makeModel } from '../parity/egw-vectors-world.ts';
+
 /** Every store here is made from a seed, in the shape of an installed one: the
  *  owner's stores change from day to day, and a clone has none. */
 const SEEDS = { bible: 42, writings: 7, vectors: 1888, question: 300 };
@@ -256,8 +258,12 @@ const question = () => {
   return `scan\t{"query":[${query.join(',')}],"topK":10,"books":null}\n`;
 };
 
+/** The corpora `egw vectors` runs over, by the name of their folder: 60 books, two
+ *  of each kind a build places apart, of so many paragraphs each. */
+const CORPORA = { unbuilt: 50, built: 1000 };
+
 /** Makes a HOME with an installed Bible and writings, and in `folder` the vector
- *  artifact and its question. */
+ *  artifact and its question, the corpora, and a small model made from a seed. */
 export const makeStores = Effect.fn('makeStores')(function* (folder: string, root: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -268,4 +274,9 @@ export const makeStores = Effect.fn('makeStores')(function* (folder: string, roo
   yield* writings(path.join(installed, 'egw-paragraphs.db'));
   yield* fs.writeFile(path.join(folder, 'vectors.bvi'), vectors());
   yield* fs.writeFileString(path.join(folder, 'question'), question());
+  const world = { dir: folder, env: {} };
+  yield* makeModel(world, 'models');
+  yield* Effect.forEach(Object.entries(CORPORA), ([name, paragraphs]) =>
+    makeCorpus(world, `${name}/egw-paragraphs.db`, { seed: 42, books: 60, paragraphs }),
+  );
 });
