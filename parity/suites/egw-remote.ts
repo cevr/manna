@@ -7,6 +7,7 @@ import {
   GRANTED,
   pageOf,
   sent,
+  FOLDERS,
   SHELVES,
   SIGNED_IN,
   TOKEN,
@@ -243,12 +244,20 @@ const generated = (seed: number): Library => {
   );
 };
 
+/** The folders with a null wherever a field may be left out. */
+const NULLED = [
+  ...FOLDERS.map((each) => ({ ...each, sort_order: null, parent_id: null })),
+  { folder_id: 12, name: 'Empty', add_class: '', nbooks: 0, naudiobooks: 0, children: null },
+];
+
 const libraryOf = (session: string): Library => {
   const shelves = { ...GRANTED, ...SHELVES };
   if (session.startsWith('generated'))
     return { ...shelves, ...generated(Number(session.slice(10))) };
   if (session === 'refused') return { [TOKEN]: { status: 401, json: { error: 'no' } } };
   if (session === 'refused, and cut') return { [TOKEN]: { cut: true, json: 'x'.repeat(4000) } };
+  if (session === 'study, folders of nulls')
+    return { ...shelves, ...PLAGUES, [get('/content/languages/en/folders')]: { json: NULLED } };
   if (session.startsWith('some books fail')) return { ...shelves, ...FAILING };
   if (session === 'killed') return { ...shelves, ...KILLED, [SECOND]: { held: true } };
   if (session === 'killed, then again')
@@ -334,6 +343,7 @@ export const suite: Suite = {
       study(...PLAGUE, '--export', 'corpus.md', '--full', '--results', '4'),
     ]),
     on('study, a store that is not there', [study(...PLAGUE, '--limit=2')], 'home/new/made.db'),
+    on('study, folders of nulls', [study(...PLAGUE, '--limit=2')]),
     on('study, listed', [
       study(...PLAGUE, '--dry-run'),
       study(...PLAGUE, '--dry-run', '--min-hits', '1', '--limit', '3'),

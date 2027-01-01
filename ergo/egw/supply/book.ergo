@@ -139,14 +139,15 @@ func folderOf(v shape.Value) folder fails shape.Wrong {
 	for name in []string{"sort_order", "parent_id"} {
 		match try v.Given(name, shape.Optional) {
 		case Some as n:
-			let _ = try n.Value.Number(shape.Optional)
+			// The original reads null as a field that is left out.
+			if n.Value.Raw() != json.Null { let _ = try n.Value.Number(shape.Optional) }
 		case None:
 		}
 	}
 	let mut children = []folder{}
 	match try v.Given("children", shape.Optional) {
 	case Some as all:
-		children = try foldersOf(all.Value, shape.Optional)
+		if all.Value.Raw() != json.Null { children = try foldersOf(all.Value, shape.Optional) }
 	case None:
 	}
 	folder{ID: try (try v.Must("folder_id")).Number(shape.Needed), Name: try (try v.Must("name")).Text(shape.Needed), Children: children}
