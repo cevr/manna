@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A clear stream and a muddy stream run together into one</title>
+<rect x="0.0" y="0.0" width="640.0" height="340.0" fill="#f7f2e7"/>
+<rect x="0.0" y="0.0" width="640.0" height="340.0" fill="#dfe6cf"/>
+<path d="M486.4 72.6 C486.4 132.6 320 140.4 320 200.4" fill="none" stroke="#8a6a42" stroke-width="46"/>
+<path d="M153.6 72.6 C153.6 132.6 320 140.4 320 200.4" fill="none" stroke="#6fa3bd" stroke-width="46"/>
+<path d="M320 184.4 V282.8" fill="none" stroke="#7c7452" stroke-width="62.1"/>
+<path d="M320 196.4 V260.8 m-11 -11 l11 11 l11 -11" fill="none" stroke="#f7f2e7" stroke-width="4"/>
+<text x="153.6" y="33.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">The church</text>
+<text x="153.6" y="60.5" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">of Jesus</text>
+<text x="486.4" y="33.0" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">The ways</text>
+<text x="486.4" y="60.5" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">of the pagans</text>
+<rect x="190.0" y="285.0" width="260.0" height="41.8" fill="#8a4322"/>
+<text x="320.0" y="313.6" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >The man of sin</text>
+</svg>
