@@ -13,6 +13,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { BunCrypto, BunServices } from '@effect/platform-bun';
 import {
   Array as Arr,
+  Clock,
   Deferred,
   Duration,
   Effect,
@@ -44,6 +45,10 @@ const BASE = 'heartseed/natural/base';
 const CHOICE = 'heartseed/voice/choice';
 
 const CRASHED = 'The natural voice stopped unexpectedly, so the system voice reads for now.';
+/** The samples in a second of the natural voice's sound. */
+const RATE = 24_000;
+/** A pause longer than the verse, so a clock that ran through it has nothing left to play. */
+const PAUSED = Duration.seconds(25);
 const LOGGED = 'eventMessage CONTAINS "[natural]"';
 /** What UIKit does when iOS says memory is short, called in the app by the debugger: simctl sends no memory warning. */
 const WARN =
@@ -275,13 +280,30 @@ const developed = (phone: Simulator) =>
     yield* Deferred.await(opened);
   });
 
-/** What the module logged on the simulator since `phone` booted. */
+/** The app's process on the simulator. */
+const running = (phone: Simulator) =>
+  Effect.gen(function* () {
+    const jobs = yield* simctl('spawn', phone.device, ['launchctl', 'list'], Duration.minutes(1));
+    const [pid = ''] = jobs
+      .split('\n')
+      .filter((job) => job.includes(BESIDE.bundleId))
+      .flatMap((job) => job.split('\t'));
+    yield* must(/^\d+$/.test(pid), 'the app is not running');
+    return pid;
+  });
+
+/** What the module logged in the app's own process: the simulator's log keeps the lines of earlier runs. */
 const logged = (phone: Simulator) =>
-  simctl(
-    'spawn',
-    phone.device,
-    ['log', 'show', '--last', 'boot', '--style', 'compact', '--predicate', LOGGED],
-    Duration.minutes(2),
+  Effect.flatMap(running(phone), (pid) =>
+    simctl(
+      'spawn',
+      phone.device,
+      [
+        ...['log', 'show', '--last', '15m', '--style', 'compact'],
+        ...['--predicate', `processID == ${pid} AND ${LOGGED}`],
+      ],
+      Duration.minutes(2),
+    ),
   );
 
 /** The app's first screen over an empty store; a link given before it is drawn is lost. */
@@ -321,26 +343,47 @@ const whole = (phone: Simulator) =>
     yield* until(phone, 'peak', /^[1-9]\d*$/);
   });
 
+/** The seconds of sound a reading's log has scheduled, from its first chunk's start to its last one's end. */
+const soundOf = (said: string) => {
+  const chunks = [...said.matchAll(/\[natural\] play .* from=(\d+) to=(\d+) .* at=(\d+)/g)].map(
+    ([, from, to, at]) => ({ at: Number(at), end: Number(at) + Number(to) - Number(from) }),
+  );
+  return (
+    (Math.max(...chunks.map(({ end }) => end)) - Math.min(...chunks.map(({ at }) => at))) / RATE
+  );
+};
+
 /** K1, K6, K7, K10, K12, K13: a reading in Her, paused once and gone on with, made on the CPU and played nowhere. */
 const readByHer = (phone: Simulator) =>
   Effect.gen(function* () {
     yield* readied(phone);
     yield* press(phone, 'Load');
     yield* until(phone, 'load', /^\d+$/);
+    const asked = yield* Clock.currentTimeMillis;
     yield* press(phone, 'Read');
     yield* until(phone, 'lit', /^[1-9]\d*\//);
     yield* press(phone, 'Pause');
     yield* Effect.sleep('1 second');
+    const stopped = yield* Clock.currentTimeMillis;
     const paused = yield* until(phone, 'lit', /^\d+\/37$/);
     yield* must(paused !== '37/37', 'the reading ended before it could be paused');
-    yield* Effect.sleep('4 seconds');
+    yield* Effect.sleep(PAUSED);
     yield* reads(phone, 'lit', paused);
+    const resumed = yield* Clock.currentTimeMillis;
     yield* press(phone, 'Resume');
+    yield* until(phone, 'read', /^finished$/);
+    const ended = yield* Clock.currentTimeMillis;
     yield* whole(phone);
     const said = yield* logged(phone);
     yield* must(said.includes('units=cpuOnly'), 'the model was not loaded for the CPU alone');
     yield* must(said.includes('skipped=simulator'), 'no chunk’s sound was skipped');
     yield* must(!/\[natural\] play (?!.*skipped=simulator)/.test(said), 'a chunk was played aloud');
+    const left = soundOf(said) - (stopped - asked) / 1000;
+    const went = (ended - resumed) / 1000;
+    yield* must(
+      went >= left,
+      `${went} s after the pause the verse was over, with ${left} s of it unread`,
+    );
   });
 
 /** K1: Him reads the same words, in his own voice. */
@@ -356,13 +399,7 @@ const readByHim = (phone: Simulator) =>
 /** Gives the running app a memory warning. */
 const warn = (phone: Simulator) =>
   Effect.gen(function* () {
-    const jobs = yield* simctl('spawn', phone.device, ['launchctl', 'list'], Duration.minutes(1));
-    const pid =
-      jobs
-        .split('\n')
-        .find((job) => job.includes(BESIDE.bundleId))
-        ?.split('\t')[0] ?? '';
-    yield* must(/^\d+$/.test(pid), 'the app is not running');
+    const pid = yield* running(phone);
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     const said = yield* spawner.string(
       ChildProcess.make('xcrun', ['lldb', '--batch', '-p', pid, '-o', WARN, '-o', 'detach'], {
