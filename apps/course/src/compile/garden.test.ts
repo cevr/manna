@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, test } from 'bun:test';
-import { Option } from 'effect';
+import { Option, Schema } from 'effect';
 
 import type { Block, Target, Tie } from '../content/schema.ts';
 import { sizeIn } from '../content/screen.ts';
@@ -522,4 +522,45 @@ describe('a lesson', () => {
     expect(steps[32]).toEqual([32, 34]);
     expect(steps[190]).toEqual([190, 0]);
   });
+});
+
+/** The Father or the Son, named. */
+const GOD = /\b(?:God|Father|Ancient of days|Jesus|Christ|Son of (?:man|God)|fourth man)\b/i;
+/** What only a figure has or does. */
+const FIGURE =
+  /\b(?:faces?|beard(?:ed)?|hair(?:ed)?|robed?|robes|his hands?|feet|kneels|sits|seated|stands bound|in shining white)\b/i;
+
+/**
+ * No picture shows the Father or the Son as a figure, only as a form of light or far off. The test
+ * reads what the lesson says its pictures show: a sentence that names Him, with no quoted words.
+ */
+const figuresIn = (said: string) =>
+  said
+    .replace(/“[^”]*”|"[^"]*"/g, '')
+    .split(/(?<=[.!?;])\s/)
+    .filter((sentence) => GOD.test(sentence) && FIGURE.test(sentence));
+
+const recordOf = Schema.decodeUnknownSync(
+  Schema.fromJsonString(
+    Schema.Struct({ picture: Schema.Struct({ alt: Schema.String, caption: Schema.String }) }),
+  ),
+);
+
+describe('no picture shows the Father or the Son as a figure', () => {
+  test.each(WRITTEN.map(({ n }) => String(n).padStart(3, '0')))(
+    'by the words of lesson %s',
+    (n) => {
+      const { picture } = recordOf(textOf(`garden/lessons/${n}.json`));
+      const forms = ['chapter', 'guide', 'key', 'outline-study', 'deck'].map((form) =>
+        textOf(`lessons/${n}/${form}.md`),
+      );
+      const shown = forms.flatMap((text) =>
+        [...text.matchAll(/^- \*\*Picture:\*\* (.+)$|!\[([^\]]*)\]/gm)].map(
+          ([, painted, drawn]) => painted ?? drawn ?? '',
+        ),
+      );
+      expect(shown.length).toBeGreaterThan(0);
+      expect([picture.alt, picture.caption, ...shown].flatMap(figuresIn)).toEqual([]);
+    },
+  );
 });

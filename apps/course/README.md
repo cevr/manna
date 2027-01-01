@@ -114,6 +114,12 @@ written chapter, and `test/rendered.slow.test.ts` the share of its page that is 
   writer, his book and its page in the sentence; the marks `[SOP ...]` stand in `sources.md` alone.
 - About half of the page is drawings and paintings, on a phone as on a laptop: at least 45% of its
   height from the lesson's top to "Say it back", each with its caption, at 390 and at 1280 px.
+- No picture shows God the Father or the Son as a figure, in a painting, a slide or a drawing: no
+  face, hair, beard, robe, hands or body. Show each as a form: a shape of light on the throne or in
+  the clouds, or in a scene on the earth a dark shape far off with no features, or the place without
+  Him. Angels, prophets and other people may be figures, and an angel has wings and no beard, so that
+  no one takes him for Jesus. Look at every new picture for this. `garden.test.ts` reads only the
+  words: a caption, an alt text or a deck's `Picture` line that gives Him a face or a robe is refused.
 - A drawing over 480 units wide has a tall form beside it, named for it: `image-road-narrow.svg` for
   `image-road.svg`. The chapter names the wide one alone; the site gives a screen of 30rem or less the
   tall one, in the workshop too (`src/content/screen.ts`). No words in a drawing are smaller, where it is shown, than a caption (15 px), so a wide
