@@ -80,7 +80,7 @@ const TITLES = [
 const jsonOf = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 
 /** A store's rows for a seed, and its paragraphs' names by file of vectors. */
-const corpusOf = (seed: number) => {
+export const corpusOf = (seed: number) => {
   const { next, pick } = generator(seed);
   /** The first words are the commonest, and none is in half of the paragraphs:
    *  such words weigh the same, and a tie falls by the last bit of a score

@@ -1,0 +1,20 @@
+import manna/writings
+
+// Worded is text as SQLite's text index reads a query for all of its words, or
+// None for one without a word.
+func Worded(text string) Option[string] {
+	let terms = Terms(Hybrid{Words: text, Wordy: false})
+	if terms == noTerms { None } else { Some[string]{Value: terms} }
+}
+
+// WordedText is what `manna egw <words>` prints of the paragraphs that hold
+// them.
+func WordedText(text string, found []writings.Passage) string {
+	if len(found) == 0 { return "No local results found for \"\(text)\".\nTry `manna egw search <query> --remote` to query the EGW API.\n" }
+	let mut out = "Local search results for \"\(text)\" (\(len(found))):\n\n"
+	for i, each in found {
+		let book = each.Publication
+		out = out + "  \(i + 1). \(each.Paragraph.Refcode.GetOr("[" + book.Code + "]"))" + (if book.Title == book.Code { "" } else { " (" + book.Title + ")" }) + "\n     " + snippet(writings.TextOf(each.Paragraph), false) + "\n"
+	}
+	out
+}

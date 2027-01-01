@@ -160,6 +160,20 @@ func On(l Library, book int, chapter int, verse int) []writings.Passage fails wr
 	))
 }
 
+// Holding is the best paragraphs of those that match terms, as SQLite's text
+// index reads them, the best first. One without an id of its own refuses them
+// all: it has no address.
+func Holding(l Library, terms string, limit int) []writings.Passage fails writings.Unavailable {
+	let rows = try l.query(
+		"SELECT "+paragraphColumns+", "+publicationColumns+" FROM paragraphs AS p JOIN paragraphs_fts AS fts ON p.rowid = fts.rowid JOIN books AS b ON p.book_id = b.book_id WHERE paragraphs_fts MATCH ? AND (b.book_subtype IS NULL OR b.book_subtype <> 'ModernEnglish') ORDER BY bm25(paragraphs_fts) LIMIT ?",
+		[]sql.Value{sql.Text{S: terms}, sql.Int{N: int64(limit)}},
+	)
+	for row in rows {
+		if store.Optional(row, 0) == None { return writings.Unavailable{Reason: "paragraph \(store.Integer(row, 1)) has no stable paragraph identifier"} }
+	}
+	passages(rows)
+}
+
 func paragraphs(rows []sql.Row) []writings.Paragraph fails writings.Unavailable {
 	let mut out = []writings.Paragraph{}
 	for row in rows { out = out.Append(try paragraph(row)) }

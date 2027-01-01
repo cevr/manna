@@ -65,6 +65,9 @@ func digits(text string, most int) bool {
 	text != "" && len(text) <= most
 }
 
+// noTerms is the empty phrase, which nothing matches.
+let noTerms = "\"\""
+
 // Terms is a route as SQLite's text index reads a query: the whole phrase or
 // code, or every word. A query without a letter or a digit is the empty phrase,
 // which nothing matches.
@@ -80,7 +83,7 @@ func Terms(route Route) string {
 			let term = bare(word)
 			if term != "" { terms = terms.Append("\"" + term + "\"") }
 		}
-		if len(terms) == 0 { "\"\"" } else { strings.Join(terms, " ") }
+		if len(terms) == 0 { noTerms } else { strings.Join(terms, " ") }
 	}
 }
 
