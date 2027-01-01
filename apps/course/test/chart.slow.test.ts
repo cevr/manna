@@ -60,7 +60,8 @@ type Box = readonly [left: number, top: number, width: number, height: number];
 /**
  * Where boxes of the chart and of the head stood before the two were one site, at a window `HEIGHT`
  * tall. The chart's are measured from its own top, its stage as tall as the window with no head over it. The head's own
- * were measured with no entry for the tour or the chart.
+ * were measured with no entry for the tour or the chart. The site's boxes have the room above them for
+ * their top (`roomOf`).
  */
 const BEFORE = [
   {
@@ -72,6 +73,10 @@ const BEFORE = [
       '.top nav a:nth-of-type(2)': [102.3, 60.4, 40.2, 43.2],
       '.top nav a:nth-of-type(3)': [166.5, 60.4, 37.9, 43.2],
       '.top select': [242, 12.4, 128, 44],
+    },
+    site: {
+      front: { '.stage': [20, 98.4, 350, 241.8], '.index': [20, 108, 350, 937] },
+      lesson: { '.verse': [20, 18.4, 350, 310.6] },
     },
     chart: {
       '.stage': [0, 48, 390, HEIGHT - 48],
@@ -89,6 +94,10 @@ const BEFORE = [
       '.top nav a:nth-of-type(3)': [711, 25, 37.9, 43.2],
       '.top select': [990, 24.4, 128, 44],
     },
+    site: {
+      front: { '.stage': [162, 98.4, 956, 189], '.index': [162, 108, 956, 456.5] },
+      lesson: { '.verse': [162, 18.4, 624, 206.3] },
+    },
     chart: {
       '.stage': [0, 52, 1280, HEIGHT - 52],
       '.reader h2': [891, 99.3, 314, 79.2],
@@ -98,6 +107,7 @@ const BEFORE = [
 ] satisfies ReadonlyArray<{
   readonly width: number;
   readonly head: Record<string, Box>;
+  readonly site: Record<keyof typeof SAME_NAMES, Record<string, Box>>;
   readonly chart: Record<string, Box>;
 }>;
 
@@ -138,6 +148,37 @@ const visit = async <A>(width: number, path: string, read: (page: Page) => Promi
 /** The boxes of the site whose names, `stage`, `index` and `verse`, the chart's sheet has too. */
 const SAME_NAMES = { front: ['.stage', '.index'], lesson: ['.verse'] } as const;
 
+/**
+ * The first box of each selector with, for its top, the room kept above it: the gaps before it and
+ * before each part it lies in. A longer text higher on the page moves none of it.
+ */
+const roomOf = async (page: Page, names: ReadonlyArray<string>) =>
+  Object.fromEntries(
+    await Promise.all(
+      Object.entries(await boxesOf(page, names)).map(async ([name, [left, , width, height]]) => {
+        const above = await page
+          .locator(name)
+          .first()
+          .evaluate((box) => {
+            const gapOf = (el: Element, parent: Element) => {
+              const { top } = el.getBoundingClientRect();
+              const before = [...parent.children]
+                .slice(0, [...parent.children].indexOf(el))
+                .map((each) => each.getBoundingClientRect())
+                .filter((each) => each.height > 0 && each.bottom <= top + 1)
+                .map((each) => each.bottom);
+              return top - Math.max(parent.getBoundingClientRect().top, ...before);
+            };
+            let room = 0;
+            for (let el = box; el.parentElement instanceof HTMLElement; el = el.parentElement)
+              room += gapOf(el, el.parentElement);
+            return room;
+          });
+        return [name, [left, above, width, height] satisfies Box] as const;
+      }),
+    ),
+  );
+
 /** Where the first box of each selector stands on the page, once its letters are here. */
 const boxesOf = async (page: Page, names: ReadonlyArray<string>) => {
   await page.evaluate(() => document.fonts.ready);
@@ -157,18 +198,28 @@ const boxesOf = async (page: Page, names: ReadonlyArray<string>) => {
   );
 };
 
-/** Holds the first box of each selector to where it stood, to a pixel, its top counted from `from`. */
-const stands = async (page: Page, before: Readonly<Record<string, Box>>, from = 0) => {
-  const boxes = await boxesOf(page, Object.keys(before));
+/** Holds each box to where it stood, to a pixel, its top counted from `from`. */
+const holds = (
+  boxes: Readonly<Record<string, Box>>,
+  before: Readonly<Record<string, Box>>,
+  from = 0,
+) => {
   const moved = Object.entries(before).map(([name, [left, top, width, height]]) => ({
     name,
     was: [left, top + from, width, height],
     now: boxes[name] ?? [],
   }));
   expect(
-    moved.filter(({ was, now }) => now.some((n, at) => Math.abs(n - (was[at] ?? 0)) > 1)),
+    moved.filter(
+      ({ was, now }) =>
+        now.length !== was.length || now.some((n, at) => Math.abs(n - (was[at] ?? 0)) > 1),
+    ),
   ).toEqual([]);
 };
+
+/** Holds the first box of each selector of `before` on the page. */
+const stands = async (page: Page, before: Readonly<Record<string, Box>>, from = 0) =>
+  holds(await boxesOf(page, Object.keys(before)), before, from);
 
 const followed = (page: Page, name: string) =>
   page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name, exact: true }).click();
@@ -176,7 +227,7 @@ const followed = (page: Page, name: string) =>
 const headOf = (page: Page) =>
   page.locator('.top').evaluate((head) => head.getBoundingClientRect().bottom);
 
-describe.each(BEFORE)('at $width', ({ width, head, chart }) => {
+describe.each(BEFORE)('at $width', ({ width, head, site, chart }) => {
   test.each([`/chart?${RECORD}`, `/?${RECORD}`])('%s opens the record under the head', (path) =>
     visit(width, path, async (page) => {
       const panel = page.locator('.reader-panel');
@@ -312,6 +363,15 @@ describe.each(BEFORE)('at $width', ({ width, head, chart }) => {
       ).toBe(true);
     });
   });
+
+  test.each([
+    { name: 'front', path: '/' },
+    { name: 'lesson', path: LESSON },
+  ] as const)('the boxes of the $name stand where they stood', ({ name, path }) =>
+    visit(width, path, async (page) => {
+      holds(await roomOf(page, SAME_NAMES[name]), site[name]);
+    }),
+  );
 
   test('the site’s sheet moves no box of the chart’s', () =>
     visit(width, `/chart?${RECORD}&view=scroll&draw=2d`, async (page) => {
