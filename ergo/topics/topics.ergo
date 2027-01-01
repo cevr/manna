@@ -53,10 +53,10 @@ func Summed(t Topic) Summary { Summary{ID: t.ID, Name: t.Name, AlternativeNames:
 // 250 that start with letter. An empty text is none, and with neither the list
 // is of all topics.
 func List(query string, letter string) []Summary fails Unavailable needs Catalog {
-	let text = plain(query)
+	let text = Plain(query)
 	if text != "" { return try Catalog.Matching(text, 100) }
-	try Catalog.Starting(javascript.Cut(plain(letter), 1), 250)
+	try Catalog.Starting(javascript.Cut(Plain(letter), 1), 250)
 }
 
-// plain is text without the signs that stand for other letters in a search.
-func plain(text string) string { javascript.Trim(strings.ReplaceAll(strings.ReplaceAll(text, "%", ""), "_", "")) }
+// Plain is text without the signs that stand for other letters in a search.
+func Plain(text string) string { javascript.Trim(strings.ReplaceAll(strings.ReplaceAll(text, "%", ""), "_", "")) }

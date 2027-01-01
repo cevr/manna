@@ -1,0 +1,65 @@
+import json
+import manna/javascript
+import manna/search
+import net
+import strings
+import time
+import timeout
+
+// patience is how long a daemon may take to say who it is.
+let patience = 1500ms
+
+// Lost is a daemon that is not there, or that did not answer.
+type Lost {}
+
+// Running is the daemon at socket, if one answers.
+func Running(socket string) Option[Status] needs net.UnixNetwork | time.Scheduler {
+	let text = timeout.After(patience) { try exchanged(socket, request("daemon.status", "null")) } catch {
+	case Lost, timeout.Expired:
+		return None
+	}
+	Some[Status]{Value: (json.Decode(json.Codec[asked]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return None
+	}).Exit.Value}
+}
+
+// End asks the daemon at socket to exit.
+func End(socket string) needs net.UnixNetwork | time.Scheduler {
+	timeout.After(patience) { let _ = try exchanged(socket, request("daemon.shutdown", "null")) } catch {
+	case Lost, timeout.Expired:
+	}
+}
+
+// Ask is the answer of the daemon at socket.
+func Ask(socket string, ask search.Ask) search.Result fails Lost needs net.UnixNetwork {
+	let text = try exchanged(socket, request("search.query", javascript.Compact(search.QueryOf(ask))))
+	let answer = json.Decode(json.Codec[told]{MaxBytes: 0, MaxDepth: 0}, text) catch {
+	case _:
+		return Lost
+	}
+	search.Answered(ask, answer.Exit.Value)
+}
+
+// exchanged is the line that answers a line, on a connection of its own.
+func exchanged(socket string, sent string) string fails Lost needs net.UnixNetwork {
+	let peer = net.UnixNetwork.DialUnix(socket) catch {
+	case net.Denied, net.DialFailed, net.Unsupported:
+		return Lost
+	}
+	peer.Write(sent) catch {
+	case net.Failed, net.Unsupported:
+		return Lost
+	}
+	let mut read = strings.NewBuilder()
+	for {
+		let more = peer.Read() catch {
+		case net.Failed, net.Unsupported:
+			return Lost
+		}
+		read.WriteString(more)
+		if more == "" || strings.Contains(more, "\n") { break }
+	}
+	let (answer, _) = strings.CutOrAll(read.String(), "\n")
+	answer
+}

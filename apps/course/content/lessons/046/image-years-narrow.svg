@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 444" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A.D. 303 to 313 hunted under Diocletian, then flattered under Constantine: the Sunday law in 321, the new city in 330</title>
+<rect x="0.0" y="0.0" width="350.0" height="443.8" fill="#f7f2e7"/>
+<rect x="96.0" y="24.0" width="92.0" height="124.0" fill="#737a80" stroke="#2b2a26" stroke-width="2"/>
+<rect x="96.0" y="148.0" width="92.0" height="241.8" fill="#d9a93f" stroke="#2b2a26" stroke-width="2"/>
+<text x="142.0" y="92.0" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >Hunted</text>
+<text x="142.0" y="203.6" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="middle">Flattered</text>
+<path d="M86 24 H198" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="80.0" y="30.0" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="end">A.D. 303</text>
+<text x="204.0" y="30.0" font-size="17" fill="#2b2a26" style="fill:#8a4322" >Diocletian’s order</text>
+<path d="M86 148 H198" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="80.0" y="154.0" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="end">313</text>
+<text x="204.0" y="154.0" font-size="17" fill="#2b2a26" style="fill:#8a4322" >The hunt is over</text>
+<path d="M86 247.20000000000002 H198" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="80.0" y="253.2" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="end">321</text>
+<text x="204.0" y="253.2" font-size="17" fill="#2b2a26" style="fill:#8a4322" >The Sunday law</text>
+<path d="M86 358.8 H198" fill="none" stroke="#2b2a26" stroke-width="3"/>
+<text x="80.0" y="364.8" font-size="17" fill="#2b2a26" font-weight="700" text-anchor="end">330</text>
+<text x="204.0" y="364.8" font-size="17" fill="#2b2a26" style="fill:#8a4322" >The new city</text>
+<path d="M96 419.8 h124 m0 -6 v12 M96 413.8 v12" fill="none" stroke="#2b2a26" stroke-width="2"/>
+<text x="232.0" y="425.8" font-size="17" fill="#2b2a26" >10 years</text>
+</svg>

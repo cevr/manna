@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">A great fire, no food, sickness and earthquakes: the Christians were blamed for all of these</title>
+<rect x="0.0" y="0.0" width="640.0" height="460.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="303.0" height="186.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(163.5 90.0) scale(1.3)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-52 42 V8 H-18 V42 Z" fill="#e6d3ad" /><path d="M-58 10 L-35 -8 L-12 10 Z" fill="#8a4322" /><path d="M6 42 V14 H46 V42 Z" fill="#e6d3ad" /><path d="M0 16 L26 -4 L52 16 Z" fill="#8a4322" /><path d="M-38 -4 Q-52 -24 -34 -44 Q-32 -30 -24 -26 Q-22 -40 -10 -50 Q-10 -32 2 -24 Q8 -36 20 -46 Q20 -28 32 -20 Q42 -8 30 2 L26 -4 L8 8 L-12 8 L-35 -8 Z" fill="#e58a2e" /><path d="M-22 -6 Q-28 -18 -16 -28 Q-10 -16 -4 -10 Q-2 0 -10 4 Z" fill="#f5cf6a" /></g>
+<text x="163.5" y="181.5" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">A great fire</text>
+<rect x="325.0" y="12.0" width="303.0" height="186.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(476.5 90.0) scale(1.3)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-46 2 H46 Q42 36 16 38 H-16 Q-42 36 -46 2 Z" fill="#b98147" /><ellipse cx="0" cy="2" rx="46" ry="10" fill="#8a5f35"/><path d="M-8 -14 Q-14 -28 -4 -42 M10 -12 Q6 -26 14 -36" fill="none" stroke-dasharray="3 7"/></g>
+<text x="476.5" y="181.5" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">No food</text>
+<rect x="12.0" y="208.0" width="303.0" height="186.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(163.5 286.0) scale(1.3)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-56 38 V-10 M-56 20 H56 M56 38 V6" fill="none" /><path d="M-54 20 V6 H54 V20 Z" fill="#8c5a3a" /><path d="M-22 6 Q-16 -14 20 -12 Q48 -10 52 6 Z" fill="#54708a" /><path d="M-52 6 Q-52 -6 -24 -4 L-24 6 Z" fill="#efe7d5" /><circle cx="-34" cy="-8" r="11" fill="#d9ab84"/></g>
+<text x="163.5" y="377.5" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Sickness</text>
+<rect x="325.0" y="208.0" width="303.0" height="186.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(476.5 286.0) scale(1.3)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 V-14 H-6 L-2 2 L-10 14 L-4 30 Z" fill="#e6d3ad" /><path d="M8 30 L2 14 L12 2 L6 -12 L44 -6 V30 Z" fill="#e6d3ad" /><path d="M-52 -12 L-22 -34 L-4 -22 L-8 -12 Z" fill="#8a4322" /><path d="M4 -14 L10 -26 L26 -32 L54 -4 Z" fill="#8a4322" /><path d="M-58 30 H-4 L-10 40 L2 46 L8 30 H58" fill="none" /><path d="M-4 30 L-12 42 L0 50 L10 42 L8 30 Z" fill="#4a3a2a" /></g>
+<text x="476.5" y="377.5" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Earthquakes</text>
+<rect x="12.0" y="404.0" width="616.0" height="44.0" fill="#8a4322"/>
+<text x="320.0" y="433.7" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" style="fill:#fff" >The Christians had done none of these things.</text>
+</svg>

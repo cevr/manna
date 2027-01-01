@@ -1,0 +1,22 @@
+chapter = "His grandson Belshazzar was king in Babylon"
+key = "That the sacred cups be brought in."
+outline = "Weighed in the Balances"
+source = "Haskell, SDP 74.2"
+slides = "Slides 38. The Writing on the Wall"
+pictures = 19
+wide = 11
+marks = [1, 3, 2, 2, 3, 7, 2]
+lookBack = 3
+notes = ["babylon", "belshazzar", "daniel", "medo-persia", "nebuchadnezzar"]
+
+[[deeper]]
+chapter = "sdp-6"
+at = "sdp-74-2"
+
+[[deeper]]
+chapter = "dar-5"
+at = "dar-98-3"
+
+[[deeper]]
+chapter = "pk-43"
+at = "pk-522-2"

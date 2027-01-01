@@ -1,0 +1,28 @@
+chapter = "Draw the head, colour it gold, and write "
+key = "The wall shows the taught year only."
+outline = "Each Kingdom Heard of God"
+source = "Haskell, SDP 35.3"
+slides = "Slides 43. Review 3: The Image on the Wall"
+pictures = 22
+wide = 14
+marks = [3, 2, 3, 1, 1, 1, 1, 2]
+lookBack = 3
+notes = ["babylon", "daniel", "nebuchadnezzar", "medo-persia", "greece", "rome", "belshazzar"]
+
+[[deeper]]
+chapter = "sdp-2"
+at = "sdp-35-3"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-74-3"
+
+[[deeper]]
+chapter = "pk-40"
+at = "pk-501-1"
+
+[[deeper]]
+chapter = "BHB 117.6–118.4"
+
+[[deeper]]
+chapter = "SYNPT 5–11"

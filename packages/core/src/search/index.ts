@@ -9,3 +9,4 @@ export * from './vector-document.js';
 export * from './vector-bytes-fs.js';
 export * from './vector-index.js';
 export * from './vector-neighbors.js';
+export { layerVectorParts } from './vector-parts.js';

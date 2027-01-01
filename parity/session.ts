@@ -43,8 +43,18 @@ const failed = (result: typeof Result.Type): typeof Result.Type => {
   return { ...result, err: `${result.err.slice(0, said)}(failed)\n` };
 };
 
+/** The log lines of a search, which the TypeScript CLI writes among its answer. */
+const LOGGED = /^\[(?:info|warn)\] search\..*\n/gm;
+
 const answered = (step: Step, result: typeof Result.Type) => {
   if (step.fails === true) return failed(result);
+  if (step.logs === true) {
+    return {
+      ...result,
+      out: result.out.replace(LOGGED, ''),
+      err: result.err.replace(LOGGED, ''),
+    };
+  }
   return result;
 };
 

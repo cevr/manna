@@ -11,6 +11,7 @@
     "./drive": "./src/drive.ts",
     "./errors": "./src/errors.ts",
     "./mute": "./src/mute.ts",
+    "./poster-setting": "./src/poster-setting.ts",
     "./result": "./src/result.ts",
     "./script": "./src/script.ts",
     "./screen": "./src/screen.ts",
@@ -23,6 +24,7 @@
     "test:host": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/host.test.ts",
     "test:drive": "bun test --parallel=3 --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/host.test.ts ./src",
     "test:slow": "bun test .slow.test.",
+    "posters": "bun src/posters-run.ts",
     "census:slow": "bun src/census-run.ts"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 // Package vectors finds the paragraphs whose vectors are nearest to a query's:
-// it reads vectors.bvi, one row of 256 signed bytes for each EGW paragraph, and
+// it reads vectors.bvi, one row of 256 signed bytes for each paragraph it holds, and
 // scans every row by its dot product. The file is mapped, so the rows are read
 // where the page cache holds them, and only the paragraphs' ids are copied.
 //
@@ -74,6 +74,19 @@ func Read(file own fs.Mapped) Index fails Malformed | OtherModel {
 		return e
 	}
 	Index{file: file, rowsAt: head.rowsAt, Books: head.books, Paragraphs: head.paragraphs}
+}
+
+// ModelOf is the model that the artifact at path names in its first 1024 bytes,
+// whatever follows them; None when no artifact of this format starts there.
+func ModelOf(host fs.Host, path string) Option[string] {
+	let file = fs.MapFile(host, path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}
+	let text = file.Text()
+	if len(text) < headerBytes || javascript.Decoded(fs.Clone(text[0:4])) != magic || number(text, 4, 2) != formatMajor { return None }
+	let end = headerBytes + number(text, 12, 2)
+	if end > len(text) || end > 1024 { None } else { Some[string]{Value: javascript.Decoded(fs.Clone(text[headerBytes:end]))} }
 }
 
 type contents { rowsAt int, books []Book, paragraphs []string }

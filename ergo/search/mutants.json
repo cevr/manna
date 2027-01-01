@@ -1,0 +1,53 @@
+{
+  "mutants": [
+    {
+      "name": "search-two-words-have-a-meaning",
+      "file": "route.ergo",
+      "from": "let wordy = 3",
+      "to": "let wordy = 4",
+      "killers": ["AQueryGoesByItsForm"]
+    },
+    {
+      "name": "search-a-quotation-mark-ends-the-phrase",
+      "file": "route.ergo",
+      "from": "strings.ReplaceAll(text, \"\\\"\", \"\\\"\\\"\")",
+      "to": "text",
+      "killers": ["AQuerysSignsAreNoOperators"]
+    },
+    {
+      "name": "search-any-strong-match-is-decisive",
+      "file": "search.ergo",
+      "from": "part(rows[0].Score)-part(rows[1].Score) >= 0.15",
+      "to": "part(rows[0].Score)-part(rows[1].Score) >= 0.0",
+      "killers": ["ADecisiveMatchNeedsNoMeaning"]
+    },
+    {
+      "name": "search-headings-among-the-prose",
+      "file": "search.ergo",
+      "from": "else if row.Heading || row.Furniture { 1 } else { 0 }",
+      "to": "else { 0 }",
+      "killers": ["HeadingsGoBelowTheProse"]
+    },
+    {
+      "name": "search-the-tail-ends-at-a-letter",
+      "file": "matter.ergo",
+      "from": "if found.Value.tail { return true }\n",
+      "to": "",
+      "killers": ["TheTailOfABookIsItsBack"]
+    },
+    {
+      "name": "search-a-front-list-covers-the-letters",
+      "file": "matter.ergo",
+      "from": "heading.Value.Level <= 3 || BackMatterTitle(heading.Value.Title)",
+      "to": "heading.Value.Level <= 9 || BackMatterTitle(heading.Value.Title)",
+      "killers": ["TheTailOfABookIsItsBack"]
+    },
+    {
+      "name": "search-an-empty-scope-was-searched",
+      "file": "search.ergo",
+      "from": "if ask.Scope == Pioneer && near.Scanned == 0",
+      "to": "if false",
+      "killers": ["AScopeWithoutVectorsHasNoIndex"]
+    }
+  ]
+}

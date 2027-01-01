@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 700" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">One kingdom of iron, and then ten parts</title>
+<rect x="0" y="0" width="350" height="700" fill="#f7f2e7" />
+<rect x="12" y="12" width="326" height="308" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="175" y="46" font-size="20" fill="#2b2a26" font-weight="700" text-anchor="middle">Rome, one kingdom</text>
+<g transform="translate(72 66) scale(0.84)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M0 20 L60 0 L150 12 L240 0 L250 90 L238 190 L160 204 L70 196 L6 206 L-6 100 Z" fill="#737a80"/><path d="M40 40 L70 34 M150 40 L196 34 M60 160 L90 166 M170 164 L200 158" fill="none" stroke="#a9b0b5"/></g>
+<text x="175" y="272" font-size="18" fill="#2b2a26" text-anchor="middle">“strong as iron”</text>
+<text x="175" y="300" font-size="17" fill="#8a4322" text-anchor="middle">Daniel 2:40</text>
+<path d="M175 328 V354 M165 344 L175 354 L185 344" fill="none" stroke="#5b574c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="362" width="326" height="326" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<text x="175" y="396" font-size="20" fill="#2b2a26" font-weight="700" text-anchor="middle">Rome in ten parts</text>
+<g transform="translate(72 424) scale(0.84)" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(-14 -12)"><path d="M0 20 L60 0 L54 62 L-4 78 Z" fill="#737a80"/></g><g transform="translate(-6 -16)"><path d="M60 0 L112 7 L120 70 L54 62 Z" fill="#b5603c"/></g><g transform="translate(2 -12)"><path d="M112 7 L176 8 L172 58 L120 70 Z" fill="#737a80"/></g><g transform="translate(14 -14)"><path d="M176 8 L240 0 L246 60 L172 58 Z" fill="#b5603c"/></g><g transform="translate(-16 0)"><path d="M-4 78 L54 62 L64 128 L-3 140 Z" fill="#b5603c"/></g><g transform="translate(-4 0)"><path d="M54 62 L120 70 L128 134 L64 128 Z" fill="#737a80"/></g><g transform="translate(6 1)"><path d="M120 70 L172 58 L186 130 L128 134 Z" fill="#b5603c"/></g><g transform="translate(18 2)"><path d="M172 58 L246 60 L250 90 L244 142 L186 130 Z" fill="#737a80"/></g><g transform="translate(-12 14)"><path d="M-3 140 L64 128 L128 134 L118 200 L70 196 L6 206 Z" fill="#737a80"/></g><g transform="translate(8 16)"><path d="M128 134 L186 130 L244 142 L238 190 L160 204 L118 200 Z" fill="#b5603c"/></g></g>
+<text x="175" y="642" font-size="18" fill="#2b2a26" text-anchor="middle">“the kingdom shall be divided”</text>
+<text x="175" y="670" font-size="17" fill="#8a4322" text-anchor="middle">Daniel 2:41</text>
+</svg>

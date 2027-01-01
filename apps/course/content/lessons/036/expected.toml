@@ -1,0 +1,22 @@
+chapter = "Then the king jumped up from his seat, amazed."
+key = "Because to bow was to worship."
+outline = "Our God Whom We Serve Is Able"
+source = "Haskell, SDP 41.1"
+slides = "Slides 36. The Furnace"
+pictures = 17
+wide = 9
+marks = [5, 5, 2, 3, 1, 1, 2]
+lookBack = 3
+notes = ["babylon", "daniel", "nebuchadnezzar"]
+
+[[deeper]]
+chapter = "sdp-3"
+at = "sdp-44-1"
+
+[[deeper]]
+chapter = "dar-3"
+at = "dar-81-1"
+
+[[deeper]]
+chapter = "pk-41"
+at = "pk-510-4"

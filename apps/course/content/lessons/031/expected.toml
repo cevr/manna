@@ -1,0 +1,22 @@
+chapter = "Daniel was about eighteen years old."
+key = "To be given plain food and water for ten days."
+outline = "Daniel Purposed in His Heart"
+source = "Haskell, SDP 24.1"
+slides = "Slides 31. Four Captives Who Said No"
+pictures = 16
+wide = 8
+marks = [1, 5, 6, 2, 2]
+lookBack = 3
+notes = ["babylon", "daniel", "nebuchadnezzar"]
+
+[[deeper]]
+chapter = "sdp-1"
+at = "sdp-24-1"
+
+[[deeper]]
+chapter = "dar-1"
+at = "dar-30-2"
+
+[[deeper]]
+chapter = "pk-39"
+at = "pk-483-1"

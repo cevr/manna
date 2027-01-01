@@ -87,6 +87,16 @@ supplementary, so it also refuses a chapter, guide, key or outline study that re
 `slide-*.png` is a painted verse slide; a diagram is an SVG. The deck may name the bare painting
 (`slide-1.jpg`), which is not kept here.
 
+**To add a written lesson**, add files of its own number and change no other: the folder
+`lessons/NNN/`, the record `garden/lessons/NNN.json` and the painting
+`garden/pictures/NNN-painting.jpg`. In the folder, `expected.toml` holds what the tests hold the
+lesson to, typed by whoever wrote it: words only one form has, how many pictures, wide drawings,
+margin words and Look back questions it has, the notes it links to and where "Go deeper" leads.
+`src/compile/written-fixtures.ts` reads it for the tests, and the site never does. The tests list no
+lessons but the first two, 31 and 33; a lesson lost by accident is caught because its folder, its
+record and its painting must name the same numbers, and a folder without `expected.toml` fails by
+its name.
+
 **The pattern of a chapter** is lesson 31's. The chapter is the learner's read-through, in prose; the
 guide is the study, in the form of notes. `garden.test.ts` holds the first three rules on every
 written chapter, and `test/rendered.slow.test.ts` the share of its page that is drawn.

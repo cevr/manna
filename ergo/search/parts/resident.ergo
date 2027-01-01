@@ -1,0 +1,101 @@
+import manna/find/encoder
+import manna/search
+import manna/vectors
+import os
+import queue
+import sync
+
+// resident is the files and the model of an Installed kept in memory, for one
+// query after another. Absent is why there is none to ask.
+type resident { absent Option[search.Absence], pieces []piece }
+
+// piece is the model, or a part's file; None for one that does not load.
+type piece = model{Encoder Option[encoder.Encoder]} | file{Kind Kind, Index Option[vectors.Index]}
+
+func reside(i Installed) resident needs os.Ambient | go.Foreign {
+	let why = absent(i.Index)
+	if why != None { return resident{absent: why, pieces: []piece{}} }
+	let mut pieces = []piece{}
+	for kind in kinds { pieces = pieces.Append(file{Kind: kind, Index: opened(i.Index, kind)}) }
+	let loaded = encoder.Load(i.Files, threads) catch {
+	case encoder.Unavailable:
+		return resident{absent: None, pieces: pieces.Append(model{Encoder: None})}
+	}
+	resident{absent: None, pieces: pieces.Append(model{Encoder: Some[encoder.Encoder]{Value: loaded}})}
+}
+
+func nearestOf(r resident, words string, books Option[[]search.Book], top int) search.Near fails search.Unread needs go.Foreign {
+	match r.absent {
+	case Some as why:
+		return search.Unread{Why: why.Value}
+	case None:
+	}
+	let mut row = []int8{}
+	for piece in r.pieces {
+		match piece {
+		case model as it:
+			match it.Encoder {
+			case Some as loaded:
+				row = try read(loaded.Value, words)
+			case None:
+				return search.Unread{Why: search.NoModel}
+			}
+		case file:
+		}
+	}
+	let mut scans = []Option[vectors.Scan]{}
+	let parts = openings(books)
+	for part in parts {
+		for piece in r.pieces {
+			match (part, piece) {
+			case (opening as wanted, file as it):
+				if it.Kind == wanted.Kind { scans = scans.Append(it.Index.Map(func(index vectors.Index) vectors.Scan { scanned(index, row, wanted.Codes, top) })) }
+			case _:
+			}
+		}
+	}
+	nearest(scans, len(parts), top)
+}
+
+// Shared is the way to the files and the model that a Keep has (search.Meaning).
+// One query is read at a time, each with every thread that one may take.
+type Shared { questions queue.Queue[question] } implements search.Meaning
+
+type question { Words string, Books Option[[]search.Book], Top int, Answer sync.Deferred[said] }
+
+type said = near{Near search.Near} | unread{Why search.Absence}
+
+func NewShared() Shared { Shared{questions: queue.New[question](16)} }
+
+func Model(s Shared) string { vectors.Model }
+
+func Nearest(s Shared, words string, books Option[[]search.Book], top int) search.Near fails search.Unread {
+	let answer = sync.NewDeferred[said]()
+	s.questions.Push(question{Words: words, Books: books, Top: top, Answer: answer}) catch {
+	case queue.Closed:
+		return search.Unread{Why: search.NoModel}
+	}
+	match answer.Wait() {
+	case near as it:
+		it.Near
+	case unread as it:
+		search.Unread{Why: it.Why}
+	}
+}
+
+// Keep loads what is installed and answers the questions put to s, until the task
+// is stopped.
+func Keep(s Shared, i Installed) needs os.Ambient | go.Foreign {
+	let loaded = reside(i)
+	for {
+		let asked = s.questions.Pop() catch {
+		case queue.Closed:
+			return
+		}
+		asked.Answer.Complete(near{Near: loaded.nearestOf(asked.Words, asked.Books, asked.Top) catch {
+		case search.Unread as it:
+			asked.Answer.Complete(unread{Why: it.Why})
+			continue
+		}})
+	}
+}

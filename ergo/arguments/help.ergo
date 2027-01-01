@@ -13,7 +13,7 @@ func HelpText(f Form, path []string) string {
 	rows = []row{}
 	for each in f.Flags {
 		let is = traits(each.Kind)
-		rows = rows.Append(row{Name: "--" + each.Name + (if is.Letter == "" { "" } else { ", -" + is.Letter }) + (if is.Kind == Switch { "" } else { " " + kindName(is.Kind) }), About: each.About})
+		rows = rows.Append(row{Name: "--" + each.Name + (if is.Letter == "" { "" } else { ", -" + is.Letter }) + (if is.Kind == Switch { "" } else { " " + kindName(is.Kind) }), About: each.About + listed(is.Kind)})
 	}
 	parts = section(parts, "FLAGS", rows)
 	parts = parts.Append("GLOBAL FLAGS\n" + global)
@@ -47,6 +47,8 @@ func kindName(k Kind) string {
 		"file"
 	case Folder:
 		"directory"
+	case Choice:
+		"choice"
 	case Short as short:
 		kindName(short.Kind)
 	case Needed as needed:

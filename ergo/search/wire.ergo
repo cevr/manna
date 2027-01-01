@@ -1,0 +1,152 @@
+import json
+import manna/javascript
+import slices
+
+// maybe is an optional value as the original writes one: with its library's name
+// (ID) in the output of `--json`, and without it between a search and its daemon.
+type maybe[T] { ID json.Optional[string] "_id", Tag string "_tag", Value json.Optional[T] "value" }
+
+func maybeOf[T](named bool, value Option[T]) maybe[T] {
+	let id json.Optional[string] = if named { json.Present[string]{Value: "Option"} } else { json.Absent }
+	match value {
+	case Some as some:
+		maybe[T]{ID: id, Tag: "Some", Value: json.Present[T]{Value: some.Value}}
+	case None:
+		maybe[T]{ID: id, Tag: "None", Value: json.Absent}
+	}
+}
+
+func given[T](value maybe[T]) Option[T] {
+	match value.Value {
+	case json.Present as some:
+		Some[T]{Value: some.Value}
+	case json.Absent:
+		None
+	}
+}
+
+type targetWire {
+	Ref   string "refcode",
+	Code  string "bookCode",
+	Title string "bookTitle",
+	ID    string "paragraphId",
+	Book  int "publicationId",
+	Raw   maybe[string] "rawParaId",
+}
+
+type hitWire {
+	ID         string "paragraphId",
+	Book       int "publicationId",
+	Raw        maybe[string] "rawParaId",
+	Ref        maybe[string] "refcode",
+	Code       string "bookCode",
+	Title      string "bookTitle",
+	Author     string "author",
+	Text       string "snippet",
+	Heading    bool "isHeading",
+	Furniture  bool "isFurniture",
+	BackMatter bool "backMatter",
+	Score      float64 "score",
+	TextRank   maybe[int] "lexicalRank",
+	VectorRank maybe[int] "vectorRank",
+}
+
+type vectorsWire { Tag string "_tag", Model json.Optional[string] "fingerprint", Scanned json.Optional[int] "scanned", Reason json.Optional[string] "reason" }
+
+// ResultWire is a Result in JSON.
+type ResultWire {
+	Query   string "query",
+	Route   string "route",
+	Scope   string "scope",
+	Target  maybe[targetWire] "locate",
+	Hits    []hitWire "paragraphs",
+	Vectors vectorsWire "vector",
+	Common  bool "nonSelective",
+}
+
+// JSON is what `manna egw search --json` prints.
+func JSON(result Result) string { javascript.JSON(resultOf(result, true)) }
+
+// Wire is result as the search daemon sends it.
+func Wire(result Result) ResultWire { resultOf(result, false) }
+
+func resultOf(result Result, named bool) ResultWire {
+	ResultWire{
+		Query: result.Ask.Query,
+		Route: match result.Route {
+		case Phrase:
+			"phrase"
+		case Locate:
+			"locate"
+		case Hybrid:
+			"hybrid"
+		},
+		Scope:  ScopeName(result.Ask.Scope),
+		Target: maybeOf(named, match result.Target {
+		case Some as target:
+			let t = target.Value
+			Some[targetWire]{Value: targetWire{Ref: t.Ref, Code: t.Code, Title: t.Title, ID: t.ID, Book: t.Book, Raw: maybeOf(named, t.Raw)}}
+		case None:
+			None
+		}),
+		Hits:    slices.Transform(result.Hits, func(hit Hit) hitWire { hitOf(hit, named) }),
+		Vectors: vectorsOf(result.Vectors),
+		Common:  result.Common,
+	}
+}
+
+func hitOf(hit Hit, named bool) hitWire {
+	let row = hit.Row
+	hitWire{
+		ID:         row.ID,
+		Book:       row.Place.Book,
+		Raw:        maybeOf(named, row.Raw),
+		Ref:        maybeOf(named, row.Ref),
+		Code:       row.Code,
+		Title:      row.Title,
+		Author:     row.Author,
+		Text:       row.Text,
+		Heading:    row.Heading,
+		Furniture:  row.Furniture,
+		BackMatter: hit.BackMatter,
+		Score:      hit.Score,
+		TextRank:   maybeOf(named, hit.Text),
+		VectorRank: maybeOf(named, hit.Vector),
+	}
+}
+
+func vectorsOf(vectors Vectors) vectorsWire {
+	match vectors {
+	case Ran as ran:
+		vectorsWire{Tag: "ran", Model: json.Present[string]{Value: ran.Model}, Scanned: json.Present[int]{Value: ran.Scanned}, Reason: json.Absent}
+	case Absence as absence:
+		let reason = match absence {
+		case NoIndex:
+			"absent"
+		case OtherModel:
+			"fingerprint"
+		case NoModel:
+			"embedder"
+		case Decisive:
+			"short-circuit"
+		case NotAsked:
+			"route"
+		}
+		vectorsWire{Tag: "unavailable", Model: json.Absent, Scanned: json.Absent, Reason: json.Present[string]{Value: reason}}
+	}
+}
+
+// ScopeName is a scope as `--scope` names it.
+func ScopeName(scope Scope) string {
+	match scope {
+	case White:
+		"egw"
+	case Pioneer:
+		"pioneer"
+	case Whole:
+		"all"
+	}
+}
+
+// ScopeNamed is the scope that name stands for, White for any other.
+func ScopeNamed(name string) Scope { if name == "pioneer" { Pioneer } else if name == "all" { Whole } else { White } }

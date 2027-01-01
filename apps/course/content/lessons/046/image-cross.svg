@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The cross where Jesus died, and a cross painted on a soldier’s shield</title>
+<rect x="0.0" y="0.0" width="640.0" height="310.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="302.0" height="286.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(163.0 120.0) scale(1.5)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-84 50 Q-40 8 0 10 Q40 8 84 50 Z" fill="#5f7a63" /><path d="M-5 14 V-58 H5 V14 Z M-26 -40 H26 V-31 H-26 Z" fill="#8c5a3a" /></g>
+<text x="163.0" y="251.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Jesus gave His life.</text>
+<text x="163.0" y="280.4" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >Mark 10:45</text>
+<rect x="326.0" y="12.0" width="302.0" height="286.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(477.0 120.0) scale(1.5)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -50 Q0 -62 34 -50 V8 Q32 40 0 56 Q-32 40 -34 8 Z" fill="#8a4322" /><path d="M-5 -44 H5 V-16 H24 V-6 H5 V40 H-5 V-6 H-24 V-16 H-5 Z" fill="#d9a93f" /><path d="M58 -58 V56 M50 -44 L58 -66 L66 -44 Z" fill="#c9ced1" /><path d="M-62 -58 V56 M-70 -44 L-62 -66 L-54 -44 Z" fill="#c9ced1" /></g>
+<text x="477.0" y="251.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle">Constantine’s men fought.</text>
+<text x="477.0" y="280.4" font-size="22" fill="#2b2a26" text-anchor="middle" style="fill:#8a4322" >John 18:36</text>
+</svg>

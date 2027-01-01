@@ -1,0 +1,36 @@
+{
+  "picture": {
+    "file": "pictures/046-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "In a low tunnel under Rome, Christians old and young sit round two small lamps. An old man reads to them from a scroll, and a mother holds her sleeping child.",
+    "caption": "“they wandered in deserts, and in mountains, and in dens and caves of the earth.” Hebrews 11:38"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "gc",
+      "where": "Chapter 2, “Persecution in the First Centuries”, pages 39–48",
+      "text": "Now the church was in fearful peril. Prison, torture, fire, and sword were blessings in comparison with this. Some of the Christians stood firm, declaring that they could make no compromise. Others were in favor of yielding or modifying some features of their faith and uniting with those who had accepted a part of Christianity, urging that this might be the means of their full conversion. That was a time of deep anguish to the faithful followers of Christ. Under a cloak of pretended Christianity, Satan was insinuating himself into the church, to corrupt their faith and turn their minds from the word of truth.",
+      "ref": "GC 42.4"
+    },
+    {
+      "book": "gc",
+      "where": "Chapter 3, “An Era of Spiritual Darkness”, pages 49–60",
+      "text": "Little by little, at first in stealth and silence, and then more openly as it increased in strength and gained control of the minds of men, “the mystery of iniquity” carried forward its deceptive and blasphemous work. Almost imperceptibly the customs of heathenism found their way into the Christian church. The spirit of compromise and conformity was restrained for a time by the fierce persecutions which the church endured under paganism. But as persecution ceased, and Christianity entered the courts and palaces of kings, she laid aside the humble simplicity of Christ and His apostles for the pomp and pride of pagan priests and rulers; and in place of the requirements of God, she substituted human theories and traditions. The nominal conversion of Constantine, in the early part of the fourth century, caused great rejoicing; and the world, cloaked with a form of righteousness, walked into the church. Now the work of corruption rapidly progressed. Paganism, while appearing to be vanquished, became the conqueror. Her spirit controlled the church. Her doctrines, ceremonies, and superstitions were incorporated into the faith and worship of the professed followers of Christ.",
+      "ref": "GC 49.2"
+    },
+    {
+      "book": "aa",
+      "where": "Chapter 10, “The First Christian Martyr”, pages 97–102",
+      "text": "The martyrdom of Stephen made a deep impression upon all who witnessed it. The memory of the signet of God upon his face; his words, which touched the very souls of those who heard them, remained in the minds of the beholders, and testified to the truth of that which he had proclaimed. His death was a sore trial to the church, but it resulted in the conviction of Saul, who could not efface from his memory the faith and constancy of the martyr, and the glory that had rested on his countenance.",
+      "ref": "AA 101.3"
+    },
+    {
+      "book": "sdp",
+      "where": "Chapter 16, “The Mystery of Iniquity (Chapter 11:23-31)”, pages 218–234",
+      "text": "The humble followers of Christ, who immediately after his ascension had gone forth “conquering and to conquer,” carrying with them his words, the sword of the Spirit, had been replaced by an army with helmet and sword, led by a commander who bound together the emblems of the cross and his own name.",
+      "ref": "SDP 225.2"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 812" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">An empty frame to draw the image in, six lines for the names, and eight lines for the years</title>
+<rect width="480" height="812" fill="#f7f2e7"/>
+<rect x="14" y="14" width="200" height="452" fill="#fff" stroke="#2b2a26" stroke-width="2"/>
+<text x="114" y="40" font-size="17" fill="#5b574c" text-anchor="middle">Draw the image here</text>
+<text x="230" y="36" font-size="18" fill="#2b2a26" font-weight="700">1. Head</text>
+<path d="M230 68 H466" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="230" y="112" font-size="18" fill="#2b2a26" font-weight="700">2. Breast and arms</text>
+<path d="M230 144 H466" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="230" y="188" font-size="18" fill="#2b2a26" font-weight="700">3. Belly and thighs</text>
+<path d="M230 220 H466" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="230" y="264" font-size="18" fill="#2b2a26" font-weight="700">4. Legs</text>
+<path d="M230 296 H466" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="230" y="340" font-size="18" fill="#2b2a26" font-weight="700">5. Feet</text>
+<path d="M230 372 H466" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="230" y="416" font-size="18" fill="#2b2a26" font-weight="700">6. What strikes the feet?</text>
+<path d="M230 448 H466" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="14" y="506" font-size="19" fill="#2b2a26" font-weight="700">The wall line: write each year</text>
+<path d="M14 545 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="542" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="542" font-size="18" fill="#2b2a26">Daniel is taken to Babylon</text>
+<path d="M14 581 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="578" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="578" font-size="18" fill="#2b2a26">Babylon falls</text>
+<path d="M14 617 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="614" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="614" font-size="18" fill="#2b2a26">Alexander beats Persia at Arbela</text>
+<path d="M14 653 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="650" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="650" font-size="18" fill="#2b2a26">Alexander dies</text>
+<path d="M14 689 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="686" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="686" font-size="18" fill="#2b2a26">Greece is in four parts</text>
+<path d="M14 725 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="722" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="722" font-size="18" fill="#2b2a26">Rome makes a league with the Jews</text>
+<path d="M14 761 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="758" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="758" font-size="18" fill="#2b2a26">Pompey takes Jerusalem</text>
+<path d="M14 797 H94" stroke="#2b2a26" stroke-width="1.8"/>
+<text x="100" y="794" font-size="18" fill="#2b2a26">B.C.</text>
+<text x="150" y="794" font-size="18" fill="#2b2a26">The battle of Actium</text>
+</svg>

@@ -1,0 +1,26 @@
+chapter = "One great battle gave Alexander the whole kingdom of Persia."
+key = "Neither writer speaks of the other"
+outline = "Greece, the Third Kingdom"
+source = "Haskell, SDP 188.1"
+slides = "Slides 41. Alexander and the Greeks"
+pictures = 17
+wide = 9
+marks = [3, 1, 3, 1]
+lookBack = 3
+notes = ["babylon", "daniel", "greece", "medo-persia"]
+
+[[deeper]]
+chapter = "sdp-9"
+at = "sdp-107-2"
+
+[[deeper]]
+chapter = "sdp-14"
+at = "sdp-188-1"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-54-1"
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-117-4"

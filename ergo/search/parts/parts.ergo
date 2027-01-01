@@ -1,0 +1,159 @@
+// Package parts is the meaning of the paragraphs as `manna egw vectors` indexes
+// it: three files of vectors, Ellen White's books, the library, and the
+// dictionaries and indexes, and the model that reads a query (search.Meaning).
+
+import fs
+import manna/embed
+import manna/find/encoder
+import manna/search
+import manna/vectors
+import os
+import slices
+import strings
+import sync
+import tasks
+
+// Kind is which part of the writings a file is of.
+type Kind = White{} | Library{} | Reference{}
+
+// kinds is every part, in the order in which their vectors are compared.
+let kinds = []Kind{White, Library, Reference}
+
+// KindOf is the part that a book is in.
+func KindOf(book search.Book) Kind {
+	if slices.Contains([]string{"Ellen Gould White", "Ellen G. White Estate"}, book.Author) {
+		White
+	} else if slices.Contains([]string{"dictionary", "topicalindex", "scriptindex", "bible"}, book.Type) {
+		Reference
+	} else {
+		Library
+	}
+}
+
+// PathOf is the file of a part beside the first one's, index.
+func PathOf(index string, kind Kind) string {
+	match kind {
+	case White:
+		index
+	case Library:
+		strings.TrimSuffix(index, ".bvi") + ".library.bvi"
+	case Reference:
+		strings.TrimSuffix(index, ".bvi") + ".reference.bvi"
+	}
+}
+
+// Installed is the files of vectors, White's at Index, and where the model is.
+type Installed { Index string, Files encoder.Files } implements search.Meaning
+
+func Model(i Installed) string { vectors.Model }
+
+// threads is how many the model and the scan of the vectors take.
+let threads = 4
+
+// job is a task of a search by meaning: the model reads the query, or a part's
+// file is opened and read, with the codes of the books to read in it, or all.
+type job = reading{} | opening{Kind Kind, Codes Option[[]string]}
+
+// absent is why there is nothing to compare a query with, None when a part of
+// this model is there.
+func absent(index string) Option[search.Absence] needs os.Ambient {
+	let models = slices.Transform(kinds, func(kind Kind) Option[string] { vectors.ModelOf(fs.NewHost(), PathOf(index, kind)) })
+	if slices.Contains(models, Some[string]{Value: vectors.Model}) { return None }
+	for model in models { if model != None { return Some[search.Absence]{Value: search.OtherModel} } }
+	Some[search.Absence]{Value: search.NoIndex}
+}
+
+// Nearest opens the files while the model reads the query. A part whose file is
+// not whole, or not there, is left out.
+func Nearest(i Installed, words string, books Option[[]search.Book], top int) search.Near fails search.Unread needs os.Ambient | go.Foreign {
+	match absent(i.Index) {
+	case Some as why:
+		return search.Unread{Why: why.Value}
+	case None:
+	}
+	let row = sync.NewDeferred[[]int8]()
+	let parts = openings(books)
+	let scans = try tasks.Transform([]job{reading}.Concat(parts), len(parts)+1, func(job job) Option[vectors.Scan] fails search.Unread needs os.Ambient | go.Foreign {
+		match job {
+		case reading:
+			row.Complete(try rowOf(i.Files, words))
+			None
+		case opening as part:
+			match opened(i.Index, part.Kind) {
+			case Some as index:
+				Some[vectors.Scan]{Value: scanned(index.Value, row.Wait(), part.Codes, top)}
+			case None:
+				None
+			}
+		}
+	})
+	nearest(scans, len(parts), top)
+}
+
+// opened is a part's file, None when it is no whole index of this model.
+func opened(index string, kind Kind) Option[vectors.Index] needs os.Ambient {
+	Some[vectors.Index]{Value: vectors.Open(fs.NewHost(), PathOf(index, kind)) catch {
+	case fs.NotFound, fs.Denied, fs.Failed, vectors.Malformed, vectors.OtherModel:
+		return None
+	}}
+}
+
+func scanned(index vectors.Index, row []int8, codes Option[[]string], top int) vectors.Scan { vectors.Nearest(index, row, vectors.Wanted{Top: top, Books: codes, Workers: threads}) }
+
+// nearest is the scans of so many parts as one.
+func nearest(scans []Option[vectors.Scan], parts int, top int) search.Near fails search.Unread {
+	let mut near = []vectors.Neighbor{}
+	let mut compared = 0
+	let mut read = false
+	for scan in scans {
+		match scan {
+		case Some as found:
+			near = near.Concat(found.Value.Neighbors)
+			compared += found.Value.Scanned
+			read = true
+		case None:
+		}
+	}
+	if parts > 0 && !read { return search.Unread{Why: search.NoIndex} }
+	let sorted = slices.SortStableFunc(near, func(a vectors.Neighbor, b vectors.Neighbor) int { b.Similarity - a.Similarity })
+	search.Near{IDs: slices.Transform(if len(sorted) > top { sorted[0:top] } else { sorted }, func(n vectors.Neighbor) string { n.Paragraph }), Scanned: compared}
+}
+
+// openings is the parts to open: those that hold one of books.
+func openings(books Option[[]search.Book]) []job {
+	match books {
+	case None:
+		slices.Transform(kinds, func(kind Kind) job { opening{Kind: kind, Codes: None} })
+	case Some as all:
+		let mut out = []job{}
+		for kind in kinds {
+			let codes = slices.Transform(slices.Filter(all.Value, func(book search.Book) bool { KindOf(book) == kind }), func(book search.Book) string { book.Code })
+			if len(codes) > 0 { out = out.Append(opening{Kind: kind, Codes: Some[[]string]{Value: codes}}) }
+		}
+		out
+	}
+}
+
+func rowOf(files encoder.Files, words string) []int8 fails search.Unread needs os.Ambient | go.Foreign {
+	let loaded = encoder.Load(files, threads) catch {
+	case encoder.Unavailable:
+		return search.Unread{Why: search.NoModel}
+	}
+	let row = read(loaded, words) catch {
+	case search.Unread as why:
+		loaded.Shutdown()
+		return why
+	}
+	loaded.Shutdown()
+	row
+}
+
+// read is the words of a query as the model reads them.
+func read(loaded encoder.Encoder, words string) []int8 fails search.Unread needs go.Foreign {
+	with context { embed.Model: loaded.Model } {
+		embed.Embed(loaded.Tokenizer, embed.Search, embed.Query, words) catch {
+		case embed.Unavailable, embed.Unusable:
+			return search.Unread{Why: search.NoModel}
+		}
+	}
+}

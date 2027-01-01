@@ -1,0 +1,126 @@
+{
+  "ergo": "ergo v0.0.0-20261224182145-5b4af7e2abcd, Go go1.27.4",
+  "machine": "Apple M4 Pro, 12 cores, Darwin 27.0.0",
+  "rows": {
+    "the program manna": {
+      "bytes": {
+        "measured": 12349554,
+        "limit": 12349554
+      }
+    },
+    "the program vector-scan": {
+      "bytes": {
+        "measured": 2316162,
+        "limit": 2316162
+      }
+    },
+    "verse": {
+      "instructions": {
+        "measured": 32820990,
+        "limit": 34190648
+      },
+      "peak": {
+        "measured": 4768368,
+        "limit": 4817544
+      },
+      "allocations": {
+        "measured": 1417,
+        "limit": 1418
+      },
+      "allocated": {
+        "measured": 17051616,
+        "limit": 17051880
+      }
+    },
+    "concordance": {
+      "instructions": {
+        "measured": 52418790,
+        "limit": 53272752
+      },
+      "peak": {
+        "measured": 11059824,
+        "limit": 11141744
+      },
+      "allocations": {
+        "measured": 4229,
+        "limit": 4230
+      },
+      "allocated": {
+        "measured": 18292464,
+        "limit": 18293160
+      }
+    },
+    "egw-lookup": {
+      "instructions": {
+        "measured": 34108048,
+        "limit": 35102374
+      },
+      "peak": {
+        "measured": 4948592,
+        "limit": 5014128
+      },
+      "allocations": {
+        "measured": 1524,
+        "limit": 1525
+      },
+      "allocated": {
+        "measured": 17045152,
+        "limit": 17045440
+      }
+    },
+    "egw-commentary": {
+      "instructions": {
+        "measured": 148342185,
+        "limit": 149029550
+      },
+      "peak": {
+        "measured": 33718920,
+        "limit": 33817272
+      },
+      "allocations": {
+        "measured": 46919,
+        "limit": 46921
+      },
+      "allocated": {
+        "measured": 37979128,
+        "limit": 37980280
+      }
+    },
+    "egw-search": {
+      "instructions": {
+        "measured": 181657907,
+        "limit": 183970327
+      },
+      "peak": {
+        "measured": 10863216,
+        "limit": 10912368
+      },
+      "allocations": {
+        "measured": 5124,
+        "limit": 5125
+      },
+      "allocated": {
+        "measured": 17659824,
+        "limit": 17665376
+      }
+    },
+    "vector-scan": {
+      "instructions": {
+        "measured": 2114846298,
+        "limit": 2271261552
+      },
+      "peak": {
+        "measured": 102138696,
+        "limit": 111756128
+      },
+      "allocations": {
+        "measured": 964184,
+        "limit": 964186
+      },
+      "allocated": {
+        "measured": 140402360,
+        "limit": 140402384
+      }
+    }
+  }
+}

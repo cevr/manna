@@ -5,7 +5,7 @@
  * off. Outside `bun test`, Bun keeps the preload's transpiled text in
  * `$HOME/Library/Caches/bun/@t@`, so with the cache on, a bun process a test
  * starts writes into its HOME where the same process without the preload
- * writes nothing (`vector-compiler/paths.test.ts` holds a child's HOME empty).
+ * writes nothing.
  */
 export const readsEnv = (preload: string, log: string) => ({
   BUN_OPTIONS: `--preload=${preload}`,

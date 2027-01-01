@@ -1,0 +1,22 @@
+chapter = "He woke up troubled and could not sleep again."
+key = "It was gone from him, and he could not call it back."
+outline = "A God in Heaven That Revealeth Secrets"
+source = "Haskell, SDP 33.3"
+slides = "Slides 32. The Dream the King Forgot"
+pictures = 16
+wide = 8
+marks = [1, 4, 2, 5, 3, 2, 3]
+lookBack = 3
+notes = ["babylon", "daniel", "nebuchadnezzar"]
+
+[[deeper]]
+chapter = "sdp-2"
+at = "sdp-33-3"
+
+[[deeper]]
+chapter = "dar-2"
+at = "dar-36-3"
+
+[[deeper]]
+chapter = "pk-40"
+at = "pk-493-3"

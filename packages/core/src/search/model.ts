@@ -306,11 +306,8 @@ export const candidateLimit = (limit: number): number =>
 
 /** The default corpus scope for a search.
  *
- *  `egw` rather than `all`, because §9.2 pins the vector index to exactly the
- *  EGW/White-Estate partition: outside it the hybrid half of hybrid search
- *  cannot contribute, and a default that silently ran lexical-only would make
- *  the milestone's headline behavior opt-in. A reader who wants the pioneers
- *  asks for them. */
+ *  `egw` rather than `all`: the command is `manna egw search`, so its bare form
+ *  answers from her writings. A reader who wants the pioneers asks for them. */
 const SEARCH_DEFAULT_SCOPE: CorpusScope = 'egw';
 
 /** What a caller asks for. Scope and book are the two narrowings §10's UI

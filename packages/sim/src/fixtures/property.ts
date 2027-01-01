@@ -515,6 +515,18 @@ const stepsOf = (c: Case, n: number): ReadonlyArray<Step> => {
     'RCT_jsLocation',
     `127.0.0.1:${port}`,
   ];
+  const still = [
+    'xcrun',
+    'simctl',
+    'spawn',
+    UDID,
+    'defaults',
+    'write',
+    'com.apple.PosterBoard.unprotectedUserDefaults',
+    'KEYNOTE_MODE',
+    '-bool',
+    'true',
+  ];
   const opened = dev('open', app.bundleId, '--platform', 'ios', '--udid', UDID);
   const given = `${ROOT}/given ${n}/${app.ios.app}`;
   const copied = `${out}/${app.ios.app}`;
@@ -551,6 +563,7 @@ const stepsOf = (c: Case, n: number): ReadonlyArray<Step> => {
         list,
         ['xcrun', 'simctl', 'boot', UDID],
         ['xcrun', 'simctl', 'bootstatus', UDID, '-b'],
+        still,
         defaults,
         serve,
       ],
@@ -560,7 +573,15 @@ const stepsOf = (c: Case, n: number): ReadonlyArray<Step> => {
       name: 'boot ios on the booted simulator of its name',
       world: { answer: ios(booted) },
       run: (d) => d.boot(place, bootOptions('ios')),
-      runs: [selfRead, list, list, ['xcrun', 'simctl', 'bootstatus', UDID, '-b'], defaults, serve],
+      runs: [
+        selfRead,
+        list,
+        list,
+        ['xcrun', 'simctl', 'bootstatus', UDID, '-b'],
+        still,
+        defaults,
+        serve,
+      ],
       touched: wrote,
     },
     {

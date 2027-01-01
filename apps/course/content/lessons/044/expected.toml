@@ -1,0 +1,18 @@
+chapter = "That night had not come yet."
+key = "do not go looking for an answer elsewhere"
+outline = "Four Kings Which Shall Arise"
+source = "Haskell, SDP 90.1"
+slides = "Slides 44. Four Beasts from the Sea"
+pictures = 19
+wide = 11
+marks = [2, 3, 3, 3, 2, 2, 3]
+lookBack = 3
+notes = ["babylon", "belshazzar", "daniel", "greece", "medo-persia"]
+
+[[deeper]]
+chapter = "sdp-8"
+at = "sdp-90-1"
+
+[[deeper]]
+chapter = "dar-7"
+at = "dar-114-6"

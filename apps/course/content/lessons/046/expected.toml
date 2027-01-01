@@ -1,0 +1,26 @@
+chapter = "The next great emperor wanted the Christians as his friends."
+key = "330 B. C. [A. D.]"
+outline = "First by Force, Then by Flattery"
+source = "Haskell, SDP 224.3"
+slides = "Slides 46. The Church under the Emperors"
+pictures = 25
+wide = 17
+marks = [2, 2, 2, 3, 4, 1, 3, 2]
+lookBack = 3
+notes = ["rome"]
+
+[[deeper]]
+chapter = "gc-2"
+at = "gc-42-4"
+
+[[deeper]]
+chapter = "gc-3"
+at = "gc-49-2"
+
+[[deeper]]
+chapter = "aa-10"
+at = "aa-101-3"
+
+[[deeper]]
+chapter = "sdp-16"
+at = "sdp-225-2"

@@ -90,7 +90,7 @@ export const formatRemoteHit = (hit: EGWSchemas.SearchHit, index: number): strin
  *  different remedy, so each gets its own sentence. */
 const formatVectorAbsence = (reason: VectorAbsenceReason): string => {
   if (reason === 'absent') {
-    return 'lexical only — no vector index installed (build one with `bun run build:vectors`)';
+    return 'lexical only — no vector index installed (build one with `manna egw vectors`)';
   }
   if (reason === 'fingerprint') {
     return 'lexical only — the installed vector index was built by a different model';

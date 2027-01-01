@@ -1,0 +1,157 @@
+{
+  "ergo": "ergo v0.0.0-20261224182145-5b4af7e2abcd, Go go1.27.4",
+  "machine": "Apple M4 Pro, 12 cores, Darwin 27.0.0",
+  "runs": 40,
+  "bytes": {
+    "ergo": {
+      "manna": 12349554,
+      "vector-scan": 2316162
+    },
+    "empty": {
+      "empty": 1642674
+    },
+    "typescript": {
+      "manna": 94542818,
+      "vector-scan": 89358050
+    }
+  },
+  "rows": {
+    "ergo": {
+      "verse": {
+        "printed": 144,
+        "instructions": 32668420,
+        "peak": 4768368,
+        "rss": 10502144,
+        "cpu_us": 3667,
+        "start_us": 4029,
+        "wall_us": 4492,
+        "allocations": 1417,
+        "allocated": 17051536
+      },
+      "concordance": {
+        "printed": 13512,
+        "instructions": 52426645,
+        "peak": 11076208,
+        "rss": 16826368,
+        "cpu_us": 5703,
+        "start_us": 6043,
+        "wall_us": 6553,
+        "allocations": 4229,
+        "allocated": 18292552
+      },
+      "egw-lookup": {
+        "printed": 1324,
+        "instructions": 34084094,
+        "peak": 4932208,
+        "rss": 10649600,
+        "cpu_us": 3913,
+        "start_us": 4212,
+        "wall_us": 4720,
+        "allocations": 1524,
+        "allocated": 17045200
+      },
+      "egw-commentary": {
+        "printed": 510985,
+        "instructions": 148186926,
+        "peak": 33702536,
+        "rss": 39518208,
+        "cpu_us": 13133,
+        "start_us": 13478,
+        "wall_us": 14418,
+        "allocations": 46919,
+        "allocated": 37979120
+      },
+      "egw-search": {
+        "printed": 0,
+        "instructions": 29678041,
+        "peak": 4538992,
+        "rss": 8142848,
+        "cpu_us": 3144,
+        "start_us": 3999,
+        "wall_us": 3999,
+        "allocations": 907,
+        "allocated": 16942808
+      },
+      "vector-scan": {
+        "printed": 201,
+        "instructions": 2118782717,
+        "peak": 102171440,
+        "rss": 361889792,
+        "cpu_us": 136206,
+        "start_us": 135146,
+        "wall_us": 137738,
+        "allocations": 964184,
+        "allocated": 140402360
+      }
+    },
+    "empty": {
+      "empty": {
+        "printed": 0,
+        "instructions": 15880024,
+        "peak": 2720296,
+        "rss": 4194304,
+        "cpu_us": 1976,
+        "start_us": 2724,
+        "wall_us": 2724,
+        "allocations": 228,
+        "allocated": 16838288
+      }
+    },
+    "typescript": {
+      "verse": {
+        "printed": 144,
+        "instructions": 1649279377,
+        "peak": 81609472,
+        "rss": 107528192,
+        "cpu_us": 185566,
+        "start_us": 125654,
+        "wall_us": 127463
+      },
+      "concordance": {
+        "printed": 13512,
+        "instructions": 1612809843,
+        "peak": 82002712,
+        "rss": 109428736,
+        "cpu_us": 194149,
+        "start_us": 124582,
+        "wall_us": 127916
+      },
+      "egw-lookup": {
+        "printed": 1324,
+        "instructions": 1716059972,
+        "peak": 82985728,
+        "rss": 112689152,
+        "cpu_us": 203405,
+        "start_us": 126441,
+        "wall_us": 130336
+      },
+      "egw-commentary": {
+        "printed": 510985,
+        "instructions": 2116330455,
+        "peak": 92947272,
+        "rss": 127893504,
+        "cpu_us": 268901,
+        "start_us": 144953,
+        "wall_us": 149483
+      },
+      "egw-search": {
+        "printed": 2997,
+        "instructions": 2018029865,
+        "peak": 90489600,
+        "rss": 128663552,
+        "cpu_us": 259790,
+        "start_us": 150997,
+        "wall_us": 164867
+      },
+      "vector-scan": {
+        "printed": 201,
+        "instructions": 5383535115,
+        "peak": 466977824,
+        "rss": 495534080,
+        "cpu_us": 510783,
+        "start_us": 453345,
+        "wall_us": 461908
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+// Package sqlite is the files that `manna egw search` reads by SQL: the
+// paragraphs and the index of their words in the writings' file
+// (search.Corpus), and the topics' names (Topics).
+
+import json
+import manna/egw
+import manna/javascript
+import manna/search
+import manna/store
+import slices
+import sql
+import strings
+
+// Corpus is an open store of the writings.
+type Corpus { File store.Store } implements search.Corpus
+
+func query(c Corpus, statement string, args []sql.Value) []sql.Row fails search.Unavailable {
+	c.File.Query(statement, args) catch {
+	case store.Unavailable as e:
+		return search.Unavailable{Reason: e.Reason}
+	}
+}
+
+// Crowded counts the matches of a store that could have so many, by its last
+// row.
+func Crowded(c Corpus, terms string, limit int) bool fails search.Unavailable {
+	let last = try c.query("SELECT max(rowid) FROM paragraphs", []sql.Value{})
+	if store.Integer(last[0], 0) <= limit { return false }
+	let found = try c.query("SELECT count(*) FROM (SELECT 1 FROM paragraphs_fts WHERE paragraphs_fts MATCH ? LIMIT ?)", []sql.Value{sql.Text{S: terms}, sql.Int{N: int64(limit + 1)}})
+	store.Integer(found[0], 0) > limit
+}
+
+let columns = "b.book_id, b.book_code, b.book_title, b.book_author, p.ref_code, p.refcode_short, p.para_id, p.nodes_json, p.puborder, p.is_chapter_heading, p.element_subtype"
+
+func Scored(c Corpus, terms string, ask search.Ask, limit int) []search.Row fails search.Unavailable {
+	let (conditions, args) = seen(ask, ask.Book)
+	rows(try c.query(
+		"SELECT "+columns+", fts.rank FROM paragraphs p JOIN paragraphs_fts fts ON p.rowid = fts.rowid JOIN books b ON p.book_id = b.book_id WHERE paragraphs_fts MATCH ? AND "+conditions+" ORDER BY bm25(paragraphs_fts) LIMIT ?",
+		[]sql.Value{sql.Text{S: terms}}.Concat(args).Append(sql.Int{N: int64(limit)}),
+	))
+}
+
+func Named(c Corpus, ids []string, ask search.Ask) []search.Row fails search.Unavailable {
+	let (conditions, args) = seen(ask, None)
+	rows(try c.query(
+		"WITH wanted AS (SELECT DISTINCT value AS identity, substr(value, instr(value, ':') + 1) AS para_id FROM json_each(?)) SELECT "+columns+", 0.0 FROM wanted w CROSS JOIN paragraphs p ON p.para_id = w.para_id CROSS JOIN books b ON p.book_id = b.book_id WHERE b.book_code || ':' || p.para_id = w.identity AND "+conditions,
+		[]sql.Value{sql.Text{S: javascript.Compact(ids)}}.Concat(args),
+	))
+}
+
+// seen is the condition on a book b that ask may see it, and its values.
+func seen(ask search.Ask, book Option[string]) (string, []sql.Value) {
+	let mut conditions = []string{"(b.book_subtype IS NULL OR b.book_subtype <> 'ModernEnglish')"}
+	let mut args = []sql.Value{}
+	match book {
+	case Some as code:
+		conditions = conditions.Append("b.book_code = ? COLLATE NOCASE")
+		args = args.Append(sql.Text{S: code.Value})
+	case None:
+	}
+	match ask.Scope {
+	case search.White:
+		conditions = conditions.Append("b.book_author IN ('Ellen Gould White', 'Ellen G. White Estate')")
+	case search.Pioneer:
+		conditions = conditions.Append("b.book_author NOT IN ('Ellen Gould White', 'Ellen G. White Estate')")
+	case search.Whole:
+	}
+	if !ask.Apparatus {
+		conditions = conditions.Append("(b.book_type IS NULL OR b.book_type NOT IN ('dictionary', 'topicalindex', 'scriptindex', 'bible'))").Append("b.book_author <> 'Ellen G. White Estate'")
+	}
+	(strings.Join(conditions, " AND "), args)
+}
+
+func rows(found []sql.Row) []search.Row fails search.Unavailable {
+	let mut out = []search.Row{}
+	for row in found {
+		let code = store.Text(row, 1)
+		let ref = store.Text(row, 4)
+		let short = store.Optional(row, 5)
+		let raw = store.Optional(row, 6)
+		let nodes = json.Decode(json.Codec[[]egw.Node]{MaxBytes: 0, MaxDepth: 0}, store.Text(row, 7)) catch {
+		case _:
+			return search.Unavailable{Reason: "the text of paragraph " + code + " " + ref + " does not read"}
+		}
+		out = out.Append(search.Row{
+			ID:        identity(code, raw, ref),
+			Raw:       if raw.GetOr("") == "" { None } else { raw },
+			Place:     search.Place{Book: store.Integer(row, 0), Order: store.Integer(row, 8)},
+			Ref:       if short.GetOr("") != "" { short } else if ref != "" { Some[string]{Value: ref} } else { None },
+			Code:      code,
+			Title:     store.Text(row, 2),
+			Author:    store.Text(row, 3),
+			Text:      egw.PlainText(nodes),
+			Heading:   store.Integer(row, 9) == 1,
+			Furniture: egw.IsFurniture(store.Text(row, 10)),
+			Score:     match row.Values[11] {
+			case sql.Float as score:
+				-score.F
+			case _:
+				0.0
+			},
+		})
+	}
+	out
+}
+
+// identity is how the vectors name a paragraph: its book's code and its own id,
+// or its reference code without one.
+func identity(code string, raw Option[string], ref string) string { if raw.GetOr("") == "" { code + ":#" + ref } else { code + ":" + raw.GetOr("") } }
+
+// Cited is the first paragraph, book by book, whose code starts with that of ref
+// and whose page or paragraph is that of ref.
+func Cited(c Corpus, ref string) Option[search.Target] fails search.Unavailable {
+	let (code, place) = strings.CutOrAll(ref, " ")
+	let found = try c.query(
+		"SELECT b.book_id, b.book_code, b.book_title, p.para_id, p.refcode_short FROM paragraphs p JOIN books b ON p.book_id = b.book_id WHERE b.book_code LIKE ? AND (p.refcode_short LIKE ? OR p.refcode_short LIKE ?) ORDER BY b.book_code, p.puborder LIMIT 1",
+		[]sql.Value{sql.Text{S: code + "%"}, sql.Text{S: "% " + place}, sql.Text{S: "% " + place + ".%"}},
+	)
+	if len(found) == 0 { return None }
+	let row = found[0]
+	let raw = store.Optional(row, 3)
+	let short = store.Optional(row, 4).GetOr(ref)
+	Some[search.Target]{Value: search.Target{Ref: short, Code: store.Text(row, 1), Title: store.Text(row, 2), ID: identity(store.Text(row, 1), raw, short), Book: store.Integer(row, 0), Raw: if raw.GetOr("") == "" { None } else { raw }}}
+}
+
+func Outline(c Corpus, books []int) []search.Heading fails search.Unavailable {
+	slices.Transform(try c.query(
+		"SELECT book_id, puborder, element_type, content_text FROM paragraphs WHERE book_id IN (SELECT value FROM json_each(?)) AND is_chapter_heading = 1 AND element_type IN ('h1', 'h2', 'h3')",
+		[]sql.Value{sql.Text{S: javascript.Compact(books)}},
+	), func(row sql.Row) search.Heading { heading(row, store.Integer(row, 0), 1) })
+}
+
+func heading(row sql.Row, book int, from int) search.Heading { search.Heading{Book: book, Order: store.Integer(row, from), Level: egw.HeadingLevel(store.Text(row, from+1)), Title: store.Text(row, from+2)} }
+
+func Over(c Corpus, places []search.Place) []search.Above fails search.Unavailable {
+	slices.Transform(try c.query(
+		"WITH pos AS (SELECT json_extract(value, '$[0]') AS book_id, json_extract(value, '$[1]') AS puborder FROM json_each(?)) SELECT pos.book_id, pos.puborder, h.puborder, h.element_type, h.content_text FROM pos JOIN paragraphs h ON h.rowid = (SELECT p.rowid FROM paragraphs p WHERE p.book_id = pos.book_id AND p.puborder <= pos.puborder AND p.is_chapter_heading = 1 ORDER BY p.puborder DESC LIMIT 1)",
+		[]sql.Value{sql.Text{S: javascript.Compact(slices.Transform(places, func(place search.Place) []int { []int{place.Book, place.Order} }))}},
+	), func(row sql.Row) search.Above {
+		let place = search.Place{Book: store.Integer(row, 0), Order: store.Integer(row, 1)}
+		search.Above{Place: place, Heading: heading(row, place.Book, 2)}
+	})
+}
+
+func Books(c Corpus, ask search.Ask) []search.Book fails search.Unavailable {
+	let (conditions, args) = match ask.Book {
+	case Some as code:
+		("b.book_code = ?", []sql.Value{sql.Text{S: code.Value}})
+	case None:
+		seen(ask, None)
+	}
+	slices.Transform(
+		try c.query("SELECT b.book_code, b.book_author, b.book_type FROM books b WHERE "+conditions, args),
+		func(row sql.Row) search.Book { search.Book{Code: store.Text(row, 0), Author: store.Text(row, 1), Type: store.Text(row, 2)} },
+	)
+}

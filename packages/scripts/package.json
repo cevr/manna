@@ -13,7 +13,6 @@
     "test": "bun test --no-isolate --parallel=4 --timings=node_modules/.cache/bun-test/timings.json --update-timings --path-ignore-patterns='**/*.slow.test.*' src lint",
     "test:slow": "bun test --parallel=4 .slow.test.",
     "build:topics": "bun src/topics-compiler/main.ts",
-    "build:vectors": "bun src/vector-compiler/main.ts",
     "strongs:clean": "bun src/strongs-clean.ts",
     "dead-exports": "bun src/dead-exports.ts",
     "judged:measure": "bun --no-env-file src/judged/measure.ts",

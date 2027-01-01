@@ -45,7 +45,7 @@ export const simulatorId = async (name: string) => {
   return found;
 };
 
-/** The simulator booted, held muted from before it boots and seen to be held once it has. */
+/** The simulator booted, held muted from before it boots and seen to be held once it has, and iOS's PosterBoard told to draw no gallery at a boot (packages/sim/README.md, The poster store). */
 export const booted = async (udid: string) => {
   const held = async () => {
     const refused = await muted(simulator(udid));
@@ -54,6 +54,18 @@ export const booted = async (udid: string) => {
   await held();
   await tried(['xcrun', 'simctl', 'boot', simulator(udid)]);
   await run(['xcrun', 'simctl', 'bootstatus', simulator(udid), '-b']);
+  await run([
+    'xcrun',
+    'simctl',
+    'spawn',
+    simulator(udid),
+    'defaults',
+    'write',
+    'com.apple.PosterBoard.unprotectedUserDefaults',
+    'KEYNOTE_MODE',
+    '-bool',
+    'true',
+  ]);
   await held();
 };
 /** The simulator shut down and its mute ended, with the peak the app played into it printed. */
