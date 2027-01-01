@@ -8,6 +8,7 @@ bun run bench                       # measures, writes results.json
 bun run bench --original=packages/cli/bin/manna    # the TypeScript manna beside it
 bun run bench --check               # exits 1 when a number is above budgets.json
 bun run bench --set=20              # after a gain: tightens budgets.json, raises nothing
+bun run bench --set=20 --only=a-new-row            # the limits of that row alone
 bun run bench --only=verse,egw-lookup              # prints some commands, writes nothing
 ```
 
@@ -28,6 +29,8 @@ Megabytes are millions of bytes.
 | `egw-lookup`                               | 34.1            | 1716       | 4.9      | 83.0       | 1524        | 17.0          | 4.2       | 126        |
 | `egw-commentary`                           | 148.2           | 2116       | 33.7     | 92.9       | 46919       | 38.0          | 13.5      | 145        |
 | `egw-search`                               | 181.7           | 2039       | 10.9     | 92.7       | 5124        | 17.7          | 16.1      | 135        |
+| `egw-vectors`                              | 2824.2          | 10113      | 151.6    | 292.0      | 390324      | 209.8         | 419.7     | 1064       |
+| `egw-vectors-again`                        | 3451.1          | 13573      | 71.4     | 96.2       | 1715259     | 376.6         | 254.0     | 1452       |
 | `vector-scan`                              | 2118.8          | 5384       | 102.2    | 467.0      | 964184      | 140.4         | 135.1     | 453        |
 
 | Binary, bytes    | Ergo       | TypeScript |
@@ -42,6 +45,10 @@ Megabytes are millions of bytes.
 - No command of the port reaches the scan of `vectors.bvi` yet, so `vector-scan`
   is `ergo/cmd/vector-scan`, on one task: it reads the artifact and answers one
   question. The TypeScript one is `parity/vectors-original.ts`, compiled.
+- `egw-vectors` builds the index of 2,950 made paragraphs from nothing, and
+  `egw-vectors-again` finds nothing to do over 59,000. The model is a small one
+  made here, so the rows are the work around it and say nothing of the real one's
+  rate (`ergo/vectors/MEASURE.md`). Both were measured a day later than the others.
 - 16.8 MB of what each program allocates is one block by which Ergo's runtime
   sets its heap floor. It is not touched, so it is not in the peak.
 - The peak is the process's own memory. `rss` in `results.json` holds also the
@@ -78,18 +85,20 @@ Held: instructions, peak, allocations, allocated bytes, and the binaries' sizes.
 Time is told, not held, since it follows the load.
 
 A limit is the highest of 20 series plus their spread, highest less lowest. Every
-second series ran beside a busy process on each core. A number over its limit is
+second series ran beside a busy process on each core, but for the two `egw-vectors`
+rows: theirs ran with `--set=20 --quiet`, which starts none, at a load of 14 to 59
+from other work. A number over its limit is
 measured again, up to four times, in new stores, and the best counts. `--set`
 never raises a limit: one that must rise is deleted by hand, in a commit that says
 why. Another compiler or machine gives other numbers, and a failure says so.
 
-| Metric          | Room above the middle series, by row                 |
-| --------------- | ---------------------------------------------------- |
-| instructions    | 0.5 to 7.4% (`vector-scan`; the others 4.2% at most) |
-| peak            | 0.3 to 9.4% (`vector-scan`; the others 1.3% at most) |
-| allocations     | 0.11% at most                                        |
-| allocated bytes | 0.005% at most                                       |
-| binary size     | none                                                 |
+| Metric          | Room above the middle series, by row                                           |
+| --------------- | ------------------------------------------------------------------------------ |
+| instructions    | 0.5 to 7.4% (`vector-scan`; the others 4.2% at most)                           |
+| peak            | 0.3 to 9.4% (`vector-scan`; `egw-vectors-again` 4.5%, the others 1.5% at most) |
+| allocations     | 0.11% at most                                                                  |
+| allocated bytes | 0.1% (`egw-vectors-again`; the others 0.03% at most)                           |
+| binary size     | none                                                                           |
 
 `--check` first measures `verse` from two copies of the checkout (`place.ts`): one
 at a short path, one 200 bytes longer with a longer PATH and TMPDIR and more

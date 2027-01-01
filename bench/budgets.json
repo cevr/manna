@@ -121,6 +121,42 @@
         "measured": 140402360,
         "limit": 140402384
       }
+    },
+    "egw-vectors": {
+      "instructions": {
+        "measured": 2809824845,
+        "limit": 2929173126
+      },
+      "peak": {
+        "measured": 151553104,
+        "limit": 153748536
+      },
+      "allocations": {
+        "measured": 390388,
+        "limit": 390569
+      },
+      "allocated": {
+        "measured": 209776160,
+        "limit": 209804320
+      }
+    },
+    "egw-vectors-again": {
+      "instructions": {
+        "measured": 3500384377,
+        "limit": 3584074115
+      },
+      "peak": {
+        "measured": 71025360,
+        "limit": 74252984
+      },
+      "allocations": {
+        "measured": 1715278,
+        "limit": 1715327
+      },
+      "allocated": {
+        "measured": 376636984,
+        "limit": 377026360
+      }
     }
   }
 }

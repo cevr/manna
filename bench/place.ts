@@ -26,6 +26,8 @@ class Depends extends Schema.TaggedError<Depends>()('Depends', { said: Schema.St
 
 /** The files the bench is made of, besides the packages. */
 const PARTS = ['bench', 'ergo', 'ergo-toolchain.json', 'package.json', 'tsconfig.json'];
+/** What they import that no program is built from. */
+const LINKED = ['node_modules', 'packages', 'parity'];
 
 const summary = ({ shipped, counted }: typeof Readings.Type) => {
   const seen = Arr.groupBy(
@@ -62,7 +64,9 @@ export const samePlace = Effect.fn('samePlace')(function* (root: string, ergo: s
     yield* Effect.forEach(PARTS, (part) =>
       run(['cp', '-cR', path.join(root, part), path.join(cwd, part)], { cwd: root }),
     );
-    yield* fs.symlink(path.join(root, 'node_modules'), path.join(cwd, 'node_modules'));
+    yield* Effect.forEach(LINKED, (part) =>
+      fs.symlink(path.join(root, part), path.join(cwd, part)),
+    );
     const to = path.join(top, `${name.slice(0, 1)}.json`);
     yield* run([process.execPath, 'bench/run.ts', `--place=${to}`], {
       cwd,

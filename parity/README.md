@@ -19,9 +19,14 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   and the sha256 of every store file the suite reads.
 - `run.ts --case=<suite> --seed=N [--binary=bin/manna-ergo]`: refuses to run when
   a store differs from the header, then compares stdout, stderr and the exit
-  status byte for byte. A usage step compares only its exit status and that
+  status byte for byte. With `--alone` a copy of the binary runs with no TypeScript
+  binary beside it, so a command that is handed on fails. A usage step compares only its exit status and that
   stderr is not empty (help layout is Ergo's own). A step that `fails` compares
   also all that was printed before the failure's own words.
+- `law.sh --case=<suite>`: the whole proof of one command, from a clone with nothing
+  built. It installs the packages, builds the compiler that `ergo-toolchain.json` pins
+  (or takes `ERGO`) and both programs, then runs `run.ts --alone` and `mutants.ts` with
+  both seeds, `handoff.ts`, and the suite's own checks (`MORE` in `law.ts`).
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
   `mutate.ts` (drops the last newline, swaps the exit status, reorders JSON keys,
   drops stderr, empties stdout, reverses the arguments); each must fail `run.ts`, and the unchanged
@@ -49,6 +54,9 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   and without, each answering as it does alone; and what a line does at a lock that
   outlasts its wait. `egw add` needs the TypeScript binary as `manna-ts` beside
   `--binary`.
+- `egw-vectors-stop.ts [--binary=…]`: `egw vectors` stopped by SIGINT and by SIGTERM
+  among the texts of a tier, then run again: its status, what it kept, and the same
+  index as without a stop, by a model that gives a text one vector in every batch.
 - `surroundings.ts [--law=dotenv|folder] [--seed=N]`: 30 generated folders of `.env`
   files read as the compiled TypeScript binary reads them; and the lines that need
   the documents' folder when no TypeScript binary says where it is.

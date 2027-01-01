@@ -1,0 +1,433 @@
+{
+  "header": {
+    "reference": "c778c2c2765fc5b206450a9b7422ce3ef24220cc",
+    "stores": {}
+  },
+  "cases": {
+    "builds in turn, 42#0": {
+      "out": "embedded 1,377 texts; the index holds 1,534 paragraphs\n  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 55 of 915 paragraphs have a vector (8 books)\n",
+      "err": "  kept books: 0 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 228 paragraphs have a vector (2 books)\n  other books: 0 of 1,140 paragraphs have a vector (11 books)\n  reference works: 0 of 915 paragraphs have a vector (8 books)\n1,377 texts to embed\nindex written: 256 paragraphs\nindex written: 476 paragraphs\nindex written: 1,534 paragraphs\n",
+      "code": 0
+    },
+    "builds in turn, 42#1": {
+      "out": "embedded 123 texts; the index holds 1,534 paragraphs\n  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 55 of 915 paragraphs have a vector (8 books)\n",
+      "err": "  kept books: 106 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 215 of 228 paragraphs have a vector (2 books)\n  other books: 1,035 of 1,140 paragraphs have a vector (11 books)\n  reference works: 55 of 915 paragraphs have a vector (8 books)\n123 texts to embed\nindex written: 1,416 paragraphs\nindex written: 1,429 paragraphs\nindex written: 1,534 paragraphs\n",
+      "code": 0
+    },
+    "builds in turn, 42#2": {
+      "out": "embedded 64 texts; the index holds 82 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 3 of 15 paragraphs have a vector (2 books)\n  other books: 7 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n64 texts to embed\nindex written: 23 paragraphs\nindex written: 37 paragraphs\nindex written: 82 paragraphs\n",
+      "code": 0
+    },
+    "builds in turn, 42#3": {
+      "out": "embedded 0 texts; the index holds 1,534 paragraphs\n  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 55 of 915 paragraphs have a vector (8 books)\n",
+      "err": "  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 55 of 915 paragraphs have a vector (8 books)\n0 texts to embed\nindex written: 1,534 paragraphs\n",
+      "code": 0
+    },
+    "builds in turn, 42#4": {
+      "out": "embedded 0 texts; the index holds 82 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n0 texts to embed\nindex written: 82 paragraphs\n",
+      "code": 0
+    },
+    "builds in turn, 42#5": {
+      "out": "embedded 0 texts; the index holds 82 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "builds in turn, 42:home/.bible/vectors.bvi": {
+      "out": "38e42ad6c8dc3fbfe422cd607d451b1f16e4f8be76afb3bf0f2cfddfc0a274f8",
+      "err": "",
+      "code": 0
+    },
+    "builds in turn, 42:home/.bible/vectors.library.bvi": {
+      "out": "8b2684b5300026f331a5a970c590de0025eeebdda8c18af8d0e2f532f73d701c",
+      "err": "",
+      "code": 0
+    },
+    "builds in turn, 42:home/.bible/vectors.reference.bvi": {
+      "out": "b88a36ea0576e18fe5363de7c4efcfa2afc4f4f5c8fd15977d233e66c32b9e75",
+      "err": "",
+      "code": 0
+    },
+    "builds in turn, 42:home/.bible/vectors.db": {
+      "out": "beeba1369078287616ce7e42b1c87f519c0047cdf17db8d37310278d072c0eeb",
+      "err": "",
+      "code": 0
+    },
+    "a corpus, again, and changed#0": {
+      "out": "embedded 2,236 texts; the index holds 2,394 paragraphs\n  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 915 of 915 paragraphs have a vector (8 books)\n",
+      "err": "  kept books: 0 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 228 paragraphs have a vector (2 books)\n  other books: 0 of 1,140 paragraphs have a vector (11 books)\n  reference works: 0 of 915 paragraphs have a vector (8 books)\n2,236 texts to embed\nindex written: 256 paragraphs\nindex written: 476 paragraphs\nindex written: 1,534 paragraphs\nindex written: 2,394 paragraphs\n",
+      "code": 0
+    },
+    "a corpus, again, and changed#1": {
+      "out": "{\n  \"adopted\": 0,\n  \"embedded\": 0,\n  \"paragraphs\": 2394,\n  \"written\": false,\n  \"coverage\": [\n    {\n      \"tier\": \"kept books\",\n      \"books\": 1,\n      \"paragraphs\": 111,\n      \"held\": 111\n    },\n    {\n      \"tier\": \"the KJV and local books\",\n      \"books\": 2,\n      \"paragraphs\": 228,\n      \"held\": 228\n    },\n    {\n      \"tier\": \"other books\",\n      \"books\": 11,\n      \"paragraphs\": 1140,\n      \"held\": 1140\n    },\n    {\n      \"tier\": \"reference works\",\n      \"books\": 8,\n      \"paragraphs\": 915,\n      \"held\": 915\n    }\n  ]\n}\n",
+      "err": "  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 915 of 915 paragraphs have a vector (8 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "a corpus, again, and changed#2": {
+      "out": "{\n  \"adopted\": 0,\n  \"embedded\": 199,\n  \"paragraphs\": 2394,\n  \"written\": true,\n  \"coverage\": [\n    {\n      \"tier\": \"kept books\",\n      \"books\": 1,\n      \"paragraphs\": 111,\n      \"held\": 111\n    },\n    {\n      \"tier\": \"the KJV and local books\",\n      \"books\": 2,\n      \"paragraphs\": 228,\n      \"held\": 228\n    },\n    {\n      \"tier\": \"other books\",\n      \"books\": 11,\n      \"paragraphs\": 1140,\n      \"held\": 1140\n    },\n    {\n      \"tier\": \"reference works\",\n      \"books\": 8,\n      \"paragraphs\": 915,\n      \"held\": 915\n    }\n  ]\n}\n",
+      "err": "  kept books: 106 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 215 of 228 paragraphs have a vector (2 books)\n  other books: 1,035 of 1,140 paragraphs have a vector (11 books)\n  reference works: 839 of 915 paragraphs have a vector (8 books)\n199 texts to embed\nindex written: 2,200 paragraphs\nindex written: 2,213 paragraphs\nindex written: 2,318 paragraphs\nindex written: 2,394 paragraphs\n",
+      "code": 0
+    },
+    "a corpus, again, and changed#3": {
+      "out": "embedded 0 texts; the index holds 2,394 paragraphs\n  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 915 of 915 paragraphs have a vector (8 books)\n",
+      "err": "  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 915 of 915 paragraphs have a vector (8 books)\n0 texts to embed\nindex written: 2,394 paragraphs\n",
+      "code": 0
+    },
+    "a corpus, again, and changed:home/.bible/vectors.bvi": {
+      "out": "1e073b5ec1d4b8659a22d537ac11e404da1dfdb708f3025da8f4aebf0c6451b5",
+      "err": "",
+      "code": 0
+    },
+    "a corpus, again, and changed:home/.bible/vectors.library.bvi": {
+      "out": "633e8a0728b98b215c33de8fecbabc179a615e1a7e06ffb0ae001740d92687e6",
+      "err": "",
+      "code": 0
+    },
+    "a corpus, again, and changed:home/.bible/vectors.reference.bvi": {
+      "out": "15922133dc897d9ee215a35347f5710b8bb2d448c20a61e6e6a28278a7fd5b31",
+      "err": "",
+      "code": 0
+    },
+    "a corpus, again, and changed:home/.bible/vectors.db": {
+      "out": "102a5820cab8448065b1850322e1c11f2938d74655162bd2f5053fc44717a694",
+      "err": "",
+      "code": 0
+    },
+    "without the reference works, then with them#0": {
+      "out": "embedded 67 texts; the index holds 82 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n67 texts to embed\nindex written: 7 paragraphs\nindex written: 35 paragraphs\nindex written: 82 paragraphs\n",
+      "code": 0
+    },
+    "without the reference works, then with them#1": {
+      "out": "{\n  \"adopted\": 0,\n  \"embedded\": 0,\n  \"paragraphs\": 82,\n  \"written\": false,\n  \"coverage\": [\n    {\n      \"tier\": \"kept books\",\n      \"books\": 1,\n      \"paragraphs\": 7,\n      \"held\": 7\n    },\n    {\n      \"tier\": \"the KJV and local books\",\n      \"books\": 2,\n      \"paragraphs\": 15,\n      \"held\": 15\n    },\n    {\n      \"tier\": \"other books\",\n      \"books\": 8,\n      \"paragraphs\": 54,\n      \"held\": 54\n    },\n    {\n      \"tier\": \"reference works\",\n      \"books\": 5,\n      \"paragraphs\": 38,\n      \"held\": 6\n    }\n  ]\n}\n",
+      "err": "  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "without the reference works, then with them#2": {
+      "out": "embedded 32 texts; the index holds 114 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n32 texts to embed\nindex written: 114 paragraphs\n",
+      "code": 0
+    },
+    "without the reference works, then with them:home/.bible/vectors.bvi": {
+      "out": "dc4a672b3f69b6a998ee523b50d834d25a278a55ddfe996dbba56140e4c22565",
+      "err": "",
+      "code": 0
+    },
+    "without the reference works, then with them:home/.bible/vectors.library.bvi": {
+      "out": "74eb236b8dad3ae70713795763191a28cbaef8bc7d741e844761f02ab1d80ae7",
+      "err": "",
+      "code": 0
+    },
+    "without the reference works, then with them:home/.bible/vectors.reference.bvi": {
+      "out": "c260b4d3bf1b1d4aeca347d3ce04649e9fcee307ab84ac6256275b4651eb985a",
+      "err": "",
+      "code": 0
+    },
+    "without the reference works, then with them:home/.bible/vectors.db": {
+      "out": "233a62e1297b68ccaee860e5f7f448b9a609f0e52a5134c5576076e392a1f13f",
+      "err": "",
+      "code": 0
+    },
+    "only a part of the books#0": {
+      "out": "embedded 67 texts; the index holds 82 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 6 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n67 texts to embed\nindex written: 7 paragraphs\nindex written: 35 paragraphs\nindex written: 82 paragraphs\n",
+      "code": 0
+    },
+    "only a part of the books:home/.bible/vectors.bvi": {
+      "out": "cb9f87aa7ca51849576e53dffff938b983534825730e99f1b477e2504f2a5dff",
+      "err": "",
+      "code": 0
+    },
+    "only a part of the books:home/.bible/vectors.library.bvi": {
+      "out": "74eb236b8dad3ae70713795763191a28cbaef8bc7d741e844761f02ab1d80ae7",
+      "err": "",
+      "code": 0
+    },
+    "only a part of the books:home/.bible/vectors.reference.bvi": {
+      "out": "433330722c6cf79ea3c74f6fedafaf64b324cc5e30d8016fec5b365e6fff165c",
+      "err": "",
+      "code": 0
+    },
+    "only a part of the books:home/.bible/vectors.db": {
+      "out": "bce4b282e72d5b59548fedb63eb43edb961e6d9a391b85d939d17cc0c6926289",
+      "err": "",
+      "code": 0
+    },
+    "an installed index#0": {
+      "out": "{\n  \"adopted\": 1758,\n  \"embedded\": 607,\n  \"paragraphs\": 2394,\n  \"written\": true,\n  \"coverage\": [\n    {\n      \"tier\": \"kept books\",\n      \"books\": 1,\n      \"paragraphs\": 111,\n      \"held\": 111\n    },\n    {\n      \"tier\": \"the KJV and local books\",\n      \"books\": 2,\n      \"paragraphs\": 228,\n      \"held\": 228\n    },\n    {\n      \"tier\": \"other books\",\n      \"books\": 11,\n      \"paragraphs\": 1140,\n      \"held\": 1140\n    },\n    {\n      \"tier\": \"reference works\",\n      \"books\": 8,\n      \"paragraphs\": 915,\n      \"held\": 915\n    }\n  ]\n}\n",
+      "err": "took 1,758 vectors from the installed index; 162 paragraphs changed since it was built\n  kept books: 86 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 169 of 228 paragraphs have a vector (2 books)\n  other books: 856 of 1,140 paragraphs have a vector (11 books)\n  reference works: 676 of 915 paragraphs have a vector (8 books)\n607 texts to embed\nindex written: 1,812 paragraphs\nindex written: 1,871 paragraphs\nindex written: 2,155 paragraphs\nindex written: 2,394 paragraphs\n",
+      "code": 0
+    },
+    "an installed index#1": {
+      "out": "embedded 0 texts; the index holds 2,394 paragraphs\n  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 915 of 915 paragraphs have a vector (8 books)\n",
+      "err": "  kept books: 111 of 111 paragraphs have a vector (1 books)\n  the KJV and local books: 228 of 228 paragraphs have a vector (2 books)\n  other books: 1,140 of 1,140 paragraphs have a vector (11 books)\n  reference works: 915 of 915 paragraphs have a vector (8 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "an installed index:installed/vectors.bvi": {
+      "out": "9b16d686c6314068bc26fe8d083a520dd41836d5073f63fe32679b48f77bc5fb",
+      "err": "",
+      "code": 0
+    },
+    "an installed index:installed/vectors.library.bvi": {
+      "out": "5ed12e8e1ca9a17881398415cd19f0313407283d05c9fd8e76cfb73239db7162",
+      "err": "",
+      "code": 0
+    },
+    "an installed index:installed/vectors.reference.bvi": {
+      "out": "eb71ea7bedd4d556b57ebf651f6da490f28aa6733ec3f3150e277989c49a0a30",
+      "err": "",
+      "code": 0
+    },
+    "an installed index:installed/vectors.db": {
+      "out": "ab0009858b563310bb7106f8368ab772d07e1d89fbe706fa6994dda4fd00f1a4",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken#0": {
+      "out": "embedded 99 texts; the index holds 114 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n99 texts to embed\nindex written: 7 paragraphs\nindex written: 35 paragraphs\nindex written: 82 paragraphs\nindex written: 114 paragraphs\n",
+      "code": 0
+    },
+    "an index that cannot be taken#1": {
+      "out": "embedded 99 texts; the index holds 114 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n99 texts to embed\nindex written: 7 paragraphs\nindex written: 35 paragraphs\nindex written: 82 paragraphs\nindex written: 114 paragraphs\n",
+      "code": 0
+    },
+    "an index that cannot be taken:other/vectors.bvi": {
+      "out": "dc4a672b3f69b6a998ee523b50d834d25a278a55ddfe996dbba56140e4c22565",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:other/vectors.library.bvi": {
+      "out": "74eb236b8dad3ae70713795763191a28cbaef8bc7d741e844761f02ab1d80ae7",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:other/vectors.reference.bvi": {
+      "out": "c260b4d3bf1b1d4aeca347d3ce04649e9fcee307ab84ac6256275b4651eb985a",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:other/vectors.db": {
+      "out": "233a62e1297b68ccaee860e5f7f448b9a609f0e52a5134c5576076e392a1f13f",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:cut/vectors.bvi": {
+      "out": "dc4a672b3f69b6a998ee523b50d834d25a278a55ddfe996dbba56140e4c22565",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:cut/vectors.library.bvi": {
+      "out": "74eb236b8dad3ae70713795763191a28cbaef8bc7d741e844761f02ab1d80ae7",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:cut/vectors.reference.bvi": {
+      "out": "c260b4d3bf1b1d4aeca347d3ce04649e9fcee307ab84ac6256275b4651eb985a",
+      "err": "",
+      "code": 0
+    },
+    "an index that cannot be taken:cut/vectors.db": {
+      "out": "233a62e1297b68ccaee860e5f7f448b9a609f0e52a5134c5576076e392a1f13f",
+      "err": "",
+      "code": 0
+    },
+    "a model that is not there, then is#0": {
+      "out": "",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n99 texts to embed\n(failed)\n",
+      "code": 1
+    },
+    "a model that is not there, then is#1": {
+      "out": "embedded 99 texts; the index holds 114 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n99 texts to embed\nindex written: 7 paragraphs\nindex written: 35 paragraphs\nindex written: 82 paragraphs\nindex written: 114 paragraphs\n",
+      "code": 0
+    },
+    "a model that is not there, then is#2": {
+      "out": "{\n  \"adopted\": 0,\n  \"embedded\": 0,\n  \"paragraphs\": 114,\n  \"written\": false,\n  \"coverage\": [\n    {\n      \"tier\": \"kept books\",\n      \"books\": 1,\n      \"paragraphs\": 7,\n      \"held\": 7\n    },\n    {\n      \"tier\": \"the KJV and local books\",\n      \"books\": 2,\n      \"paragraphs\": 15,\n      \"held\": 15\n    },\n    {\n      \"tier\": \"other books\",\n      \"books\": 8,\n      \"paragraphs\": 54,\n      \"held\": 54\n    },\n    {\n      \"tier\": \"reference works\",\n      \"books\": 5,\n      \"paragraphs\": 38,\n      \"held\": 38\n    }\n  ]\n}\n",
+      "err": "  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "a model that is not there, then is:home/.bible/vectors.bvi": {
+      "out": "dc4a672b3f69b6a998ee523b50d834d25a278a55ddfe996dbba56140e4c22565",
+      "err": "",
+      "code": 0
+    },
+    "a model that is not there, then is:home/.bible/vectors.library.bvi": {
+      "out": "74eb236b8dad3ae70713795763191a28cbaef8bc7d741e844761f02ab1d80ae7",
+      "err": "",
+      "code": 0
+    },
+    "a model that is not there, then is:home/.bible/vectors.reference.bvi": {
+      "out": "c260b4d3bf1b1d4aeca347d3ce04649e9fcee307ab84ac6256275b4651eb985a",
+      "err": "",
+      "code": 0
+    },
+    "a model that is not there, then is:home/.bible/vectors.db": {
+      "out": "233a62e1297b68ccaee860e5f7f448b9a609f0e52a5134c5576076e392a1f13f",
+      "err": "",
+      "code": 0
+    },
+    "no corpus#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "no corpus#1": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "no corpus#2": {
+      "out": "embedded 0 texts; the index holds 0 paragraphs\n  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "no corpus#3": {
+      "out": "{\n  \"adopted\": 0,\n  \"embedded\": 0,\n  \"paragraphs\": 0,\n  \"written\": false,\n  \"coverage\": [\n    {\n      \"tier\": \"kept books\",\n      \"books\": 1,\n      \"paragraphs\": 0,\n      \"held\": 0\n    },\n    {\n      \"tier\": \"the KJV and local books\",\n      \"books\": 2,\n      \"paragraphs\": 0,\n      \"held\": 0\n    },\n    {\n      \"tier\": \"other books\",\n      \"books\": 8,\n      \"paragraphs\": 0,\n      \"held\": 0\n    },\n    {\n      \"tier\": \"reference works\",\n      \"books\": 5,\n      \"paragraphs\": 0,\n      \"held\": 0\n    }\n  ]\n}\n",
+      "err": "  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "no corpus#4": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "no corpus:home/.bible/vectors.bvi": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "no corpus:home/.bible/vectors.library.bvi": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "no corpus:home/.bible/vectors.reference.bvi": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "no corpus:home/.bible/vectors.db": {
+      "out": "486ab5d9f57504747e631b4f6f39b6895712164e1a63ec67fc6c9a005349288b",
+      "err": "",
+      "code": 0
+    },
+    "a daemon that holds the old index#0": {
+      "out": "embedded 99 texts; the index holds 114 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n99 texts to embed\nindex written: 7 paragraphs\nindex written: 35 paragraphs\nindex written: 82 paragraphs\nindex written: 114 paragraphs\n",
+      "code": 0
+    },
+    "a daemon that holds the old index#1": {
+      "out": "embedded 0 texts; the index holds 114 paragraphs\n  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 7 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 15 of 15 paragraphs have a vector (2 books)\n  other books: 54 of 54 paragraphs have a vector (8 books)\n  reference works: 38 of 38 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "a daemon that holds the old index:home/daemon.log": {
+      "out": "Request daemon.shutdown null\n",
+      "err": "",
+      "code": 0
+    },
+    "a daemon that holds the old index:home/.bible/vectors.bvi": {
+      "out": "dc4a672b3f69b6a998ee523b50d834d25a278a55ddfe996dbba56140e4c22565",
+      "err": "",
+      "code": 0
+    },
+    "a daemon that holds the old index:home/.bible/vectors.library.bvi": {
+      "out": "74eb236b8dad3ae70713795763191a28cbaef8bc7d741e844761f02ab1d80ae7",
+      "err": "",
+      "code": 0
+    },
+    "a daemon that holds the old index:home/.bible/vectors.reference.bvi": {
+      "out": "c260b4d3bf1b1d4aeca347d3ce04649e9fcee307ab84ac6256275b4651eb985a",
+      "err": "",
+      "code": 0
+    },
+    "a daemon that holds the old index:home/.bible/vectors.db": {
+      "out": "233a62e1297b68ccaee860e5f7f448b9a609f0e52a5134c5576076e392a1f13f",
+      "err": "",
+      "code": 0
+    },
+    "flags 42#0": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"2 occurrences\". Expected: at most 1 value\n",
+      "code": 1
+    },
+    "flags 42#1": {
+      "out": "embedded 0 texts; the index holds 0 paragraphs\n  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "flags 42#2": {
+      "out": "embedded 0 texts; the index holds 0 paragraphs\n  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "flags 42#3": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --json: \"maybe\". Expected \"true\" | \"yes\" | \"on\" | \"1\" | \"y\" | \"false\" | \"no\" | \"off\" | \"0\" | \"n\"\n",
+      "code": 1
+    },
+    "flags 42#4": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --threads: \"x\". Expected a string representing a finite number\n",
+      "code": 1
+    },
+    "flags 42#5": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Invalid value for flag --threads: \"1.5\". Expected an integer\n",
+      "code": 1
+    },
+    "flags 42#6": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing value for flag --threads. Expected a string representing a finite number\n",
+      "code": 1
+    },
+    "flags 42#7": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Missing value for flag --threads. Expected: integer\n",
+      "code": 1
+    },
+    "flags 42#8": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --thread in command manna egw vectors\n\n  Did you mean this?\n    --threads\n",
+      "code": 1
+    },
+    "flags 42#9": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unrecognized flag: --skip in command manna egw vectors\n",
+      "code": 1
+    },
+    "flags 42#10": {
+      "out": "embedded 0 texts; the index holds 0 paragraphs\n  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n",
+      "err": "  kept books: 0 of 0 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 0 paragraphs have a vector (2 books)\n  other books: 0 of 0 paragraphs have a vector (8 books)\n  reference works: 0 of 0 paragraphs have a vector (5 books)\n0 texts to embed\n",
+      "code": 0
+    },
+    "flags 42#11": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "\nERROR\n  Unexpected positional arguments: \"a\", \"word\"\n",
+      "code": 1
+    },
+    "flags 42#12": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags 42#13": {
+      "out": "DESCRIPTION\n  Build the index `manna egw search` finds paragraphs by meaning in, over every book in the corpus, the pioneer line first. Run it after a book is added, downloaded or changed: only new text is embedded. It can be stopped at any time and goes on where it stopped; the whole corpus takes hours\n\nUSAGE\n  manna egw vectors [flags]\n\nFLAGS\n  --json               Output what the build did as JSON; its progress goes to stderr\n  --threads integer    Threads the model may use (default 4)\n  --skip-reference     Leave the dictionaries, indexes and Bibles for a later run\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n",
+      "err": "",
+      "code": 0
+    },
+    "flags 42#14": {
+      "out": "",
+      "err": "  kept books: 0 of 7 paragraphs have a vector (1 books)\n  the KJV and local books: 0 of 15 paragraphs have a vector (2 books)\n  other books: 0 of 54 paragraphs have a vector (8 books)\n  reference works: 0 of 38 paragraphs have a vector (5 books)\n99 texts to embed\n(failed)\n",
+      "code": 1
+    },
+    "flags 42#15": {
+      "out": "USAGE\n  manna egw <subcommand> [flags] [<query...>]\n\nARGUMENTS\n  query... string     (optional)\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|powershell|sh|pwsh>                    Print shell completion script (choices: bash, zsh, fish, powershell, sh, pwsh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n\nSUBCOMMANDS\n  books         \n  catalog       \n  download      \n  study         \n  search        \n  lookup        \n  commentary    \n  sync          Mirror the remote EGW catalog into the local corpus\n  relink        Read the Bible links of installed books again from their paragraphs\n  report        Read the weekly corpus sync's report\n  daemon        \n  add           Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus\n  remove        Remove a book that egw add added; a library book is refused\n  vectors       Build the index egw search finds paragraphs by meaning in\n",
+      "err": "",
+      "code": 0
+    }
+  }
+}

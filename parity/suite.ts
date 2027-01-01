@@ -24,12 +24,14 @@ export type Environment = Readonly<{ [name: string]: string }>;
 /** Steps that share one scratch world, in order. `watch` names files under the
  *  world whose text at the session's end is compared too, such as
  *  `home/host-calls.log`, what the fake `osascript` was asked. `trees` names
- *  folders of which every name, mode and byte is. */
+ *  folders of which every name, mode and byte is. `digests` names files too large
+ *  for a record, of which the sha256 is: of a store of SQLite, of its rows. */
 export interface Session {
   readonly name: string;
   readonly steps: ReadonlyArray<Step>;
   readonly watch?: ReadonlyArray<string>;
   readonly trees?: ReadonlyArray<string>;
+  readonly digests?: ReadonlyArray<string>;
 }
 
 /** The scratch folder a session runs in. */

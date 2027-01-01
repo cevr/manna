@@ -1,0 +1,83 @@
+import manna/javascript
+import manna/pioneers
+import slices
+import strings
+import utf8
+
+func text(length int) Document { Document{Name: "", Text: strings.Repeat("a", length), Hash: "", Updated: ""} }
+
+// BatchesKeepTheirBounds: a batch has at most 16 texts and, unless it is one long
+// text, at most 16,000 units with its padding; the texts come out the shortest
+// first and none is lost.
+law BatchesKeepTheirBounds(lengths []uint16) {
+	let mut texts = []Document{}
+	for n in lengths { texts = texts.Append(text(1 + int(n)%3000)) }
+	let mut count = 0
+	let mut last = 0
+	for batch in batchesOf(texts) {
+		for each in batch {
+			if len(each.Text) < last { return false }
+			last = len(each.Text)
+		}
+		if len(batch) == 0 || len(batch) > 16 || (len(batch) > 1 && len(batch)*last > 16000) { return false }
+		count += len(batch)
+	}
+	count == len(texts)
+}
+
+// ABatchIsFullBeforeTheNext: the cut is the original's, which no text is moved
+// over.
+test ABatchIsFullBeforeTheNext {
+	let sizes = func(lengths []int) []int { slices.Transform(batchesOf(slices.Transform(lengths, text)), func(b []Document) int { len(b) }) }
+	assert sizes(slices.Repeat([]int{1000}, 17)) == []int{16, 1}
+	assert sizes(slices.Repeat([]int{900}, 17)) == []int{16, 1}
+	assert sizes(slices.Repeat([]int{1001}, 17)) == []int{15, 2}
+	assert sizes([]int{20000, 17000, 1}) == []int{1, 1, 1}
+	assert sizes([]int{}) == []int{}
+}
+
+// LengthIsJavaScripts: a character past U+FFFF counts twice.
+law LengthIsJavaScripts(drawn string) { !utf8.ValidString(drawn) || length(drawn) == len(javascript.Units(drawn)) }
+
+test LengthCountsUnits { assert length("aé漢😀") == 5 }
+
+// BooksAreOrderedByUnits: U+1F600 comes before U+FB01 in JavaScript, and after it
+// in UTF-8.
+test BooksAreOrderedByUnits {
+	let book = func(code string, part int) Book { Book{ID: 1, Code: code, Tier: 2, Part: part} }
+	assert byCode([]Book{book("ﬁ", 1), book("B", 1), book("😀", 1), book("A", 2), book("B", 1), book("BA", 1)}, 1) == []int{1, 4, 5, 2, 0}
+}
+
+test ABookHasItsTierAndItsPart {
+	let rows = []Row{
+		Row{ID: 9004, Code: "DICT", Author: "William Smith", Type: "dictionary"},
+		Row{ID: 9001, Code: "OWN", Author: "A", Type: "dictionary"},
+		Row{ID: 1965, Code: "KJV", Author: "Bible", Type: "bible"},
+		Row{ID: 9006, Code: "EST", Author: "Ellen G. White Estate", Type: ""},
+		Row{ID: 9002, Code: "NEW", Author: "A", Type: ""},
+		Row{ID: 3, Code: "ExV", Author: "Ellen Gould White", Type: "book"},
+	}
+	assert slices.Transform(Placed(rows, pioneers.Committed(), []string{"OWN"}), func(b Book) (string, int, int) { (b.Code, b.Tier, b.Part) }) == [](string, int, int){("ExV", 0, 0), ("KJV", 1, 2), ("OWN", 1, 2), ("NEW", 2, 1), ("DICT", 3, 2), ("EST", 3, 0)}
+}
+
+test AParagraphNeedsAnIDAReferenceAndAText {
+	let row = Paragraph{ID: "1.2", Short: "A 1", Text: " \u00a0text\ufeff", Updated: "u"}
+	assert documentOf("A", row) == Some[Document]{Value: Document{Name: "A:1.2", Text: "text", Hash: HashOf("text"), Updated: "u"}}
+	for none in []Paragraph{Paragraph{..row, ID: ""}, Paragraph{..row, Short: ""}, Paragraph{..row, Text: " \n"}} { assert documentOf("A", none) == None }
+	assert len(HashOf("")) == 16
+}
+
+test ANameHasEachCodeItMayBeOf {
+	assert codesIn("A:1.2") == []string{"A"}
+	assert codesIn("A:B:1") == []string{"A", "A:B"}
+	assert codesIn("A") == []string{}
+}
+
+test ProgressIsInWords {
+	assert whole(0) == "0"
+	assert whole(999) == "999"
+	assert whole(1000) == "1,000"
+	assert whole(3012004) == "3,012,004"
+	assert paceText(pace{done: 1500, texts: 60000, units: 100000, allUnits: 1000000, seconds: 120.0}, Tiers[2]) == "  1,500/60,000 texts, 12.5/s, 0.3 h left (other books)\n"
+	assert paceText(pace{done: 2, texts: 1, units: 20, allUnits: 10, seconds: 3600.0}, Tiers[0]) == "  2/1 texts, 0.0/s, -0.5 h left (kept books)\n"
+}

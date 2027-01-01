@@ -1,0 +1,152 @@
+// Package sqlite is the two files a build of the vector index reads and keeps:
+// the corpus, `egw-paragraphs.db`, and the store of every text's vector,
+// `vectors.db`.
+
+import manna/store
+import manna/vectors
+import manna/vectors/build
+import slices
+import sql
+import strings
+
+// Corpus is the open corpus. Watch is a connection of its own that sees whether
+// another wrote: SQLite counts that for each connection.
+type Corpus { reads store.Live, watch store.Live, path string } implements build.Corpus
+
+// wait is how long, in milliseconds, a read waits for a lock of another
+// program.
+let wait = 5000
+
+// OpenCorpus opens the corpus at path, an absolute one, for reading only.
+func OpenCorpus(path string) Corpus fails build.Unavailable needs go.Foreign {
+	let reads = store.OpenLive(path, wait) catch {
+	case store.Unavailable as e:
+		return failed("open", path, e)
+	}
+	let watch = store.OpenLive(path, wait) catch {
+	case store.Unavailable as e:
+		return failed("open", path, e)
+	}
+	Corpus{reads: reads, watch: watch, path: path}
+}
+
+func failed(what string, path string, e store.Unavailable) build.Unavailable { build.Unavailable{Reason: "cannot " + what + " " + path + ": " + e.Reason} }
+
+func rowsOf(c Corpus, statement string, args []sql.Value) []sql.Row fails build.Unavailable needs go.Foreign {
+	c.reads.Rows(statement, args) catch {
+	case store.Unavailable as e:
+		return failed("read", c.path, e)
+	}
+}
+
+func Rows(c Corpus) []build.Row fails build.Unavailable needs go.Foreign {
+	let rows = try c.rowsOf("SELECT book_id, book_code, book_author, coalesce(book_type, '') FROM books ORDER BY book_id", []sql.Value{})
+	slices.Transform(rows, func(row sql.Row) build.Row { build.Row{ID: store.Integer(row, 0), Code: store.Text(row, 1), Author: store.Text(row, 2), Type: store.Text(row, 3)} })
+}
+
+func Local(c Corpus) []string fails build.Unavailable needs go.Foreign {
+	let tables = try c.rowsOf("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'local_books'", []sql.Value{})
+	if len(tables) == 0 { return []string{} }
+	slices.Transform(try c.rowsOf("SELECT book_code FROM local_books", []sql.Value{}), func(row sql.Row) string { store.Text(row, 0) })
+}
+
+func Paragraphs(c Corpus, book int) []build.Paragraph fails build.Unavailable needs go.Foreign {
+	let rows = try c.rowsOf("SELECT coalesce(para_id, ''), coalesce(refcode_short, ref_code), coalesce(content_text, ''), coalesce(updated_at, '') FROM paragraphs WHERE book_id = ? ORDER BY puborder", []sql.Value{sql.Int{N: int64(book)}})
+	slices.Transform(rows, func(row sql.Row) build.Paragraph { build.Paragraph{ID: store.Text(row, 0), Short: store.Text(row, 1), Text: store.Text(row, 2), Updated: store.Text(row, 3)} })
+}
+
+func Edition(c Corpus) int fails build.Unavailable needs go.Foreign {
+	let rows = c.watch.Rows("PRAGMA data_version", []sql.Value{}) catch {
+	case store.Unavailable as e:
+		return failed("read", c.path, e)
+	}
+	store.Integer(rows[0], 0)
+}
+
+// Kept is the open store. No other process can open it meanwhile.
+type Kept { file store.Live, path string } implements build.Store
+
+let tables = "CREATE TABLE IF NOT EXISTS built (key TEXT PRIMARY KEY, value TEXT NOT NULL); CREATE TABLE IF NOT EXISTS vectors (hash BLOB PRIMARY KEY, vector BLOB NOT NULL) WITHOUT ROWID"
+
+// OpenVectors opens the store at path, an absolute one, makes it where there is
+// none, and empties one whose vectors another model made.
+func OpenVectors(path string) Kept fails build.Unavailable needs go.Foreign {
+	let file = store.OpenOwn(path) catch {
+	case store.Unavailable as e:
+		return unopened(path, e)
+	}
+	file.Run(tables, []sql.Value{}) catch {
+	case store.Unavailable as e:
+		return unopened(path, e)
+	}
+	let own = Kept{file: file, path: path}
+	if (try own.Said("fingerprint")).GetOr("") != vectors.Model {
+		try own.run("DELETE FROM vectors", []sql.Value{})
+		try own.run("DELETE FROM built", []sql.Value{})
+		try own.Say("fingerprint", vectors.Model)
+	}
+	own
+}
+
+func unopened(path string, e store.Unavailable) build.Unavailable { build.Unavailable{Reason: "cannot open " + path + " (is another build running?): " + e.Reason} }
+
+// Shut closes the store.
+func Shut(v Kept) needs go.Foreign { v.file.Shut() }
+
+func run(v Kept, statement string, args []sql.Value) fails build.Unavailable needs go.Foreign {
+	v.file.Run(statement, args) catch {
+	case store.Unavailable as e:
+		return failed("write", v.path, e)
+	}
+}
+
+func rowsIn(v Kept, statement string, args []sql.Value) []sql.Row fails build.Unavailable needs go.Foreign {
+	v.file.Rows(statement, args) catch {
+	case store.Unavailable as e:
+		return failed("read", v.path, e)
+	}
+}
+
+func Said(v Kept, key string) Option[string] fails build.Unavailable needs go.Foreign {
+	let rows = try v.rowsIn("SELECT value FROM built WHERE key = ?", []sql.Value{sql.Text{S: key}})
+	if len(rows) == 0 { None } else { store.Optional(rows[0], 0) }
+}
+
+func Say(v Kept, key string, value string) fails build.Unavailable needs go.Foreign { try v.run("INSERT OR REPLACE INTO built (key, value) VALUES (?, ?)", []sql.Value{sql.Text{S: key}, sql.Text{S: value}}) }
+
+// page is how many keys are read at once.
+let page = 16384
+
+func Hashes(v Kept) []string fails build.Unavailable needs go.Foreign {
+	let mut out = []string{}
+	for {
+		let after = if len(out) == 0 { "" } else { out[len(out)-1] }
+		let rows = try v.rowsIn("SELECT hash FROM vectors WHERE hash > ? ORDER BY hash LIMIT ?", []sql.Value{bytes(after), sql.Int{N: int64(page)}})
+		for row in rows { out = out.Append(store.Bytes(row, 0)) }
+		if len(rows) < page { return out }
+	}
+}
+
+// bytes is a text as a column of bytes. It gives the variant: a program in which
+// a call gives a sql.Value holds each value of every row in a box.
+func bytes(text string) sql.Bytes { sql.Bytes{B: []byte{}.AppendString(text)} }
+
+// stored is how many vectors one statement stores.
+let stored = 256
+
+func Keep(v Kept, own []build.Vector) fails build.Unavailable needs go.Foreign {
+	for some in slices.Chunks(own, stored) {
+		let mut args = []sql.Value{}
+		for each in some { args = args.Append(bytes(each.Hash)).Append(bytes(each.Row)) }
+		try v.run("INSERT OR REPLACE INTO vectors (hash, vector) VALUES "+strings.Join(slices.Repeat([]string{"(?, ?)"}, len(some)), ", "), args)
+	}
+}
+
+func Vectors(v Kept, hashes []string) []build.Vector fails build.Unavailable needs go.Foreign {
+	if len(hashes) == 0 { return []build.Vector{} }
+	let marks = strings.Join(slices.Repeat([]string{"?"}, len(hashes)), ", ")
+	let mut args = []sql.Value{}
+	for hash in hashes { args = args.Append(bytes(hash)) }
+	let rows = try v.rowsIn("SELECT hash, vector FROM vectors WHERE hash IN ("+marks+")", args)
+	slices.Transform(rows, func(row sql.Row) build.Vector { build.Vector{Hash: store.Bytes(row, 0), Row: store.Bytes(row, 1)} })
+}

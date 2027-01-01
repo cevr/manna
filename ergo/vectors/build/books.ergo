@@ -1,0 +1,84 @@
+// Package build brings the index of `manna egw vectors` up to the corpus: which
+// books it holds and in what order, which of their texts have no vector yet, the
+// batches the model takes them in, and the three files it is written as.
+
+import manna/javascript
+import manna/pioneers
+import slices
+import strings
+
+// Tiers is the order a build embeds in, so one stopped early has done what a
+// reader misses most.
+let Tiers = []string{"kept books", "the KJV and local books", "other books", "reference works"}
+
+// parts are the files of the index, by whose books they hold: Ellen White's and
+// her Estate's, everyone else's writings, and everyone else's dictionaries,
+// indexes and Bibles.
+let parts = []string{"white", "library", "reference"}
+
+let white = 0
+let library = 1
+let reference = 2
+
+// Row is a book as the corpus holds it. Type is "" when it has none.
+type Row { ID int, Code string, Author string, Type string }
+
+// Book is a book with its tier and its part, by their places in the lists.
+type Book { ID int, Code string, Tier int, Part int }
+
+let kjv = 1965
+
+// Placed is every book in the order a build embeds them. Local is the codes of
+// the books added on this machine.
+func Placed(rows []Row, line pioneers.Line, local []string) []Book {
+	let books = slices.Transform(rows, func(row Row) Book { Book{ID: row.ID, Code: row.Code, Tier: tierOf(row, line, local), Part: partOf(row)} })
+	slices.SortStableFunc(books, func(a Book, b Book) int { if a.Tier == b.Tier { a.ID - b.ID } else { a.Tier - b.Tier } })
+}
+
+func tierOf(row Row, line pioneers.Line, local []string) int {
+	match line.BookOf(row.ID) {
+	case Some as listed:
+		if listed.Value.Kept { return 0 }
+	case None:
+	}
+	if row.ID == kjv || slices.Contains(local, row.Code) { return 1 }
+	if apparatus(row) { 3 } else { 2 }
+}
+
+func partOf(row Row) int {
+	if row.Author == "Ellen Gould White" || row.Author == estate { return white }
+	if apparatus(row) { reference } else { library }
+}
+
+let estate = "Ellen G. White Estate"
+
+// apparatus is whether a book is one to look things up in. A book of no type is
+// not known to be.
+func apparatus(row Row) bool { row.Author == estate || slices.Contains([]string{"dictionary", "topicalindex", "scriptindex", "bible"}, row.Type) }
+
+// PartFile is where a part is, beside the index of Ellen White's books.
+func PartFile(index string, part int) string {
+	if part == white { index } else { strings.TrimSuffix(index, ".bvi") + "." + parts[part] + ".bvi" }
+}
+
+// byCode is the places of a part's books in the order its file holds them: by
+// code, in JavaScript's order of texts, and those of one code in the order a build
+// embeds them.
+func byCode(books []Book, part int) []int {
+	let mut own = []int{}
+	for at, book in books { if book.Part == part { own = own.Append(at) } }
+	slices.SortStableFunc(own, func(a int, b int) int { ordered(books[a].Code, books[b].Code) })
+}
+
+// ordered is below 0 when JavaScript has a before b, by their UTF-16 units, and
+// 0 for the same text.
+func ordered(a string, b string) int {
+	if a == b { return 0 }
+	let left = javascript.Units(a)
+	let right = javascript.Units(b)
+	for i, unit in left {
+		if i == len(right) { return 1 }
+		if unit != right[i] { return unit - right[i] }
+	}
+	-1
+}

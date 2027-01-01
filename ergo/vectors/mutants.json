@@ -97,6 +97,48 @@
       "from": "\t(n, n == need)",
       "to": "\t(if n == need { n } else { 1 }, n == need)",
       "killers": ["ABrokenPieceIsOneMark"]
+    },
+    {
+      "name": "vectors-batch-of-17",
+      "file": "build/documents.ergo",
+      "from": "len(batch) == batchTexts ||",
+      "to": "len(batch) > batchTexts ||",
+      "killers": ["ABatchIsFullBeforeTheNext"]
+    },
+    {
+      "name": "vectors-batch-unpadded",
+      "file": "build/documents.ergo",
+      "from": "(len(batch)+1)*each.units > batchLength",
+      "to": "len(batch)*each.units > batchLength",
+      "killers": ["BatchesKeepTheirBounds", "ABatchIsFullBeforeTheNext"]
+    },
+    {
+      "name": "vectors-length-in-characters",
+      "file": "build/documents.ergo",
+      "from": "if b >= 0xf0 { units += 1 }",
+      "to": "if b >= 0xf0 { units += 0 }",
+      "killers": ["LengthIsJavaScripts", "LengthCountsUnits"]
+    },
+    {
+      "name": "vectors-codes-by-bytes",
+      "file": "build/books.ergo",
+      "from": "return unit - right[i]",
+      "to": "return right[i] - unit",
+      "killers": ["BooksAreOrderedByUnits"]
+    },
+    {
+      "name": "vectors-local-book-is-reference",
+      "file": "build/books.ergo",
+      "from": "row.ID == kjv || slices.Contains(local, row.Code)",
+      "to": "row.ID == kjv",
+      "killers": ["ABookHasItsTierAndItsPart"]
+    },
+    {
+      "name": "vectors-paragraph-of-no-reference",
+      "file": "build/documents.ergo",
+      "from": "row.ID == \"\" || row.Short == \"\"",
+      "to": "row.ID == \"\"",
+      "killers": ["AParagraphNeedsAnIDAReferenceAndAText"]
     }
   ]
 }

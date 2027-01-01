@@ -72,6 +72,28 @@
         "allocations": 907,
         "allocated": 16942808
       },
+      "egw-vectors": {
+        "printed": 529,
+        "instructions": 2824180965,
+        "peak": 151618616,
+        "rss": 185516032,
+        "cpu_us": 276865,
+        "start_us": 419739,
+        "wall_us": 423326,
+        "allocations": 390324,
+        "allocated": 209780312
+      },
+      "egw-vectors-again": {
+        "printed": 538,
+        "instructions": 3451052271,
+        "peak": 71418528,
+        "rss": 80920576,
+        "cpu_us": 241267,
+        "start_us": 253985,
+        "wall_us": 255285,
+        "allocations": 1715259,
+        "allocated": 376625720
+      },
       "vector-scan": {
         "printed": 201,
         "instructions": 2118782717,
@@ -142,6 +164,24 @@
         "cpu_us": 259790,
         "start_us": 150997,
         "wall_us": 164867
+      },
+      "egw-vectors": {
+        "printed": 529,
+        "instructions": 10112740480,
+        "peak": 292046216,
+        "rss": 537214976,
+        "cpu_us": 1057297,
+        "start_us": 1063960,
+        "wall_us": 1077395
+      },
+      "egw-vectors-again": {
+        "printed": 538,
+        "instructions": 13573195533,
+        "peak": 96207616,
+        "rss": 180207616,
+        "cpu_us": 1380577,
+        "start_us": 1452217,
+        "wall_us": 1458414
       },
       "vector-scan": {
         "printed": 201,

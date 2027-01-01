@@ -1,0 +1,62 @@
+import manna/javascript
+import sha256
+import slices
+import strings
+import utf8
+
+// Paragraph is a row of a book as the corpus holds it: its id and its short
+// reference, "" where the store has none.
+type Paragraph { ID string, Short string, Text string, Updated string }
+
+// Document is a paragraph the index holds: its name there, its text and the key
+// its vector is stored under. Updated is when the corpus last changed it.
+type Document { Name string, Text string, Hash string, Updated string }
+
+// hashBytes is how long a key is.
+let hashBytes = 16
+
+// HashOf is the key of a text: the start of its SHA-256.
+func HashOf(text string) string { strings.Slice(sha256.Sum(text), 0, hashBytes) }
+
+// documentOf is a paragraph as the index holds it, or none: one with no id, with
+// no reference or with no text could not be found again or says nothing.
+func documentOf(code string, row Paragraph) Option[Document] {
+	if row.ID == "" || row.Short == "" { return None }
+	let text = javascript.Trim(if utf8.ValidString(row.Text) { row.Text } else { javascript.Decoded(row.Text) })
+	if text == "" { return None }
+	Some[Document]{Value: Document{Name: code + ":" + row.ID, Text: text, Hash: HashOf(text), Updated: row.Updated}}
+}
+
+// length is how long JavaScript says a text is, in UTF-16 units.
+func length(text string) int {
+	let mut units = 0
+	for i in 0..len(text) {
+		let b = text[i]
+		if b < 0x80 || b >= 0xc0 { units += 1 }
+		if b >= 0xf0 { units += 1 }
+	}
+	units
+}
+
+type measured { document Document, units int }
+
+let batchTexts = 16
+let batchLength = 16000
+
+// batchesOf is texts cut into the model's batches, the shortest first, so that a
+// batch pads little: at most 16 texts, and at most 16,000 units with each as long
+// as the longest. The rows of a text depend on its batch, so the cut is the
+// original's.
+func batchesOf(texts []Document) [][]Document {
+	let found = slices.Transform(texts, func(d Document) measured { measured{document: d, units: length(d.Text)} })
+	let mut out = [][]Document{}
+	let mut batch = []Document{}
+	for each in slices.SortStableFunc(found, func(a measured, b measured) int { a.units - b.units }) {
+		if len(batch) == batchTexts || (len(batch) > 0 && (len(batch)+1)*each.units > batchLength) {
+			out = out.Append(batch)
+			batch = []Document{}
+		}
+		batch = batch.Append(each.document)
+	}
+	if len(batch) > 0 { out.Append(batch) } else { out }
+}

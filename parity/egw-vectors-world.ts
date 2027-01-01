@@ -160,7 +160,11 @@ export const makeIndex = Effect.fn('makeIndex')(function* (
 
 /** Makes the small model at `folder`, under the world's folder, as a cache of
  *  models holds it. Its tokenizer is the one the tests of `ergo/embed` read. */
-export const makeModel = Effect.fn('makeModel')(function* (world: World, folder: string) {
+export const makeModel = Effect.fn('makeModel')(function* (
+  world: World,
+  folder: string,
+  ofBatch = true,
+) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const model = path.join(world.dir, folder, 'onnx-community/embeddinggemma-300m-ONNX');
@@ -178,5 +182,8 @@ export const makeModel = Effect.fn('makeModel')(function* (world: World, folder:
     path.join(model, 'tokenizer_config.json'),
     '{"tokenizer_class":"GemmaTokenizer","pad_token":"<pad>","padding_side":"right"}',
   );
-  yield* fs.writeFile(path.join(model, 'onnx/model.onnx'), smallModel(400, generator(300).next));
+  yield* fs.writeFile(
+    path.join(model, 'onnx/model.onnx'),
+    smallModel(400, generator(300).next, ofBatch),
+  );
 });

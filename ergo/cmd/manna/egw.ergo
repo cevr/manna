@@ -31,7 +31,7 @@ let egwForm = arguments.Form{
 		egwDaemonForm,
 		egwNamed("add", "Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus"),
 		egwNamed("remove", "Remove a book that egw add added; a library book is refused"),
-		egwNamed("vectors", "Build the index egw search finds paragraphs by meaning in"),
+		egwVectorsForm,
 	},
 }
 
@@ -39,7 +39,7 @@ let egwForm = arguments.Form{
 // it.
 func egwNamed(name string, about string) arguments.Form { arguments.Form{Name: name, About: about, Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}} }
 
-let egwTheirs = []string{"catalog", "download", "sync", "relink", "add", "remove", "vectors"}
+let egwTheirs = []string{"catalog", "download", "sync", "relink", "add", "remove"}
 
 func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
 	for arg in call.Args {
@@ -66,9 +66,9 @@ func readEgw(args []string, call command.Call) fails os.Exit needs os.Ambient | 
 	case arguments.Use as use:
 		try egwAnswer(if len(use.Path) == 1 { "" } else { use.Path[1] }, use.Values, call)
 	case arguments.Help as help:
-		try printHelp(egwReportHelp(help.Text), call)
+		try printHelp(egwVectorsHelp(egwReportHelp(help.Text)), call)
 	case arguments.Refused as refused:
-		try printHelp(egwReportHelp(refused.Help), call)
+		try printHelp(egwVectorsHelp(egwReportHelp(refused.Help)), call)
 		io.NewErrors().Eprint(refused.Message)
 		return os.Exit{Code: 1, Message: ""}
 	case arguments.Theirs:
@@ -93,6 +93,8 @@ func egwAnswer(name string, values arguments.Values, call command.Call) fails os
 		try egwSearch(values, call)
 	} else if name == "report" {
 		try egwReport(values, call)
+	} else if name == "vectors" {
+		try egwVectors(values)
 	} else {
 		try command.Original.Answer(call.Line)
 	}

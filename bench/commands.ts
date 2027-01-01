@@ -1,3 +1,6 @@
+/** The corpus a command is given, by the name of its folder. */
+export type Corpus = 'none' | 'unbuilt' | 'built';
+
 /** A command of the bench. Its programs run in a scratch HOME of the stores of
  *  stores.ts, and its answer holds `says`. */
 export interface Command {
@@ -6,6 +9,10 @@ export interface Command {
   readonly program: 'manna' | 'vector-scan';
   readonly args: ReadonlyArray<string>;
   readonly says: string;
+  /** It brings the vector index of a made corpus up to date, in a folder of its
+   *  own: `unbuilt`, a small corpus, put back before every run, `built`, a large
+   *  one whose index the shipped program made before the runs. */
+  readonly corpus?: Corpus;
 }
 
 export const commands: ReadonlyArray<Command> = [
@@ -28,6 +35,20 @@ export const commands: ReadonlyArray<Command> = [
     program: 'manna',
     args: ['egw', 'search', 'sanctuary cleansed', '--limit', '10'],
     says: 'Results for "sanctuary cleansed"',
+  },
+  {
+    name: 'egw-vectors',
+    program: 'manna',
+    args: ['egw', 'vectors', '--threads', '1', '--json'],
+    says: 'texts to embed',
+    corpus: 'unbuilt',
+  },
+  {
+    name: 'egw-vectors-again',
+    program: 'manna',
+    args: ['egw', 'vectors', '--threads', '1', '--json'],
+    says: '"paragraphs"',
+    corpus: 'built',
   },
   { name: 'vector-scan', program: 'vector-scan', args: [], says: String(961_253) },
 ];

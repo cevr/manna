@@ -59,6 +59,7 @@ modules are private: set `GOPRIVATE='github.com/cevr/*'`.
 ## Build
 
 ```sh
+sh parity/law.sh --case=egw-vectors            # all of it from a bare clone: packages, compiler, both programs, every check
 bun run --cwd packages/cli build               # the TypeScript binary
 ERGO_ROOT=<an Ergo checkout> scripts/ergo-build.sh        # bin/manna-ergo, bin/manna-ts
 bun parity/run.ts --case=all --binary=bin/manna-ergo

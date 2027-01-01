@@ -61,8 +61,9 @@ const port = (field: number, name: string, type: number, ...dimensions: Readonly
   );
 };
 
-/** The graph for a vocabulary of `tokens`, its numbers drawn from `next`. */
-export const smallModel = (tokens: number, next: () => number): Uint8Array => {
+/** The graph for a vocabulary of `tokens`, its numbers drawn from `next`. Where it
+ *  is not `ofBatch`, a text has one vector in every batch. */
+export const smallModel = (tokens: number, next: () => number, ofBatch: boolean): Uint8Array => {
   const drawn = (rows: number, scale: number) =>
     Float32Array.from({ length: rows * WIDTH }, () => (next() / 2 ** 31 - 1) * scale);
   const graph = [
@@ -77,7 +78,7 @@ export const smallModel = (tokens: number, next: () => number): Uint8Array => {
     node('Add', ['summed', 'batch'], 'sentence_embedding'),
     bytes(2, 'small'),
     tensor('rows', FLOAT, [tokens, WIDTH], drawn(tokens, 1)),
-    tensor('ofSizes', FLOAT, [2, WIDTH], drawn(2, 0.2)),
+    tensor('ofSizes', FLOAT, [2, WIDTH], drawn(2, 0.2 * Number(ofBatch))),
     tensor('last', INT64, [1], BigInt64Array.of(2n)),
     tensor('middle', INT64, [1], BigInt64Array.of(1n)),
     port(11, 'input_ids', INT64, 'batch_size', 'sequence_length'),

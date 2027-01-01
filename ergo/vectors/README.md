@@ -8,4 +8,12 @@ bun parity/vectors.ts                  # needs packages/core/dist-native (packag
 bun scripts/ergo-measure-vectors.ts    # MEASURE.md
 ```
 
-No command calls this package yet: `find` and `egw search` will, once a query can be embedded.
+`build/` is `manna egw vectors`, which writes the index and reads the one that is there into a new store. `build/sqlite/` is its two files, `build/documents/` its model. It is held to the TypeScript CLI by every byte it writes, over generated corpora and a small model:
+
+```sh
+bun parity/run.ts --case=egw-vectors --alone   # and --seed=7; no TypeScript binary beside it
+bun parity/mutants.ts --case=egw-vectors
+bun parity/egw-vectors-stop.ts                 # stopped by a signal, then gone on with
+```
+
+`manna egw search` and its daemon scan the index (`../search`).

@@ -193,3 +193,9 @@ func numbered(out []byte, n int, bytes int) []byte {
 	for b in 0..bytes { next = next.Append(byte((n >> (8 * b)) & 0xff)) }
 	next
 }
+
+// RowBytes is the bytes of one row.
+func RowBytes(index Index, row int) string {
+	let from = index.rowsAt + row*Dimensions
+	fs.Clone(index.file.Text()[from : from+Dimensions])
+}
