@@ -10,7 +10,7 @@ import os
 import slices
 
 // `manna check`.
-let checkCommand = command.Command{Words: []string{"check"}, Answer: command.Ported{Run: runCheck}}
+let checkCommand = command.Command{Words: []string{"check"}, Run: runCheck}
 
 let checkForm = arguments.Form{
 	Name:      "check",
@@ -22,7 +22,7 @@ let checkForm = arguments.Form{
 
 let checkAbouts = []arguments.About{arguments.About{Argument: "file", Text: "Markdown documents to check"}}
 
-func runCheck(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func runCheck(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let values = call.Values
 	let documents = with context { notes.Files: notes.NewDisk(fs.NewHost()) } {
 		notes.Documents(values.Texts("file")) catch {

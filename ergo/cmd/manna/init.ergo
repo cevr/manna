@@ -10,7 +10,7 @@ import websterfile manna/webster/sqlite
 import os
 
 // `manna init`.
-let initCommand = command.Command{Words: []string{"init"}, Answer: command.Ported{Run: func(call) { try installAll(call.Values.On("force")) }}}
+let initCommand = command.Command{Words: []string{"init"}, Run: func(call) { try installAll(call.Values.On("force")) }}
 
 let initForm = acting("init", []arguments.Flag{arguments.Flag{Name: "force", Kind: arguments.Switch, About: "Re-download databases even if they exist"}})
 

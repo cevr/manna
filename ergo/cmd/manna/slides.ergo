@@ -11,7 +11,7 @@ import os
 import strings
 
 // `manna slides`.
-let slidesCommand = command.Command{Words: []string{"slides"}, Answer: command.Ported{Run: runSlides}}
+let slidesCommand = command.Command{Words: []string{"slides"}, Run: runSlides}
 
 let slidesForm = arguments.Form{
 	Name:      "slides",

@@ -9,7 +9,7 @@ import os
 import strings
 
 // `manna egw`.
-let egwCommand = command.Command{Words: []string{"egw"}, Answer: command.Ported{Run: egwGroup}}
+let egwCommand = command.Command{Words: []string{"egw"}, Run: egwGroup}
 
 let egwForm = arguments.Form{
 	Name:      "egw",
@@ -37,9 +37,9 @@ let egwForm = arguments.Form{
 func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign { try egwOpen(egwWords(call.Values, "query")) }
 
 // egwAs answers a command of the group by its name.
-func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try egwAnswer(name, call.Values, call) }
+func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign { try egwAnswer(name, call.Values) }
 
-func egwAnswer(name string, values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func egwAnswer(name string, values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
 	if name == "books" {
 		try egwBooks(values)
 	} else if name == "lookup" {

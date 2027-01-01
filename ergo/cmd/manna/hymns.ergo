@@ -8,7 +8,7 @@ import os
 import strings
 
 // `manna hymns`.
-let hymnsCommand = command.Command{Words: []string{"hymns"}, Answer: command.Ported{Run: hymns}}
+let hymnsCommand = command.Command{Words: []string{"hymns"}, Run: hymns}
 
 let hymnsForm = arguments.Form{Name: "hymns", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
 	arguments.Form{Name: "get", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "number", Kind: arguments.Whole, Count: arguments.One}}, Flags: []arguments.Flag{jsonOutput}, Commands: []arguments.Form{}},
@@ -23,7 +23,7 @@ let hymnsForm = arguments.Form{Name: "hymns", About: "", Arguments: []arguments.
 	arguments.Form{Name: "category", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "id", Kind: arguments.Whole, Count: arguments.One}}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}},
 }}
 
-func hymns(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func hymns(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	if len(call.Path) == 1 {
 		printHelp(call.Path)
 		return

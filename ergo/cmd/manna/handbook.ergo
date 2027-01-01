@@ -11,7 +11,7 @@ import os
 import time
 
 // `manna handbook`.
-let handbookCommand = command.Command{Words: []string{"handbook"}, Answer: command.Ported{Run: runHandbook}}
+let handbookCommand = command.Command{Words: []string{"handbook"}, Run: runHandbook}
 
 let handbookForm = arguments.Form{Name: "handbook", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
 	arguments.Form{Name: "save", About: "", Arguments: []arguments.Argument{arguments.Argument{Name: "dir", Kind: arguments.FoundFolder, Count: arguments.One}}, Flags: []arguments.Flag{
@@ -26,7 +26,7 @@ let handbookAbouts = []arguments.About{arguments.About{Argument: "dir", Text: "D
 // handbookUsage is the original's own text for the command alone.
 let handbookUsage = embedded[string]("handbook.txt")
 
-func runHandbook(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func runHandbook(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	if len(call.Path) == 1 {
 		io.NewHost().Print(handbookUsage)
 		return

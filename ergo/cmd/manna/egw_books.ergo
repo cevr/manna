@@ -5,7 +5,7 @@ import manna/writings
 import os
 
 // `manna egw books`.
-let egwBooksCommand = command.Command{Words: []string{"egw", "books"}, Answer: command.Ported{Run: func(call) { try egwAs("books", call) }}}
+let egwBooksCommand = command.Command{Words: []string{"egw", "books"}, Run: func(call) { try egwAs("books", call) }}
 
 let egwBooksForm = arguments.Form{
 	Name:      "books",

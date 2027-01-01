@@ -9,7 +9,7 @@ import os
 import strings
 
 // `manna egw report`.
-let egwReportCommand = command.Command{Words: []string{"egw", "report"}, Answer: command.Ported{Run: func(call) { try egwAs("report", call) }}}
+let egwReportCommand = command.Command{Words: []string{"egw", "report"}, Run: func(call) { try egwAs("report", call) }}
 
 let egwReportForm = arguments.Form{
 	Name:      "report",

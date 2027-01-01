@@ -1,7 +1,6 @@
 import go gos os
 import io
 import manna/arguments
-import manna/command
 import manna/javascript
 import manna/prompt
 import os
@@ -11,7 +10,7 @@ import term
 
 // wizard asks for what a command may be given, one thing after another, and
 // runs the line that comes of it. typed is the line that it starts from.
-func wizard(path []string, typed []string) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func wizard(path []string, typed []string) fails os.Exit needs os.Ambient | go.Foreign {
 	let coloured = io.NewHost().IsTerminal() && variable("NO_COLOR") == ""
 	let s = sheet{coloured: coloured}
 	say(s.drawn("manna", "\x1b[1m\x1b[96m") + " " + s.drawn("v"+version, "\x1b[37m") + " " + s.drawn("· Command wizard", "\x1b[1m\x1b[37m") + "\n" + s.drawn("Build a command interactively. Press Ctrl+C to cancel.", "\x1b[90m") + "\n")

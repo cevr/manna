@@ -4,7 +4,7 @@ import manna/command
 import os
 
 // `manna sync`.
-let syncCommand = command.Command{Words: []string{"sync"}, Answer: command.Ported{Run: func(_) { try unsynced() }}}
+let syncCommand = command.Command{Words: []string{"sync"}, Run: func(_) { try unsynced() }}
 
 let syncForm = acting("sync", []arguments.Flag{arguments.Flag{Name: "force", Kind: arguments.Switch, About: ""}})
 

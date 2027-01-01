@@ -9,7 +9,7 @@ import manna/store
 import os
 
 // `manna egw relink`.
-let egwRelinkCommand = command.Command{Words: []string{"egw", "relink"}, Answer: command.Ported{Run: func(call) { try egwAs("relink", call) }}}
+let egwRelinkCommand = command.Command{Words: []string{"egw", "relink"}, Run: func(call) { try egwAs("relink", call) }}
 
 let egwRelinkForm = arguments.Form{
 	Name:      "relink",

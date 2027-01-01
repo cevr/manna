@@ -1,4 +1,4 @@
 import manna/command
 
 // `manna topics status`.
-let topicsStatusCommand = command.Command{Words: []string{"topics", "status"}, Answer: command.Ported{Run: func(call) { printStatus(call.Values.On("json")) }}}
+let topicsStatusCommand = command.Command{Words: []string{"topics", "status"}, Run: func(call) { printStatus(call.Values.On("json")) }}

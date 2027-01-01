@@ -11,7 +11,7 @@ import signal
 import slices
 
 // `manna export`.
-let exportCommand = command.Command{Words: []string{"export"}, Answer: command.Ported{Run: runExport}}
+let exportCommand = command.Command{Words: []string{"export"}, Run: runExport}
 
 let exportForm = acting("export", []arguments.Flag{
 	someFiles,
@@ -25,7 +25,7 @@ let exportForm = acting("export", []arguments.Flag{
 	dryRun,
 })
 
-func runExport(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func runExport(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let values = call.Values
 	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped | os.Exit needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | io.Stderr | os.Ambient | go.Foreign {
 		let files = values.Texts("files")

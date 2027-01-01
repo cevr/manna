@@ -7,7 +7,7 @@ import os
 import strings
 
 // `manna webster`.
-let websterCommand = command.Command{Words: []string{"webster"}, Answer: command.Ported{Run: dictionary}}
+let websterCommand = command.Command{Words: []string{"webster"}, Run: dictionary}
 
 let entriesJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit JSON with query and entries"}
 
@@ -25,7 +25,7 @@ let websterForm = arguments.Form{
 	}},
 }
 
-func dictionary(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func dictionary(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let store = try openWebster()
 	let text = with context { webster.Dictionary: store } {
 		websterText(len(call.Path) > 1, call.Values) catch {

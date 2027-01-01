@@ -6,7 +6,7 @@ import manna/content/sqlite
 import os
 
 // `manna topics update`.
-let topicsUpdateCommand = command.Command{Words: []string{"topics", "update"}, Answer: command.Ported{Run: func(call) { updateTopics(call.Values.On("json")) }}}
+let topicsUpdateCommand = command.Command{Words: []string{"topics", "update"}, Run: func(call) { updateTopics(call.Values.On("json")) }}
 
 // updateTopics installs the release that the manifest offers, if it offers one.
 // A release that does not install changes nothing, and is no failure.

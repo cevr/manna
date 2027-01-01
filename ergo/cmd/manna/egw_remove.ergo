@@ -7,7 +7,7 @@ import manna/store
 import os
 
 // `manna egw remove`.
-let egwRemoveCommand = command.Command{Words: []string{"egw", "remove"}, Answer: command.Ported{Run: func(call) { try egwAs("remove", call) }}}
+let egwRemoveCommand = command.Command{Words: []string{"egw", "remove"}, Run: func(call) { try egwAs("remove", call) }}
 
 let egwRemoveForm = arguments.Form{
 	Name:      "remove",

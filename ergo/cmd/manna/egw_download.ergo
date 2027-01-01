@@ -9,7 +9,7 @@ import strings
 import time
 
 // `manna egw download`.
-let egwDownloadCommand = command.Command{Words: []string{"egw", "download"}, Answer: command.Ported{Run: func(call) { try egwAs("download", call) }}}
+let egwDownloadCommand = command.Command{Words: []string{"egw", "download"}, Run: func(call) { try egwAs("download", call) }}
 
 let egwDownloadForm = arguments.Form{
 	Name:      "download",

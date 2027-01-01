@@ -1,5 +1,4 @@
-// manna is the Bible study CLI. Each command is answered here once it is
-// ported and by the TypeScript binary beside this one until then.
+// manna is the Bible study CLI.
 
 import go gos os
 import go os/signal
@@ -7,7 +6,6 @@ import go syscall
 import io
 import manna/arguments
 import manna/command
-import manna/typescript
 import os
 
 // overview is what `manna` alone prints.
@@ -16,18 +14,16 @@ let overview = embedded[string]("overview.txt")
 func main() fails os.Exit needs os.Ambient | go.Foreign {
 	signal.Ignore([]gos.Signal{syscall.SIGPIPE})
 	let line = os.NewHost().Args()
-	with context { command.Original: typescript.Beside() } {
-		readEnvironment()
-		try answer(line)
-	}
+	readEnvironment()
+	try answer(line)
 }
 
 // answer does what a line asks.
-func answer(line []string) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func answer(line []string) fails os.Exit needs os.Ambient | go.Foreign {
 	let forms = mannaForm()
 	match arguments.Read(forms, line, placed) {
 	case arguments.Use as use:
-		try run(command.Call{Path: use.Path, Values: use.Values, Line: line})
+		try run(command.Call{Path: use.Path, Values: use.Values})
 	case arguments.Help as help:
 		printHelp(help.Path)
 	case arguments.Version:
@@ -43,13 +39,10 @@ func answer(line []string) fails os.Exit needs os.Ambient | go.Foreign | command
 	}
 }
 
-func run(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func run(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	match command.Of(call.Path, commands) {
 	case Some as named:
-		match named.Value.Answer {
-		case command.Ported as ported:
-			try ported.Run(call)
-		}
+		try named.Value.Run(call)
 	case None:
 		io.NewHost().Print(overview)
 	}

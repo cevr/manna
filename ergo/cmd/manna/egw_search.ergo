@@ -10,7 +10,7 @@ import manna/writings
 import os
 
 // `manna egw search`.
-let egwSearchCommand = command.Command{Words: []string{"egw", "search"}, Answer: command.Ported{Run: func(call) { try egwAs("search", call) }}}
+let egwSearchCommand = command.Command{Words: []string{"egw", "search"}, Run: func(call) { try egwAs("search", call) }}
 
 let egwSearchForm = arguments.Form{
 	Name:      "search",

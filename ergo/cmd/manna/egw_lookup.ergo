@@ -5,7 +5,7 @@ import manna/writings
 import os
 
 // `manna egw lookup`.
-let egwLookupCommand = command.Command{Words: []string{"egw", "lookup"}, Answer: command.Ported{Run: func(call) { try egwAs("lookup", call) }}}
+let egwLookupCommand = command.Command{Words: []string{"egw", "lookup"}, Run: func(call) { try egwAs("lookup", call) }}
 
 let egwLookupForm = arguments.Form{
 	Name:      "lookup",

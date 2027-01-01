@@ -18,7 +18,7 @@ func shelfForm(name string, more []arguments.Form) arguments.Form {
 	})}
 }
 
-func shelved(shelf notes.Shelf, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func shelved(shelf notes.Shelf, call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	if len(call.Path) == 1 {
 		printHelp(call.Path)
 		return

@@ -1,9 +1,7 @@
 # manna in Ergo
 
 The port of the manna CLI to [Ergo](https://github.com/cevr/ergo), command by
-command. `bin/manna-ergo` answers every command line itself, but for the two
-that search the publisher's service: for those it becomes the TypeScript binary
-beside it (`bin/manna-ts`). An
+command. `bin/manna-ergo` answers every command line itself. An
 installed manna is this binary since `scripts/ergo-install.sh` (Install, below).
 
 ## Add a command
@@ -12,7 +10,7 @@ Units run at the same time and stack, so a unit writes only files named after
 its own package, command or rule:
 
 1. The domain in `ergo/<package>/`, with its laws. A provider goes in a package named after what it wraps, such as `ergo/<package>/sqlite/`.
-2. The command in `ergo/cmd/manna/<command>.ergo`: its `arguments.Form`, which `tree.ergo` hangs in the tree, and its `command.Command`, which `commands.ergo` names, with `command.Ported{Run: run}` and `func run(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original`. What its arguments are for is in `guide` (`tree.ergo`), so the help, the refusals, `--wizard` and `--completions` read it too. The functions of all commands share one package, so name yours after the command.
+2. The command in `ergo/cmd/manna/<command>.ergo`: its `arguments.Form`, which `tree.ergo` hangs in the tree, and its `command.Command`, which `commands.ergo` names, with `Run: run` and `func run(call command.Call) fails os.Exit needs os.Ambient | go.Foreign`. What its arguments are for is in `guide` (`tree.ergo`), so the help, the refusals, `--wizard` and `--completions` read it too. The functions of all commands share one package, so name yours after the command.
 3. The parity suite in `parity/suites/<command>.ts`, recorded with `bun parity/record.ts --case=<command> --seed=42` and `--seed=7`, then held with `parity/run.ts` and `parity/mutants.ts`. What a suite needs besides goes in `parity/<command>-<what>.ts`.
 4. A rule that a shared package lacks (`javascript/`, `arguments/`, `store/`, `memory/`): a new file there named after the rule, and its tests in `<rule>_test.ergo`. First fetch the stack branch and look for the rule there (`git grep <what it does> FETCH_HEAD -- ergo/javascript ergo/arguments ergo/store ergo/memory`): another unit may have added it under another name. The unit's request lists every file it added under a shared package.
 
@@ -46,11 +44,8 @@ ERGO=<an ergo> bun scripts/ergo-mutants.ts
 ```
 
 `arguments/` reads the whole line at the tree's root. `command/` says what a
-command is, which one a line names (`Of`), and `Original`, the contract of the
-binary that answers the rest. `typescript/` is
-`Original` as `manna-ts` in this executable's folder, links followed: the process
-becomes it (`execve`), so its pid, streams, terminal, signals and exit status are
-the TypeScript binary's own.
+command is, and which one a line names (`Of`). `typescript/` finds the folder that
+keeps the documents by `manna-ts` in this executable's folder, links followed.
 
 `ergo.bind/`, `go.mod` and `go.sum` are the Go modules the port imports. The Ergo
 modules are private: set `GOPRIVATE='github.com/cevr/*'`.
@@ -62,7 +57,6 @@ sh parity/law.sh --case=lines                  # all of it from a bare clone: pa
 bun run --cwd packages/cli build               # the TypeScript binary
 ERGO_ROOT=<an Ergo checkout> scripts/ergo-build.sh        # bin/manna-ergo, bin/manna-ts
 bun parity/run.ts --case=all --binary=bin/manna-ergo
-bun parity/handoff.ts
 ```
 
 ## Measure
@@ -88,13 +82,12 @@ The script does not touch the command. It prints two lines and keeps both in
 `SWITCH.md` there: the one that makes the `manna` link lead to the install, and
 **the way back**, which puts the link where it was.
 
-What stays in TypeScript: `egw search --remote` and `egw study <subject>`, which
-search the publisher's service (`grep -rn 'Original.Answer' cmd`). `sync` makes
-the Bible's store from a checkout's own files, which neither binary holds: both
-say so and end with status 1 (`cmd/manna/DIFFERENCES.md`). So the TypeScript checkout stays,
-built, where `bin/manna-ts` leads: a build there is what those two lines run next.
-It keeps the documents too: `outputs` is the folder above that binary's own, for
-a ported command as for the others, wherever the link is and wherever it is run.
+No line is answered in TypeScript. `sync` makes the Bible's store from a checkout's
+own files, which neither binary holds: both say so and end with status 1
+(`cmd/manna/DIFFERENCES.md`). What the install still takes from the TypeScript
+checkout is where `bin/manna-ts` leads: `outputs`, the documents, is the folder above
+that binary's own, wherever the link is and wherever it is run, and the library's
+keys are read beside it (`egw/remote/DIFFERENCES.md`).
 
 `bun parity/installed.ts` holds this, in a scratch home: every parity case through
 the link, the programs a command starts, the switch and the way back, and an

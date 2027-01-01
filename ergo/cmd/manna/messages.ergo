@@ -4,8 +4,8 @@ import manna/notes
 import os
 
 // `manna messages`.
-let messagesCommand = command.Command{Words: []string{"messages"}, Answer: command.Ported{Run: runMessages}}
+let messagesCommand = command.Command{Words: []string{"messages"}, Run: runMessages}
 
 let messagesForm = shelfForm("messages", []arguments.Form{acting("link", []arguments.Flag{dryRun})})
 
-func runMessages(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { try shelved(notes.Messages(), call) }
+func runMessages(call command.Call) fails os.Exit needs os.Ambient | go.Foreign { try shelved(notes.Messages(), call) }

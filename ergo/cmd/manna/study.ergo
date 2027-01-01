@@ -12,7 +12,7 @@ import library manna/writings/sqlite
 import os
 
 // `manna study`.
-let studyCommand = command.Command{Words: []string{"study"}, Answer: command.Ported{Run: runStudy}}
+let studyCommand = command.Command{Words: []string{"study"}, Run: runStudy}
 
 let studyJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit stable JSON"}
 
@@ -38,7 +38,7 @@ let studyAbouts = []arguments.About{
 	arguments.About{Argument: "number", Text: "A Strong's number, e.g. H8548"},
 }
 
-func runStudy(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func runStudy(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let json = call.Values.On("json")
 	let answer = if len(call.Path) == 1 { study.UsageText } else if call.Path[1] == "verse" { try studyOfVerse(call.Values.Texts("reference")[0], json) } else { try studyOfNumber(call.Values.Texts("number")[0], call.Values.Number("limit").GetOr(study.StrongsLimit), json) }
 	io.NewHost().Print(answer)

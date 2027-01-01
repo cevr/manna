@@ -101,7 +101,6 @@ const prove = Effect.fn('prove')(function* ({
       yield* step([bun, 'parity/mutants.ts', ...which, `--at-once=${atOnce}`]);
     }
   }
-  yield* step([bun, 'parity/handoff.ts']);
   for (const file of names.flatMap((name) => MORE.get(name) ?? [])) {
     yield* step([bun, `parity/${file}`]);
   }

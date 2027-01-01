@@ -14,7 +14,7 @@ import signal
 import time
 
 // `manna egw vectors`.
-let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Answer: command.Ported{Run: func(call) { try egwAs("vectors", call) }}}
+let egwVectorsCommand = command.Command{Words: []string{"egw", "vectors"}, Run: func(call) { try egwAs("vectors", call) }}
 
 let egwVectorsForm = arguments.Form{
 	Name:      "vectors",

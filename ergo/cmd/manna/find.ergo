@@ -10,7 +10,7 @@ import os
 import strings
 
 // `manna find`.
-let findCommand = command.Command{Words: []string{"find"}, Answer: command.Ported{Run: findVerses}}
+let findCommand = command.Command{Words: []string{"find"}, Run: findVerses}
 
 let findAbout = embedded[string]("find.txt")
 

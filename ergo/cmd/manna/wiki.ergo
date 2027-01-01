@@ -15,7 +15,7 @@ import library manna/writings/sqlite
 import os
 
 // `manna wiki`.
-let wikiCommand = command.Command{Words: []string{"wiki"}, Answer: command.Ported{Run: runWiki}}
+let wikiCommand = command.Command{Words: []string{"wiki"}, Run: runWiki}
 
 let wikiForm = arguments.Form{
 	Name:      "wiki",
@@ -72,7 +72,7 @@ let wikiLookupAbouts = []arguments.About{arguments.About{Argument: "text", Text:
 
 let wikiUsage = "Usage: manna wiki topics [--query <q>] [--json]\n       manna wiki topic <slug> [--json]\n       manna wiki matches \"<text>\" [--json]\n       manna wiki lookup \"<text>\" [--context \"<reference>\"] [--json]\n"
 
-func runWiki(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func runWiki(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let asJSON = call.Values.On("json")
 	let answer = if len(call.Path) == 1 { wikiUsage } else if call.Path[1] == "topics" { try wikiTopics(call.Values.Texts("query"), asJSON) } else if call.Path[1] == "topic" { try wikiTopic(call.Values.Texts("slug")[0], asJSON) } else if call.Path[1] == "matches" { try wikiMatches(call.Values.Texts("text")[0], asJSON) } else { try wikiLookup(call.Values.Texts("text")[0], call.Values.Texts("context"), asJSON) }
 	io.NewHost().Print(answer)

@@ -10,7 +10,7 @@ import os
 import time
 
 // `manna egw add`.
-let egwAddCommand = command.Command{Words: []string{"egw", "add"}, Answer: command.Ported{Run: func(call) { try egwAs("add", call) }}}
+let egwAddCommand = command.Command{Words: []string{"egw", "add"}, Run: func(call) { try egwAs("add", call) }}
 
 let egwStoreFlag = arguments.Flag{Name: "db", Kind: arguments.Text, About: "Paragraph database to write (default: EGW_PARAGRAPH_DB, else ~/.bible/egw-paragraphs.db)"}
 let egwLocalJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output the report as JSON"}

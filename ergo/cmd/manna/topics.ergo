@@ -10,7 +10,7 @@ import time
 import timeout
 
 // `manna topics`.
-let topicsCommand = command.Command{Words: []string{"topics"}, Answer: command.Ported{Run: topics}}
+let topicsCommand = command.Command{Words: []string{"topics"}, Run: topics}
 
 let rawJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output the raw JSON payload"}
 
@@ -19,7 +19,7 @@ let topicsForm = arguments.Form{Name: "topics", About: "", Arguments: []argument
 	arguments.Form{Name: "update", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{rawJSON}, Commands: []arguments.Form{}},
 }}
 
-func topics(_ command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original { io.NewHost().Print("Usage: manna topics status [--json]\n       manna topics update [--json]\n") }
+func topics(_ command.Call) fails os.Exit needs os.Ambient | go.Foreign { io.NewHost().Print("Usage: manna topics status [--json]\n       manna topics update [--json]\n") }
 
 func printStatus(asJSON bool) needs os.Ambient | go.Foreign {
 	let status = content.StatusOf(sqlite.Installed(installed("topics.db")), manifest())

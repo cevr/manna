@@ -15,7 +15,7 @@ import tasks
 import time
 
 // `manna egw daemon`.
-let egwDaemonCommand = command.Command{Words: []string{"egw", "daemon"}, Answer: command.Ported{Run: func(call) { try egwAs("daemon", call) }}}
+let egwDaemonCommand = command.Command{Words: []string{"egw", "daemon"}, Run: func(call) { try egwAs("daemon", call) }}
 
 let egwDaemonForm = arguments.Form{
 	Name:      "daemon",

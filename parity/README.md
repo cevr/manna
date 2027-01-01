@@ -20,22 +20,19 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
 - `run.ts --case=<suite> --seed=N [--binary=bin/manna-ergo]`: refuses to run when
   a store differs from the header, then compares stdout, stderr and the exit
   status byte for byte. With `--alone` a copy of the binary runs with no TypeScript
-  binary beside it, so a command that is handed on fails. A usage step compares only its exit status and that
+  binary beside it, so a command that asked it for anything fails. A usage step compares only its exit status and that
   stderr is not empty (its text may hold the time or a path; `suites/lines.ts` holds
   every help and refusal byte for byte). A step that `fails` compares
   also all that was printed before the failure's own words.
 - `law.sh --case=<suite>`, once for each suite: the whole proof of a command, from a clone
   with nothing built. It installs the packages, builds the compiler that `ergo-toolchain.json` pins
   (or takes `ERGO`) and both programs, then runs `run.ts --alone` and `mutants.ts` with
-  both seeds (`--at-once=N` mutants side by side), `handoff.ts`, and the suites' own
+  both seeds (`--at-once=N` mutants side by side), and the suites' own
   checks (`MORE` in `law.ts`), and says how long each took.
 - `mutants.ts --case=<suite> [--binary=… | --reference]`: wraps the candidate in
   `mutate.ts` (drops the last newline, swaps the exit status, reorders JSON keys,
   drops stderr, empties stdout, reverses the arguments); each must fail `run.ts`, and the unchanged
   candidate must pass.
-- `handoff.ts [--binary=…]`: a stub in place of the TypeScript binary shows that a
-  command line handed on keeps its arguments, environment, folder, input,
-  terminal, signals, exit status and process id.
 - `notes-text.ts --binary=<ergo/cmd/notes-text>`: asks the TypeScript functions
   and the port the same questions about generated texts and every document of
   `packages/cli/outputs`: front matter, HTML, sections, quotations, name order.

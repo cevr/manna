@@ -1,10 +1,10 @@
 import os
 
-func answered(_ Call) fails os.Exit needs os.Ambient | go.Foreign | Original {}
+func answered(_ Call) fails os.Exit needs os.Ambient | go.Foreign {}
 
-let group = Command{Words: []string{"egw"}, Answer: Ported{Run: answered}}
+let group = Command{Words: []string{"egw"}, Run: answered}
 
-let books = Command{Words: []string{"egw", "books"}, Answer: Ported{Run: answered}}
+let books = Command{Words: []string{"egw", "books"}, Run: answered}
 
 // named is the words of the command that path names.
 func named(path []string, known []Command) []string {

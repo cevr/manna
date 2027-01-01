@@ -12,7 +12,7 @@ import signal
 import time
 
 // `manna sabbath-school`.
-let sabbathSchoolCommand = command.Command{Words: []string{"sabbath-school"}, Answer: command.Ported{Run: runSabbathSchool}}
+let sabbathSchoolCommand = command.Command{Words: []string{"sabbath-school"}, Run: runSabbathSchool}
 
 // sabbathSchoolForm is the command's form in a year.
 func sabbathSchoolForm(year int) arguments.Form {
@@ -29,7 +29,7 @@ func sabbathSchoolForm(year int) arguments.Form {
 	}}
 }
 
-func runSabbathSchool(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+func runSabbathSchool(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
 	let now = time.NewHost().Now().Calendar()
 	if len(call.Path) == 1 {
 		printHelp(call.Path)
