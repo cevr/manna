@@ -114,7 +114,7 @@ const seedOf = (session: string): Option.Option<number> =>
 
 /** `manna egw relink`: the links that it reads from the paragraphs in the store. */
 export const suite: Suite = {
-  stores: { BIBLE_DB_PATH: 'packages/core/data/bible.db' },
+  stores: {},
   setup: (world, session) =>
     Effect.gen(function* () {
       const books = Option.match(seedOf(session), { onNone: () => [], onSome: generated });

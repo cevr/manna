@@ -1,9 +1,7 @@
 {
   "header": {
     "reference": "c778c2c2765fc5b206450a9b7422ce3ef24220cc",
-    "stores": {
-      "BIBLE_DB_PATH": "7732bc8404641d6d170f56be166c1a4c8f4412729389df7efbbf96c1685c8726"
-    }
+    "stores": {}
   },
   "cases": {
     "every text#0": {

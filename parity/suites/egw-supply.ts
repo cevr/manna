@@ -261,7 +261,7 @@ const one = ['--concurrency', '1'];
 /** `manna egw download` and `manna egw sync`: what they ask, what they say and
  *  what the store holds after them. */
 export const suite: Suite = {
-  stores: { BIBLE_DB_PATH: 'packages/core/data/bible.db' },
+  stores: {},
   setup: (world, session) =>
     Effect.gen(function* () {
       const environment: Environment = yield* serving(libraryOf)(world, session);

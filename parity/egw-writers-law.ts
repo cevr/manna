@@ -2,7 +2,9 @@
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Effect, FileSystem, Path } from 'effect';
+import { Console, Effect, FileSystem, Path, Schema } from 'effect';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { compiler } from '../bench/build.ts';
 import { run } from '../bench/shell.ts';
@@ -11,12 +13,18 @@ import { root } from './world.ts';
 const SUITES = ['egw-local', 'egw-relink', 'egw-catalog', 'egw-supply'];
 const SEEDS = [42, 7];
 
-/** The last line that a script says of itself, its verdict. */
-const verdictOf = (said: string) => said.trimEnd().split('\n').at(-1) ?? '';
+class SuiteFailed extends Schema.TaggedError<SuiteFailed>()('SuiteFailed', {
+  line: Schema.String,
+}) {
+  override get message() {
+    return `EGW WRITERS EXIT: 1 (${this.line})`;
+  }
+}
 
 Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
+  const spawner = yield* ChildProcessSpawner;
   const cwd = yield* root;
   const scratch = yield* fs.makeTempDirectoryScoped({ prefix: 'manna-egw-writers-' });
   const ergo = yield* compiler(cwd, scratch);
@@ -33,8 +41,16 @@ Effect.gen(function* () {
   yield* fs.copyFile(path.join(cwd, 'bin/manna-ergo'), alone);
   const judged = Effect.fn('judged')(function* (script: string, suite: string, seed: number) {
     const words = [`parity/${script}.ts`, `--case=${suite}`, `--seed=${seed}`];
-    const said = yield* run([process.execPath, ...words, `--binary=${alone}`], { cwd });
-    yield* Console.log(`${script} ${suite} ${seed}: ${verdictOf(said)}`);
+    const code = yield* spawner.exitCode(
+      ChildProcess.make(process.execPath, [...words, `--binary=${alone}`], {
+        cwd,
+        stdin: 'ignore',
+        stdout: 'inherit',
+        stderr: 'inherit',
+        forceKillAfter: '5 seconds',
+      }),
+    );
+    if (Number(code) !== 0) return yield* SuiteFailed.make({ line: words.join(' ') });
   });
   yield* Effect.forEach(SUITES, (suite) =>
     Effect.gen(function* () {

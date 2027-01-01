@@ -278,7 +278,7 @@ const FIXED: ReadonlyArray<Session> = [
 /** `manna egw add` and `manna egw remove`: what they say and what the store holds
  *  after them. */
 export const suite: Suite = {
-  stores: { BIBLE_DB_PATH: 'packages/core/data/bible.db' },
+  stores: {},
   setup: Effect.fn('writings')(function* (world) {
     yield* makeWritings(world, {
       file: STORE,
