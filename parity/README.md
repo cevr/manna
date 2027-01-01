@@ -55,8 +55,8 @@ recorded once and frozen under `frozen/<suite>-<seed>.json`.
   outlasts its wait. `egw add` needs the TypeScript binary as `manna-ts` beside
   `--binary`.
 - `egw-vectors-stop.ts [--binary=…]`: `egw vectors` stopped by SIGINT and by SIGTERM
-  as it embeds, then run again: its status, what it kept, and the same index as the
-  compiled TypeScript binary makes without a stop.
+  among the texts of a tier, then run again: its status, what it kept, and the same
+  index as without a stop, by a model that gives a text one vector in every batch.
 - `surroundings.ts [--law=dotenv|folder] [--seed=N]`: 30 generated folders of `.env`
   files read as the compiled TypeScript binary reads them; and the lines that need
   the documents' folder when no TypeScript binary says where it is.

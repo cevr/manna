@@ -33,5 +33,5 @@
 ## What a stopped `egw vectors` keeps
 
 - TypeScript: drops the batch it was at.
-- Ergo: ends the batches under way and keeps them. Both write the index over what they have and exit 130, and the next build goes on from there to the same index.
+- Ergo: ends the batches under way and keeps them. Both write the index over what they have and exit 130, and the next build goes on from there over the same paragraphs. In both, what was left is put in other batches than without a stop, so a model whose vector for a text depends on its batch may give another one.
 - Guard: `parity/egw-vectors-stop.ts`.

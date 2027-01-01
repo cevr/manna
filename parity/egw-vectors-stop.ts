@@ -2,7 +2,7 @@
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Effect, FileSystem, Option, Path, Schema, Stream } from 'effect';
+import { Console, Effect, Option, Path, Schema, Stream } from 'effect';
 import { Command } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
@@ -26,10 +26,12 @@ const suite: Suite = { stores: {}, mutants: [], sessions: () => [] };
 const INDEX = ['vectors.bvi', 'vectors.library.bvi', 'vectors.reference.bvi', 'vectors.db'];
 const LEFT = /^([\d,]+) texts to embed$/m;
 
-/** A world whose corpus takes a second or more to build. */
+/** A world whose corpus takes a second or more to build. What is left after a stop
+ *  is put in other batches than the whole was, in both programs, so its model
+ *  gives a text one vector in every batch. */
 const world = Effect.gen(function* () {
   const made = yield* worldFor(suite);
-  yield* makeModel(made, 'home/.bible/models');
+  yield* makeModel(made, 'home/.bible/models', false);
   yield* makeCorpus(made, 'home/.bible/egw-paragraphs.db', {
     seed: 42,
     books: 40,
@@ -38,8 +40,8 @@ const world = Effect.gen(function* () {
   return made;
 });
 
-/** Builds the index with `binary` in a world; asked to stop by `signal` once it
- *  has written the index of the first books. */
+/** Builds the index with `binary` in a world; asked to stop by `signal` soon after
+ *  it has written the index of the first books, so among the texts of the next. */
 const build = Effect.fn('build')(function* (
   { dir, env }: Effect.Success<typeof world>,
   binary: string,
@@ -62,7 +64,9 @@ const build = Effect.fn('build')(function* (
       said += text;
       if (Option.isNone(signal) || asked || !said.includes('index written')) return;
       asked = true;
-      yield* Effect.forkScoped(child.kill({ killSignal: signal.value }));
+      yield* child
+        .kill({ killSignal: signal.value })
+        .pipe(Effect.delay('200 millis'), Effect.forkScoped);
     }),
   );
   const code = Number(yield* child.exitCode);
@@ -72,23 +76,23 @@ const build = Effect.fn('build')(function* (
 }, Effect.scoped);
 
 /** Stops a build by each signal as it embeds, goes on with it, and compares the
- *  index with the one the compiled TypeScript binary makes without a stop. */
+ *  index with the one it makes without a stop, which the suite compares with the
+ *  original's. */
 const check = Effect.fn('check')(function* ({ binary }: { readonly binary: string }) {
   const path = yield* Path.Path;
-  const fs = yield* FileSystem.FileSystem;
-  const base = yield* root;
-  const original = yield* fs.realPath(path.join(base, 'bin/manna-ts'));
-  const whole = yield* build(yield* world, original);
+  const program = path.resolve(yield* root, binary);
+  const whole = yield* build(yield* world, program);
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     const own = yield* world;
-    const first = yield* build(own, path.resolve(base, binary), Option.some(signal));
-    const then = yield* build(own, path.resolve(base, binary));
+    const first = yield* build(own, program, Option.some(signal));
+    const then = yield* build(own, program);
     if (first.code !== 130)
       return yield* StopFailed.make({ reason: `${signal}: status ${String(first.code)}` });
     if (!(then.left > 0 && then.left < whole.left))
       return yield* StopFailed.make({ reason: `${signal}: ${String(then.left)} texts were left` });
-    if (then.files.join() !== whole.files.join())
-      return yield* StopFailed.make({ reason: `${signal}: another index` });
+    const other = INDEX.filter((_, at) => then.files[at] !== whole.files[at]);
+    if (other.length > 0)
+      return yield* StopFailed.make({ reason: `${signal}: another ${other.join(', ')}` });
     yield* Console.log(
       `${signal}: status 130, ${String(whole.left - then.left)} of ${String(whole.left)} texts kept, the same index after`,
     );
