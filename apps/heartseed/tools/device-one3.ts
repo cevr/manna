@@ -1,7 +1,7 @@
 /**
  * `bun run build:app-one3:device`: builds the One 3 app (`app-one3`) in
  * Release, its JS bundled in the app, signs it for the owner's iPhone and
- * installs it there beside v2, under the bundle id and the name a phone's
+ * installs it there beside v2, under the bundle id and the name every One 3
  * build takes (`BESIDE` in `app-one3/config/beside.ts`). No dev server, no
  * TestFlight. `--no-install` stops after the build and prints the app's
  * path, reading no phone, team or profile.

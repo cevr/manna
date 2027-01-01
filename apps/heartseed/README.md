@@ -2160,6 +2160,9 @@ unit fills.
 - **One 3's version** is the hymnal's, `apps/hymnal/scripts/one3-version`,
   run through its `one3-bin.sh`; an iOS build runs under its
   `one3-xcode.sh`.
+- **Its name and bundle id** (`app-one3/config/beside.ts`) are its own in
+  every build until the cutover, `Heartseed 3` and `app.heartseed.one3`, so
+  no build of it replaces v2 and its store.
 - **The bundled texts** (`virtual:heartseed-*`) are written as files under
   `.one-heartseed` by `vite/one3-gen.ts`, from the derivations v2's plugin
   runs.
@@ -2179,7 +2182,7 @@ unit fills.
 - **Types**: `bun run typecheck:one3`, which needs One 3, so `typecheck`
   reads `app-one3/state` alone; `test:slow` runs both.
 - **On the phone**: `bun run build:app-one3:device` (`tools/device-one3.ts`)
-  builds it signed, as `Heartseed 3`, `app.heartseed.one3`, and installs it
+  builds it signed and installs it
   beside v2; `--no-install` stops after the build and signs nothing.
 
 ## Tests
@@ -3709,8 +3712,8 @@ unit fills.
     and the One 3 app's live services (`services.test.ts`), the registry its
     root makes (`registry.test.ts`) and its probes (`probe.test.ts`).
   - `test:one3-ui`: `app-one3/ui`, under the preload: the palette as custom
-    properties, the scheme of the page and the window, and the shared
-    controls and page, drawn to markup.
+    properties, the scheme of the page and the window, the app's name and
+    bundle id, and the shared controls and page, drawn to markup.
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/heartseed` at the repository root. A new test file at the

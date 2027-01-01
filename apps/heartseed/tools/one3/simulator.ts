@@ -12,11 +12,11 @@ import { agentDevice, hold, Mute, simctl, simctlStill } from '@manna/sim/mute';
 import { SET } from '@manna/sim/poster-setting';
 import { succeed } from '@manna/sim/tools';
 
+import { BESIDE } from '../../app-one3/config/beside';
 import { type Ground, must, type Phone, pictureOf, StepFailed } from './phone';
 
 const NAME = 'verify-heartseed-one3';
-/** v2's own bundle id, which a simulator's build keeps (`app-one3/config/options.ts`). */
-const BUNDLE = 'app.heartseed';
+const BUNDLE = BESIDE.bundleId;
 /** The width of an iPhone 17, in points. */
 const POINTS = 402;
 const SHORT = Duration.minutes(2);
@@ -125,7 +125,7 @@ export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, 
   const container = Effect.map(still('get_app_container', [udid, BUNDLE, 'data'], SHORT), (said) =>
     said.trim(),
   );
-  const app = path.join(root, 'app-one3/.one/native/ios-simulator/Heartseed.app');
+  const app = path.join(root, 'app-one3/.one/native/ios-simulator', `${BESIDE.name}.app`);
 
   const phone: Phone<StepFailed> = {
     launch: ({ store, scheme, text }) =>

@@ -30,14 +30,6 @@ const face = <A extends { readonly source: string }>(of: A) => ({
   source: above(of.source),
 });
 
-/** Whether `argv`, One's own, builds the app for a phone (`one build --target ios`), not for a simulator, the web or the dev server. */
-const forPhone = (argv: ReadonlyArray<string>) =>
-  argv[2] === 'build' && argv[argv.indexOf('--target') + 1] === 'ios';
-
-/** v2's name and bundle id, or, for a phone, the ones beside them. */
-const identity = (argv: ReadonlyArray<string>) =>
-  (forPhone(argv) && BESIDE) || { name: v2.name, bundleId: v2.ios.bundleId };
-
 /** Whether `argv` starts the dev server. */
 const isDevServer = (argv: ReadonlyArray<string>) => argv[2] === 'dev';
 
@@ -49,12 +41,13 @@ const buildModule = (argv: ReadonlyArray<string>) => {
 
 /**
  * Every option One, run as `argv`, builds the app with. The icon, the launch screen and the
- * least iOS are v2's (`vite/app.ts`), and so are the name and the bundle id
- * but in the device build, which stands beside v2. Only the dev server gets
- * the browser's `.js` resolver; `one build` needs none.
+ * least iOS are v2's (`vite/app.ts`). The name and the bundle id are
+ * `beside.ts`'s in every build, whatever `argv` holds, so none can replace
+ * v2 and its store on the phone. Only the dev server gets the browser's
+ * `.js` resolver; `one build` needs none.
  */
 export const oneOptions = (argv: ReadonlyArray<string>): OneProjectOptions => {
-  const { name, bundleId } = identity(argv);
+  const { name, bundleId } = BESIDE;
   const modules = { ...replaced, 'virtual:heartseed-build': buildModule(argv) };
   return {
     routesDirectory: 'routes',
