@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/* oxlint-disable no-restricted-imports, no-extend-native, effect/noGlobals, effect/noNullish, effect/noTernary, effect/noThisOutsideClass, effect/noUnknownParameters, effect/noRuntimeTypeof -- it listens at the language's own expressions while @manna/core reads: nothing stands between a pattern and its text. */
+/* oxlint-disable no-restricted-imports, no-extend-native, effect/noGlobals, effect/noTernary, effect/noUnknownParameters -- it listens at the language's own expressions while @manna/core reads: nothing stands between a pattern and its text. */
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
