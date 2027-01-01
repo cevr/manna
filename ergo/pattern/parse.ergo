@@ -1,0 +1,209 @@
+import utf8
+
+// node is a part of a pattern as it is written.
+type node = Empty{} | Unit{Set set} | Cat{Parts []node} | Either{Parts []node} | Keep{Index int, Of node} | Again{Of node, Min int, Max int, Lazy bool, From int, To int} | Look{Of node, Behind bool, Not bool} | Start{} | Finish{} | Edge{Not bool}
+
+// set is the units that one place takes: the ASCII ones by their number, the
+// others as pairs of first and last, or all but those pairs where Not.
+type set { ASCII []bool, Wide []int, Not bool }
+
+// endless is an Again's Max that has no end.
+let endless = -1
+
+// parser is a place in a pattern's source.
+type parser { source []rune, at int, folds bool, groups int, names []string }
+
+func parse(source string, folds bool) (node, parser) {
+	let mut p = parser{source: runesOf(source), at: 0, folds: folds, groups: 0, names: []string{""}}
+	let whole = p.either()
+	(whole, p)
+}
+
+func runesOf(source string) []rune {
+	let mut runes = []rune{}
+	for r in source { runes = runes.Append(r) }
+	runes
+}
+
+func is(p parser, r rune) bool { p.at < len(p.source) && p.source[p.at] == r }
+
+// takes moves past text where the source has it.
+func takes(p mut parser, text string) bool {
+	let runes = runesOf(text)
+	for i, r in runes {
+		if p.at+i >= len(p.source) || p.source[p.at+i] != r { return false }
+	}
+	p.at += len(runes)
+	true
+}
+
+func either(p mut parser) node {
+	let mut parts = []node{p.sequence()}
+	for p.takes("|") { parts = parts.Append(p.sequence()) }
+	if len(parts) == 1 { parts[0] } else { Either{Parts: parts} }
+}
+
+func sequence(p mut parser) node {
+	let mut parts = []node{}
+	for p.at < len(p.source) && !p.is('|') && !p.is(')') {
+		let from = p.groups + 1
+		let one = p.atom()
+		parts = parts.Append(p.repeated(one, from))
+	}
+	if len(parts) == 1 { parts[0] } else { Cat{Parts: parts} }
+}
+
+// repeated is one with the quantifier after it. from is the first group that
+// it may hold.
+func repeated(p mut parser, one node, from int) node {
+	let mut min = 0
+	let mut max = endless
+	if p.takes("*") {
+	} else if p.takes("+") {
+		min = 1
+	} else if p.takes("?") {
+		max = 1
+	} else if p.takes("{") {
+		min = p.number()
+		max = min
+		if p.takes(",") { max = if p.is('}') { endless } else { p.number() } }
+		p.at += 1
+	} else {
+		return one
+	}
+	let lazy = p.takes("?")
+	Again{Of: one, Min: min, Max: max, Lazy: lazy, From: from, To: p.groups}
+}
+
+func number(p mut parser) int {
+	let mut n = 0
+	for p.at < len(p.source) && p.source[p.at] >= '0' && p.source[p.at] <= '9' {
+		n = n*10 + int(p.source[p.at]) - int('0')
+		p.at += 1
+	}
+	n
+}
+
+func atom(p mut parser) node {
+	if p.takes("^") { return Start }
+	if p.takes("$") { return Finish }
+	if p.takes("\\b") { return Edge{Not: false} }
+	if p.takes("\\B") { return Edge{Not: true} }
+	if p.takes("(") {
+		let inside = if p.takes("?:") {
+			p.either()
+		} else if p.takes("?=") {
+			Look{Of: p.either(), Behind: false, Not: false}
+		} else if p.takes("?!") {
+			Look{Of: p.either(), Behind: false, Not: true}
+		} else if p.takes("?<=") {
+			Look{Of: p.either(), Behind: true, Not: false}
+		} else if p.takes("?<!") {
+			Look{Of: p.either(), Behind: true, Not: true}
+		} else {
+			p.group()
+		}
+		p.at += 1
+		return inside
+	}
+	if p.takes("[") { return Unit{Set: p.class()} }
+	if p.takes(".") { return Unit{Set: setOf([]int{0x0a, 0x0a, 0x0d, 0x0d, 0x2028, 0x2029}, true, false)} }
+	Unit{Set: setOf(p.item(), false, p.folds)}
+}
+
+func group(p mut parser) node {
+	p.groups += 1
+	let index = p.groups
+	let mut name = ""
+	if p.takes("?<") {
+		for !p.takes(">") {
+			name = name + utf8.RuneText(p.source[p.at])
+			p.at += 1
+		}
+	}
+	p.names = p.names.Append(name)
+	Keep{Index: index, Of: p.either()}
+}
+
+// class is what stands between the brackets, the closing one taken.
+func class(p mut parser) set {
+	let not = p.takes("^")
+	let mut pairs = []int{}
+	for !p.takes("]") {
+		let first = p.item()
+		if len(first) == 2 && first[0] == first[1] && p.is('-') && p.source[p.at+1] != ']' {
+			p.at += 1
+			pairs = pairs.Append(first[0]).Append(p.item()[1])
+		} else {
+			for n in first { pairs = pairs.Append(n) }
+		}
+	}
+	setOf(pairs, not, p.folds)
+}
+
+let digits = []int{0x30, 0x39}
+let words = []int{0x30, 0x39, 0x41, 0x5a, 0x5f, 0x5f, 0x61, 0x7a}
+let spaces = []int{0x09, 0x0d, 0x20, 0x20, 0xa0, 0xa0, 0x1680, 0x1680, 0x2000, 0x200a, 0x2028, 0x2029, 0x202f, 0x202f, 0x205f, 0x205f, 0x3000, 0x3000, 0xfeff, 0xfeff}
+
+// item is the units of one letter or escape.
+func item(p mut parser) []int {
+	let r = p.source[p.at]
+	p.at += 1
+	if r != '\\' { return []int{int(r), int(r)} }
+	let e = p.source[p.at]
+	p.at += 1
+	if e == 'd' { return digits }
+	if e == 'D' { return without(digits) }
+	if e == 'w' { return words }
+	if e == 's' { return spaces }
+	if e == 'S' { return without(spaces) }
+	if e == 'u' {
+		let mut unit = 0
+		for _ in 0..4 {
+			unit = unit*16 + hex(p.source[p.at])
+			p.at += 1
+		}
+		return []int{unit, unit}
+	}
+	let n = if e == 'n' { 0x0a } else if e == 't' { 0x09 } else if e == 'r' { 0x0d } else { int(e) }
+	[]int{n, n}
+}
+
+func hex(r rune) int { if r <= '9' { int(r) - int('0') } else { (int(r) | 0x20) - 0x61 + 10 } }
+
+// without is every unit outside sorted pairs.
+func without(pairs []int) []int {
+	let mut out = []int{}
+	let mut from = 0
+	for i in 0..len(pairs)/2 {
+		if pairs[2*i] > from { out = out.Append(from).Append(pairs[2*i] - 1) }
+		from = pairs[2*i+1] + 1
+	}
+	out.Append(from).Append(0xffff)
+}
+
+// setOf is the set of pairs, or of all else. Where folds, a letter of ASCII
+// stands for both of its cases.
+func setOf(pairs []int, not bool, folds bool) set {
+	let mut ascii = []bool{not}.Repeat(128)
+	let mut wide = []int{}
+	for i in 0..len(pairs)/2 {
+		let from = pairs[2*i]
+		let to = pairs[2*i+1]
+		if to >= 128 { wide = wide.Append(from).Append(to) }
+		for n in from..(if to < 128 { to + 1 } else { 128 }) {
+			ascii[n] = !not
+			let letter = n | 0x20
+			if folds && letter >= 0x61 && letter <= 0x7a { ascii[n^0x20] = !not }
+		}
+	}
+	set{ASCII: ascii, Wide: wide, Not: not}
+}
+
+func holds(s set, unit int) bool {
+	if unit < 128 { return s.ASCII[unit] }
+	for i in 0..len(s.Wide)/2 {
+		if unit >= s.Wide[2*i] && unit <= s.Wide[2*i+1] { return !s.Not }
+	}
+	s.Not
+}

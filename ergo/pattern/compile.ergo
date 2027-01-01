@@ -1,0 +1,178 @@
+// The operations of a program, which Pattern.code holds as four numbers each:
+// the operation and up to three values of it.
+let opUnit = 0
+let opUnitBack = 1
+let opMany = 2
+let opManyBack = 3
+let opSplit = 4
+let opJump = 5
+let opSave = 6
+let opClear = 7
+let opMoved = 8
+let opStart = 9
+let opFinish = 10
+let opEdge = 11
+let opLook = 12
+let opAccept = 13
+
+// size is the numbers of one operation.
+let size = 4
+
+// compiler writes a program. depth counts the repetitions around what is being
+// written, and marked the splits that run may mark.
+type compiler { code []int, sets []set, slots int, depth int, marked int }
+
+func here(c compiler) int { len(c.code) }
+
+func emit(c mut compiler, op int, x int, y int, z int) { c.code = c.code.Append(op).Append(x).Append(y).Append(z) }
+
+func setNumber(c mut compiler, s set) int {
+	for i, each in c.sets {
+		if each == s { return i }
+	}
+	c.sets = c.sets.Append(s)
+	len(c.sets) - 1
+}
+
+// add writes the operations of n. In a lookbehind (back) what stands last is
+// read first, towards the start of the text, as JavaScript reads it.
+func add(c mut compiler, n node, back bool) {
+	match n {
+	case Empty:
+	case Unit as u:
+		let number = c.setNumber(u.Set)
+		c.emit(if back { opUnitBack } else { opUnit }, number, 0, 0)
+	case Cat as all:
+		for i in 0..len(all.Parts) { c.add(all.Parts[if back { len(all.Parts) - 1 - i } else { i }], back) }
+	case Either as all:
+		let mut jumps = []int{}
+		for i, part in all.Parts {
+			if i == len(all.Parts)-1 {
+				c.add(part, back)
+			} else {
+				let split = c.here()
+				c.emit(opSplit, split+size, 0, 0)
+				c.add(part, back)
+				jumps = jumps.Append(c.here())
+				c.emit(opJump, 0, 0, 0)
+				c.code[split+2] = c.here()
+			}
+		}
+		for jump in jumps { c.code[jump+1] = c.here() }
+	case Keep as group:
+		c.emit(opSave, 2*group.Index+(if back { 1 } else { 0 }), 0, 0)
+		c.add(group.Of, back)
+		c.emit(opSave, 2*group.Index+(if back { 0 } else { 1 }), 0, 0)
+	case Again as r:
+		c.repeat(r, back)
+	case Look as look:
+		let at = c.here()
+		c.emit(opLook, if look.Not { 1 } else { 0 }, 0, 0)
+		c.add(look.Of, look.Behind)
+		c.emit(opAccept, 0, 0, 0)
+		c.code[at+2] = c.here()
+	case Start:
+		c.emit(opStart, 0, 0, 0)
+	case Finish:
+		c.emit(opFinish, 0, 0, 0)
+	case Edge as edge:
+		c.emit(opEdge, if edge.Not { 1 } else { 0 }, 0, 0)
+	}
+}
+
+func repeat(c mut compiler, r Again, back bool) {
+	if !r.Lazy {
+		match r.Of {
+		case Unit as u:
+			let number = c.setNumber(u.Set)
+			c.emit(if back { opManyBack } else { opMany }, number, r.Min, r.Max)
+			return
+		case _:
+		}
+	}
+	for _ in 0..r.Min { c.once(r, back) }
+	if r.Max == endless {
+		let split = c.round(r, back)
+		if c.depth == 0 {
+			c.marked += 1
+			c.code[split+3] = c.marked
+		}
+		c.emit(opJump, split, 0, 0)
+		c.code[split+(if r.Lazy { 1 } else { 2 })] = c.here()
+		return
+	}
+	let mut splits = []int{}
+	for _ in r.Min..r.Max { splits = splits.Append(c.round(r, back)) }
+	for split in splits { c.code[split+(if r.Lazy { 1 } else { 2 })] = c.here() }
+}
+
+// once writes one round of r: it starts with no group of it matched.
+func once(c mut compiler, r Again, back bool) {
+	if r.To >= r.From { c.emit(opClear, 2*r.From, 2*r.To+2, 0) }
+	c.depth += 1
+	c.add(r.Of, back)
+	c.depth -= 1
+}
+
+// round writes a round that need not be, and may not take nothing. It gives the
+// place of its split, whose way out is still to be filled in.
+func round(c mut compiler, r Again, back bool) int {
+	let split = c.here()
+	c.emit(opSplit, split+size, split+size, 0)
+	let began = c.slots
+	c.slots += 1
+	c.emit(opSave, began, 0, 0)
+	c.once(r, back)
+	c.emit(opMoved, began, 0, 0)
+	split
+}
+
+// firsts is the bytes that a match can start with, and whether it can take
+// nothing at all.
+func firsts(n node) ([]bool, bool) {
+	let none = []bool{false}.Repeat(256)
+	match n {
+	case Unit as u:
+		let mut bytes = none
+		for i in 0..256 { bytes[i] = if i < 128 { u.Set.ASCII[i] } else { u.Set.Not || len(u.Set.Wide) > 0 } }
+		(bytes, false)
+	case Cat as all:
+		let mut bytes = none
+		for part in all.Parts {
+			let (more, empty) = firsts(part)
+			for i in 0..256 { bytes[i] = bytes[i] || more[i] }
+			if !empty { return (bytes, false) }
+		}
+		(bytes, true)
+	case Either as all:
+		let mut bytes = none
+		let mut any = false
+		for part in all.Parts {
+			let (more, empty) = firsts(part)
+			for i in 0..256 { bytes[i] = bytes[i] || more[i] }
+			any = any || empty
+		}
+		(bytes, any)
+	case Keep as group:
+		firsts(group.Of)
+	case Again as r:
+		let (bytes, empty) = firsts(r.Of)
+		(bytes, empty || r.Min == 0)
+	case Empty, Look, Start, Finish, Edge:
+		(none, true)
+	}
+}
+
+// opens tells whether every match starts at the text's start.
+func opens(n node) bool {
+	match n {
+	case Start:
+		true
+	case Cat as all:
+		len(all.Parts) > 0 && opens(all.Parts[0])
+	case Keep as group:
+		opens(group.Of)
+	case _:
+		false
+	}
+}

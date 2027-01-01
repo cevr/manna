@@ -1,0 +1,111 @@
+import manna/javascript
+import slices
+import strings
+
+// Place is a verse of the King James Version.
+type Place { Book int, Chapter int, Verse int }
+
+// QuotedWords is how many words in a row are a quotation: that many, or the
+// whole of a shorter verse. A verse of fewer than four words is never one.
+let QuotedWords = 8
+let shortestQuoted = 4
+
+// Quotations finds the verses that a text quotes. Every run of QuotedWords
+// words of every verse is in chains by a hash of it.
+type Quotations { places []Place, starts []int, words []int, ids Map[string, int], sizes []int, heads []int, nexts []int, owners []int }
+
+let buckets = 1 << 20
+
+// WordsOf is a text's words in lower case, each a run of the letters a to z.
+func WordsOf(text string) []string {
+	let low = javascript.Lower(text)
+	let mut words = []string{}
+	let mut at = 0
+	for at < len(low) {
+		let from = at
+		for at < len(low) && low[at] >= 'a' && low[at] <= 'z' { at += 1 }
+		if at > from { words = words.Append(strings.Slice(low, from, at)) } else { at += 1 }
+	}
+	words
+}
+
+// NewQuotations is what texts, one for each place, can be quoted by. A text
+// may start with its verse's number.
+func NewQuotations(places []Place, texts []string) Quotations {
+	let mut ids = Map[string, int]{}
+	let mut words = []int{}
+	let mut kept = []Place{}
+	let mut starts = []int{0}
+	let mut sizes = []int{}
+	for i, text in texts {
+		let own = WordsOf(text)
+		if len(own) < shortestQuoted { continue }
+		for word in own {
+			let id = ids.Get(word).GetOr(ids.Len())
+			if id == ids.Len() { ids[word] = id }
+			words = words.Append(id)
+		}
+		kept = kept.Append(places[i])
+		starts = starts.Append(len(words))
+		let size = smaller(QuotedWords, len(own))
+		if !slices.Contains(sizes, size) { sizes = sizes.Append(size) }
+	}
+	let mut heads = []int{-1}.Repeat(buckets)
+	let mut nexts = []int{}
+	let mut owners = []int{}
+	for back in 1..len(kept)+1 {
+		let at = len(kept) - back
+		let size = smaller(QuotedWords, starts[at+1]-starts[at])
+		for from in starts[at]..starts[at+1]-size+1 {
+			let bucket = hashOf(words, from, size)
+			nexts = nexts.Append(heads[bucket])
+			owners = owners.Append(at)
+			heads[bucket] = len(owners) - 1
+		}
+	}
+	Quotations{places: kept, starts: starts, words: words, ids: ids, sizes: sizes, heads: heads, nexts: nexts, owners: owners}
+}
+
+func smaller(a int, b int) int { if a < b { a } else { b } }
+
+func hashOf(words []int, from int, size int) int {
+	let mut hash = size
+	for i in from..from+size { hash = ((hash * 0x01000193) ^ words[i]) & 0xffffffffff }
+	(hash ^ (hash >> 20)) & (buckets - 1)
+}
+
+// In is the verses that text quotes, in the order that it quotes them.
+func In(q Quotations, text string) []Place {
+	let mut words = []int{}
+	for word in WordsOf(text) { words = words.Append(q.ids.Get(word).GetOr(-1)) }
+	let mut seen = []int{}
+	let mut found = []Place{}
+	for size in q.sizes {
+		for from in 0..len(words)-size+1 {
+			let mut at = q.heads[hashOf(words, from, size)]
+			for at >= 0 {
+				let owner = q.owners[at]
+				at = q.nexts[at]
+				if slices.Contains(seen, owner) { continue }
+				seen = seen.Append(owner)
+				if quotes(q, owner, words) { found = found.Append(q.places[owner]) }
+			}
+		}
+	}
+	found
+}
+
+// quotes tells whether words and a verse share a run long enough.
+func quotes(q Quotations, owner int, words []int) bool {
+	let from = q.starts[owner]
+	let length = q.starts[owner+1] - from
+	let need = smaller(QuotedWords, length)
+	for at in 0..len(words)-need+1 {
+		for other in 0..length-need+1 {
+			let mut run = 0
+			for run < need && words[at+run] >= 0 && words[at+run] == q.words[from+other+run] { run += 1 }
+			if run == need { return true }
+		}
+	}
+	false
+}

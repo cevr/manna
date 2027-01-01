@@ -1,0 +1,150 @@
+import manna/bible
+import manna/javascript
+import manna/pattern
+import slices
+import strings
+
+let units = strings.Split("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth", " ")
+let tens = strings.Split("twent thirt fort fift sixt sevent eight ninet", " ")
+
+// ordinalValue is the number that a word in lower case names: "3rd", "iii",
+// "third", "twenty-third".
+func ordinalValue(r rules, word string) Option[int] {
+	match r.ordinal.Find(word) {
+	case Some as digits:
+		return Some[int]{Value: numberOf(digits.Value.Group(1).GetOr(""))}
+	case None:
+	}
+	if r.romanOnly.Test(word) { return Some[int]{Value: bible.Roman(word)} }
+	let unit = slices.Index(units, word) + 1
+	if unit > 0 { return Some[int]{Value: unit} }
+	match r.tens.Find(word) {
+	case Some as found:
+		let ten = slices.Index(tens, found.Value.Group(1).GetOr("")) + 2
+		if ten < 2 { return None }
+		let rest = found.Value.Group(2).GetOr("")
+		if rest == "" { return Some[int]{Value: ten * 10} }
+		let last = slices.Index(units, rest) + 1
+		if last > 0 && last < 10 { Some[int]{Value: ten*10 + last} } else { None }
+	case None:
+		None
+	}
+}
+
+// bookElsewhere tells whether the words after a link name another book, or
+// another chapter of it.
+func bookElsewhere(r rules, after string, at place) bool {
+	let found = match r.bookNamed.Find(after) {
+	case Some as m:
+		m.Value
+	case None:
+		return false
+	}
+	let chapter = found.Group(2)
+	match bible.Parse(found.Group(1).GetOr("") + " " + chapter.GetOr("1")) {
+	case bible.Chapter as named:
+		named.Book != at.Book || chapter != None && named.Chapter != at.Chapter
+	case _:
+		false
+	}
+}
+
+func comparedWith(r rules, after string, at place) bool {
+	let named = match r.compared.Find(after) {
+	case Some as m:
+		m.Value.Group(1).GetOr("")
+	case None:
+		return false
+	}
+	match bible.Parse(named) {
+	case bible.Chapter as c:
+		c.Book == at.Book && c.Chapter == at.Chapter
+	case _:
+		false
+	}
+}
+
+// namesAnotherPlace tells whether the words after a link, such as "of the
+// third chapter", say that its verses are of another chapter than its own.
+func namesAnotherPlace(r rules, after string, at place) bool {
+	if r.chapterBeside.Test(after) { return true }
+	let numbered = match r.chapterNumber.Find(after) {
+	case Some as m:
+		Some[pattern.Match]{Value: m.Value}
+	case None:
+		r.chapterRoman.Find(after)
+	}
+	let mut worded = false
+	let mut said = numbered
+	if said == None {
+		said = r.chapterWords.Find(after)
+		worded = said != None
+	}
+	if said == None {
+		match r.chapterOf.Find(after) {
+		case Some as m:
+			if ordinalValue(r, javascript.Lower(m.Value.Group(1).GetOr(""))) != None { said = Some[pattern.Match]{Value: m.Value} }
+		case None:
+		}
+	}
+	match said {
+	case Some as m:
+		let words = javascript.Lower(javascript.Trim(m.Value.Group(1).GetOr("")))
+		let another = match ordinalValue(r, words) {
+		case Some as chapter:
+			chapter.Value != at.Chapter
+		case None:
+			worded && !r.sameChapter.Test(words)
+		}
+		another || bookElsewhere(r, strings.Slice(after, m.Value.End, len(after)), at)
+	case None:
+		comparedWith(r, after, at) || bookElsewhere(r, after, at)
+	}
+}
+
+// quotationReach is how far after a link a quotation may start, in units.
+let quotationReach = 250
+
+// quotedAfter is the verses quoted after a link, up to the next number.
+func quotedAfter(r rules, held bible.Quotations, after string) []bible.Place {
+	let mut to = 0
+	for to < len(after) && !(after[to] >= '0' && after[to] <= '9') { to += 1 }
+	let mut quoted = []bible.Place{}
+	for found in r.quotation.All(strings.Slice(after, 0, to)) {
+		if pattern.Units(strings.Slice(after, 0, found.Start)) > quotationReach { continue }
+		for one in held.In(found.Group(1).GetOr("")) { quoted = quoted.Append(one) }
+	}
+	quoted
+}
+
+// quotesAnotherPlace tells whether the text after a link quotes a verse with a
+// number of the link's, but of another place, and none of the link's own.
+func quotesAnotherPlace(r rules, held bible.Quotations, after string, cited []Verse) bool {
+	let quoted = quotedAfter(r, held, after)
+	let mut another = false
+	for found in quoted {
+		for one in cited {
+			if numberIn(one) != found.Verse { continue }
+			if one.Book == found.Book && one.Chapter == found.Chapter { return false }
+			another = true
+		}
+	}
+	another
+}
+
+// followsAnotherPlace tells whether the last quotation before a link, cited by
+// its verse alone, is of another place.
+func followsAnotherPlace(r rules, held bible.Quotations, before string, at place) bool {
+	let all = r.quotationCited.All(before)
+	if len(all) == 0 { return false }
+	let cited = all[len(all)-1]
+	if r.printsChapter.Test(strings.Slice(before, cited.End, len(before))) { return false }
+	let number = numberOf(cited.Group(2).GetOr(""))
+	let mut another = false
+	for found in held.In(cited.Group(1).GetOr("")) {
+		if found.Verse != number { continue }
+		if found.Book == at.Book && found.Chapter == at.Chapter { return false }
+		another = true
+	}
+	another
+}

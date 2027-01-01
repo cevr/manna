@@ -1,0 +1,16 @@
+// Roman is a lower-case Roman numeral's value, as older books print chapters:
+// "viii" is 8 and "xiv" 14. A letter that is none counts nothing.
+func Roman(text string) int {
+	let mut total = 0
+	for i in 0..len(text) {
+		let digit = romanDigit(text, i)
+		total += if digit < romanDigit(text, i+1) { -digit } else { digit }
+	}
+	total
+}
+
+func romanDigit(text string, at int) int {
+	if at >= len(text) { return 0 }
+	let c = text[at]
+	if c == 'i' { 1 } else if c == 'v' { 5 } else if c == 'x' { 10 } else if c == 'l' { 50 } else if c == 'c' { 100 } else { 0 }
+}

@@ -1,0 +1,249 @@
+import manna/bible
+import manna/pattern
+import slices
+import strings
+
+// rules is the patterns that the reader goes by, each named after the
+// original's. ordinalForms and looksRelative are lists of them.
+type rules {
+	absolute        pattern.Pattern,
+	oneChapter      pattern.Pattern,
+	wholeChapter    pattern.Pattern,
+	romanWhole      pattern.Pattern,
+	looksRomanRange pattern.Pattern,
+	ordinalWhole    pattern.Pattern,
+	relativeVerse   pattern.Pattern,
+	relativeChapter pattern.Pattern,
+	relativeWhole   pattern.Pattern,
+	bare            pattern.Pattern,
+	looksCited      pattern.Pattern,
+	wordBefore      pattern.Pattern,
+	asideBefore     pattern.Pattern,
+	epistleCue      pattern.Pattern,
+	theBefore       pattern.Pattern,
+	writerBefore    pattern.Pattern,
+	attributed      pattern.Pattern,
+	introduced      pattern.Pattern,
+	quotedTitle     pattern.Pattern,
+	referenceOnly   pattern.Pattern,
+	partAfter       pattern.Pattern,
+	listGap         pattern.Pattern,
+	quotedAfter     pattern.Pattern,
+	ofElsewhere     pattern.Pattern,
+	quotation       pattern.Pattern,
+	looksRoman      pattern.Pattern,
+	proseChapters   pattern.Pattern,
+	versesAfter     pattern.Pattern,
+	romanBefore     pattern.Pattern,
+	joins           pattern.Pattern,
+	listedRoman     pattern.Pattern,
+	digits          pattern.Pattern,
+	placeWritten    pattern.Pattern,
+	sentenceEnd     pattern.Pattern,
+	joinedPeople    pattern.Pattern,
+	peopleName      pattern.Pattern,
+	longWord        pattern.Pattern,
+	quotations      pattern.Pattern,
+	chapterSentence pattern.Pattern,
+	namedInWords    pattern.Pattern,
+	anyBookInWords  pattern.Pattern,
+	anotherWork     pattern.Pattern,
+	ordinalForms    []pattern.Pattern,
+	looksRelative   []pattern.Pattern,
+}
+
+// oldAbbreviations is names that older books print, and the books they are.
+let oldAbbreviations = Map[string, int]{"cant": 22, "canticles": 22, "song of sol": 22, "song of songs": 22, "eccles": 21, "eccl": 21, "ezek": 26, "eze": 26, "jas": 59, "phile": 57, "philem": 57, "thes": 52, "jno": 43, "1 jno": 62, "2 jno": 63, "3 jno": 64, "1 thes": 52, "2 thes": 53, "apoc": 66, "apocalypse": 66}
+
+// withoutOrdinal is a book's name without the 1, 2 or 3 before it.
+func withoutOrdinal(name string) string { if name[0] >= '1' && name[0] <= '3' { strings.TrimSpace(strings.Slice(name, 1, len(name))) } else { name } }
+
+// nameTokens is every name that a book goes by, in lower case, the longest
+// first: the first that fits is the one taken.
+func nameTokens() []string {
+	let mut names = []string{}
+	for alias in bible.Aliases() { names = names.Append(withoutOrdinal(alias)) }
+	for book in bible.Books { names = names.Append(strings.ToLower(withoutOrdinal(book.Name))) }
+	for alias, _ in oldAbbreviations { names = names.Append(withoutOrdinal(alias)) }
+	let mut tokens = []string{}
+	for name in names { if len(name) >= 2 && !slices.Contains(tokens, name) { tokens = tokens.Append(name) } }
+	slices.SortStableFunc(tokens, func(a string, b string) int { len(b) - len(a) })
+}
+
+// capitalised is a name that starts with a capital, its other letters of
+// either case.
+func capitalised(token string) string {
+	let mut out = strings.ToUpper(strings.Slice(token, 0, 1))
+	for i in 1..len(token) {
+		let c = strings.Slice(token, i, i+1)
+		out += if c == " " { c } else { "[" + c + strings.ToUpper(c) + "]" }
+	}
+	out
+}
+
+// amongPeople is the books whose names in a sentence may be a person's or a
+// people's, or a plain word.
+let amongPeople = []string{"John", "James", "Jude", "Peter", "Mark", "Acts", "Numbers", "Judges", "Job", "Ruth", "Ezra", "Kings", "Samuel", "Chronicles", "Corinthians", "Thessalonians", "Timothy"}
+
+let anotherWorks = []string{
+	`Gibbon`,
+	`Josephus`,
+	`Mosheim`,
+	`Eusebius`,
+	`Socrates`,
+	`Sozomen`,
+	`Prideaux`,
+	`Rollin`,
+	`Rol\.`,
+	`Mommsen`,
+	`Merivale`,
+	`Milman`,
+	`Neander`,
+	`D[’']Aubign[eé]`,
+	`Hume`,
+	`Macaulay`,
+	`Plutarch`,
+	`Tacitus`,
+	`Livy`,
+	`Herodotus`,
+	`Thucydides`,
+	`Strabo`,
+	`Pliny`,
+	`Polybius`,
+	`Diodorus`,
+	`Xenophon`,
+	`Suetonius`,
+	`Ignatius`,
+	`Irenaeus`,
+	`Tertullian`,
+	`Origen`,
+	`Cyprian`,
+	`Chrysostom`,
+	`Augustine`,
+	`Bower`,
+	`Heylyn`,
+	`Whiston`,
+	`Newton`,
+	`Clarke`,
+	`Barnes`,
+	`Decline and Fall`,
+	`Antiquities`,
+	`Ant\.`,
+	`Wars`,
+	`History`,
+	`Histories`,
+	`Hist\.`,
+	`Annals`,
+	`Commentary`,
+	`Comm\.`,
+	`Creed`,
+	`Catechism`,
+	`Confession`,
+	`Encyclop(?:a|æ|e)dia`,
+	`Cyclop(?:a|æ|e)dia`,
+	`Dictionary`,
+	`Observations`,
+	`Dissertations?`,
+	`Lectures`,
+	`Institutes`,
+	`Lives`,
+	`Life of`,
+	`Memoirs`,
+	`Chronicle`,
+	`Maccabees`,
+	`Mac\.`,
+	`Esdras`,
+	`Ecclesiasticus`,
+	`Tobit`,
+	`Judith`,
+	`Enoch`,
+	`Id\.`,
+	`Ibid\.?`,
+	`(?:[Bb]ook|[Vv]olume|[Bb]\.|[Pp]art|[Pp]t\.|[Vv]ol\.|cent\.|lect\.|lib\.|tom\.|tit\.|title)\s*(?:\d+|[ivxlcIVXLC]+\b)`,
+}
+
+// names is the patterns of every name.
+func names() []string {
+	let mut out = []string{}
+	for token in nameTokens() { out = out.Append(capitalised(token)) }
+	out
+}
+
+func newRules() rules {
+	let named = strings.Join(names(), "|")
+	let mut inWords = []string{}
+	let mut anyBook = []string{}
+	for book in bible.Books {
+		let name = withoutOrdinal(book.Name)
+		anyBook = anyBook.Append(name)
+		if !slices.Contains(amongPeople, name) { inWords = inWords.Append(name) }
+	}
+	let number = `\d{1,3}`
+	let chapterNext = `\d|\s*:\s*\d`
+	let last = `(?:(?![1-3](?!\d))` + number + `(?!` + chapterNext + `|\s*\.\s*[A-Z][a-z]*\.?\s+\d)|` + number + `(?!` + chapterNext + `|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))`
+	let roman = `[ivxlc]+\.\s*`
+	let countWords = `(?!\s+(?:years?|months?|weeks?|days?|hours?|minutes?|nights?|times|men|women|persons?|people|children|sons|daughters|brethren|miles?|feet|cubits?|talents?|shekels?|pounds?|dollars?|cents?|generations?|o'clock)\b)`
+	let countGoesOn = `(?!\s+(?:or|to)\s+(?:\d|(?:more|less|fewer|so|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|a\s+hundred|a\s+thousand)\b))`
+	let afterVerse = `(?=\s*$|\s*[^\sA-Za-z\d$£%]|\s+(?:and|or|but|nor|yet|for|so|if|as|than|that|which|who|whom|whose|where|when|while|to|in|on|at|by|with|from|into|unto|upon|through|against|before|after|above|below|under|between|we|he|she|it|they|you|I|this|these|those|the|a|an|is|are|was|were|has|have|had|do|does|did|be|may|might|must|can|could|will|would|shall|should|also|both|not|only|together|inclusive|respectively|quoted|compared|reads?|says?|shows?|tells?|speaks?|describes?|teach(?:es)?|declares?|proves?|states?|refers?|means?|gives?|contains?)\b(?!\.?[A-Z]))`
+	let andNumber = `\s*,?\s*\band\s+` + last + `(?![A-Za-z]|,\d{3}|\.\d|/|-[A-Za-z])` + countGoesOn
+	let andVerse = andNumber + afterVerse
+	let pairedVerse = `(?<=(?:[Vv]erses|[Vv]s\.|[Vv]{2}s?\.|[Vv]ers\.)\s*` + number + `)` + andNumber + countWords + `(?!\s+(?:others?|more|pages?|pp?|per)\b)`
+	let rest = `(?:\s*(?:[-–]|,|;)\s*(?:` + number + `\s*:\s*|` + roman + `)?` + last + `|` + andVerse + `)*`
+	let romanChapter = `(?=[ivxlc])c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})(?![a-z])(?:\.(?!\s*(?:$|[A-Z“"‘(\[]))|(?=\.))`
+	let ordinalForms = []pattern.Pattern{
+		pattern.New(`\b\d{1,3}(?:st|nd|rd|th)\b(?:\s*(?:,|and|&)\s*\d{1,3}(?:st|nd|rd|th)\b)*\s*(?:verses?\b|chapters?\b|chap\b\.?|ver\b\.?|v\b\.?)(?:\s+of\s+chapter\s+\d{1,3})?`),
+		pattern.Folding(`\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\s+(?:verses?|chapters?)\s+of\s+(?:[1-3]\s+)?[A-Z][a-z]+`),
+	}
+	rules{
+		absolute:        pattern.New(`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>` + named + `)\.?\s+(?:(?<chapter>` + number + `)\s*:\s*|(?<roman>[ivxlc]+)(?:\.\s*|,\s+))(?<verse>` + number + `)(?!\d|\s*:\s*\d)(?<rest>` + rest + `)`),
+		oneChapter:      pattern.New(`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>` + named + `)\.?\s+(?<verse>` + number + `)(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*` + number + `(?!` + chapterNext + `|\s+[A-Z][a-z])|` + andVerse + `)*)`),
+		wholeChapter:    pattern.New(`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>` + named + `)\.?\s+(?<chapter>` + number + `)(?!\d|\s*:\s*\d)` + countWords + `(?<more>(?:\.?\s*(?:,\s*and\b|,|;|\band\b)\s*` + number + `(?!` + chapterNext + `|\s+[A-Z][a-z])` + countWords + `)*)`),
+		romanWhole:      pattern.New(`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>` + named + `)\.?\s+(?<roman>` + romanChapter + `)(?!\.?\s*\d|\.?\s*[-–]\s*[ivxlc])(?<more>(?:\s*(?:,\s*and\b|,|;|\band\b)\s*` + romanChapter + `(?!\.?\s*\d|\.?\s*[-–]\s*[ivxlc]))*)`),
+		looksRomanRange: pattern.New(`(?:(?<![A-Za-z\d])(?:[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?:` + named + `)\.?\s+[ivxlc]+\.?\s*[-–]\s*[ivxlc]+\b\.?`),
+		ordinalWhole:    pattern.New(`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>` + named + `)\.?\s+(?<chapter>` + number + `)(?:st|nd|rd|th)\s+chap(?:ter)?\b\.?`),
+		relativeVerse:   pattern.New(`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>` + number + `)(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*` + number + `(?!` + chapterNext + `|\s+[A-Z][a-z])|` + pairedVerse + `|` + andVerse + `|` + andNumber + `(?=\s+of\s+(?:the\s+)?(?:[\w-]+\s+)?ch))*)`),
+		relativeChapter: pattern.New(`(?<![A-Za-z])(?:(?:(?<ordinal>[1-3])\s+)?(?<name>` + named + `)\.?\s*[,(]\s*)?(?<word>[Cc]h(?:ap(?:ter)?)?\.?)\s*(?<chapter>` + number + `)\s*:\s*(?<verse>` + number + `)(?<rest>` + rest + `)`),
+		relativeWhole:   pattern.New(`(?<![A-Za-z])(?<word>[Cc]hap(?:ter)?\.?|[Cc]h\.)\s*(?<chapter>` + number + `)(?!` + chapterNext + `)` + countWords + `(?<more>(?:\s*(?:,|;|\band\b)\s*` + number + `(?!` + chapterNext + `|\s+[A-Z][a-z])` + countWords + `)*)`),
+		bare:            pattern.New(`(?<![A-Za-z\d:.–/$£])(?<![A-Za-z\d:.]-)(?<chapter>` + number + `)\s*:\s*(?<verse>` + number + `)(?!\d|\s*:\s*\d|\s*[AaPp]\.?\s?[Mm]\b|\s*o'clock)(?<rest>` + rest + `)`),
+		looksCited:      pattern.New(`(?<![A-Za-z\d])(?:(?:[1-3]|III|II|I)\.?\s+)?(?<word>[A-Z][a-z]+)\.?(?:\s+(?:of\s+)?[A-Z][a-z]+\.?)?\s+(?<chapter>\d{1,3})\s*:\s*\d{1,3}`),
+		wordBefore:      pattern.New(`(?:\b(?!(?:Do|Cf|See|Comp|Compare|Also)\b)[A-Z][A-Za-z]*|\b[Pp]p?|\b[Pp]age|\b[Vv]ols?)\.?\s*$`),
+		asideBefore:     pattern.Folding(`(?:\bas in|\bsee|\bcompare|\bcomp\.|\bcf\.|\()\s*$`),
+		epistleCue:      pattern.New(`\b(?:Paul|[Aa]postle|[Ee]pistles?|[Ll]etters?|[Bb]ook|writ\w*|wrote|tells?|told|exhort\w*|saith|says?|said|remind\w*|warn\w*|admonish\w*|beseech\w*|assur\w*|instruct\w*|teach\w*|taught)\b`),
+		theBefore:       pattern.New(`\b[Tt]he\s+(?:(?!(?:of|to|from|in|on|by|with|for|unto|and|or|book|epistles?|letters?|author|writer|text|passage|apostle)\s)[a-z][a-z-]*\s+){0,2}$`),
+		writerBefore:    pattern.New(`(?:(?:[Ee]pistles?|[Ll]etters?)\s+of\s+(?:St\.\s+|Saint\s+)?(?<of>[A-Z][a-z]+)|(?<own>[A-Z][a-z]+)[’']s?\s+(?:(?:first|second|third)\s+)?(?:[Ee]pistle|[Ll]etter)|(?<comma>[A-Z][a-z]+),\s+(?:[Ee]pistle\s+)?)\s*[Tt]o\s+the\s+$`),
+		attributed:      pattern.New(`[“"]([^“”"]+)[”"]\s*[.,;]?\s*[—–-]+\s*(?:[A-Z][\w’']*\s+|(?:of|to|the|on)\s+)*$`),
+		introduced:      pattern.New(`^[^.!?“”"]{0,60}?:\s*[—–-]+\s*[“"]([^“”"]+)`),
+		quotedTitle:     pattern.New(`[“"]([^“”"]{1,80})[,.]?[”"]\s*,|[“"]([^“”"]{1,80}),[”"]`),
+		referenceOnly:   pattern.New(`^(?:[A-Z][\w’'.-]*|(?:of|the|and|on|in|to|under|upon|an?|book|b|part|pt|vol|cent|lect|lib|tom|tit|title|cap|sect?|ch|chap|chapter|p|pp|par|art|ed|no|[ivxlc]+)(?![A-Za-z])\.?|[\d\s.,;:()[\]“”"'’—–-]+)*$`),
+		partAfter:       pattern.New(`^\s*[.,]?\s*(?:par|sect?|p|pp|§)\.?\s*\d`),
+		listGap:         pattern.New(`^[\s,;]*(?:and\s*)?$`),
+		quotedAfter:     pattern.New(`^\s*[,:;.]?\s*[“"][^”"]+[”"]`),
+		ofElsewhere:     pattern.New(`^,?\s+of\s`),
+		quotation:       pattern.New(`[“"]([^”"]+)[”"]`),
+		looksRoman:      pattern.New(`(?<![A-Za-z])[Cc]h(?:ap(?:ter)?)?\.?\s*[ivxlc]+\b(?:\.\s*\d{1,3})?`),
+		proseChapters:   pattern.New(`(?<=(?:;|—)\s*(?:and\s+)?)\d{1,3}\.(?=\s+[a-z])`),
+		versesAfter:     pattern.New(`([-–]|,|;|\band\b)\s*(?:(\d+)\s*:\s*)?(\d+)`),
+		romanBefore:     pattern.New(`([ivxlc]+)\.\s*(?=\d)`),
+		joins:           pattern.New(`\s*,?\s*\band\s+(\d+)`),
+		listedRoman:     pattern.New(`([ivxlc]+)\.?`),
+		digits:          pattern.New(`\d+`),
+		placeWritten:    pattern.New(`^((?:[1-3]|III|II|I)\s+)?([A-Za-z][A-Za-z .]*?)\.?\s+(\d{1,3})$`),
+		sentenceEnd:     pattern.New(`[.!?][”"’)]?\s+(?=[A-Z“"])`),
+		joinedPeople:    pattern.New(`([A-Z][a-z]+)\s*(?:,\s*(?:and\s+|or\s+)?|and\s+|or\s+)$`),
+		peopleName:      pattern.New(`(?:ans|ites|ews|eeks|ens)$`),
+		longWord:        pattern.New(`[A-Za-z]{4,}`),
+		quotations:      pattern.New(`“([^“”]*)(?:”|$)|"([^"]+)"|^([^“”]*)”`),
+		chapterSentence: pattern.New(`\b[Cc]hapter \d{1,3}\.`),
+		namedInWords:    pattern.New(`(?<![A-Za-z])(?:(?<ordinal>[1-3]|III|II|I)\s*)?(?<name>` + strings.Join(inWords, "|") + `|Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy)(?![A-Za-z])`),
+		anyBookInWords:  pattern.New(`(?<![A-Za-z])(?:(?<ordinal>[1-3]|III|II|I)\s*)?(?<name>` + strings.Join(anyBook, "|") + `)(?![A-Za-z])`),
+		anotherWork:     pattern.New(`(?<![A-Za-z])(?:` + strings.Join(anotherWorks, "|") + `)(?![A-Za-z])`),
+		ordinalForms:    ordinalForms,
+		looksRelative:   ordinalForms.Concat([]pattern.Pattern{
+			pattern.New(`(?<![\d:.,])\b\d{1,3}\s*chap(?:ter)?\b\.?`),
+			pattern.New(`(?<![\d:.,])\b(?:[4-9]|\d{2,3})\s+(?:` + named + `)\b\.?(?!\s*\d)`),
+			pattern.New(`\b[Cc]hap(?:ter)?s\.?\s*\d{1,3}\s*(?:to|-|–)\s*\d{1,3}`),
+			pattern.New(`\b\d{1,3}\.?(?:\s*(?:,|and)?\s*\d{1,3}\.?)+\s+chapters\b`),
+			pattern.New(`(?<=[.!?]\s)\d{1,3},(?=\s*[“"])`),
+		}),
+	}
+}

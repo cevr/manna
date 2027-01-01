@@ -1,0 +1,369 @@
+// Package pattern is JavaScript's regular expressions: a pattern is written as
+// in the TypeScript CLI and matches what it matches there, groups, lookahead
+// and lookbehind included, by trying one way after another.
+//
+// A text is read by UTF-16 units, as JavaScript reads it, and every offset is
+// one of its UTF-8 bytes. A character past U+FFFF is two units: the offset
+// between them is two bytes after the character's start. Left out, as no
+// pattern here has them: backreferences, \W, \p, the flags m, s, u and y,
+// and the cases of letters outside ASCII under i.
+
+import strings
+
+// Pattern is a compiled expression.
+type Pattern { code []int, tables []bool, sets []set, slots int, names []string, first []bool, anywhere bool, opens bool, marked int }
+
+// Match is where a pattern matched: Start and End, and each group's.
+type Match { Text string, Start int, End int, places []int, names []string }
+
+// New is the expression /source/, or /source/i where folds.
+func New(source string) Pattern { compiled(source, false) }
+
+func Folding(source string) Pattern { compiled(source, true) }
+
+func compiled(source string, folds bool) Pattern {
+	let (tree, parser) = parse(source, folds)
+	let mut c = compiler{code: []int{}, sets: []set{}, slots: 2 * len(parser.names), depth: 0, marked: 0}
+	c.add(tree, false)
+	c.emit(opAccept, 0, 0, 0)
+	let mut tables = []bool{}
+	for s in c.sets {
+		for one in s.ASCII { tables = tables.Append(one) }
+	}
+	let (first, empty) = firsts(tree)
+	Pattern{code: c.code, tables: tables, sets: c.sets, slots: c.slots, names: parser.names, first: first, anywhere: empty, opens: opens(tree), marked: c.marked}
+}
+
+// Test tells whether p matches somewhere in text.
+func Test(p Pattern, text string) bool { p.Find(text) != None }
+
+// Find is the first match.
+func Find(p Pattern, text string) Option[Match] { p.FindFrom(text, 0) }
+
+// FindFrom is the first match that starts at an offset or after it.
+func FindFrom(p Pattern, text string, from int) Option[Match] {
+	let mut slots = []int{-1}.Repeat(p.slots)
+	let mut stack = []int{}
+	let mut at = from
+	for at <= len(text) {
+		if !p.anywhere {
+			for at < len(text) && !p.first[int(text[at])] { at += 1 }
+			if at == len(text) { return None }
+			if text[at] >= 0x80 && text[at] < 0xc0 && !half(text, at) {
+				at += 1
+				continue
+			}
+		}
+		if p.opens && at > 0 { return None }
+		let end = run(p, text, 0, at, &slots, &stack)
+		if end >= 0 { return Some[Match]{Value: Match{Text: text, Start: at, End: end, places: slots, names: p.names}} }
+		if at == len(text) { return None }
+		at = if text[at] < 0x80 { at + 1 } else { at + widthAt(text, at) }
+	}
+	None
+}
+
+// All is every match, each after the one before it (matchAll).
+func All(p Pattern, text string) []Match {
+	let mut found = []Match{}
+	let mut at = 0
+	for {
+		match p.FindFrom(text, at) {
+		case Some as m:
+			found = found.Append(m.Value)
+			at = if m.Value.End > m.Value.Start { m.Value.End } else if m.Value.End == len(text) { return found } else { m.Value.End + widthAt(text, m.Value.End) }
+		case None:
+			return found
+		}
+	}
+	found
+}
+
+// Replace is text with the first match of p as another text.
+func Replace(p Pattern, text string, by string) string {
+	match p.Find(text) {
+	case Some as m:
+		strings.Slice(text, 0, m.Value.Start) + by + strings.Slice(text, m.Value.End, len(text))
+	case None:
+		text
+	}
+}
+
+// ReplaceAll is text with each match of p as made gives it.
+func ReplaceAll(p Pattern, text string, made func(m Match) string) string {
+	let found = p.All(text)
+	if len(found) == 0 { return text }
+	let mut out = strings.NewBuilder()
+	let mut from = 0
+	for m in found {
+		out.WriteString(strings.Slice(text, from, m.Start))
+		out.WriteString(made(m))
+		from = m.End
+	}
+	out.WriteString(strings.Slice(text, from, len(text)))
+	out.String()
+}
+
+// Split is what stands between the matches of p, which has no group and matches
+// no empty text.
+func Split(p Pattern, text string) []string {
+	let mut parts = []string{}
+	let mut from = 0
+	for m in p.All(text) {
+		parts = parts.Append(strings.Slice(text, from, m.Start))
+		from = m.End
+	}
+	parts.Append(strings.Slice(text, from, len(text)))
+}
+
+// Whole is the text that m matched.
+func Whole(m Match) string { strings.Slice(m.Text, m.Start, m.End) }
+
+// Group is the text of the group with that number, None where the match left it
+// out.
+func Group(m Match, number int) Option[string] {
+	let from = m.places[2*number]
+	let to = m.places[2*number+1]
+	if from < 0 || to < 0 { return None }
+	Some[string]{Value: strings.Slice(m.Text, from, to)}
+}
+
+// Named is the text of the group with that name, None where the match left it
+// out or the pattern has no such group.
+func Named(m Match, name string) Option[string] {
+	for number, each in m.names {
+		if each == name { return m.Group(number) }
+	}
+	None
+}
+
+// half tells whether an offset is between the two units of a character.
+func half(text string, at int) bool { at >= 2 && at < len(text) && text[at] >= 0x80 && text[at] < 0xc0 && text[at-2] >= 0xf0 }
+
+// widthAt is the bytes of the unit at an offset.
+func widthAt(text string, at int) int {
+	let c = text[at]
+	if c < 0xc0 { if c < 0x80 { 1 } else { 2 } } else if c < 0xe0 { 2 } else if c < 0xf0 { 3 } else { 2 }
+}
+
+// widthBefore is the bytes of the unit that ends at an offset.
+func widthBefore(text string, at int) int {
+	if text[at-1] < 0x80 { return 1 }
+	if at >= 2 && text[at-2] >= 0xc0 { return 2 }
+	if at >= 3 && text[at-3] >= 0xe0 && text[at-3] < 0xf0 { return 3 }
+	2
+}
+
+// unitAt is the UTF-16 unit at an offset.
+func unitAt(text string, at int) int {
+	let c = int(text[at])
+	if c < 0x80 { return c }
+	if c < 0xc0 { return 0xdc00 + (((c & 0x0f) << 6) | (int(text[at+1]) & 0x3f)) }
+	if c < 0xe0 { return ((c & 0x1f) << 6) | (int(text[at+1]) & 0x3f) }
+	if c < 0xf0 { return ((c & 0x0f) << 12) | ((int(text[at+1]) & 0x3f) << 6) | (int(text[at+2]) & 0x3f) }
+	let high = ((c & 0x07) << 18) | ((int(text[at+1]) & 0x3f) << 12) | ((int(text[at+2]) & 0x3f) << 6)
+	0xd800 + ((high - 0x10000) >> 10)
+}
+
+// Units is how many UTF-16 units a text has.
+func Units(text string) int {
+	let mut units = 0
+	for i in 0..len(text) {
+		let c = text[i]
+		if c < 0x80 || c >= 0xc0 { units += if c >= 0xf0 { 2 } else { 1 } }
+	}
+	units
+}
+
+// LastUnits is the end of a text, of so many units at the most.
+func LastUnits(text string, most int) string {
+	let mut at = len(text)
+	for _ in 0..most {
+		if at == 0 { break }
+		at -= widthBefore(text, at)
+	}
+	strings.Slice(text, at, len(text))
+}
+
+func letter(text string, at int) bool {
+	if at < 0 || at >= len(text) { return false }
+	let c = text[at]
+	(c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_'
+}
+
+// manySplits is the rounds of a repetition after which run marks where each one
+// started. A round of an outermost repetition that starts where one did before
+// fails as that one did, so "(?:\\w+|\\d+)*$" ends in time. Until then marking
+// costs more than it saves.
+let manySplits = 500
+
+// run reads text from an offset by the operations at pc and gives where they
+// end, or -1. stack holds the ways still to try, three numbers each: where to go
+// on, at which offset, and how far back a run of units may still be cut short
+// (-1 for none; -2 and less for one that reads towards the start). A first
+// number below zero is a slot to set back.
+func run(p Pattern, text string, start int, from int, slots mut []int, stack mut []int) int {
+	let floor = len(*stack)
+	let mut pc = start
+	let mut at = from
+	let mut splits = 0
+	let mut seen = []bool{}
+	for {
+		let op = p.code[pc]
+		let x = p.code[pc+1]
+		let mut ok = true
+		if op == opUnit {
+			if at >= len(text) {
+				ok = false
+			} else if text[at] < 0x80 {
+				ok = p.tables[x*128+int(text[at])]
+				at += 1
+			} else {
+				ok = holds(p.sets[x], unitAt(text, at))
+				at += widthAt(text, at)
+			}
+			pc += size
+		} else if op == opMany {
+			let min = p.code[pc+2]
+			let max = p.code[pc+3]
+			let mut count = 0
+			let mut least = at
+			for count != max && at < len(text) {
+				if text[at] < 0x80 {
+					if !p.tables[x*128+int(text[at])] { break }
+					at += 1
+				} else {
+					if !holds(p.sets[x], unitAt(text, at)) { break }
+					at += widthAt(text, at)
+				}
+				count += 1
+				if count == min { least = at }
+			}
+			ok = count >= min
+			pc += size
+			if ok && at > least { *stack = (*stack).Append(pc).Append(at).Append(least) }
+		} else if op == opSplit {
+			let mark = p.code[pc+3]
+			if mark > 0 {
+				splits += 1
+				if splits == manySplits { seen = []bool{false}.Repeat(p.marked * (len(text) + 1)) }
+				if splits >= manySplits {
+					let place = (mark-1)*(len(text)+1) + at
+					ok = !seen[place]
+					seen[place] = true
+				}
+			}
+			if ok { *stack = (*stack).Append(p.code[pc+2]).Append(at).Append(-1) }
+			pc = x
+		} else if op == opJump {
+			pc = x
+		} else if op == opSave {
+			*stack = (*stack).Append(-1 - x).Append((*slots)[x]).Append(-1)
+			(*slots)[x] = at
+			pc += size
+		} else if op == opClear {
+			for slot in x..p.code[pc+2] {
+				if (*slots)[slot] >= 0 {
+					*stack = (*stack).Append(-1 - slot).Append((*slots)[slot]).Append(-1)
+					(*slots)[slot] = -1
+				}
+			}
+			pc += size
+		} else if op == opMoved {
+			ok = (*slots)[x] != at
+			pc += size
+		} else if op == opEdge {
+			ok = (letter(text, at-1) != letter(text, at)) == (x == 0)
+			pc += size
+		} else if op == opStart {
+			ok = at == 0
+			pc += size
+		} else if op == opFinish {
+			ok = at == len(text)
+			pc += size
+		} else if op == opLook {
+			let held = len(*stack)
+			let end = run(p, text, pc+size, at, slots, stack)
+			pc = p.code[pc+2]
+			if x == 1 {
+				ok = end < 0
+				setBack(slots, stack, held)
+			} else {
+				ok = end >= 0
+				keepSlots(stack, held)
+			}
+		} else if op == opUnitBack {
+			if at == 0 {
+				ok = false
+			} else {
+				at -= widthBefore(text, at)
+				ok = holds(p.sets[x], unitAt(text, at))
+			}
+			pc += size
+		} else if op == opManyBack {
+			let min = p.code[pc+2]
+			let max = p.code[pc+3]
+			let mut count = 0
+			let mut least = at
+			for count != max && at > 0 {
+				let before = at - widthBefore(text, at)
+				if !holds(p.sets[x], unitAt(text, before)) { break }
+				at = before
+				count += 1
+				if count == min { least = at }
+			}
+			ok = count >= min
+			pc += size
+			if ok && at < least { *stack = (*stack).Append(pc).Append(at).Append(-2 - least) }
+		} else {
+			return at
+		}
+		for !ok {
+			let top = len(*stack)
+			if top == floor { return -1 }
+			let to = (*stack)[top-3]
+			let where = (*stack)[top-2]
+			let most = (*stack)[top-1]
+			if to < 0 {
+				(*slots)[-1-to] = where
+				*stack = (*stack)[0 : top-3]
+				continue
+			}
+			ok = true
+			pc = to
+			at = where
+			if most == -1 {
+				*stack = (*stack)[0 : top-3]
+				continue
+			}
+			let least = if most >= 0 { most } else { -2 - most }
+			at = if most >= 0 { where - widthBefore(text, where) } else { where + widthAt(text, where) }
+			if at == least { *stack = (*stack)[0 : top-3] } else { (*stack)[top-2] = at }
+		}
+	}
+	-1
+}
+
+// setBack drops the ways above held and sets back the slots they name.
+func setBack(slots mut []int, stack mut []int, held int) {
+	let mut top = len(*stack)
+	for top > held {
+		let to = (*stack)[top-3]
+		if to < 0 { (*slots)[-1-to] = (*stack)[top-2] }
+		top -= 3
+	}
+	*stack = (*stack)[0:held]
+}
+
+// keepSlots drops the ways above held: a lookahead that matched is not tried
+// again. The slots to set back stay.
+func keepSlots(stack mut []int, held int) {
+	let mut to = held
+	for i in held/3..len(*stack)/3 {
+		if (*stack)[3*i] >= 0 { continue }
+		(*stack)[to] = (*stack)[3*i]
+		(*stack)[to+1] = (*stack)[3*i+1]
+		to += 3
+	}
+	*stack = (*stack)[0:to]
+}

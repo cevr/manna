@@ -8,7 +8,7 @@ type Generator = ReturnType<typeof generator>;
 export const TEXTS = texts;
 
 /** Verses that a text can quote, all in the fixture's KJV. */
-const VERSES = [
+export const VERSES = [
   'In the beginning God created the heaven and the earth',
   'Unto two thousand and three hundred days; then shall the sanctuary be cleansed',
   'For God so loved the world, that he gave his only begotten Son',

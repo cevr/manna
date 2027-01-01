@@ -1,0 +1,55 @@
+import embed
+import json
+import manna/bible
+import manna/egw
+import strings
+
+// What the original reads, by parity/reading-record.ts.
+let recorded = embedded[embed.FS]("testdata")
+
+type line { Text string "text", Table bool "table", Held bool "held", At []int "at", Placed []string "placed", Citations []cited "citations", Unread []string "unread", Unlinked [][]string "unlinked", Nodes string "nodes", Place []int "place" }
+type cited { Converted bool "converted", Book int "book", Verses [][]int "verses", Chapters []int "chapters" }
+
+let quotable = []string{"In the beginning God created the heaven and the earth", "Unto two thousand and three hundred days; then shall the sanctuary be cleansed", "For God so loved the world, that he gave his only begotten Son", "but now commandeth all men every where to repent", "for the wages of sin is death; but the gift of God is eternal life", "Remember the sabbath day, to keep it holy"}
+
+func quotations() bible.Quotations {
+	let places = []bible.Place{bible.Place{Book: 1, Chapter: 1, Verse: 1}, bible.Place{Book: 27, Chapter: 8, Verse: 14}, bible.Place{Book: 43, Chapter: 3, Verse: 16}, bible.Place{Book: 44, Chapter: 17, Verse: 30}, bible.Place{Book: 45, Chapter: 6, Verse: 23}, bible.Place{Book: 2, Chapter: 20, Verse: 8}}
+	bible.NewQuotations(places, quotable)
+}
+
+func asLine(one line, reading Reading) line {
+	let mut all = []cited{}
+	for c in reading.Citations {
+		let mut verses = [][]int{}
+		for v in c.Verses { verses = verses.Append([]int{v.Chapter, v.Number}) }
+		all = all.Append(cited{Converted: c.Converted, Book: c.Book, Verses: verses, Chapters: c.Chapters})
+	}
+	let mut unlinked = [][]string{}
+	for u in reading.Unlinked { unlinked = unlinked.Append([]string{u.Printed, u.Candidate.GetOr("-")}) }
+	let place = match reading.At {
+	case Some as at:
+		[]int{at.Value.Book, at.Value.Chapter}
+	case None:
+		[]int{}
+	}
+	line{..one, Citations: all, Unread: reading.Unread, Unlinked: unlinked, Nodes: egw.NodesJSON(reading.Nodes), Place: place}
+}
+
+// CitationsReadAsTheOriginals: every recorded text.
+test CitationsReadAsTheOriginals {
+	let withBible = NewReader(Some[bible.Quotations]{Value: quotations()})
+	let without = NewReader(None)
+	let mut wrong = []string{}
+	let text = try recorded.ReadFile("testdata/readings.jsonl")
+	for written in strings.Split(strings.TrimSpace(text), "\n") {
+		let one = try json.Decode(json.Codec[line]{MaxBytes: 0, MaxDepth: 0}, written)
+		let reader = if one.Held { withBible } else { without }
+		let at Option[Place] = if len(one.At) == 2 { Some[Place]{Value: Place{Book: one.At[0], Chapter: one.At[1]}} } else { None }
+		let mut placed = []Placed{}
+		for printed in one.Placed { placed = placed.Append(Placed{Printed: printed, At: Place{Book: 66, Chapter: 14}}) }
+		let got = asLine(one, if one.Table { reader.ReadTable(one.Text) } else { reader.Read(one.Text, at, placed) })
+		if got != one { wrong = wrong.Append(written + "\n" + json.Encode(json.Codec[line]{MaxBytes: 0, MaxDepth: 0}, got)) }
+	}
+	if len(wrong) > 0 { assert wrong[0] == "" }
+	assert len(wrong) == 0
+}

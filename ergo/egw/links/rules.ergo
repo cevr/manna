@@ -1,0 +1,61 @@
+import manna/pattern
+
+// rules is the patterns that the reader goes by, made when a command first
+// reads links.
+type rules {
+	chapterNumber    pattern.Pattern,
+	chapterRoman     pattern.Pattern,
+	chapterBeside    pattern.Pattern,
+	chapterWords     pattern.Pattern,
+	chapterOf        pattern.Pattern,
+	sameChapter      pattern.Pattern,
+	bookNamed        pattern.Pattern,
+	compared         pattern.Pattern,
+	quotation        pattern.Pattern,
+	quotationCited   pattern.Pattern,
+	printsChapter    pattern.Pattern,
+	chapterVerses    pattern.Pattern,
+	verses           pattern.Pattern,
+	wholeChapter     pattern.Pattern,
+	namedNumbers     pattern.Pattern,
+	andNumber        pattern.Pattern,
+	lists            pattern.Pattern,
+	placeWords       pattern.Pattern,
+	printsOnlyVerses pattern.Pattern,
+	ordinal          pattern.Pattern,
+	romanOnly        pattern.Pattern,
+	tens             pattern.Pattern,
+	parts            pattern.Pattern,
+	opensAnd         pattern.Pattern,
+	digits           pattern.Pattern,
+}
+
+func newRules() rules {
+	rules{
+		chapterNumber:    pattern.Folding(`^[\s,(]*(?:of|in|from)\s+(?:the\s+)?ch(?:ap(?:ter)?)?\.?\s*(\d+)`),
+		chapterRoman:     pattern.New(`^[\s,(]*(?:of|in|from)\s+(?:the\s+)?[Cc]h(?:ap(?:ter)?)?\.?\s+(?!I\b(?!\.))([ivxlc]+|[IVXLC]+)\b`),
+		chapterBeside:    pattern.Folding(`^[\s,(]*(?:of|in|from)\s+the\s+chapter\s+(?:before|preceding|following)\b(?!\s+(?:us|you|me|him|them)\b)`),
+		chapterWords:     pattern.Folding(`^[\s,(]*(?:of|in|from)\s+(?:the\s+|an?\s+)?(?!the\s)((?:[a-z\d-]+\s+){1,3}?)(?:chap(?:ter)?\b\.?|psalm\b)`),
+		chapterOf:        pattern.Folding(`^[\s,(]*(?:of|in|from)\s+the\s+([a-z\d-]+)(?=\s+of\s+(?:[1-3]\s*)?[A-Z])`),
+		sameChapter:      pattern.Folding(`\b(?:this|same|that|present)\b`),
+		bookNamed:        pattern.New(`^[\s,(]*(?:of|in|from)\s+(?:the\s+)?((?:(?:[1-3]|I{1,3})\s*)?[A-Z][a-z]+)\.?(?:\s+(\d+))?`),
+		compared:         pattern.New(`^,?\s*(?:as\s+)?compared with\s+((?:[1-3]\s*)?[A-Z][a-z]+\.?\s+\d+):\d`),
+		quotation:        pattern.New(`[“"]([^“”"]+)`),
+		quotationCited:   pattern.Folding(`[“"]([^“”"]+)[”"]\s*\(?(?:verses?|vv?\.)\s*(\d+)`),
+		printsChapter:    pattern.New(`\d\s*:\s*\d`),
+		chapterVerses:    pattern.Folding(`^(?:ch(?:ap(?:ter)?s?)?\.?\s*)?(\d+):(\d+)(?:\s*[-–]\s*(\d+))?$`),
+		verses:           pattern.New(`^(\d+)(?:\s*[-–]\s*(\d+))?$`),
+		wholeChapter:     pattern.Folding(`^(?:[1-3]?\s?[a-z][a-z.]*\s+)?ch(?:ap(?:ter)?s?)?\.?\s*(\d+)$`),
+		namedNumbers:     pattern.Folding(`^(?!v|ch)((?:[1-3]\s*|I{1,3}\.?\s+)?[a-z][a-z .]*?)\s*(\d+)(?:\s*[-–]\s*(\d+))?$`),
+		andNumber:        pattern.Folding(`\s+and\s+(?=\d)`),
+		lists:            pattern.Folding(`\sand\s+\d|[a-z.]\s*\d+(?!\d*\s*:)`),
+		placeWords:       pattern.Folding(`\s+(?:of|in)\s.*$`),
+		printsOnlyVerses: pattern.Folding(`^\s*(?:v|\d+(?!\d|\s*:|\s*(?!and\b)[a-z]{2}))`),
+		ordinal:          pattern.New(`^(\d+)(?:st|nd|rd|th|d)?$`),
+		romanOnly:        pattern.New(`^[ivxlc]+$`),
+		tens:             pattern.New(`^([a-z]+?)(?:ieth|y[- ]([a-z]+))$`),
+		parts:            pattern.New(`[;,]`),
+		opensAnd:         pattern.Folding(`^and\s+`),
+		digits:           pattern.New(`\d+`),
+	}
+}

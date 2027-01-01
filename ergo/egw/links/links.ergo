@@ -1,0 +1,465 @@
+// Package links reads the Bible verses that the links of a library paragraph
+// name: what the store keeps in paragraph_bible_refs.
+//
+// A link's title is one place ("Daniel 8:14"); the text that it prints may
+// name more ("verses 13, 14"), or less. In a commentary volume the verses of a
+// section's heading are those of every paragraph up to the next.
+
+import manna/bible
+import manna/egw
+import manna/javascript
+import manna/pattern
+import slices
+import strconv
+import strings
+
+// Verse is a verse that a paragraph cites, or all of a chapter.
+type Verse { Book int, Chapter int, Number int }
+
+// WholeChapter is the Number of all of a chapter.
+let WholeChapter = -1
+
+// place is where a reading stands. chapters says that a number after it is a
+// chapter.
+type place { Book int, Chapter int, Chapters bool }
+
+type reading { At place, Verses []Verse }
+
+// Paragraph is what the reader needs of one.
+type Paragraph { Nodes []egw.Node, ElementType string }
+
+// verseHeadingBooks is the codes of the volumes whose sections are headed by
+// the verses that they are of.
+let verseHeadingBooks = []string{"1BC", "2BC", "3BC", "4BC", "5BC", "6BC", "7BC", "7ABC"}
+
+// Reader reads the links of one book, paragraph by paragraph in its order.
+// Waiting counts the links that only the text of the King James Version could
+// have settled, where it is not held.
+type Reader { rules rules, held Option[bible.Quotations], headed bool, section []Verse, Waiting int }
+
+func NewReader(code string, held Option[bible.Quotations]) Reader {
+	Reader{rules: newRules(), held: held, headed: slices.Contains(verseHeadingBooks, code), section: []Verse{}, Waiting: 0}
+}
+
+// mostInRange is the verses or chapters that one range may span.
+let mostInRange = 200
+
+// biggest is where a number stops growing: far past every verse.
+let biggest = 1000000000000
+
+func numberOf(digits string) int {
+	let mut n = 0
+	for i in 0..len(digits) { if n < biggest { n = n*10 + int(digits[i]) - int('0') } }
+	n
+}
+
+// span is the verses from one to another.
+func span(at place, from int, to int) []Verse {
+	let mut verses = []Verse{}
+	if to-from > mostInRange { return verses }
+	for number in from..to+1 { verses = verses.Append(Verse{Book: at.Book, Chapter: at.Chapter, Number: number}) }
+	verses
+}
+
+func chapterSpan(at place, from int, to int) reading {
+	if to < from || to-from > mostInRange { return reading{At: at, Verses: []Verse{}} }
+	let mut verses = []Verse{}
+	for chapter in from..to+1 { verses = verses.Append(Verse{Book: at.Book, Chapter: chapter, Number: WholeChapter}) }
+	reading{At: place{Book: at.Book, Chapter: to, Chapters: true}, Verses: verses}
+}
+
+// nextChapterEnd is the verse of the next chapter in a range whose end runs
+// both numbers together: "27-31" of chapter 2 is 2:27 to 3:1.
+func nextChapterEnd(at place, to int) Option[int] {
+	let next = strconv.Itoa(at.Chapter + 1)
+	let digits = strconv.Itoa(to)
+	if !strings.HasPrefix(digits, next) || len(digits) == len(next) { return None }
+	let rest = strings.Slice(digits, len(next), len(digits))
+	if rest[0] == '0' { return None }
+	let named = numberOf(rest)
+	match bible.LastVerse(at.Book, at.Chapter+1) {
+	case Some as last:
+		if named <= last.Value { Some[int]{Value: named} } else { None }
+	case None:
+		None
+	}
+}
+
+func ranged(at place, from int, to int) reading {
+	let nothing = reading{At: at, Verses: []Verse{}}
+	if to < from || to-from > mostInRange { return nothing }
+	match bible.LastVerse(at.Book, at.Chapter) {
+	case Some as last:
+		if to <= last.Value { return reading{At: at, Verses: span(at, from, to)} }
+		if from > last.Value { return nothing }
+		match nextChapterEnd(at, to) {
+		case Some as named:
+			let next = place{Book: at.Book, Chapter: at.Chapter + 1, Chapters: false}
+			reading{At: next, Verses: span(at, from, last.Value).Concat(span(next, 1, named.Value))}
+		case None:
+			reading{At: at, Verses: span(at, from, last.Value)}
+		}
+	case None:
+		nothing
+	}
+}
+
+func named(query bible.Query) Option[reading] {
+	match query {
+	case bible.Single as s:
+		let at = place{Book: s.Book, Chapter: s.Chapter, Chapters: false}
+		Some[reading]{Value: reading{At: at, Verses: []Verse{Verse{Book: s.Book, Chapter: s.Chapter, Number: s.Verse}}}}
+	case bible.VerseRange as r:
+		Some[reading]{Value: ranged(place{Book: r.Book, Chapter: r.Chapter, Chapters: false}, r.Start, r.End)}
+	case bible.Chapter as c:
+		Some[reading]{Value: wholeChapter(c.Book, c.Chapter)}
+	case _:
+		None
+	}
+}
+
+func wholeChapter(book int, chapter int) reading {
+	reading{At: place{Book: book, Chapter: chapter, Chapters: true}, Verses: []Verse{Verse{Book: book, Chapter: chapter, Number: WholeChapter}}}
+}
+
+// numberAt is the number of a match's group, or another where it has none.
+func numberAt(m pattern.Match, group int, other int) int {
+	match m.Group(group) {
+	case Some as digits:
+		numberOf(digits.Value)
+	case None:
+		other
+	}
+}
+
+// segmentAt reads one piece of a link's text from where the reading stands.
+func segmentAt(r rules, at place, segment string) Option[reading] {
+	match r.chapterVerses.Find(segment) {
+	case Some as m:
+		let from = numberAt(m.Value, 2, 1)
+		return Some[reading]{Value: ranged(place{Book: at.Book, Chapter: numberAt(m.Value, 1, at.Chapter), Chapters: false}, from, numberAt(m.Value, 3, from))}
+	case None:
+	}
+	match r.verses.Find(segment) {
+	case Some as m:
+		let from = numberAt(m.Value, 1, 1)
+		let to = numberAt(m.Value, 2, from)
+		return Some[reading]{Value: if at.Chapters { chapterSpan(at, from, to) } else { ranged(at, from, to) }}
+	case None:
+	}
+	match r.wholeChapter.Find(segment) {
+	case Some as m:
+		return Some[reading]{Value: wholeChapter(at.Book, numberAt(m.Value, 1, at.Chapter))}
+	case None:
+	}
+	named(bible.Parse(segment))
+}
+
+// oneChapterVerses reads a piece such as "Jude 3", whose number is a verse
+// since its book has one chapter. titled is the link's own book.
+func oneChapterVerses(r rules, titled Option[int], segment string, listed bool) Option[reading] {
+	let found = match r.namedNumbers.Find(segment) {
+	case Some as m:
+		m.Value
+	case None:
+		return None
+	}
+	let from = numberOf(found.Group(2).GetOr(""))
+	let to = found.Group(3)
+	if from == 1 && to == None && !listed { return None }
+	let book = match named(bible.Parse(found.Group(1).GetOr("") + " 1:1")) {
+	case Some as read:
+		read.Value.At.Book
+	case None:
+		match titled {
+		case Some as own:
+			own.Value
+		case None:
+			return None
+		}
+	}
+	if bible.LastVerse(book, 2) != None { return None }
+	Some[reading]{Value: ranged(place{Book: book, Chapter: 1, Chapters: false}, from, numberAt(found, 3, from))}
+}
+
+// bareChapters reads numbers that are chapters: a link to the first verse of a
+// chapter that prints that chapter's number.
+func bareChapters(r rules, head reading, segment string) Option[reading] {
+	if head.At.Chapter <= 1 || len(head.Verses) != 1 || head.Verses[0].Number != 1 { return None }
+	match r.verses.Find(segment) {
+	case Some as m:
+		let from = numberAt(m.Value, 1, 0)
+		if from != head.At.Chapter { return None }
+		Some[reading]{Value: chapterSpan(head.At, from, numberAt(m.Value, 2, from))}
+	case None:
+		None
+	}
+}
+
+func within(cited Verse) bool {
+	match bible.LastVerse(cited.Book, cited.Chapter) {
+	case Some as last:
+		cited.Number == WholeChapter || cited.Number >= 1 && cited.Number <= last.Value
+	case None:
+		false
+	}
+}
+
+// joinsVerses tells whether the numbers after an "and" go on with the verses of
+// the piece before it.
+func joinsVerses(r rules, read Option[reading], head reading, first string, opening bool) bool {
+	match read {
+	case Some as found:
+		!found.Value.At.Chapters
+	case None:
+		if !opening { return false }
+		match r.digits.Find(first) {
+		case Some as m:
+			let number = numberOf(m.Value.Whole())
+			for cited in head.Verses {
+				if cited.Number == number { return true }
+			}
+			false
+		case None:
+			false
+		}
+	}
+}
+
+// walk is a reading of a link's text piece by piece. joins says whether it takes
+// the numbers after an "and", and a book of one chapter's verses.
+type walk { rules rules, head reading, joins bool, listed bool, at place, out []Verse }
+
+func readAt(w walk, segment string, opening bool) Option[reading] {
+	if !opening {
+		let read = segmentAt(w.rules, w.at, segment)
+		if read != None || !w.joins { return read }
+		return oneChapterVerses(w.rules, None, segment, false)
+	}
+	let bare = bareChapters(w.rules, w.head, segment)
+	if bare != None { return bare }
+	let one = if w.joins { oneChapterVerses(w.rules, Some[int]{Value: w.head.At.Book}, segment, w.listed) } else { None }
+	match (if one == None { segmentAt(w.rules, w.at, segment) } else { one }) {
+	case Some as first:
+		if first.Value.At.Book == w.head.At.Book { Some[reading]{Value: first.Value} } else { None }
+	case None:
+		None
+	}
+}
+
+func take(w mut walk, read Option[reading], opening bool) {
+	match read {
+	case Some as found:
+		w.at = found.Value.At
+		w.out = w.out.Concat(found.Value.Verses)
+	case None:
+		if opening { w.out = w.out.Concat(w.head.Verses) }
+	}
+}
+
+func versesRead(r rules, head reading, text string, joins bool) []Verse {
+	let mut segments = []string{}
+	for raw in r.parts.Split(text) {
+		let trimmed = r.opensAnd.Replace(javascript.Trim(raw), "")
+		let end = len(trimmed)
+		let cut = end > 0 && (trimmed[end-1] == '.' || trimmed[end-1] == ':')
+		segments = segments.Append(if cut { strings.Slice(trimmed, 0, end-1) } else { trimmed })
+	}
+	let mut numbers = []string{}
+	for segment in segments { numbers = numbers.Concat(r.andNumber.Split(segment)) }
+	let listed = len(numbers) > 1 && r.verses.Test(numbers[1])
+	let mut w = walk{rules: r, head: head, joins: joins, listed: listed, at: head.At, out: []Verse{}}
+	for index, segment in segments {
+		let opening = index == 0
+		let joined = r.andNumber.Split(segment)
+		let read = w.readAt(joined[0], opening)
+		if !joins || len(joined) == 1 || !joinsVerses(r, read, head, joined[0], opening) {
+			w.take(w.readAt(segment, opening), opening)
+			match read {
+			case Some as found:
+				if joins { w.at = found.Value.At }
+			case None:
+			}
+			continue
+		}
+		w.take(read, opening)
+		for next in joined[1:] { w.take(segmentAt(r, w.at, r.placeWords.Replace(next, "")), false) }
+	}
+	let mut out = []Verse{}
+	for cited in w.out { if within(cited) { out = out.Append(cited) } }
+	out
+}
+
+// says is whose a link's further numbers are: of the link's own place, of
+// another, or unknown until the King James Version is held.
+type says = here{} | elsewhere{} | waiting{}
+
+// numberIn is a cited verse's number, 0 for a whole chapter.
+func numberIn(cited Verse) int { if cited.Number == WholeChapter { 0 } else { cited.Number } }
+
+func digitAt(text string, at int) bool { at >= 0 && at < len(text) && text[at] >= '0' && text[at] <= '9' }
+
+func besideSays(r rules, known Option[bible.Quotations], head reading, text string, links []placed, at int, cited []Verse) says {
+	let after = links[at].After
+	if digitAt(text, len(text)-1) && digitAt(after, 0) { return elsewhere }
+	let words = match r.placeWords.Find(text) {
+	case Some as m:
+		m.Value.Whole()
+	case None:
+		""
+	}
+	if namesAnotherPlace(r, words+after, head.At) { return elsewhere }
+	if !r.printsOnlyVerses.Test(text) { return here }
+	let held = match known {
+	case Some as h:
+		h.Value
+	case None:
+		return waiting
+	}
+	if followsAnotherPlace(r, held, links[at].Before, head.At) { return elsewhere }
+	for same in links {
+		if same.Title == links[at].Title && same.Text == links[at].Text && quotesAnotherPlace(r, held, same.After, cited) { return elsewhere }
+	}
+	here
+}
+
+// citedVerses is what one link of a paragraph names.
+func citedVerses(reader mut Reader, links []placed, at int) []Verse {
+	let head = match named(bible.Parse(links[at].Title)) {
+	case Some as read:
+		read.Value
+	case None:
+		return []Verse{}
+	}
+	let text = links[at].Text
+	let single = versesRead(reader.rules, head, text, false)
+	if !reader.rules.lists.Test(text) { return single }
+	let every = versesRead(reader.rules, head, text, true)
+	if every == single { return every }
+	match besideSays(reader.rules, reader.held, head, text, links, at, every) {
+	case here:
+		every
+	case elsewhere:
+		single
+	case waiting:
+		reader.Waiting += 1
+		single
+	}
+}
+
+// placed is a link, the text that it prints and the paragraph's text around it.
+type placed { Title string, Text string, Before string, After string }
+
+// printed is a paragraph's text with no space added for its breaks.
+func printed(nodes []egw.Node, out mut strings.Builder) {
+	for node in nodes {
+		match node {
+		case egw.Text as t:
+			out.WriteString(t.Text)
+		case egw.LineBreak, egw.PageBreak:
+		case egw.Emphasis as n:
+			printed(n.Children, out)
+		case egw.Comment as n:
+			printed(n.Children, out)
+		case egw.ScriptureRef as n:
+			printed(n.Children, out)
+		case egw.BookRef as n:
+			printed(n.Children, out)
+		case egw.Unknown as n:
+			printed(n.Children, out)
+		}
+	}
+}
+
+// spot is a link's title and where its text stands in the paragraph's.
+type spot { Title string, From int, To int }
+
+func placedIn(nodes []egw.Node) []placed {
+	let mut out = strings.NewBuilder()
+	let mut spots = []spot{}
+	find(nodes, &out, &spots)
+	if len(spots) == 0 { return []placed{} }
+	let text = out.String()
+	let mut links = []placed{}
+	for s in spots {
+		links = links.Append(placed{
+			Title:  s.Title,
+			Text:   strings.Slice(text, s.From, s.To),
+			Before: strings.Slice(text, 0, s.From),
+			After:  strings.Slice(text, s.To, len(text)),
+		})
+	}
+	links
+}
+
+// find gathers the text and the links of nodes in their order. A link inside
+// a link is text.
+func find(nodes []egw.Node, out mut strings.Builder, spots mut []spot) {
+	for node in nodes {
+		match node {
+		case egw.Text as t:
+			out.WriteString(t.Text)
+		case egw.LineBreak, egw.PageBreak:
+		case egw.ScriptureRef as n:
+			let from = out.Len()
+			printed(n.Children, out)
+			*spots = (*spots).Append(spot{Title: n.Title, From: from, To: out.Len()})
+		case egw.Emphasis as n:
+			find(n.Children, out, spots)
+		case egw.Comment as n:
+			find(n.Children, out, spots)
+		case egw.BookRef as n:
+			find(n.Children, out, spots)
+		case egw.Unknown as n:
+			find(n.Children, out, spots)
+		}
+	}
+}
+
+// opensCited tells whether a paragraph starts with a link, in bold or not.
+func opensCited(nodes []egw.Node) bool {
+	for node in nodes {
+		match node {
+		case egw.Text as t:
+			if javascript.Trim(t.Text) != "" { return false }
+		case egw.Unknown as n:
+			return n.Tag == "strong" && opensCited(n.Children)
+		case egw.ScriptureRef:
+			return true
+		case _:
+			return false
+		}
+	}
+	false
+}
+
+func sectionTitle(elementType string) bool { len(elementType) == 2 && elementType[0] == 'h' && digitAt(elementType, 1) }
+
+// Read is the verses that the next paragraph of the book cites, each once.
+func Read(reader mut Reader, paragraph Paragraph) []Verse {
+	let mut all = []Verse{}
+	if reader.headed {
+		if sectionTitle(paragraph.ElementType) {
+			reader.section = []Verse{}
+			return all
+		}
+	}
+	let links = placedIn(paragraph.Nodes)
+	let mut first = []Verse{}
+	for at in 0..len(links) {
+		let cited = reader.citedVerses(links, at)
+		if at == 0 { first = cited }
+		all = all.Concat(cited)
+	}
+	if reader.headed {
+		if opensCited(paragraph.Nodes) { reader.section = first }
+		all = reader.section.Concat(all)
+	}
+	once(all)
+}
+
+func once(verses []Verse) []Verse {
+	let mut out = []Verse{}
+	for cited in verses { if !slices.Contains(out, cited) { out = out.Append(cited) } }
+	out
+}

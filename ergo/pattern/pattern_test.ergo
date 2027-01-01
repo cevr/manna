@@ -1,0 +1,38 @@
+import embed
+import json
+import strings
+
+// What JavaScript matches, by parity/pattern-record.ts: a pattern, a text and
+// each match's offsets and its groups' on a line.
+let recorded = embedded[embed.FS]("testdata")
+
+type line { Source string "source", Folds bool "folds", Text string "text", Matches [][]int "matches" }
+
+func places(p Pattern, text string) [][]int {
+	let mut out = [][]int{}
+	for m in p.All(text) {
+		let mut one = []int{m.Start, m.End}
+		for i in 2..2*len(m.names) { one = one.Append(if m.places[i/2*2] < 0 || m.places[i/2*2+1] < 0 { -1 } else { m.places[i] }) }
+		out = out.Append(one)
+	}
+	out
+}
+
+// MatchesAreJavaScripts: every match of every recorded pattern, group by group.
+test MatchesAreJavaScripts {
+	let mut wrong = []string{}
+	let text = try recorded.ReadFile("testdata/matches.jsonl")
+	for written in strings.Split(strings.TrimSpace(text), "\n") {
+		let one = try json.Decode(json.Codec[line]{MaxBytes: 0, MaxDepth: 0}, written)
+		let p = if one.Folds { Folding(one.Source) } else { New(one.Source) }
+		if places(p, one.Text) != one.Matches { wrong = wrong.Append(one.Source + " in " + one.Text) }
+	}
+	assert wrong == []string{}
+}
+
+test TextsArePutTogetherAgain {
+	let and = Folding("\\s+and\\s+(?=\\d)")
+	assert and.Split("1 AND 2 and x and 3") == []string{"1", "2 and x", "3"}
+	assert and.Replace("1 and 2 and 3", ", ") == "1, 2 and 3"
+	assert New("(?<n>\\d)|x").ReplaceAll("1x2", func(m Match) string { m.Named("n").GetOr("none") + m.Whole() }) == "11nonex22"
+}

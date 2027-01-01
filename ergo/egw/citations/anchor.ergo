@@ -1,0 +1,227 @@
+import manna/bible
+import manna/javascript
+import manna/pattern
+import slices
+import strings
+
+// anchored is the place that a match is of. moves says that what follows goes
+// on from it, and declared that the text itself names it.
+type anchored { at Place, moves bool, declared bool }
+
+// peopleBooks is the books whose names are a people's too.
+let peopleBooks = []string{"Romans", "Hebrews"}
+
+let writers = []string{"Paul", "Peter", "James", "John", "Jude", "Apostle", "Saint", "The", "His", "This", "That"}
+
+// numbered is the names that are of one book only with its number before them.
+let numbered = []string{"Samuel", "Kings", "Chronicles", "Corinthians", "Thessalonians", "Timothy"}
+
+// placeOfMatch is the place of a match that names none: the editor's where the
+// book gives one, used once, or what the text around it tells.
+func placeOfMatch(r Reader, w mut walk, index int, gap string) Option[anchored] {
+	let m = w.matches[index]
+	for i, entry in w.open {
+		if entry.Printed == javascript.Trim(m.printed) {
+			w.open = slices.Delete(w.open, i, i+1)
+			return Some[anchored]{Value: anchored{at: entry.At, moves: true, declared: true}}
+		}
+	}
+	r.relativeFrom(*w, index, gap, w.anchor, w.since)
+}
+
+// relativeFrom is the place of a match by the text. since is where the text that
+// anchor still holds for starts.
+func relativeFrom(r Reader, w walk, index int, gap string, anchor Option[Place], since int) Option[anchored] {
+	let m = w.matches[index]
+	if m.kind == bare && w.explicit && r.rules.listGap.Test(gap) {
+		match w.lastCited {
+		case Some as last:
+			return Some[anchored]{Value: anchored{at: last.Value, moves: true, declared: false}}
+		case None:
+		}
+	}
+	if r.rules.ofElsewhere.Test(from(w.text, m.end)) { return None }
+	let end = if index+1 < len(w.matches) { w.matches[index+1].start } else { len(w.text) }
+	let after = strings.Slice(w.text, m.end, if end > m.end { end } else { m.end })
+	let preceding = before(w.text, m.start)
+	for quoted in []string{gap, wholeOf(r.rules.quotedAfter, after)} {
+		match r.quotedPlace(m, quoted) {
+		case Some as at:
+			return Some[anchored]{Value: anchored{at: at.Value, moves: false, declared: false}}
+		case None:
+		}
+	}
+	if r.ofAnotherWork(preceding, after) { return None }
+	match r.namedBefore(m, preceding, gap, after) {
+	case Some as book:
+		return Some[anchored]{Value: anchored{at: Place{Book: book.Value, Chapter: 0}, moves: true, declared: false}}
+	case None:
+	}
+	match anchor {
+	case Some as at:
+		if r.nothingForeign(at.Value, strings.Slice(w.text, since, if m.start > since { m.start } else { since })) { Some[anchored]{Value: anchored{at: at.Value, moves: true, declared: true}} } else { None }
+	case None:
+		None
+	}
+}
+
+func wholeOf(p pattern.Pattern, text string) string {
+	match p.Find(text) {
+	case Some as m:
+		m.Value.Whole()
+	case None:
+		""
+	}
+}
+
+// quotedPlace is the one chapter that the quotations of a text are of, among the
+// verses that a match names.
+func quotedPlace(r Reader, m found, text string) Option[Place] {
+	let first = match m.parts.Verse {
+	case Some as digits:
+		numberOf(digits.Value)
+	case None:
+		return None
+	}
+	if r.held == None { return None }
+	let cited = versesOf(r.rules, 0, first, m.parts.Rest)
+	let mut places = []Place{}
+	for quotation in r.rules.quotations.All(text) {
+		let words = quotation.Group(1).GetOr(quotation.Group(2).GetOr(quotation.Group(3).GetOr("")))
+		for one in r.quotedIn(words) {
+			let mut named = false
+			for each in cited { named = named || each.Number == one.Verse }
+			let wanted = match m.parts.Chapter {
+			case Some as digits:
+				numberOf(digits.Value) == one.Chapter
+			case None:
+				true
+			}
+			let at = Place{Book: one.Book, Chapter: one.Chapter}
+			if named && wanted && !slices.Contains(places, at) { places = places.Append(at) }
+		}
+	}
+	if len(places) == 1 { Some[Place]{Value: places[0]} } else { None }
+}
+
+// sentenceOf is the sentence that a text ends in.
+func sentenceOf(r rules, text string) string {
+	let ends = r.sentenceEnd.All(text)
+	if len(ends) == 0 { text } else { from(text, ends[len(ends)-1].End) }
+}
+
+// namedAsPeople tells whether the name after a text is a people's: "the
+// Romans", "the Greeks and Romans".
+func namedAsPeople(r rules, text string) bool {
+	if r.theBefore.Test(text) { return !r.epistleCue.Test(sentenceOf(r, text)) }
+	match r.joinedPeople.Find(text) {
+	case Some as joined:
+		let people = joined.Value.Group(1).GetOr("")
+		r.peopleName.Test(people) && (!slices.Contains(peopleBooks, people) || namedAsPeople(r, before(text, joined.Value.Start)))
+	case None:
+		false
+	}
+}
+
+// byAnotherWriter tells whether the epistle that a text leads to is by someone
+// who wrote no book of the Bible.
+func byAnotherWriter(r rules, text string) bool {
+	match r.writerBefore.Find(text) {
+	case Some as m:
+		let writer = m.Value.Named("of").GetOr(m.Value.Named("own").GetOr(m.Value.Named("comma").GetOr("")))
+		!slices.Contains(writers, writer) && bookOf(None, writer) == None
+	case None:
+		false
+	}
+}
+
+// long tells whether a quotation has words enough to be found.
+func long(quotation string) bool { len(bible.WordsOf(quotation)) >= bible.QuotedWords }
+
+// quotesElsewhere tells whether the words that a book's name is given to are of
+// another: a quotation before it that the book does not hold, or one after it
+// that the Bible does not.
+func quotesElsewhere(r Reader, book int, beforeName string, between string, after string) bool {
+	match r.rules.attributed.Find(beforeName) {
+	case Some as m:
+		let quotation = m.Value.Group(1).GetOr("")
+		if r.rules.referenceOnly.Test(between) && long(quotation) {
+			let mut own = false
+			for one in r.quotedIn(quotation) { own = own || one.Book == book }
+			if !own { return true }
+		}
+	case None:
+	}
+	match r.rules.introduced.Find(after) {
+	case Some as m:
+		let quotation = m.Value.Group(1).GetOr("")
+		long(quotation) && len(r.quotedIn(quotation)) == 0
+	case None:
+		false
+	}
+}
+
+// namedBefore is the book that the words before a match name, as in "Daniel
+// says, in chapter 8".
+func namedBefore(r Reader, m found, preceding string, gap string, after string) Option[int] {
+	if m.kind != bare && m.kind != chapterWhole && !(m.kind == chapter && m.parts.Name == None) { return None }
+	let all = r.rules.namedInWords.All(gap)
+	if len(all) == 0 { return None }
+	let last = all[len(all)-1]
+	let ordinal = last.Named("ordinal")
+	let name = last.Named("name").GetOr("")
+	if ordinal == None && slices.Contains(numbered, name) { return None }
+	let start = len(preceding) - len(gap) + last.Start
+	let beforeName = before(preceding, start)
+	if ordinal == None && slices.Contains(peopleBooks, name) && namedAsPeople(r.rules, beforeName) { return None }
+	if byAnotherWriter(r.rules, beforeName) { return None }
+	match bookOf(ordinal, name) {
+	case Some as book:
+		if r.quotesElsewhere(book.Value, beforeName, from(preceding, start+last.End-last.Start), after) { None } else { Some[int]{Value: book.Value} }
+	case None:
+		None
+	}
+}
+
+// isTitle tells whether words in quotation marks are a work's title.
+func isTitle(r rules, words string) bool {
+	let all = r.longWord.All(words)
+	for word in all { if words[word.Start] < 'A' || words[word.Start] > 'Z' { return false } }
+	len(all) > 0 && len(all) <= 10
+}
+
+// ofAnotherWork tells whether the last name before a match is of a work that is
+// no book of the Bible, with nothing but its reference between them.
+func ofAnotherWork(r Reader, preceding string, after string) bool {
+	if r.rules.partAfter.Test(after) { return true }
+	let mut end = -1
+	for m in r.rules.quotedTitle.All(preceding) {
+		if m.End > end && isTitle(r.rules, m.Group(1).GetOr(m.Group(2).GetOr(""))) { end = m.End }
+	}
+	for m in r.rules.anotherWork.All(preceding) { if m.End > end { end = m.End } }
+	if end < 0 { return false }
+	let rest = from(preceding, end)
+	if !r.rules.referenceOnly.Test(rest) { return false }
+	for m in r.rules.namedInWords.All(rest) {
+		let people = slices.Contains(peopleBooks, m.Named("name").GetOr("")) && m.Named("ordinal") == None && namedAsPeople(r.rules, before(rest, m.Start))
+		if !people { return false }
+	}
+	true
+}
+
+// nothingForeign tells whether the text since an anchor names no other book and
+// quotes none.
+func nothingForeign(r Reader, anchor Place, between string) bool {
+	for m in r.rules.anyBookInWords.All(between) {
+		let book = bookOf(m.Named("ordinal"), m.Named("name").GetOr(""))
+		if book.GetOr(anchor.Book) != anchor.Book { return false }
+	}
+	for m in r.rules.quotation.All(between) {
+		let words = m.Group(1).GetOr("")
+		if !long(words) { continue }
+		let mut own = false
+		for one in r.quotedIn(words) { own = own || one.Book == anchor.Book && (anchor.Chapter == 0 || one.Chapter == anchor.Chapter) }
+		if !own { return false }
+	}
+	true
+}

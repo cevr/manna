@@ -1,0 +1,567 @@
+// Package citations reads the Bible citations of a book as its printer set
+// them: "Dan. viii. 14", "verses 23-26", "chap. 12:1", a list after one of
+// them, and the chapter that a bare number or "verse 4" is of, by the words
+// around it.
+//
+// What looks like a citation and is not read is told, never guessed at.
+
+import manna/bible
+import manna/egw
+import manna/javascript
+import manna/pattern
+import slices
+import strconv
+import strings
+
+// Place is a chapter that verses are of. Chapter is 0 where only the book is
+// known.
+type Place { Book int, Chapter int }
+
+// verse is a verse of some book.
+type verse { Chapter int, Number int }
+
+// Citation is one link: the verses of Book, or whole Chapters. Converted says
+// that the link's text is not as printed.
+type Citation { start int, end int, linked string, title string, Converted bool, Book int, Verses []verse, Chapters []int, chapter int }
+
+// Unlinked is what looks like a citation but tells no certain chapter, with the
+// title of the place it may be of.
+type Unlinked { start int, end int, Printed string, Candidate Option[string] }
+
+// Placed is a citation's chapter as the book's editor gives it.
+type Placed { Printed string, At Place }
+
+// Reading is a text read: its nodes, its citations, and what it prints that no
+// citation is.
+type Reading { Citations []Citation, Unread []string, Unlinked []Unlinked, Nodes []egw.Node, At Option[Place] }
+
+// Reader holds the patterns, and the King James Version's text where the
+// store has it: what a quotation is of tells its chapter.
+type Reader { rules rules, held Option[bible.Quotations] }
+
+func NewReader(held Option[bible.Quotations]) Reader { Reader{rules: newRules(), held: held} }
+
+func quotedIn(r Reader, text string) []bible.Place {
+	match r.held {
+	case Some as q:
+		q.Value.In(text)
+	case None:
+		[]bible.Place{}
+	}
+}
+
+type kind = absolute{} | whole{} | verses{} | chapter{} | chapterWhole{} | listChapter{} | bare{}
+
+// found is a citation as printed, before its place is known.
+type found { start int, end int, printed string, kind kind, parts parts, relative bool }
+
+type parts { Ordinal Option[string], Name Option[string], Chapter Option[string], Roman Option[string], Verse Option[string], Word string, Rest string }
+
+func numberOf(digits string) int {
+	let mut n = 0
+	for i in 0..len(digits) { if n < 1000000000000 { n = n*10 + int(digits[i]) - int('0') } }
+	n
+}
+
+func before(text string, at int) string { strings.Slice(text, 0, at) }
+func from(text string, at int) string   { strings.Slice(text, at, len(text)) }
+
+func trimStart(text string) string { strings.TrimSuffix(javascript.Trim(text+"."), ".") }
+
+func bookOf(ordinal Option[string], name string) Option[int] {
+	let key = javascript.Lower(name)
+	let prefix = match ordinal {
+	case Some as printed:
+		if printed.Value == "I" { "1" } else if printed.Value == "II" { "2" } else if printed.Value == "III" { "3" } else { printed.Value }
+	case None:
+		""
+	}
+	let full = javascript.Trim(prefix + " " + key)
+	let old = oldAbbreviations.Get(full)
+	if old != None { return old }
+	match bible.Parse(full + " 1:1") {
+	case bible.Single as s:
+		Some[int]{Value: s.Book}
+	case _:
+		None
+	}
+}
+
+func inChapter(book int, chapter int, number int) bool {
+	match bible.LastVerse(book, chapter) {
+	case Some as last:
+		number >= 1 && number <= last.Value
+	case None:
+		false
+	}
+}
+
+func versesOf(r rules, chapter int, number int, rest string) []verse {
+	let mut out = []verse{verse{Chapter: chapter, Number: number}}
+	let mut at = chapter
+	let mut last = number
+	for part in r.versesAfter.All(rest) {
+		let separator = part.Group(1).GetOr(",")
+		let next = numberOf(part.Group(3).GetOr(""))
+		let range_ = separator == "-" || separator == "–"
+		match part.Group(2) {
+		case Some as moved:
+			if range_ { continue }
+			at = numberOf(moved.Value)
+			out = out.Append(verse{Chapter: at, Number: next})
+		case None:
+			if range_ && next > last && next-last <= 200 {
+				for one in last+1..next+1 { out = out.Append(verse{Chapter: at, Number: one}) }
+			} else {
+				out = out.Append(verse{Chapter: at, Number: next})
+			}
+		}
+		last = next
+	}
+	out
+}
+
+// arabic is a list with its Roman chapters as numbers: "; xii. 3" is "; 12:3".
+func arabic(r rules, rest string) string {
+	r.romanBefore.ReplaceAll(rest, func(m pattern.Match) string { strconv.Itoa(bible.Roman(m.Group(1).GetOr(""))) + ":" })
+}
+
+// joinedRest is the list after a verse, cut before an "and 30" whose number is
+// no verse there: it counts something else.
+func joinedRest(r rules, book Option[int], chapter int, number int, rest string, anyOrder bool) string {
+	for join in r.joins.All(rest) {
+		let kept = before(rest, join.Start)
+		let all = versesOf(r, chapter, number, arabic(r, kept))
+		let last = all[len(all)-1]
+		let next = numberOf(join.Group(1).GetOr(""))
+		let fits = match book {
+		case Some as at:
+			inChapter(at.Value, last.Chapter, next)
+		case None:
+			true
+		}
+		if !fits || !anyOrder && next <= last.Number { return kept }
+	}
+	rest
+}
+
+func isRelative(k kind, p parts) bool { k == verses || k == chapterWhole || k == bare || k == chapter && p.Name == None }
+
+// partsOf is the named groups of a match. Of every pattern, those it lacks are
+// None.
+func partsOf(r rules, m pattern.Match, k kind) parts {
+	let ordinal = m.Named("ordinal")
+	let name = m.Named("name")
+	let roman = m.Named("roman")
+	let printed = m.Named("rest").GetOr("")
+	let rest = if printed == "" {
+		""
+	} else {
+		let at = match roman {
+		case Some as digits:
+			bible.Roman(digits.Value)
+		case None:
+			numberOf(m.Named("chapter").GetOr("1"))
+		}
+		let book = if k == absolute { bookOf(ordinal, name.GetOr("")) } else { None }
+		joinedRest(r, book, at, numberOf(m.Named("verse").GetOr("")), printed, k == verses)
+	}
+	parts{Ordinal: ordinal, Name: name, Chapter: m.Named("chapter"), Roman: roman, Verse: m.Named("verse"), Word: m.Named("word").GetOr(""), Rest: rest}
+}
+
+// chaptersOf is how many chapters the book that a match names has, 0 for no
+// book.
+func chaptersOf(m pattern.Match) int {
+	match bookOf(m.Named("ordinal"), m.Named("name").GetOr("")) {
+	case Some as book:
+		match bible.BookOf(book.Value) {
+		case Some as known:
+			known.Value.Chapters
+		case None:
+			0
+		}
+	case None:
+		0
+	}
+}
+
+// matchesOf adds to all what one pattern finds, where keep says it counts. A
+// number before a name that takes none is left to what stands before it.
+func matchesOf(r rules, text string, p pattern.Pattern, k kind, keep func(m pattern.Match) bool, all mut []found) {
+	let mut at = 0
+	for {
+		let m = match p.FindFrom(text, at) {
+		case Some as next:
+			next.Value
+		case None:
+			return
+		}
+		at = m.End
+		let ordinal = m.Named("ordinal")
+		let name = m.Named("name").GetOr("")
+		match ordinal {
+		case Some as number:
+			if bookOf(ordinal, name) == None && bookOf(None, name) != None {
+				let after = len(number.Value)
+				at = m.Start + after + strings.Index(from(m.Whole(), after), name)
+				continue
+			}
+		case None:
+		}
+		if !keep(m) { continue }
+		let more = m.Named("more").GetOr("")
+		let named = partsOf(r, m, k)
+		let cut = len(m.Named("rest").GetOr("")) - len(named.Rest)
+		let end = m.End - len(more) - cut
+		at = m.End - cut
+		let relative = isRelative(k, named)
+		for listed in r.listedRoman.All(more) {
+			let digits = listed.Group(1).GetOr("")
+			*all = (*all).Append(found{start: end + listed.Start, end: end + listed.End, printed: listed.Whole(), kind: listChapter, parts: parts{Ordinal: None, Name: None, Chapter: None, Roman: Some[string]{Value: digits}, Verse: None, Word: "", Rest: ""}, relative: relative})
+		}
+		for listed in r.digits.All(more) {
+			*all = (*all).Append(found{start: end + listed.Start, end: end + listed.End, printed: listed.Whole(), kind: listChapter, parts: parts{Ordinal: None, Name: None, Chapter: Some[string]{Value: listed.Whole()}, Roman: None, Verse: None, Word: "", Rest: ""}, relative: relative})
+		}
+		*all = (*all).Append(found{start: m.Start, end: end, printed: strings.Slice(text, m.Start, end), kind: k, parts: named, relative: relative})
+	}
+}
+
+func always(_ pattern.Match) bool { true }
+
+// matchesIn is what the text cites, in its order. Of two that overlap the one
+// that starts first stays, and then the longer.
+func matchesIn(r rules, text string) []found {
+	let mut all = []found{}
+	let several = func(m pattern.Match) bool { chaptersOf(m) > 1 }
+	matchesOf(r, text, r.absolute, absolute, always, &all)
+	matchesOf(r, text, r.oneChapter, absolute, func(m pattern.Match) bool { chaptersOf(m) == 1 }, &all)
+	matchesOf(r, text, r.wholeChapter, whole, several, &all)
+	matchesOf(r, text, r.ordinalWhole, whole, several, &all)
+	matchesOf(r, text, r.romanWhole, whole, always, &all)
+	matchesOf(r, text, r.relativeChapter, chapter, always, &all)
+	let length = pattern.Units(javascript.Trim(text))
+	matchesOf(r, text, r.relativeWhole, chapterWhole, func(m pattern.Match) bool { length > pattern.Units(m.Whole())+2 }, &all)
+	matchesOf(r, text, r.relativeVerse, verses, always, &all)
+	matchesOf(r, text, r.bare, bare, func(m pattern.Match) bool { !r.wordBefore.Test(pattern.LastUnits(before(text, m.Start), 16)) }, &all)
+	let mut kept = []found{}
+	for one in slices.SortStableFunc(all, func(a found, b found) int { if a.start != b.start { a.start - b.start } else { b.end - a.end } }) {
+		if len(kept) == 0 || one.start >= kept[len(kept)-1].end { kept = kept.Append(one) }
+	}
+	kept
+}
+
+func nameOf(book int) string {
+	match bible.BookOf(book) {
+	case Some as known:
+		known.Value.Name
+	case None:
+		strconv.Itoa(book)
+	}
+}
+
+func printedName(book int) string {
+	let name = nameOf(book)
+	if name == "Psalms" { "Psalm" } else { name }
+}
+
+func titleOf(book int, chapter int, number int) string { nameOf(book) + " " + strconv.Itoa(chapter) + ":" + strconv.Itoa(number) }
+
+// afterWord is what a match prints after its word: "verses 3, 4" is "3, 4".
+func afterWord(printed string, word string) string { trimStart(from(printed, strings.Index(printed, word)+len(word))) }
+
+func bookAt(at Option[Place]) Option[int] {
+	match at {
+	case Some as place:
+		Some[int]{Value: place.Value.Book}
+	case None:
+		None
+	}
+}
+
+// readChapter reads a match that is a whole chapter.
+func readChapter(m found, at Option[Place]) Option[Citation] {
+	let number = match m.parts.Roman {
+	case Some as roman:
+		bible.Roman(strings.TrimSuffix(roman.Value, "."))
+	case None:
+		numberOf(m.parts.Chapter.GetOr(""))
+	}
+	let named = match (if m.kind == whole { bookOf(m.parts.Ordinal, m.parts.Name.GetOr("")) } else { bookAt(at) }) {
+	case Some as book:
+		book.Value
+	case None:
+		return None
+	}
+	if !inChapter(named, number, 1) { return None }
+	let converted = m.parts.Roman != None
+	let asPrinted = afterWord(m.printed, m.parts.Word)
+	let linked = if !converted { asPrinted } else if m.kind == whole { printedName(named) + " " + strconv.Itoa(number) } else { strconv.Itoa(number) }
+	Some[Citation]{Value: Citation{
+		start:     if converted { m.start } else { m.end - len(asPrinted) },
+		end:       m.end,
+		linked:    linked,
+		title:     titleOf(named, number, 1),
+		Converted: converted,
+		Book:      named,
+		Verses:    []verse{},
+		Chapters:  []int{number},
+		chapter:   number,
+	}}
+}
+
+// readMatch is the citation that a match is at a place, None where the King
+// James Version has no such verse.
+func readMatch(r rules, m found, at Option[Place]) Option[Citation] {
+	if m.kind == whole || m.kind == chapterWhole || m.kind == listChapter { return readChapter(m, at) }
+	let p = m.parts
+	let number = if m.kind == verses {
+		match at {
+		case Some as place:
+			place.Value.Chapter
+		case None:
+			0
+		}
+	} else if p.Roman != None {
+		bible.Roman(p.Roman.GetOr(""))
+	} else {
+		numberOf(p.Chapter.GetOr("1"))
+	}
+	let named = if m.kind == absolute || m.kind == chapter && p.Name != None { bookOf(p.Ordinal, p.Name.GetOr("")) } else { bookAt(at) }
+	let book = match named {
+	case Some as known:
+		known.Value
+	case None:
+		return None
+	}
+	let first = numberOf(p.Verse.GetOr(""))
+	if !inChapter(book, number, first) { return None }
+	let kept = joinedRest(r, named, number, first, p.Rest, m.kind == verses)
+	let cut = len(p.Rest) - len(kept)
+	let rest = arabic(r, kept)
+	let printed = before(m.printed, len(m.printed)-cut)
+	let end = m.end - cut
+	let converted = p.Roman != None
+	let linked = if converted {
+		printedName(book) + " " + strconv.Itoa(number) + ":" + strconv.Itoa(first) + rest
+	} else if m.kind != absolute {
+		afterWord(printed, p.Word)
+	} else {
+		printed
+	}
+	let mut held = []verse{}
+	for one in versesOf(r, number, first, rest) { if inChapter(book, one.Chapter, one.Number) { held = held.Append(one) } }
+	Some[Citation]{Value: Citation{
+		start:     if converted || m.kind == absolute { m.start } else { end - len(linked) },
+		end:       end,
+		linked:    linked,
+		title:     titleOf(book, number, first),
+		Converted: converted,
+		Book:      book,
+		Verses:    held,
+		Chapters:  []int{},
+		chapter:   held[len(held)-1].Chapter,
+	}}
+}
+
+// PlaceOf is the chapter that a text names, such as "Exodus 16", None for one
+// that the King James Version does not have.
+func PlaceOf(r Reader, printed string) Option[Place] {
+	match r.rules.placeWritten.Find(javascript.Trim(printed)) {
+	case Some as m:
+		let chapter = numberOf(m.Value.Group(3).GetOr(""))
+		let ordinal = match m.Value.Group(1) {
+		case Some as number:
+			Some[string]{Value: javascript.Trim(number.Value)}
+		case None:
+			None
+		}
+		match bookOf(ordinal, m.Value.Group(2).GetOr("")) {
+		case Some as book:
+			if inChapter(book.Value, chapter, 1) { Some[Place]{Value: Place{Book: book.Value, Chapter: chapter}} } else { None }
+		case None:
+			None
+		}
+	case None:
+		None
+	}
+}
+
+// reference is a link's node.
+func reference(c Citation) egw.Node { egw.ScriptureRef{Title: c.title, DataLink: "", Children: []egw.Node{egw.Text{Text: c.linked}}} }
+
+// walk is a reading as it goes through a text. anchor is the place that the
+// text has declared, earlier the one before it, and lastCited the last
+// citation's.
+type walk {
+	text         string,
+	matches      []found,
+	open         []Placed,
+	anchor       Option[Place],
+	earlier      Option[Place],
+	lastCited    Option[Place],
+	since        int,
+	sinceEarlier int,
+	explicit     bool,
+}
+
+// Read reads a paragraph. at is the chapter that it starts in, and placed what
+// its editor says of citations that the text leaves open.
+func Read(r Reader, text string, at Option[Place], placed []Placed) Reading {
+	let forms = allOf(r.rules.ordinalForms, text)
+	let mut matches = []found{}
+	for m in matchesIn(r.rules, text) {
+		let mut ordinal = false
+		if m.relative {
+			for form in forms { ordinal = ordinal || form.start < m.end && m.start < form.end }
+		}
+		if !ordinal { matches = matches.Append(m) }
+	}
+	let mut w = walk{text: text, matches: matches, open: placed, anchor: at, earlier: at, lastCited: at, since: 0, sinceEarlier: 0, explicit: false}
+	let mut citations = []Citation{}
+	let mut unread = []string{}
+	let mut unlinked = []Unlinked{}
+	let mut nodes = []egw.Node{}
+	let mut cursor = 0
+	let mut previousEnd = 0
+	for index, m in matches {
+		let gap = strings.Slice(text, previousEnd, m.start)
+		previousEnd = m.end
+		let mut source = anchored{at: w.lastCited.GetOr(nowhere), moves: true, declared: false}
+		if m.relative {
+			match r.placeOfMatch(&w, index, gap) {
+			case Some as known:
+				source = known.Value
+			case None:
+				let suggested = match r.relativeFrom(w, index, gap, w.earlier, w.sinceEarlier) {
+				case Some as maybe:
+					readMatch(r.rules, m, Some[Place]{Value: maybe.Value.at})
+				case None:
+					None
+				}
+				match suggested {
+				case Some as citation:
+					unlinked = unlinked.Append(Unlinked{start: m.start, end: m.end, Printed: m.printed, Candidate: Some[string]{Value: citation.Value.title}})
+					w.earlier = placeAfter(r.rules, text, m, citation.Value, w.earlier, true)
+					w.sinceEarlier = m.end
+				case None:
+					unlinked = unlinked.Append(Unlinked{start: m.start, end: m.end, Printed: m.printed, Candidate: None})
+				}
+				continue
+			}
+		}
+		let citation = match readMatch(r.rules, m, if source.at == nowhere { None } else { Some[Place]{Value: source.at} }) {
+		case Some as read:
+			read.Value
+		case None:
+			unread = unread.Append(m.printed)
+			continue
+		}
+		if !m.relative && m.kind == chapter && r.quotesElsewhere(citation.Book, before(text, m.start), "", from(text, m.end)) {
+			unread = unread.Append(m.printed)
+			continue
+		}
+		if citation.start > cursor { nodes = nodes.Append(egw.Text{Text: strings.Slice(text, cursor, citation.start)}) }
+		nodes = nodes.Append(reference(citation))
+		cursor = citation.end
+		citations = citations.Append(citation)
+		w.explicit = !m.relative
+		w.lastCited = placeAfter(r.rules, text, m, citation, w.lastCited, false)
+		if source.moves {
+			w.earlier = placeAfter(r.rules, text, m, citation, w.earlier, true)
+			w.sinceEarlier = m.end
+			w.anchor = if source.declared { placeAfter(r.rules, text, m, citation, w.anchor, true) } else { None }
+			w.since = m.end
+		}
+	}
+	if cursor < len(text) { nodes = nodes.Append(egw.Text{Text: from(text, cursor)}) }
+	for printed in looksCited(r.rules, text, matches) { unread = unread.Append(printed) }
+	for looks in looksRelative(r.rules, text, matches) { unlinked = unlinked.Append(looks) }
+	Reading{Citations: citations, Unread: unread, Unlinked: slices.SortStableFunc(unlinked, func(a Unlinked, b Unlinked) int { a.start - b.start }), Nodes: nodes, At: w.earlier}
+}
+
+// nowhere is no place.
+let nowhere = Place{Book: -1, Chapter: -1}
+
+func allOf(patterns []pattern.Pattern, text string) []Unlinked {
+	let mut all = []Unlinked{}
+	for p in patterns {
+		for m in p.All(text) { all = all.Append(Unlinked{start: m.Start, end: m.End, Printed: m.Whole(), Candidate: None}) }
+	}
+	all
+}
+
+// inParentheses tells whether an offset is after a "(" that no ")" follows.
+func inParentheses(text string, at int) bool { strings.LastIndex(before(text, at), "(") > strings.LastIndex(before(text, at), ")") }
+
+// placeAfter is where a reading stands after a citation. One in brackets, or
+// after "see", is an aside.
+func placeAfter(r rules, text string, m found, citation Citation, at Option[Place], anchoring bool) Option[Place] {
+	let aside = r.asideBefore.Test(pattern.LastUnits(before(text, m.start), 16)) || inParentheses(text, m.start)
+	if (m.kind == chapter || m.kind == chapterWhole) && aside { return at }
+	if anchoring && !m.relative && aside { return None }
+	Some[Place]{Value: Place{Book: citation.Book, Chapter: citation.chapter}}
+}
+
+// looksRelative is what looks like a citation without a place and no match is.
+// Of two that overlap the longer is told.
+func looksRelative(r rules, text string, matches []found) []Unlinked {
+	let all = allOf(if r.chapterSentence.Test(text) { r.looksRelative.Append(r.proseChapters) } else { r.looksRelative }, text)
+	let mut out = []Unlinked{}
+	for index, looks in all {
+		let mut known = false
+		for m in matches { known = known || m.start <= looks.start && looks.end <= m.end }
+		for at, other in all {
+			if at != index && other.start <= looks.start && looks.end <= other.end && (other.end-other.start > looks.end-looks.start || at < index) { known = true }
+		}
+		if !known { out = out.Append(looks) }
+	}
+	out
+}
+
+let notBible = []string{"vol", "vols", "church", "test", "testimonies", "testimony", "page", "pp", "no", "art", "sec", "part", "gifts", "writings", "herald", "review", "signs", "tract"}
+
+// looksCited is what looks like a book, a chapter and a verse, and no match is.
+func looksCited(r rules, text string, matches []found) []string {
+	let mut unread = []string{}
+	for looks in r.looksCited.All(text) {
+		let number = looks.Start + strings.LastIndex(looks.Whole(), looks.Named("chapter").GetOr(""))
+		let mut known = slices.Contains(notBible, javascript.Lower(looks.Named("word").GetOr("")))
+		for m in matches { known = known || m.start <= number && number < m.end }
+		if !known { unread = unread.Append(looks.Whole()) }
+	}
+	for looks in r.looksRoman.All(text) { unread = unread.Append(looks.Whole()) }
+	for looks in r.looksRomanRange.All(text) { unread = unread.Append(looks.Whole()) }
+	unread
+}
+
+// ReadTable reads a table: lines, and cells between tabs. A cell goes on from
+// the one above it, counted from the right, or else from the last that cites.
+func ReadTable(r Reader, text string) Reading {
+	let mut all = Reading{Citations: []Citation{}, Unread: []string{}, Unlinked: []Unlinked{}, Nodes: []egw.Node{}, At: None}
+	let mut columns = Map[int, Option[Place]]{}
+	let mut last Option[Place] = None
+	for row, line in strings.Split(text, "\n") {
+		if row > 0 { all.Nodes = all.Nodes.Append(egw.LineBreak) }
+		let cells = strings.Split(line, "\t")
+		for index, cell in cells {
+			if index > 0 { all.Nodes = all.Nodes.Append(egw.Text{Text: "\t"}) }
+			let column = len(cells) - 1 - index
+			let above = match columns.Get(column) {
+			case Some as held:
+				held.Value
+			case None:
+				None
+			}
+			let reading = r.Read(cell, if above == None { last } else { above }, []Placed{})
+			if len(reading.Citations) > 0 {
+				columns[column] = reading.At
+				last = reading.At
+			}
+			all.Citations = all.Citations.Concat(reading.Citations)
+			all.Unread = all.Unread.Concat(reading.Unread)
+			all.Unlinked = all.Unlinked.Concat(reading.Unlinked)
+			all.Nodes = all.Nodes.Concat(reading.Nodes)
+		}
+	}
+	all
+}
