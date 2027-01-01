@@ -2147,6 +2147,41 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   style React Native reports, the scheme, its ground and the face for the
   live check (`.claude/skills/verify-heartseed/features/appearance.md`).
 
+## The One 3 app
+
+`app-one3` is the app on One 3, built beside v2 until the cutover, with no
+React Native: One 3 draws HTML elements. `one3-ledger.md` lists each part
+of v2, the unit that carries it over and the check that holds it. The two
+trees share the modules `src/app/` gives atoms of; `app-one3/live/app.ts`
+gives them One 3's store, app state, device and haptics. A screen or a
+native service not carried over yet is a stub in its own folder, which its
+unit fills.
+
+- **One 3's version** is the hymnal's, `apps/hymnal/scripts/one3-version`,
+  run through its `one3-bin.sh`; an iOS build runs under its
+  `one3-xcode.sh`.
+- **The bundled texts** (`virtual:heartseed-*`) are written as files under
+  `.one-heartseed` by `vite/one3-gen.ts`, from the derivations v2's plugin
+  runs.
+- **The look** (`app-one3/ui`): every colour is a custom property holding
+  its light and dark; the root gives the page's colour scheme and the
+  window's. `Press` draws every control, and on the phone its press area
+  (`PressArea.ios.tsx`) allows the move of a real finger. Text grows by
+  iOS's own curve for its size, so a title grows less than body text does,
+  where v2 grew both by body text's.
+- **The checks**: `bun tools/ios-one3.ts run <unit>` runs a unit's steps
+  (`tools/ios-steps/<unit>.ts`). Each runs on a headless Peach phone over
+  the dev server, but one that names what Peach lacks, which runs on the
+  muted simulator `verify-heartseed-one3` over a release build, behind
+  `/tmp/manna-ios-build.lock`. `--on peach` runs the first kind alone,
+  `--only <text>` the steps whose name holds the text, and `--no-build`
+  takes the app last built. A unit with no step fails.
+- **Types**: `bun run typecheck:one3`, which needs One 3, so `typecheck`
+  reads `app-one3/state` alone; `test:slow` runs both.
+- **On the phone**: `bun run build:app-one3:device` (`tools/device-one3.ts`)
+  builds it signed, as `Heartseed 3`, `app.heartseed.one3`, and installs it
+  beside v2; `--no-install` stops after the build and signs nothing.
+
 ## Tests
 
 - The unit tests (`*.test.ts(x)`, not `*.slow.test.*`) run as parts, each a
@@ -3670,7 +3705,12 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     opens, reads, writes, refuses and closes (`store.test.ts`), and v2's own
     services over it unchanged, across launches, refused calls and what an
     older v2 stored: the plants (`garden.test.ts`), the passages, lists and
-    single verses (`passages.test.ts`), and the choices (`choices.test.ts`).
+    single verses (`passages.test.ts`), and the choices (`choices.test.ts`);
+    and the One 3 app's live services (`services.test.ts`), the registry its
+    root makes (`registry.test.ts`) and its probes (`probe.test.ts`).
+  - `test:one3-ui`: `app-one3/ui`, under the preload: the palette as custom
+    properties, the scheme of the page and the window, and the shared
+    controls and page, drawn to markup.
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/heartseed` at the repository root. A new test file at the

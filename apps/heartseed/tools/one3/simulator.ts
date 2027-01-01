@@ -1,0 +1,173 @@
+/**
+ * A simulator's phone, for what Peach lacks: the release build of the One 3
+ * app on `verify-heartseed-one3`, held muted from before it boots
+ * (`@manna/sim/mute`) and shut down with the scope. Its store is written as
+ * v2 leaves it: the file v2 keeps in its container, in v2's own table.
+ */
+
+import { Duration, Effect, FileSystem, Option, Path, Schema } from 'effect';
+import { ChildProcessSpawner } from 'effect/process';
+
+import { agentDevice, hold, Mute, simctl, simctlStill } from '@manna/sim/mute';
+import { SET } from '@manna/sim/poster-setting';
+import { succeed } from '@manna/sim/tools';
+
+import { type Ground, must, type Phone, pictureOf, StepFailed } from './phone';
+
+const NAME = 'verify-heartseed-one3';
+/** v2's own bundle id, which a simulator's build keeps (`app-one3/config/options.ts`). */
+const BUNDLE = 'app.heartseed';
+/** The width of an iPhone 17, in points. */
+const POINTS = 402;
+const SHORT = Duration.minutes(2);
+const LONG = Duration.minutes(10);
+
+/** Where v2 keeps the reader's data, from its container. */
+const STORE = 'Library/one-kv-heartseed.sqlite';
+
+const Devices = Schema.fromJsonString(
+  Schema.Struct({
+    devices: Schema.Record(
+      Schema.String,
+      Schema.Array(Schema.Struct({ name: Schema.String, udid: Schema.String })),
+    ),
+  }),
+);
+
+const Snapshot = Schema.fromJsonString(
+  Schema.Struct({
+    data: Schema.Struct({
+      nodes: Schema.Array(
+        Schema.Struct({
+          type: Schema.optionalKey(Schema.String),
+          label: Schema.optionalKey(Schema.String),
+          rect: Schema.optionalKey(
+            Schema.Struct({
+              x: Schema.Finite,
+              y: Schema.Finite,
+              width: Schema.Finite,
+              height: Schema.Finite,
+            }),
+          ),
+        }),
+      ),
+    }),
+  }),
+);
+
+/** A text as SQL writes it. */
+const quoted = (text: string) => `'${text.replaceAll("'", "''")}'`;
+
+/** The SQL that makes v2's store holding `store` and nothing else. */
+export const v2Store = (store: Ground['store']) =>
+  [
+    'CREATE TABLE IF NOT EXISTS one_kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);',
+    'DELETE FROM one_kv;',
+    ...Object.entries(store).map(
+      ([key, value]) =>
+        `INSERT INTO one_kv (key, value) VALUES (${quoted(key)}, ${quoted(value)});`,
+    ),
+  ].join(' ');
+
+/** The simulator's phone over the app built in `root`, its screenshots in `out`. */
+export const simulatorOn = Effect.fn('One3.simulator')(function* (root: string, out: string) {
+  const path = yield* Path.Path;
+  const fs = yield* FileSystem.FileSystem;
+  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+  const mute = yield* Mute;
+  const tool = <A>(
+    use: Effect.Effect<A, unknown, ChildProcessSpawner.ChildProcessSpawner | Mute>,
+  ) =>
+    use.pipe(
+      Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+      Effect.provideService(Mute, mute),
+      Effect.mapError((error) => StepFailed.make({ message: String(error) })),
+    );
+
+  const listed = yield* tool(simctlStill('list', ['devices', '-j'], SHORT)).pipe(
+    Effect.flatMap((said) => tool(Schema.decodeEffect(Devices)(said))),
+  );
+  const known = Object.values(listed.devices)
+    .flat()
+    .find(({ name }) => name === NAME);
+  const udid = yield* Option.match(Option.fromUndefinedOr(known), {
+    onNone: () =>
+      Effect.map(tool(simctlStill('create', [NAME, 'iPhone 17'], SHORT)), (said) => said.trim()),
+    onSome: (device) => Effect.succeed(device.udid),
+  });
+  const pin = ['--session', NAME, '--udid', udid, '--platform', 'ios'];
+  const drive = (...args: ReadonlyArray<string>) => tool(agentDevice([...args, ...pin], SHORT));
+  const still = (...args: Parameters<typeof simctlStill>) => tool(simctlStill(...args));
+
+  yield* Effect.acquireRelease(
+    Effect.gen(function* () {
+      const quiet = yield* tool(hold(NAME));
+      const device = quiet(udid);
+      yield* tool(simctl('boot', device, [], SHORT));
+      yield* tool(simctl('bootstatus', device, ['-b'], LONG));
+      yield* tool(simctl('spawn', device, SET, SHORT));
+    }),
+    () =>
+      Effect.ignore(drive('close')).pipe(
+        Effect.andThen(Effect.ignore(still('shutdown', [udid], SHORT))),
+        Effect.andThen(mute.release(NAME)),
+      ),
+  );
+
+  const container = Effect.map(still('get_app_container', [udid, BUNDLE, 'data'], SHORT), (said) =>
+    said.trim(),
+  );
+  const app = path.join(root, 'app-one3/.one/native/ios-simulator/Heartseed.app');
+
+  const phone: Phone<StepFailed> = {
+    launch: ({ store, scheme, text }) =>
+      Effect.gen(function* () {
+        yield* must(text === 'usual', 'text sizes are read on Peach');
+        yield* Effect.ignore(drive('close'));
+        yield* Effect.ignore(still('uninstall', [udid, BUNDLE], SHORT));
+        yield* still('install', [udid, app], SHORT);
+        const file = path.join(yield* container, STORE);
+        yield* tool(fs.makeDirectory(path.dirname(file), { recursive: true }));
+        yield* tool(succeed('sqlite3', [file, v2Store(store)], SHORT));
+        yield* drive('open', BUNDLE, '--relaunch');
+        yield* drive('settings', 'appearance', scheme);
+      }),
+    relaunch: Effect.asVoid(drive('open', BUNDLE, '--relaunch')),
+    seen: drive('snapshot', '--json').pipe(
+      Effect.flatMap((said) => tool(Schema.decodeEffect(Snapshot)(said.slice(said.indexOf('{'))))),
+      Effect.map(({ data }) =>
+        data.nodes.flatMap(({ type = '', label = '', rect }) =>
+          Option.match(Option.fromUndefinedOr(rect), {
+            onNone: () => [],
+            onSome: (at) => [{ role: type, label, ...at }],
+          }),
+        ),
+      ),
+    ),
+    tap: (x, y) => Effect.asVoid(drive('press', String(Math.round(x)), String(Math.round(y)))),
+    stored: (key) =>
+      container.pipe(
+        Effect.flatMap((home) =>
+          tool(
+            succeed(
+              'sqlite3',
+              [
+                '-readonly',
+                path.join(home, STORE),
+                `SELECT value FROM one_kv WHERE key = ${quoted(key)};`,
+              ],
+              SHORT,
+            ),
+          ),
+        ),
+        Effect.map((said) => Option.liftPredicate(said.trim(), (value) => value !== '')),
+      ),
+    picture: (name) =>
+      Effect.gen(function* () {
+        const file = `${out}/${name}.png`;
+        yield* still('io', [udid, 'screenshot', file], SHORT);
+        return yield* pictureOf(file, POINTS);
+      }),
+  };
+  return phone;
+});
