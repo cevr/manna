@@ -5,13 +5,14 @@ import manna/command
 import os
 
 // `manna verse`.
-let verseCommand = command.Command{Words: []string{"verse"}, Answer: command.Ported{Run: verse}}
+let verseCommand = command.Command{Words: []string{"verse"}, Run: verse}
 
-func verse(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match try asked("verse", bible.UsageText, call) {
-	case Some as asked:
-		try readVerses(asked.Value)
-	case None:
+func verse(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
+	let ask = query.Of(call.Values)
+	if ask.Words == "" {
+		io.NewHost().Print(bible.UsageText)
+	} else {
+		try readVerses(ask)
 	}
 }
 

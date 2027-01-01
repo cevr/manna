@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "an-end-of-input-key-types",
+      "file": "press.ergo",
+      "from": "if token == \"\\x04\" {",
+      "to": "if token == \"\\x05\" {",
+      "killers": ["AReadGivesItsKeys"]
+    },
+    {
+      "name": "a-number-below-its-least-is-taken",
+      "file": "whole.ergo",
+      "from": "if n.Value < float64(floor.Value)",
+      "to": "if n.Value < float64(floor.Value)-1.0",
+      "killers": ["ANumberIsWholeAndAboveItsLeast"]
+    },
+    {
+      "name": "a-list-stops-at-its-first",
+      "file": "select.ergo",
+      "from": "(at + n - 1) % n",
+      "to": "(at + 1) % n",
+      "killers": ["AListTurnsRoundAndShowsTen"]
+    },
+    {
+      "name": "typing-goes-to-the-end",
+      "file": "text.ergo",
+      "from": "state.text[0:at].Concat(typed).Concat(state.text[at:end])",
+      "to": "state.text.Concat(typed)",
+      "killers": ["ATextIsChangedWhereTheCursorIs"]
+    },
+    {
+      "name": "a-wide-line-is-one-row",
+      "file": "prompt.ergo",
+      "from": "(width - 1) / columns",
+      "to": "0",
+      "killers": ["WhatAPromptTookUpIsErased"]
+    }
+  ]
+}

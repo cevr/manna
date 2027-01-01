@@ -1,0 +1,15 @@
+func read(text string) []Verse { NewReader().In(text) }
+
+test TheOrdersOfWordsAreRead {
+	assert read("the 18th and 19th verses of the 6th chapter of Ephesians") == []Verse{Verse{Book: 49, Chapter: 6, Verse: 18}, Verse{Book: 49, Chapter: 6, Verse: 19}}
+	assert read("the third chapter of Genesis and fifteenth verse") == []Verse{Verse{Book: 1, Chapter: 3, Verse: 15}}
+	assert read("the fourth verse of the ninetieth Psalm") == []Verse{Verse{Book: 19, Chapter: 90, Verse: 4}}
+}
+
+test TheVersesBetweenAreNamedToo { assert len(read("the second to the fifth verse of the ninetieth Psalm")) == 4 }
+
+test AHundredIsCounted { assert read("the one hundred and third verse of the hundred and nineteenth Psalm") == []Verse{Verse{Book: 19, Chapter: 119, Verse: 103}} }
+
+test ABookOfANumberIsRead { assert read("the first chapter of the First Epistle") == []Verse{} && read("the 2d chapter of First John, and 3rd verse") == []Verse{Verse{Book: 62, Chapter: 2, Verse: 3}} }
+
+test AVerseThatIsNotThereIsNone { assert read("the ninetieth verse of the ninetieth Psalm") == []Verse{} }

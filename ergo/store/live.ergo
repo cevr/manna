@@ -20,6 +20,16 @@ func OpenOwn(path string) Live fails Unavailable needs go.Foreign {
 	Live{db: db}
 }
 
+// OpenPart makes the file at path, an absolute one, for a store that is moved to
+// its place when it is whole. It keeps no log beside it.
+func OpenPart(path string) Live fails Unavailable needs go.Foreign {
+	let db = sqlite.OpenWith("file:"+escaped(path), sqlite.Options{BusyTimeoutMs: 0, WAL: false, ForeignKeys: false, Synchronous: ""}) catch {
+	case sql.Unique as e, sql.Serialization as e, sql.Deadlock as e, sql.Timeout as e, sql.Closed as e, sql.Other as e:
+		return unavailable(e)
+	}
+	Live{db: db}
+}
+
 // Rows is the rows a statement gives.
 func Rows(s Live, statement string, args []sql.Value) []sql.Row fails Unavailable needs go.Foreign {
 	s.db.Query(statement, args) catch {

@@ -27,3 +27,11 @@ A table is missing from it, though its `built_from` is current.
 - TypeScript: `the embedding model … is unavailable: ` and the message of transformers.js.
 - Ergo: the same start and onnxruntime's or the tokenizer's own reason.
 - Guard: none. A model file that is missing gives the original's message, word for word (`AMissingFileIsNamedAsTheOriginalDoes`), with the `/$bunfs/` folder that the compiled TypeScript binary prints.
+
+## A store that `find --build` reads its stamps of but not its rows
+
+A table or a column is missing from it.
+
+- TypeScript: a log line with the time and a stack trace; status 1.
+- Ergo: `manna: ` and SQLite's reason on stderr; status 1. Both leave the unfinished `.part` file.
+- Guard: the `find-build` suite's `no rows` session, a `fails` step.

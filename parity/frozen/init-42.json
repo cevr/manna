@@ -1,0 +1,2048 @@
+{
+  "header": {
+    "reference": "89997620dfc7f6acbf63b5f7e99830cd19858768",
+    "stores": {}
+  },
+  "cases": {
+    "init#0": {
+      "out": "Created $WORLD/homes/fresh/.bible\n",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#1": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ topics.db (ready)\n✓ hymnal.db (SDA Hymnal (695 hymns and 225 readings))\n✓ egw-paragraphs.db (EGW writings)\n\nDatabases: $WORLD/homes/full/.bible\n",
+      "err": "",
+      "code": 0
+    },
+    "init#2": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (installed and verified)\n✓ topics.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✓ egw-paragraphs.db (EGW writings)\n\nDatabases: $WORLD/homes/full/.bible\n",
+      "err": "",
+      "code": 0
+    },
+    "init#3": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/plain/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#4": {
+      "out": "✓ bible.db (ready)\n✓ topics.db (ready)\n↻ hymnal.db has no indexes; replacing it\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/stale/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#5": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ topics.db (ready)\n✓ hymnal.db (SDA Hymnal (695 hymns and 225 readings))\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/logged/.bible\n",
+      "err": "",
+      "code": 0
+    },
+    "init#6": {
+      "out": "✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/logged/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/logged/.bible/bible.db: $WORLD/homes/logged/.bible/bible.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n✗ Refusing to replace $WORLD/homes/logged/.bible/topics.db: $WORLD/homes/logged/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n✗ Refusing to replace $WORLD/homes/logged/.bible/webster.db: $WORLD/homes/logged/.bible/webster.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n✗ Refusing to replace $WORLD/homes/logged/.bible/hymnal.db: $WORLD/homes/logged/.bible/hymnal.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n\nERROR\n  4 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#7": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\n↻ hymnal.db has no indexes; replacing it\nDownloading hymnal.db ~22 MiB...\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/logless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n✗ Refusing to replace $WORLD/homes/logless/.bible/hymnal.db: $WORLD/homes/logless/.bible/hymnal.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n\nERROR\n  1 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#8": {
+      "out": "✓ bible.db (ready)\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/orphans/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/orphans/.bible/topics.db: $WORLD/homes/orphans/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n✗ Refusing to replace $WORLD/homes/orphans/.bible/webster.db: $WORLD/homes/orphans/.bible/webster.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n✗ Refusing to replace $WORLD/homes/orphans/.bible/hymnal.db: $WORLD/homes/orphans/.bible/hymnal.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n\nERROR\n  3 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#9": {
+      "out": "✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/scriptureless/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/scriptureless/.bible/bible.db: $WORLD/homes/scriptureless/.bible/bible.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n\nERROR\n  1 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#10": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ topics.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/unnumbered/.bible\n",
+      "err": "",
+      "code": 0
+    },
+    "init#11": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#12": {
+      "out": "✓ bible.db (ready)\n✓ topics.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/away/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#13": {
+      "out": "✓ bible.db (ready)\n✓ topics.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/linked/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#14": {
+      "out": "✓ bible.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/linked/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/linked/.bible/topics.db: $WORLD/homes/away/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n\nERROR\n  1 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#15": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/bookless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#16": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#17": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/verseless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#18": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#19": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/strongless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#20": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#21": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/openless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#22": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#23": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/tskeless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#24": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#25": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/marginless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#26": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#27": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/topicless/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#28": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#29": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/unproved/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#30": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "init#31": {
+      "out": "✓ bible.db (ready)\n✓ topics.db (ready)\n↻ hymnal.db has no indexes; replacing it\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/seed-42-0/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#32": {
+      "out": "✓ bible.db (ready)\n✗ topics.db — build it with:\n  bun run build:topics\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/seed-42-0/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#33": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ egw-paragraphs.db (EGW writings)\n\nDatabases: $WORLD/homes/seed-42-1/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/seed-42-1/.bible/topics.db: $WORLD/homes/seed-42-1/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n✗ Refusing to replace $WORLD/homes/seed-42-1/.bible/hymnal.db: $WORLD/homes/seed-42-1/.bible/hymnal.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n\nERROR\n  2 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#34": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ egw-paragraphs.db (EGW writings)\n\nDatabases: $WORLD/homes/seed-42-1/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/seed-42-1/.bible/topics.db: $WORLD/homes/seed-42-1/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n✗ Refusing to replace $WORLD/homes/seed-42-1/.bible/hymnal.db: $WORLD/homes/seed-42-1/.bible/hymnal.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. Close the database-using program and let that program/SQLite checkpoint cleanly, then retry.\n\nERROR\n  2 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#35": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/seed-42-2/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/seed-42-2/.bible/topics.db: $WORLD/homes/seed-42-2/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n\nERROR\n  1 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#36": {
+      "out": "✓ bible.db (ready)\n✓ webster.db (ready)\n✓ hymnal.db (SDA Hymnal (695 hymns and 225 readings))\n✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n\nDatabases: $WORLD/homes/seed-42-2/.bible\n",
+      "err": "✗ Refusing to replace $WORLD/homes/seed-42-2/.bible/topics.db: $WORLD/homes/seed-42-2/.bible/topics.db-wal is non-empty. Replacement could replay the outgoing WAL and corrupt data. The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry.\n\nERROR\n  1 database refresh(es) refused; see WAL recovery instructions above.\n",
+      "code": 1
+    },
+    "init#37": {
+      "out": "✓ bible.db (ready)\n✓ topics.db (ready)\nDownloading hymnal.db ~22 MiB...\n✓ hymnal.db installed\n✓ egw-paragraphs.db (EGW writings)\n\nDatabases: $WORLD/homes/seed-42-3/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init#38": {
+      "out": "✓ bible.db (ready)\n✓ topics.db (ready)\n✓ hymnal.db (SDA Hymnal (695 hymns and 225 readings))\n✓ egw-paragraphs.db (EGW writings)\n\nDatabases: $WORLD/homes/seed-42-3/.bible\n",
+      "err": "✗ webster.db — CorpusSourceUnavailableError: data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n",
+      "code": 0
+    },
+    "init:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://github.com/cevr/manna/releases/download/db-v2/bible.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\nhttps://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db\n",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/bible.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/fresh/.bible/hymnal.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/topics.db": {
+      "out": "86a1eb46ed4dd97d99ec6957cc7abb6c9b94d37445fec1c24dc75e753a01c2e3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/webster.db": {
+      "out": "91aa039a2a772f48319a984d03f4cd53bdc8566dc182358417a6b6cca76956ef",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/full/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/bible.db": {
+      "out": "780f23d96e4a77f9a35934108fa825ced796d99668576018c7a560aee043fdd3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/plain/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/bible.db": {
+      "out": "780f23d96e4a77f9a35934108fa825ced796d99668576018c7a560aee043fdd3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/topics.db": {
+      "out": "780f23d96e4a77f9a35934108fa825ced796d99668576018c7a560aee043fdd3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/stale/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/topics.db": {
+      "out": "86a1eb46ed4dd97d99ec6957cc7abb6c9b94d37445fec1c24dc75e753a01c2e3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/webster.db": {
+      "out": "cf64765d1da6975c9426dd9ecb8fa32e70898c0f5cc0766520066e11637017ce",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logged/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/logless/.bible/hymnal.db": {
+      "out": "a3cd203973a553d7923a4bbef0c92464c936a497c428fdf482a9f0a3404e866a",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/orphans/.bible/hymnal.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/bible.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/scriptureless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/bible.db": {
+      "out": "1acaeba290f83cefce93b96a963f50344e17e2c766cc9b34fbb1b05e9bcca06e",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/topics.db": {
+      "out": "c9904bf9053244d3b8ee4473540c90d387e8dc07cf45b38d37ee6af4eb31437b",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/webster.db": {
+      "out": "d9aec1af07c1054b2e4aca226fd96a176154342a4850668bdec7c6f2f4400a43",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unnumbered/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/topics.db": {
+      "out": "86a1eb46ed4dd97d99ec6957cc7abb6c9b94d37445fec1c24dc75e753a01c2e3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/away/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/topics.db": {
+      "out": "86a1eb46ed4dd97d99ec6957cc7abb6c9b94d37445fec1c24dc75e753a01c2e3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/linked/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/bible.db": {
+      "out": "29608e9c6e0a63ad7a6a9c2367b51fe73396d00c1ba667635301a8a5abdf322e",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/bookless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/bible.db": {
+      "out": "bc20255568993046bafee8fbbef8c695b5d244d6ad134ea4ffe4c2cea798f67c",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/verseless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/bible.db": {
+      "out": "0f64da3962f62b4ae0a60b60b2e57d7863523a35c2543f09502da082c0e9fa6b",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/strongless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/bible.db": {
+      "out": "bcea0c597e3f9635ef17da6e695f73ced26943506d539c63d1bf3b48e1527adb",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/openless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/bible.db": {
+      "out": "8a95b3fda4d991270f5b0b3580d49c2c6a272db7d7bffc956352d2c09d5d53a2",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/tskeless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/bible.db": {
+      "out": "4cb3c121ec8d7c467985f1722b4a48c5bc2d6a03cac32258d0c54f1b50f0f1b0",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/marginless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/bible.db": {
+      "out": "b36fdb7dc5e07198a58b883afba9beb13cef689bb302f9a9772bbe5bf30c01f2",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/topicless/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/bible.db": {
+      "out": "6e1676ae843a3f0a16938ab3e2e3fb992a774733f7ff4855339a618d1d592372",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/unproved/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/topics.db": {
+      "out": "67d5fd49dbaa3fa03643dba09e7cfc5a935abcd1a8c5f6a6662e1fae97014a30",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-0/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/webster.db": {
+      "out": "cf64765d1da6975c9426dd9ecb8fa32e70898c0f5cc0766520066e11637017ce",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-1/.bible/hymnal.db": {
+      "out": "a3cd203973a553d7923a4bbef0c92464c936a497c428fdf482a9f0a3404e866a",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/webster.db": {
+      "out": "cf64765d1da6975c9426dd9ecb8fa32e70898c0f5cc0766520066e11637017ce",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-2/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/bible.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/bible.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/bible.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/bible.db": {
+      "out": "330906d10458c751ef2a7c25d71a68dacb618d40fa4b73c8ca0246e761739f26",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/topics.db": {
+      "out": "86a1eb46ed4dd97d99ec6957cc7abb6c9b94d37445fec1c24dc75e753a01c2e3",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/webster.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/webster.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/webster.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/webster.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/hymnal.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/hymnal.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/hymnal.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "init:homes/seed-42-3/.bible/hymnal.db": {
+      "out": "bd87ceb497a3197c644c8b02c317c5525470baf38b3fdbc00fed6055349c9521",
+      "err": "",
+      "code": 0
+    }
+  }
+}

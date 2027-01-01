@@ -1,14 +1,13 @@
 import strings
 
-// page is the HTML being written, with its last byte.
-type page { html strings.Builder, last byte, pictured bool, allowance int }
+// page is the HTML being written, with its last byte and the text being told.
+type page { html strings.Builder, last byte, inline telling }
 
 // HTML is Markdown as `Bun.markdown.html(text)` writes it.
 func HTML(markdown string) string {
 	let text = strings.TrimPrefix(markdown, "\uFEFF")
 	let p = parse(text)
-	let allowance = 16 * (if len(text) < 65536 { len(text) } else { 65536 })
-	let mut out = page{html: strings.NewBuilder(), last: 0, pictured: false, allowance: allowance}
+	let mut out = page{html: strings.NewBuilder(), last: 0, inline: tellingOf(text)}
 	let mut loose = []bool{}
 	for each in p.blocks {
 		if each.Opens {
@@ -40,7 +39,8 @@ func HTML(markdown string) string {
 
 func leaf(p parser, out mut page, b block) {
 	let text = joined(p.text, b.Lines)
-	p.inline(out, text[0:withoutBlanks(text, 0, len(text))])
+	p.inline(&out.inline, text[0:withoutBlanks(text, 0, len(text))])
+	out.tell()
 }
 
 // whole writes a block with its tags.
@@ -112,7 +112,8 @@ func row(p parser, out mut page, place line, tag string, count int, stands []ali
 		for end < len(text) && text[end] != '|' { end += if text[end] == '\\' && end+1 < len(text) { 2 } else { 1 } }
 		if at < len(text) {
 			let beg = pastBlanks(text[0:end], at)
-			p.inline(out, strings.ReplaceAll(text[beg:withoutBlanks(text, beg, end)], "\\|", "|"))
+			p.inline(&out.inline, strings.ReplaceAll(text[beg:withoutBlanks(text, beg, end)], "\\|", "|"))
+			out.tell()
 		}
 		out.write("</" + tag + ">")
 		at = end + 1
@@ -204,14 +205,6 @@ func address(out mut page, text string) {
 	}
 }
 
-func linked(out mut page, to definition) {
-	out.write("<a href=\"")
-	out.address(meant(to.Dest))
-	out.write("\"")
-	out.titled(to.Title)
-	out.write(">")
-}
-
 func titled(out mut page, title string) {
 	if title == "" { return }
 	out.write(" title=\"")
@@ -219,60 +212,57 @@ func titled(out mut page, title string) {
 	out.write("\"")
 }
 
-func picture(out mut page, to definition) {
-	out.write("<img src=\"")
-	out.address(meant(to.Dest))
-	out.write("\" alt=\"")
-	out.pictured = true
-}
-
-func pictureEnd(out mut page, title string) {
-	out.pictured = false
-	out.write("\"")
-	out.titled(title)
-	out.write(" />")
-}
-
-func cover(out mut page, text string, what hiding) {
-	match what {
-	case coded as it:
-		let inner = text[it.Ticks : len(text)-it.Ticks]
-		if !out.pictured { out.write("<code>") }
-		out.escape(strings.ReplaceAll(unpadded(inner), "\n", " "))
-		if !out.pictured { out.write("</code>") }
-	case ticks:
-		out.write(text)
-	case tag:
-		out.write(text)
-	case address as it:
-		let inner = text[1 : len(text)-1]
-		if !out.pictured {
-			out.write(if it.Email { "<a href=\"mailto:" } else { "<a href=\"" })
-			out.address(inner)
-			out.write("\">")
+// tell writes the text that was told. A picture's label gives its words only.
+func tell(out mut page) {
+	let mut pictures = 0
+	for each in out.inline.pieces {
+		match each {
+		case told as it:
+			out.escape(it.Text)
+		case tagged as it:
+			out.write(it.Text)
+		case turned as it:
+			out.write(if pictures > 0 { " " } else if it.Hard { "<br />\n" } else { "\n" })
+		case spelled as it:
+			if pictures == 0 { out.write("<code>") }
+			out.escape(strings.ReplaceAll(it.Text, "\n", " "))
+			if pictures == 0 { out.write("</code>") }
+		case starts as it:
+			if pictures == 0 { out.write("<" + tagOf(it.Of) + ">") }
+		case ends as it:
+			if pictures == 0 { out.write("</" + tagOf(it.Of) + ">") }
+		case leads as it:
+			if pictures > 0 { continue }
+			out.write("<a href=\"")
+			out.address(if it.Exact { it.Href } else { meant(it.Href) })
+			out.write("\"")
+			out.titled(it.Title)
+			out.write(">")
+		case led:
+			if pictures == 0 { out.write("</a>") }
+		case shows as it:
+			pictures += 1
+			if pictures > 1 { continue }
+			out.write("<img src=\"")
+			out.address(meant(it.Href))
+			out.write("\" alt=\"")
+		case shown as it:
+			pictures -= 1
+			if pictures > 0 { continue }
+			out.write("\"")
+			out.titled(it.Title)
+			out.write(" />")
 		}
-		out.escape(inner)
-		if !out.pictured { out.write("</a>") }
 	}
 }
 
-// unpadded is a code span's text without one space at each end, when both are
-// there and it is more than spaces.
-func unpadded(text string) string {
-	let padded = len(text) >= 2 && (text[0] == ' ' || text[0] == '\n') && (text[len(text)-1] == ' ' || text[len(text)-1] == '\n')
-	if padded && strings.TrimLeft(text, " \n") != "" { text[1 : len(text)-1] } else { text }
-}
-
-// marked writes the spans that a run of markers closes, the markers that are
-// left, and the spans that it opens.
-func marked(out mut page, it run, text string) {
-	let struck = it.Of == '~'
-	if !out.pictured { for size in it.Closed { out.write(if struck { "</del>" } else if size == 2 { "</strong>" } else { "</em>" }) } }
-	out.write(text[it.At : it.At+it.Left])
-	if out.pictured { return }
-	let mut i = len(it.Opened) - 1
-	for i >= 0 {
-		out.write(if struck { "<del>" } else if it.Opened[i] == 2 { "<strong>" } else { "<em>" })
-		i -= 1
+func tagOf(of span) string {
+	match of {
+	case emphasis:
+		"em"
+	case strong:
+		"strong"
+	case struck:
+		"del"
 	}
 }

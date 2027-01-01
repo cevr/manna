@@ -1,0 +1,39 @@
+import manna/javascript
+import strings
+
+// Question is what the wizard asks for one flag or argument of a command.
+type Question {
+	// Name is the flag as it is written, or empty for an argument.
+	Name     string,
+	Label    string,
+	Kind     Kind,
+	Optional bool,
+	// Least is the fewest values, when several may be given.
+	Least Option[int],
+}
+
+// FlagQuestions is the questions for the flags of f.
+func FlagQuestions(f Form) []Question {
+	let mut out = []Question{}
+	for each in f.Flags {
+		let is = traits(each.Kind)
+		let name = "--" + each.Name
+		let about = javascript.Trim(each.About)
+		let label = if about != "" && len(javascript.Units(about)) <= 32 { about } else { humanized(each.Name) }
+		out = out.Append(Question{Name: name, Label: label + " (" + name + ")", Kind: is.Kind, Optional: !is.Needed && !is.Repeats, Least: if is.Repeats { Some[int]{Value: 0} } else { None }})
+	}
+	out
+}
+
+// ArgumentQuestions is the questions for the arguments of f.
+func ArgumentQuestions(f Form) []Question {
+	let mut out = []Question{}
+	for a in f.Arguments { out = out.Append(Question{Name: "", Label: humanized(a.Name), Kind: a.Kind, Optional: a.Count == Maybe, Least: if variadic(a) { Some[int]{Value: if a.Count == Many { 1 } else { 0 }} } else { None }}) }
+	out
+}
+
+// humanized is a name as a label: its words, the first with a capital.
+func humanized(name string) string {
+	let words = strings.Join(strings.FieldsFunc(name, func(r) { r == '-' || r == '_' }), " ")
+	if words == "" { name } else { strings.ToUpper(words[0:1]) + words[1:len(words)] }
+}

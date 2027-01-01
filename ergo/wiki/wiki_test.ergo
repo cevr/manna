@@ -1,0 +1,72 @@
+import manna/schema
+
+func phraseFor(alias string, slug string) Phrase { Phrase{Alias: alias, Display: alias, Slug: slug, Canonical: false} }
+
+let book = []Phrase{phraseFor("grace", "grace"), phraseFor("law", "law"), phraseFor("law of grace", "law"), phraseFor("grace sanctuary", "sanctuary"), phraseFor("漢字", "signs")}
+
+func said(text string) string {
+	let units = Matches(book, text)
+	let mut out = ""
+	for each in units { out = out + "\(each.Start)-\(each.End) " + each.Alias + "; " }
+	out
+}
+
+test TheLongestPhraseWins {
+	assert said("The law of  grace") == "4-17 law of grace; "
+	assert said("law, grace") == "0-3 law; 5-10 grace; "
+}
+
+test APhraseIsWholeWords {
+	assert said("lawgrace laws") == ""
+	assert said("law-grace") == "0-3 law; 4-9 grace; "
+}
+
+test APhraseIsSaidOnce { assert said("grace law grace") == "0-5 grace; 6-9 law; " }
+
+test PlacesAreUTF16s { assert said("😀 漢字") == "3-5 漢字; " }
+
+test ACutWordIsLikeAPhrase {
+	assert like([]string{"gra"}, []string{"grace"})
+	assert !like([]string{"gr"}, []string{"grace"})
+	assert like([]string{"the", "law", "of"}, []string{"law"})
+	assert !like([]string{"gra", "sanctuary"}, []string{"grace", "sanctuary"})
+}
+
+func labelOf(name string) string {
+	let found = passageOf(name) catch {
+	case Unavailable as e:
+		return e.Reason
+	}
+	match found {
+	case Some as it:
+		it.Value.Label
+	case None:
+		"none"
+	}
+}
+
+test APassageIsNamedByItsEnds {
+	assert labelOf("Dan.8.13") == "Daniel 8:13"
+	assert labelOf("Dan.8.13-Dan.8.14") == "Daniel 8:13-14"
+	assert labelOf("Dan.8.13-Dan.9.2") == "Daniel 8:13-9:2"
+	assert labelOf("Gen.50.1-Exod.1.2") == "Genesis 50:1-Exodus 1:2"
+	assert labelOf("Dan.8.14-Dan.8.13") == "none"
+	assert labelOf("Dan.8") == "none"
+}
+
+test NoVerseIsTheZeroth { assert labelOf("Dan.8.0") == "no verse has the name Dan.8.0" }
+
+func refusal(text string) string {
+	Blocks(text) catch {
+	case schema.Unfit as e:
+		return e.Reason
+	}
+	"read"
+}
+
+test AHeadingHasALevel {
+	assert refusal("[{\"_tag\":\"heading\",\"level\":4,\"content\":[]}]") == "read"
+	assert refusal("[{\"_tag\":\"heading\",\"level\":5,\"content\":[]}]") == "Expected a value between 2 and 4\n  at [0][\"level\"]"
+}
+
+test ACitationHasACode { assert refusal("[{\"_tag\":\"paragraph\",\"content\":[{\"_tag\":\"citation\",\"text\":\"a\",\"refcode\":\"\"}]}]") != "read" }

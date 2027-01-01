@@ -1,11 +1,11 @@
 import slices
 import strings
 
-// Reading is what the arguments ask for: a use of the command whose words are
-// Path, its help text, a refusal with the help text it follows, or a form that
-// only the original answers (Theirs: --version, --completions, --wizard,
-// --log-level, and --help with a value of its own or given twice).
-type Reading = Use{Path []string, Values Values} | Help{Text string} | Refused{Help string, Message string} | Theirs{}
+// Reading is what a whole line asks for. Path is the words of the command that
+// it names, none for `manna` itself: its use, its help, the wizard from there
+// (Typed is what the line says besides it), or a refusal, which follows its
+// help. Version and Completions are the same under any command.
+type Reading = Use{Path []string, Values Values} | Help{Path []string} | Version{} | Wizard{Path []string, Typed []string} | Completions{Shell string} | Refused{Path []string, Faults Faults}
 
 // Values is the texts given for each argument and flag, every one of them read
 // as its kind.
@@ -43,37 +43,64 @@ func Number(v Values, name string) Option[int] {
 // level is the arguments of one command as far as they are read.
 type level { form Form, path []string, given []given, faults []fault, words []string }
 
-// Read reads the arguments that follow the first word of form. verbose is
-// whether the root flag --verbose stood before it, which no such command takes.
-func Read(form Form, verbose bool, args []string) Reading { ReadPlaced(form, verbose, args, func(path string) Place { At{Path: path} }) }
-
-// ReadPlaced is Read of a form with files: place finds each path that is given.
-func ReadPlaced[R](form Form, verbose bool, args []string, place func(path string) Place needs R) Reading needs R {
-	let line = lex(args)
-	let root = rootFlags(line.Tokens)
-	if root.Theirs || root.Help > 1 { return Theirs }
-	let mut got = level{form: form, path: []string{form.Name}, given: []given{}, faults: []fault{}, words: []string{}}
-	if verbose { got.faults = got.faults.Append(noFlag("--verbose", got.path, []string{})) }
+// Read reads a line as `manna` does, whose form is root: the flags that every
+// command takes may stand anywhere, and the first of them that asks for
+// something wins over what else the line says, its faults too. place finds the
+// path that a File, a Files or a Folder names.
+func Read[R](root Form, line []string, place func(kind Kind, path string) Place needs R) Reading needs R {
+	let cut = lex(line)
+	let mut all = level{form: globals, path: []string{}, given: []given{}, faults: []fault{}, words: []string{}}
+	let left = global(&all, cut.Tokens)
+	let rest = slices.Transform(left, func(i int) token { cut.Tokens[i] })
+	let mut got = level{form: root, path: []string{}, given: []given{}, faults: []fault{}, words: []string{}}
 	let mut at = 0
-	for at < len(root.Rest) {
-		match root.Rest[at] {
+	let mut own = 0
+	for at < len(rest) {
+		match rest[at] {
 		case word as w:
+			let depth = len(got.path)
 			if len(got.words) == 0 { first(&got, w.Text) } else { got.words = got.words.Append(w.Text) }
 			at += 1
+			if len(got.path) > depth { own = at }
 		case flag as f:
-			at += 1 + take(&got, f, root.Rest, at+1)
+			at += 1 + take(&got, f, rest, at+1)
 		}
 	}
-	let help = HelpText(got.form, got.path)
-	if root.Help == 1 { return Help{Text: help} }
-	if len(got.faults) > 0 { return Refused{Help: help, Message: refusal(got.faults)} }
-	for operand in line.Operands { got.words = got.words.Append(operand) }
+	if len(all.faults) > 0 { return Refused{Path: got.path, Faults: Faults{list: slices.Concat(all.faults, got.faults)}} }
+	let asked = Values{given: all.given}
+	for each in globals.Flags {
+		if each.Name == "log-level" || len(asked.Texts(each.Name)) == 0 { continue }
+		let values = settled(Form{..globals, Flags: []Flag{each}}, []string{}, all.given, place) catch {
+		case Unfit as e:
+			return refused(got.path, e.Fault)
+		}
+		match each.Name {
+		case "help":
+			return Help{Path: got.path}
+		case "version":
+			return Version
+		case "wizard":
+			return Wizard{Path: got.path, Typed: typed(cut.Tokens, left[own:len(left)])}
+		case _:
+			return Completions{Shell: values.Texts(each.Name)[0]}
+		}
+	}
+	if len(got.faults) > 0 { return Refused{Path: got.path, Faults: Faults{list: got.faults}} }
+	for operand in cut.Operands { got.words = got.words.Append(operand) }
 	let values = settled(got.form, got.words, got.given, place) catch {
 	case Unfit as e:
-		return Refused{Help: help, Message: refusal([]fault{e.Fault})}
+		return refused(got.path, e.Fault)
+	}
+	// A level of the log that is none is refused last. One that is one changes
+	// nothing: the CLI sets its own by --verbose.
+	settled(globals, []string{}, all.given, place) catch {
+	case Unfit as e:
+		return refused(got.path, e.Fault)
 	}
 	Use{Path: got.path, Values: values}
 }
+
+func refused(path []string, f fault) Reading { Refused{Path: path, Faults: Faults{list: []fault{f}}} }
 
 // first reads a command's first word: the name of a command it groups, and
 // then its own flags so far belong to none, or an argument.
@@ -85,7 +112,6 @@ func first(got mut level, text string) {
 			if len(Values{given: got.given}.Texts(each.Name)) > 0 { got.faults = got.faults.Append(noFlag("--"+each.Name, got.path, []string{})) }
 		}
 		got.form = sub.Value
-		got.given = []given{}
 	case None:
 		if len(got.form.Arguments) == 0 && len(got.form.Commands) > 0 {
 			got.faults = got.faults.Append(noCommand(text, got.path, nearest(text, commandNames(got.form))))
@@ -132,32 +158,55 @@ func take(got mut level, f flag, tokens []token, next int) int {
 	}
 }
 
-// rooted is the tokens without the flags every command takes, and what those
-// ask for.
-type rooted { Rest []token, Help int, Theirs bool }
+// globals is the flags that every command takes, in the order in which one
+// wins over the next.
+let globals = Form{Name: "", About: "", Arguments: []Argument{}, Commands: []Form{}, Flags: []Flag{
+	Flag{Name: "help", Kind: Short{Letter: "h", Kind: Switch}, About: "Show help information"},
+	Flag{Name: "version", Kind: Short{Letter: "v", Kind: Switch}, About: "Show version information"},
+	Flag{Name: "wizard", Kind: Switch, About: "Start wizard mode for a command"},
+	Flag{Name: "completions", Kind: Choice{Words: "bash zsh fish powershell sh pwsh"}, About: "Print shell completion script"},
+	Flag{Name: "log-level", Kind: Choice{Words: "all trace debug info warn warning error fatal none"}, About: "Sets the minimum log level"},
+}}
 
-let rootNames = []string{"version", "v", "no-version", "wizard", "no-wizard", "completions", "log-level"}
-
-func rootFlags(tokens []token) rooted {
-	let mut out = rooted{Rest: []token{}, Help: 0, Theirs: false}
+// global reads into all the flags that every command takes, and gives the
+// places of the tokens that are none of them.
+func global(all mut level, tokens []token) []int {
+	let mut left = []int{}
 	let mut at = 0
 	for at < len(tokens) {
+		let mut next = at + 1
 		match tokens[at] {
 		case word:
-			out.Rest = out.Rest.Append(tokens[at])
+			left = left.Append(at)
 		case flag as f:
-			if f.Name == "help" || f.Name == "h" || f.Name == "no-help" {
-				let literal = !f.HasValue && isLiteral(wordAt(tokens, at+1))
-				out.Help += 1
-				if f.HasValue || f.Name == "no-help" && literal { out.Theirs = true }
-				if literal { at += 1 }
-			} else if slices.Contains(rootNames, f.Name) {
-				out.Theirs = true
-			} else {
-				out.Rest = out.Rest.Append(tokens[at])
+			match flagOf(globals, f.Name) {
+			case Some:
+				next += take(&all, f, tokens, next)
+			case None:
+				left = left.Append(at)
 			}
 		}
-		at += 1
+		at = next
+	}
+	left
+}
+
+// typed is a line as the wizard starts from it: its tokens without --wizard,
+// and without own, the places of what the command that it asks about was given.
+func typed(tokens []token, own []int) []string {
+	let mut out = []string{}
+	for i, each in tokens {
+		if slices.Contains(own, i) { continue }
+		match each {
+		case word as w:
+			out = out.Append(w.Text)
+		case flag as f:
+			if f.Long {
+				if f.Name != "wizard" { out = out.Append(f.Raw) }
+			} else {
+				out = out.Append((if negative(f.Raw) { "--" + f.Name } else { f.Raw }) + (if f.HasValue { "=" + f.Value } else { "" }))
+			}
+		}
 	}
 	out
 }
@@ -166,7 +215,7 @@ type Unfit { Fault fault }
 
 // settled gives form's arguments, then its flags, their values: the first one
 // that is missing or wrong is the refusal, then a word that no argument takes.
-func settled[R](form Form, words []string, flags []given, place func(path string) Place needs R) Values fails Unfit needs R {
+func settled[R](form Form, words []string, flags []given, place func(kind Kind, path string) Place needs R) Values fails Unfit needs R {
 	let mut out = []given{}
 	let mut at = 0
 	for a in form.Arguments {
@@ -194,7 +243,7 @@ func settled[R](form Form, words []string, flags []given, place func(path string
 			case None:
 			}
 			if is.Kind == File || is.Kind == Files {
-				match place(text) {
+				match place(is.Kind, text) {
 				case At as found:
 					out = out.Append(given{Name: each.Name, Text: found.Path})
 				case NoFile as none:
@@ -212,7 +261,7 @@ func settled[R](form Form, words []string, flags []given, place func(path string
 // wrong is what a kind expects of a text that is none of it.
 func wrong(k Kind, text string) Option[string] {
 	match k {
-	case Text, Texts, File, Files, Folder:
+	case Text, Texts, File, Files, Folder, FoundFolder, Found:
 		None
 	case Short as short:
 		wrong(short.Kind, text)

@@ -1,0 +1,153 @@
+import manna/bible
+import manna/bible/concordance
+import manna/javascript
+import manna/study
+import manna/topics
+import manna/writings
+import slices
+import strings
+
+// Match is a phrase of a page that a selected text is, or is like.
+type Match { Slug string, Display string, Alias string, Exact bool, Canonical bool }
+
+// Root is a word of the verse that a text was selected in, and its entry in
+// Strong's dictionary.
+type Root { Word string, Entry Option[concordance.Entry] }
+
+// Found is what the stores have for a selected text. Lone tells that it is one
+// page's alone.
+type Found { Text string, Topics []Match, Roots []Root, Verses []bible.Verse, Hits []Hit, Catalog []Summary, Lone bool }
+
+let hitLimit = 8
+
+let topicLimit = 5
+
+// Selected is a text as a reader selects it, with each row of spaces as one;
+// None for one with nothing but spaces.
+func Selected(text string) Option[string] {
+	let joined = strings.Join(javascript.Fields(text), " ")
+	if joined == "" { None } else { Some[string]{Value: joined} }
+}
+
+// Lookup is what the stores have for a text that was selected in the verse at. A
+// store that cannot answer has nothing.
+func Lookup(text string, at Option[bible.Single]) Found needs Pages | topics.Catalog | bible.Corpus | concordance.Lexicon | study.Apparatus | writings.Words {
+	let asked = plain(text)
+	let none = nothing(text)
+	if asked == "" { return none }
+	let phrases = phrasesOf()
+	let found = Found{..none, Topics: matching(phrases, asked), Roots: roots(at, words(asked)), Verses: verses(asked), Hits: best(asked, writings.Anyone, hitLimit), Catalog: cataloged(asked, phrases)}
+	Found{..found, Lone: len(found.Topics) == 1 && len(found.Roots)+len(found.Verses)+len(found.Hits)+len(found.Catalog) == 0}
+}
+
+// LookupAlone is what the written pages have for a text where the other stores
+// are not installed.
+func LookupAlone(text string) Found needs Pages {
+	let asked = plain(text)
+	let matches = if asked == "" { []Match{} } else { matching(phrasesOf(), asked) }
+	Found{..nothing(text), Topics: matches, Lone: len(matches) == 1}
+}
+
+func nothing(text string) Found { Found{Text: text, Topics: []Match{}, Roots: []Root{}, Verses: []bible.Verse{}, Hits: []Hit{}, Catalog: []Summary{}, Lone: false} }
+
+func phrasesOf() []Phrase needs Pages {
+	let book = PhraseBook() catch {
+	case Unavailable:
+		return []Phrase{}
+	}
+	book.Phrases
+}
+
+// Phrasebook is every phrase that has a page, and why there is none.
+type Phrasebook { Phrases []Phrase, Closed Option[string] }
+
+func PhraseBook() Phrasebook fails Unavailable needs Pages {
+	let closed = try Pages.Closed()
+	Phrasebook{Phrases: if closed == None { try Pages.Phrases() } else { []Phrase{} }, Closed: closed}
+}
+
+// matching is the best phrase of each page that a plain text is or is like: what
+// it is first, then the shorter.
+func matching(phrases []Phrase, asked string) []Match {
+	let selected = words(asked)
+	let mut all = []Match{}
+	for each in phrases {
+		let alias = plain(each.Alias)
+		if alias == asked || like(selected, words(alias)) { all = all.Append(Match{Slug: each.Slug, Display: each.Display, Alias: each.Alias, Exact: alias == asked, Canonical: each.Canonical}) }
+	}
+	let mut out = []Match{}
+	for each in slices.SortStableFunc(all, nearer) {
+		if len(out) < topicLimit && !slices.Any(out, func(seen Match) bool { seen.Slug == each.Slug }) { out = out.Append(each) }
+	}
+	out
+}
+
+func nearer(a Match, b Match) int {
+	if a.Exact != b.Exact { return if a.Exact { -1 } else { 1 } }
+	let left = javascript.Units(a.Alias)
+	let right = javascript.Units(b.Alias)
+	if len(left) != len(right) { return len(left) - len(right) }
+	for i in 0..len(left) { if left[i] != right[i] { return left[i] - right[i] } }
+	0
+}
+
+// like tells whether the words of a selected text hold an alias, or start one:
+// then the last of them may be cut short, and three letters are the least.
+func like(selected []string, alias []string) bool {
+	if holds(selected, alias) { return true }
+	if len(selected) == 0 || len(selected) > len(alias) || len(javascript.Units(strings.Join(selected, " "))) < 3 { return false }
+	let last = len(selected) - 1
+	for i in 0..last { if selected[i] != alias[i] { return false } }
+	strings.HasPrefix(alias[last], selected[last])
+}
+
+// holds tells whether all holds part, as words in a row.
+func holds(all []string, part []string) bool {
+	if len(part) == 0 { return false }
+	for from in 0..len(all)-len(part)+1 { if slices.Equal(all.Slice(from, from+len(part)), part) { return true } }
+	false
+}
+
+// roots is the entries of the words of a verse that are in a selected text.
+func roots(at Option[bible.Single], selected []string) []Root needs concordance.Lexicon | study.Apparatus {
+	let mut out = []Root{}
+	let place = match at {
+	case Some as single:
+		single.Value
+	case None:
+		return out
+	}
+	let text = study.Apparatus.Words(place.Book, place.Chapter, place.Verse) catch {
+	case bible.Unavailable:
+		return out
+	}
+	for word in text {
+		if !holds(selected, words(plain(word.Text))) { continue }
+		for number in word.Strongs {
+			let entry = concordance.Lexicon.Numbered(number) catch {
+			case bible.Unavailable:
+				return []Root{}
+			}
+			out = out.Append(Root{Word: word.Text, Entry: entry})
+		}
+	}
+	firstOf(out, hitLimit).Items
+}
+
+func verses(asked string) []bible.Verse needs bible.Corpus {
+	let found = bible.Corpus.Search(asked, hitLimit) catch {
+	case bible.Unavailable:
+		return []bible.Verse{}
+	}
+	for each in found { if bible.BookOf(each.Book) == None || each.Chapter < 1 || each.Verse < 1 { return []bible.Verse{} } }
+	found
+}
+
+// cataloged is the topics of the index that a plain text finds.
+func cataloged(asked string, phrases []Phrase) []Summary needs topics.Catalog {
+	let found = indexed(topics.Plain(asked)) catch {
+	case Unavailable:
+		return []Summary{}
+	}
+	slices.Transform(firstOf(found, topicLimit).Items, func(each topics.Summary) Summary { Summary{Slug: each.ID, Title: each.Name, Status: if slices.Any(phrases, func(phrase Phrase) bool { phrase.Slug == each.ID }) { Flagship } else { Indexed }} })
+}

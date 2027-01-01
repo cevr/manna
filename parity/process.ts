@@ -61,8 +61,10 @@ export const execute = Effect.fn('execute')(function* (
 ) {
   const spawner = yield* ChildProcessSpawner;
   const fs = yield* FileSystem.FileSystem;
+  /** Bun takes a `--` that comes first after a script's name for its own. */
+  const own = [...prefix, ...step.args.slice(0, 1)].slice(1).filter((arg) => arg === '--');
   const child = yield* spawner.spawn(
-    ChildProcess.make(command, [...prefix, ...step.args], {
+    ChildProcess.make(command, [...prefix, ...own, ...step.args], {
       cwd: `${dir}/work`,
       env: {
         ...env,

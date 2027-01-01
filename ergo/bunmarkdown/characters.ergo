@@ -64,13 +64,18 @@ func neighbourOf(r rune) neighbour {
 		return if whiteSpace(byte(r)) { space } else if punctuation(byte(r)) { mark } else { other }
 	}
 	if r == '\u00A0' || r == '\u1680' || r >= '\u2000' && r <= '\u200A' || r == '\u202F' || r == '\u205F' || r == '\u3000' { return space }
+	if within(markRanges, int(r)) { mark } else { other }
+}
+
+// within tells whether n is in one of ranges, which are sorted: first and last.
+func within(ranges []int, n int) bool {
 	let mut low = 0
-	let mut high = len(markRanges) / 2
+	let mut high = len(ranges) / 2
 	for low < high {
 		let middle = (low + high) / 2
-		if markRanges[2*middle+1] < int(r) { low = middle + 1 } else { high = middle }
+		if ranges[2*middle+1] < n { low = middle + 1 } else { high = middle }
 	}
-	if low < len(markRanges)/2 && markRanges[2*low] <= int(r) { mark } else { other }
+	low < len(ranges)/2 && ranges[2*low] <= n
 }
 
 // folded is text as labels are compared: without case, and with each run of

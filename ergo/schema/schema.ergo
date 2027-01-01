@@ -1,0 +1,99 @@
+// Package schema reads a JSON text as a shape that it must have, and words its
+// first fault as the original's Schema does.
+
+import manna/frontmatter
+
+// Unfit is why a text has not the shape: its first fault.
+type Unfit { Reason string }
+
+// Read is the JSON text's value.
+func Read(text string) frontmatter.Parsed fails Unfit {
+	frontmatter.Parse(text) catch {
+	case frontmatter.Unreadable:
+		return Unfit{Reason: "Expected a valid JSON string"}
+	}
+}
+
+// Object refuses what is no object. path is where value stands, made by At.
+func Object(value frontmatter.Parsed, path string) fails Unfit { if !value.IsObject() { return unfit("Expected object", path) } }
+
+// Items is the values of a list.
+func Items(value frontmatter.Parsed, path string) []frontmatter.Parsed fails Unfit {
+	match value.List() {
+	case Some as list:
+		list.Value
+	case None:
+		return unfit("Expected array", path)
+	}
+}
+
+// Needed is what an object has under a name that it must have.
+func Needed(of frontmatter.Parsed, name string, path string) frontmatter.Parsed fails Unfit {
+	match of.Named(name) {
+	case Some as found:
+		found.Value
+	case None:
+		return unfit("Missing key", path+At(name))
+	}
+}
+
+// Text is the text under a name that it must have.
+func Text(of frontmatter.Parsed, name string, path string) string fails Unfit {
+	match (try Needed(of, name, path)).Said() {
+	case Some as text:
+		text.Value
+	case None:
+		return unfit("Expected string", path+At(name))
+	}
+}
+
+// Worded is the text under a name that it must have, not an empty one.
+func Worded(of frontmatter.Parsed, name string, path string) string fails Unfit {
+	let text = try Text(of, name, path)
+	if text == "" { return unfit("Expected a value with a length of at least 1", path+At(name)) }
+	text
+}
+
+// Flag is the true or false under a name that it must have.
+func Flag(of frontmatter.Parsed, name string, path string) bool fails Unfit {
+	let found = try Needed(of, name, path)
+	if found.Affirmed() { return true }
+	if found.Denied() { return false }
+	return unfit("Expected boolean", path+At(name))
+}
+
+// Optional is the text under a name that it may lack.
+func Optional(of frontmatter.Parsed, name string, path string) Option[string] fails Unfit {
+	match of.Named(name) {
+	case Some as found:
+		match found.Value.Said() {
+		case Some as text:
+			text
+		case None:
+			return unfit("Expected string | undefined", path+At(name))
+		}
+	case None:
+		None
+	}
+}
+
+// Nullable is the text under a name that it may lack, or have as null.
+func Nullable(of frontmatter.Parsed, name string, path string) Option[string] fails Unfit {
+	match of.Named(name) {
+	case Some as found:
+		if found.Value.IsNull() { return None }
+		match found.Value.Said() {
+		case Some as text:
+			text
+		case None:
+			return unfit("Expected string | null | undefined", path+At(name))
+		}
+	case None:
+		None
+	}
+}
+
+// At is a step of a path into an object.
+func At(name string) string { "[\"" + name + "\"]" }
+
+func unfit(what string, path string) Unfit { Unfit{Reason: if path == "" { what } else { what + "\n  at " + path }} }

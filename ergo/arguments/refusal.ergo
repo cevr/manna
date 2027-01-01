@@ -1,4 +1,5 @@
 import manna/javascript
+import slices
 import strconv
 import strings
 
@@ -39,30 +40,34 @@ func tooMany(name string, times int) fault { badFlag(name, strconv.Itoa(times)+"
 func noFlag(printed string, path []string, near []string) fault {
 	let mut names = []string{}
 	for name in near { names = names.Append((if len(javascript.Units(name)) == 1 { "-" } else { "--" }) + name) }
-	fault{Kind: NoSuchFlag, Text: "Unrecognized flag: " + printed + " in command manna " + strings.Join(path, " ") + suggestion(names)}
+	fault{Kind: NoSuchFlag, Text: "Unrecognized flag: " + printed + " in command " + named(path) + suggestion(names)}
 }
 
 func noCommand(name string, path []string, near []string) fault {
-	fault{Kind: NoSuchCommand, Text: "Unknown subcommand \"" + name + "\" for \"manna " + strings.Join(path, " ") + "\"" + suggestion(near)}
+	fault{Kind: NoSuchCommand, Text: "Unknown subcommand \"" + name + "\" for \"" + named(path) + "\"" + suggestion(near)}
 }
 
 func suggestion(near []string) string {
 	if len(near) == 0 { "" } else { "\n\n  Did you mean this?\n    " + strings.Join(near, "\n    ") }
 }
 
-// refusal is the faults as stderr shows them: by kind, in the order the kinds
+// named is a command as its words name it.
+func named(path []string) string { strings.Join(slices.Concat([]string{"manna"}, path), " ") }
+
+// Faults is what is wrong with a line.
+type Faults { list []fault }
+
+// Text is the faults as stderr shows them: by kind, in the order the kinds
 // came, and with control characters written out.
-func refusal(faults []fault) string {
+func Text(faults Faults, ink Ink) string {
 	let mut kinds = []Wrong{}
-	for f in faults {
-		let mut known = false
-		for kind in kinds { known = known || kind == f.Kind }
-		if !known { kinds = kinds.Append(f.Kind) }
+	for f in faults.list {
+		if !slices.Contains(kinds, f.Kind) { kinds = kinds.Append(f.Kind) }
 	}
-	let mut text = if len(faults) == 1 { "\nERROR\n" } else { "\nERRORS\n" }
+	let mut text = "\n" + ink.error(if len(faults.list) == 1 { "ERROR" } else { "ERRORS" }) + "\n"
 	for kind in kinds {
-		for f in faults {
-			if f.Kind == kind { text = text + "  " + shown(f.Text) + "\n" }
+		for f in faults.list {
+			if f.Kind == kind { text = text + "  " + shown(f.Text) + ink.reset() + "\n" }
 		}
 	}
 	text

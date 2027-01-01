@@ -1,0 +1,162 @@
+import go gos os
+import io
+import manna/arguments
+import manna/javascript
+import manna/prompt
+import os
+import slices
+import strings
+import term
+
+// wizard asks for what a command may be given, one thing after another, and
+// runs the line that comes of it. typed is the line that it starts from.
+func wizard(path []string, typed []string) fails os.Exit needs os.Ambient | go.Foreign {
+	let coloured = io.NewHost().IsTerminal() && variable("NO_COLOR") == ""
+	let s = sheet{coloured: coloured}
+	say(s.drawn("manna", "\x1b[1m\x1b[96m") + " " + s.drawn("v"+version, "\x1b[37m") + " " + s.drawn("· Command wizard", "\x1b[1m\x1b[37m") + "\n" + s.drawn("Build a command interactively. Press Ctrl+C to cancel.", "\x1b[90m") + "\n")
+	let terminal = term.NewHost()
+	let raw = io.NewStdin().IsTerminal()
+	if raw {
+		terminal.SetMode(term.RawMode) catch { case term.NotTerminal: }
+	}
+	let line = asking(s, path, typed) catch {
+	case prompt.Quit:
+		if raw { terminal.Restore() }
+		say("\n" + s.drawn("Wizard cancelled.", "\x1b[31m"))
+		return
+	}
+	if raw { terminal.Restore() }
+	match line {
+	case Some as ready:
+		say("")
+		try answer(ready.Value)
+	case None:
+	}
+}
+
+func say(text string) needs os.Ambient { io.NewHost().Print(text + "\n") }
+
+// asking is the line that the answers make, or None when it is not to run.
+func asking(s sheet, path []string, typed []string) Option[[]string] fails prompt.Quit needs os.Ambient | go.Foreign {
+	let root = mannaForm()
+	let screen = prompt.Screen{Coloured: s.coloured, Columns: columns(), Show: func(text) { io.NewHost().Print(text) }, Keys: pressed}
+	let mut at = path
+	let mut line = typed
+	say(s.block("Current command", line, "\x1b[37m", "\x1b[35m"))
+	for {
+		let form = arguments.Under(root, at)
+		if len(form.Commands) == 0 { break }
+		let choices = slices.Transform(form.Commands, func(each) { prompt.Choice{Title: each.Name, About: guide.Short(at.Append(each.Name)).GetOr(each.About)} })
+		let name = form.Commands[try prompt.Select(screen, "Command", choices)].Name
+		say("")
+		at = at.Append(name)
+		line = line.Append(name)
+		say(s.block("Current command", line, "\x1b[37m", "\x1b[35m"))
+	}
+	let form = arguments.Under(root, at)
+	let title = if len(at) == 0 { "ROOT" } else { strings.ToUpper(at[len(at)-1]) }
+	if len(form.Flags) > 0 {
+		say(s.section(title, "FLAGS"))
+		for each in arguments.FlagQuestions(form) {
+			for value in try told(screen, each) {
+				if len(value) > 1 && value[0] == '-' { line = line.Append(each.Name + "=" + value) } else { line = line.Append(each.Name).Append(value) }
+			}
+		}
+		if len(form.Arguments) > 0 { say(s.block("Current command", line, "\x1b[37m", "\x1b[35m")) }
+	}
+	if len(form.Arguments) > 0 {
+		say(s.section(title, "ARGUMENTS"))
+		line = line.Append("--")
+		for each in arguments.ArgumentQuestions(form) { line = slices.Concat(line, try told(screen, each)) }
+	}
+	say(s.block("Command ready", line, "\x1b[32m", "\x1b[96m"))
+	if try prompt.Toggle(screen, "Run this command?", "yes", "no") { Some[[]string]{Value: line} } else { None }
+}
+
+// told is the values that the person gives to a flag or an argument.
+func told(screen prompt.Screen[os.Ambient | go.Foreign], q arguments.Question) []string fails prompt.Quit needs os.Ambient | go.Foreign {
+	let mut values = []string{}
+	if q.Optional && !(try prompt.Confirm(screen, "Set "+q.Label+"?", "(y/N)", "yes", "no")) {
+		say("")
+		return values
+	}
+	let count = match q.Least {
+	case Some as least:
+		javascript.Natural(try prompt.Whole(screen, q.Label+" count", "\(least.Value)", q.Least)).GetOr(0)
+	case None:
+		1
+	}
+	for _ in 0..count { values = values.Append(try value(screen, q)) }
+	say("")
+	values
+}
+
+func value(screen prompt.Screen[os.Ambient | go.Foreign], q arguments.Question) string fails prompt.Quit needs os.Ambient | go.Foreign {
+	match q.Kind {
+	case arguments.Switch:
+		if try prompt.Confirm(screen, q.Label, "(t/F)", "true", "false") { "true" } else { "false" }
+	case arguments.Choice as choice:
+		let words = strings.Fields(choice.Words)
+		words[try prompt.Select(screen, q.Label, slices.Transform(words, func(word) { prompt.Choice{Title: word, About: ""} }))]
+	case arguments.Whole, arguments.Positive, arguments.Within:
+		try prompt.Whole(screen, q.Label, "", None)
+	case _:
+		try prompt.Text(screen, q.Label)
+	}
+}
+
+func columns() int needs os.Ambient {
+	if !io.NewHost().IsTerminal() { return 0 }
+	let size = term.NewHost().Size() catch {
+	case term.NotTerminal:
+		return 0
+	}
+	size.Cols
+}
+
+// pressed is the keys of the next read of standard input.
+func pressed() Option[[]prompt.Press] needs os.Ambient | go.Foreign {
+	let read = chunk() catch {
+	case go.Error:
+		""
+	}
+	if read == "" { None } else { Some[[]prompt.Press]{Value: prompt.Presses(read)} }
+}
+
+func chunk() string fails go.Error needs os.Ambient | go.Foreign {
+	match gos.Stdin {
+	case Some as input:
+		let (bytes, n) = try input.Value.Read(slices.Repeat([]byte{0}, 65536))
+		bytes[0:n].Text()
+	case None:
+		""
+	}
+}
+
+// sheet writes the wizard's own lines.
+type sheet { coloured bool }
+
+func drawn(s sheet, text string, style string) string { if s.coloured { style + text + "\x1b[0m" } else { text } }
+
+func section(s sheet, command string, title string) string { s.drawn(command, "\x1b[1m\x1b[96m") + " " + s.drawn("·", "\x1b[90m") + " " + s.drawn(title, "\x1b[1m\x1b[37m") }
+
+// block is a command line under a title, as a shell takes it.
+func block(s sheet, title string, line []string, colour string, ink string) string {
+	let mut lines = []string{}
+	let mut current = "  $ manna"
+	for arg in line {
+		let word = shellWord(arg)
+		if len(javascript.Units(current))+1+len(javascript.Units(word)) > 88 {
+			lines = lines.Append(s.drawn(current+" \\", ink))
+			current = "    " + word
+		} else {
+			current = current + " " + word
+		}
+	}
+	s.drawn(title, "\x1b[1m"+colour) + "\n" + strings.Join(lines.Append(s.drawn(current, ink)), "\n") + "\n"
+}
+
+func shellWord(arg string) string {
+	let plain = arg != "" && strings.TrimFunc(arg, func(r) { strings.ContainsRune("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./:@%+=,-", r) }) == ""
+	if plain { arg } else { "'" + strings.ReplaceAll(arg, "'", "'\"'\"'") + "'" }
+}

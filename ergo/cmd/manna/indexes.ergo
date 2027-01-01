@@ -4,11 +4,16 @@ import os
 
 // openIndexes opens what `manna find --build` built, for the command named.
 func openIndexes(name string, line pioneers.Line) sqlite.Store fails os.Exit needs os.Ambient | go.Foreign {
-	let folder = variable("BIBLE_DATA_DIR")
-	sqlite.Open(sqlite.Paths{Dir: try storeAt("BIBLE_DATA_DIR", "."), Shown: if folder == "" { installed(".") } else { folder }}, line) catch {
+	sqlite.Open(try indexPaths(), line) catch {
 	case sqlite.Unready as e:
 		return refusal(name, e.Reason)
 	}
+}
+
+// indexPaths is where the indexes are: beside the stores they are built from.
+func indexPaths() sqlite.Paths fails os.Exit needs os.Ambient | go.Foreign {
+	let folder = variable("BIBLE_DATA_DIR")
+	sqlite.Paths{Dir: try storeAt("BIBLE_DATA_DIR", "."), Shown: if folder == "" { installed(".") } else { folder }}
 }
 
 // refusal is the end of a command that does not answer.

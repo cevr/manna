@@ -9,7 +9,7 @@ import os
 import strings
 
 // `manna egw`.
-let egwCommand = command.Command{Words: []string{"egw"}, Answer: command.Ported{Run: egwGroup}}
+let egwCommand = command.Command{Words: []string{"egw"}, Run: egwGroup}
 
 let egwForm = arguments.Form{
 	Name:      "egw",
@@ -34,37 +34,13 @@ let egwForm = arguments.Form{
 	},
 }
 
-func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	try readEgw(call.Args, call)
-}
+func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign { try egwOpen(egwWords(call.Values, "query")) }
 
 // egwAs answers a command of the group by its name.
-func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let mut args = []string{name}
-	for arg in call.Args { args = args.Append(arg) }
-	try readEgw(args, call)
-}
+func egwAs(name string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign { try egwAnswer(name, call.Values) }
 
-// readEgw answers `manna egw` with args, the command's own name in them.
-func readEgw(args []string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match arguments.ReadPlaced(egwForm, call.Verbose, args, egwPlaced) {
-	case arguments.Use as use:
-		try egwAnswer(if len(use.Path) == 1 { "" } else { use.Path[1] }, use.Values, call)
-	case arguments.Help as help:
-		try printHelp(egwWriterHelp(egwVectorsHelp(egwReportHelp(help.Text))), call)
-	case arguments.Refused as refused:
-		try printHelp(egwWriterHelp(egwVectorsHelp(egwReportHelp(refused.Help))), call)
-		io.NewErrors().Eprint(refused.Message)
-		return os.Exit{Code: 1, Message: ""}
-	case arguments.Theirs:
-		try command.Original.Answer(call.Line)
-	}
-}
-
-func egwAnswer(name string, values arguments.Values, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	if name == "" {
-		try egwOpen(egwWords(values, "query"), call)
-	} else if name == "books" {
+func egwAnswer(name string, values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	if name == "books" {
 		try egwBooks(values)
 	} else if name == "lookup" {
 		try egwLookup(values)
@@ -89,27 +65,25 @@ func egwAnswer(name string, values arguments.Values, call command.Call) fails os
 	} else if name == "relink" {
 		try egwRelink(values)
 	} else if name == "report" {
-		try egwReport(values, call)
-	} else if name == "vectors" {
-		try egwVectors(values)
+		try egwReport(values)
 	} else {
-		try command.Original.Answer(call.Line)
+		try egwVectors(values)
 	}
 }
 
 // egwWords is the words given for name, joined and trimmed.
 func egwWords(values arguments.Values, name string) string { javascript.Trim(strings.Join(values.Texts(name), " ")) }
 
-// egwOpen opens the page or book that text names; a search is the original's.
-func egwOpen(text string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
+// egwOpen opens the page or book that text names, or searches for its words.
+func egwOpen(text string) fails os.Exit needs os.Ambient | go.Foreign {
 	if text == "" {
 		io.NewHost().Print(egwUsage)
 		return
 	}
 	let ref = egw.ParseRef(text)
 	match ref {
-	case egw.Search:
-		try command.Original.Answer(call.Line)
+	case egw.Search as words:
+		try egwWorded(words.Query)
 	case _:
 		let answer = with context { writings.Library: try openWritings() } {
 			writings.Open(ref) catch {

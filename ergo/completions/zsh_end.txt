@@ -1,0 +1,7 @@
+# Handle both direct invocation and autoload
+if [[ "${zsh_eval_context[-1]}" == "loadautofunc" ]]; then
+  _manna "$@"
+else
+  compdef _manna manna
+fi
+###-end-manna-completions-###

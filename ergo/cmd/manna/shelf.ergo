@@ -18,27 +18,21 @@ func shelfForm(name string, more []arguments.Form) arguments.Form {
 	})}
 }
 
-func shelved(form arguments.Form, shelf notes.Shelf, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let use = match try read(form, call.Args, call) {
-	case Some as asked:
-		asked.Value
-	case None:
+func shelved(shelf notes.Shelf, call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
+	if len(call.Path) == 1 {
+		printHelp(call.Path)
 		return
 	}
-	if len(use.Path) == 1 {
-		try printHelp(arguments.HelpText(form, use.Path), call)
-		return
-	}
-	let values = use.Values
+	let values = call.Values
 	let files = values.Texts("files")
-	let root = match use.Path[1] {
+	let root = match call.Path[1] {
 	case "list", "link":
 		(try cliRoot()) + "/outputs"
 	case _:
 		""
 	}
 	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable | signal.Stopped needs notes.AppleScript | notes.Files | notes.Turns | io.Stdout | go.Foreign {
-		match use.Path[1] {
+		match call.Path[1] {
 		case "sync":
 			try notes.Sync(shelf, files)
 		case "list":

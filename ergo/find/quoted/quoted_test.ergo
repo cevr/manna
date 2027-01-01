@@ -1,0 +1,36 @@
+let john = Verse{Key: 43003016, Text: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."}
+
+let wept = Verse{Key: 43011035, Text: "Jesus wept."}
+
+let alikes = []Verse{Verse{Key: 1, Text: "And the evening and the morning were the third day."}, Verse{Key: 2, Text: "And the evening and the morning were the third day."}}
+
+let first = Verse{Key: 1001001, Text: "In the beginning God created the heaven and the earth."}
+
+func read(text string) []Quoted { NewScripture([]Verse{john, wept, first}.Concat(alikes)).In(text) }
+
+test AQuotationIsFoundByItsWords {
+	assert read("He said, “God so loved the world, that he gave” all.") == []Quoted{Quoted{Key: 43003016, At: 10}}
+	assert read("He said, “for God so LOVED the world, that he gave his only begotten son was well”") == []Quoted{Quoted{Key: 43003016, At: 10}}
+}
+
+test WordsOutOfQuotationMarksAreNoQuotation { assert read("God so loved the world, that he gave his only begotten Son") == []Quoted{} }
+
+test AFewWordsAreNoQuotation {
+	assert read("“In the beginning God created the heaven, he said”") == []Quoted{}
+	assert read("“In the beginning God created the heaven and more”") == []Quoted{Quoted{Key: 1001001, At: 1}}
+	assert read("“God so loved the world”") == []Quoted{}
+	assert read("He said “that whosoever believeth in him should well be a man”") == []Quoted{}
+}
+
+test AQuotationThatStaysOpenRunsOn { assert read("so loved the world, that he gave his only” he said") == []Quoted{Quoted{Key: 43003016, At: 0}} }
+
+test AVerseOfTwoThatAreAlikeIsNotTold { assert read("“And the evening and the morning were the third day.”") == []Quoted{} }
+
+test ALineThatComesBackStands {
+	let mut texts = Map[int, string]{9: "“Here is the patience of the saints,” he said"}
+	for at in 0..5 { texts[at] = "“Here is the patience of the Saints.”" }
+	assert StandingLines(texts).Len() == 6
+	texts[1] = "other"
+	texts[2] = "another"
+	assert StandingLines(texts).Len() == 0
+}

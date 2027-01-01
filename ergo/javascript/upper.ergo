@@ -1,0 +1,21 @@
+import strings
+import utf8
+
+// Upper is `text.toUpperCase()`. It differs from std's ToUpper in the letters
+// whose capital is more than one letter.
+func Upper(text string) string {
+	let mut out = strings.NewBuilder()
+	for r in text { out.WriteString(capital(utf8.RuneText(r))) }
+	out.String()
+}
+
+// capital is a letter's capital.
+func capital(letter string) string {
+	if len(letter) > 1 {
+		for each in strings.Fields(wider) { if strings.HasPrefix(each, letter) { return strings.TrimPrefix(each, letter) } }
+	}
+	strings.ToUpper(letter)
+}
+
+// wider is each of those letters with its capital after it.
+let wider = embedded[string]("upper.txt")

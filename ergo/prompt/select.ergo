@@ -1,0 +1,55 @@
+import strings
+
+// Choice is one of a list: About is shown beside it while it is pointed at.
+type Choice { Title string, About string }
+
+// shown is how many choices are on the screen at once.
+let shown = 10
+
+// Select asks for one of choices and gives its place.
+func Select[R](screen Screen[R], message string, choices []Choice) int fails Quit needs R {
+	let i = ink{on: screen.Coloured}
+	try ask(screen, asked[int, int]{
+		start: 0,
+		draw:  func(at) { cursorHide + i.heading(message, "") + "\n" + listed(i, choices, at) },
+		plain: func(at) { plain(message, "") + "\n" + listed(ink{on: false}, choices, at) },
+		wrong: func(_) { "" },
+		press: func(at, press) { selecting(at, len(choices), press) },
+		done:  func(at, _) { i.answered(message, "") + " " + i.drawn(choices[at].Title, white) + "\n" },
+	})
+}
+
+func selecting(at int, n int, press Press) step[int, int] {
+	match press.Name {
+	case "k", "up":
+		Next{State: (at + n - 1) % n}
+	case "j", "down", "tab":
+		Next{State: (at + 1) % n}
+	case "return":
+		Submit{Value: at}
+	case _:
+		Beep
+	}
+}
+
+// listed is the choices around the one at a place, with an arrow where the
+// list goes on.
+func listed(i ink, choices []Choice, at int) string {
+	let n = len(choices)
+	let middle = at - shown/2
+	let end = if n > shown { n - shown } else { 0 }
+	let first = if middle < 0 { 0 } else if middle > end { end } else { middle }
+	let last = if first+shown > n { n } else { first + shown }
+	let mut lines = []string{}
+	for index in first..last {
+		let more = if index == first && first > 0 { "↑" } else if index == last-1 && last < n { "↓" } else { " " }
+		let choice = choices[index]
+		if index != at {
+			lines = lines.Append(more + " " + choice.Title + " ")
+			continue
+		}
+		let about = if choice.About == "" { "" } else { i.drawn("- "+choice.About, gray) }
+		lines = lines.Append(i.drawn("❯", cyan) + more + i.drawn(choice.Title, underlined+cyan) + " " + about)
+	}
+	strings.Join(lines, "\n")
+}

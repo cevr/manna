@@ -1,0 +1,135 @@
+import slices
+import strings
+
+// bashStart is the start of the script: its heading and the functions that
+// offer choices and paths.
+let bashStart = embedded[string]("bash.txt")
+
+func bash(root Command) string {
+	let mut out = lines{all: []string{}}
+	bashCommand(&out, root, []string{root.Name})
+	bashStart + strings.Join(out.all, "\n") + "\ncomplete -F _manna manna\n###-end-manna-completions-###\n"
+}
+
+func bashValue(takes Value) string {
+	match takes {
+	case Choice as choice:
+		bashChoices(choice.Words)
+	case File:
+		"_manna--paths -f \"$cur\" \"$_comp_word\""
+	case Folder:
+		"_manna--paths -d \"$cur\" \"$_comp_word\""
+	case Nothing, Text, Integer:
+		""
+	}
+}
+
+func bashChoices(words []string) string { "_manna--choices \"$cur\" \"$_comp_word\" " + strings.Join(slices.Transform(words, func(word) { "'" + word + "'" }), " ") }
+
+func bashCommand(out mut lines, c Command, path []string) {
+	out.add([]string{
+		function(path) + "()",
+		"{",
+		"  local cur prev words cword i",
+		if len(path) == 1 { "  local _command_index=0" } else { "  local _command_index=\"$1\"" },
+		"  _init_completion -n \"$COMP_WORDBREAKS\" || return",
+	})
+	if len(path) == 1 { out.line("  local _comp_word=\"$2\"") }
+	out.line("")
+	bashFlagValues(&out, c.Flags)
+	if len(c.Commands) > 0 { bashDispatch(&out, c, path) }
+	bashFlags(&out, c.Flags)
+	if len(c.Flags) > 0 || len(c.Commands) > 0 {
+		out.add([]string{"  # Complete flags (filtered) and subcommands", "  if [[ \"$cur\" == -* ]]; then"})
+		if len(c.Flags) > 0 { out.line("    COMPREPLY=( $(compgen -W \"$_filtered_flags\" -- \"$cur\") )") }
+		out.add([]string{"    return", "  fi", ""})
+	}
+	if slices.Any(c.Arguments, func(a) { bashValue(a.Takes) != "" }) {
+		bashArguments(&out, c)
+	} else if len(c.Commands) > 0 {
+		out.line("  " + bashChoices(slices.Transform(c.Commands, func(sub) { sub.Name })))
+	}
+	out.add([]string{"}", ""})
+	for sub in c.Commands { bashCommand(&out, sub, path.Append(sub.Name)) }
+}
+
+func bashFlagValues(out mut lines, flags []Flag) {
+	if !slices.Any(flags, func(f) { f.Takes != Nothing }) { return }
+	out.add([]string{"  # Flag value completions", "  case \"$prev\" in"})
+	for f in flags {
+		let value = bashValue(f.Takes)
+		if value != "" { out.add([]string{"    " + strings.Join(named(f), "|") + ")", "      " + value, "      return", "      ;;"}) }
+	}
+	out.add([]string{"  esac", ""})
+}
+
+// bashSkip is the start of a walk over the words before the cursor.
+let bashSkip = []string{
+	"  for ((i = _command_index + 1; i < cword; i++)); do",
+	"    if (( _skip_next )); then",
+	"      _skip_next=0",
+	"      continue",
+	"    fi",
+}
+
+// bashTaking is the cases of a flag that takes the next word.
+func bashTaking(f Flag) []string {
+	let all = forms(f)
+	[]string{"      " + strings.Join(all, "|") + ") _skip_next=1 ;;", "      " + strings.Join(all, "=*|") + "=*) ;;"}
+}
+
+func bashDispatch(out mut lines, c Command, path []string) {
+	out.add([]string{"  # Subcommand dispatch", "  local cmd _skip_next=0"})
+	out.add(bashSkip)
+	out.line("    case \"${words[i]}\" in")
+	for f in c.Flags {
+		if f.Takes != Nothing { out.add(bashTaking(f)) }
+	}
+	for sub in c.Commands { out.add([]string{"      " + sub.Name + ")", "        " + function(path.Append(sub.Name)) + " \"$i\"", "        return", "        ;;"}) }
+	out.add([]string{"    esac", "  done", ""})
+}
+
+// bashFlags offers the flags that are not on the line yet.
+func bashFlags(out mut lines, flags []Flag) {
+	if len(flags) == 0 { return }
+	let mut used = "  local"
+	let mut cases = []string{}
+	let mut adds = []string{}
+	for i, f in flags {
+		used = used + " _used_\(i)=\"\""
+		cases = cases.Append("      " + strings.Join(forms(f), "|") + ") _used_\(i)=1 ;;")
+		adds = adds.Append("  " + (if f.Again { "" } else { "[[ -n \"$_used_\(i)\" ]] || " }) + "_filtered_flags+=\" " + strings.Join(forms(f), " ") + "\"")
+	}
+	out.add([]string{used, "  for ((i = 1; i < cword; i++)); do", "    case \"${words[i]%%=*}\" in"})
+	out.add(cases)
+	out.add([]string{"    esac", "  done", "  local _filtered_flags=\"\""})
+	out.add(adds)
+	out.line("")
+}
+
+func bashArguments(out mut lines, c Command) {
+	out.add([]string{"  # Positional argument completions", "  local _position=0 _skip_next=0 _end_of_options=0"})
+	out.add(bashSkip)
+	out.add([]string{
+		"    if (( _end_of_options )); then",
+		"      ((_position += 1))",
+		"      continue",
+		"    fi",
+		"    case \"${words[i]}\" in",
+		"      --) _end_of_options=1 ;;",
+	})
+	for f in c.Flags { out.add(if f.Takes == Nothing { []string{"      " + strings.Join(forms(f), "|") + ") ;;"} } else { bashTaking(f) }) }
+	out.add([]string{"      -*) ;;", "      *) ((_position += 1)) ;;", "    esac", "  done", "  case \"$_position\" in"})
+	let mut rest = []string{}
+	for i, a in c.Arguments {
+		let value = bashValue(a.Takes)
+		if value == "" { continue }
+		if a.Variadic {
+			rest = []string{"  if (( _position >= \(i) )); then", "    " + value, "    return", "  fi"}
+		} else {
+			out.add([]string{"    \(i))", "      " + value, "      return", "      ;;"})
+		}
+	}
+	out.line("  esac")
+	out.add(rest)
+}

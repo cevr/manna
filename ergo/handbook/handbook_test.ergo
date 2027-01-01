@@ -1,3 +1,4 @@
+import manna/schema
 import strings
 
 test ASectionStartsAtItsHeading {
@@ -42,7 +43,7 @@ test ASymbolIsSortedWithoutItsArticle {
 
 func fault(text string) string {
 	let read = ReadManifest(text) catch {
-	case Unfit as e:
+	case schema.Unfit as e:
 		return e.Reason
 	}
 	read.Title

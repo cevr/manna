@@ -1,0 +1,48 @@
+import strings
+
+func key(name string) Press { Press{Name: name, Text: "", Ctrl: false} }
+
+test AReadGivesItsKeys {
+	assert Presses("\r\n") == []Press{Press{Name: "return", Text: "\r", Ctrl: false}, Press{Name: "return", Text: "\n", Ctrl: false}}
+	assert Presses("\x7f\x1b[D") == []Press{Press{Name: "backspace", Text: "\x7f", Ctrl: false}, key("left")}
+	assert Presses("J\x03")[0] == Press{Name: "j", Text: "J", Ctrl: false}
+	assert Presses("\x03")[0].quits()
+	assert Presses("\x04")[0].quits()
+	assert Presses("\x1b")[0].quits()
+	assert !Presses("\r")[0].quits()
+}
+
+test ANumberIsWholeAndAboveItsLeast {
+	assert numbering("4", Press{Name: "x", Text: "x", Ctrl: false}, None) == now("4")
+	assert numbering("", Press{Name: "x", Text: "x", Ctrl: false}, None) == Beep
+	assert numbering("9", key("up"), None) == now("10")
+	assert numbering("", key("return"), None) == Next{State: counting{text: "", wrong: "Must provide an integer value"}}
+	assert numbering("0", key("return"), Some[int]{Value: 1}) == Next{State: counting{text: "0", wrong: "0 must be greater than or equal to 1"}}
+	assert numbering("1", key("return"), Some[int]{Value: 1}) == Submit{Value: "1"}
+}
+
+test AListTurnsRoundAndShowsTen {
+	assert selecting(0, 12, key("up")) == Next{State: 11}
+	assert selecting(11, 12, key("down")) == Next{State: 0}
+	let mut all = []Choice{}
+	for i in 0..12 { all = all.Append(Choice{Title: "\(i)", About: "about"}) }
+	let lines = strings.Split(listed(ink{on: false}, all, 6), "\n")
+	assert len(lines) == 10
+	assert lines[0] == "↑ 1 "
+	assert lines[5] == "❯ 6 - about"
+	assert lines[9] == "↓ 10 "
+}
+
+test ATextIsChangedWhereTheCursorIs {
+	let e = writing{text: []int{101, 102}, cursor: 1}
+	assert typing(e, Press{Name: "", Text: "x", Ctrl: false}) == Next{State: writing{text: []int{101, 120, 102}, cursor: 2}}
+	assert typing(e, key("backspace")) == Next{State: writing{text: []int{102}, cursor: 0}}
+	assert typing(e, key("tab")) == Next{State: writing{text: []int{101, 102}, cursor: 2}}
+	assert typing(e, key("return")) == Submit{Value: "ef"}
+}
+
+test WhatAPromptTookUpIsErased {
+	assert erased("four", 2) == "\x1b[2K\x1b[1A\x1b[2K\x1b[G"
+	assert erased("four", 0) == "\x1b[2K\x1b[1G"
+	assert rows("four\n\nab", 3) == 3
+}

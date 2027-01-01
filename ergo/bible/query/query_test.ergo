@@ -1,14 +1,27 @@
+import manna/arguments
 import strings
+
+func asked(args []string) Option[Ask] {
+	let mut line = []string{"verse"}
+	for arg in args { line = line.Append(arg) }
+	let root = arguments.Form{Name: "manna", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{Form("verse")}}
+	match arguments.Read(root, line, func(_ arguments.Kind, path string) arguments.Place { arguments.At{Path: path} }) {
+	case arguments.Use as use:
+		Some[Ask]{Value: Of(use.Values)}
+	case _:
+		None
+	}
+}
 
 // WordsAfterTheDashesAreWords: whatever follows `--` is the query, a flag's
 // text included.
 law WordsAfterTheDashesAreWords(rest []string) {
 	let mut line = []string{"--json", "--"}
 	for word in rest { line = line.Append(word) }
-	match Read("verse", false, line) {
-	case Ask as ask:
-		ask.JSON && ask.Limit == None && strings.Contains(strings.Join(rest, " "), ask.Words)
-	case _:
+	match asked(line) {
+	case Some as ask:
+		ask.Value.JSON && ask.Value.Limit == None && strings.Contains(strings.Join(rest, " "), ask.Value.Words)
+	case None:
 		false
 	}
 }
@@ -16,11 +29,5 @@ law WordsAfterTheDashesAreWords(rest []string) {
 // AnIntegerIsItsOwnLimit: a limit is the number its digits write, as far as
 // JavaScript holds it exactly.
 law AnIntegerIsItsOwnLimit(n int32) {
-	Read("verse", false, []string{"--limit", "\(n)", "grace"}) == Ask{Words: "grace", JSON: false, Limit: Some[int]{Value: int(n)}}
-}
-
-test TheOriginalKeepsItsOwnFlags {
-	for line in [][]string{[]string{"-v"}, []string{"grace", "--log-level", "debug"}, []string{"--help", "-h"}, []string{"--no-help", "true"}, []string{"--bad", "--wizard"}} {
-		assert Read("verse", false, line) == Theirs
-	}
+	asked([]string{"--limit", "\(n)", "grace"}) == (Some[Ask]{Value: Ask{Words: "grace", JSON: false, Limit: Some[int]{Value: int(n)}}})
 }

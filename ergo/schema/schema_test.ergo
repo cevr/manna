@@ -1,0 +1,28 @@
+import manna/frontmatter
+
+func read(text string, field own func(whole frontmatter.Parsed) Option[string] fails Unfit) string {
+	let whole = Read(text) catch {
+	case Unfit as e:
+		return e.Reason
+	}
+	let found = field(whole) catch {
+	case Unfit as e:
+		return e.Reason
+	}
+	found.GetOr("none")
+}
+
+test ATextMayBeMissingButNotNull {
+	let optional = func(whole frontmatter.Parsed) Option[string] fails Unfit { try Optional(whole, "a", "") }
+	assert read("{}", optional) == "none"
+	assert read("{\"a\":\"x\"}", optional) == "x"
+	assert read("{\"a\":null}", optional) == "Expected string | undefined\n  at [\"a\"]"
+	assert read("", optional) == "Expected a valid JSON string"
+}
+
+test ANullableTextMayBeNull {
+	let nullable = func(whole frontmatter.Parsed) Option[string] fails Unfit { try Nullable(whole, "a", "[0]") }
+	assert read("{}", nullable) == "none"
+	assert read("{\"a\":null}", nullable) == "none"
+	assert read("{\"a\":3}", nullable) == "Expected string | null | undefined\n  at [0][\"a\"]"
+}

@@ -4,19 +4,22 @@ import manna/arguments
 import manna/typescript
 import os
 
-// placed is where a path that a flag names is, from the working directory.
-// What is there and is no file is refused; a file may be missing.
-func placed(path string) arguments.Place needs os.Ambient {
-	let folder = os.NewHost().Getwd() catch {
+// placed is where a path is, from the working directory, by the kind of what it
+// should name. What is there and is not of that kind is refused; only a Found
+// and a FoundFolder must be there.
+func placed(kind arguments.Kind, path string) arguments.Place needs os.Ambient {
+	let here = os.NewHost().Getwd() catch {
 	case os.NoWorkdir:
 		return arguments.NoFile{Reason: "a path from the working directory, which cannot be found"}
 	}
-	let whole = filepath.AbsFrom(folder, path)
+	let whole = filepath.AbsFrom(here, path)
 	let info = fs.NewHost().Stat(whole) catch {
 	case fs.NotFound, fs.Denied, fs.Failed:
-		return arguments.At{Path: whole}
+		return if kind == arguments.Found || kind == arguments.FoundFolder { arguments.NoFile{Reason: "Path does not exist: " + whole} } else { arguments.At{Path: whole} }
 	}
-	if info.Dir { arguments.NoFile{Reason: "Path is not a file: " + whole} } else { arguments.At{Path: whole} }
+	let folder = kind == arguments.Folder || kind == arguments.FoundFolder
+	if info.Dir == folder { return arguments.At{Path: whole} }
+	arguments.NoFile{Reason: (if folder { "Path is not a directory: " } else { "Path is not a file: " }) + whole}
 }
 
 // cliRoot is the folder that holds the CLI's `outputs`: the one that

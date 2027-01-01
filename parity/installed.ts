@@ -13,6 +13,7 @@ import {
   install,
   INSTALLED,
   type Original,
+  SHIPPED,
   shell,
 } from './installed-world.ts';
 import { execute } from './process.ts';
@@ -73,7 +74,7 @@ const throughLink = (side: Side, original: (world: World) => Original) => {
     const result = yield* execute([link], { ...step, env }, asInstalled(world));
     const strays = yield* Effect.forEach([...prefixes], (prefix) =>
       Effect.map(fs.readDirectory(prefix, { recursive: true }), (names) =>
-        names.filter((name) => !INSTALLED.includes(name)),
+        names.filter((name) => ![...INSTALLED, ...SHIPPED].includes(name)),
       ),
     );
     return {
@@ -94,9 +95,6 @@ const COMPILED: Original = { kind: 'compiled' };
 /** Where suites note the programs that run beside a step. The first law has the
  *  TypeScript binary running on purpose; the second reads what is noted. */
 const WATCHED = [STARTED, PROCESSES];
-
-/** The first word of the cases' lines that no Ergo command answers. */
-const ORIGINALS = ['--nope', 'init', 'nope', 'slides', 'sync', 'wiki'];
 
 const sessionsOf = (suite: Suite, seed: number, only: Option.Option<string>) =>
   suite.sessions(seed).filter(({ name }) => Option.getOrElse(only, () => name) === name);
@@ -141,9 +139,8 @@ const sameAnswers = Effect.fn('sameAnswers')(function* (
   return broken;
 });
 
-/** Law 2: a ported command starts no TypeScript binary, Bun or Node, neither by
- *  name nor seen in the process tree; any other line starts the TypeScript binary
- *  once. The TypeScript binary here is a stand-in that notes its lines. */
+/** Law 2: no line starts the TypeScript binary, Bun or Node, neither by name nor
+ *  seen in the process tree. The TypeScript binary here is a stand-in that notes its lines. */
 const programs = Effect.fn('programs')(function* (
   name: string,
   seed: number,
@@ -174,9 +171,8 @@ const programs = Effect.fn('programs')(function* (
         );
         const result = yield* run(step, world);
         const started = (yield* fs.readFileString(log)).split('\n').length - 1;
-        const due = Number(ORIGINALS.includes(step.args[0] ?? ''));
         const line = `programs ${name}: manna ${step.args.join(' ').slice(0, 80)}`;
-        if (started !== due) starts.push(`${line}: ${started} started, not ${due}`);
+        if (started > 0) starts.push(`${line}: ${started} started`);
         return result;
       }),
     );

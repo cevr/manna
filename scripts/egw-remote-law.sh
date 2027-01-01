@@ -4,5 +4,4 @@
 # in Ergo alone, from a clone with nothing built.
 set -eu
 here="$(dirname "$0")/.."
-sh "$here/parity/law.sh" --at-once=2 --case=egw-remote
-exec bun "$here/parity/handoff.ts"
+exec sh "$here/parity/law.sh" --at-once=2 --case=egw-remote

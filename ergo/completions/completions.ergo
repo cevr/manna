@@ -1,0 +1,63 @@
+// Package completions writes the scripts that complete manna's commands and
+// flags in a shell: each says what Effect's CLI says of the same command.
+
+import strings
+
+// Command is a command as a script describes it.
+type Command {
+	Name      string,
+	About     string,
+	Arguments []Argument,
+	Flags     []Flag,
+	Commands  []Command,
+}
+
+// Argument is a positional argument: Variadic when it takes every word left.
+type Argument { Name string, About string, Takes Value, Variadic bool }
+
+// Flag is a flag: Letter is its one-letter name or empty, and Again is whether
+// it may be given more than once.
+type Flag { Name string, Letter string, About string, Takes Value, Again bool }
+
+// Value is what a flag or an argument takes.
+type Value = Nothing{} | Text{} | Integer{} | File{} | Folder{} | Choice{Words []string}
+
+// Shells is the shells that there is a script for, as they are asked for.
+let Shells = "bash zsh fish powershell sh pwsh"
+
+// Script is the script for a shell of Shells; root is `manna` itself.
+func Script(shell string, root Command) string {
+	match shell {
+	case "zsh":
+		zsh(root)
+	case "fish":
+		fish(root)
+	case "powershell", "pwsh":
+		powershell(root)
+	case _:
+		bash(root)
+	}
+}
+
+// forms is the ways to write a flag: its name, its letter, and its negation.
+func forms(f Flag) []string {
+	let mut out = named(f)
+	if f.Takes == Nothing { out = out.Append("--no-" + f.Name) }
+	out
+}
+
+func named(f Flag) []string { if f.Letter == "" { []string{"--" + f.Name} } else { []string{"--" + f.Name, "-" + f.Letter} } }
+
+// function is the name of a shell function for the command at path.
+func function(path []string) string {
+	let mut out = ""
+	for word in path { out = out + "_" + strings.ReplaceAll(word, "-", "_") }
+	out
+}
+
+// lines is a script as it is written.
+type lines { all []string }
+
+func line(l mut lines, text string) { l.all = l.all.Append(text) }
+
+func add(l mut lines, more []string) { for text in more { l.all = l.all.Append(text) } }

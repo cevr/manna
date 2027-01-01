@@ -1,36 +1,84 @@
 import strings
 
-// HelpText is what `--help` prints for the command f whose words are path.
-func HelpText(f Form, path []string) string {
+// Guide is what a help text says that the forms do not: what the arguments of
+// the command at a path are for, and the shorter words that a list of commands
+// has for the one at a path.
+type Guide { Abouts func(path []string) []About, Short func(path []string) Option[string] }
+
+// About is what an argument of a command is for.
+type About { Argument string, Text string }
+
+// HelpText is what `--help` prints for the command at path, under the form
+// root of `manna`.
+func HelpText(root Form, path []string, guide Guide, ink Ink) string {
+	let f = Under(root, path)
 	let mut parts = []string{}
-	if f.About != "" { parts = parts.Append("DESCRIPTION\n  " + f.About + "\n") }
-	parts = parts.Append("USAGE\n  " + usage(f, path) + "\n")
+	if f.About != "" { parts = parts.Append(ink.bold("DESCRIPTION") + "\n  " + f.About + "\n") }
+	parts = parts.Append(ink.bold("USAGE") + "\n  " + ink.cyan(usage(f, path)) + "\n")
 	let mut rows = []row{}
+	let abouts = guide.Abouts(path)
 	for a in f.Arguments {
-		rows = rows.Append(row{Name: a.Name + (if variadic(a) { "... " } else { " " }) + kindName(a.Kind), About: if a.Count == Maybe || a.Count == Any { " (optional)" } else { "" }})
+		let name = a.Name + (if variadic(a) { "..." } else { "" })
+		rows = rows.Append(row{Name: name + " " + kindName(a.Kind), Drawn: ink.green(name) + " " + ink.dim(kindName(a.Kind)), About: aboutOf(abouts, a.Name) + (if optional(a) { ink.dim(" (optional)") } else { "" })})
 	}
-	parts = section(parts, "ARGUMENTS", rows)
+	parts = section(parts, "ARGUMENTS", rows, ink)
+	parts = section(parts, "FLAGS", flagRows(f.Flags, ink), ink)
+	parts = section(parts, "GLOBAL FLAGS", flagRows(globals.Flags, ink), ink)
 	rows = []row{}
-	for each in f.Flags {
-		let is = traits(each.Kind)
-		rows = rows.Append(row{Name: "--" + each.Name + (if is.Letter == "" { "" } else { ", -" + is.Letter }) + (if is.Kind == Switch { "" } else { " " + kindName(is.Kind) }), About: each.About + listed(is.Kind)})
+	for each in f.Commands {
+		rows = rows.Append(row{Name: each.Name, Drawn: ink.cyan(each.Name), About: guide.Short(path.Append(each.Name)).GetOr(each.About)})
 	}
-	parts = section(parts, "FLAGS", rows)
-	parts = parts.Append("GLOBAL FLAGS\n" + global)
-	rows = []row{}
-	for each in f.Commands { rows = rows.Append(row{Name: each.Name, About: each.About}) }
-	strings.Join(section(parts, "SUBCOMMANDS", rows), "\n")
+	strings.Join(section(parts, "SUBCOMMANDS", rows, ink), "\n")
 }
 
-let global = embedded[string]("global.txt")
+// Under is the form of the command at path under root.
+func Under(root Form, path []string) Form {
+	let mut f = root
+	for name in path { f = child(f, name).GetOr(f) }
+	f
+}
+
+func aboutOf(abouts []About, name string) string {
+	for each in abouts {
+		if each.Argument == name { return each.Text }
+	}
+	""
+}
+
+func optional(a Argument) bool { a.Count == Maybe || a.Count == Any }
+
+func flagRows(flags []Flag, ink Ink) []row {
+	let mut rows = []row{}
+	for each in flags {
+		let is = traits(each.Kind)
+		let kind = if is.Kind == Switch { "" } else { valueName(each.Name, is.Kind) }
+		let long = "--" + each.Name
+		let letter = "-" + is.Letter
+		let name = long + (if is.Letter == "" { "" } else { ", " + letter })
+		let drawn = ink.green(long) + (if is.Letter == "" { "" } else { ", " + ink.green(letter) })
+		rows = rows.Append(if kind == "" { row{Name: name, Drawn: drawn, About: each.About} } else { row{Name: name + " " + kind, Drawn: drawn + " " + ink.dim(kind), About: each.About + listed(is.Kind)} })
+	}
+	rows
+}
+
+// valueName is what stands for a flag's value: its kind, or the words of a
+// choice that every command takes.
+func valueName(name string, k Kind) string {
+	match k {
+	case Choice as choice:
+		if flagOf(globals, name) == None { kindName(k) } else { "<" + strings.Join(strings.Fields(choice.Words), "|") + ">" }
+	case _:
+		kindName(k)
+	}
+}
 
 func usage(f Form, path []string) string {
-	let mut text = "manna " + strings.Join(path, " ")
+	let mut text = named(path)
 	if len(f.Commands) > 0 { text = text + " <subcommand>" }
 	text = text + " [flags]"
 	for a in f.Arguments {
 		let name = if variadic(a) { "<" + a.Name + "...>" } else { "<" + a.Name + ">" }
-		text = text + (if a.Count == Maybe || a.Count == Any { " [" + name + "]" } else { " " + name })
+		text = text + (if optional(a) { " [" + name + "]" } else { " " + name })
 	}
 	text
 }
@@ -43,9 +91,9 @@ func kindName(k Kind) string {
 		"integer"
 	case Switch:
 		"boolean"
-	case File, Files:
+	case File, Files, Found:
 		"file"
-	case Folder:
+	case Folder, FoundFolder:
 		"directory"
 	case Choice:
 		"choice"
@@ -56,17 +104,18 @@ func kindName(k Kind) string {
 	}
 }
 
-type row { Name string, About string }
+// row is a line of a table: Name is its first column, which Drawn colours.
+type row { Name string, Drawn string, About string }
 
 // section adds a titled table to parts, when it has rows: the names padded to
 // the longest and four spaces.
-func section(parts []string, title string, rows []row) []string {
+func section(parts []string, title string, rows []row, ink Ink) []string {
 	if len(rows) == 0 { return parts }
 	let mut widest = 0
 	for each in rows {
 		if len(each.Name) > widest { widest = len(each.Name) }
 	}
-	let mut text = title + "\n"
-	for each in rows { text = text + "  " + each.Name + strings.Repeat(" ", widest-len(each.Name)+4) + each.About + "\n" }
+	let mut text = ink.bold(title) + "\n"
+	for each in rows { text = text + "  " + each.Drawn + strings.Repeat(" ", widest-len(each.Name)+4) + each.About + "\n" }
 	parts.Append(text)
 }

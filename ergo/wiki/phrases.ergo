@@ -1,0 +1,110 @@
+import manna/javascript
+import slices
+
+// run is a text as a phrase is looked for in it: in lower case, with each row of
+// spaces, commas and semicolons as one space and none at either end. Starts and
+// Ends are where each letter stands in the text itself, in UTF-16's units.
+type run { Letters []string, Starts []int, Ends []int }
+
+// scanned is the run of a text.
+func scanned(text string) run {
+	let mut out = run{Letters: []string{}, Starts: []int{}, Ends: []int{}}
+	let mut gap = -1
+	let mut end = 0
+	for letter in javascript.Letters(text) {
+		let from = end
+		end += len(javascript.Units(letter))
+		if letter == "," || letter == ";" || javascript.Trim(letter) == "" {
+			if len(out.Letters) > 0 && gap < 0 { gap = from }
+			continue
+		}
+		if gap >= 0 { out = out.extended(" ", gap, from) }
+		gap = -1
+		for each in javascript.Letters(folded(letter)) { out = out.extended(each, from, end) }
+	}
+	out
+}
+
+func extended(r run, letter string, from int, end int) run { run{Letters: r.Letters.Append(letter), Starts: r.Starts.Append(from), Ends: r.Ends.Append(end)} }
+
+// folded is a letter in lower case; the sigma that ends a Greek word is the one
+// inside it.
+func folded(letter string) string {
+	let lower = javascript.Lower(letter)
+	if lower == "ς" { "σ" } else { lower }
+}
+
+func joined(letters []string) string {
+	let mut out = ""
+	for letter in letters { out = out + letter }
+	out
+}
+
+// plain is a phrase as it is compared.
+func plain(text string) string { joined(scanned(text).Letters) }
+
+func inWord(letter string) bool { javascript.Letter(letter) || javascript.Digit(letter) || javascript.Mark(letter) }
+
+// words is the words of a plain text.
+func words(text string) []string {
+	let mut out = []string{}
+	let mut word = ""
+	for letter in javascript.Letters(text) {
+		if inWord(letter) {
+			word = word + letter
+			continue
+		}
+		if word != "" { out = out.Append(word) }
+		word = ""
+	}
+	if word == "" { out } else { out.Append(word) }
+}
+
+// open tells whether a phrase may end beside the place at: no word goes on there.
+func open(r run, at int) bool { at < 0 || at >= len(r.Letters) || !inWord(r.Letters[at]) }
+
+// Span is a phrase in a text, from Start to End in UTF-16's units.
+type Span { Start int, End int, Slug string, Alias string }
+
+// Matches is the phrases in text that have a page, from left to right: of those
+// that start at one place the longest, none over another, and each alias once.
+func Matches(phrases []Phrase, text string) []Span {
+	let of = scanned(text)
+	let mut sizes = []int{}
+	let mut known = Map[string, []Phrase]{}
+	for each in phrases {
+		let letters = scanned(each.Alias).Letters
+		if len(letters) == 0 { continue }
+		if !slices.Contains(sizes, len(letters)) { sizes = sizes.Append(len(letters)) }
+		let alias = joined(letters)
+		known[alias] = known.Get(alias).GetOr([]Phrase{}).Append(each)
+	}
+	let longest = slices.SortStableFunc(sizes, func(a int, b int) int { b - a })
+	let mut out = []Span{}
+	let mut said = []string{}
+	let mut at = 0
+	for at < len(of.Letters) {
+		match first(of, at, longest, known, said) {
+		case Some as found:
+			let (phrase, size) = found.Value
+			said = said.Append(phrase.Alias)
+			out = out.Append(Span{Start: of.Starts[at], End: of.Ends[at+size-1], Slug: phrase.Slug, Alias: phrase.Alias})
+			at += size
+		case None:
+			at += 1
+		}
+	}
+	out
+}
+
+// first is the longest phrase that stands at a place and has not been said.
+func first(of run, at int, sizes []int, known Map[string, []Phrase], said []string) Option[(Phrase, int)] {
+	if !open(of, at-1) { return None }
+	for size in sizes {
+		if at+size > len(of.Letters) || !open(of, at+size) { continue }
+		for each in known.Get(joined(of.Letters.Slice(at, at+size))).GetOr([]Phrase{}) {
+			if !slices.Contains(said, each.Alias) { return Some[(Phrase, int)]{Value: (each, size)} }
+		}
+	}
+	None
+}

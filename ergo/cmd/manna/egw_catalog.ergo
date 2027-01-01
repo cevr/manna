@@ -13,7 +13,7 @@ import strings
 import time
 
 // `manna egw catalog`.
-let egwCatalogCommand = command.Command{Words: []string{"egw", "catalog"}, Answer: command.Ported{Run: func(call) { try egwAs("catalog", call) }}}
+let egwCatalogCommand = command.Command{Words: []string{"egw", "catalog"}, Run: func(call) { try egwAs("catalog", call) }}
 
 let egwLangFlag = arguments.Flag{Name: "lang", Kind: arguments.Text, About: "Language code (default: en)"}
 

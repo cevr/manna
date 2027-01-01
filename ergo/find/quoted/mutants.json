@@ -1,0 +1,39 @@
+{
+  "mutants": [
+    {
+      "name": "five-words-are-a-quotation",
+      "file": "quoted.ergo",
+      "from": "let leastQuotation = 6",
+      "to": "let leastQuotation = 5",
+      "killers": ["AFewWordsAreNoQuotation"]
+    },
+    {
+      "name": "a-part-of-seven-words",
+      "file": "quoted.ergo",
+      "from": "let leastPart = 8",
+      "to": "let leastPart = 7",
+      "killers": ["AFewWordsAreNoQuotation"]
+    },
+    {
+      "name": "the-first-of-two-alike",
+      "file": "quoted.ergo",
+      "from": "other.Verse != each.Verse &&",
+      "to": "false &&",
+      "killers": ["AVerseOfTwoThatAreAlikeIsNotTold"]
+    },
+    {
+      "name": "a-quotation-must-open",
+      "file": "words.ergo",
+      "from": "\tlet mut open = true\n\tlet mut marks",
+      "to": "\tlet mut open = false\n\tlet mut marks",
+      "killers": ["AQuotationThatStaysOpenRunsOn"]
+    },
+    {
+      "name": "four-are-a-standing-line",
+      "file": "words.ergo",
+      "from": "let leastStanding = 5",
+      "to": "let leastStanding = 4",
+      "killers": ["ALineThatComesBackStands"]
+    }
+  ]
+}

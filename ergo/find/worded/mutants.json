@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    {
+      "name": "only-the-ends-of-a-span",
+      "file": "worded.ergo",
+      "from": "before.GetOr(number-1) + 1",
+      "to": "before.GetOr(number-1) * 0 + number",
+      "killers": ["TheVersesBetweenAreNamedToo"]
+    },
+    {
+      "name": "a-hundred-is-nothing",
+      "file": "worded.ergo",
+      "from": "{ 0 } else { 100 }",
+      "to": "{ 0 } else { 0 }",
+      "killers": ["AHundredIsCounted"]
+    },
+    {
+      "name": "any-verse-is-there",
+      "file": "worded.ergo",
+      "from": "verse >= 1 && verse <= last",
+      "to": "verse >= 1 && verse <= last + 200",
+      "killers": ["AVerseThatIsNotThereIsNone"]
+    }
+  ]
+}

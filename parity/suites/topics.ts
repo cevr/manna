@@ -115,7 +115,7 @@ const generated = (g: ReturnType<typeof generator>): Step => ({
 
 /** `manna topics` and `manna topics status`, with no way to the manifest: a
  *  proxy nothing listens on. What a manifest that arrives means is held by
- *  `manifest-record.ts`. `topics update` is not ported, so it has no steps. */
+ *  `manifest-record.ts`. `topics update` has a suite of its own. */
 export const suite: Suite = {
   stores: {},
   home: ['topics.db'],

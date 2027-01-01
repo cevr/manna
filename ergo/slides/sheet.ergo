@@ -1,0 +1,76 @@
+import manna/frontmatter
+import manna/javascript
+import manna/schema
+import strings
+
+let buildScript = embedded[string]("build.applescript")
+let interleaveScript = embedded[string]("interleave.applescript")
+
+// Beat is a slide of a beat sheet: what it says, what is said to it, and its
+// image, `NEW` or empty for one that is still to be made.
+type Beat { Line string, Note string, Image string }
+
+// Awaited tells whether the beat's image is still to be made.
+func Awaited(b Beat) bool { b.Image == "" || strings.ToUpper(b.Image) == "NEW" }
+
+// ReadSheet reads the beats of a beat sheet's text.
+func ReadSheet(text string) []Beat fails schema.Unfit {
+	let whole = try schema.Read(text)
+	try schema.Object(whole, "")
+	let _ = try schema.Optional(whole, "deck", "")
+	let mut out = []Beat{}
+	for i, each in try schema.Items(try schema.Needed(whole, "beats", ""), schema.At("beats")) { out = out.Append(try beat(each, schema.At("beats")+"[\(i)]")) }
+	out
+}
+
+// beat reads a beat's names in the order of the original, whose first fault is
+// the one that is told.
+func beat(of frontmatter.Parsed, path string) Beat fails schema.Unfit {
+	try schema.Object(of, path)
+	let _ = try schema.Optional(of, "id", path)
+	let _ = try schema.Optional(of, "section", path)
+	let line = try schema.Text(of, "line", path)
+	let _ = try schema.Optional(of, "scene", path)
+	let note = try schema.Optional(of, "note", path)
+	let image = try schema.Nullable(of, "image", path)
+	let _ = try schema.Nullable(of, "subject", path)
+	Beat{Line: line, Note: note.GetOr(""), Image: image.GetOr("")}
+}
+
+// Pictured is a beat and where its image is, if there is one.
+type Pictured { Beat Beat, Image Option[string] }
+
+// Build is how a deck is made of beats: Open leaves it open in Keynote.
+type Build { Out string, Theme string, Master string, Open bool }
+
+func BuildScript(beats []Pictured, how Build) string {
+	let mut records = []string{}
+	for each in beats { records = records.Append("{imgPath:" + said(each.Image.GetOr("")) + ", hasImg:\(each.Image != None), theLine:" + said(each.Beat.Line) + ", theNote:" + said(each.Beat.Note) + ", theFile:" + said(if each.Beat.Image == "" { "(none)" } else { each.Beat.Image }) + "}") }
+	let close = if how.Open { "" } else { "\tclose (every document whose name is " + said(Base(how.Out)) + ") saving no\n" }
+	filled(buildScript, []slot{named("theme", how.Theme), named("master", how.Master), named("out", how.Out), slot{Name: "beats", Text: listed(records)}, slot{Name: "close", Text: close}})
+}
+
+// Verse is a text slide to put after the one that After finds.
+type Verse { After string, Reference string, Text string }
+
+// ReadVerses reads a list of them.
+func ReadVerses(text string) []Verse fails schema.Unfit {
+	let mut out = []Verse{}
+	for i, each in try schema.Items(try schema.Read(text), "") {
+		let path = "[\(i)]"
+		try schema.Object(each, path)
+		let after = try schema.Text(each, "after", path)
+		let reference = try schema.Text(each, "ref", path)
+		out = out.Append(Verse{After: after, Reference: reference, Text: try schema.Text(each, "text", path)})
+	}
+	out
+}
+
+func InterleaveScript(deck Deck, verses []Verse, master string) string {
+	let mut records = []string{}
+	for each in verses { records = records.Append("{matchText:" + said(each.After) + ", verseText:" + said(each.Text) + ", refText:" + said(javascript.Upper(each.Reference)) + "}") }
+	filled(interleaveScript, []slot{found(deck), slot{Name: "verses", Text: listed(records)}, named("master", master)})
+}
+
+// listed is the records of a list, each in its own line.
+func listed(records []string) string { strings.Join(records, ", ¬\n\t\t") }

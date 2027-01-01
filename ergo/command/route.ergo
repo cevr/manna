@@ -1,38 +1,13 @@
-import os
-
-// Route is what one command line asks for: the overview `manna` prints alone,
-// the usage of `manna --help`, a command this binary answers, or the
-// original.
-type Route = Overview{} | Usage{} | Run{Answer func(call Call) fails os.Exit needs os.Ambient | go.Foreign | Original, Call Call} | HandOff{}
-
-// RouteOf reads the root flag before the command (`--verbose`), then takes
-// the command with the most words. Any other line, a wrong one included, is
-// the original's, so its answer is unchanged.
-func RouteOf(line []string, known []Command) Route {
-	if line.Len() == 0 {
-		return Overview
-	}
-	if line == []string{"--help"} || line == []string{"-h"} {
-		return Usage
-	}
-	let mut start = 0
-	for start < line.Len() && line[start] == "--verbose" {
-		start = start + 1
-	}
-	let rest = line[start:line.Len()]
-	let mut found Route = HandOff
+// Of is the command that the first words of path name: the one that is named by
+// the most of them.
+func Of(path []string, known []Command) Option[Command] {
+	let mut found Option[Command] = None
 	let mut words = 0
 	for command in known {
 		let n = command.Words.Len()
-		if n <= words || !startsWith(rest, command.Words) {
-			continue
-		}
-		words = n
-		found = match command.Answer {
-		case Ported as p:
-			Run{Answer: p.Run, Call: Call{Args: rest[n:rest.Len()], Verbose: start > 0, Line: line}}
-		case Unported:
-			HandOff
+		if n > words && startsWith(path, command.Words) {
+			words = n
+			found = Some[Command]{Value: command}
 		}
 	}
 	found

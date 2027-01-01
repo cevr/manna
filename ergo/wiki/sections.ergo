@@ -1,0 +1,359 @@
+import manna/bible
+import manna/javascript
+import manna/search
+import manna/study
+import manna/topics
+import manna/writings
+import slices
+import strings
+
+// Passage is the verses that a topic has from Start to End, or Start alone.
+type Passage { Start Place, End Option[Place], Label string, Text Option[string] }
+
+// Place is a verse, as the index or a cross-reference spells it.
+type Place { Book int, Chapter int, Verse int, Label string }
+
+// Hit is a paragraph of the writings on a topic.
+type Hit { Refcode string, BookCode string, BookTitle string, Author string, Snippet string }
+
+// Comment is a paragraph of the writings on the verse that Passage starts with.
+type Comment { Verse Place, Refcode string, BookCode string, BookTitle string, Content string }
+
+// Cross is a verse that another list ties to one of the topic's.
+type Cross { From Place, To Place, Source string, Preview Option[string] }
+
+// Related is a page that this one has an edge to or from.
+type Related { Slug string, Title string, Backlink bool }
+
+// Missing is a book that a page cites and the store of the writings does not
+// hold.
+type Missing { Refcode string, BookCode string, BookTitle string, Author string }
+
+// Section is the first of what a store holds on a topic, and how many there are.
+type Section[T] { Items []T, Total int }
+
+// Sections is what the stores hold on a topic. Phrase is what the writings were
+// searched for.
+type Sections {
+	Phrase       string,
+	Verses       Section[Passage],
+	White        Section[Hit],
+	WhiteBooks   []Missing,
+	Comments     Section[Comment],
+	Pioneer      Section[Hit],
+	PioneerBooks []Missing,
+	Crosses      Section[Cross],
+	Related      Section[Related],
+}
+
+// subject is the topic that sections are of.
+type subject { Slug string, Title string, Core Option[Core], CatalogID string }
+
+// sections asks every store. One that cannot answer leaves its part empty; what
+// it holds and no page can show ends the page. It gives also how many names of
+// passages in the index are none.
+func sections(of subject) (Sections, int) fails Unavailable needs Pages | topics.Catalog | bible.Corpus | study.Apparatus | writings.Library | writings.Words {
+	let phrase = phraseOf(of)
+	let (all, wrong) = try passages(of.CatalogID)
+	let verses = slices.Transform(firstOf(all, 8).Items, func(each Passage) Passage needs bible.Corpus { Passage{..each, Text: textOf(each)} })
+	let mut comments = []Comment{}
+	let mut crosses = []Cross{}
+	for each in verses {
+		comments = comments.Concat(try commentsOn(each.Start))
+		for cross in try crossesOf(each.Start) {
+			if !slices.Any(crosses, func(seen Cross) bool { same(seen.To, cross.To) }) { crosses = crosses.Append(cross) }
+		}
+	}
+	let missing = match of.Core {
+	case Some as core:
+		missingFrom(citations(core.Value.Thesis.Concat(core.Value.Body)))
+	case None:
+		[]Missing{}
+	}
+	(Sections{
+		Phrase:       phrase,
+		Verses:       Section[Passage]{Items: verses, Total: len(all)},
+		White:        hits(phrase, writings.White),
+		WhiteBooks:   slices.Filter(missing, func(each Missing) bool { writings.ByWhite(each.Author) }),
+		Comments:     firstOf(comments, 5),
+		Pioneer:      hits(phrase, writings.Others),
+		PioneerBooks: slices.Filter(missing, func(each Missing) bool { !writings.ByWhite(each.Author) }),
+		Crosses:      firstOf(crosses, 10),
+		Related:      try related(of),
+	}, wrong)
+}
+
+func firstOf[T](all []T, limit int) Section[T] { Section[T]{Items: if len(all) > limit { all.Slice(0, limit) } else { all }, Total: len(all)} }
+
+// phraseOf is the alias that a topic is best known by, or its title.
+func phraseOf(of subject) string {
+	match of.Core {
+	case Some as core:
+		for alias in core.Value.Aliases { if alias.Canonical { return alias.Display } }
+	case None:
+	}
+	of.Title
+}
+
+func same(a Place, b Place) bool { a.Book == b.Book && a.Chapter == b.Chapter && a.Verse == b.Verse }
+
+// passages is the passages under a topic of the index, each once, and how many
+// of its names are none.
+func passages(id string) ([]Passage, int) fails Unavailable needs topics.Catalog {
+	let mut out = []Passage{}
+	let mut wrong = 0
+	let found = if id == "" {
+		None
+	} else {
+		topics.Catalog.Topic(id) catch {
+		case topics.Unavailable:
+			None
+		}
+	}
+	let topic = match found {
+	case Some as it:
+		it.Value
+	case None:
+		return (out, 0)
+	}
+	for section in topic.Sections {
+		for reference in section.References {
+			for name in reference.Osis {
+				match try passageOf(name) {
+				case Some as it:
+					let passage = it.Value
+					if !slices.Any(out, func(seen Passage) bool { same(seen.Start, passage.Start) && sameEnd(seen.End, passage.End) }) { out = out.Append(passage) }
+				case None:
+					wrong += 1
+				}
+			}
+		}
+	}
+	(out, wrong)
+}
+
+func sameEnd(a Option[Place], b Option[Place]) bool {
+	match a {
+	case Some as one:
+		match b {
+		case Some as other:
+			same(one.Value, other.Value)
+		case None:
+			false
+		}
+	case None:
+		b == None
+	}
+}
+
+// passageOf is the passage that an OSIS name has: "Dan.8.13" or
+// "Dan.8.13-Dan.9.2".
+func passageOf(name string) Option[Passage] fails Unavailable {
+	let halves = strings.Split(name, "-")
+	if len(halves) > 2 { return None }
+	let start = match try placeOf(halves[0]) {
+	case Some as place:
+		place.Value
+	case None:
+		return None
+	}
+	if len(halves) == 1 { return Some[Passage]{Value: Passage{Start: start, End: None, Label: start.Label, Text: None}} }
+	let end = match try placeOf(halves[1]) {
+	case Some as place:
+		place.Value
+	case None:
+		return None
+	}
+	if !before(start, end) { return None }
+	let to = if start.Book != end.Book { end.Label } else if start.Chapter != end.Chapter { "\(end.Chapter):\(end.Verse)" } else { "\(end.Verse)" }
+	Some[Passage]{Value: Passage{Start: start, End: Some[Place]{Value: end}, Label: start.Label + "-" + to, Text: None}}
+}
+
+func before(a Place, b Place) bool {
+	if a.Book != b.Book { return a.Book < b.Book }
+	if a.Chapter != b.Chapter { return a.Chapter < b.Chapter }
+	a.Verse < b.Verse
+}
+
+// placeOf is the verse that an OSIS name has, None for no such name. A chapter
+// or verse 0 is no place, and no page can show it.
+func placeOf(name string) Option[Place] fails Unavailable {
+	let parts = strings.Split(name, ".")
+	if len(parts) != 3 || !digits(parts[1]) || !digits(parts[2]) || !word(parts[0]) { return None }
+	let book = match bible.Named(parts[0]) {
+	case Some as found:
+		found.Value
+	case None:
+		return None
+	}
+	Some[Place]{Value: try place(book, parts[1], parts[2], name)}
+}
+
+func place(book bible.Book, chapter string, verse string, from string) Place fails Unavailable {
+	let found = Place{Book: book.Number, Chapter: whole(chapter), Verse: whole(verse), Label: book.Name + " " + chapter + ":" + verse}
+	if found.Chapter < 1 || found.Verse < 1 { return Unavailable{Reason: "no verse has the name " + from} }
+	found
+}
+
+// whole is the number that digits write, 0 for one past JavaScript's whole ones.
+func whole(text string) int {
+	let mut out = 0
+	for i in 0..len(text) {
+		out = out*10 + int(text[i]-'0')
+		if out > 9007199254740991 { return 0 }
+	}
+	out
+}
+
+func digits(text string) bool {
+	for i in 0..len(text) { if text[i] < '0' || text[i] > '9' { return false } }
+	text != ""
+}
+
+// word tells whether text is letters of ASCII, digits and underscores.
+func word(text string) bool {
+	for i in 0..len(text) {
+		let c = text[i]
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c == '_') { return false }
+	}
+	text != ""
+}
+
+// span is the most chapters that a passage is read over.
+let span = 12
+
+// textOf is the text of a passage's verses, None for one that the Bible does not
+// hold or that goes over too many chapters.
+func textOf(of Passage) Option[string] needs bible.Corpus {
+	let end = of.End.GetOr(of.Start)
+	let mut texts = []string{}
+	let mut read = 0
+	for book in of.Start.Book..end.Book+1 {
+		let from = if book == of.Start.Book { of.Start.Chapter } else { 1 }
+		let last = if book == end.Book { end.Chapter } else { bible.Books[book-1].Chapters }
+		for chapter in from..last+1 {
+			if read == span { return None }
+			read += 1
+			let verses = bible.Corpus.Chapter(book, chapter) catch {
+			case bible.Unavailable:
+				[]bible.Verse{}
+			}
+			for each in verses {
+				let at = Place{Book: book, Chapter: chapter, Verse: each.Verse, Label: ""}
+				if !before(at, of.Start) && !before(end, at) { texts = texts.Append(each.Text) }
+			}
+		}
+	}
+	if len(texts) == 0 { None } else { Some[string]{Value: strings.Join(texts, " ")} }
+}
+
+// quoted is a phrase as SQLite's text index reads one.
+func quoted(phrase string) string { "\"" + strings.ReplaceAll(phrase, "\"", "\"\"") + "\"" }
+
+// hits is the best paragraphs that hold every word of phrase, and how many hold
+// it as it is.
+func hits(phrase string, by writings.Authors) Section[Hit] needs writings.Words {
+	let items = best(phrase, by, 5)
+	let total = writings.Words.Count(quoted(phrase), by) catch {
+	case writings.Unavailable:
+		len(items)
+	}
+	Section[Hit]{Items: items, Total: total}
+}
+
+// best is the best paragraphs that hold every word of phrase. One of them that
+// nothing can cite leaves none.
+func best(phrase string, by writings.Authors, limit int) []Hit needs writings.Words {
+	let terms = match search.Worded(quoted(phrase)) {
+	case Some as some:
+		some.Value
+	case None:
+		return []Hit{}
+	}
+	let mut out = []Hit{}
+	let found = writings.Words.Holding(terms, by, limit) catch {
+	case writings.Unavailable:
+		return out
+	}
+	for each in found {
+		writings.Sound(each) catch {
+		case writings.Unavailable:
+			return []Hit{}
+		}
+		out = out.Append(Hit{Refcode: each.Paragraph.Refcode.GetOr(each.Publication.Code), BookCode: each.Publication.Code, BookTitle: each.Publication.Title, Author: each.Publication.Author, Snippet: writings.TextOf(each.Paragraph)})
+	}
+	out
+}
+
+// missingFrom is the books of citations that the store names and has no
+// paragraph of.
+func missingFrom(citations []string) []Missing needs writings.Library {
+	let mut out = []Missing{}
+	for refcode in citations {
+		let fields = javascript.Fields(refcode)
+		if len(fields) == 0 || slices.Any(out, func(seen Missing) bool { seen.Refcode == refcode }) { continue }
+		let found = writings.Library.Coded(fields[0]) catch {
+		case writings.Unavailable:
+			[]writings.Publication{}
+		}
+		if len(found) == 1 && found[0].Paragraphs == 0 && writings.Whole(found[0]) { out = out.Append(Missing{Refcode: refcode, BookCode: found[0].Code, BookTitle: found[0].Title, Author: found[0].Author}) }
+	}
+	out
+}
+
+func commentsOn(at Place) []Comment fails Unavailable needs writings.Library {
+	let mut out = []Comment{}
+	let found = writings.Library.On(at.Book, at.Chapter, at.Verse) catch {
+	case writings.Unavailable:
+		return out
+	}
+	for each in found {
+		let book = each.Publication
+		if book.Code == "" || book.Title == "" { return Unavailable{Reason: "publication \(book.ID) has no code or no title"} }
+		let refcode = each.Paragraph.Refcode.GetOr("")
+		out = out.Append(Comment{Verse: at, Refcode: if refcode == "" { book.Code } else { refcode }, BookCode: book.Code, BookTitle: book.Title, Content: writings.TextOf(each.Paragraph)})
+	}
+	out
+}
+
+func crossesOf(at Place) []Cross fails Unavailable needs study.Apparatus {
+	let mut out = []Cross{}
+	let found = study.Apparatus.References(at.Book, at.Chapter, at.Verse) catch {
+	case bible.Unavailable:
+		return out
+	}
+	for each in found {
+		match bible.BookOf(each.Book) {
+		case Some as book:
+			out = out.Append(Cross{From: at, To: try place(book.Value, "\(each.Chapter)", "\(each.Verse.GetOr(1))", "a cross-reference"), Source: each.Source, Preview: each.Preview})
+		case None:
+		}
+	}
+	out
+}
+
+// related is the pages that a topic is tied to, each once: those its page
+// names, then those the page knows to name it, then the others that do.
+func related(of subject) Section[Related] fails Unavailable needs Pages {
+	let edges = match of.Core {
+	case Some as core:
+		core.Value.Edges
+	case None:
+		[]Edge{}
+	}
+	let linking = Pages.LinkingTo(of.Slug) catch {
+	case Unavailable:
+		[]string{}
+	}
+	let mut out = []Related{}
+	for each in slices.Filter(edges, func(edge Edge) bool { !edge.Backlink }).Concat(slices.Filter(edges, func(edge Edge) bool { edge.Backlink })).Concat(slices.Transform(linking, func(slug string) Edge { Edge{Slug: slug, Backlink: true} })) {
+		if each.Slug == of.Slug || slices.Any(out, func(seen Related) bool { seen.Slug == each.Slug }) { continue }
+		let title = Pages.TitleOf(each.Slug) catch {
+		case Unavailable:
+			None
+		}
+		if title.GetOr("-") == "" { return Unavailable{Reason: "the page " + each.Slug + " has no title"} }
+		out = out.Append(Related{Slug: each.Slug, Title: title.GetOr(each.Slug), Backlink: each.Backlink})
+	}
+	Section[Related]{Items: out, Total: len(out)}
+}

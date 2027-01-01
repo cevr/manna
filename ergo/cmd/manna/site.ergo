@@ -1,0 +1,16 @@
+import exec
+import manna/artifact
+import manna/sabbathschool
+import manna/sabbathschool/web
+import os
+
+// page is what an address answers, its bytes as they are.
+func page(address string) string fails sabbathschool.Unreachable needs os.Ambient | go.Foreign { try web.Host{Programs: exec.NewHost(), Environment: os.NewHost().Environ()}.Get(address) }
+
+// release is the bytes of a published file.
+func release(address string) string fails artifact.Rejected needs os.Ambient | go.Foreign {
+	page(address) catch {
+	case sabbathschool.Unreachable as e:
+		return artifact.Rejected{Reason: address + ": " + e.Reason}
+	}
+}

@@ -4,7 +4,7 @@ import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { sourceReaderStamp } from '@manna/core/find/bun';
 import { pioneerLine, PioneerLine } from '@manna/core/pioneer-line';
-import { Console, Effect, FileSystem, Path, Schema } from 'effect';
+import { Console, Effect, FileSystem, Option, Path, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 
 /** ergo/pioneers/line.tsv is not what the TypeScript sources give. */
@@ -44,17 +44,40 @@ const table = Effect.map(stamp, (list) =>
   ].join('\n'),
 );
 
-/** Writes ergo/pioneers/line.tsv from packages/core/src/pioneer-line, or with
- *  --check fails when it is not what those sources give: an index that one
- *  binary builds reads as stale in the other then. */
+/** A fact that not every row has. */
+const fact = (name: string, value?: string | number | true) =>
+  Option.toArray(Option.map(Option.fromUndefinedOr(value), (held) => [name, held]));
+
+/** What the reader of a book needs beside its name and its year
+ *  (ergo/pioneers/reader): a fact on each line. */
+const rows = [
+  ...pioneerLine().books.flatMap((book) =>
+    [
+      ...fact('year', book.year ?? book.yearRange?.[1]),
+      ...fact('until', book.until),
+      ...fact('local', book.local),
+      ...(book.overlap?.pages ?? []).map((pages) => ['pages', ...pages]),
+      ...(book.apparatus ?? []).map(({ from, to }) => ['apparatus', from, to]),
+      ...(book.writers ?? []).map(({ from, to, author }) => ['writer', from, to, author]),
+    ].map((cells) => [book.id, ...cells].join('\t')),
+  ),
+  '',
+].join('\n');
+
+/** Writes line.tsv and reader/rows.tsv of ergo/pioneers from
+ *  packages/core/src/pioneer-line, or with --check fails when they are not what
+ *  those sources give: an index that one binary builds reads as stale in the
+ *  other then. */
 const write = Effect.fn('write')(function* (check: boolean) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const file = path.join(import.meta.dir, '..', 'ergo/pioneers/line.tsv');
-  const text = yield* table;
-  if (!check) return yield* fs.writeFileString(file, text);
-  if ((yield* fs.readFileString(file)) !== text) {
-    return yield* LineDrifted.make({ file: 'ergo/pioneers/line.tsv' });
+  for (const [name, text] of [
+    ['ergo/pioneers/line.tsv', yield* table],
+    ['ergo/pioneers/reader/rows.tsv', rows],
+  ] as const) {
+    const file = path.join(import.meta.dir, '..', name);
+    if (!check) yield* fs.writeFileString(file, text);
+    if ((yield* fs.readFileString(file)) !== text) return yield* LineDrifted.make({ file: name });
   }
   yield* Console.log(`PIONEERS EXIT: 0 (${pioneerLine().books.length} books)`);
 });

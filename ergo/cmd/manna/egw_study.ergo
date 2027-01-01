@@ -14,7 +14,7 @@ import os
 import time
 
 // `manna egw study`.
-let egwStudyCommand = command.Command{Words: []string{"egw", "study"}, Answer: command.Ported{Run: func(call) { try egwAs("study", call) }}}
+let egwStudyCommand = command.Command{Words: []string{"egw", "study"}, Run: func(call) { try egwAs("study", call) }}
 
 let egwStudyForm = arguments.Form{
 	Name:      "study",

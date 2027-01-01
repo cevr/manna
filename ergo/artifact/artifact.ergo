@@ -1,0 +1,241 @@
+// Package artifact installs a corpus that is one SQLite file: whole, proved and
+// at once, or not at all. The file itself says which release it is.
+
+import fs
+import hex
+import manna/javascript
+import manna/store
+import os
+import sha256
+import sql
+import strings
+
+// Provenance is where an installed file came from. A file that no numbered
+// release installed has no Generation.
+type Provenance { Source string, Revision string, Digest string, Generation Option[int] }
+
+// Corpus is a kind of file: its name, and whether an open one, at path, is whole
+// and of a schema that this build reads.
+type Corpus { Label string, Whole func(file store.Store, path string) bool fails store.Unavailable needs os.Ambient | go.Foreign }
+
+// Source is a place to install from: a file of this machine, the installed file
+// itself, or a published release.
+type Source = File{Path string, Label string} | Itself{Label string} | Release{Release Published}
+
+// Published is a release: its exact bytes, and its place in the order.
+type Published { URL string, Source string, Revision string, Digest string, Size int, Generation Option[int] }
+
+// Absent is a corpus that no source has.
+type Absent { Reason string }
+
+// Rejected is a file that was not installed. What was there stands.
+type Rejected { Reason string }
+
+// Active is where the file at path, an absolute one, came from, when it is
+// whole. A file with a log of writes beside it is read as a copy, for SQLite
+// would write to the original.
+func Active(corpus Corpus, path string) Option[Provenance] needs os.Ambient | go.Foreign {
+	let held = match reading(path) {
+	case Some as h:
+		h.Value
+	case None:
+		return None
+	}
+	let out = proved(corpus, held) catch {
+	case store.Unavailable:
+		None
+	}
+	held.drop()
+	out
+}
+
+func proved(corpus Corpus, held reader) Option[Provenance] fails store.Unavailable needs os.Ambient | go.Foreign {
+	let file = if held.folder == "" { try store.Open(held.path) } else { try store.OpenShared(held.path, 0) }
+	if try corpus.Whole(file, held.path) { try provenanceOf(file) } else { None }
+}
+
+func proves(corpus Corpus, path string) bool fails store.Unavailable needs os.Ambient | go.Foreign { try corpus.Whole(try store.Open(path), path) }
+
+func provenanceOf(file store.Store) Option[Provenance] fails store.Unavailable {
+	let source = try Meta(file, "corpus_source")
+	let revision = try Meta(file, "corpus_revision")
+	let digest = try Meta(file, "corpus_digest")
+	if len(source) == 0 || len(revision) == 0 || len(digest) == 0 || revision[0] == "" { return None }
+	let generation = try Meta(file, "corpus_generation")
+	Some[Provenance]{Value: Provenance{Source: source[0], Revision: revision[0], Digest: digest[0], Generation: if len(generation) == 0 { None } else { javascript.Natural(generation[0]) }}}
+}
+
+// Meta is the value under a key of a corpus's own table of facts, if any.
+func Meta(file store.Store, key string) []string fails store.Unavailable { try Column(file, "SELECT value FROM meta WHERE key = '"+key+"'") }
+
+// Column is the first column of a statement's rows, as text.
+func Column(file store.Store, statement string) []string fails store.Unavailable {
+	let mut out = []string{}
+	for row in try file.Query(statement, []sql.Value{}) { out = out.Append(store.Text(row, 0)) }
+	out
+}
+
+// Count is the number that a statement gives.
+func Count(file store.Store, statement string) int fails store.Unavailable { store.Integer((try file.Query(statement, []sql.Value{}))[0], 0) }
+
+// Sound says whether SQLite finds the file whole.
+func Sound(file store.Store) bool fails store.Unavailable { try Column(file, "PRAGMA integrity_check") == []string{"ok"} }
+
+// Any tells whether a statement, with no LIMIT of its own, gives a row.
+func Any(file store.Store, statement string) bool fails store.Unavailable { len(try file.Query(statement+" LIMIT 1", []sql.Value{})) > 0 }
+
+// Ensure installs from the first source that is there, and tells whether it did:
+// a release is not replaced by one that is not newer. What the first source has
+// is the answer, so a broken one ends the search.
+func Ensure(corpus Corpus, path string, sources []Source, fetch func(address string) string fails Rejected needs os.Ambient | go.Foreign) bool fails Absent | Rejected | Locked needs os.Ambient | go.Foreign {
+	let active = Active(corpus, path)
+	let mut lack = "no source is known"
+	for source in sources {
+		let from = match source {
+		case File as file:
+			match stamped(file.Path, file.Label) {
+			case Some as stamp:
+				stamp.Value
+			case None:
+				lack = file.Path + " is no file, or an empty one"
+				continue
+			}
+		case Itself as own:
+			match stamped(path, own.Label) {
+			case Some as stamp:
+				let mut itself = active.GetOr(stamp.Value)
+				itself.Digest = ""
+				itself
+			case None:
+				lack = path + " is no file, or an empty one"
+				continue
+			}
+		case Release as release:
+			let r = release.Release
+			Provenance{Source: r.Source, Revision: r.Revision, Digest: r.Digest, Generation: r.Generation}
+		}
+		if outranked(active, from.Generation) { return false }
+		match source {
+		case File as file:
+			try install(corpus, path, from, None, try local(file.Path))
+		case Itself:
+			try install(corpus, path, from, None, try local(path))
+		case Release as release:
+			try Install(corpus, path, release.Release, fetch)
+		}
+		return true
+	}
+	if active != None { return false }
+	return Absent{Reason: lack}
+}
+
+// outranked tells whether the active release is as new as another, or newer. One
+// without a number is older than any with.
+func outranked(active Option[Provenance], offered Option[int]) bool {
+	let held = match active {
+	case Some as a:
+		a.Value.Generation
+	case None:
+		None
+	}
+	match held {
+	case Some as h:
+		offered.GetOr(h.Value) <= h.Value
+	case None:
+		false
+	}
+}
+
+// stamped is the identity of a file of this machine, by its size and its time.
+func stamped(path string, label string) Option[Provenance] needs os.Ambient {
+	let files = fs.NewHost()
+	let info = files.Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}
+	let entry = files.ReadEntry(files.Resolve(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return None
+	}
+	if info.Dir || info.Size == 0 { return None }
+	Some[Provenance]{Value: Provenance{Source: label, Revision: "\(info.Size)-\(entry.ModTime.Milliseconds())", Digest: "", Generation: None}}
+}
+
+// local is a file's bytes. With a log of writes beside it they are a copy's, in
+// which the log is taken in.
+func local(path string) string fails Rejected needs os.Ambient | go.Foreign {
+	let unread = Rejected{Reason: path + " cannot be read"}
+	let files = fs.NewHost()
+	if !Present(path + "-wal") {
+		return files.ReadFile(path) catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+			return unread
+		}
+	}
+	let held = match copyOf(path) {
+	case Some as h:
+		h.Value
+	case None:
+		return unread
+	}
+	let out = settled(held.path) catch {
+	case store.Unavailable, fs.NotFound, fs.Denied, fs.Failed:
+		held.drop()
+		return unread
+	}
+	held.drop()
+	out
+}
+
+// settled is a file's bytes once its log is taken in.
+func settled(path string) string fails store.Unavailable | fs.NotFound | fs.Denied | fs.Failed needs os.Ambient | go.Foreign {
+	try store.Make(path, "PRAGMA journal_mode=DELETE")
+	try fs.NewHost().ReadFile(path)
+}
+
+// Install installs a release, whatever is there.
+func Install(corpus Corpus, path string, release Published, fetch func(address string) string fails Rejected needs os.Ambient | go.Foreign) fails Rejected | Locked needs os.Ambient | go.Foreign {
+	let from = Provenance{Source: release.Source, Revision: release.Revision, Digest: release.Digest, Generation: release.Generation}
+	cleared(path + ".building")
+	try install(corpus, path, from, Some[int]{Value: release.Size}, try fetch(release.URL))
+}
+
+// install proves bytes as a file beside path and then puts it in place of path.
+func install(corpus Corpus, path string, from Provenance, size Option[int], bytes string) fails Rejected | Locked needs os.Ambient | go.Foreign {
+	if size.GetOr(bytes.Len()) != bytes.Len() { return Rejected{Reason: corpus.Label + " Artifact size does not match its release manifest"} }
+	let digest = "sha256:" + hex.Encode(sha256.Sum(bytes))
+	if from.Digest != "" && from.Digest != digest { return Rejected{Reason: corpus.Label + " Artifact digest does not match its release manifest"} }
+	try Staged(path, bytes, func(building string) fails Rejected needs os.Ambient | go.Foreign {
+		let whole = proves(corpus, building) catch {
+		case store.Unavailable as e:
+			return Rejected{Reason: corpus.Label + " Artifact cannot be read: " + e.Reason}
+		}
+		if !whole { return Rejected{Reason: corpus.Label + " Artifact is not whole"} }
+		store.Make(building, stamp(Provenance{Source: from.Source, Revision: from.Revision, Digest: digest, Generation: from.Generation})) catch {
+		case store.Unavailable as e:
+			return Rejected{Reason: corpus.Label + " Artifact cannot be written: " + e.Reason}
+		}
+	})
+	fs.NewHost().Remove(path + ".provenance.json") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+	}
+}
+
+// stamp is the script that writes where a file came from into it, and leaves it
+// without a log of writes.
+func stamp(from Provenance) string {
+	let mut out = "BEGIN;CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);"
+	out += written("corpus_source", from.Source) + written("corpus_revision", from.Revision) + written("corpus_digest", from.Digest)
+	out += match from.Generation {
+	case Some as generation:
+		written("corpus_generation", "\(generation.Value)")
+	case None:
+		"DELETE FROM meta WHERE key = 'corpus_generation';"
+	}
+	out + "COMMIT;PRAGMA journal_mode=DELETE"
+}
+
+func written(key string, value string) string { "INSERT INTO meta (key, value) VALUES ('" + key + "', '" + strings.ReplaceAll(value, "'", "''") + "') ON CONFLICT(key) DO UPDATE SET value = excluded.value;" }

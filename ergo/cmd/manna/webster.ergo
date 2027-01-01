@@ -7,7 +7,7 @@ import os
 import strings
 
 // `manna webster`.
-let websterCommand = command.Command{Words: []string{"webster"}, Answer: command.Ported{Run: dictionary}}
+let websterCommand = command.Command{Words: []string{"webster"}, Run: dictionary}
 
 let entriesJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Emit JSON with query and entries"}
 
@@ -25,21 +25,17 @@ let websterForm = arguments.Form{
 	}},
 }
 
-func dictionary(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match try read(websterForm, call.Args, call) {
-	case Some as use:
-		let store = try openWebster()
-		let text = with context { webster.Dictionary: store } {
-			websterText(len(use.Value.Path) > 1, use.Value.Values) catch {
-			case webster.Unavailable as e:
-				return noWebster(e)
-			case webster.WrongLimit:
-				return os.Exit{Code: 1, Message: "manna: --limit must be a whole number from 1 to 100"}
-			}
+func dictionary(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
+	let store = try openWebster()
+	let text = with context { webster.Dictionary: store } {
+		websterText(len(call.Path) > 1, call.Values) catch {
+		case webster.Unavailable as e:
+			return noWebster(e)
+		case webster.WrongLimit:
+			return os.Exit{Code: 1, Message: "manna: --limit must be a whole number from 1 to 100"}
 		}
-		io.NewHost().Print(text)
-	case None:
 	}
+	io.NewHost().Print(text)
 }
 
 // websterText is what a lookup or, with search, a search prints.

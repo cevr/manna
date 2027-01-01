@@ -1,0 +1,40 @@
+import manna/completions
+import strings
+
+// CompletionScript is the script that completes `manna`, whose form is root,
+// in a shell.
+func CompletionScript(shell string, root Form, guide Guide) string { completions.Script(shell, described(root, []string{}, guide)) }
+
+// described is a command as a script describes it.
+func described(f Form, path []string, guide Guide) completions.Command {
+	let abouts = guide.Abouts(path)
+	let mut out = completions.Command{Name: f.Name, About: guide.Short(path).GetOr(f.About), Arguments: []completions.Argument{}, Flags: []completions.Flag{}, Commands: []completions.Command{}}
+	for a in f.Arguments { out.Arguments = out.Arguments.Append(completions.Argument{Name: a.Name, About: aboutOf(abouts, a.Name), Takes: taken(a.Kind), Variadic: variadic(a)}) }
+	for each in f.Flags {
+		let is = traits(each.Kind)
+		out.Flags = out.Flags.Append(completions.Flag{Name: each.Name, Letter: is.Letter, About: each.About, Takes: taken(is.Kind), Again: is.Repeats})
+	}
+	for each in f.Commands { out.Commands = out.Commands.Append(described(each, path.Append(each.Name), guide)) }
+	out
+}
+
+func taken(k Kind) completions.Value {
+	match k {
+	case Switch:
+		completions.Nothing
+	case Text, Texts:
+		completions.Text
+	case Whole, Positive, Within:
+		completions.Integer
+	case File, Files, Found:
+		completions.File
+	case Folder, FoundFolder:
+		completions.Folder
+	case Choice as choice:
+		completions.Choice{Words: strings.Fields(choice.Words)}
+	case Short as short:
+		taken(short.Kind)
+	case Needed as needed:
+		taken(needed.Kind)
+	}
+}

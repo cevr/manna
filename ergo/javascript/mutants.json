@@ -34,6 +34,13 @@
       "from": "if !within(ignorables, r) { return within(caseds, r) }",
       "to": "return within(caseds, r)",
       "killers": ["TextIsJavaScripts", "LowerIsJavaScripts"]
+    },
+    {
+      "name": "a-sharp-s-stays",
+      "file": "upper.ergo",
+      "from": "if len(letter) > 1 {",
+      "to": "if len(letter) > 9 {",
+      "killers": ["ACapitalMayBeMoreLetters"]
     }
   ]
 }

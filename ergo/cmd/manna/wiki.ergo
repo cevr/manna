@@ -1,4 +1,206 @@
+import fs
+import io
+import manna/arguments
+import manna/bible
+import manna/bible/concordance
 import manna/command
+import manna/notes
+import manna/study
+import index manna/topics
+import manna/topics/sqlite
+import manna/wiki
+import pages manna/wiki/sqlite
+import manna/writings
+import library manna/writings/sqlite
+import os
 
 // `manna wiki`.
-let wikiCommand = command.Command{Words: []string{"wiki"}, Answer: command.Unported}
+let wikiCommand = command.Command{Words: []string{"wiki"}, Run: runWiki}
+
+let wikiForm = arguments.Form{
+	Name:      "wiki",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{},
+	Commands:  []arguments.Form{
+		arguments.Form{
+			Name:      "topics",
+			About:     "",
+			Arguments: []arguments.Argument{},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "query", Kind: arguments.Text, About: "Filter pages by title or slug"},
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "topic",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "slug", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "matches",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "text", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+		arguments.Form{
+			Name:      "lookup",
+			About:     "",
+			Arguments: []arguments.Argument{arguments.Argument{Name: "text", Kind: arguments.Text, Count: arguments.One}},
+			Flags:     []arguments.Flag{
+				arguments.Flag{Name: "context", Kind: arguments.Text, About: "The verse the selection came from, e.g. \"Dan 8:13\""},
+				studyJSON,
+			},
+			Commands: []arguments.Form{},
+		},
+	},
+}
+
+let wikiTopicAbouts = []arguments.About{arguments.About{Argument: "slug", Text: "The topic page slug"}}
+
+let wikiMatchesAbouts = []arguments.About{arguments.About{Argument: "text", Text: "The text to match against the phrase dictionary"}}
+
+let wikiLookupAbouts = []arguments.About{arguments.About{Argument: "text", Text: "The selected text to look up"}}
+
+let wikiUsage = "Usage: manna wiki topics [--query <q>] [--json]\n       manna wiki topic <slug> [--json]\n       manna wiki matches \"<text>\" [--json]\n       manna wiki lookup \"<text>\" [--context \"<reference>\"] [--json]\n"
+
+func runWiki(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
+	let asJSON = call.Values.On("json")
+	let answer = if len(call.Path) == 1 { wikiUsage } else if call.Path[1] == "topics" { try wikiTopics(call.Values.Texts("query"), asJSON) } else if call.Path[1] == "topic" { try wikiTopic(call.Values.Texts("slug")[0], asJSON) } else if call.Path[1] == "matches" { try wikiMatches(call.Values.Texts("text")[0], asJSON) } else { try wikiLookup(call.Values.Texts("text")[0], call.Values.Texts("context"), asJSON) }
+	io.NewHost().Print(answer)
+}
+
+func noWiki(e wiki.Unavailable) os.Exit { os.Exit{Code: 1, Message: "manna: the topic pages cannot answer: " + e.Reason} }
+
+// wikiBible is the path of the Bible's store, which the topical index is in too.
+// One that is no store holds nothing: a page shows what the others have.
+func wikiBible() string fails os.Exit needs os.Ambient | go.Foreign {
+	let path = installed("bible.db")
+	fs.NewHost().Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return noWiki(wiki.Unavailable{Reason: "there is no " + path})
+	}
+	sqlite.Open(path) catch {
+	case index.Unavailable:
+		return ":memory:"
+	}
+	path
+}
+
+func wikiIndex(path string) sqlite.Store fails os.Exit needs go.Foreign {
+	sqlite.Open(path) catch {
+	case index.Unavailable as e:
+		return noWiki(wiki.Unavailable{Reason: e.Reason})
+	}
+}
+
+func wikiPages() pages.Store fails os.Exit needs os.Ambient | go.Foreign {
+	pages.Open(installed("topics.db")) catch {
+	case wiki.Unavailable as e:
+		return noWiki(e)
+	}
+}
+
+// wikiWritings is the store of the writings, None with a warning where it does
+// not open: then a page shows what was written for it alone.
+func wikiWritings() Option[library.Library] needs os.Ambient | go.Foreign {
+	let found = library.OpenWritten(installed("egw-paragraphs.db")) catch {
+	case writings.Unavailable:
+		with context { io.Stderr: io.NewErrors() } { notes.Warn("wiki.sectionSources.degraded-to-not-wired") }
+		return None
+	}
+	Some[library.Library]{Value: found}
+}
+
+func wikiTopics(query []string, asJSON bool) string fails os.Exit needs os.Ambient | go.Foreign {
+	let found = with context { wiki.Pages: try wikiPages(), index.Catalog: try wikiIndex(try wikiBible()) } {
+		wikiWritings()
+		wiki.List(if len(query) == 0 { "" } else { query[0] }) catch {
+		case wiki.Unavailable as e:
+			return noWiki(e)
+		}
+	}
+	if asJSON { wiki.ListingJSON(found) } else { wiki.ListingText(found) }
+}
+
+func wikiTopic(slug string, asJSON bool) string fails os.Exit needs os.Ambient | go.Foreign {
+	let path = try wikiBible()
+	let written = try wikiPages()
+	let found = match wikiWritings() {
+	case Some as books:
+		with context { wiki.Pages: written, index.Catalog: try wikiIndex(path), bible.Corpus: try studiedBible(path), study.Apparatus: try studiedApparatus(path), writings.Library: books.Value, writings.Words: books.Value } { wiki.Open(slug) } catch {
+		case wiki.Unavailable as e:
+			return noWiki(e)
+		}
+	case None:
+		with context { wiki.Pages: written } { wiki.OpenAlone(slug) } catch {
+		case wiki.Unavailable as e:
+			return noWiki(e)
+		}
+	}
+	for _ in 0..found.Wrong { with context { io.Stderr: io.NewErrors() } { notes.Warn("wiki.keyVerses.rejected-osis-token") } }
+	if asJSON { wiki.TopicJSON(found) } else { wiki.TopicText(found) }
+}
+
+func wikiMatches(text string, asJSON bool) string fails os.Exit needs os.Ambient | go.Foreign {
+	try wikiBible()
+	let book = with context { wiki.Pages: try wikiPages() } {
+		wikiWritings()
+		wiki.PhraseBook() catch {
+		case wiki.Unavailable as e:
+			return noWiki(e)
+		}
+	}
+	let spans = wiki.Matches(book.Phrases, text)
+	if asJSON { wiki.SpansJSON(spans) } else { wiki.SpansText(text, spans, book.Closed) }
+}
+
+func wikiLookup(text string, from []string, asJSON bool) string fails os.Exit needs os.Ambient | go.Foreign {
+	let at = if len(from) == 0 {
+		None
+	} else {
+		match bible.Parse(from[0]) {
+		case bible.Single as single:
+			Some[bible.Single]{Value: single}
+		case _:
+			return os.Exit{Code: 1, Message: "manna: Not a single-verse --context: \"" + from[0] + "\". Try a form like \"Dan 8:13\"."}
+		}
+	}
+	let selected = match wiki.Selected(text) {
+	case Some as some:
+		some.Value
+	case None:
+		return os.Exit{Code: 1, Message: "manna: Nothing to look up: the text argument is empty."}
+	}
+	let found = try wikiFound(selected, at)
+	if asJSON { wiki.FoundJSON(found) } else { wiki.FoundText(found) }
+}
+
+// wikiFound answers a lookup from the stores that open. The original opens those
+// of a page twice for it, and so warns twice.
+func wikiFound(text string, at Option[bible.Single]) wiki.Found fails os.Exit needs os.Ambient | go.Foreign {
+	let path = wikiBible() catch {
+	case os.Exit:
+		with context { io.Stderr: io.NewErrors() } { notes.Warn("wiki.sectionSources.degraded-to-not-wired") }
+		return with context { wiki.Pages: pages.Nowhere } { wiki.LookupAlone(text) }
+	}
+	let written = pages.Open(installed("topics.db")) catch {
+	case wiki.Unavailable:
+		pages.Nowhere
+	}
+	wikiWritings()
+	match wikiWritings() {
+	case Some as books:
+		with context { wiki.Pages: written, index.Catalog: try wikiIndex(path), bible.Corpus: try studiedBible(path), concordance.Lexicon: try studiedBible(path), study.Apparatus: try studiedApparatus(path), writings.Words: books.Value } { wiki.Lookup(text, at) }
+	case None:
+		with context { wiki.Pages: written } { wiki.LookupAlone(text) }
+	}
+}

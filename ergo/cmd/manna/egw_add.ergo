@@ -7,11 +7,10 @@ import manna/egw/local
 import manna/egw/shelf
 import manna/store
 import os
-import strings
 import time
 
 // `manna egw add`.
-let egwAddCommand = command.Command{Words: []string{"egw", "add"}, Answer: command.Ported{Run: func(call) { try egwAs("add", call) }}}
+let egwAddCommand = command.Command{Words: []string{"egw", "add"}, Run: func(call) { try egwAs("add", call) }}
 
 let egwStoreFlag = arguments.Flag{Name: "db", Kind: arguments.Text, About: "Paragraph database to write (default: EGW_PARAGRAPH_DB, else ~/.bible/egw-paragraphs.db)"}
 let egwLocalJSON = arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output the report as JSON"}
@@ -24,38 +23,7 @@ let egwAddForm = arguments.Form{
 	Commands:  []arguments.Form{},
 }
 
-// egwWriterHelp is a help text with what the arguments of the commands that
-// write are for, and relink's whole description, which the form of a command
-// does not say.
-func egwWriterHelp(help string) string {
-	let mut out = help
-	for said in [][]string{
-		[]string{"\n  folder directory    ", "A local-book folder: book.json and paragraphs.jsonl"},
-		[]string{"egw remove [flags] <code>\n\nARGUMENTS\n  code string    ", "The local book's code"},
-		[]string{"\n  code... string    ", "Book codes to relink (default: every installed book)"},
-		[]string{"DESCRIPTION\n  " + egwRelinkForm.About, egwRelinkMore},
-	} {
-		out = strings.ReplaceAll(out, said[0], said[0]+said[1])
-	}
-	out
-}
-
-let egwRelinkMore = ". Run it when a download, a sync or an add says links wait for the KJV, once the KJV (book 1965) is in the corpus, and after a new version changes how links are read"
-
-// egwPlaced is where the folder of a book is. One that is missing is found out
-// when it is read.
-func egwPlaced(path string) arguments.Place needs os.Ambient {
-	let folder = os.NewHost().Getwd() catch {
-	case os.NoWorkdir:
-		return arguments.NoFile{Reason: "a path from the working directory, which cannot be found"}
-	}
-	let whole = filepath.AbsFrom(folder, path)
-	let info = fs.NewHost().Stat(whole) catch {
-	case fs.NotFound, fs.Denied, fs.Failed:
-		return arguments.At{Path: whole}
-	}
-	if info.Dir { arguments.At{Path: whole} } else { arguments.NoFile{Reason: "Path is not a directory: " + whole} }
-}
+let egwAddAbouts = []arguments.About{arguments.About{Argument: "folder", Text: "A local-book folder: book.json and paragraphs.jsonl"}}
 
 // egwStore is the store that `--db` names, or the one that every egw command
 // reads.

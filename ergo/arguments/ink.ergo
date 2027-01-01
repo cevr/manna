@@ -1,0 +1,19 @@
+// Ink is how a text is drawn: Plain, or Coloured as on a terminal.
+type Ink = Plain{} | Coloured{}
+
+func bold(ink Ink, text string) string { ink.drawn("\x1b[1m", text) }
+
+func dim(ink Ink, text string) string { ink.drawn("\x1b[2m", text) }
+
+func cyan(ink Ink, text string) string { ink.drawn("\x1b[36m", text) }
+
+func green(ink Ink, text string) string { ink.drawn("\x1b[32m", text) }
+
+func error(ink Ink, text string) string { ink.drawn("\x1b[1m\x1b[31m", text) }
+
+func drawn(ink Ink, code string, text string) string { if ink == Plain { text } else { code + text + ink.reset() } }
+
+func reset(ink Ink) string { if ink == Plain { "" } else { "\x1b[0m" } }
+
+// VersionText is what --version prints: version is its number and its commit.
+func VersionText(version string, ink Ink) string { ink.bold("manna") + " " + ink.dim("v") + ink.bold(version) + "\n" }

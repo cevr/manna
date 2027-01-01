@@ -1,0 +1,84 @@
+// Package wiki is the topic pages: each is a topic's written core, where it has
+// one, and under it what the other stores hold on the topic. Lookup (lookup.ergo)
+// answers a selected text from the same stores.
+
+import manna/topics
+import slices
+
+// Status is whether a page has a core that was written for it or is made from
+// the topical index of the Bible alone.
+type Status = Flagship{} | Indexed{}
+
+// Summary is a page as a list shows it.
+type Summary { Slug string, Title string, Status Status }
+
+// Alias is a phrase that a text may have for a topic.
+type Alias { Alias string, Display string, Canonical bool }
+
+// Edge is a tie to another topic: written in the page, or a page that has this
+// one in its own.
+type Edge { Slug string, Backlink bool }
+
+// Core is what was written for a page.
+type Core { Thesis []Block, Body []Block, Aliases []Alias, Edges []Edge }
+
+// Written is a page with its core. CatalogID is the topic of the topical index
+// that is the same one.
+type Written { Slug string, Title string, Core Core, CatalogID Option[string] }
+
+// Phrase is an alias with the page that it stands for.
+type Phrase { Alias string, Display string, Slug string, Canonical bool }
+
+// Unavailable is a store that cannot answer, or that holds what no page can,
+// with why.
+type Unavailable { Reason string }
+
+// Pages is a store of the written pages.
+type Pages {
+	// Closed is why the store is not to be read: it is not installed, or of a
+	// schema that came after this program. Then only TitleOf and LinkingTo
+	// answer.
+	Closed() Option[string] fails Unavailable,
+	// Listed is the pages in their order: those whose title or slug holds text,
+	// in either case.
+	Listed(text string) []Summary fails Unavailable,
+	Page(slug string) Option[Written] fails Unavailable,
+	TitleOf(slug string) Option[string] fails Unavailable,
+	// LinkingTo is the pages that have slug among their edges.
+	LinkingTo(slug string) []string fails Unavailable,
+	// Phrases is every alias, by its text.
+	Phrases() []Phrase fails Unavailable,
+}
+
+// listLimit and searchLimit are the most topics of the index that a list of all
+// and a search give.
+let listLimit = 250
+
+let searchLimit = 100
+
+// Listing is a list of pages, and why the written ones are not in it.
+type Listing { Topics []Summary, Closed Option[string] }
+
+// List is the written pages and then the other topics, those that match query or,
+// for one without a letter, the first of them all.
+func List(query string) Listing fails Unavailable needs Pages | topics.Catalog {
+	let closed = try Pages.Closed()
+	let text = topics.Plain(query)
+	let mut out = if closed == None { try Pages.Listed(text) } else { []Summary{} }
+	let written = slices.Transform(out, func(each Summary) string { each.Slug })
+	for each in try indexed(text) {
+		if !slices.Contains(written, each.ID) { out = out.Append(Summary{Slug: each.ID, Title: each.Name, Status: Indexed}) }
+	}
+	Listing{Topics: out, Closed: closed}
+}
+
+func asked(text string) []topics.Summary fails topics.Unavailable needs topics.Catalog { if text == "" { try topics.Catalog.Starting("", listLimit) } else { try topics.Catalog.Matching(text, searchLimit) } }
+
+func indexed(text string) []topics.Summary fails Unavailable needs topics.Catalog {
+	let found = asked(text) catch {
+	case topics.Unavailable as e:
+		return Unavailable{Reason: e.Reason}
+	}
+	for each in found { if each.ID == "" || each.Name == "" { return Unavailable{Reason: "the topical index holds a topic without a name"} } }
+	found
+}

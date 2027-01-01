@@ -1,0 +1,131 @@
+import json
+import manna/bible
+import manna/javascript
+import manna/schema
+import manna/study
+import slices
+
+type listingOut { Topics []summaryOut, Count int, Unavailable json.Nullable[string] }
+type summaryOut { Slug string, Title string, Status string }
+
+// ListingJSON is a list as `manna wiki topics --json` prints it.
+func ListingJSON(l Listing) string {
+	javascript.JSON(listingOut{
+		Topics:      slices.Transform(l.Topics, func(each Summary) summaryOut { summaryOut{Slug: each.Slug, Title: each.Title, Status: statusText(each.Status)} }),
+		Count:       len(l.Topics),
+		Unavailable: match l.Closed {
+		case Some as reason:
+			json.NonNull[string]{Value: reason.Value}
+		case None:
+			json.Null
+		},
+	})
+}
+
+// SpansJSON is phrases in a text as `manna wiki matches --json` prints them.
+func SpansJSON(spans []Span) string { javascript.JSON(spans) }
+
+type edgeOut { Slug string, Kind string }
+type coreOut { Thesis []Block, Body []Block, Aliases []Alias, Edges []edgeOut }
+type placeOut { Book int, Chapter int, Verse int, Label string, Text schema.OptionJSON[string] }
+type passageOut { Start placeOut, End schema.OptionJSON[placeOut], Label string, Text schema.OptionJSON[string] }
+type hitOut { Refcode string, BookCode string, BookTitle string, Author string, Snippet schema.OptionJSON[string], Absence schema.OptionJSON[string] }
+type commentOut { Verse placeOut, Refcode string, BookCode string, BookTitle string, Content string }
+type crossOut { From placeOut, To placeOut, Source string, Preview schema.OptionJSON[string] }
+type relatedOut { Slug string, Title string, Kind string }
+type handoffOut { Query string, Scope string }
+type missingOut { Refcode string, BookCode string, BookTitle string, Author string, Absence string }
+type sectionOut[T] { Kind string "_tag", Items []T, Total int, DefaultOpen bool }
+type writingsOut { Kind string "_tag", Items []hitOut, Total int, DefaultOpen bool, Handoff schema.OptionJSON[handoffOut], MissingBooks []missingOut }
+type topicOut { Slug string, Title string, Status string, Core schema.OptionJSON[coreOut], Sections (sectionOut[passageOut], writingsOut, sectionOut[commentOut], writingsOut, sectionOut[crossOut], sectionOut[relatedOut]), Unavailable schema.OptionJSON[string], SectionsUnavailable schema.OptionJSON[string] }
+
+// TopicJSON is a page as `manna wiki topic --json` prints it.
+func TopicJSON(t Topic) string {
+	let of = t.Sections.GetOr(noSections)
+	let wired = t.Sections != None
+	javascript.JSON(topicOut{
+		Slug:   t.Slug,
+		Title:  t.Title,
+		Status: statusText(statusOf(t)),
+		Core:   schema.OptionOf(match t.Core {
+		case Some as core:
+			Some[coreOut]{Value: coreOut{Thesis: core.Value.Thesis, Body: core.Value.Body, Aliases: core.Value.Aliases, Edges: slices.Transform(core.Value.Edges, func(each Edge) edgeOut { edgeOut{Slug: each.Slug, Kind: kindText(each.Backlink)} })}}
+		case None:
+			None
+		}),
+		Sections: (
+			sectionOut[passageOut]{Kind: "key-verses", Items: slices.Transform(of.Verses.Items, passageJSON), Total: of.Verses.Total, DefaultOpen: true},
+			writingsJSON("egw-statements", of.White, of.WhiteBooks, if wired { Some[handoffOut]{Value: handoffOut{Query: of.Phrase, Scope: "egw"}} } else { None }),
+			sectionOut[commentOut]{Kind: "commentary", Items: slices.Transform(of.Comments.Items, func(each Comment) commentOut { commentOut{Verse: placeJSON(each.Verse), Refcode: each.Refcode, BookCode: each.BookCode, BookTitle: each.BookTitle, Content: each.Content} }), Total: of.Comments.Total, DefaultOpen: false},
+			writingsJSON("pioneer-witnesses", of.Pioneer, of.PioneerBooks, if wired { Some[handoffOut]{Value: handoffOut{Query: of.Phrase, Scope: "pioneer"}} } else { None }),
+			sectionOut[crossOut]{Kind: "cross-references", Items: slices.Transform(of.Crosses.Items, func(each Cross) crossOut { crossOut{From: placeJSON(each.From), To: placeJSON(each.To), Source: each.Source, Preview: schema.OptionOf(each.Preview)} }), Total: of.Crosses.Total, DefaultOpen: false},
+			sectionOut[relatedOut]{Kind: "related-topics", Items: slices.Transform(of.Related.Items, func(each Related) relatedOut { relatedOut{Slug: each.Slug, Title: each.Title, Kind: kindText(each.Backlink)} }), Total: of.Related.Total, DefaultOpen: false},
+		),
+		Unavailable:         schema.OptionOf(t.Closed),
+		SectionsUnavailable: schema.OptionOf(unwired(t)),
+	})
+}
+
+func passageJSON(each Passage) passageOut {
+	passageOut{Start: placeJSON(each.Start), End: schema.OptionOf(match each.End {
+	case Some as end:
+		Some[placeOut]{Value: placeJSON(end.Value)}
+	case None:
+		None
+	}), Label: each.Label, Text: schema.OptionOf(each.Text)}
+}
+
+func writingsJSON(kind string, hits Section[Hit], missing []Missing, handoff Option[handoffOut]) writingsOut {
+	writingsOut{
+		Kind:  kind,
+		Items: slices.Transform(hits.Items, func(each Hit) hitOut {
+			hitOut{Refcode: each.Refcode, BookCode: each.BookCode, BookTitle: each.BookTitle, Author: each.Author, Snippet: schema.OptionOf(Some[string]{Value: each.Snippet}), Absence: schema.OptionOf[string](None)}
+		}),
+		Total:        hits.Total,
+		DefaultOpen:  false,
+		Handoff:      schema.OptionOf(handoff),
+		MissingBooks: slices.Transform(missing, func(each Missing) missingOut { missingOut{Refcode: each.Refcode, BookCode: each.BookCode, BookTitle: each.BookTitle, Author: each.Author, Absence: "not-installed"} }),
+	}
+}
+
+func placeJSON(at Place) placeOut { placeOut{Book: at.Book, Chapter: at.Chapter, Verse: at.Verse, Label: at.Label, Text: schema.OptionOf[string](None)} }
+
+func statusText(status Status) string {
+	match status {
+	case Flagship:
+		"flagship"
+	case Indexed:
+		"catalog"
+	}
+}
+
+func kindText(backlink bool) string { if backlink { "backlink" } else { "authored" } }
+
+type referenceOut { Kind string "_tag", Book int, Chapter int, Verse int }
+type matchOut { Slug string, Display string, Alias string, Kind string, Canonical bool }
+type rootOut { Word string, Entry schema.OptionJSON[study.EntryJSON] }
+type verseOut { Reference referenceOut, Label string, Text string }
+type catalogOut { Slug string, Name string, Status string }
+type foundOut { Text string, Topics []matchOut, Strongs []rootOut, Verses []verseOut, Writings []Hit, Catalog []catalogOut, LonePeek bool }
+
+// FoundJSON is a lookup as `manna wiki lookup --json` prints it.
+func FoundJSON(f Found) string {
+	javascript.JSON(foundOut{
+		Text:    f.Text,
+		Topics:  slices.Transform(f.Topics, func(each Match) matchOut { matchOut{Slug: each.Slug, Display: each.Display, Alias: each.Alias, Kind: matchText(each), Canonical: each.Canonical} }),
+		Strongs: slices.Transform(f.Roots, func(each Root) rootOut {
+			rootOut{Word: each.Word, Entry: schema.OptionOf(match each.Entry {
+			case Some as entry:
+				Some[study.EntryJSON]{Value: study.EntryOf(entry.Value)}
+			case None:
+				None
+			})}
+		}),
+		Verses:   slices.Transform(f.Verses, func(each bible.Verse) verseOut { verseOut{Reference: referenceOut{Kind: "verse", Book: each.Book, Chapter: each.Chapter, Verse: each.Verse}, Label: bible.Reference(each), Text: each.Text} }),
+		Writings: f.Hits,
+		Catalog:  slices.Transform(f.Catalog, func(each Summary) catalogOut { catalogOut{Slug: each.Slug, Name: each.Title, Status: statusText(each.Status)} }),
+		LonePeek: f.Lone,
+	})
+}
+
+func matchText(each Match) string { if each.Exact { "exact" } else { "fuzzy" } }

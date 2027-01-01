@@ -1,0 +1,45 @@
+import manna/artifact
+import manna/javascript
+import manna/store
+import manna/webster
+import os
+import sql
+
+// Artifact is the dictionary as a file that is installed.
+let Artifact = artifact.Corpus{Label: "Webster", Whole: whole}
+
+type fact { key string, value string }
+
+// facts is what a whole file says of itself.
+let facts = []fact{
+	fact{key: "schema_version", value: webster.SchemaVersion},
+	fact{key: "edition", value: webster.Edition},
+	fact{key: "source_url", value: webster.SourceURL},
+	fact{key: "projection_version", value: webster.ProjectionVersion},
+	fact{key: "source_revision", value: webster.SourceRevision},
+	fact{key: "source_sha256", value: webster.SourceDigest},
+	fact{key: "licence", value: webster.Licence},
+	fact{key: "source_records", value: "\(webster.Records)"},
+	fact{key: "notice", value: webster.Notice},
+}
+
+// whole takes a census: every entry with its number, its key and its text as
+// this build derives them, the two words that stand twice and three times, and
+// an index of the texts that finds one and is sound.
+func whole(file store.Store, path string) bool fails store.Unavailable needs os.Ambient | go.Foreign {
+	for each in facts {
+		if try artifact.Meta(file, each.key) != []string{each.value} { return false }
+	}
+	if !try artifact.Sound(file) { return false }
+	let mut at = 0
+	for row in try file.Query("SELECT id, headword, key, source_html, definition FROM entries ORDER BY id", []sql.Value{}) {
+		at += 1
+		let (headword, html) = (store.Text(row, 1), store.Text(row, 3))
+		if store.Integer(row, 0) != at || store.Text(row, 2) != webster.Key(headword) || javascript.Trim(html) == "" { return false }
+		if store.Text(row, 4) != webster.Definition(headword, html) { return false }
+	}
+	if at != webster.Records || try artifact.Count(file, "SELECT count(DISTINCT key) FROM entries") != webster.Keys { return false }
+	if try artifact.Column(file, "SELECT key || ' ' || count(*) FROM entries GROUP BY key HAVING count(*) > 1 ORDER BY key") != []string{"anticonstitutional 2", "counter-revolution 3"} { return false }
+	if try artifact.Count(file, "SELECT count(*) FROM entries_fts JOIN entries e ON e.id = entries_fts.rowid WHERE entries_fts MATCH 'definition : disheartened' AND e.key = 'dismayed'") != 1 { return false }
+	artifact.Altered(path, "INSERT INTO entries_fts(entries_fts, rank) VALUES ('integrity-check', 1)")
+}

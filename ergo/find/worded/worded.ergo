@@ -1,0 +1,122 @@
+// Package worded reads the verses that a text names in words, with their
+// chapter and book: "the 18th and 19th verses of the 6th chapter of Ephesians",
+// "the third chapter of Genesis and fifteenth verse", "the fourth verse of the
+// ninetieth Psalm".
+
+import manna/bible
+import manna/javascript
+import manna/pattern
+import slices
+import strconv
+import strings
+
+// Verse is a verse that a text names.
+type Verse { Book int, Chapter int, Verse int }
+
+let units = []string{"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"}
+
+let teens = []string{"tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth"}
+
+let tens = []string{"twent", "thirt", "fort", "fift", "sixt", "sevent", "eight", "ninet"}
+
+// Reader holds the patterns and the number of each ordinal in words.
+type Reader { named []pattern.Pattern, listed pattern.Pattern, hundred pattern.Pattern, worded Map[string, int], books Map[string, int] }
+
+let hundred = "(?:(?:one|a)\\s+)?hundred\\s+and\\s+"
+
+func NewReader() Reader {
+	let mut worded = Map[string, int]{}
+	let mut words = []string{}
+	for i, word in units.Concat(teens) {
+		worded[word] = i + 1
+		words = words.Append(word)
+	}
+	for i, stem in tens {
+		worded[stem+"ieth"] = (i + 2) * 10
+		words = words.Append(stem + "ieth")
+		for one, unit in units {
+			worded[stem+"y-"+unit] = (i+2)*10 + one + 1
+			words = words.Append(stem + "y-" + unit)
+		}
+	}
+	words = slices.SortStableFunc(words, func(a string, b string) int { len(b) - len(a) })
+	let ordinal = "(?:\\d{1,3}(?:st|nd|rd|th|d)|(?:" + hundred + ")?(?:" + strings.Join(words, "|") + "))\\b"
+	let verses = "(?<verses>" + ordinal + "(?:\\s*(?:,\\s*and\\b|,|\\band\\b|\\bto\\b)\\s*(?:the\\s+)?" + ordinal + ")*),?\\s+verses?\\b"
+	let mut names = []string{"Psalms"}
+	let mut books = Map[string, int]{"psalm": 19}
+	for book in bible.Books {
+		books[javascript.Lower(book.Name)] = book.Number
+		let name = strings.TrimLeft(book.Name, "123 ")
+		if !slices.Contains(names.Slice(1, len(names)), name) { names = names.Append(name) }
+	}
+	let book = "(?:(?:the\\s+)?(?:book|gospel|epistle|prophecy)\\s+(?:of|by|to)\\s+(?:the\\s+)?)?(?<book>(?:(?:first|second|third|[1-3](?:st|nd|rd|d)?|I{1,3})\\s+)?(?:" + strings.Join(names, "|") + "))\\b"
+	Reader{
+		named: []pattern.Pattern{
+			pattern.Folding("\\b" + verses + "\\s+(?:of|in)\\s+(?:the\\s+)?(?<chapter>" + ordinal + ")\\s+chapter\\s+(?:of|in|to)\\s+(?:the\\s+)?" + book),
+			pattern.Folding("\\b(?<chapter>" + ordinal + ")\\s+chapter\\s+(?:of|in|to)\\s+(?:the\\s+)?" + book + ",?\\s+(?:and\\s+)?(?:the\\s+)?" + verses),
+			pattern.Folding("\\b" + verses + "\\s+(?:of|in)\\s+(?:the\\s+)?(?<chapter>" + ordinal + ")\\s+(?<book>Psalm)\\b"),
+		},
+		listed:  pattern.Folding("(?<to>\\bto\\s+(?:the\\s+)?)?(?<ordinal>" + ordinal + ")"),
+		hundred: pattern.New("^" + hundred),
+		worded:  worded,
+		books:   books,
+	}
+}
+
+// In is the verses that a text names, in the order of the forms that name them.
+// Every form has one of two words; the long s is an s in them.
+func In(r Reader, text string) []Verse {
+	let mut out = []Verse{}
+	let low = strings.ReplaceAll(strings.ToLower(text), "ſ", "s")
+	if !strings.Contains(low, "chapter") && !strings.Contains(low, "psalm") || !strings.Contains(low, "verse") { return out }
+	for form in r.named {
+		for m in form.All(text) {
+			let chapter = numberOf(r, m.Named("chapter").GetOr(""))
+			let book = bookOf(r, m.Named("book").GetOr(""))
+			let last = bible.LastVerse(book, chapter).GetOr(0)
+			for verse in listed(r, m.Named("verses").GetOr("")) {
+				if verse >= 1 && verse <= last { out = out.Append(Verse{Book: book, Chapter: chapter, Verse: verse}) }
+			}
+		}
+	}
+	out
+}
+
+// numberOf is the number of an ordinal: "18th", "hundred and nineteenth".
+func numberOf(r Reader, ordinal string) int {
+	let printed = javascript.Lower(ordinal)
+	let mut digits = 0
+	for digits < len(printed) && printed[digits] >= '0' && printed[digits] <= '9' { digits += 1 }
+	if digits > 0 {
+		return strconv.Atoi(strings.Slice(printed, 0, digits)) catch {
+		case _:
+			0
+		}
+	}
+	let small = r.hundred.Replace(printed, "")
+	(if small == printed { 0 } else { 100 }) + r.worded.Get(small).GetOr(0)
+}
+
+// ordinals is the numbers before a book's name, by their figure.
+let ordinals = Map[string, string]{"1st": "1", "first": "1", "i": "1", "2nd": "2", "2d": "2", "second": "2", "ii": "2", "3rd": "3", "3d": "3", "third": "3", "iii": "3"}
+
+// bookOf is the number of a book by its printed name, 0 for no book.
+func bookOf(r Reader, printed string) int {
+	let mut words = javascript.Fields(javascript.Lower(printed))
+	if len(words) > 1 { words[0] = ordinals.Get(words[0]).GetOr(words[0]) }
+	r.books.Get(strings.Join(words, " ")).GetOr(0)
+}
+
+// listed is the numbers that a list of ordinals names, with those between two
+// that "to" joins.
+func listed(r Reader, list string) []int {
+	let mut out = []int{}
+	let mut before Option[int] = None
+	for m in r.listed.All(list) {
+		let number = numberOf(r, m.Named("ordinal").GetOr(""))
+		let first = if m.Named("to") == None { number } else { before.GetOr(number-1) + 1 }
+		for each in first..number+1 { out = out.Append(each) }
+		before = Some[int]{Value: number}
+	}
+	out
+}

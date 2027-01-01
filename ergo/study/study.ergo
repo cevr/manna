@@ -4,6 +4,7 @@
 
 import manna/bible
 import manna/writings
+import slices
 import strings
 
 // Word is one word of a verse, with the numbers of the words it translates.
@@ -19,6 +20,8 @@ type Note { Index int, Kind string, Phrase string, Text string }
 
 // Apparatus is what stands beside the text of a Bible, a verse at a time.
 type Apparatus {
+	// Words is the words of a verse. A number may be one that no dictionary
+	// has an entry for.
 	Words(book int, chapter int, verse int) []Word fails bible.Unavailable,
 	References(book int, chapter int, verse int) []Reference fails bible.Unavailable,
 	Notes(book int, chapter int, verse int) []Note fails bible.Unavailable,
@@ -73,13 +76,27 @@ func OnVerse(at bible.Single) Verse fails bible.Unavailable | writings.Unavailab
 		Chapter:       at.Chapter,
 		Number:        at.Verse,
 		Text:          text,
-		Words:         words,
+		Words:         slices.Transform(words, numbered),
 		References:    references,
 		Notes:         notes,
 		Commentary:    parted.Commentary,
 		Parallels:     shown,
 		ParallelCount: len(parted.Parallels),
 	}
+}
+
+// numbered is a word without the numbers that no dictionary has an entry for,
+// such as "H1234a", a variant.
+func numbered(word Word) Word {
+	let mut numbers = []string{}
+	for each in word.Strongs {
+		match NumberOf(each) {
+		case Some as number:
+			numbers = numbers.Append(number.Value)
+		case None:
+		}
+	}
+	Word{..word, Strongs: numbers}
 }
 
 func textOf(at bible.Single) Option[string] fails bible.Unavailable needs bible.Corpus {

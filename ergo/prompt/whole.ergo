@@ -1,0 +1,73 @@
+import manna/javascript
+import strings
+
+// counting is a number being typed, and what was wrong with it at Enter.
+type counting { text string, wrong string }
+
+// Whole asks for a whole number and gives it as JavaScript writes it; least is
+// the smallest that it may be.
+func Whole[R](screen Screen[R], message string, start string, least Option[int]) string fails Quit needs R {
+	let i = ink{on: screen.Coloured}
+	try ask(screen, asked[counting, string]{
+		start: counting{text: start, wrong: ""},
+		draw:  func(state) {
+			let under = if state.wrong == "" { "" } else { "\x1b[s\n" + i.drawn("›", red) + " " + i.drawn(state.wrong, "\x1b[3m"+red) + "\x1b[u" }
+			i.heading(message, i.drawn(state.text, if state.wrong == "" { underlined + cyan } else { red })) + under
+		},
+		plain: func(state) { plain(message, state.text) },
+		wrong: func(state) { if state.wrong == "" { "" } else { "› " + state.wrong } },
+		press: func(state, press) { numbering(state.text, press, least) },
+		done:  func(state, _) { i.answered(message, state.text) + "\n" },
+	})
+}
+
+func numbering(text string, press Press, least Option[int]) step[counting, string] {
+	if press.Ctrl && press.Name == "u" { return now("") }
+	match press.Name {
+	case "backspace":
+		if text == "" { Beep } else { now(strings.Slice(text, 0, len(text)-1)) }
+	case "k", "up":
+		now(stepped(text, 1.0))
+	case "j", "down":
+		now(stepped(text, -1.0))
+	case "return":
+		match whole(text) {
+		case Some as n:
+			match least {
+			case Some as floor:
+				if n.Value < float64(floor.Value) { return Next{State: counting{text: text, wrong: javascript.Numeral(n.Value) + " must be greater than or equal to \(floor.Value)"}} }
+			case None:
+			}
+			Submit{Value: javascript.Numeral(n.Value)}
+		case None:
+			Next{State: counting{text: text, wrong: "Must provide an integer value"}}
+		}
+	case _:
+		if text == "" && press.Text == "-" { return now("-") }
+		match whole(text + press.Text) {
+		case Some as n:
+			now(javascript.Numeral(n.Value))
+		case None:
+			Beep
+		}
+	}
+}
+
+func now(text string) step[counting, string] { Next{State: counting{text: text, wrong: ""}} }
+
+func stepped(text string, by float64) string { javascript.Numeral(whole(text).GetOr(0.0) + by) }
+
+// whole is the number that a text starts with: `parseInt(text)`.
+func whole(text string) Option[float64] {
+	let trimmed = javascript.Trim(text)
+	let minus = strings.HasPrefix(trimmed, "-")
+	let digits = if minus || strings.HasPrefix(trimmed, "+") { trimmed[1:len(trimmed)] } else { trimmed }
+	if digits == "0x" || digits == "0X" { return None }
+	let mut n = 0.0
+	let mut at = 0
+	for at < len(digits) && digits[at] >= '0' && digits[at] <= '9' {
+		n = n*10.0 + float64(int(digits[at])-48)
+		at += 1
+	}
+	if at == 0 { None } else { Some[float64]{Value: if minus { -n } else { n }} }
+}

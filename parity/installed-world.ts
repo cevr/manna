@@ -102,6 +102,16 @@ export const INSTALLED = [
   'link-was',
 ];
 
+/** What `manna init` installs from: an install holds those that the TypeScript build
+ *  it is made beside ships. */
+export const SHIPPED = [
+  'data/topics.db',
+  'data/webster.db',
+  'data/webster.manifest.json',
+  'data/webster1828-LICENSE.txt',
+  'data/webster1828-NOTICE.md',
+];
+
 /** A world as the installed command meets it: nothing names the CLI's root and
  *  nothing is loaded into the TypeScript binary. */
 export const asInstalled = ({ dir, env }: World): World => {

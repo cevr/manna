@@ -1,34 +1,31 @@
 import filepath
 import io
 import manna/arguments
-import manna/command
 import os
+import strings
 
-// read is what a line asks of the command form, whose arguments are args. The
-// help text and a refusal are printed here, and then there is no Use. The
-// original answers what only it does, and any help text that it would colour.
-func read(form arguments.Form, args []string, call command.Call) Option[arguments.Use] fails os.Exit needs os.Ambient | go.Foreign | command.Original { try used(arguments.ReadPlaced(form, call.Verbose, args, placed), call) }
+// printHelp prints the help text of the command at path.
+func printHelp(path []string) needs os.Ambient { io.NewHost().Print(arguments.HelpText(mannaForm(), path, guide, ink())) }
 
-func used(reading arguments.Reading, call command.Call) Option[arguments.Use] fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	match reading {
-	case arguments.Use as use:
-		Some[arguments.Use]{Value: use}
-	case arguments.Help as help:
-		try printHelp(help.Text, call)
-		None
-	case arguments.Refused as refused:
-		try printHelp(refused.Help, call)
-		io.NewErrors().Eprint(refused.Message)
-		return os.Exit{Code: 1, Message: ""}
-	case arguments.Theirs:
-		try command.Original.Answer(call.Line)
-		None
-	}
+// ink is how help and refusals are drawn: coloured on a terminal, and where
+// FORCE_COLOR asks for it, unless NO_COLOR is set or the terminal has none.
+func ink() arguments.Ink needs os.Ambient {
+	if variable("TERM") == "dumb" || variable("NO_COLOR") != "" { return arguments.Plain }
+	let forced = strings.ToLower(variable("FORCE_COLOR"))
+	if forced != "" && forced != "0" && forced != "false" || io.NewHost().IsTerminal() { arguments.Coloured } else { arguments.Plain }
 }
 
-func printHelp(text string, call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	if coloured() { try command.Original.Answer(call.Line) }
-	io.NewHost().Print(text)
+// complain prints a refusal on standard error, all of it red where Bun paints
+// what it prints there.
+func complain(text string) needs os.Ambient {
+	let forced = os.NewHost().Getenv("FORCE_COLOR")
+	let painted = match forced {
+	case Some as value:
+		value.Value != "0" && strings.ToLower(value.Value) != "false"
+	case None:
+		io.NewErrors().IsTerminal() && variable("NO_COLOR") == "" && variable("TERM") != "dumb"
+	}
+	io.NewErrors().Eprint(if painted { "\x1b[0m\x1b[31m" + strings.TrimSuffix(text, "\n") + "\x1b[0m\n" } else { text })
 }
 
 // storeAt is the path of a store: the one the variable names, or name in the

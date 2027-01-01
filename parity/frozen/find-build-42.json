@@ -1,0 +1,228 @@
+{
+  "header": {
+    "reference": "87e03d3804d0cde2bb5c17743525228dc173a607",
+    "stores": {}
+  },
+  "cases": {
+    "corpus one#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/one/find-verses.db)\nbuilt the pioneer co-citation index: 124 kept paragraphs of 117 texts in 877 kept books citing 203 verses in T s ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/one/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one#2": {
+      "out": "{\n  \"query\": \"sanctuary cleansed\",\n  \"results\": [\n    {\n      \"reference\": \"Psalms 90:20\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 20,\n      \"text\": \"unto sanctuary with mercy lord law cleansed lord's the angel angel cleansed judgment shall beast mercy faith sanctuary cleansed beast earth unto saints and it mercy earth;\",\n      \"score\": 0.11530936012691698,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": []\n    },\n    {\n      \"reference\": \"Psalms 90:1\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 1,\n      \"text\": \"sanctuary that all patience not judgment grace cleansed of mercy with cleansed lord heaven sanctuary not his his;\",\n      \"score\": 0.11401249024199844,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": []\n    },\n    {\n      \"reference\": \"Revelation 14:8\",\n      \"book\": 66,\n      \"chapter\": 14,\n      \"verse\": 8,\n      \"text\": \"lord be not earth lord they it judgment angel sanctuary all sanctuary cleansed earth, ’tis.\",\n      \"score\": 0.10052954292084726,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 92, 1897, par. 2\",\n          \"code\": \"ARSH\",\n          \"title\": \"The Advent Review and Sabbath Herald, vol. 60\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1897\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Daniel 8:16\",\n      \"book\": 27,\n      \"chapter\": 8,\n      \"verse\": 16,\n      \"text\": \"in voice and not and heaven they sanctuary beast;\",\n      \"score\": 0.09918032786885246,\n      \"words\": [],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 19, 1897, par. 4\",\n          \"code\": \"SITI\",\n          \"title\": \"The Signs of the Times, vol. 22\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 57, 1897, par. 5\",\n          \"code\": \"HOMI\",\n          \"title\": \"The Home Missionary, vol. 2\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 90:7\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 7,\n      \"text\": \"judgment judgment faith lord's sanctuary sanctuary;\",\n      \"score\": 0.09620610367892976,\n      \"words\": [\n        \"sanctuary\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 61, 1897, par. 2\",\n          \"code\": \"ARSH\",\n          \"title\": \"The Advent Review, and Sabbath Herald, vol. 4\",\n          \"author\": \"The Advent Review and Sabbath Herald\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 98, 1897, par. 5\",\n          \"code\": \"ARSH\",\n          \"title\": \"Advent Review, and Sabbath Herald, vol. 8\",\n          \"author\": \"Uriah Smith\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 90:12\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 12,\n      \"text\": \"judgment be all beast they all cleansed mercy grace lord in to kingdom the that be cleansed saints that saints his sanctuary unto lord with the, ’tis.\",\n      \"score\": 0.09169071669071668,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"264.9001\",\n          \"code\": \"PH167\",\n          \"title\": \"Counsels to Physicians and Medical Students\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1885\",\n          \"quoted\": true,\n          \"reprints\": [\n            {\n              \"ref\": \"Lt 53, 1897, par. 9\",\n              \"code\": \"HSFM\",\n              \"title\": \"Historical Sketches of the Foreign Missions of the Seventh-day Adventists\",\n              \"author\": \"Foreign Missions of the Seventh-day Adventists\",\n              \"year\": \"1886\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"reference\": \"Revelation 14:18\",\n      \"book\": 66,\n      \"chapter\": 14,\n      \"verse\": 18,\n      \"text\": \"mercy mercy grace voice lord lord's all mercy heaven his be judgment lord lord he to grace with earth cleansed cleansed.\",\n      \"score\": 0.09134443021766966,\n      \"words\": [\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 1, 1897, par. 4\",\n          \"code\": \"PSPRA\",\n          \"title\": \"The Puritan Sabbath for “Physical Rest” [Australian]\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1894\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 90:8\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 8,\n      \"text\": \"the voice lord heaven cleansed voice beast mercy faith lord's his be be sanctuary grace, ’tis.\",\n      \"score\": 0.08725660304607673,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 44, 1897, par. 5\",\n          \"code\": \"HOMI\",\n          \"title\": \"The Home Missionary, vol. 6\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Revelation 14:16\",\n      \"book\": 66,\n      \"chapter\": 14,\n      \"verse\": 16,\n      \"text\": \"of that the not all shall grace saints lord's not grace sanctuary that voice they shall grace they not cleansed in in unto it beast he beast;\",\n      \"score\": 0.08250880664673768,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 76, 1897, par. 4\",\n          \"code\": \"SpTB10\",\n          \"title\": \"Jehovah Is Our King\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1907\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"John 3:15\",\n      \"book\": 43,\n      \"chapter\": 3,\n      \"verse\": 15,\n      \"text\": \"he grace sanctuary sanctuary earth all grace and his beast unto judgment of not voice with cleansed beast grace, ’tis.\",\n      \"score\": 0.08227598566308243,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": []\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one#3": {
+      "out": "Psalms 90:20  (score 0.1122)\nunto sanctuary with mercy lord law cleansed lord's the angel angel cleansed judgment shall beast mercy faith sanctuary cleansed beast earth unto saints and it mercy earth;\n  words: faith, mercy\n\nPsalms 90:17  (score 0.1121)\nlaw all grace saints in mercy beast mercy the mercy of unto angel sanctuary earth law in voice mercy kingdom saints that unto, ’tis.\n  words: mercy\n  pioneer: Lt 25, 1897, par. 6, Ellen Gould White, Testimonies for the Church, vol. 1, 1855 (quoted, not named)\n    also printed: Lt 85, 1897, par. 7, Ellen Gould White, Steps to Christ, 1892\n\nRevelation 14:18  (score 0.1121)\nmercy mercy grace voice lord lord's all mercy heaven his be judgment lord lord he to grace with earth cleansed cleansed.\n  words: mercy\n  pioneer: Lt 60, 1897, par. 2, Uriah Smith, In Memoriam [Bourdeau], 1899 or later\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one#4": {
+      "out": "No pioneer ties for John 3:5: no kept paragraph cites it beside another verse.\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one#5": {
+      "out": "{\n  \"reference\": \"Daniel 8:14\",\n  \"verses\": [\n    {\n      \"book\": 27,\n      \"chapter\": 8,\n      \"verse\": 14\n    }\n  ],\n  \"ties\": []\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus one:one/find-verses.db": {
+      "out": "1f65041d65e4c2795825e6563d394fb20759a1e3fd4c03704e97143060db6529",
+      "err": "",
+      "code": 0
+    },
+    "corpus one:one/find-pioneer.db": {
+      "out": "eef3b016a747328a5756a1487d5dfdd1490bac785625c4440368d9b27dd8717b",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/two/find-verses.db)\nbuilt the pioneer co-citation index: 290 kept paragraphs of 260 texts in 877 kept books citing 466 verses in T s ($WORLD/two/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/two/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/two/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#2": {
+      "out": "{\n  \"query\": \"sanctuary cleansed\",\n  \"results\": [\n    {\n      \"reference\": \"Genesis 1:8\",\n      \"book\": 1,\n      \"chapter\": 1,\n      \"verse\": 8,\n      \"text\": \"lord grace lord's shall he earth cleansed voice sanctuary cleansed they saints lord law mercy kingdom cleansed to, ’tis.\",\n      \"score\": 0.15592660261880142,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 6, 1897, par. 9\",\n          \"code\": \"MWV3\",\n          \"title\": \"Miller’s Works, vol. 3. Exposition of the Twenty-Fourth Of Matthew; The True Inheritance Of The Saints; The Cleansing of the Sanctuary; The Ty\",\n          \"author\": \"William Miller\",\n          \"year\": \"1842\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Daniel 7:20\",\n      \"book\": 27,\n      \"chapter\": 7,\n      \"verse\": 20,\n      \"text\": \"beast patience he the he in grace the it sanctuary patience of beast with faith in lord's patience cleansed sanctuary not that voice his grace not shall they;\",\n      \"score\": 0.14129355444809846,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 26, 1897, par. 5\",\n          \"code\": \"6LtMs\",\n          \"title\": \"Letters and Manuscripts — Volume 6 (1889-1890)\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 6, 1897, par. 9\",\n          \"code\": \"MWV3\",\n          \"title\": \"Miller’s Works, vol. 3. Exposition of the Twenty-Fourth Of Matthew; The True Inheritance Of The Saints; The Cleansing of the Sanctuary; The Ty\",\n          \"author\": \"William Miller\",\n          \"year\": \"1842\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 67, 1897, par. 7\",\n          \"code\": \"HOB\",\n          \"title\": \"Herald of the Bridegroom\",\n          \"author\": \"Apollos Hale\",\n          \"year\": \"1843\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 119:8\",\n      \"book\": 19,\n      \"chapter\": 119,\n      \"verse\": 8,\n      \"text\": \"faith judgment to grace patience cleansed cleansed law heaven angel voice he they shall sanctuary not cleansed lord lord's sanctuary law all;\",\n      \"score\": 0.11478053939714437,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": []\n    },\n    {\n      \"reference\": \"Genesis 1:1\",\n      \"book\": 1,\n      \"chapter\": 1,\n      \"verse\": 1,\n      \"text\": \"he judgment law cleansed he the law beast his cleansed faith saints that judgment with grace mercy all sanctuary cleansed heaven he cleansed cleansed;\",\n      \"score\": 0.10773472850678734,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 62, 1897, par. 5\",\n          \"code\": \"HS\",\n          \"title\": \"Historical Sketches of the Foreign Missions of the Seventh-day Adventists\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1886\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 92, 1897, par. 9\",\n          \"code\": \"TMR\",\n          \"title\": \"The Three Messages of Revelation 14:6-12\",\n          \"author\": \"John Nevins Andrews\",\n          \"year\": \"1877\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 90:3\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 3,\n      \"text\": \"cleansed be sanctuary lord's with unto unto lord in kingdom to law be saints all angel grace heaven they patience grace voice patience that mercy not mercy they;\",\n      \"score\": 0.10250276854928018,\n      \"words\": [],\n      \"pioneers\": [\n        {\n          \"ref\": \"101.9001\",\n          \"code\": \"LP\",\n          \"title\": \"Sketches from the Life of Paul\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1883\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"262.9014\",\n          \"code\": \"PH160\",\n          \"title\": \"To Conference Officers\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1904\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"John 3:14\",\n      \"book\": 43,\n      \"chapter\": 3,\n      \"verse\": 14,\n      \"text\": \"his lord with judgment patience of faith they earth to lord's grace cleansed mercy grace law with sanctuary shall in mercy sanctuary faith be;\",\n      \"score\": 0.09527223444374608,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 92, 1897, par. 3\",\n          \"code\": \"EVCO\",\n          \"title\": \"The Everlasting Covenant\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1899 or later\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 119:7\",\n      \"book\": 19,\n      \"chapter\": 119,\n      \"verse\": 7,\n      \"text\": \"the sanctuary mercy voice patience beast in earth the all he not beast mercy not of cleansed shall, ’tis.\",\n      \"score\": 0.0944736129207033,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 68, 1897, par. 8\",\n          \"code\": \"SITI\",\n          \"title\": \"The Signs of the Times, vol. 23\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"1 John 1:7\",\n      \"book\": 62,\n      \"chapter\": 1,\n      \"verse\": 7,\n      \"text\": \"lord's sanctuary it and beast they they lord sanctuary sanctuary they heaven saints judgment with his not mercy lord's kingdom and mercy angel;\",\n      \"score\": 0.0890984637253294,\n      \"words\": [\n        \"sanctuary\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 89, 1897, par. 5\",\n          \"code\": \"SITI\",\n          \"title\": \"The Signs of the Times, vol. 8\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Ephesians 6:20\",\n      \"book\": 49,\n      \"chapter\": 6,\n      \"verse\": 20,\n      \"text\": \"mercy the mercy lord to shall mercy be all heaven sanctuary that earth that sanctuary judgment to saints to they kingdom angel.\",\n      \"score\": 0.0825552443199502,\n      \"words\": [\n        \"sanctuary\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 77, 1897, par. 5\",\n          \"code\": \"NPUGleaner\",\n          \"title\": \"North Pacific Union Gleaner\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 90:14\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 14,\n      \"text\": \"with judgment lord's they to sanctuary unto they beast lord it saints unto he he they faith with lord's sanctuary cleansed lord's.\",\n      \"score\": 0.08186313889555447,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 66, 1897, par. 8\",\n          \"code\": \"ARSH\",\n          \"title\": \"The Advent Review and Sabbath Herald, vol. 71\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#3": {
+      "out": "Revelation 14:12  (score 0.1135)\nvoice mercy faith all angel he of in patience.\n  words: faith, mercy\n  pioneer: Lt 92, 1897, par. 7, Joseph Harvey Waggoner, Justification by Faith, 1882\n    also printed: Lt 27, 1897, par. 2, Ellen Gould White, Special Testimony for the Battle Creek Church, 1869; Lt 38, 1897, par. 6, Joseph Harvey Waggoner, Justification by Faith, 1882\n  pioneer: Lt 96, 1897, par. 1, James Springer White, The Sanctuary, the 2300 Days, and the Shut Door, 1850\n  pioneer: Lt 26, 1897, par. 5, Ellen Gould White, Letters and Manuscripts — Volume 6 (1889-1890), 1897\n\nRevelation 14:16  (score 0.1133)\nthe to mercy faith faith lord's it faith to of mercy angel be mercy they;\n  words: faith, mercy\n  pioneer: Lt 38, 1897, par. 6, Joseph Harvey Waggoner, Justification by Faith, 1882\n    also printed: Lt 27, 1897, par. 2, Ellen Gould White, Special Testimony for the Battle Creek Church, 1869; Lt 92, 1897, par. 7, Joseph Harvey Waggoner, Justification by Faith, 1882\n  pioneer: Lt 69, 1897, par. 8, Ellet Joseph Waggoner, The Signs of the Times, vol. 23, 1897\n\nJohn 3:14  (score 0.1133)\nhis lord with judgment patience of faith they earth to lord's grace cleansed mercy grace law with sanctuary shall in mercy sanctuary faith be;\n  words: faith, mercy\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#4": {
+      "out": "No pioneer ties for John 3:5: no kept paragraph cites it beside another verse.\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two#5": {
+      "out": "{\n  \"reference\": \"Daniel 8:14\",\n  \"verses\": [\n    {\n      \"book\": 27,\n      \"chapter\": 8,\n      \"verse\": 14\n    }\n  ],\n  \"ties\": [\n    {\n      \"reference\": \"Revelation 14:14\",\n      \"book\": 66,\n      \"chapter\": 14,\n      \"verse\": 14,\n      \"text\": \"judgment kingdom law his with saints that that patience grace, ’tis.\",\n      \"kind\": \"together\",\n      \"passage\": false,\n      \"paragraphs\": 1,\n      \"authors\": [\n        \"Ellen Gould White\"\n      ],\n      \"sources\": [\n        {\n          \"ref\": \"Lt 38, 1897, par. 3\",\n          \"filed\": [\n            {\n              \"code\": \"1Red\",\n              \"title\": \"Redemption Or The First Advent Of Christ With His Life And Ministry\",\n              \"author\": \"Ellen Gould White\"\n            }\n          ],\n          \"year\": \"1880\",\n          \"excerpt\": \"Apr. 2, 1845\",\n          \"quoted\": [],\n          \"reprints\": []\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus two:two/find-verses.db": {
+      "out": "02abfaeb5bf1879e8ccf4e4073c68ffaa027232867dfaf9a086cd58dc44eb331",
+      "err": "",
+      "code": 0
+    },
+    "corpus two:two/find-pioneer.db": {
+      "out": "f067c12dcaa5b5c972be0706e0b2e6f6d4331c69572b6caa46f608a3684252c0",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/three/find-verses.db)\nbuilt the pioneer co-citation index: 161 kept paragraphs of 155 texts in 877 kept books citing 260 verses in T s ($WORLD/three/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/three/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/three/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#2": {
+      "out": "{\n  \"query\": \"sanctuary cleansed\",\n  \"results\": [\n    {\n      \"reference\": \"Daniel 7:13\",\n      \"book\": 27,\n      \"chapter\": 7,\n      \"verse\": 13,\n      \"text\": \"it it cleansed his be that patience law mercy with mercy earth lord cleansed judgment not saints beast sanctuary mercy kingdom that kingdom.\",\n      \"score\": 0.12377171215880893,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 29, 1897, par. 5\",\n          \"code\": \"IR\",\n          \"title\": \"The Indiana Reporter\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 55, 1897, par. 6\",\n          \"code\": \"PTUK\",\n          \"title\": \"The Present Truth, vol. 4\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 90:15\",\n      \"book\": 19,\n      \"chapter\": 90,\n      \"verse\": 15,\n      \"text\": \"kingdom cleansed lord earth kingdom earth beast saints sanctuary he saints;\",\n      \"score\": 0.12212411825315052,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 29, 1897, par. 5\",\n          \"code\": \"IR\",\n          \"title\": \"The Indiana Reporter\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Ephesians 6:8\",\n      \"book\": 49,\n      \"chapter\": 6,\n      \"verse\": 8,\n      \"text\": \"beast patience they his shall sanctuary faith saints sanctuary lord heaven lord's shall;\",\n      \"score\": 0.10247800586510264,\n      \"words\": [],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 84, 1897, par. 7\",\n          \"code\": \"SGOM\",\n          \"title\": \"The Spirit of God\",\n          \"author\": \"Joseph Harvey Waggoner\",\n          \"year\": \"1877\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Genesis 2:9\",\n      \"book\": 1,\n      \"chapter\": 2,\n      \"verse\": 9,\n      \"text\": \"shall mercy law shall mercy law he mercy that it beast faith sanctuary lord's it sanctuary sanctuary heaven his lord;\",\n      \"score\": 0.09918032786885246,\n      \"words\": [],\n      \"pioneers\": []\n    },\n    {\n      \"reference\": \"Revelation 14:12\",\n      \"book\": 66,\n      \"chapter\": 14,\n      \"verse\": 12,\n      \"text\": \"be of mercy to be not that kingdom his angel heaven patience heaven be not with to and patience they not his the, ’tis.\",\n      \"score\": 0.09918032786885246,\n      \"words\": [],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 70, 1897, par. 6\",\n          \"code\": \"SITI\",\n          \"title\": \"The Signs of the Times, vol. 21\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": false,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 54, 1897, par. 1\",\n          \"code\": \"PTUK\",\n          \"title\": \"The Present Truth, vol. 10\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": false,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 92, 1897, par. 5\",\n          \"code\": \"ARSH\",\n          \"title\": \"The Advent Review and Sabbath Herald, vol. 77\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1897\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Psalms 119:5\",\n      \"book\": 19,\n      \"chapter\": 119,\n      \"verse\": 5,\n      \"text\": \"to earth sanctuary judgment unto shall not kingdom cleansed cleansed judgment they they cleansed it voice patience of judgment with grace it sanctuary;\",\n      \"score\": 0.09865150713907986,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": []\n    },\n    {\n      \"reference\": \"Genesis 2:10\",\n      \"book\": 1,\n      \"chapter\": 2,\n      \"verse\": 10,\n      \"text\": \"grace the sanctuary saints in in of law he lord's lord's shall heaven law cleansed unto grace.\",\n      \"score\": 0.09428745255434684,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 10, 1897, par. 4\",\n          \"code\": \"NebRep\",\n          \"title\": \"The Nebraska Reporter\",\n          \"author\": \"Ellen Gould White\",\n          \"year\": \"1897\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"John 3:4\",\n      \"book\": 43,\n      \"chapter\": 3,\n      \"verse\": 4,\n      \"text\": \"beast saints cleansed and he voice sanctuary his law faith kingdom saints be, ’tis.\",\n      \"score\": 0.09188734209379992,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 62, 1897, par. 9\",\n          \"code\": \"SITI\",\n          \"title\": \"The Signs of the Times, vol. 12\",\n          \"author\": \"Ellet Joseph Waggoner\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 84, 1897, par. 7\",\n          \"code\": \"SGOM\",\n          \"title\": \"The Spirit of God\",\n          \"author\": \"Joseph Harvey Waggoner\",\n          \"year\": \"1877\",\n          \"quoted\": false,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"Daniel 8:17\",\n      \"book\": 27,\n      \"chapter\": 8,\n      \"verse\": 17,\n      \"text\": \"sanctuary with with sanctuary sanctuary angel sanctuary to judgment and it his patience cleansed judgment heaven angel lord voice grace his that it that kingdom and voice to they saints, ’tis.\",\n      \"score\": 0.08857386744710688,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 85, 1897, par. 1\",\n          \"code\": \"FDNS\",\n          \"title\": \"The First Day of the Week Not the Sabbath of the Lord\",\n          \"author\": \"John Nevins Andrews\",\n          \"year\": \"1855\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    },\n    {\n      \"reference\": \"John 3:16\",\n      \"book\": 43,\n      \"chapter\": 3,\n      \"verse\": 16,\n      \"text\": \"faith all be not earth be all sanctuary saints they be law be it all heaven law patience his grace kingdom patience in lord heaven cleansed mercy in and.\",\n      \"score\": 0.08380661394680086,\n      \"words\": [\n        \"sanctuary\",\n        \"cleansed\"\n      ],\n      \"pioneers\": [\n        {\n          \"ref\": \"Lt 3, 1897, par. 1\",\n          \"code\": \"SOWA\",\n          \"title\": \"The Southern Watchman, vol. 12\",\n          \"author\": \"Alonzo Trevier Jones\",\n          \"year\": \"1897\",\n          \"quoted\": true,\n          \"reprints\": []\n        },\n        {\n          \"ref\": \"Lt 84, 1897, par. 7\",\n          \"code\": \"SGOM\",\n          \"title\": \"The Spirit of God\",\n          \"author\": \"Joseph Harvey Waggoner\",\n          \"year\": \"1877\",\n          \"quoted\": true,\n          \"reprints\": []\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#3": {
+      "out": "Genesis 2:9  (score 0.1558)\nshall mercy law shall mercy law he mercy that it beast faith sanctuary lord's it sanctuary sanctuary heaven his lord;\n  words: faith, mercy\n  pioneer: Lt 59, 1897, par. 6, Ellen Gould White, The Nebraska Reporter, 1897 (quoted, not named)\n\nDaniel 7:13  (score 0.1216)\nit it cleansed his be that patience law mercy with mercy earth lord cleansed judgment not saints beast sanctuary mercy kingdom that kingdom.\n  words: mercy\n  pioneer: Lt 29, 1897, par. 5, Ellen Gould White, The Indiana Reporter, 1897 (quoted, not named)\n  pioneer: Lt 55, 1897, par. 6, Alonzo Trevier Jones, The Present Truth, vol. 4, 1897 (quoted, not named)\n\nRevelation 14:12  (score 0.0992)\nbe of mercy to be not that kingdom his angel heaven patience heaven be not with to and patience they not his the, ’tis.\n  pioneer: Lt 54, 1897, par. 1, Ellet Joseph Waggoner, The Present Truth, vol. 10, 1897\n  pioneer: Lt 85, 1897, par. 5, Ellet Joseph Waggoner, The Advent Review and Sabbath Herald, vol. 78, 1897\n  pioneer: Lt 70, 1897, par. 6, Ellet Joseph Waggoner, The Signs of the Times, vol. 21, 1897\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#4": {
+      "out": "No pioneer ties for John 3:5: no kept paragraph cites it beside another verse.\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three#5": {
+      "out": "{\n  \"reference\": \"Daniel 8:14\",\n  \"verses\": [\n    {\n      \"book\": 27,\n      \"chapter\": 8,\n      \"verse\": 14\n    }\n  ],\n  \"ties\": [\n    {\n      \"reference\": \"Revelation 14:14\",\n      \"book\": 66,\n      \"chapter\": 14,\n      \"verse\": 14,\n      \"text\": \"it and grace kingdom unto lord's kingdom judgment it lord with faith that grace beast all that kingdom patience that law lord saints heaven faith mercy mercy.\",\n      \"kind\": \"together\",\n      \"passage\": false,\n      \"paragraphs\": 1,\n      \"authors\": [\n        \"Ellen Gould White\"\n      ],\n      \"sources\": [\n        {\n          \"ref\": \"Lt 84, 1897, par. 8\",\n          \"filed\": [\n            {\n              \"code\": \"MinnWorker\",\n              \"title\": \"The Minnesota Worker\",\n              \"author\": \"Ellen Gould White\"\n            }\n          ],\n          \"year\": \"1897\",\n          \"excerpt\": \"\",\n          \"quoted\": [],\n          \"reprints\": []\n        }\n      ]\n    }\n  ]\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "corpus three:three/find-verses.db": {
+      "out": "08b2cee3c75ee58a75489b5414900073d5502d5d0a5cc6d6dd4cb7e533219281",
+      "err": "",
+      "code": 0
+    },
+    "corpus three:three/find-pioneer.db": {
+      "out": "068d571a247dcc57ba139f3131a480e7087361ab930a9465ce081c966e087b8f",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/one/find-verses.db)\nbuilt the pioneer co-citation index: 124 kept paragraphs of 117 texts in 877 kept books citing 203 verses in T s ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line#1": {
+      "out": "the verse index is current; nothing to do ($WORLD/one/find-verses.db)\nthe pioneer co-citation index is current; nothing to do ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line:one/find-verses.db": {
+      "out": "1f65041d65e4c2795825e6563d394fb20759a1e3fd4c03704e97143060db6529",
+      "err": "",
+      "code": 0
+    },
+    "beside other words of a line:one/find-pioneer.db": {
+      "out": "eef3b016a747328a5756a1487d5dfdd1490bac785625c4440368d9b27dd8717b",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none#0": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/old/find-verses.db)\nbuilt the pioneer co-citation index: 46 kept paragraphs of 45 texts in 877 kept books citing 75 verses in T s ($WORLD/old/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none#1": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/broken/find-verses.db)\nbuilt the pioneer co-citation index: 46 kept paragraphs of 45 texts in 877 kept books citing 75 verses in T s ($WORLD/broken/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:old/find-verses.db": {
+      "out": "b68f987946a887cabfafb8786ca5bd23e0e2e10751b961f5d274b6d31c5f3838",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:old/find-pioneer.db": {
+      "out": "cb986287af787bb8078d8354f560272ad40c66d70f7140c35e61e42908f0d246",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:broken/find-verses.db": {
+      "out": "b68f987946a887cabfafb8786ca5bd23e0e2e10751b961f5d274b6d31c5f3838",
+      "err": "",
+      "code": 0
+    },
+    "an index that is old, and one that is none:broken/find-pioneer.db": {
+      "out": "cb986287af787bb8078d8354f560272ad40c66d70f7140c35e61e42908f0d246",
+      "err": "",
+      "code": 0
+    },
+    "a list that does not match#0": {
+      "out": "embedding 200 verses ...\n  0/200\n",
+      "err": "manna find: the pioneer list does not match the corpus: no row for 999999 NEW; rows for books it lacks: none\n",
+      "code": 1
+    },
+    "a list that does not match:stranger/find-verses.db": {
+      "out": "82b48182d3fcfaac25ada116837ffde153d54737d62f537a14b65c006e1d390b",
+      "err": "",
+      "code": 0
+    },
+    "no stores#0": {
+      "out": "",
+      "err": "manna find: cannot read $WORLD/nowhere/bible.db; install it with `manna init`\n",
+      "code": 1
+    },
+    "no stores#1": {
+      "out": "embedding 200 verses ...\n  0/200\n",
+      "err": "manna find: cannot read $WORLD/no-writings/egw-paragraphs.db; install it with `manna init`\n",
+      "code": 1
+    },
+    "no stores:no-writings/find-verses.db": {
+      "out": "b68f987946a887cabfafb8786ca5bd23e0e2e10751b961f5d274b6d31c5f3838",
+      "err": "",
+      "code": 0
+    },
+    "no rows#0": {
+      "out": "",
+      "err": "(failed)\n",
+      "code": 1
+    },
+    "no model#0": {
+      "out": "embedding 200 verses ...\n",
+      "err": "manna find: the embedding model onnx-community/embeddinggemma-300m-ONNX is unavailable: TypeError: undefined is not an object (evaluating 'tokenizerConfig.tokenizer_class')\n",
+      "code": 1
+    },
+    "no model#1": {
+      "out": "embedding 200 verses ...\n  0/200\nbuilt the verse index: 200 verses, their vectors onnx-community/embeddinggemma-300m-ONNX fp32, sentence_embedding, \"title: none | text: \", 256-d MRL int8 in T s ($WORLD/one/find-verses.db)\nbuilt the pioneer co-citation index: 124 kept paragraphs of 117 texts in 877 kept books citing 203 verses in T s ($WORLD/one/find-pioneer.db)\n",
+      "err": "",
+      "code": 0
+    },
+    "no model:one/find-verses.db": {
+      "out": "1f65041d65e4c2795825e6563d394fb20759a1e3fd4c03704e97143060db6529",
+      "err": "",
+      "code": 0
+    },
+    "no model:one/find-pioneer.db": {
+      "out": "eef3b016a747328a5756a1487d5dfdd1490bac785625c4440368d9b27dd8717b",
+      "err": "",
+      "code": 0
+    }
+  }
+}

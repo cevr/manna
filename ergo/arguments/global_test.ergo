@@ -1,0 +1,53 @@
+func asks(line []string) Reading { Read(under(found), line, func(_ Kind, path string) Place { At{Path: path} }) }
+
+func says(line []string) string {
+	match asks(line) {
+	case Refused as refused:
+		refused.Faults.Text(Plain)
+	case _:
+		""
+	}
+}
+
+// HelpIsAskedAnywhere: whatever the words, and whatever is wrong with the rest,
+// --help after them asks for help alone.
+law HelpIsAskedAnywhere(words []string) {
+	let mut line = []string{"find", "--nope"}
+	for word in words {
+		if word != "--" && !(len(word) > 0 && word[0] == '-') { line = line.Append(word) }
+	}
+	asks(line.Append("--help")) == Help{Path: []string{"find"}}
+}
+
+test TheFirstFlagOfAllWins {
+	assert asks([]string{"--version", "--help"}) == Help{Path: []string{}}
+	assert asks([]string{"--completions", "sh", "-v", "find"}) == Version
+	assert asks([]string{"--completions", "sh"}) == Completions{Shell: "sh"}
+	assert asks([]string{"--no-help"}) == Help{Path: []string{}}
+}
+
+test AWrongFlagOfAllIsRefused {
+	assert says([]string{"--help", "--help"}) == "\nERROR\n  Invalid value for flag --help: \"2 occurrences\". Expected: at most 1 value\n"
+	assert says([]string{"--completions"}) == "\nERROR\n  Missing value for flag --completions. Expected: bash | zsh | fish | powershell | sh | pwsh\n"
+	assert says([]string{"--no-help", "true"}) == "\nERROR\n  Invalid value for flag --help: \"true\". Expected: omit the value and use --no-help by itself to set --help to false\n"
+}
+
+// TheLogLevelIsRefusedLast, after what else is wrong with the line.
+test TheLogLevelIsRefusedLast {
+	assert says([]string{"--log-level", "x", "find", "--nope"}) == "\nERROR\n  Unrecognized flag: --nope in command manna find\n"
+	assert says([]string{"--log-level", "none none", "find"}) == "\nERROR\n  Invalid value for flag --log-level: \"none none\". Expected: \"all\" | \"trace\" | \"debug\" | \"info\" | \"warn\" | \"warning\" | \"error\" | \"fatal\" | \"none\"\n"
+	assert asks([]string{"--log-level", "debug", "find", "x"}) == asks([]string{"find", "x"})
+}
+
+test ALineMayNameNoCommand {
+	assert says([]string{"fin"}) == "\nERROR\n  Unknown subcommand \"fin\" for \"manna\"\n\n  Did you mean this?\n    find\n"
+	assert says([]string{"--verbose", "find"}) == "\nERROR\n  Unrecognized flag: --verbose in command manna find\n"
+	assert says([]string{"--nope"}) == "\nERROR\n  Unrecognized flag: --nope in command manna\n"
+}
+
+// TheWizardStartsFromWhatIsTyped: the flags of every command and the words that
+// lead to its own stay, and what that one was given goes.
+test TheWizardStartsFromWhatIsTyped {
+	assert asks([]string{"--wizard", "--log-level=none", "find", "x", "--nope"}) == Wizard{Path: []string{"find"}, Typed: []string{"--log-level=none", "find"}}
+	assert asks([]string{"--wizard", "true"}) == Wizard{Path: []string{}, Typed: []string{"true"}}
+}

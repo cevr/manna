@@ -7,7 +7,7 @@ import manna/store
 import os
 
 // `manna egw remove`.
-let egwRemoveCommand = command.Command{Words: []string{"egw", "remove"}, Answer: command.Ported{Run: func(call) { try egwAs("remove", call) }}}
+let egwRemoveCommand = command.Command{Words: []string{"egw", "remove"}, Run: func(call) { try egwAs("remove", call) }}
 
 let egwRemoveForm = arguments.Form{
 	Name:      "remove",
@@ -16,6 +16,8 @@ let egwRemoveForm = arguments.Form{
 	Flags:     []arguments.Flag{egwStoreFlag, egwLocalJSON},
 	Commands:  []arguments.Form{},
 }
+
+let egwRemoveAbouts = []arguments.About{arguments.About{Argument: "code", Text: "The local book's code"}}
 
 // egwRemove finds a missing store and a refused code by reads alone, so that
 // neither writes.

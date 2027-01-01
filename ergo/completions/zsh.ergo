@@ -1,0 +1,92 @@
+import slices
+import strings
+
+let zshStart = embedded[string]("zsh.txt")
+let zshEnd = embedded[string]("zsh_end.txt")
+
+func zsh(root Command) string {
+	let mut out = lines{all: []string{}}
+	zshCommand(&out, root, []string{root.Name})
+	zshStart + strings.Join(out.all, "\n") + "\n" + zshEnd
+}
+
+func zshText(text string) string { strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(text, "\\", "\\\\"), "'", "'\\''"), ":", "\\:") }
+
+// zshAbout is what a flag is for, in the brackets that it has in a spec.
+func zshAbout(text string) string { if text == "" { "" } else { "[" + strings.ReplaceAll(zshText(text), "]", "\\]") + "]" } }
+
+func zshFlag(f Flag) []string {
+	let once = if f.Again { "*" } else { "(" + strings.Join(forms(f), " ") + ")" }
+	let takes = match f.Takes {
+	case Nothing:
+		""
+	case Text:
+		":value:"
+	case Integer:
+		":integer:"
+	case File:
+		":file:_files"
+	case Folder:
+		":directory:_directories"
+	case Choice as choice:
+		":value:(" + strings.Join(choice.Words, " ") + ")"
+	}
+	let mut out = slices.Transform(named(f), func(name) { "'" + once + name + zshAbout(f.About) + takes + "'" })
+	if f.Takes == Nothing { out = out.Append("'" + once + "--no-" + f.Name + (if f.About == "" { "" } else { zshAbout("Disable " + f.Name) }) + "'") }
+	out
+}
+
+func zshArgument(a Argument) string {
+	let takes = match a.Takes {
+	case File:
+		"_files"
+	case Folder:
+		"_directories"
+	case Choice as choice:
+		"(" + strings.Join(choice.Words, " ") + ")"
+	case Nothing, Text, Integer:
+		""
+	}
+	"'" + (if a.Variadic { "*" } else { "" }) + ":" + (if a.About == "" { a.Name } else { zshText(a.About) }) + ":" + takes + "'"
+}
+
+func zshCommand(out mut lines, c Command, path []string) {
+	let mut flags = []string{}
+	for f in c.Flags { flags = slices.Concat(flags, slices.Transform(zshFlag(f), func(spec) { "    " + spec })) }
+	let arguments = slices.Transform(c.Arguments, func(a) { "    " + zshArgument(a) })
+	out.line(function(path) + "() {")
+	if len(c.Commands) > 0 {
+		out.add([]string{"  local context state state_descr line", "  typeset -A opt_args", "", "  local -a commands", "  commands=("})
+		out.add(slices.Transform(c.Commands, func(sub) { "    '" + zshText(sub.Name) + ":" + zshText(sub.About) + "'" }))
+		out.add([]string{"  )", "", "  local -a specs", "  specs=("})
+		out.add(flags)
+		if len(arguments) > 0 {
+			out.add([]string{"    -", "    parent-arguments"})
+			out.add(arguments)
+			out.add([]string{"    -", "    subcommands"})
+		}
+		out.add([]string{
+			"    '1:command:->command'",
+			"    '*::arg:->args'",
+			"  )",
+			"",
+			"  _arguments -C \"${specs[@]}\"",
+			"",
+			"  case \"$state\" in",
+			"    command)",
+			"      _describe -t commands 'commands' commands",
+			"      ;;",
+			"    args)",
+			"      case \"$words[1]\" in",
+		})
+		for sub in c.Commands { out.add([]string{"        " + sub.Name + ")", "          " + function(path.Append(sub.Name)), "          ;;"}) }
+		out.add([]string{"      esac", "      ;;", "  esac"})
+	} else if len(flags)+len(arguments) > 0 {
+		out.add([]string{"  local -a specs", "  specs=("})
+		out.add(flags)
+		out.add(arguments)
+		out.add([]string{"  )", "  _arguments \"${specs[@]}\""})
+	}
+	out.add([]string{"}", ""})
+	for sub in c.Commands { zshCommand(&out, sub, path.Append(sub.Name)) }
+}

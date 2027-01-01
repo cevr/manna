@@ -1,8 +1,9 @@
 # Bible corpus builds and installation
 
 `bun run --cwd packages/core sync:bible`, `sync:bible:force`, and
-`manna sync [--force]` build the workspace Bible database from bundled JSON
-assets. The default output is `packages/core/data/bible.db`. Both entry points
+`manna sync [--force]` run from source build the workspace Bible database from
+bundled JSON assets. A built `manna` holds no such assets: its `sync` ends with
+status 1. The default output is `packages/core/data/bible.db`. Both entry points
 call `defaultBibleSyncPaths` and `syncBible` in
 `packages/core/src/sync/bible-sync.ts`.
 

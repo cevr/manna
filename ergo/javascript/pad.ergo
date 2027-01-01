@@ -1,5 +1,11 @@
 import strings
 
+// PadStart is `text.padStart(n)`.
+func PadStart(text string, n int) string {
+	let short = n - len(Units(text))
+	if short > 0 { strings.Repeat(" ", short) + text } else { text }
+}
+
 // PadEnd is `text.padEnd(n)`: text and the spaces that make it n units long.
 func PadEnd(text string, n int) string {
 	let short = n - len(Units(text))

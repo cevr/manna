@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    {
+      "name": "the-same-release-again",
+      "file": "artifact.ergo",
+      "from": "<= h.Value",
+      "to": "< h.Value",
+      "killers": ["AReleaseIsReplacedByANewerOneOnly"]
+    },
+    {
+      "name": "a-quote-ends-the-value",
+      "file": "artifact.ergo",
+      "from": "strings.ReplaceAll(value, \"'\", \"''\")",
+      "to": "strings.ReplaceAll(value, \"'\", \"'\")",
+      "killers": ["AStoreSaysWhereItCameFrom"]
+    },
+    {
+      "name": "an-older-number-stays",
+      "file": "artifact.ergo",
+      "from": "\"DELETE FROM meta WHERE key = 'corpus_generation';\"",
+      "to": "\"\"",
+      "killers": ["AStoreSaysWhereItCameFrom"]
+    }
+  ]
+}

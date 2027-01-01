@@ -1,0 +1,71 @@
+import json
+import manna/frontmatter
+import manna/schema
+
+// Block is a paragraph, heading, quotation or list of a page, as its JSON has
+// it: a block has only the members of its kind.
+type Block { Kind string "_tag", Level json.Optional[int], Content json.Optional[[]Inline], Ordered json.Optional[bool], Items json.Optional[[][]Inline] }
+
+// Inline is a piece of a block's text. A scripture has a Reference, a citation a
+// Refcode and a link an Href.
+type Inline { Kind string "_tag", Text string, Reference json.Optional[string], Refcode json.Optional[string], Href json.Optional[string] }
+
+let noBlock = Block{Kind: "", Level: json.Absent, Content: json.Absent, Ordered: json.Absent, Items: json.Absent}
+
+// Blocks reads the JSON list of blocks that a store holds.
+func Blocks(text string) []Block fails schema.Unfit {
+	let mut out = []Block{}
+	for i, each in try schema.Items(try schema.Read(text), "") { out = out.Append(try blockOf(each, "[\(i)]")) }
+	out
+}
+
+func blockOf(value frontmatter.Parsed, path string) Block fails schema.Unfit {
+	try schema.Object(value, path)
+	let kind = try schema.Text(value, "_tag", path)
+	if kind == "list" {
+		let mut items = [][]Inline{}
+		for i, item in try schema.Items(try schema.Needed(value, "items", path), path+schema.At("items")) { items = items.Append(try inlines(item, path+schema.At("items")+"[\(i)]")) }
+		return Block{..noBlock, Kind: kind, Ordered: json.Present[bool]{Value: try schema.Flag(value, "ordered", path)}, Items: json.Present[[][]Inline]{Value: items}}
+	}
+	let level = if kind == "heading" { json.Present[int]{Value: try levelOf(value, path)} } else { json.Absent }
+	if kind != "heading" && kind != "paragraph" && kind != "blockquote" { return schema.Unfit{Reason: "no such block: " + kind + "\n  at " + path} }
+	Block{..noBlock, Kind: kind, Level: level, Content: json.Present[[]Inline]{Value: try inlines(try schema.Needed(value, "content", path), path+schema.At("content"))}}
+}
+
+func levelOf(value frontmatter.Parsed, path string) int fails schema.Unfit {
+	let level = (try schema.Needed(value, "level", path)).Counted().GetOr(0.0)
+	for whole in 2..5 { if level == float64(whole) { return whole } }
+	return schema.Unfit{Reason: "Expected a value between 2 and 4\n  at " + path + schema.At("level")}
+}
+
+func inlines(value frontmatter.Parsed, path string) []Inline fails schema.Unfit {
+	let mut out = []Inline{}
+	for i, each in try schema.Items(value, path) { out = out.Append(try inlineOf(each, path+"[\(i)]")) }
+	out
+}
+
+func inlineOf(value frontmatter.Parsed, path string) Inline fails schema.Unfit {
+	try schema.Object(value, path)
+	let kind = try schema.Text(value, "_tag", path)
+	let text = try schema.Text(value, "text", path)
+	let plain = Inline{Kind: kind, Text: text, Reference: json.Absent, Refcode: json.Absent, Href: json.Absent}
+	if kind == "scripture" { return Inline{..plain, Reference: json.Present[string]{Value: try schema.Worded(value, "reference", path)}} }
+	if kind == "citation" {
+		try schema.Worded(value, "text", path)
+		return Inline{..plain, Refcode: json.Present[string]{Value: try schema.Worded(value, "refcode", path)}}
+	}
+	if kind == "link" { return Inline{..plain, Href: json.Present[string]{Value: try schema.Worded(value, "href", path)}} }
+	if kind != "text" && kind != "emphasis" && kind != "strong" { return schema.Unfit{Reason: "no such piece of text: " + kind + "\n  at " + path} }
+	plain
+}
+
+// citations is the reference codes that the blocks cite, in their order.
+func citations(blocks []Block) []string {
+	let mut out = []string{}
+	for block in blocks {
+		for line in [][]Inline{json.OptionOf(block.Content).GetOr([]Inline{})}.Concat(json.OptionOf(block.Items).GetOr([][]Inline{})) {
+			for each in line { if each.Kind == "citation" { out = out.Append(json.OptionOf(each.Refcode).GetOr("")) } }
+		}
+	}
+	out
+}

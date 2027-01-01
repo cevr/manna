@@ -1,0 +1,113 @@
+// Package prompt asks a person for a value on a terminal: a yes or no, a whole
+// number, one of a list, or a text. It draws and reads as Effect's prompts do.
+
+import manna/javascript
+import strings
+
+// Screen is where a prompt is drawn and its keys are read. Keys is the presses
+// of one read, or None at the end of the input. Columns is the width of the
+// terminal, 0 when there is none.
+type Screen[R] {
+	Coloured bool,
+	Columns  int,
+	Show     func(text string) needs R,
+	Keys     func() Option[[]Press] needs R,
+}
+
+// Quit is that the person left: with Escape, Ctrl-C or Ctrl-D, or at the end of
+// the input.
+type Quit {}
+
+// step is what a press does: another state, a bell, or the answer.
+type step[S, V] = Next{State S} | Beep{} | Submit{Value V}
+
+// asked is a prompt: its first state, how a state is drawn, the text that the
+// drawing takes up and the error under it, and what a press and an answer do.
+type asked[S, V] {
+	start S,
+	draw  func(state S) string,
+	plain func(state S) string,
+	wrong func(state S) string,
+	press func(state S, press Press) step[S, V],
+	done  func(state S, value V) string,
+}
+
+func ask[S, V, R](screen Screen[R], a asked[S, V]) V fails Quit needs R {
+	let mut state = a.start
+	screen.Show(a.draw(state))
+	for {
+		let presses = match screen.Keys() {
+		case Some as read:
+			read.Value
+		case None:
+			return left(screen)
+		}
+		for press in presses {
+			match a.press(state, press) {
+			case Beep:
+				screen.Show("\x07")
+			case Next as next:
+				let clear = cleared(a.plain(state), a.wrong(state), screen.Columns)
+				state = next.State
+				screen.Show(clear + a.draw(state))
+			case Submit as submit:
+				screen.Show(cleared(a.plain(state), a.wrong(state), screen.Columns) + a.done(state, submit.Value))
+				screen.Show(cursorShow)
+				return submit.Value
+			}
+			if press.quits() { return left(screen) }
+		}
+	}
+}
+
+func left[R](screen Screen[R]) Quit needs R {
+	screen.Show(cursorShow)
+	Quit
+}
+
+let cursorShow = "\x1b[?25h"
+let cursorHide = "\x1b[?25l"
+
+// cleared erases a prompt's text and the error under it.
+func cleared(text string, wrong string, columns int) string {
+	let under = if wrong == "" { "" } else { "\x1b[\(rows(wrong, columns))B" + erased("\n"+wrong, columns) }
+	under + erased(text, columns) + "\x1b[2K\x1b[G"
+}
+
+// rows is how many rows a text takes up, a line without text none.
+func rows(text string, columns int) int {
+	let mut n = 0
+	for line in strings.Split(text, "\n") { n += if columns == 0 { 1 } else { (len(javascript.Units(line)) + columns - 1) / columns } }
+	n
+}
+
+func erased(text string, columns int) string {
+	if columns == 0 { return "\x1b[2K\x1b[1G" }
+	let mut n = 0
+	for line in strings.Split(text, "\n") {
+		let width = len(javascript.Units(line))
+		n += 1 + (if width == 0 { 0 } else { (width - 1) / columns })
+	}
+	strings.Repeat("\x1b[2K\x1b[1A", n-1) + "\x1b[2K\x1b[G"
+}
+
+// ink is the colours of a screen's texts.
+type ink { on bool }
+
+let underlined = "\x1b[4m"
+let red = "\x1b[31m"
+let green = "\x1b[32m"
+let white = "\x1b[37m"
+let gray = "\x1b[90m"
+let cyan = "\x1b[96m"
+
+func drawn(i ink, text string, style string) string { if i.on { style + text + "\x1b[0m" } else { text } }
+
+// heading is the line of a prompt: a mark, the message and what is answered.
+func heading(i ink, message string, value string) string { line(i.drawn("?", cyan), i.drawn(message, "\x1b[1m"), i.drawn("›", gray), value) }
+
+func answered(i ink, message string, value string) string { line(i.drawn("✔", green), i.drawn(message, "\x1b[1m"), i.drawn("…", gray), value) }
+
+func plain(message string, value string) string { line("?", message, "›", value) }
+
+func line(mark string, message string, pointer string, value string) string { mark + " " + message + " " + pointer + " " + value }

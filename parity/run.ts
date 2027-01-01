@@ -5,6 +5,7 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Array as Arr, Console, Effect, Equal, FileSystem, Option, Path, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 
+import { candidateOf } from './candidate.ts';
 import { binaryFlag, caseFlag, seedFlag } from './flags.ts';
 import { readFrozen } from './frozen.ts';
 import type { Result } from './process.ts';
@@ -47,14 +48,8 @@ const compare = Effect.fn('compare')(function* (input: {
   if (!(yield* fs.exists(built))) {
     return yield* ParityFailed.make({ reason: `no candidate binary ${built}` });
   }
-  let candidate = built;
-  if (input.alone) {
-    const folder = yield* fs.makeTempDirectoryScoped({ prefix: 'manna-alone-' });
-    candidate = path.join(folder, path.basename(built));
-    yield* fs.copyFile(built, candidate);
-    yield* fs.symlink(path.join(path.dirname(built), 'data'), path.join(folder, 'data'));
-  }
   const suite = yield* suiteNamed(input.name);
+  const candidate = yield* candidateOf(suite, built, input.alone);
   const frozen = yield* readFrozen(input.name, input.seed);
   const stores = yield* storeDigests(suite);
   if (!Equal.equals(stores, frozen.header.stores)) {

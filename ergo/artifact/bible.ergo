@@ -1,0 +1,14 @@
+import manna/store
+import os
+
+// Bible is the Scriptures with what is studied beside them.
+let Bible = Corpus{Label: "Bible", Whole: wholeBible}
+
+func wholeBible(file store.Store, _ string) bool fails store.Unavailable needs os.Ambient | go.Foreign {
+	if !try Sound(file) || try Count(file, "SELECT count(*) FROM books") != 66 { return false }
+	if try Count(file, "SELECT count(*) FROM verses WHERE version_code = 'KJV'") != 31102 { return false }
+	for rows in []string{"strongs", "cross_refs WHERE source = 'openbible'", "cross_refs WHERE source = 'tske'", "margin_notes", "topics"} {
+		if !try Any(file, "SELECT 1 FROM "+rows) { return false }
+	}
+	true
+}

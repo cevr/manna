@@ -9,7 +9,7 @@ import os
 import time
 
 // `manna egw sync`.
-let egwSyncCommand = command.Command{Words: []string{"egw", "sync"}, Answer: command.Ported{Run: func(call) { try egwAs("sync", call) }}}
+let egwSyncCommand = command.Command{Words: []string{"egw", "sync"}, Run: func(call) { try egwAs("sync", call) }}
 
 let egwSyncForm = arguments.Form{
 	Name:      "sync",

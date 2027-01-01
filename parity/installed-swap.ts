@@ -71,13 +71,10 @@ export const switched = Effect.fn('switched')(function* () {
     const usage = yield* shell('cd / && manna --help', [], env);
     holds(`${named}the command answers`, usage.startsWith('USAGE'));
     yield* fs.writeFileString(log, '');
-    const handed = ['--completions zsh', '--log-level debug verse', 'egw sync', 'wiki'];
-    yield* Effect.forEach(handed, (each) => shell(`cd / && manna ${each}`, [], env));
+    const lines = ['--completions zsh', '--log-level debug --version', 'egw study', 'verse --help'];
+    yield* Effect.forEach(lines, (each) => shell(`cd / && manna ${each}`, [], env));
     const reached = (yield* fs.readFileString(log)).trimEnd();
-    holds(
-      `${named}the TypeScript manna answers the rest, once a line`,
-      reached === handed.join('\n'),
-    );
+    holds(`${named}the TypeScript manna answers no line`, reached === '');
     const one = yield* stateOf(prefix);
     const second = yield* install(['--built', built], env);
     holds(`${named}the second install gives the same way back`, second.back === first.back);

@@ -9,7 +9,7 @@ import signal
 import tasks
 
 // `manna notes`.
-let notesCommand = command.Command{Words: []string{"notes"}, Answer: command.Ported{Run: runNotes}}
+let notesCommand = command.Command{Words: []string{"notes"}, Run: runNotes}
 
 let notesForm = arguments.Form{Name: "notes", About: "", Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{
 	acting("list", []arguments.Flag{asJSON}),
@@ -32,20 +32,14 @@ let dryRun = arguments.Flag{Name: "dry-run", Kind: arguments.Switch, About: "Pre
 // acting is the form of a command that only takes flags.
 func acting(name string, flags []arguments.Flag) arguments.Form { arguments.Form{Name: name, About: "", Arguments: []arguments.Argument{}, Flags: flags, Commands: []arguments.Form{}} }
 
-func runNotes(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	let use = match try read(notesForm, call.Args, call) {
-	case Some as asked:
-		asked.Value
-	case None:
+func runNotes(call command.Call) fails os.Exit needs os.Ambient | go.Foreign {
+	if len(call.Path) == 1 {
+		printHelp(call.Path)
 		return
 	}
-	if len(use.Path) == 1 {
-		try printHelp(arguments.HelpText(notesForm, use.Path), call)
-		return
-	}
-	let values = use.Values
+	let values = call.Values
 	try noting(func() fails notes.Refused | notes.Lost | frontmatter.Unreadable needs notes.AppleScript | notes.Files | io.Stdout | io.Stderr {
-		match use.Path[1] {
+		match call.Path[1] {
 		case "list":
 			let recent = try notes.Recent()
 			io.Stdout.Print(if values.On("json") { notes.RecentJSON(recent) } else { notes.RecentText(recent) })

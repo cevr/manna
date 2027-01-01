@@ -22,13 +22,6 @@
       "killers": ["APositiveIsAboveZero"]
     },
     {
-      "name": "a-groups-arguments-have-no-use",
-      "file": "../arguments/about.ergo",
-      "from": "argumentsOf(each))",
-      "to": "argumentsOf(Form{..each, Arguments: []Argument{}}))",
-      "killers": ["AGroupsHelpSaysItsCommandsArguments"]
-    },
-    {
       "name": "the-letters-are-a-commentary",
       "file": "study.ergo",
       "from": "\"7BC\", \"7ABC\"}",

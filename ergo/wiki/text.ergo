@@ -1,0 +1,91 @@
+import manna/bible
+import manna/javascript
+
+// noSections is what a page has where the other stores are not installed.
+let noSections = Sections{
+	Phrase:       "",
+	Verses:       Section[Passage]{Items: []Passage{}, Total: 0},
+	White:        Section[Hit]{Items: []Hit{}, Total: 0},
+	WhiteBooks:   []Missing{},
+	Comments:     Section[Comment]{Items: []Comment{}, Total: 0},
+	Pioneer:      Section[Hit]{Items: []Hit{}, Total: 0},
+	PioneerBooks: []Missing{},
+	Crosses:      Section[Cross]{Items: []Cross{}, Total: 0},
+	Related:      Section[Related]{Items: []Related{}, Total: 0},
+}
+
+// unwired is why a page has no sections.
+func unwired(t Topic) Option[string] { if t.Sections == None { Some[string]{Value: "sources-not-wired"} } else { None } }
+
+func statusOf(t Topic) Status { if t.Core == None { Indexed } else { Flagship } }
+
+// ListingText is a list as `manna wiki topics` prints it.
+func ListingText(l Listing) string {
+	if len(l.Topics) == 0 { return "No topics (" + l.Closed.GetOr("no approved pages") + ")\n" }
+	let mut out = ""
+	let mut written = 0
+	for each in l.Topics {
+		out = out + each.Slug + "  " + each.Title + "  [" + statusText(each.Status) + "]\n"
+		if each.Status == Flagship { written += 1 }
+	}
+	let closed = match l.Closed {
+	case Some as reason:
+		" (authored cores unavailable: " + reason.Value + ")"
+	case None:
+		""
+	}
+	out + "\n\(written) flagship, \(len(l.Topics) - written) catalog" + closed + "\n"
+}
+
+// TopicText is a page as `manna wiki topic` prints it: how much it holds.
+func TopicText(t Topic) string {
+	let of = t.Sections.GetOr(noSections)
+	let unavailable = match unwired(t) {
+	case Some as reason:
+		"sections unavailable: " + reason.Value + "\n"
+	case None:
+		""
+	}
+		t.Title + "  [" + statusText(statusOf(t)) + "]\n" + unavailable + "\n" +
+		line("key-verses", of.Verses, "  (open)") +
+		line("egw-statements", of.White, lacking(of.WhiteBooks)) +
+		line("commentary", of.Comments, "") +
+		line("pioneer-witnesses", of.Pioneer, lacking(of.PioneerBooks)) +
+		line("cross-references", of.Crosses, "") +
+		line("related-topics", of.Related, "")
+}
+
+func line[T](kind string, section Section[T], mark string) string { "## " + kind + "  \(len(section.Items))/\(section.Total)" + mark + "\n" }
+
+func lacking(books []Missing) string { if len(books) == 0 { "" } else { "  +\(len(books)) to get" } }
+
+// SpansText is phrases in text as `manna wiki matches` prints them.
+func SpansText(text string, spans []Span, closed Option[string]) string {
+	if len(spans) == 0 { return "No matches (" + closed.GetOr("no phrases matched") + ")\n" }
+	let units = javascript.Units(text)
+	let mut out = ""
+	for each in spans { out = out + "\(each.Start)-\(each.End)  " + each.Slug + "  " + javascript.FromUnits(units.Slice(each.Start, each.End)) + "\n" }
+	out
+}
+
+// FoundText is a lookup as `manna wiki lookup` prints it.
+func FoundText(f Found) string {
+	let mut out = f.Text + "\n" + (if f.Lone { "(lone topic hit — peek card)\n" } else { "" }) + "\n## topics  \(len(f.Topics))\n"
+	for each in f.Topics { out = out + "  " + each.Slug + "  " + each.Display + "  [" + matchText(each) + "]\n" }
+	out = out + "## strongs  \(len(f.Roots))\n"
+	for each in f.Roots {
+		out = out + "  " + each.Word + "  " + (match each.Entry {
+		case Some as entry:
+			entry.Value.Number + "  " + entry.Value.Lemma
+		case None:
+			"(no lexicon entry)"
+		}) + "\n"
+	}
+	out = out + "## verses  \(len(f.Verses))\n"
+	for each in f.Verses { out = out + "  " + bible.Reference(each) + "  " + each.Text + "\n" }
+	out = out + "## writings  \(len(f.Hits))\n"
+	for each in f.Hits { out = out + "  " + each.Refcode + "  " + each.BookTitle + "\n" }
+	out = out + "## catalog  \(len(f.Catalog))\n"
+	for each in f.Catalog { out = out + "  " + each.Slug + "  " + each.Title + "\n" }
+	out
+}

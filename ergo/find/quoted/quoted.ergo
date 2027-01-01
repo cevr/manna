@@ -1,0 +1,222 @@
+import manna/javascript
+import slices
+import strings
+
+// Verse is a verse by its key, in the King James Version's words.
+type Verse { Key int, Text string }
+
+// Quoted is a verse that a paragraph quotes, and where in it the words that the
+// two share start, in UTF-16 units.
+type Quoted { Key int, At int }
+
+// leastQuotation is the fewest words of a quotation that is found whole inside
+// one verse. leastPart is the fewest in a row that show a verse otherwise: half
+// of the verse too. leastShared is the fewest in a row, or a shorter verse
+// whole, for a verse to contend for a stretch of a quotation.
+let leastQuotation = 6
+
+let leastPart = 8
+
+let leastShared = 5
+
+// stretchGap is how many words may stand between two runs of a stretch.
+let stretchGap = 10
+
+// lookup is the length of the runs that verses are looked up by.
+let lookup = 3
+
+// placed is where a verse's words are among all of them.
+type placed { key int, from int, length int }
+
+// Scripture is the verses by their words as numbers, one after another with a 0
+// between. runs numbers each run of lookup words, runAt is the one from each
+// word, and holders is the verses that can contend for a quotation by what each
+// must share with it (sharedKey).
+type Scripture { numbers Map[string, int], words []int, verses []placed, runs Map[int, int], runAt []int, holders Map[int, []int] }
+
+func NewScripture(verses []Verse) Scripture {
+	let mut numbers = Map[string, int]{}
+	let mut words = []int{}
+	let mut all = []placed{}
+	for verse in verses {
+		let from = len(words)
+		for each in tokens(verse.Text) {
+			let number = numbers.Get(each.Word).GetOr(numbers.Len() + 1)
+			numbers[each.Word] = number
+			words = words.Append(number)
+		}
+		all = all.Append(placed{key: verse.Key, from: from, length: len(words) - from})
+		words = words.Append(0)
+	}
+	let mut runs = Map[int, int]{}
+	for i in 0..len(words) {
+		let run = runFrom(words, i)
+		if run != 0 && runs.Get(run) == None { runs[run] = runs.Len() + 1 }
+	}
+	let runAt = runNumbers(words, runs)
+	let mut holders = Map[int, []int]{}
+	for i, verse in all {
+		let least = lesser(leastShared, verse.length)
+		if least < lookup { continue }
+		for from in verse.from..verse.from+verse.length-least+1 {
+			let key = sharedKey(runAt, from, least)
+			let held = holders.Get(key).GetOr([]int{})
+			if len(held) == 0 || held[len(held)-1] != i { holders[key] = held.Append(i) }
+		}
+	}
+	Scripture{numbers: numbers, words: words, verses: all, runs: runs, runAt: runAt, holders: holders}
+}
+
+func lesser(a int, b int) int { if a < b { a } else { b } }
+
+func wordAt(words []int, at int) int { if at < 0 || at >= len(words) { 0 } else { words[at] } }
+
+// runFrom is one number for the lookup words from a place, 0 where they pass a
+// verse's end or hold a word that no verse has.
+func runFrom(words []int, from int) int {
+	let first = wordAt(words, from)
+	let second = wordAt(words, from+1)
+	let third = wordAt(words, from+2)
+	if first == 0 || second == 0 || third == 0 { 0 } else { ((first<<15)+second)<<15 + third }
+}
+
+func runNumbers(words []int, runs Map[int, int]) []int {
+	let mut out = []int{}
+	for i in 0..len(words) { out = out.Append(runs.Get(runFrom(words, i)).GetOr(0)) }
+	out
+}
+
+// sharedKey is one number for the words from a place, lookup to leastShared of
+// them: the runs at their two ends, which hold them all.
+func sharedKey(runAt []int, from int, length int) int {
+	let first = wordAt(runAt, from)
+	let last = wordAt(runAt, from+length-lookup)
+	if first == 0 || last == 0 { 0 } else { ((first<<21)+last)*2 + length%2 }
+}
+
+// run is words in a row that a quotation shares with a verse.
+type run { InQuotation int, InVerse int, Length int }
+
+// sharing is a verse with its longest runs, in the quotation's order.
+type sharing { Verse int, Runs []run }
+
+func sharedRuns(s Scripture, quotation []int) []sharing {
+	let runAt = runNumbers(quotation, s.runs)
+	let mut verses = []int{}
+	let mut seen = Map[int, bool]{}
+	let mut places = Map[int, []int]{}
+	for i, number in runAt {
+		if number == 0 { continue }
+		places[number] = places.Get(number).GetOr([]int{}).Append(i)
+		for length in lookup..leastShared+1 {
+			for verse in s.holders.Get(sharedKey(runAt, i, length)).GetOr([]int{}) {
+				if seen.Get(verse) == None { verses = verses.Append(verse) }
+				seen[verse] = true
+			}
+		}
+	}
+	let mut out = []sharing{}
+	for verse in verses {
+		let of = s.verses[verse]
+		let mut runs = []run{}
+		for place in of.from..of.from+of.length {
+			if s.runAt[place] == 0 { continue }
+			for i in places.Get(s.runAt[place]).GetOr([]int{}) {
+				let before = wordAt(quotation, i-1)
+				if before != 0 && before == wordAt(s.words, place-1) { continue }
+				let mut length = lookup
+				for wordAt(quotation, i+length) != 0 && wordAt(quotation, i+length) == wordAt(s.words, place+length) { length += 1 }
+				runs = runs.Append(run{InQuotation: i, InVerse: place - of.from, Length: length})
+			}
+		}
+		out = out.Append(sharing{Verse: verse, Runs: slices.SortStableFunc(runs, func(a run, b run) int { if a.InQuotation == b.InQuotation { a.InVerse - b.InVerse } else { a.InQuotation - b.InQuotation } })})
+	}
+	slices.SortStableFunc(out, func(a sharing, b sharing) int { if start(a) == start(b) { a.Verse - b.Verse } else { start(a) - start(b) } })
+}
+
+func start(s sharing) int { if len(s.Runs) == 0 { 0 } else { s.Runs[0].InQuotation } }
+
+// contender is what a verse shares with one quotation: its longest run, and the
+// stretch about it that the verse's words go on through in order, with how many
+// of them do.
+type contender { Verse int, Longest run, From int, To int, Shared int }
+
+func contenderOf(of sharing) contender {
+	let mut longest = of.Runs[0]
+	for each in of.Runs { if each.Length > longest.Length { longest = each } }
+	let mut first = longest
+	let mut last = longest
+	let mut shared = longest.Length
+	for each in of.Runs {
+		if !follows(last, each) { continue }
+		last = each
+		shared += each.Length
+	}
+	for back in 1..len(of.Runs)+1 {
+		let each = of.Runs[len(of.Runs)-back]
+		if !follows(each, first) { continue }
+		first = each
+		shared += each.Length
+	}
+	contender{Verse: of.Verse, Longest: longest, From: first.InQuotation, To: last.InQuotation + last.Length, Shared: shared}
+}
+
+func follows(left run, right run) bool {
+	let quoted = right.InQuotation - left.InQuotation - left.Length
+	let inVerse = right.InVerse - left.InVerse - left.Length
+	quoted >= 0 && quoted <= stretchGap && inVerse >= 0 && inVerse <= stretchGap
+}
+
+func overlap(a run, b run) bool { a.InQuotation < b.InQuotation+b.Length && b.InQuotation < a.InQuotation+a.Length }
+
+// quotedBy is the verses that a quotation is in the words of. A stretch of it is
+// of the verse that shares most of its words, and of none where two share it
+// alike.
+func quotedBy(s Scripture, quotation []int) []contender {
+	let mut all = []contender{}
+	for each in sharedRuns(s, quotation) {
+		let least = lesser(leastShared, s.verses[each.Verse].length)
+		if slices.Any(each.Runs, func(one run) bool { one.Length >= least }) { all = all.Append(contenderOf(each)) }
+	}
+	all = slices.SortStableFunc(all, func(a contender, b contender) int { if a.Shared == b.Shared { b.Longest.Length - a.Longest.Length } else { b.Shared - a.Shared } })
+	let mut taken = []bool{false}.Repeat(len(quotation))
+	let mut out = []contender{}
+	let mut from = 0
+	for from < len(all) {
+		let mut to = from
+		let mut free = []contender{}
+		for to < len(all) && all[to].Shared == all[from].Shared && all[to].Longest.Length == all[from].Longest.Length {
+			let longest = all[to].Longest
+			let mut left = 0
+			for i in longest.InQuotation..longest.InQuotation+longest.Length { if !taken[i] { left += 1 } }
+			if left >= lesser(leastShared, s.verses[all[to].Verse].length) { free = free.Append(all[to]) }
+			to += 1
+		}
+		from = to
+		for each in free { for i in each.From..each.To { taken[i] = true } }
+		for each in free {
+			let length = each.Longest.Length
+			let whole = s.verses[each.Verse].length
+			if !(length == len(quotation) && length >= leastQuotation || length == whole || length >= leastPart && 2*length >= whole) { continue }
+			if !slices.Any(free, func(other contender) bool { other.Verse != each.Verse && overlap(other.Longest, each.Longest) }) { out = out.Append(each) }
+		}
+	}
+	out
+}
+
+// In is the verses that a paragraph quotes, each once, where it is first
+// quoted.
+func In(s Scripture, text string) []Quoted {
+	let mut out = []Quoted{}
+	for each in quotations(text) {
+		let words = tokens(each.Text)
+		let numbers = slices.Transform(words, func(one token) int { s.numbers.Get(one.Word).GetOr(0) })
+		for found in quotedBy(s, numbers) {
+			let key = s.verses[found.Verse].key
+			let place = each.From + words[found.Longest.InQuotation].At
+			let known = slices.IndexFunc(out, func(one Quoted) bool { one.Key == key })
+			if known < 0 { out = out.Append(Quoted{Key: key, At: place}) } else if place < out[known].At { out[known] = Quoted{Key: key, At: place} }
+		}
+	}
+	slices.Transform(slices.SortStableFunc(out, func(a Quoted, b Quoted) int { a.At - b.At }), func(one Quoted) Quoted { Quoted{Key: one.Key, At: len(javascript.Units(strings.Slice(text, 0, one.At)))} })
+}

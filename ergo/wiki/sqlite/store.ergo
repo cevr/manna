@@ -1,0 +1,130 @@
+// Package sqlite is the written topic pages as a file, `~/.bible/topics.db`: the
+// wiki.Pages over SQLite.
+
+import fs
+import manna/content
+import manna/content/sqlite
+import manna/schema
+import manna/store
+import manna/wiki
+import os
+import sql
+import strings
+
+// Store is an open file, or none: a home without one has no written pages.
+type Store { file Option[store.Store] } implements wiki.Pages
+
+// Nowhere is no file.
+let Nowhere = Store{file: None}
+
+// Open opens the file at path, an absolute one, or is Nowhere where there is
+// none.
+func Open(path string) Store fails wiki.Unavailable needs os.Ambient | go.Foreign {
+	fs.NewHost().Stat(path) catch {
+	case fs.NotFound:
+		return Nowhere
+	case fs.Denied, fs.Failed:
+		return wiki.Unavailable{Reason: "it cannot be read: " + path}
+	}
+	let file = store.Open(path) catch {
+	case store.Unavailable as e:
+		return wiki.Unavailable{Reason: e.Reason}
+	}
+	Store{file: Some[store.Store]{Value: file}}
+}
+
+func query(s Store, statement string, args []sql.Value) []sql.Row fails wiki.Unavailable {
+	match s.file {
+	case Some as file:
+		file.Value.Query(statement, args) catch {
+		case store.Unavailable as e:
+			return wiki.Unavailable{Reason: e.Reason}
+		}
+	case None:
+		[]sql.Row{}
+	}
+}
+
+func of(s Store, statement string, slug string) []sql.Row fails wiki.Unavailable { try s.query(statement, []sql.Value{sql.Text{S: slug}}) }
+
+// named is a column that a page cannot do without.
+func named(row sql.Row, at int, what string) string fails wiki.Unavailable {
+	let text = store.Text(row, at)
+	if text == "" { return wiki.Unavailable{Reason: "it holds " + what + " that is empty"} }
+	text
+}
+
+func Closed(s Store) Option[string] fails wiki.Unavailable {
+	let file = match s.file {
+	case Some as open:
+		open.Value
+	case None:
+		return Some[string]{Value: "artifact-not-installed"}
+	}
+	let major = sqlite.Major(file) catch {
+	case store.Unavailable as e:
+		return wiki.Unavailable{Reason: e.Reason}
+	}
+	match major {
+	case Some as found:
+		if found.Value > content.TopicsFloor.SchemaMajor { Some[string]{Value: "schema-too-new"} } else { None }
+	case None:
+		return wiki.Unavailable{Reason: "it has no readable schema_major"}
+	}
+}
+
+func Listed(s Store, text string) []wiki.Summary fails wiki.Unavailable {
+	let like = sql.Text{S: "%" + text + "%"}
+	let mut out = []wiki.Summary{}
+	for row in try s.query("SELECT slug, title, thesis_ast, body_ast FROM topics WHERE title LIKE ? OR slug LIKE ? ORDER BY position", []sql.Value{like, like}) {
+		out = out.Append(wiki.Summary{Slug: try named(row, 0, "a slug"), Title: try named(row, 1, "a title"), Status: wiki.Flagship})
+	}
+	out
+}
+
+func Page(s Store, slug string) Option[wiki.Written] fails wiki.Unavailable {
+	let found = try s.of("SELECT slug, title, thesis_ast, body_ast FROM topics WHERE slug = ? LIMIT 1", slug)
+	if len(found) == 0 { return None }
+	let row = found[0]
+	let mut aliases = []wiki.Alias{}
+	for each in try s.of("SELECT alias, display, canonical FROM topic_aliases WHERE slug = ? ORDER BY alias", slug) { aliases = aliases.Append(wiki.Alias{Alias: try named(each, 0, "an alias"), Display: try named(each, 1, "an alias"), Canonical: store.Integer(each, 2) == 1}) }
+	let mut edges = []wiki.Edge{}
+	for each in try s.of("SELECT to_slug, kind FROM topic_edges WHERE from_slug = ? ORDER BY kind, position", slug) {
+		let kind = store.Text(each, 1)
+		if kind != "authored" && kind != "backlink" { return wiki.Unavailable{Reason: "it holds no such edge: " + kind} }
+		edges = edges.Append(wiki.Edge{Slug: try named(each, 0, "an edge"), Backlink: kind == "backlink"})
+	}
+	let keys = try s.of("SELECT catalog_id FROM topic_catalog_keys WHERE slug = ? LIMIT 1", slug)
+	Some[wiki.Written]{Value: wiki.Written{
+		Slug:      store.Text(row, 0),
+		Title:     try named(row, 1, "a title"),
+		Core:      wiki.Core{Thesis: try blocks(store.Text(row, 2)), Body: try blocks(store.Text(row, 3)), Aliases: aliases, Edges: edges},
+		CatalogID: if len(keys) == 0 { None } else { store.Optional(keys[0], 0) },
+	}}
+}
+
+func blocks(text string) []wiki.Block fails wiki.Unavailable {
+	wiki.Blocks(text) catch {
+	case schema.Unfit as e:
+		return wiki.Unavailable{Reason: "a page's text does not read: " + strings.ReplaceAll(e.Reason, "\n ", "")}
+	}
+}
+
+func TitleOf(s Store, slug string) Option[string] fails wiki.Unavailable {
+	let found = try s.of("SELECT title FROM topics WHERE slug = ? LIMIT 1", slug)
+	if len(found) == 0 { None } else { Some[string]{Value: store.Text(found[0], 0)} }
+}
+
+func LinkingTo(s Store, slug string) []string fails wiki.Unavailable {
+	let mut out = []string{}
+	for row in try s.of("SELECT from_slug FROM topic_edges WHERE to_slug = ? ORDER BY position, from_slug", slug) { out = out.Append(try named(row, 0, "an edge")) }
+	out
+}
+
+func Phrases(s Store) []wiki.Phrase fails wiki.Unavailable {
+	let mut out = []wiki.Phrase{}
+	for row in try s.query("SELECT alias, display, slug, canonical FROM topic_aliases ORDER BY alias", []sql.Value{}) {
+		out = out.Append(wiki.Phrase{Alias: try named(row, 0, "an alias"), Display: try named(row, 1, "an alias"), Slug: try named(row, 2, "a slug"), Canonical: store.Integer(row, 3) == 1})
+	}
+	out
+}

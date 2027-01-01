@@ -1,0 +1,88 @@
+// Package slides writes the scripts that `manna slides` gives Keynote, and reads
+// what Keynote's list script answers.
+
+import strings
+
+let deckPathScript = embedded[string]("deck-path.applescript")
+let deckOpenScript = embedded[string]("deck-open.applescript")
+let searchScript = embedded[string]("search.applescript")
+let insertScript = embedded[string]("insert.applescript")
+let swapScript = embedded[string]("swap.applescript")
+let moveScript = embedded[string]("move.applescript")
+
+type slot { Name string, Text string }
+
+// filled is a script with the text of each of its slots, `«name»`.
+func filled(script string, slots []slot) string {
+	let mut out = strings.NewBuilder()
+	for piece in strings.Split(script, "«") {
+		match strings.Cut(piece, "»") {
+		case Some as cut:
+			for each in slots { if each.Name == cut.Value.Before { out.WriteString(each.Text) } }
+			out.WriteString(cut.Value.After)
+		case None:
+			out.WriteString(piece)
+		}
+	}
+	out.String()
+}
+
+// said is a text as AppleScript writes it: its lines in quotation marks, with
+// `linefeed` between them.
+func said(text string) string {
+	let mut out = []string{}
+	for line in strings.Split(strings.ReplaceAll(strings.ReplaceAll(text, "\r\n", "\n"), "\r", "\n"), "\n") { out = out.Append("\"" + strings.ReplaceAll(strings.ReplaceAll(line, "\\", "\\\\"), "\"", "\\\"") + "\"") }
+	strings.Join(out, " & linefeed & ")
+}
+
+// named is a slot with a text that AppleScript says.
+func named(name string, text string) slot { slot{Name: name, Text: said(text)} }
+
+// IsFile tells a deck that is given as a file from one that is a part of the
+// name of an open document.
+func IsFile(deck string) bool { strings.HasSuffix(deck, ".key") || strings.HasPrefix(deck, "~") || strings.Contains(deck, "/") }
+
+// Base is what stands after a path's last slash.
+func Base(path string) string { strings.Slice(path, strings.LastIndex(path, "/")+1, len(path)) }
+
+// Deck is the presentation that a script is for: Path is where it is, when it
+// was given as a file.
+type Deck { Given string, Path Option[string] }
+
+// found is the part of a script that finds the deck.
+func found(deck Deck) slot {
+	slot{
+		Name: "deck",
+		Text: match deck.Path {
+		case Some as path:
+			filled(deckPathScript, []slot{named("path", path.Value), named("name", Base(path.Value))})
+		case None:
+			filled(deckOpenScript, []slot{named("deck", deck.Given)})
+		},
+	}
+}
+
+// search is the part of a script that looks a slide up by its caption.
+func search(name string, caption string, index string) slot { slot{Name: name, Text: filled(searchScript, []slot{named("caption", caption), slot{Name: "index", Text: index}})} }
+
+// Insertion is a slide to put after the one that After finds. An empty Caption or
+// Note is none.
+type Insertion { After string, Image string, Caption string, Note string, Master string }
+
+func InsertScript(deck Deck, new Insertion) string {
+	let caption = if new.Caption == "" { "" } else { "\t\t\tmake new text item with properties {object text:" + said(new.Caption) + ", position:{160, 870}, width:1600, height:150}\n" }
+	let note = if new.Note == "" { "" } else { "\t\tset presenter notes of newSlide to " + said(new.Note) + "\n" }
+	filled(insertScript, []slot{
+		found(deck), search("search", new.After, "hitIdx"), named("after", new.After), named("image", new.Image), named("name", Base(new.Image)),
+		named("master", new.Master), slot{Name: "caption", Text: caption}, slot{Name: "note", Text: note},
+	})
+}
+
+func SwapScript(deck Deck, caption string, image string) string { filled(swapScript, []slot{found(deck), named("caption", caption), named("image", image), named("name", Base(image))}) }
+
+func MoveScript(deck Deck, caption string, anchor string, before bool) string {
+	filled(moveScript, []slot{
+		found(deck), search("search", caption, "fromIdx"), named("caption", caption), search("search-anchor", anchor, "anchorIdx"), named("anchor", anchor),
+		slot{Name: "side", Text: if before { "before" } else { "after" }},
+	})
+}

@@ -7,7 +7,6 @@ import os
 // readEnvironment adds to this process's environment what the `.env` files of
 // the working directory say, as Bun does before the TypeScript CLI starts: a
 // store, a folder or a proxy that they name is meant for a ported command too.
-// A line handed on whole does not come here; that binary reads them itself.
 func readEnvironment() needs os.Ambient | go.Foreign {
 	let process = os.NewHost()
 	let folder = process.Getwd() catch {
