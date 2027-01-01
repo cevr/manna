@@ -1,0 +1,158 @@
+import filepath
+import fs
+import manna/store
+import os
+
+// Locked is a file that may not be replaced: a log of writes that no program has
+// taken into it lies beside it, and would be replayed over the new one.
+type Locked { Message string }
+
+// Unlocked fails when the file at path may not be replaced. The log of the file
+// that path links to counts too.
+func Unlocked(path string) fails Locked needs os.Ambient {
+	let files = fs.NewHost()
+	let mut paths = []string{path}
+	let real = files.Resolve(path) catch {
+	case fs.NotFound:
+		path
+	case fs.Denied, fs.Failed:
+		return unseen(path, path+"-wal")
+	}
+	if real != path { paths = paths.Append(real) }
+	for database in paths {
+		let log = database + "-wal"
+		let info = files.Stat(log) catch {
+		case fs.NotFound:
+			continue
+		case fs.Denied, fs.Failed:
+			return unseen(path, log)
+		}
+		if info.Size == 0 { continue }
+		let recovery = if Present(database) { "Close the database-using program and let that program/SQLite checkpoint cleanly, then retry." } else { "The matching database file is missing. Close the database-using program. Keep the WAL and recover its matching database from backup before letting SQLite checkpoint cleanly; then retry." }
+		return Locked{Message: "Refusing to replace " + path + ": " + log + " is non-empty. Replacement could replay the outgoing WAL and corrupt data. " + recovery}
+	}
+}
+
+func unseen(path string, log string) Locked { Locked{Message: "Cannot inspect " + log + " for " + path + "; refresh refused. Close the database-using program and let SQLite checkpoint cleanly, then retry."} }
+
+// Present tells whether something is at path.
+func Present(path string) bool needs os.Ambient {
+	let _ = fs.NewHost().Stat(path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	true
+}
+
+// Staged writes bytes beside path, and puts them in place of it once they are
+// proved. On a failure what was there stands and nothing else is left.
+func Staged[R](path string, bytes string, prove func(building string) fails Rejected needs R) fails Rejected | Locked needs os.Ambient | R {
+	let building = path + ".building"
+	cleared(building)
+	let files = fs.NewHost()
+	let unwritten = Rejected{Reason: path + " cannot be written"}
+	files.MkdirAll(filepath.Dir(path)) catch {
+	case fs.Denied, fs.Failed:
+		return unwritten
+	}
+	files.WriteFile(building, bytes) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		cleared(building)
+		return unwritten
+	}
+	prove(building) catch {
+	case Rejected as e:
+		cleared(building)
+		return e
+	}
+	Unlocked(path) catch {
+	case Locked as e:
+		cleared(building)
+		return e
+	}
+	files.Rename(building, path) catch {
+	case fs.NotFound, fs.Denied, fs.Failed, fs.CrossDevice:
+		cleared(building)
+		return unwritten
+	}
+}
+
+// cleared removes a store and what SQLite may have left beside it.
+func cleared(path string) needs os.Ambient {
+	for name in []string{path, path + "-journal", path + "-wal", path + "-shm"} {
+		fs.NewHost().Remove(name) catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+		}
+	}
+}
+
+// reader is a store to read: a file itself, or its copy in a folder of its own.
+type reader { path string, folder string }
+
+// reading is the file at path, or with a log of writes beside it a copy of both.
+func reading(path string) Option[reader] needs os.Ambient {
+	let log = fs.NewHost().Stat(path + "-wal") catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return Some[reader]{Value: reader{path: path, folder: ""}}
+	}
+	if log.Size == 0 { Some[reader]{Value: reader{path: path, folder: ""}} } else { copyOf(path) }
+}
+
+func copyOf(path string) Option[reader] needs os.Ambient {
+	let files = fs.NewHost()
+	with context { fs.Writes: files } {
+		let folder = fs.MkdirTemp(temporary(), "manna-sqlite-check-") catch {
+		case fs.NotFound, fs.Denied, fs.Failed:
+			return None
+		}
+		let held = reader{path: filepath.Join([]string{folder, "artifact.db"}), folder: folder}
+		if copied(files, path, held.path) && (!Present(path+"-wal") || copied(files, path+"-wal", held.path+"-wal")) { return Some[reader]{Value: held} }
+		held.drop()
+		None
+	}
+}
+
+// drop removes a copy.
+func drop(held reader) needs os.Ambient {
+	if held.folder == "" { return }
+	cleared(held.path)
+	cleared(held.folder)
+}
+
+func temporary() string needs os.Ambient {
+	match os.NewHost().Getenv("TMPDIR") {
+	case Some as folder:
+		if folder.Value == "" { "/tmp" } else { folder.Value }
+	case None:
+		"/tmp"
+	}
+}
+
+func copied(files fs.Host, from string, to string) bool {
+	files.WriteFile(to, files.ReadFile(from) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return false
+	}
+	true
+}
+
+// Altered runs a script on a copy of the store at path, and tells whether SQLite
+// took it.
+func Altered(path string, script string) bool needs os.Ambient | go.Foreign {
+	let held = match copyOf(path) {
+	case Some as h:
+		h.Value
+	case None:
+		return false
+	}
+	let mut took = true
+	store.Make(held.path, script) catch {
+	case store.Unavailable:
+		took = false
+	}
+	held.drop()
+	took
+}

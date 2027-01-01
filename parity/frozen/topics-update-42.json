@@ -1,0 +1,2208 @@
+{
+  "header": {
+    "reference": "89997620dfc7f6acbf63b5f7e99830cd19858768",
+    "stores": {}
+  },
+  "cases": {
+    "whole#0": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "whole#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "whole#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "whole:home/requests.log": {
+      "out": "https://github.com/parity/whole.db\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/older/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/older/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "whole:homes/none/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "journaled#0": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "journaled#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "journaled#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "journaled:home/requests.log": {
+      "out": "https://github.com/parity/journaled.db\nhttps://github.com/parity/journaled.db\nhttps://github.com/parity/journaled.json\nhttps://github.com/parity/journaled.json\nhttps://github.com/parity/journaled.json\n",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/older/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/older/.bible/topics.db": {
+      "out": "5c107a406603614fffa0d10e30614aee388327ad0b42a7d3fec1704d1e3920ec",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "journaled:homes/none/.bible/topics.db": {
+      "out": "5c107a406603614fffa0d10e30614aee388327ad0b42a7d3fec1704d1e3920ec",
+      "err": "",
+      "code": 0
+    },
+    "stamped#0": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "stamped#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "stamped#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "stamped:home/requests.log": {
+      "out": "https://github.com/parity/stamped.db\nhttps://github.com/parity/stamped.db\nhttps://github.com/parity/stamped.json\nhttps://github.com/parity/stamped.json\nhttps://github.com/parity/stamped.json\n",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/older/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/older/.bible/topics.db": {
+      "out": "bef401a8619052e188506d6db13defaccaca5e860bd4f97525f4d1375e587d68",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "stamped:homes/none/.bible/topics.db": {
+      "out": "bef401a8619052e188506d6db13defaccaca5e860bd4f97525f4d1375e587d68",
+      "err": "",
+      "code": 0
+    },
+    "pageless#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "pageless#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "pageless#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/pageless.db\",\n        \"sha256\": \"sha256:8c3da11118b321bb90654e7c43670df608a8b732ac4852447821bda884a175fd\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "pageless:home/requests.log": {
+      "out": "https://github.com/parity/pageless.db\nhttps://github.com/parity/pageless.db\nhttps://github.com/parity/pageless.db\nhttps://github.com/parity/pageless.json\nhttps://github.com/parity/pageless.json\nhttps://github.com/parity/pageless.json\n",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "pageless:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "aliasless#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "aliasless#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/aliasless.db\",\n        \"sha256\": \"sha256:b0d730b989517c755bf7f281b1d4bfa949869cb502286f40048cc4725f1ba7a2\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:home/requests.log": {
+      "out": "https://github.com/parity/aliasless.db\nhttps://github.com/parity/aliasless.db\nhttps://github.com/parity/aliasless.db\nhttps://github.com/parity/aliasless.json\nhttps://github.com/parity/aliasless.json\nhttps://github.com/parity/aliasless.json\n",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "aliasless:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "edgeless#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "edgeless#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/edgeless.db\",\n        \"sha256\": \"sha256:7642c3e1a6fba9ccea3e8ca0baeefd352573b827ef1636975321f3fbd25a62bc\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:home/requests.log": {
+      "out": "https://github.com/parity/edgeless.db\nhttps://github.com/parity/edgeless.db\nhttps://github.com/parity/edgeless.db\nhttps://github.com/parity/edgeless.json\nhttps://github.com/parity/edgeless.json\nhttps://github.com/parity/edgeless.json\n",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "edgeless:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "factless#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "factless#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/factless.db\",\n        \"sha256\": \"sha256:ba4db34f7eddf911a5f9101cb71161176040d70e6ef6df543c20a379ce4c44c9\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "factless:home/requests.log": {
+      "out": "https://github.com/parity/factless.db\nhttps://github.com/parity/factless.db\nhttps://github.com/parity/factless.db\nhttps://github.com/parity/factless.json\nhttps://github.com/parity/factless.json\nhttps://github.com/parity/factless.json\n",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "factless:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "newer#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "newer#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/newer.db\",\n        \"sha256\": \"sha256:29953c599e9a81277c287d4958dd085b50b5e46700d5b72cf5f103bc422ab377\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "newer:home/requests.log": {
+      "out": "https://github.com/parity/newer.db\nhttps://github.com/parity/newer.db\nhttps://github.com/parity/newer.db\nhttps://github.com/parity/newer.json\nhttps://github.com/parity/newer.json\nhttps://github.com/parity/newer.json\n",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "newer:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "worded#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "worded#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/worded.db\",\n        \"sha256\": \"sha256:96294c20385ab8950bdf63e2465d004356f11902431463125547104654c856ba\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "worded:home/requests.log": {
+      "out": "https://github.com/parity/worded.db\nhttps://github.com/parity/worded.db\nhttps://github.com/parity/worded.db\nhttps://github.com/parity/worded.json\nhttps://github.com/parity/worded.json\nhttps://github.com/parity/worded.json\n",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "worded:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (16 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "text#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (16 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "text#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/text.db\",\n        \"sha256\": \"sha256:380949c134f9a8bbccbc50e6b938f18b687603389ca1a48cc7a0b48a22e65f0d\",\n        \"size\": 16,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "text:home/requests.log": {
+      "out": "https://github.com/parity/text.db\nhttps://github.com/parity/text.db\nhttps://github.com/parity/text.db\nhttps://github.com/parity/text.json\nhttps://github.com/parity/text.json\nhttps://github.com/parity/text.json\n",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "text:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53247 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "short#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53247 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "short#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/short.db\",\n        \"sha256\": \"sha256:c69bb88f106755eec16fb5acd10d61c98521723b0d9bce73319f5d27a0035208\",\n        \"size\": 53247,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "short:home/requests.log": {
+      "out": "https://github.com/parity/short.db\nhttps://github.com/parity/short.db\nhttps://github.com/parity/short.db\nhttps://github.com/parity/short.json\nhttps://github.com/parity/short.json\nhttps://github.com/parity/short.json\n",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "short:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53249 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "long#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53249 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "long#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/long.db\",\n        \"sha256\": \"sha256:c69bb88f106755eec16fb5acd10d61c98521723b0d9bce73319f5d27a0035208\",\n        \"size\": 53249,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "long:home/requests.log": {
+      "out": "https://github.com/parity/long.db\nhttps://github.com/parity/long.db\nhttps://github.com/parity/long.db\nhttps://github.com/parity/long.json\nhttps://github.com/parity/long.json\nhttps://github.com/parity/long.json\n",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "long:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "other#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "other#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/other.db\",\n        \"sha256\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "other:home/requests.log": {
+      "out": "https://github.com/parity/other.db\nhttps://github.com/parity/other.db\nhttps://github.com/parity/other.db\nhttps://github.com/parity/other.json\nhttps://github.com/parity/other.json\nhttps://github.com/parity/other.json\n",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "other:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "absent#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "absent#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/absent.db\",\n        \"sha256\": \"sha256:c69bb88f106755eec16fb5acd10d61c98521723b0d9bce73319f5d27a0035208\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "absent:home/requests.log": {
+      "out": "https://github.com/parity/absent.db\nhttps://github.com/parity/absent.db\nhttps://github.com/parity/absent.db\nhttps://github.com/parity/absent.json\nhttps://github.com/parity/absent.json\nhttps://github.com/parity/absent.json\n",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "absent:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved#0": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "moved#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "moved#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "moved:home/requests.log": {
+      "out": "https://github.com/parity/moved.db\nhttps://github.com/parity/moved.db\nhttps://github.com/parity/moved.json\nhttps://github.com/parity/moved.json\nhttps://github.com/parity/moved.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.db\n",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/older/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/older/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "moved:homes/none/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "cut#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "cut#1": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — no content is installed; this update did not complete)\n",
+      "err": "",
+      "code": 0
+    },
+    "cut#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/cut.db\",\n        \"sha256\": \"sha256:c69bb88f106755eec16fb5acd10d61c98521723b0d9bce73319f5d27a0035208\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "cut:home/requests.log": {
+      "out": "https://github.com/parity/cut.db\nhttps://github.com/parity/cut.db\nhttps://github.com/parity/cut.db\nhttps://github.com/parity/cut.json\nhttps://github.com/parity/cut.json\nhttps://github.com/parity/cut.json\n",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "cut:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted#0": {
+      "out": "corpus     topics\ninstalled  topics' \"é\"; --\npinned     (none)\nschema     1\nup to date\nactivated  topics' \"é\"; --\n",
+      "err": "",
+      "code": 0
+    },
+    "quoted#1": {
+      "out": "corpus     topics\ninstalled  topics' \"é\"; --\npinned     (none)\nschema     1\nup to date\nactivated  topics' \"é\"; --\n",
+      "err": "",
+      "code": 0
+    },
+    "quoted#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics' \\\"é\\\"; --\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "quoted:home/requests.log": {
+      "out": "https://github.com/parity/quoted.db\nhttps://github.com/parity/quoted.db\nhttps://github.com/parity/quoted.json\nhttps://github.com/parity/quoted.json\nhttps://github.com/parity/quoted.json\n",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/older/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/older/.bible/topics.db": {
+      "out": "08916007ebff6e6c2db06af647919ba6b2acc90f89e4218efa836f6668383d96",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "quoted:homes/none/.bible/topics.db": {
+      "out": "08916007ebff6e6c2db06af647919ba6b2acc90f89e4218efa836f6668383d96",
+      "err": "",
+      "code": 0
+    },
+    "over older#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-7\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "over older#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "over older#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest responded HTTP 404 — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "over older:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "over older:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over older:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over older:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over older:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over older:homes/older/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over older:homes/older/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "over same#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "over same#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "over same#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest responded HTTP 404 — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "over same:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "over same:homes/same/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over same:homes/same/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over same:homes/same/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over same:homes/same/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over same:homes/same/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over same:homes/same/.bible/topics.db": {
+      "out": "45b59482b6607232da694f7d6245618a928c3c68337c1b3bac2aea4c1bc109ed",
+      "err": "",
+      "code": 0
+    },
+    "over later#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-9\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 9\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "over later#1": {
+      "out": "corpus     topics\ninstalled  topics-9\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "over later#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest responded HTTP 404 — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "over later:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "over later:homes/later/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over later:homes/later/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over later:homes/later/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over later:homes/later/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over later:homes/later/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over later:homes/later/.bible/topics.db": {
+      "out": "f73b4c1ef498d13f4f6adff433500c02501e6b93d6e9fc3916adfedbe456bd8c",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-7\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest responded HTTP 404 — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:homes/unnumbered/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:homes/unnumbered/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:homes/unnumbered/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:homes/unnumbered/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:homes/unnumbered/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over unnumbered:homes/unnumbered/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "over broken#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-7\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "over broken#1": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "over broken#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest responded HTTP 404 — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "over broken:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "over broken:homes/broken/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over broken:homes/broken/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over broken:homes/broken/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over broken:homes/broken/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over broken:homes/broken/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over broken:homes/broken/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "over logged#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-1\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 1\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/whole.db\",\n        \"sha256\": \"sha256:c69bb88f106755eec16fb5acd10d61c98521723b0d9bce73319f5d27a0035208\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "over logged#1": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "over logged#2": {
+      "out": "corpus     topics\ninstalled  (none)\npinned     (none)\nschema     1\noffline: manifest responded HTTP 404 — the compiled pin stands\n",
+      "err": "",
+      "code": 0
+    },
+    "over logged:home/requests.log": {
+      "out": "https://github.com/cevr/manna/releases/download/content-manifest/manifest.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "over logged:homes/logged/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over logged:homes/logged/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over logged:homes/logged/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over logged:homes/logged/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over logged:homes/logged/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "over logged:homes/logged/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/other.db\",\n        \"sha256\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#1": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-1\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 1\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/long.db\",\n        \"sha256\": \"sha256:c69bb88f106755eec16fb5acd10d61c98521723b0d9bce73319f5d27a0035208\",\n        \"size\": 53249,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#3": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0#4": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-1\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 1\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/edgeless.db\",\n        \"sha256\": \"sha256:7642c3e1a6fba9ccea3e8ca0baeefd352573b827ef1636975321f3fbd25a62bc\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:home/requests.log": {
+      "out": "https://github.com/parity/edgeless.db\nhttps://github.com/parity/edgeless.db\nhttps://github.com/parity/edgeless.json\nhttps://github.com/parity/edgeless.json\nhttps://github.com/parity/long.db\nhttps://github.com/parity/long.json\nhttps://github.com/parity/other.db\nhttps://github.com/parity/other.json\nhttps://github.com/parity/worded.db\nhttps://github.com/parity/worded.json\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/older/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/same/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/same/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/same/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/same/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/same/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/same/.bible/topics.db": {
+      "out": "45b59482b6607232da694f7d6245618a928c3c68337c1b3bac2aea4c1bc109ed",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/unnumbered/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/unnumbered/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/unnumbered/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/unnumbered/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/unnumbered/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/unnumbered/.bible/topics.db": {
+      "out": "92267fefc0fbeaf27959bde2f060337fca7836fe462a2d495d4429427fee071f",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/none/.bible/topics.db": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/logged/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/logged/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/logged/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/logged/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/logged/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-0:homes/logged/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#0": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#1": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/pageless.db\",\n        \"sha256\": \"sha256:8c3da11118b321bb90654e7c43670df608a8b732ac4852447821bda884a175fd\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#2": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  topics-7\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#3": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-x\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"None\"\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"offer\",\n      \"entry\": {\n        \"revision\": \"topics-7\",\n        \"url\": \"https://github.com/parity/factless.db\",\n        \"sha256\": \"sha256:ba4db34f7eddf911a5f9101cb71161176040d70e6ef6df543c20a379ce4c44c9\",\n        \"size\": 53248,\n        \"schema_major\": 1,\n        \"generation\": 7\n      }\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1#4": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:home/requests.log": {
+      "out": "https://github.com/parity/factless.db\nhttps://github.com/parity/factless.json\nhttps://github.com/parity/long.json\nhttps://github.com/parity/newer.db\nhttps://github.com/parity/newer.json\nhttps://github.com/parity/pageless.db\nhttps://github.com/parity/pageless.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/older/.bible/topics.db.building": {
+      "out": "67f953ba713b5f1830cef650eb2c24c26fb1e53190816ae9bf8a3db7f0dba1a1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/same/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/same/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/same/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/same/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/same/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/same/.bible/topics.db": {
+      "out": "45b59482b6607232da694f7d6245618a928c3c68337c1b3bac2aea4c1bc109ed",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/unnumbered/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/unnumbered/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/unnumbered/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/unnumbered/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/unnumbered/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/unnumbered/.bible/topics.db": {
+      "out": "92267fefc0fbeaf27959bde2f060337fca7836fe462a2d495d4429427fee071f",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/none/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/logged/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/logged/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/logged/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/logged/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/logged/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-1:homes/logged/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#0": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics-7\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#1": {
+      "out": "corpus     topics\ninstalled  topics-1\npinned     (none)\nschema     1\nupdate available: topics-7 (53248 bytes)\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#2": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics' \\\"é\\\"; --\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"Some\",\n    \"value\": \"topics' \\\"é\\\"; --\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#3": {
+      "out": "corpus     topics\ninstalled  topics-7\npinned     (none)\nschema     1\nup to date\nactivated  (nothing — the installed generation is still active)\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2#4": {
+      "out": "{\n  \"status\": {\n    \"corpus\": \"topics\",\n    \"installed\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": \"topics-7\"\n    },\n    \"installedGeneration\": {\n      \"_id\": \"Option\",\n      \"_tag\": \"Some\",\n      \"value\": 7\n    },\n    \"floor\": {\n      \"pinned\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"pinnedGeneration\": {\n        \"_id\": \"Option\",\n        \"_tag\": \"None\"\n      },\n      \"schemaMajor\": 1\n    },\n    \"decision\": {\n      \"_tag\": \"up-to-date\"\n    }\n  },\n  \"activated\": {\n    \"_id\": \"Option\",\n    \"_tag\": \"None\"\n  }\n}\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:home/requests.log": {
+      "out": "https://github.com/parity/absent.db\nhttps://github.com/parity/absent.json\nhttps://github.com/parity/factless.json\nhttps://github.com/parity/quoted.db\nhttps://github.com/parity/quoted.json\nhttps://github.com/parity/whole.db\nhttps://github.com/parity/whole.json\nhttps://github.com/parity/whole.json\n",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/older/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/older/.bible/topics.db.building": {
+      "out": "67f953ba713b5f1830cef650eb2c24c26fb1e53190816ae9bf8a3db7f0dba1a1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/older/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/older/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/older/.bible/topics.db.provenance.json": {
+      "out": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/older/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/same/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/same/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/same/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/same/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/same/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/same/.bible/topics.db": {
+      "out": "45b59482b6607232da694f7d6245618a928c3c68337c1b3bac2aea4c1bc109ed",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/unnumbered/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/unnumbered/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/unnumbered/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/unnumbered/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/unnumbered/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/unnumbered/.bible/topics.db": {
+      "out": "08916007ebff6e6c2db06af647919ba6b2acc90f89e4218efa836f6668383d96",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/none/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/none/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/none/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/none/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/none/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/none/.bible/topics.db": {
+      "out": "673bff35f06b963a72b51f44d91e64b8645ef7b8c73de23bad0f02f42f94f88e",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/logged/.bible/topics.db-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/logged/.bible/topics.db.building": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/logged/.bible/topics.db.building-wal": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/logged/.bible/topics.db.building-shm": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/logged/.bible/topics.db.provenance.json": {
+      "out": "",
+      "err": "",
+      "code": 0
+    },
+    "seed-42-2:homes/logged/.bible/topics.db": {
+      "out": "bc2cbafc249b4e3e8080c8ed6c1459833b4cb7d94abc9c96d5073dd055b3f1b1",
+      "err": "",
+      "code": 0
+    }
+  }
+}

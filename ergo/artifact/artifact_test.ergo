@@ -1,0 +1,19 @@
+import strings
+
+test AReleaseIsReplacedByANewerOneOnly {
+	let active = func(generation Option[int]) Option[Provenance] { Some[Provenance]{Value: Provenance{Source: "s", Revision: "r", Digest: "", Generation: generation}} }
+	let four = Some[int]{Value: 4}
+	assert outranked(active(four), four)
+	assert outranked(active(four), None)
+	assert !outranked(active(four), Some[int]{Value: 5})
+	assert !outranked(active(None), None)
+	assert !outranked(None, None)
+}
+
+test AStoreSaysWhereItCameFrom {
+	let from = Provenance{Source: "it's", Revision: "r", Digest: "d", Generation: None}
+	assert strings.Contains(stamp(from), "('corpus_source', 'it''s')")
+	assert strings.Contains(stamp(from), "DELETE FROM meta WHERE key = 'corpus_generation'")
+	let numbered = Provenance{Source: "s", Revision: "r", Digest: "d", Generation: Some[int]{Value: 4}}
+	assert strings.Contains(stamp(numbered), "('corpus_generation', '4')")
+}

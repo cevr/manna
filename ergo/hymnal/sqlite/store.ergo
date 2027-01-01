@@ -212,3 +212,25 @@ func pieces(s Store, ordinal int) []hymnal.Piece fails hymnal.Unavailable {
 	}
 	out
 }
+
+// IndexedAt tells whether the file at path holds hymns and every index of them.
+// A file that is no hymnal gives nothing.
+func IndexedAt(path string) Option[bool] needs go.Foreign {
+	let file = store.OpenShared(path, 0) catch {
+	case store.Unavailable:
+		return None
+	}
+	tabled(file) catch {
+	case store.Unavailable:
+		None
+	}
+}
+
+func tabled(file store.Store) Option[bool] fails store.Unavailable {
+	let held = len(try file.Query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'hymns'", []sql.Value{})) > 0
+	if !held { return None }
+	Some[bool]{Value: len(Store{file: file, format: Legacy}.absent() catch {
+	case hymnal.Unavailable as e:
+		return store.Unavailable{Reason: e.Reason}
+	}) == 0}
+}

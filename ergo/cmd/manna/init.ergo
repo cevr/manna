@@ -1,7 +1,162 @@
+import filepath
+import fs
+import io
 import manna/arguments
+import manna/artifact
 import manna/command
+import manna/content/sqlite
+import hymnalfile manna/hymnal/sqlite
+import websterfile manna/webster/sqlite
+import os
 
 // `manna init`.
-let initCommand = command.Command{Words: []string{"init"}, Answer: command.Unported}
+let initCommand = command.Command{Words: []string{"init"}, Answer: command.Ported{Run: func(call) { try installAll(call.Values.On("force")) }}}
 
 let initForm = acting("init", []arguments.Flag{arguments.Flag{Name: "force", Kind: arguments.Switch, About: "Re-download databases even if they exist"}})
+
+// bibleRelease is the Scriptures this build was made with.
+let bibleRelease = artifact.Published{
+	URL:        "https://github.com/cevr/manna/releases/download/db-v2/bible.db",
+	Source:     "bible-release",
+	Revision:   "db-v2",
+	Digest:     "sha256:e72244f576be2bfa1b28c4816f60d3668338c1322d7cd329d73143ec43bf277c",
+	Size:       156291072,
+	Generation: None,
+}
+
+let hymnalURL = "https://raw.githubusercontent.com/cevr/manna/main/packages/core/data/hymnal.db"
+
+// installAll puts each store that the commands read in `~/.bible`, or with
+// force again. One that SQLite still has writes to take into is left, and told
+// of at the end.
+func installAll(force bool) fails os.Exit needs os.Ambient | go.Foreign {
+	let out = io.NewHost()
+	let folder = installed("")
+	if !artifact.Present(folder) {
+		fs.NewHost().MkdirAll(folder) catch {
+		case fs.Denied, fs.Failed:
+			return os.Exit{Code: 1, Message: "manna: cannot make " + folder}
+		}
+		out.Print("Created " + folder + "\n")
+	}
+	let mut refused = 0
+	let refuse = func(e artifact.Locked) { io.NewErrors().Eprint("✗ " + e.Message + "\n") }
+	match put(artifact.Bible, "bible.db", []artifact.Source{artifact.Release{Release: bibleRelease}}, force) {
+	case Ready:
+		out.Print("✓ bible.db (ready)\n")
+	case New:
+		out.Print("✓ bible.db (installed and verified)\n")
+	case Held as e:
+		refuse(e.Locked)
+		refused += 1
+	case Failed as e:
+		return os.Exit{Code: 1, Message: "manna: bible.db is not installed: " + e.Reason}
+	}
+	let topics = match put(sqlite.Topics, "topics.db", shipped("topics.db", "packaged", "workspace"), force) {
+	case Ready:
+		"✓ topics.db (ready)\n"
+	case New:
+		"✓ topics.db (installed and verified)\n"
+	case Held as e:
+		refuse(e.Locked)
+		refused += 1
+		""
+	case Failed:
+		"✗ topics.db — build it with:\n  bun run build:topics\n"
+	}
+	match put(websterfile.Artifact, "webster.db", shipped("webster.db", "packaged-webster", "workspace-webster").Append(artifact.Itself{Label: "runtime-webster"}), force) {
+	case Ready:
+		out.Print("✓ webster.db (ready)\n")
+	case New:
+		out.Print("✓ webster.db (installed and verified)\n")
+	case Held as e:
+		refuse(e.Locked)
+		refused += 1
+	case Failed as e:
+		io.NewErrors().Eprint("✗ webster.db — " + e.Tag + ": data is not built/shipped, or the candidate was rejected.\n  Run bun run build:webster, then manna init. Binary distributions must ship data/webster.db and its licence/notice.\n")
+	}
+	out.Print(topics)
+	putHymnal(installed("hymnal.db"), force) catch {
+	case artifact.Locked as e:
+		refuse(e)
+		refused += 1
+	case artifact.Rejected as e:
+		return os.Exit{Code: 1, Message: "manna: hymnal.db is not installed: " + e.Reason}
+	}
+	out.Print(if artifact.Present(installed("egw-paragraphs.db")) { "✓ egw-paragraphs.db (EGW writings)\n" } else { "✗ egw-paragraphs.db — add publications with:\n  manna egw download <CODE>\n" })
+	out.Print("\nDatabases: " + folder + "\n")
+	if refused > 0 { return os.Exit{Code: 1, Message: "\nERROR\n  \(refused) database refresh(es) refused; see WAL recovery instructions above."} }
+}
+
+// result is what became of one store. A failure's Tag is the original's name
+// of it.
+type result = Ready{} | New{} | Held{Locked artifact.Locked} | Failed{Tag string, Reason string}
+
+func put(corpus artifact.Corpus, name string, sources []artifact.Source, force bool) result needs os.Ambient | go.Foreign {
+	let path = installed(name)
+	if !force && artifact.Present(path) { return Ready }
+	let new = renewed(corpus, path, sources) catch {
+	case artifact.Locked as e:
+		return Held{Locked: e}
+	case artifact.Absent as e:
+		return Failed{Tag: "CorpusSourceUnavailableError", Reason: e.Reason}
+	case artifact.Rejected as e:
+		return Failed{Tag: "CorpusInstallationError", Reason: e.Reason}
+	}
+	if new { New } else { Ready }
+}
+
+func renewed(corpus artifact.Corpus, path string, sources []artifact.Source) bool fails artifact.Locked | artifact.Absent | artifact.Rejected needs os.Ambient | go.Foreign {
+	try artifact.Unlocked(path)
+	try artifact.Ensure(corpus, path, sources, release)
+}
+
+// shipped is where a store that comes with the program may be: in the folder
+// `data` beside it or beside its folder, or in a checkout of the source.
+func shipped(name string, packaged string, workspace string) []artifact.Source needs os.Ambient {
+	let mut out = []artifact.Source{}
+	let program = executable()
+	if program != "" {
+		let folder = filepath.Dir(program)
+		for root in []string{folder, filepath.Dir(folder)} { out = out.Append(artifact.File{Path: filepath.Join([]string{root, "data", name}), Label: packaged}) }
+	}
+	let here = os.NewHost().Getwd() catch {
+	case os.NoWorkdir:
+		return out
+	}
+	out.Append(artifact.File{Path: filepath.Join([]string{here, "packages", "core", "data", name}), Label: workspace})
+}
+
+// executable is this program's file, links followed.
+func executable() string needs os.Ambient {
+	let named = os.NewHost().Executable() catch {
+	case os.NoDir:
+		return ""
+	}
+	fs.NewHost().Resolve(named) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		""
+	}
+}
+
+// putHymnal downloads the hymnal where there is none, or one without the indexes
+// that `manna hymns` reads.
+func putHymnal(path string, force bool) fails artifact.Locked | artifact.Rejected needs os.Ambient | go.Foreign {
+	let out = io.NewHost()
+	let kept = artifact.Present(path) && !force
+	if !kept { try artifact.Unlocked(path) }
+	let stale = kept && hymnalfile.IndexedAt(path) == Some[bool]{Value: false}
+	if kept && !stale {
+		out.Print("✓ hymnal.db (SDA Hymnal (695 hymns and 225 readings))\n")
+		return
+	}
+	if stale { out.Print("↻ hymnal.db has no indexes; replacing it\n") }
+	out.Print("Downloading hymnal.db ~22 MiB...\n")
+	try artifact.Staged(path, try release(hymnalURL), func(building string) fails artifact.Rejected needs os.Ambient | go.Foreign {
+		if hymnalfile.IndexedAt(building) != (Some[bool]{Value: true}) {
+			io.NewErrors().Eprint("✗ the downloaded hymnal.db ~22 MiB is not an indexed hymnal database; kept the one in place\n")
+			return artifact.Rejected{Reason: hymnalURL + " is not an indexed hymnal database"}
+		}
+	})
+	out.Print("✓ hymnal.db installed\n")
+}

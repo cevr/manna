@@ -17,6 +17,7 @@ const SEEDS = [42, 7];
 /** The checks of a command beside its suite. */
 const MORE = new Map([
   ['egw-vectors', ['egw-vectors-stop.ts']],
+  ['init', ['init-packaged.ts']],
   ['lines', ['wizard.ts']],
 ]);
 

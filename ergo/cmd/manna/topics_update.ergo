@@ -1,4 +1,34 @@
+import io
+import manna/artifact
 import manna/command
+import manna/content
+import manna/content/sqlite
+import os
 
 // `manna topics update`.
-let topicsUpdateCommand = command.Command{Words: []string{"topics", "update"}, Answer: command.Unported}
+let topicsUpdateCommand = command.Command{Words: []string{"topics", "update"}, Answer: command.Ported{Run: func(call) { updateTopics(call.Values.On("json")) }}}
+
+// updateTopics installs the release that the manifest offers, if it offers one.
+// A release that does not install changes nothing, and is no failure.
+func updateTopics(asJSON bool) needs os.Ambient | go.Foreign {
+	let path = installed("topics.db")
+	let arrival = manifest()
+	let before = content.StatusOf(sqlite.Installed(path), arrival)
+	let activated = match before.Decision {
+	case content.Offer as offer:
+		activate(path, offer.Entry)
+	case _:
+		None
+	}
+	let after = content.StatusOf(sqlite.Installed(path), arrival)
+	io.NewHost().Print(if asJSON { content.UpdateJSON(after, activated) } else { content.UpdateText(after, activated) })
+}
+
+func activate(path string, entry content.Entry) Option[string] needs os.Ambient | go.Foreign {
+	let offered = artifact.Published{URL: entry.URL, Source: "topics-release", Revision: entry.Revision, Digest: entry.Digest, Size: entry.Size, Generation: Some[int]{Value: entry.Generation}}
+	artifact.Install(sqlite.Topics, path, offered, release) catch {
+	case artifact.Rejected, artifact.Locked:
+		return None
+	}
+	Some[string]{Value: entry.Revision}
+}

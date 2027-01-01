@@ -68,6 +68,8 @@ export interface Suite {
   readonly stores: Environment;
   /** Files of the installed `~/.bible` cloned into the world's own. */
   readonly home?: ReadonlyArray<string>;
+  /** The program runs with no `data` folder beside it. */
+  readonly bare?: boolean;
   /** Text files written into the working directory, by path. */
   readonly files?: Environment;
   /** Work before a session's first step, such as a server that replays recorded

@@ -5,7 +5,6 @@ import manna/bunmarkdown
 import manna/command
 import manna/javascript
 import manna/sabbathschool
-import manna/sabbathschool/web
 import os
 import strings
 
@@ -29,20 +28,20 @@ let egwReports = "https://egw.cvr.im/sync"
 func egwReport(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
 	let named = values.Texts("name")
 	let name = if len(named) == 0 { "latest" } else { named[0] }
-	let page = egwReports + "/" + javascript.EncodeURIComponent(name)
+	let address = egwReports + "/" + javascript.EncodeURIComponent(name)
 	if !values.On("web") {
-		let text = web.Host{Programs: exec.NewHost(), Environment: os.NewHost().Environ()}.Get(page + ".md") catch {
+		let text = page(address + ".md") catch {
 		case sabbathschool.Unreachable as e:
 			return os.Exit{Code: 1, Message: "manna: no sync report \"" + name + "\" at " + egwReports + ": " + e.Reason}
 		}
 		io.NewHost().Print(bunmarkdown.ANSI(strings.ToValidUTF8(strings.TrimPrefix(text, "\uFEFF"), "\uFFFD"), onLight()) + "\n")
 		return
 	}
-	let _ = exec.NewHost().Run(exec.New("open", []string{page}).WithEnvFrom(os.NewHost().Environ())) catch {
+	let _ = exec.NewHost().Run(exec.New("open", []string{address}).WithEnvFrom(os.NewHost().Environ())) catch {
 	case exec.NotFound, exec.Denied, exec.Failed:
-		return os.Exit{Code: 1, Message: "manna: could not open " + page}
+		return os.Exit{Code: 1, Message: "manna: could not open " + address}
 	}
-	io.NewHost().Print(page + "\n")
+	io.NewHost().Print(address + "\n")
 }
 
 // onLight tells whether the terminal says that its background is light: the

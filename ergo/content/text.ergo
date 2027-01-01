@@ -27,7 +27,19 @@ func decisionText(d Decision) string {
 }
 
 // StatusJSON is a status as `manna topics status --json` prints it.
-func StatusJSON(s Status) string {
+func StatusJSON(s Status) string { javascript.JSON(statusJSON(s)) }
+
+// UpdateText is what `manna topics update` prints: the status it leaves, and the
+// release it activated, if any.
+func UpdateText(after Status, activated Option[string]) string {
+	let nothing = if after.Installed == None { "(nothing — no content is installed; this update did not complete)" } else { "(nothing — the installed generation is still active)" }
+	StatusText(after) + "activated  " + activated.GetOr(nothing) + "\n"
+}
+
+// UpdateJSON is the same as `manna topics update --json` prints it.
+func UpdateJSON(after Status, activated Option[string]) string { javascript.JSON(object([]json.Member{member("status", statusJSON(after)), member("activated", optionText(activated))})) }
+
+func statusJSON(s Status) json.Value {
 	let mut revision Option[string] = None
 	let mut generation Option[int] = None
 	match s.Installed {
@@ -36,7 +48,7 @@ func StatusJSON(s Status) string {
 		generation = i.Value.Generation
 	case None:
 	}
-	javascript.JSON(object([]json.Member{
+	object([]json.Member{
 		member("corpus", text("topics")),
 		member("installed", optionText(revision)),
 		member("installedGeneration", optionNumber(generation)),
@@ -46,7 +58,7 @@ func StatusJSON(s Status) string {
 			member("schemaMajor", number(s.Floor.SchemaMajor)),
 		})),
 		member("decision", decisionJSON(s.Decision)),
-	}))
+	})
 }
 
 func decisionJSON(d Decision) json.Value {

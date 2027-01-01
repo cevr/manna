@@ -7,6 +7,7 @@ import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
+import { candidateOf } from './candidate.ts';
 import { atOnceFlag, binaryFlag, caseFlag, seedFlag } from './flags.ts';
 import { suiteNamed, type Mutant } from './suite.ts';
 import { referenceProgram, root } from './world.ts';
@@ -35,7 +36,7 @@ const judge = Effect.fn('judge')(function* (input: {
   const base = yield* root;
   const suite = yield* suiteNamed(input.name);
   const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'manna-mutants-' });
-  const candidate = [path.resolve(base, input.binary)];
+  const candidate = [yield* candidateOf(suite, path.resolve(base, input.binary), false)];
   if (input.reference) candidate.splice(0, 1, ...(yield* referenceProgram));
   /** What `run.ts` says of the candidate damaged this way. A run that broke
    *  before it compared the answers (a timeout, changed stores) caught nothing. */
