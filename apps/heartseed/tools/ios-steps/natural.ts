@@ -14,7 +14,6 @@ import { BunCrypto, BunServices } from '@effect/platform-bun';
 import {
   Array as Arr,
   Clock,
-  Deferred,
   Duration,
   Effect,
   FileSystem,
@@ -23,7 +22,6 @@ import {
   Schedule,
   Schema,
   type Scope,
-  Stream,
 } from 'effect';
 import type { Digest } from 'effect/crypto';
 import { FetchHttpClient, type HttpClient } from 'effect/http';
@@ -34,8 +32,10 @@ import { simctl } from '@manna/sim/mute';
 import { BESIDE } from '../../app-one3/config/beside';
 import { corrupted, fillPinned } from '../../scripts/natural-serve';
 import { FILES, TOTAL_BYTES } from '../../src/natural/manifest';
+import { devServer } from '../one3/dev';
 import type { Peach } from '../one3/peach';
-import { find, type Ground, must, type Phone, press } from '../one3/phone';
+import { find, type Ground, must, press } from '../one3/phone';
+import { reads, until } from '../one3/probe';
 import type { Simulator } from '../one3/simulator';
 import type { Step } from '../one3/step';
 
@@ -124,31 +124,6 @@ const pathAt = (index: number) =>
 const percentAt = (index: number) =>
   Math.floor(
     (100 * Arr.take(FILES, index).reduce((sum, { bytes }) => sum + bytes, 0)) / TOTAL_BYTES,
-  );
-
-/** The probe's line `name`, without its name. */
-const line = (phone: Phone<unknown>, name: string) =>
-  Effect.map(phone.seen, (seen) =>
-    Option.map(
-      Arr.findFirst(seen, ({ label }) => label.startsWith(`${name} `)),
-      ({ label }) => label.slice(name.length + 1),
-    ),
-  );
-
-/** Waits up to 4 minutes for the probe's line `name` to match, and answers it. */
-const until = (phone: Phone<unknown>, name: string, wanted: RegExp) =>
-  line(phone, name).pipe(
-    Effect.flatMap((said) => {
-      const text = Option.getOrElse(said, () => 'not on the screen');
-      return Effect.as(must(wanted.test(text), `${name} is "${text}", not ${wanted}`), text);
-    }),
-    Effect.retry({ times: 240, schedule: Schedule.spaced('1 second') }),
-  );
-
-/** The probe's line `name` reads `wanted` now. */
-const reads = (phone: Phone<unknown>, name: string, wanted: string) =>
-  Effect.flatMap(line(phone, name), (said) =>
-    must(Option.contains(said, wanted), `${name} is ${JSON.stringify(said)}, not "${wanted}"`),
   );
 
 const on = (store: Ground['store']): Ground => ({ store, scheme: 'light', text: 'usual' });
@@ -246,38 +221,9 @@ const spoiled = (peach: Peach) =>
 /** The app's development build, on the simulator over the store `phone` has, until the step ends. */
 const developed = (phone: Simulator) =>
   Effect.gen(function* () {
-    const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-    const fs = yield* FileSystem.FileSystem;
-    const port = yield* Effect.sync(() => {
-      const server = Bun.serve({ port: 0, fetch: () => new Response() });
-      const free = String(server.port);
-      void server.stop(true);
-      return free;
-    });
-    const hymnal = `${ROOT}../hymnal/scripts`;
     const log = `${ROOT}.one-heartseed/shots/natural/dev.log`;
-    const dev = yield* spawner.spawn(
-      ChildProcess.make(
-        'sh',
-        [
-          ...[`${hymnal}/one3-xcode.sh`, 'sh', `${hymnal}/one3-bin.sh`, 'dev', '--port', port],
-          ...['--target', 'ios-simulator', '--device', phone.device],
-        ],
-        { cwd: `${ROOT}app-one3`, extendEnv: true, forceKillAfter: '5 seconds' },
-      ),
-    );
-    const opened = yield* Deferred.make<void>();
-    yield* Effect.forkScoped(
-      dev.all.pipe(
-        Stream.tap((said) =>
-          Deferred.complete(opened, Effect.void).pipe(
-            Effect.when(Effect.succeed(new TextDecoder().decode(said).includes('Opened '))),
-          ),
-        ),
-        (said) => Stream.run(said, fs.sink(log)),
-      ),
-    );
-    yield* Deferred.await(opened);
+    const dev = yield* devServer(ROOT, log, Option.some(phone.device));
+    yield* dev.said(/^Opened /);
   });
 
 /** The app's process on the simulator. */
@@ -353,6 +299,18 @@ const soundOf = (said: string) => {
   );
 };
 
+/** Begins a reading and stops it between two words, where it stays held however long the host takes over what comes next; answers the words lit. */
+const midway = (phone: Simulator) =>
+  Effect.gen(function* () {
+    yield* press(phone, 'Read');
+    yield* until(phone, 'lit', /^[1-9]\d*\//);
+    yield* press(phone, 'Pause');
+    yield* Effect.sleep('1 second');
+    const lit = yield* until(phone, 'lit', /^\d+\/37$/);
+    yield* must(lit !== '37/37', 'the reading ended before it could be paused');
+    return lit;
+  });
+
 /** K1, K6, K7, K10, K12, K13: a reading in Her, paused once and gone on with, made on the CPU and played nowhere. */
 const readByHer = (phone: Simulator) =>
   Effect.gen(function* () {
@@ -360,13 +318,8 @@ const readByHer = (phone: Simulator) =>
     yield* press(phone, 'Load');
     yield* until(phone, 'load', /^\d+$/);
     const asked = yield* Clock.currentTimeMillis;
-    yield* press(phone, 'Read');
-    yield* until(phone, 'lit', /^[1-9]\d*\//);
-    yield* press(phone, 'Pause');
-    yield* Effect.sleep('1 second');
+    const paused = yield* midway(phone);
     const stopped = yield* Clock.currentTimeMillis;
-    const paused = yield* until(phone, 'lit', /^\d+\/37$/);
-    yield* must(paused !== '37/37', 'the reading ended before it could be paused');
     yield* Effect.sleep(PAUSED);
     yield* reads(phone, 'lit', paused);
     const resumed = yield* Clock.currentTimeMillis;
@@ -414,9 +367,12 @@ const warn = (phone: Simulator) =>
 const warned = (phone: Simulator) =>
   Effect.gen(function* () {
     yield* readied(phone);
-    yield* press(phone, 'Read');
-    yield* until(phone, 'lit', /^[1-9]\d*\//);
+    yield* midway(phone);
     yield* warn(phone);
+    yield* press(phone, 'Status');
+    yield* Effect.sleep('1 second');
+    yield* reads(phone, 'loaded', 'true');
+    yield* press(phone, 'Resume');
     yield* whole(phone);
     yield* reads(phone, 'loaded', 'true');
     yield* warn(phone);
@@ -433,8 +389,7 @@ const fused = (phone: Simulator) =>
   Effect.gen(function* () {
     yield* readied(phone);
     yield* reads(phone, 'fuse', 'clear');
-    yield* press(phone, 'Read');
-    yield* until(phone, 'lit', /^[1-9]\d*\//);
+    yield* midway(phone);
     yield* phone.relaunch;
     yield* probed(phone);
     yield* until(phone, 'app', /^Ready$/);

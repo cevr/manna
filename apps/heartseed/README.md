@@ -2204,7 +2204,10 @@ unit fills.
   serve the voice's 39 files themselves, from `.one-heartseed/models`, which
   the first run on a machine fills from Hugging Face (83 MB); its simulator
   steps run One's development app there, which alone has the probe, but the
-  one that holds the release build to showing none. Peach's phones share
+  one that holds the release build to showing none. A step waits on
+  a line the dev server prints or the probe shows, and fails with what was
+  said once the server ends or the screen stands still for a minute
+  (`tools/one3/dev.ts`, `tools/one3/probe.ts`). Peach's phones share
   one text size, so a second Peach run beside a step of the largest text
   changes its size under it: run one at a time.
 - **Types**: `bun run typecheck:one3`, which needs One 3, so `typecheck`

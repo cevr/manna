@@ -1,26 +1,15 @@
-/* oxlint-disable effect/noGlobals -- a host boundary: it asks Bun for a free port and the dev server for its first page. */
-
 /**
- * Peach's phone: the One 3 dev server on a free port and one headless Peach
+ * Peach's phone: the One 3 dev server on a port it took and one headless Peach
  * simulator over it, silent, with a storage of its own, both ended with the
  * scope. It is asked through the `peach` command alone.
  */
 
-import {
-  Array as Arr,
-  Duration,
-  Effect,
-  FileSystem,
-  Option,
-  Path,
-  Schedule,
-  Schema,
-  Stream,
-} from 'effect';
-import { ChildProcess, ChildProcessSpawner } from 'effect/process';
+import { Array as Arr, Duration, Effect, Option, Path, Schedule, Schema } from 'effect';
+import { ChildProcessSpawner } from 'effect/process';
 
 import { succeed } from '@manna/sim/tools';
 
+import { devServer } from './dev';
 import { type Phone, pictureOf, StepFailed } from './phone';
 
 /** The width of Peach's phone, in points. */
@@ -67,13 +56,6 @@ export interface Move {
   readonly dy: number;
 }
 
-const freePort = Effect.sync(() => {
-  const server = Bun.serve({ port: 0, fetch: () => new Response() });
-  const { port } = server;
-  void server.stop(true);
-  return String(port);
-});
-
 /** A drag of a finger up the screen by `by` points, held at its end so nothing glides on. */
 export const up = (by: number): ReadonlyArray<Move> => [
   { wait: 0.05, dx: 0, dy: -by / 4 },
@@ -84,7 +66,6 @@ export const up = (by: number): ReadonlyArray<Move> => [
 /** Peach's phone over the app in `root`, its screenshots and the server's log in `out`. */
 export const peachOn = Effect.fn('One3.peach')(function* (root: string, out: string) {
   const path = yield* Path.Path;
-  const fs = yield* FileSystem.FileSystem;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const tool = <A>(use: Effect.Effect<A, unknown, ChildProcessSpawner.ChildProcessSpawner>) =>
     use.pipe(
@@ -95,19 +76,7 @@ export const peachOn = Effect.fn('One3.peach')(function* (root: string, out: str
   const peach = (args: ReadonlyArray<string>) =>
     tool(succeed('peach', args, WAIT, { cwd: app, env: QUIET }));
 
-  const port = yield* freePort;
-  const server = yield* spawner.spawn(
-    ChildProcess.make(
-      'sh',
-      [path.join(root, '../hymnal/scripts/one3-bin.sh'), 'dev', '--port', port],
-      { cwd: app, forceKillAfter: '5 seconds' },
-    ),
-  );
-  yield* Effect.forkScoped(server.all.pipe((log) => Stream.run(log, fs.sink(`${out}/dev.log`))));
-  yield* Effect.tryPromise({
-    try: () => fetch(`http://127.0.0.1:${port}/`),
-    catch: () => StepFailed.make({ message: `the dev server never answered: see ${out}/dev.log` }),
-  }).pipe(Effect.retry({ times: 240, schedule: Schedule.spaced('500 millis') }));
+  const { port } = yield* devServer(root, `${out}/dev.log`, Option.none());
 
   const profile = `heartseed-one3-${port}`;
   const sim = yield* Effect.acquireRelease(
