@@ -20,7 +20,7 @@ form: chapter
 
 ^ Cut off: killed
 
-He would not die for anything that He had done. He would die for others. Isaiah had written the same thing long before Daniel: "for the transgression of my people was he stricken" ([[verse:isaiah-53-8|Isaiah 53:8]]).
+He would die for others, and not for any wrong of His own. Isaiah had written the same thing long before Daniel: "for the transgression of my people was he stricken" ([[verse:isaiah-53-8|Isaiah 53:8]]).
 
 ^ Stricken: struck down
 
@@ -75,7 +75,7 @@ The lambs could only point forward. John the Baptist knew to whom they pointed. 
 
 ^[[verse:matthew-27-45|Matthew 27:45]] ^[[verse:matthew-27-50-51|Matthew 27:50-51]]
 
-**On a Friday in the spring, Jesus died on the cross.** The year was A.D. 31. Soldiers nailed Him there between two robbers. At noon the sky grew dark, and the darkness lasted for three hours. Ellen White wrote that it was "as deep as midnight without moon or stars" (*The Desire of Ages*, page 753).
+**On a Friday in the spring, Jesus died on the cross.** It was A.D. 31. Soldiers nailed Him there between two robbers. From noon the sky was dark for three hours. Ellen White wrote that it was "as deep as midnight without moon or stars" (*The Desire of Ages*, page 753).
 
 ![Darkness at noon](image-dark.svg)
 
