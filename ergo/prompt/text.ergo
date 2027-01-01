@@ -1,0 +1,56 @@
+import manna/javascript
+
+// writing is a text being typed, as code units: Node moves and erases by them.
+type writing { text []int, cursor int }
+
+// Text asks for a text.
+func Text[R](screen Screen[R], message string) string fails Quit needs R {
+	let i = ink{on: screen.Coloured}
+	let value = func(state writing, style string) string { if len(state.text) == 0 { "" } else { i.drawn(javascript.FromUnits(state.text), style) } }
+	try ask(screen, asked[writing, string]{
+		start: writing{text: []int{}, cursor: 0},
+		draw:  func(state) { i.heading(message, value(state, underlined + cyan)) + moved(state.cursor - len(state.text)) },
+		plain: func(state) { plain(message, javascript.FromUnits(state.text)) },
+		wrong: func(_) { "" },
+		press: typing,
+		done:  func(state, _) { i.answered(message, value(state, white)) + "\n" },
+	})
+}
+
+func moved(by int) string { if by < 0 { "\x1b[\(-by)D" } else { "" } }
+
+func typing(state writing, press Press) step[writing, string] {
+	let end = len(state.text)
+	let at = state.cursor
+	if press.Ctrl {
+		return match press.Name {
+		case "u":
+			Next{State: writing{text: []int{}, cursor: 0}}
+		case "a":
+			Next{State: writing{..state, cursor: 0}}
+		case "e":
+			Next{State: writing{..state, cursor: end}}
+		case _:
+			Beep
+		}
+	}
+	match press.Name {
+	case "backspace":
+		if at == 0 { Beep } else { Next{State: writing{text: state.text[0:at-1].Concat(state.text[at:end]), cursor: at - 1}} }
+	case "left":
+		if at == 0 { Beep } else { Next{State: writing{..state, cursor: at - 1}} }
+	case "right":
+		if at == end { Beep } else { Next{State: writing{..state, cursor: at + 1}} }
+	case "home":
+		Next{State: writing{..state, cursor: 0}}
+	case "end":
+		Next{State: writing{..state, cursor: end}}
+	case "return":
+		Submit{Value: javascript.FromUnits(state.text)}
+	case "tab":
+		if end == 0 { Beep } else { Next{State: writing{..state, cursor: end}} }
+	case _:
+		let typed = javascript.Units(press.Text)
+		Next{State: writing{text: state.text[0:at].Concat(typed).Concat(state.text[at:end]), cursor: at + len(typed)}}
+	}
+}

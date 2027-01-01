@@ -1,0 +1,71 @@
+import strings
+import term
+
+// Press is a key that was pressed: Name is the name Node gives it, empty when
+// it has none, and Text what it types. A line feed is Return, as the prompts
+// take it.
+type Press { Name string, Text string, Ctrl bool }
+
+func quits(p Press) bool { p.Name == "escape" || p.Ctrl && (p.Name == "c" || p.Name == "d") }
+
+func enters(p Press) bool { p.Name == "return" }
+
+// Presses is the keys of what one read gave. An escape that ends it is the
+// Escape key.
+func Presses(bytes string) []Press {
+	let mut out = []Press{}
+	let mut at = 0
+	for at < len(bytes) {
+		let n = term.Cut(bytes[at:len(bytes)], true)
+		out = out.Append(pressed(bytes[at:at+n]))
+		at += n
+	}
+	out
+}
+
+func pressed(token string) Press {
+	if token == "\x04" { return Press{Name: "d", Text: token, Ctrl: true} }
+	let silent = Press{Name: "", Text: "", Ctrl: false}
+	match term.Decode(token) {
+	case term.Char as char:
+		Press{Name: lettered(token), Text: char.Text, Ctrl: false}
+	case term.Return:
+		Press{Name: "return", Text: token, Ctrl: false}
+	case term.Backspace:
+		Press{Name: "backspace", Text: token, Ctrl: false}
+	case term.Tab:
+		Press{Name: "tab", Text: token, Ctrl: false}
+	case term.Interrupt:
+		Press{Name: "c", Text: token, Ctrl: true}
+	case term.Chord as chord:
+		Press{Name: if chord.Name == " " { "" } else { lettered(chord.Name) }, Text: if chord.Mods.Ctrl && len(token) == 1 { token } else { "" }, Ctrl: chord.Mods.Ctrl}
+	case term.Escape:
+		Press{..silent, Name: "escape"}
+	case term.Up:
+		Press{..silent, Name: "up"}
+	case term.Down:
+		Press{..silent, Name: "down"}
+	case term.Left:
+		Press{..silent, Name: "left"}
+	case term.Right:
+		Press{..silent, Name: "right"}
+	case term.Home:
+		Press{..silent, Name: "home"}
+	case term.End:
+		Press{..silent, Name: "end"}
+	case term.Delete:
+		Press{..silent, Name: "delete"}
+	case term.Other as other:
+		Press{..silent, Text: if other.Bytes[0] == 0x1b { "" } else { other.Bytes }}
+	case term.Insert, term.PageUp, term.PageDown, term.F, term.Paste, term.Wheel, term.Resized, term.EndOfInput:
+		silent
+	}
+}
+
+// lettered is the name of the key that types text, when it is a letter or a
+// digit: the small letter.
+func lettered(text string) string {
+	if len(text) > 1 { return if text[0] < 128 { strings.ToLower(text) } else { "" } }
+	if text >= "A" && text <= "Z" { return strings.ToLower(text) }
+	if text >= "a" && text <= "z" || text >= "0" && text <= "9" { text } else { "" }
+}

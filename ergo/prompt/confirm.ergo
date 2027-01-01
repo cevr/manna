@@ -1,0 +1,54 @@
+import strings
+
+// Confirm asks for a yes or a no, which Enter gives; yes and no are how the
+// answer is written, and hint what may be typed.
+func Confirm[R](screen Screen[R], message string, hint string, yes string, no string) bool fails Quit needs R {
+	let i = ink{on: screen.Coloured}
+	try ask(screen, asked[bool, bool]{
+		start: false,
+		draw:  func(_) { cursorHide + i.heading(message, i.drawn(hint, gray)) },
+		plain: func(_) { plain(message, hint) },
+		wrong: func(_) { "" },
+		press: func(_, press) { confirming(press) },
+		done:  func(_, value) { i.answered(message, if value { yes } else { no }) + "\n" },
+	})
+}
+
+func confirming(press Press) step[bool, bool] {
+	let typed = strings.ToLower(press.Text)
+	if press.enters() { return Submit{Value: false} }
+	if typed == "y" || typed == "t" { return Submit{Value: true} }
+	if typed == "n" || typed == "f" { Submit{Value: false} } else { Beep }
+}
+
+// Toggle asks for yes or no, yes at first, which the arrows change.
+func Toggle[R](screen Screen[R], message string, yes string, no string) bool fails Quit needs R {
+	let i = ink{on: screen.Coloured}
+	let both = func(state bool, colour string) string {
+		let chosen = underlined + colour
+		(if state { i.drawn(yes, chosen) } else { yes }) + " " + i.drawn("/", gray) + " " + (if state { no } else { i.drawn(no, chosen) })
+	}
+	try ask(screen, asked[bool, bool]{
+		start: true,
+		draw:  func(state) { cursorHide + i.heading(message, both(state, cyan)) },
+		plain: func(_) { plain(message, yes + " / " + no) },
+		wrong: func(_) { "" },
+		press: toggling,
+		done:  func(state, _) { i.answered(message, both(state, white)) + "\n" },
+	})
+}
+
+func toggling(state bool, press Press) step[bool, bool] {
+	match press.Name {
+	case "0", "j", "delete", "right", "down":
+		Next{State: false}
+	case "1", "k", "left", "up":
+		Next{State: true}
+	case "tab":
+		Next{State: !state}
+	case "return":
+		Submit{Value: state}
+	case _:
+		Beep
+	}
+}
