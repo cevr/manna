@@ -1,0 +1,22 @@
+chapter = "made time to read his Bible"
+key = "Stop at verse 23"
+outline = "Daniel Prays, and Gabriel Comes Back"
+source = "GC 325.2"
+slides = "Slides 62. Daniel Prays, and Gabriel Comes Back"
+pictures = 19
+wide = 11
+marks = [2, 3, 2, 2, 3, 1]
+lookBack = 3
+notes = ["daniel"]
+
+[[deeper]]
+chapter = "sdp-10"
+at = "sdp-118-2"
+
+[[deeper]]
+chapter = "dar-9"
+at = "dar-184-2"
+
+[[deeper]]
+chapter = "gc-18"
+at = "gc-325-2"

@@ -1,0 +1,30 @@
+{
+  "picture": {
+    "file": "pictures/062-painting.jpg",
+    "width": 1248,
+    "height": 832,
+    "alt": "A dark room in Babylon at night. Old Daniel sits at a table by a window and reads a scroll by lamplight.",
+    "caption": "“I Daniel understood by books the number of the years.” Daniel 9:2"
+  },
+  "drawings": [],
+  "deeper": [
+    {
+      "book": "sdp",
+      "where": "Chapter 10, “The History of the Jews (Chapter 9)”, pages 118–133",
+      "text": "During the turmoil and bustle of all the change in affairs, while Daniel’s hands were filled with court duties and business cares pressed him, he yet had time for prayer and study.",
+      "ref": "SDP 118.2"
+    },
+    {
+      "book": "dar",
+      "where": "Chapter 9, “The Seventy Weeks”, pages 183–212",
+      "text": "Because God has promised, we are not released from the responsibility of beseeching him for the fulfillment of his word. Daniel might have reasoned in this manner: God has promised to release his people at the end of the seventy years, and he will accomplish this promise; I need not therefore concern myself at all in the matter. Daniel did not thus reason; but as the time drew near for the accomplishment of the word of the Lord, he set himself to seek the Lord with all his heart. And how earnestly he engaged in the work, even with fasting, and sackcloth, and ashes! This was the year, probably, in which he was cast into the lion’s den; and the prayer of which we here have an account, may have been the burden of that petition, which, regardless of the unrighteous human law which had been secured to the contrary, he offered before the Lord three times a day.",
+      "ref": "DAR 184.2"
+    },
+    {
+      "book": "gc",
+      "where": "Chapter 18, “An American Reformer”, pages 317–342",
+      "text": "Yet God had bidden His messenger: “Make this man to understand the vision.” That commission must be fulfilled. In obedience to it, the angel, some time afterward, returned to Daniel, saying: “I am now come forth to give thee skill and understanding;” “therefore understand the matter, and consider the vision.” Daniel 8:27, 16; 9:22, 23, 25-27. There was one important point in the vision of chapter 8 which had been left unexplained, namely, that relating to time—the period of the 2300 days; therefore the angel, in resuming his explanation, dwells chiefly upon the subject of time:",
+      "ref": "GC 325.2"
+    }
+  ]
+}
