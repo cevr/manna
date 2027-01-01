@@ -8,6 +8,7 @@ bun run bench                       # measures, writes results.json
 bun run bench --original=packages/cli/bin/manna    # the TypeScript manna beside it
 bun run bench --check               # exits 1 when a number is above budgets.json
 bun run bench --set=20              # after a gain: tightens budgets.json, raises nothing
+bun run bench --set=20 --only=a-new-row            # the limits of that row alone
 bun run bench --only=verse,egw-lookup              # prints some commands, writes nothing
 ```
 
@@ -28,6 +29,8 @@ Megabytes are millions of bytes.
 | `egw-lookup`                               | 34.1            | 1716       | 4.9      | 83.0       | 1524        | 17.0          | 4.2       | 126        |
 | `egw-commentary`                           | 148.2           | 2116       | 33.7     | 92.9       | 46919       | 38.0          | 13.5      | 145        |
 | `egw-search`                               | 181.7           | 2039       | 10.9     | 92.7       | 5124        | 17.7          | 16.1      | 135        |
+| `egw-vectors`                              | 2763.2          | 10104      | 151.8    | 262.4      | 390332      | 209.7         | 397.6     | 884        |
+| `egw-vectors-again`                        | 3474.0          | 13548      | 69.3     | 102.8      | 1715270     | 376.6         | 223.9     | 1275       |
 | `vector-scan`                              | 2118.8          | 5384       | 102.2    | 467.0      | 964184      | 140.4         | 135.1     | 453        |
 
 | Binary, bytes    | Ergo       | TypeScript |
@@ -42,6 +45,10 @@ Megabytes are millions of bytes.
 - No command of the port reaches the scan of `vectors.bvi` yet, so `vector-scan`
   is `ergo/cmd/vector-scan`, on one task: it reads the artifact and answers one
   question. The TypeScript one is `parity/vectors-original.ts`, compiled.
+- `egw-vectors` builds the index of 2,950 made paragraphs from nothing, and
+  `egw-vectors-again` finds nothing to do over 59,000. The model is a small one
+  made here, so the rows are the work around it and say nothing of the real one's
+  rate (`ergo/vectors/MEASURE.md`). Both were measured a day later than the others.
 - 16.8 MB of what each program allocates is one block by which Ergo's runtime
   sets its heap floor. It is not touched, so it is not in the peak.
 - The peak is the process's own memory. `rss` in `results.json` holds also the
@@ -78,7 +85,9 @@ Held: instructions, peak, allocations, allocated bytes, and the binaries' sizes.
 Time is told, not held, since it follows the load.
 
 A limit is the highest of 20 series plus their spread, highest less lowest. Every
-second series ran beside a busy process on each core. A number over its limit is
+second series ran beside a busy process on each core, but for the two `egw-vectors`
+rows: theirs ran with `--set=20 --quiet`, which starts none, at a load of 16 to 47
+from other work. A number over its limit is
 measured again, up to four times, in new stores, and the best counts. `--set`
 never raises a limit: one that must rise is deleted by hand, in a commit that says
 why. Another compiler or machine gives other numbers, and a failure says so.

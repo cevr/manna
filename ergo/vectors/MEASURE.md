@@ -63,3 +63,10 @@ The last two rows are 5 runs each by hand, 1-minute load 15.8 to 12.9, another b
 Of 590,000 paragraphs, one run each: again, 18.8 s and 133.9 × 10⁹ instructions in TypeScript, 1.6 s and 40.5 × 10⁹ in Ergo. The footprint is the same, 323 MB and 322 MB: Ergo keeps every paragraph's name and key from one reading of the corpus, which TypeScript reads again for each file. A first build took Ergo 67 s and 747 MB.
 
 With `--threads 4` TypeScript runs the model once at a time on 4 threads, and Ergo 4 times at once on one each. For 16 batches of made-up tokens (253 rows, 12 to 300 tokens) the real model in onnxruntime 1.30.0 took 8.4 s and 14.7 s the first way and 4.9 s the second, one process, with that other build beside it; every float was the same.
+
+With the real model (EmbeddingGemma 300M, `--threads 4`), one whole build each of the corpus of 59,000 paragraphs, 54,663 texts, one program after the other on a Mac with other work. The three index files were the same, byte for byte.
+
+| Program    | Wall, s | CPU, s | 10¹² instructions | MB footprint | MB resident | Load at start and end |
+| ---------- | ------- | ------ | ----------------- | ------------ | ----------- | --------------------- |
+| TypeScript | 479.4   | 1709.8 | 13.5              | 1747         | 2399        | 19.3, 10.4            |
+| Ergo       | 299.2   | 1000.1 | 4.6               | 1241         | 1301        | 28.3, 19.3            |
