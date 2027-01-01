@@ -1,0 +1,349 @@
+import hex
+import io
+import json
+import manna/bible
+import manna/egw/links
+import manna/egw/remote
+import manna/egw/shelf
+import manna/javascript
+import manna/shape
+import manna/store
+import scope
+import sha256
+import strings
+import sync
+import task
+import tasks
+import time
+
+// Library is the library's books on their way to a store. What every book
+// needs is fetched or read once: the folders of the library, and the King
+// James Version as soon as the store has it.
+type Library { api remote.Client, shelf shelf.Shelf, gate sync.Semaphore, sections sync.Ref[Option[sections]], kjv sync.Ref[Option[bible.Quotations]], waiting sync.Ref[Map[int, int]] }
+
+// sections is the section of each folder, or why they are not known.
+type sections = known{Of Map[float64, string]} | unknown{Reason string}
+
+// Refused is a book that did not get into the store, and why, in the words
+// that the original keeps.
+type Refused { Reason string }
+
+let source = "egw-api"
+
+func New(api remote.Client, file shelf.Shelf) Library { Library{api: api, shelf: file, gate: sync.NewSemaphore(1), sections: sync.NewRef[Option[sections]](None), kjv: sync.NewRef[Option[bible.Quotations]](None), waiting: sync.NewRef(Map[int, int]{})} }
+
+func away(reason string) Refused   { Refused{Reason: "CorpusSourceUnavailableError: " + reason} }
+func wrong(reason string) Refused  { Refused{Reason: "CorpusContributionRejectedError" + if reason == "" { "" } else { ": " + reason }} }
+func unkept(reason string) Refused { Refused{Reason: "CorpusInstallationError: " + reason} }
+
+// Waiting counts the links read in this run that only the King James Version
+// could settle.
+func Waiting(l Library) int {
+	let mut n = 0
+	for _, each in l.waiting.Get() { n += each }
+	n
+}
+
+// One is a book of the catalogue by its id.
+func One(l Library, id int) Book fails remote.Failed needs time.Clock | time.Scheduler | io.Stdout | io.Stderr { try l.api.Get("/content/books/\(id)", func(page) { try bookOf(try page.Value()) }) }
+
+// Listed is up to most books of the catalogue, from the address of its first
+// page on.
+func Listed(api remote.Client, address string, most int) []Book fails remote.Failed needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let mut out = []Book{}
+	let mut next = address
+	for next != "" && len(out) < most {
+		let asked = next
+		let page = api.Get(asked, func(answer) { try pageOf(try answer.Value()) }) catch {
+		case remote.Failed as e:
+			return remote.Failed{Reason: "Failed to fetch books page: " + asked + ": " + e.Reason}
+		}
+		for book in page.Books { if len(out) < most { out = out.Append(book) } }
+		next = page.Next
+	}
+	out
+}
+
+// Search is Listed for what a library has signed in with.
+func Search(l Library, address string, most int) []Book fails remote.Failed needs time.Clock | time.Scheduler | io.Stdout | io.Stderr { try Listed(l.api, address, most) }
+
+// Everything is more books than any catalogue has.
+let Everything = 1000000000
+
+type cataloguePage { Books []Book, Next string }
+
+func pageOf(v shape.Value) cataloguePage fails shape.Wrong {
+	for name in []string{"count", "ipp"} { let _ = try (try v.Must(name)).Number(shape.Needed) }
+	let mut next = ""
+	for name in []string{"previous", "next"} {
+		let found = try v.Must(name)
+		next = if found.Raw() == json.Null { "" } else { try found.Text(shape.OrNull) }
+	}
+	let mut books = []Book{}
+	for each in try (try v.Must("results")).List(shape.Needed) { books = books.Append(try bookOf(each)) }
+	cataloguePage{Books: books, Next: next}
+}
+
+// Address is the first page of the catalogue in a language, of the books whose
+// title or code search finds, limit to a page. An empty search and a limit of
+// 0 are not asked for.
+func Address(lang string, search string, limit int) string {
+	let mut asked = []string{}
+	if lang != "" { asked = asked.Append("lang=" + remote.Form(lang)) }
+	if search != "" { asked = asked.Append("search=" + remote.Form(search)) }
+	if limit != 0 { asked = asked.Append("limit=\(limit)") }
+	"/content/books" + if len(asked) == 0 { "" } else { "?" + strings.Join(asked, "&") }
+}
+
+// Fetch puts a book in the store and gives how many paragraphs it has, None
+// where the store has the same text already.
+func Fetch(l Library, id int) Option[int] fails Refused needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let book = l.One(id) catch {
+	case remote.Failed as e:
+		return away(e.Reason)
+	}
+	if book.ID != id { return wrong("Received publication \(book.ID)") }
+	let found = try l.known()
+	let publication = publicationOf(book, found) catch {
+	case shape.Wrong as e:
+		return wrong("CorpusSourceUnavailableError: " + e.Words())
+	}
+	if book.Download != "" {
+		let zip = l.api.Get("/content/books/\(id)/download", func(page) { page.Body }) catch {
+		case remote.Failed as e:
+			return away(e.Reason)
+		}
+		let from = shelf.Provenance{Source: source, Revision: book.Revision(), Digest: Some[string]{Value: "sha256:" + hex.Encode(sha256.Sum(zip))}}
+		let data = strings.Bytes(zip)
+		let files = chaptersOf(data, id) catch {
+		case badZip:
+			return wrong("invalid zip data")
+		}
+		if len(files) == 0 { return wrong("The publication download archive has no chapter files") }
+		return try l.install(publication, from, zipped{Data: data, Files: files})
+	}
+	let chapters = l.api.Get("/content/books/\(id)/toc", func(page) { try contentsOf(id, try page.Value()) }) catch {
+	case remote.Failed as e:
+		return away(e.Reason)
+	}
+	if len(chapters) == 0 { return wrong("Publication has no chapters") }
+	try l.install(publication, shelf.Provenance{Source: source, Revision: book.Revision(), Digest: None}, listed{Chapters: chapters})
+}
+
+// contentsOf is a book's chapters. An answer that is no list of them is shown.
+func contentsOf(id int, v shape.Value) []string fails shape.Wrong needs io.Stderr {
+	chapterIDs(v) catch {
+	case shape.Wrong as e:
+		io.Stderr.Eprint("[error] Failed to parse TOC for book \(id). Raw response: " + strings.TrimSuffix(javascript.JSON(v.Raw()), "\n") + "\n")
+		return e
+	}
+}
+
+func chapterOf(zip []byte, file entry) []paragraph fails Refused {
+	match unpacked(zip, file) {
+	case Some as text:
+		paragraphsOf(shape.Parse(javascript.Decoded(text.Value)) catch {
+		case shape.NotJSON:
+			return wrong("")
+		}) catch {
+		case shape.Wrong:
+			return wrong("")
+		}
+	case None:
+		return wrong("")
+	}
+}
+
+type arrived = chapter{Paragraphs []paragraph} | lost{Reason string}
+
+// atOnce is how many chapters of a book are asked for at once.
+let atOnce = 5
+
+// each fetches the chapters of a book, some at once, and takes them in in
+// their order.
+func each(l Library, id int, chapters []string, into mut intake) fails Refused needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let mut slots = []sync.Deferred[arrived]{}
+	for _ in chapters { slots = slots.Append(sync.NewDeferred[arrived]()) }
+	let places = slots
+	let asking = task.Go() {
+		let _ = tasks.Transform(indexes(len(chapters)), atOnce, func(at int) int {
+			places[at].Complete(l.asked("/content/books/\(id)/chapter/" + chapters[at]))
+			at
+		})
+	}
+	scope.OnExit() { asking.Stop() }
+	for slot in places {
+		match slot.Wait() {
+		case chapter as one:
+			try l.take(into, one.Paragraphs)
+		case lost as e:
+			return away(e.Reason)
+		}
+	}
+}
+
+func asked(l Library, address string) arrived needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	chapter{Paragraphs: l.api.Get(address, func(page) { try paragraphsOf(try page.Value()) }) catch {
+	case remote.Failed as e:
+		return lost{Reason: e.Reason}
+	}}
+}
+
+func indexes(n int) []int {
+	let mut out = []int{}
+	for at in 0..n { out = out.Append(at) }
+	out
+}
+
+// known is the section of each folder of the library. That they cannot be
+// read is known once too.
+func known(l Library) Map[float64, string] fails Refused needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let found = sync.With(l.gate) {
+		match l.sections.Get() {
+		case Some as held:
+			held.Value
+		case None:
+			let read = l.folders()
+			l.sections.Set(Some[sections]{Value: read})
+			read
+		}
+	}
+	match found {
+	case known as all:
+		all.Of
+	case unknown as e:
+		return away(e.Reason)
+	}
+}
+
+func folders(l Library) sections needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	known{Of: l.api.Get("/content/languages/en/folders", func(page) { sectionsOf(try foldersOf(try page.Value(), shape.Needed)) }) catch {
+	case remote.Failed as e:
+		return unknown{Reason: e.Reason}
+	}}
+}
+
+func publicationOf(book Book, sectionOf Map[float64, string]) shelf.Publication fails shape.Wrong {
+	let author = javascript.Trim(book.Author)
+	let kind_ = javascript.Trim(book.Type)
+	let id = try whole(float64(book.ID), 1, "")
+	if book.Code == "" { return shape.Wrong{Expected: "Expected a value with a length of at least 1", Path: ""} }
+	let classified Option[shelf.Classified] = if kind_ == "" {
+		None
+	} else {
+		let subtype = javascript.Trim(book.Subtype)
+		Some[shelf.Classified]{Value: shelf.Classified{Section: sectionOf.Get(book.Folder), Type: kind_, Subtype: if subtype == "" { None } else { Some[string]{Value: subtype} }, Folder: try whole(book.Folder, 0, "[\"folderId\"]")}}
+	}
+	if book.Title == "" { return shape.Wrong{Expected: "Expected a value with a length of at least 1", Path: "[\"title\"]"} }
+	let _ = try whole(book.Elements, 0, "[\"paragraphCount\"]")
+	shelf.Publication{ID: id, Code: book.Code, Title: book.Title, Author: if author == "" { "Unknown author" } else { author }, Classified: classified}
+}
+
+// origin is where the chapters of a book are: in the files of its download, or
+// with the library, each by its id.
+type origin = zipped{Data []byte, Files []entry} | listed{Chapters []string}
+
+// intake is a book on its way into the store. The library repeats paragraphs
+// from one chapter to the next: seen is those that are in.
+type intake { Stage shelf.Stage, Reader links.Reader, Seen Map[string, bool] }
+
+// install puts a book in the store, a chapter at a time, unless the store has
+// the same text.
+func install(l Library, book shelf.Publication, from shelf.Provenance, of origin) Option[int] fails Refused needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let held = l.shelf.Holds(book.ID, from) catch {
+	case store.Unavailable as e:
+		return unkept(e.Reason)
+	}
+	if held { return None }
+	let stage = l.shelf.Start(book) catch {
+	case store.Unavailable as e:
+		return unkept(e.Reason)
+	}
+	let mut into = intake{Stage: stage, Reader: links.NewReader(book.Code, try l.quotations()), Seen: Map[string, bool]{}}
+	match of {
+	case zipped as zip:
+		for file in zip.Files { try l.take(&into, try chapterOf(zip.Data, file)) }
+	case listed as toc:
+		try l.each(book.ID, toc.Chapters, &into)
+	}
+	if into.Stage.Count == 0 { return wrong("Publication has no paragraphs") }
+	Some[int]{Value: into.Stage.Finish(from) catch {
+	case store.Unavailable as e:
+		return unkept(e.Reason)
+	case shelf.Damaged:
+		return unkept("ParagraphDataIntegrityError")
+	}}
+}
+
+// quotations is the words of the King James Version, which the store may get
+// in this very run.
+func quotations(l Library) Option[bible.Quotations] fails Refused {
+	if l.kjv.Get() == None {
+		l.kjv.Set(shelf.Quotations(l.shelf.File) catch {
+		case store.Unavailable as e:
+			return away(e.Reason)
+		})
+	}
+	l.kjv.Get()
+}
+
+// take puts a chapter in, without the paragraphs that are in already.
+func take(l Library, into mut intake, paragraphs []paragraph) fails Refused {
+	let mut texts = []shelf.Text{}
+	let mut cited = []shelf.Link{}
+	for one in paragraphs {
+		if one.ID != "" && into.Seen.Get(one.ID).GetOr(false) { continue }
+		into.Seen[one.ID] = true
+		if one.ID == "" { return wrong("Paragraph \(javascript.Numeral(one.Order)) has no stable identifier") }
+		let short = if one.Short != "" { one.Short } else if one.Long != "" { one.Long } else { one.ID }
+		texts = texts.Append(textOf(one, short) catch {
+		case shape.Wrong as e:
+			return wrong(e.Words())
+		})
+	}
+	for text in texts { cited = cited.Concat(shelf.LinksOf(text.ID, into.Reader.Read(links.Paragraph{Nodes: text.Nodes, ElementType: text.Element.GetOr("")}))) }
+	l.waiting.Update(func(all) {
+		let mut next = all
+		next[into.Stage.ID()] = into.Reader.Waiting
+		next
+	})
+	into.Stage.Add(texts, cited) catch {
+	case store.Unavailable as e:
+		return unkept(e.Reason)
+	case shelf.Damaged:
+		return unkept("ParagraphDataIntegrityError")
+	}
+}
+
+func textOf(one paragraph, short string) shelf.Text fails shape.Wrong {
+	let order = try whole(one.Order, 0, "")
+	let (page, number) = try numbersOf(short)
+	shelf.Text{ID: one.ID, Refcode: one.ID, Short: Some[string]{Value: short}, Nodes: one.Nodes, Order: order, Element: some(one.Element), Subtype: some(one.Subtype), Page: page, Number: number}
+}
+
+func some(text string) Option[string] { if text == "" { None } else { Some[string]{Value: text} } }
+
+// numbersOf is the page and the paragraph that a reference code ends in, such
+// as " 12.3".
+func numbersOf(refcode string) (Option[int], Option[int]) fails shape.Wrong {
+	let last = digitsAtEnd(refcode)
+	if last == "" { return (None, None) }
+	let head = strings.Slice(refcode, 0, len(refcode)-len(last))
+	if strings.HasSuffix(head, ".") {
+		let before = strings.TrimSuffix(head, ".")
+		let page = digitsAtEnd(before)
+		if page != "" && spaced(strings.Slice(before, 0, len(before)-len(page))) { return (Some[int]{Value: try counted(page, 1, "")}, Some[int]{Value: try counted(last, 0, "[\"number\"]")}) }
+	}
+	if spaced(head) { (Some[int]{Value: try counted(last, 1, "")}, None) } else { (None, None) }
+}
+
+func spaced(text string) bool { javascript.Trim("x"+text) != "x"+text }
+
+func counted(digits string, least int, path string) int fails shape.Wrong {
+	match javascript.Natural(digits) {
+	case Some as n:
+		try whole(float64(n.Value), least, path)
+	case None:
+		return shape.Wrong{Expected: "Expected an integer", Path: path}
+	}
+}

@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    {
+      "name": "a-revision-keeps-its-capitals",
+      "file": "book.ergo",
+      "from": "text[at] - 'A' + 'a'",
+      "to": "text[at]",
+      "killers": ["ARevisionIsTheTextsOwnHash"]
+    },
+    {
+      "name": "chapters-come-last-first",
+      "file": "zip.ergo",
+      "from": "if left < right { -1 } else if left > right { 1 } else { 0 }",
+      "to": "if left < right { 1 } else if left > right { -1 } else { 0 }",
+      "killers": ["ChaptersAreInTheOrderOfTheirNumbers"]
+    },
+    {
+      "name": "a-page-needs-no-space-before-it",
+      "file": "supply.ergo",
+      "from": "javascript.Trim(\"x\"+text) != \"x\"+text",
+      "to": "text != \"\"",
+      "killers": ["AReferenceEndsInItsPage"]
+    }
+  ]
+}

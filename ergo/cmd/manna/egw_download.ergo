@@ -1,4 +1,79 @@
+import io
+import manna/arguments
 import manna/command
+import manna/egw/links
+import manna/egw/remote
+import manna/egw/supply
+import os
+import strings
+import time
 
 // `manna egw download`.
-let egwDownloadCommand = command.Command{Words: []string{"egw", "download"}, Answer: command.Unported}
+let egwDownloadCommand = command.Command{Words: []string{"egw", "download"}, Answer: command.Ported{Run: func(call) { try egwAs("download", call) }}}
+
+let egwDownloadForm = arguments.Form{
+	Name:      "download",
+	About:     "",
+	Arguments: []arguments.Argument{arguments.Argument{Name: "code", Kind: arguments.Text, Count: arguments.Maybe}},
+	Flags:     []arguments.Flag{arguments.Flag{Name: "id", Kind: arguments.Whole, About: "Book ID (skips the search step; use when a code is ambiguous or unknown)"}, egwLangFlag},
+	Commands:  []arguments.Form{},
+}
+
+let egwDownloadUsage = "Usage: manna egw download <CODE>\n       manna egw download --id <BOOK_ID>\n\nBrowse the remote catalog with `manna egw catalog --search <term>` to find codes/ids.\n"
+
+func egwDownload(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let file = try egwShelf()
+	with context { time.Clock: time.NewHost(), time.Scheduler: NewLiveScheduler(), io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		let library = supply.New(try egwRemote(), file)
+		let found = egwChosen(library, values) catch {
+		case remote.Failed as e:
+			return noRemote(e)
+		}
+		match found {
+		case Some as book:
+			try egwFetched(library, book.Value)
+		case None:
+		}
+	}
+}
+
+// egwChosen is the book that the line names. Without one, what to do next is
+// printed.
+func egwChosen(library supply.Library, values arguments.Values) Option[supply.Book] fails remote.Failed needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	match values.Number("id") {
+	case Some as id:
+		return Some[supply.Book]{Value: try library.One(id.Value)}
+	case None:
+	}
+	let named = values.Texts("code")
+	if len(named) == 0 {
+		io.Stdout.Print(egwDownloadUsage)
+		return None
+	}
+	let code = named[0]
+	let mut exact = []supply.Book{}
+	for book in try library.Search(supply.Address(egwLang(values), code, 50), 50) { if strings.ToUpper(book.Code) == strings.ToUpper(code) { exact = exact.Append(book) } }
+	if len(exact) == 1 { return Some[supply.Book]{Value: exact[0]} }
+	if len(exact) == 0 {
+		io.Stdout.Print("No book with code \"\(code)\" matched a title-search in lang=\(egwLang(values)).\n\nFind the book ID with the catalog command, then download by --id:\n  manna egw catalog --search \"<title>\"\n  manna egw download --id <BOOK_ID>\n")
+	} else {
+		io.Stdout.Print("Multiple books match code \"\(code)\":\n")
+		for book in exact { io.Stdout.Print("  id=\(book.ID) \(book.Author) — \(book.Title)\n") }
+		io.Stdout.Print("Use `manna egw download --id <ID>` to disambiguate.\n")
+	}
+	None
+}
+
+func egwFetched(library supply.Library, book supply.Book) fails os.Exit needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	io.Stdout.Print("Downloading \"\(book.Title)\" (\(book.Code), id \(book.ID)) by \(book.Author)...\n")
+	let stored = library.Fetch(book.ID) catch {
+	case supply.Refused as e:
+		return os.Exit{Code: 1, Message: "manna: the book did not get into the store: " + oneLine(e.Reason)}
+	}
+	match stored {
+	case Some as n:
+		io.Stdout.Print("✓ Stored \(n.Value) paragraphs.\n" + links.WaitingText(library.Waiting()))
+	case None:
+		io.Stdout.Print("Already installed.\n")
+	}
+}

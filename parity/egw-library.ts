@@ -1,7 +1,7 @@
 /* oxlint-disable effect/noNodeBuiltinImport -- a cut answer and a proxy's whole address need the connection itself. */
 import http from 'node:http';
 
-import { Array as Arr, Effect, FileSystem, Path, Predicate, Schema } from 'effect';
+import { Array as Arr, Effect, FileSystem, Path, Predicate, Schema, Semaphore } from 'effect';
 
 import type { Suite } from './suite.ts';
 
@@ -50,6 +50,7 @@ export const serving = (libraryOf: (session: string) => Library): NonNullable<Su
     const path = yield* Path.Path;
     const fs = yield* FileSystem.FileSystem;
     const write = Effect.runForkWith(yield* Effect.context<FileSystem.FileSystem>());
+    const oneWriteAtATime = yield* Semaphore.make(1);
     const asked: Array<string> = [];
     const times = new Map<string, number>();
     const answerTo = (request: string): Answer => {
@@ -79,7 +80,9 @@ export const serving = (libraryOf: (session: string) => Library): NonNullable<Su
         };
         write(
           Effect.gen(function* () {
-            yield* fs.writeFileString(path.join(dir, ASKED), asked.toSorted().join(''));
+            yield* Effect.suspend(() =>
+              fs.writeFileString(path.join(dir, ASKED), asked.toSorted().join('')),
+            ).pipe(Semaphore.withPermits(oneWriteAtATime, 1));
             if (answer.held === true) {
               yield* Effect.sleep(HOLD);
               return yield* fs.writeFileString(path.join(dir, HELD), '');

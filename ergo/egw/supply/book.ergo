@@ -1,0 +1,234 @@
+// Package supply fetches the books of the library and puts them in the store:
+// its catalogue, one book, or all that the store lacks.
+
+import json
+import manna/egw
+import manna/javascript
+import manna/shape
+import math
+import strings
+
+// Book is a book of the catalogue. Kept is its record as the catalogue gives
+// it, with the keys that are known and in their order.
+type Book { ID int, Code string, Type string, Subtype string, Title string, Author string, Folder float64, Download string, Modified Option[string], Year string, Elements float64, Kept json.Value }
+
+// field is a key of a record and what it holds.
+type field { Name string, Kind kind }
+
+type kind = finite{} | words{} | maybeWords{} | maybeTexts{} | truth{} | permission{} | record{Fields []field}
+
+let bookFields = []field{
+	field{Name: "book_id", Kind: finite}, field{Name: "code", Kind: words}, field{Name: "lang", Kind: words}, field{Name: "type", Kind: words},
+	field{Name: "subtype", Kind: maybeWords}, field{Name: "title", Kind: words}, field{Name: "first_para", Kind: maybeWords}, field{Name: "author", Kind: words},
+	field{Name: "description", Kind: maybeWords}, field{Name: "npages", Kind: finite}, field{Name: "isbn", Kind: maybeWords}, field{Name: "publisher", Kind: maybeWords},
+	field{Name: "pub_year", Kind: words}, field{Name: "buy_link", Kind: maybeWords}, field{Name: "folder_id", Kind: finite}, field{Name: "folder_color_group", Kind: maybeWords},
+	field{Name: "cover", Kind: record{Fields: []field{field{Name: "small", Kind: maybeWords}, field{Name: "large", Kind: maybeWords}}}},
+	field{Name: "files", Kind: record{Fields: []field{field{Name: "mp3", Kind: maybeWords}, field{Name: "pdf", Kind: maybeWords}, field{Name: "epub", Kind: maybeWords}, field{Name: "mobi", Kind: maybeWords}}}},
+	field{Name: "download", Kind: maybeWords}, field{Name: "last_modified", Kind: maybeWords}, field{Name: "permission_required", Kind: permission}, field{Name: "sort", Kind: finite},
+	field{Name: "is_audiobook", Kind: truth}, field{Name: "cite", Kind: maybeWords}, field{Name: "original_book", Kind: maybeWords}, field{Name: "translated_into", Kind: maybeTexts},
+	field{Name: "nelements", Kind: finite},
+}
+
+let permissions = []string{"hidden", "public", "authenticated", "purchased"}
+
+// kept is the record with the fields that are named, each checked.
+func kept(v shape.Value, fields []field) json.Value fails shape.Wrong {
+	let mut out = []json.Member{}
+	for each in fields {
+		let maybe = each.Kind == maybeWords || each.Kind == maybeTexts
+		match try v.Field(each.Name) {
+		case Some as found:
+			let value = if maybe && found.Value.Raw() == json.Null { json.Null } else { try checked(found.Value, each.Kind) }
+			out = out.Append(json.Member{Key: each.Name, Value: value})
+		case None:
+			if !maybe { let _ = try v.Must(each.Name) }
+		}
+	}
+	json.Object{Members: out}
+}
+
+func checked(v shape.Value, is kind) json.Value fails shape.Wrong {
+	match is {
+	case finite:
+		return json.Literal(javascript.Numeral(try v.Number(shape.Needed)))
+	case words:
+		let _ = try v.Text(shape.Needed)
+	case maybeWords:
+		let _ = try v.Text(shape.Nullable)
+	case maybeTexts:
+		for each in try v.List(shape.Nullable) { let _ = try each.Text(shape.Needed) }
+	case truth:
+		let _ = try v.Flag(shape.Needed)
+	case permission:
+		let _ = try v.OneOf(permissions)
+	case record as inner:
+		return try kept(v, inner.Fields)
+	}
+	v.Raw()
+}
+
+func bookOf(v shape.Value) Book fails shape.Wrong {
+	let record_ = try kept(v, bookFields)
+	let download = try wordsOf(v, "download")
+	let subtype = try wordsOf(v, "subtype")
+	Book{
+		ID:       try (try v.Must("book_id")).Whole(),
+		Code:     try (try v.Must("code")).Text(shape.Needed),
+		Type:     try (try v.Must("type")).Text(shape.Needed),
+		Subtype:  subtype.GetOr(""),
+		Title:    try (try v.Must("title")).Text(shape.Needed),
+		Author:   try (try v.Must("author")).Text(shape.Needed),
+		Folder:   try (try v.Must("folder_id")).Number(shape.Needed),
+		Download: download.GetOr(""),
+		Modified: try wordsOf(v, "last_modified"),
+		Year:     try (try v.Must("pub_year")).Text(shape.Needed),
+		Elements: try (try v.Must("nelements")).Number(shape.Needed),
+		Kept:     record_,
+	}
+}
+
+// wordsOf is a text that may be left out or null.
+func wordsOf(v shape.Value, name string) Option[string] fails shape.Wrong {
+	match try v.Given(name, shape.Nullable) {
+	case Some as found:
+		Some[string]{Value: try found.Value.Text(shape.Nullable)}
+	case None:
+		None
+	}
+}
+
+// Revision is which text of the book the library has: the hash that its
+// download's address names, else its last change, else its year.
+func Revision(b Book) string {
+	match downloadHash(b.Download) {
+	case Some as hash:
+		contentRevision + hash.Value
+	case None:
+		b.Modified.GetOr(b.Year)
+	}
+}
+
+// contentRevision starts a revision that is the text's own hash.
+let contentRevision = "zip:"
+
+func downloadHash(address string) Option[string] {
+	let low = lowered(address)
+	for at in 0..len(low) {
+		if low[at] != '#' && low[at] != '&' || !strings.HasPrefix(strings.Slice(low, at+1, len(low)), "hash=") { continue }
+		let mut end = at + 6
+		for end < len(low) && (low[end] >= '0' && low[end] <= '9' || low[end] >= 'a' && low[end] <= 'f') { end += 1 }
+		if end > at+6 { return Some[string]{Value: strings.Slice(low, at+6, end)} }
+	}
+	None
+}
+
+// lowered is a text with its capitals of ASCII as small letters.
+func lowered(text string) string {
+	let mut out = []byte{}
+	for at in 0..len(text) { out = out.Append(if text[at] >= 'A' && text[at] <= 'Z' { text[at] - 'A' + 'a' } else { text[at] }) }
+	out.Text()
+}
+
+let folderFields = []field{field{Name: "folder_id", Kind: finite}, field{Name: "name", Kind: words}, field{Name: "add_class", Kind: words}, field{Name: "nbooks", Kind: finite}, field{Name: "naudiobooks", Kind: finite}}
+
+// folder is a folder of the library, with those in it.
+type folder { ID float64, Name string, Children []folder }
+
+func folderOf(v shape.Value) folder fails shape.Wrong {
+	let _ = try kept(v, folderFields)
+	for name in []string{"sort_order", "parent_id"} {
+		match try v.Given(name, shape.Optional) {
+		case Some as n:
+			let _ = try n.Value.Number(shape.Optional)
+		case None:
+		}
+	}
+	let mut children = []folder{}
+	match try v.Given("children", shape.Optional) {
+	case Some as all:
+		children = try foldersOf(all.Value, shape.Optional)
+	case None:
+	}
+	folder{ID: try (try v.Must("folder_id")).Number(shape.Needed), Name: try (try v.Must("name")).Text(shape.Needed), Children: children}
+}
+
+func foldersOf(v shape.Value, missing shape.Missing) []folder fails shape.Wrong {
+	let mut out = []folder{}
+	for each in try v.List(missing) { out = out.Append(try folderOf(each)) }
+	out
+}
+
+// roots is the section of each folder at the top of the library.
+let roots = Map[string, string]{"EGW Writings": "egw-writings", "Adventist Pioneer Library": "pioneer-library", "Reference": "reference", "Bible": "bible"}
+
+// sectionsOf is the section of every folder below the known ones.
+func sectionsOf(folders []folder) Map[float64, string] {
+	let mut out = Map[float64, string]{}
+	for root in folders {
+		match roots.Get(root.Name) {
+		case Some as section:
+			place(&out, root, section.Value)
+		case None:
+		}
+	}
+	out
+}
+
+func place(sections mut Map[float64, string], at folder, section string) {
+	(*sections)[at.ID] = section
+	for child in at.Children { place(sections, child, section) }
+}
+
+// chapterIDs is the id of each chapter of a book's contents: the digits after
+// the last point of its first paragraph's id, else its place in the book.
+func chapterIDs(v shape.Value) []string fails shape.Wrong {
+	let mut out = []string{}
+	for line in try v.List(shape.Needed) {
+		let id = try wordsOf(line, "para_id")
+		let _ = try (try line.Must("level")).Number(shape.Needed)
+		for name in []string{"title", "refcode_short", "dup", "mp3"} { let _ = try wordsOf(line, name) }
+		let order = javascript.Numeral(try (try line.Must("puborder")).Number(shape.Needed))
+		let text = id.GetOr("")
+		let digits = digitsAtEnd(text)
+		let point = len(text) - len(digits) - 1
+		out = out.Append(if digits != "" && point >= 0 && text[point] == '.' { digits } else { order })
+	}
+	out
+}
+
+func digitsAtEnd(text string) string {
+	let mut at = len(text)
+	for at > 0 && text[at-1] >= '0' && text[at-1] <= '9' { at -= 1 }
+	strings.Slice(text, at, len(text))
+}
+
+// paragraph is a paragraph as the library sends it.
+type paragraph { ID string, Short string, Long string, Element string, Subtype string, Nodes []egw.Node, Order float64 }
+
+let paragraphWords = []string{"para_id", "id_prev", "id_next", "refcode_1", "refcode_2", "refcode_3", "refcode_4", "refcode_short", "refcode_long", "element_type", "element_subtype", "content"}
+
+func paragraphsOf(v shape.Value) []paragraph fails shape.Wrong {
+	let mut out = []paragraph{}
+	for each in try v.List(shape.Needed) {
+		let mut said = Map[string, string]{}
+		for name in paragraphWords {
+			match try wordsOf(each, name) {
+			case Some as text:
+				said[name] = text.Value
+			case None:
+			}
+		}
+		let order = try (try each.Must("puborder")).Number(shape.Needed)
+		let html = said.Get("content").GetOr("")
+		let nodes = if html == "" { []egw.Node{} } else { egw.ParseContent(html) }
+		out = out.Append(paragraph{ID: said.Get("para_id").GetOr(""), Short: said.Get("refcode_short").GetOr(""), Long: said.Get("refcode_long").GetOr(""), Element: said.Get("element_type").GetOr(""), Subtype: said.Get("element_subtype").GetOr(""), Nodes: nodes, Order: order})
+	}
+	out
+}
+
+// whole is a number that must be whole and at least least, in Schema's words.
+func whole(n float64, least int, path string) int fails shape.Wrong {
+	if n != math.Floor(n) || n > 9007199254740991.0 || n < -9007199254740991.0 { return shape.Wrong{Expected: "Expected an integer", Path: path} }
+	if int(n) < least { return shape.Wrong{Expected: if least == 1 { "Expected a value greater than 0" } else { "Expected a value greater than or equal to 0" }, Path: path} }
+	int(n)
+}

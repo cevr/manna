@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "a-range-of-verses-loses-its-last",
+      "file": "citations.ergo",
+      "from": "next-last <= 200",
+      "to": "next-last <= 0",
+      "killers": ["CitationsReadAsTheOriginals"]
+    }
+  ]
+}

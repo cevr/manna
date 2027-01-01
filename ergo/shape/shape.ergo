@@ -28,6 +28,9 @@ let OrNull Missing = " | null"
 let Optional Missing = " | undefined"
 let Nullable Missing = " | null | undefined"
 
+// Raw is the value as it was read.
+func Raw(v Value) json.Value { v.of }
+
 func Parse(text string) Value fails NotJSON {
 	match javascript.NotJSON(text) {
 	case Some as reason:

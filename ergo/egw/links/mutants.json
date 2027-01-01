@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {
+      "name": "a-volumes-heading-opens-no-section",
+      "file": "links.ergo",
+      "from": "if opensCited(paragraph.Nodes) { reader.section = first }",
+      "to": "if false { reader.section = first }",
+      "killers": ["LinksReadAsTheOriginals"]
+    }
+  ]
+}

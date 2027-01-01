@@ -7,7 +7,7 @@ import { makeCorpus, makeModel } from '../parity/egw-vectors-world.ts';
 
 /** Every store here is made from a seed, in the shape of an installed one: the
  *  owner's stores change from day to day, and a clone has none. */
-const SEEDS = { bible: 42, writings: 7, vectors: 1888, question: 300 };
+const SEEDS = { bible: 42, writings: 7, vectors: 1888, question: 300, book: 1872 };
 
 const VERSES_IN_A_CHAPTER = 26;
 const PARAGRAPHS_IN_A_BOOK = 500;
@@ -262,8 +262,35 @@ const question = () => {
  *  of each kind a build places apart, of so many paragraphs each. */
 const CORPORA = { unbuilt: 50, built: 1000 };
 
+/** A book for `manna egw add`: 600 paragraphs, each with two citations to read. */
+const LOCAL_BOOK = { paragraphs: 600, onAPage: 5 };
+const localBook = () => {
+  const next = numbers(SEEDS.book);
+  const words = writer(next);
+  const lines = Array.from({ length: LOCAL_BOOK.paragraphs }, (_, index) => {
+    const [chapter, verse] = [1 + (next() % 12), 1 + (next() % 20)];
+    const text = `${words(20)} (Dan. ${chapter}:${verse}, ${verse + 1}) ${words(20)}; see verse ${verse}.`;
+    return JSON.stringify({
+      page: 1 + Math.floor(index / LOCAL_BOOK.onAPage),
+      kind: 'paragraph',
+      text,
+    });
+  });
+  const meta = {
+    code: 'BENCH',
+    title: 'The Book of the Bench',
+    author: 'A. Writer',
+    year: 1872,
+    publisher: 'A Press',
+    shelf: 'pioneers',
+    source: { url: 'https://example.org/book.pdf', sha256: 'ab'.repeat(32) },
+  };
+  return { meta: `${JSON.stringify(meta)}\n`, paragraphs: `${lines.join('\n')}\n` };
+};
+
 /** Makes a HOME with an installed Bible and writings, and in `folder` the vector
- *  artifact and its question, the corpora, and a small model made from a seed. */
+ *  artifact, its question and a book to add, the corpora, and a small model made
+ *  from a seed. */
 export const makeStores = Effect.fn('makeStores')(function* (folder: string, root: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -279,4 +306,8 @@ export const makeStores = Effect.fn('makeStores')(function* (folder: string, roo
   yield* Effect.forEach(Object.entries(CORPORA), ([name, paragraphs]) =>
     makeCorpus(world, `${name}/egw-paragraphs.db`, { seed: 42, books: 60, paragraphs }),
   );
+  const { meta, paragraphs } = localBook();
+  yield* fs.makeDirectory(path.join(folder, 'book'));
+  yield* fs.writeFileString(path.join(folder, 'book/book.json'), meta);
+  yield* fs.writeFileString(path.join(folder, 'book/paragraphs.jsonl'), paragraphs);
 });

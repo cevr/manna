@@ -1,0 +1,18 @@
+{
+  "mutants": [
+    {
+      "name": "a-pattern-takes-the-least-first",
+      "file": "pattern.ergo",
+      "from": "if ok && at > least {",
+      "to": "if ok && at > least+1 {",
+      "killers": ["MatchesAreJavaScripts"]
+    },
+    {
+      "name": "a-look-ahead-that-must-fail-may-match",
+      "file": "pattern.ergo",
+      "from": "ok = end < 0\n",
+      "to": "ok = true\n",
+      "killers": ["MatchesAreJavaScripts"]
+    }
+  ]
+}

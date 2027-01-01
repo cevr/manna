@@ -1,4 +1,75 @@
+import exec
+import filepath
+import fs
+import io
+import manna/arguments
 import manna/command
+import manna/dotenv
+import manna/egw/remote
+import manna/egw/supply
+import manna/typescript
+import os
+import strings
+import time
 
 // `manna egw catalog`.
-let egwCatalogCommand = command.Command{Words: []string{"egw", "catalog"}, Answer: command.Unported}
+let egwCatalogCommand = command.Command{Words: []string{"egw", "catalog"}, Answer: command.Ported{Run: func(call) { try egwAs("catalog", call) }}}
+
+let egwLangFlag = arguments.Flag{Name: "lang", Kind: arguments.Text, About: "Language code (default: en)"}
+
+let egwCatalogForm = arguments.Form{
+	Name:      "catalog",
+	About:     "",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{
+		egwLangFlag,
+		arguments.Flag{Name: "search", Kind: arguments.Short{Letter: "q", Kind: arguments.Text}, About: "Title search substring"},
+		arguments.Flag{Name: "author", Kind: arguments.Text, About: "Filter results by author substring (client-side)"},
+		arguments.Flag{Name: "limit", Kind: arguments.Whole, About: "Max results to display (default: 50)"},
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output raw JSON"},
+	},
+	Commands: []arguments.Form{},
+}
+
+func egwCatalog(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let _ = try egwShelf()
+	with context { time.Clock: time.NewHost(), time.Scheduler: NewLiveScheduler(), io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		let api = try egwRemote()
+		let limit = values.Number("limit").GetOr(50)
+		let found = supply.Listed(api, supply.Address(egwLang(values), egwFirst(values, "search"), limit), limit) catch {
+		case remote.Failed as e:
+			return noRemote(e)
+		}
+		let books = supply.By(found, egwFirst(values, "author"))
+		io.Stdout.Print(if values.On("json") { supply.CatalogJSON(books) } else { supply.CatalogText(books) })
+	}
+}
+
+func egwFirst(values arguments.Values, name string) string {
+	let texts = values.Texts(name)
+	if len(texts) == 0 { "" } else { texts[0] }
+}
+
+func egwLang(values arguments.Values) string { if len(values.Texts("lang")) == 0 { "en" } else { egwFirst(values, "lang") } }
+
+func noRemote(e remote.Failed) os.Exit { os.Exit{Code: 1, Message: "manna: the library cannot answer: " + oneLine(e.Reason)} }
+
+// oneLine is a reason, which Schema words on more than one line, as a line of
+// its own.
+func oneLine(reason string) string { strings.Join(strings.Fields(reason), " ") }
+
+// egwRemote signs in to the library with the account that the environment
+// names, else with that of the `.env` that the TypeScript CLI beside this one is
+// built with: it is read where it lies, and nothing of it is in this binary.
+func egwRemote() remote.Client fails os.Exit needs os.Ambient | go.Foreign | time.Clock | io.Stdout | io.Stderr {
+	let environment = os.NewHost().Environ()
+	let root = typescript.Beside().Root() catch {
+	case os.Exit:
+		""
+	}
+	let kept = if root == "" { Map[string, string]{} } else { dotenv.Added(environment, []string{ordinary(filepath.Join([]string{root, ".env"}))}) }
+	remote.Open(remote.SettingsOf(environment, kept), exec.NewHost(), environment, fs.NewHost()) catch {
+	case remote.Failed as e:
+		return noRemote(e)
+	}
+}

@@ -1,0 +1,92 @@
+import json
+import manna/shape
+import strings
+
+func bookWith(download string, modified Option[string]) Book {
+	Book{ID: 1, Code: "A", Type: "", Subtype: "", Title: "", Author: "", Folder: 0.0, Download: download, Modified: modified, Year: "1890", Elements: 0.0, Kept: json.Null}
+}
+
+// ARevisionIsTheTextsOwnHash where the download names it.
+test ARevisionIsTheTextsOwnHash {
+	assert bookWith("https://a/b.zip#hash=AbC9z", None).Revision() == "zip:abc9"
+	assert bookWith("https://a/b.zip#x=1&HASH=ff", None).Revision() == "zip:ff"
+	assert bookWith("https://a/b.zip?hash=ff#hash=", Some[string]{Value: "2024"}).Revision() == "2024"
+	assert bookWith("", None).Revision() == "1890"
+}
+
+func pages(refcode string) string {
+	let (page, number) = numbersOf(refcode) catch {
+	case shape.Wrong as e:
+		return e.Words()
+	}
+	"\(page.GetOr(-1)) \(number.GetOr(-1))"
+}
+
+// AReferenceEndsInItsPage and paragraph, after a space.
+test AReferenceEndsInItsPage {
+	assert pages("PP 351.5") == "351 5"
+	assert pages("PP 351") == "351 -1"
+	assert pages("84.351") == "-1 -1"
+	assert pages("PP351.5") == "-1 -1"
+	assert pages("PP 1.351.5") == "-1 -1"
+	assert pages("PP 351.") == "-1 -1"
+	assert pages("PP 0.5") == "Expected a value greater than 0"
+	assert pages("PP 3.0") == "3 0"
+}
+
+// ChaptersAreNamedByTheirFirstParagraph, else by their place.
+test ChaptersAreNamedByTheirFirstParagraph {
+	let ids = shape.Parse("[{\"level\":1,\"puborder\":1,\"para_id\":\"84.27\"},{\"level\":1,\"puborder\":2,\"para_id\":\"84\"},{\"level\":1,\"puborder\":3,\"para_id\":null},{\"level\":1,\"puborder\":4,\"para_id\":\"84.\"}]") catch {
+	case _:
+		return
+	}
+	let found = chapterIDs(ids) catch {
+	case _:
+		[]string{}
+	}
+	assert found == []string{"27", "2", "3", "4"}
+}
+
+func short(n int) string { []byte{byte(n % 256), byte(n / 256)}.Text() }
+func long(n int) string  { short(n%65536) + short(n/65536) }
+
+// zipOf is a zip of files that are not packed.
+func zipOf(files [][]string) string {
+	let mut body = ""
+	let mut list = ""
+	for file in files {
+		let sizes = long(0) + long(len(file[1])) + long(len(file[1])) + short(len(file[0])) + short(0)
+		list += "PK\x01\x02" + short(20) + short(20) + short(0) + short(0) + long(0) + sizes + short(0) + short(0) + short(0) + long(0) + long(len(body)) + file[0]
+		body += "PK\x03\x04" + short(20) + short(0) + short(0) + long(0) + sizes + file[0] + file[1]
+	}
+	body + list + "PK\x05\x06" + long(0) + short(len(files)) + short(len(files)) + long(len(list)) + long(len(body)) + short(0)
+}
+
+// ChaptersAreInTheOrderOfTheirNumbers, and files of other names are none.
+test ChaptersAreInTheOrderOfTheirNumbers {
+	let data = strings.Bytes(zipOf([][]string{[]string{"84.10.json", "ten"}, []string{"84.9.json", "nine"}, []string{"841.1.json", "other"}, []string{"84.1.txt", "text"}, []string{"84.9.5.json", "between"}}))
+	let files = chaptersOf(data, 84) catch {
+	case badZip:
+		[]entry{}
+	}
+	let mut read = []string{}
+	for file in files { read = read.Append(unpacked(data, file).GetOr("!")) }
+	assert read == []string{"nine", "between", "ten"}
+}
+
+// AZipWithoutItsListIsRefused.
+test AZipWithoutItsListIsRefused {
+	for text in []string{"", "PK", strings.Repeat("x", 70000), strings.Slice(zipOf([][]string{[]string{"84.1.json", "one"}}), 0, 60)} {
+		let files = entriesOf(strings.Bytes(text)) catch {
+		case badZip:
+			continue
+		}
+		assert len(files) == -1
+	}
+}
+
+// TheFirstPageIsAskedAsTheOriginalAsksIt.
+test TheFirstPageIsAskedAsTheOriginalAsksIt {
+	assert Address("en", "the end", 50) == "/content/books?lang=en&search=the+end&limit=50"
+	assert Address("", "", 0) == "/content/books"
+}

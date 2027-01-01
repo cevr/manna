@@ -1,0 +1,31 @@
+import json
+import manna/javascript
+import strconv
+import strings
+
+// By is the books whose author's name has text in it, in any case of its
+// letters.
+func By(books []Book, text string) []Book {
+	let wanted = javascript.Lower(text)
+	let mut out = []Book{}
+	for book in books { if strings.Contains(javascript.Lower(book.Author), wanted) { out = out.Append(book) } }
+	out
+}
+
+// CatalogJSON is the books' records for a program.
+func CatalogJSON(books []Book) string {
+	let mut out = []json.Value{}
+	for book in books { out = out.Append(book.Kept) }
+	javascript.JSON(out)
+}
+
+// CatalogText is the books as a table.
+func CatalogText(books []Book) string {
+	if len(books) == 0 { return "No catalog results.\n" }
+	let mut out = "\(len(books)) catalog result(s):\n\nCODE       | ID     | AUTHOR                          | TITLE\n-----------|--------|---------------------------------|------\n"
+	for book in books {
+		let author = if len(javascript.Units(book.Author)) > 31 { javascript.Cut(book.Author, 28) + "…" } else { book.Author }
+		out += javascript.PadEnd(book.Code, 10) + " | " + javascript.PadEnd(strconv.Itoa(book.ID), 6) + " | " + javascript.PadEnd(author, 31) + " | " + book.Title + "\n"
+	}
+	out + "\nUse `manna egw download <CODE>` to fetch one of these into the local DB.\n"
+}

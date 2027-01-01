@@ -1,0 +1,152 @@
+import io
+import manna/egw/remote
+import manna/egw/shelf
+import manna/javascript
+import manna/store
+import slices
+import strings
+import sync
+import tasks
+import time
+
+// Options is what a sync is asked for. Recheck is how many of the books whose
+// revision moved it fetches again.
+type Options { Lang string, Concurrency int, Refresh bool, Recheck int }
+
+// Wanted is a book that the library lists.
+type Wanted { ID int "id", Code string "code", Title string "title", Revision string "revision" }
+
+// Failure is a book that a sync could not fetch. An Expected one is withheld
+// from every account of this kind.
+type Failure { ID int "id", Code string "code", Title string "title", Error string "error", Expected bool "expected" }
+
+// Report is what a sync did.
+type Report {
+	Remote             int "remote",
+	InstalledBefore    int "installedBefore",
+	Rechecked          int "rechecked",
+	RecheckLeft        int "recheckLeft",
+	Attempted          int "attempted",
+	Installed          int "installed",
+	Failed             int "failed",
+	UnexpectedFailures int "unexpectedFailures",
+	Present            int "present",
+	Missing            []Wanted "missing",
+	LocalOnly          int "localOnly",
+	Failures           []Failure "failures",
+}
+
+// withheld is the books that the library lists and lets no such account read,
+// by their ids, as the original measured them: reference works for its
+// subscribers, and modern Bibles of other publishers. Each is still tried.
+let withheld = []int{12515, 12511, 12516, 12513, 12514, 12518, 12517, 12362, 12668, 12666, 12669, 14720, 14721, 14334, 14340, 14341, 14419, 14420}
+
+// plan is which books a sync fetches.
+type plan { Remote []Wanted, Before int, Books []Wanted, Rechecked int, Left int }
+
+// Sync fetches every book that the library lists and the store lacks, and
+// some of those whose revision moved.
+func Sync(l Library, o Options) Report fails remote.Failed | store.Unavailable needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let p = try planOf(l, o)
+	let done = sync.NewRef(0)
+	let total = len(p.Books)
+	let outcomes = tasks.Transform(p.Books, o.Concurrency, func(book Wanted) Option[Failure] {
+		let failure = l.tried(book)
+		let n = sync.Modify(done, func(before int) (int, int) { (before + 1, before + 1) })
+		io.Stderr.Eprint("[\(n)/\(total)] " + (if failure == None { "stored" } else { "failed" }) + " \(book.Code) (id \(book.ID))\n")
+		failure
+	})
+	let mut failures = []Failure{}
+	for each in outcomes {
+		match each {
+		case Some as failure:
+			failures = failures.Append(failure.Value)
+		case None:
+		}
+	}
+	try reportOf(l, p, failures)
+}
+
+func tried(l Library, book Wanted) Option[Failure] needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let _ = l.Fetch(book.ID) catch {
+	case Refused as e:
+		l.shelf.Failed(book.ID, book.Code, e.Reason) catch {
+		case store.Unavailable:
+		}
+		return Some[Failure]{Value: Failure{ID: book.ID, Code: book.Code, Title: book.Title, Error: e.Reason, Expected: slices.Contains(withheld, book.ID)}}
+	}
+	None
+}
+
+// filled is the ids of the books that the store has the text of.
+func filled(books []shelf.Book) Map[int, bool] {
+	let mut out = Map[int, bool]{}
+	for book in books { if book.Paragraphs > 0 { out[book.ID] = true } }
+	out
+}
+
+func planOf(l Library, o Options) plan fails remote.Failed | store.Unavailable needs time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	let mut all = []Wanted{}
+	for book in try Listed(l.api, Address(o.Lang, "", 0), Everything) { all = all.Append(Wanted{ID: book.ID, Code: book.Code, Title: book.Title, Revision: book.Revision()}) }
+	let held = filled(try l.shelf.Books())
+	let mut recorded = Map[int, string]{}
+	for status in try l.shelf.Statuses() { if status.Done && status.Provenance.Revision != "" { recorded[status.ID] = status.Provenance.Revision } }
+	let mut missing = []Wanted{}
+	let mut changed = []Wanted{}
+	let mut unsure = []Wanted{}
+	for book in all {
+		let was = recorded.Get(book.ID).GetOr("")
+		if !held.Get(book.ID).GetOr(false) {
+			missing = missing.Append(book)
+		} else if was == book.Revision && was != "" {
+			continue
+		} else if strings.HasPrefix(was, contentRevision) {
+			changed = changed.Append(book)
+		} else {
+			unsure = unsure.Append(book)
+		}
+	}
+	let before = len(all) - len(missing)
+	if o.Refresh { return plan{Remote: all, Before: before, Books: all, Rechecked: 0, Left: 0} }
+	let most = if o.Recheck < 0 { 0 } else { o.Recheck }
+	let moved = slices.Concat(changed, unsure)
+	let again = moved[0:if most < len(moved) { most } else { len(moved) }]
+	plan{Remote: all, Before: before, Books: slices.Concat(missing, again), Rechecked: len(again), Left: len(changed) + len(unsure) - len(again)}
+}
+
+func reportOf(l Library, p plan, failures []Failure) Report fails store.Unavailable {
+	let after = try l.shelf.Books()
+	let held = filled(after)
+	let mut listed_ = Map[int, bool]{}
+	let mut missing = []Wanted{}
+	let mut present = 0
+	for book in p.Remote {
+		listed_[book.ID] = true
+		if held.Get(book.ID).GetOr(false) { present += 1 } else if !slices.Contains(withheld, book.ID) { missing = missing.Append(book) }
+	}
+	let mut ours = 0
+	for book in after { if !listed_.Get(book.ID).GetOr(false) { ours += 1 } }
+	let mut unexpected = 0
+	for failure in failures { if !failure.Expected { unexpected += 1 } }
+	let tried_ = len(p.Books)
+	Report{Remote: len(p.Remote), InstalledBefore: p.Before, Rechecked: p.Rechecked, RecheckLeft: p.Left, Attempted: tried_, Installed: tried_ - len(failures), Failed: len(failures), UnexpectedFailures: unexpected, Present: present, Missing: missing, LocalOnly: ours, Failures: failures}
+}
+
+// JSON is the report for a program.
+func JSON(r Report) string { javascript.JSON(r) }
+
+// Text is the report for a person, without the failures that Complaints says.
+func Text(r Report) string {
+	let mut lines = []string{"Remote books: \(r.Remote)", "Present before: \(r.InstalledBefore)", "Rechecked: \(r.Rechecked) (\(r.RecheckLeft) left)", "Attempted: \(r.Attempted)", "Installed: \(r.Installed)", "Present now: \(r.Present)", "Missing: \(len(r.Missing))", "Local-only books kept: \(r.LocalOnly)"}
+	let mut codes = []string{}
+	for failure in r.Failures { if failure.Expected { codes = codes.Append(failure.Code) } }
+	if len(codes) > 0 { lines = lines.Append("Withheld by the library (expected): \(len(codes)) — " + strings.Join(codes, ", ")) }
+	strings.Join(lines, "\n") + "\n"
+}
+
+// Complaints is the failures that nobody expected, a line for each.
+func Complaints(r Report) string {
+	let mut out = ""
+	for failure in r.Failures { if !failure.Expected { out += "Failed \(failure.Code) (id \(failure.ID)): \(failure.Error)\n" } }
+	out
+}

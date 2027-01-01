@@ -1,0 +1,312 @@
+// Package remote is the EGW API as an account of it sees it: one GET, signed
+// in, tried again where it fails. The network is the system's curl
+// (sabbathschool/web says why). What is secret goes to curl's standard input,
+// never on its command line, and is in no message.
+
+import base64
+import exec
+import filepath
+import fs
+import io
+import json
+import manna/javascript
+import manna/sabbathschool/web
+import manna/shape
+import strconv
+import strings
+import sync
+import time
+
+// Settings is where the API and its sign-in are, and the account.
+type Settings { API string, SignIn string, ID string, Secret string, Scope string, Agent string, TokenFile string }
+
+// Failed is an answer that did not come or is not what it must be, in the
+// words that the original keeps in the store.
+type Failed { Reason string }
+
+// Page is an answer with a status of success.
+type Page { Address string, Status int, Body string }
+
+// token is what the sign-in gave, as its file keeps it.
+type token { Access string "accessToken", Refresh json.Optional[string] "refreshToken", ExpiresAt int "expiresAt", Scope string "scope" }
+
+// Client asks the API. Its token is renewed when it is old, by one task at a
+// time.
+type Client { settings Settings, programs exec.Host, environment Map[string, string], files fs.Host, held sync.Ref[token], gate sync.Semaphore }
+
+// SettingsOf is the settings that the environment gives, even as an empty
+// text, and else those of kept, the variables that the original's build reads.
+func SettingsOf(environment Map[string, string], kept Map[string, string]) Settings {
+	let given = func(name string, usual string) string {
+		match environment.Get(name) {
+		case Some as set:
+			set.Value
+		case None:
+			let built = kept.Get(name).GetOr("")
+			if built == "" { usual } else { built }
+		}
+	}
+	let file = environment.Get("EGW_TOKEN_FILE").GetOr("")
+	Settings{
+		API:       given("EGW_API_BASE_URL", "https://a.egwwritings.org"),
+		SignIn:    given("EGW_AUTH_BASE_URL", "https://cpanel.egwwritings.org"),
+		ID:        given("EGW_CLIENT_ID", ""),
+		Secret:    given("EGW_CLIENT_SECRET", ""),
+		Scope:     given("EGW_SCOPE", "writings search studycenter subscriptions user_info"),
+		Agent:     given("EGW_USER_AGENT", "EGW-Effect-Client/1.0"),
+		TokenFile: if file == "" { "data/tokens.json" } else { file },
+	}
+}
+
+// Open signs in, with the token of an earlier run while it holds.
+func Open(settings Settings, programs exec.Host, environment Map[string, string], files fs.Host) Client fails Failed needs time.Clock | io.Stdout | io.Stderr {
+	files.MkdirAll(filepath.Dir(settings.TokenFile)) catch {
+	case fs.Denied, fs.Failed:
+		return Failed{Reason: "cannot make the folder of " + settings.TokenFile}
+	}
+	if settings.ID == "" || settings.Secret == "" { return Failed{Reason: "EGW_CLIENT_ID and EGW_CLIENT_SECRET must be set (check packages/cli/.env or env)"} }
+	let none = token{Access: "", Refresh: json.Absent, ExpiresAt: 0, Scope: ""}
+	let client = Client{settings: settings, programs: programs, environment: environment, files: files, held: sync.NewRef(none), gate: sync.NewSemaphore(1)}
+	let text = files.ReadFile(settings.TokenFile) catch {
+	case fs.NotFound:
+		client.held.Set(try client.signed("grant_type=client_credentials&scope="+Form(settings.Scope), json.Absent))
+		return client
+	case fs.Denied, fs.Failed:
+		return Failed{Reason: "cannot read " + settings.TokenFile}
+	}
+	client.held.Set(tokenOf(text) catch {
+	case shape.Wrong, shape.NotJSON:
+		return Failed{Reason: settings.TokenFile + " holds no token"}
+	})
+	let _ = try client.fresh()
+	client
+}
+
+func tokenOf(text string) token fails shape.Wrong | shape.NotJSON {
+	let v = try shape.Parse(text)
+	let access = try (try v.Must("accessToken")).Text(shape.Needed)
+	if access == "" { return v.Expect("Expected a value with a length of at least 1") }
+	let refresh = match try v.Given("refreshToken", shape.Optional) {
+	case Some as again:
+		json.Present[string]{Value: try again.Value.Text(shape.Optional)}
+	case None:
+		json.Absent
+	}
+	token{Access: access, Refresh: refresh, ExpiresAt: try (try v.Must("expiresAt")).Whole(), Scope: try (try v.Must("scope")).Text(shape.Needed)}
+}
+
+// late is how long past its end a token is still used, as in the original.
+let late = 300000
+
+// fresh is the token to ask with.
+func fresh(c Client) token fails Failed needs time.Clock | io.Stdout | io.Stderr {
+	try sync.With(c.gate) {
+		let held = c.held.Get()
+		if held.ExpiresAt > int(time.Milliseconds(time.Clock.Now()))-late {
+			held
+		} else {
+			let next = try c.renewed(held)
+			c.held.Set(next)
+			next
+		}
+	}
+}
+
+func renewed(c Client, held token) token fails Failed needs time.Clock | io.Stdout | io.Stderr {
+	match held.Refresh {
+	case json.Present as again:
+		try c.signed("grant_type=refresh_token&refresh_token="+Form(again.Value), held.Refresh)
+	case json.Absent:
+		try c.signed("grant_type=client_credentials&scope="+Form(c.settings.Scope), json.Absent)
+	}
+}
+
+// signed asks the sign-in for a token and keeps it. An answer without a token
+// to renew it with leaves the earlier one.
+func signed(c Client, body string, earlier json.Optional[string]) token fails Failed needs time.Clock | io.Stdout | io.Stderr {
+	let address = c.settings.SignIn + "/connect/token"
+	io.Stdout.Print("[info] -> req POST " + address + "\n")
+	let heads = []string{"Authorization: Basic " + base64.Encode(base64.StdEncoding, c.settings.ID+":"+c.settings.Secret), "Content-Type: application/x-www-form-urlencoded", "User-Agent: " + runtime}
+	let page = try c.asked("POST", address, heads, Some[string]{Value: body})
+	let v = try page.Value()
+	let given = signedOf(v, earlier) catch {
+	case shape.Wrong as e:
+		return Failed{Reason: e.Words()}
+	}
+	c.files.WriteFile(c.settings.TokenFile, javascript.Compact(given)) catch {
+	case fs.NotFound, fs.Denied, fs.Failed:
+		return Failed{Reason: "cannot write " + c.settings.TokenFile}
+	}
+	given
+}
+
+// runtime is the name that the original signs in by, its runtime's.
+let runtime = "Bun/1.4.4"
+
+func signedOf(v shape.Value, earlier json.Optional[string]) token fails shape.Wrong needs time.Clock {
+	let access = try (try v.Must("access_token")).Text(shape.Needed)
+	let again = match try v.Given("refresh_token", shape.Optional) {
+	case Some as next:
+		json.Present[string]{Value: try next.Value.Text(shape.Optional)}
+	case None:
+		earlier
+	}
+	let _ = try (try v.Must("token_type")).Text(shape.Needed)
+	let lasts = try (try v.Must("expires_in")).Number(shape.Needed)
+	let scope = try (try v.Must("scope")).Text(shape.Needed)
+	token{Access: access, Refresh: again, ExpiresAt: int(time.Milliseconds(time.Clock.Now())) + int(lasts*1000.0), Scope: scope}
+}
+
+// Get is what read makes of the page at address, a path of the API or a whole
+// address. Both the asking and the reading are tried three times.
+func Get[T, R](c Client, address string, read func(page Page) T fails Failed | shape.Wrong needs R) T fails Failed needs R | time.Clock | time.Scheduler | io.Stdout | io.Stderr {
+	for wait in []duration{100ms, 200ms} {
+		return c.once(address, read) catch {
+		case Failed:
+			time.Scheduler.Sleep(wait)
+			continue
+		}
+	}
+	try c.once(address, read)
+}
+
+func once[T, R](c Client, address string, read func(page Page) T fails Failed | shape.Wrong needs R) T fails Failed needs R | time.Clock | io.Stdout | io.Stderr {
+	let whole = if strings.HasPrefix(address, "http://") || strings.HasPrefix(address, "https://") { address } else if strings.HasPrefix(address, "/") { c.settings.API + address } else { c.settings.API + "/" + address }
+	let held = try c.fresh()
+	let page = try c.asked("GET", whole, []string{"Authorization: Bearer " + held.Access, "User-Agent: " + c.settings.Agent}, None)
+	read(page) catch {
+	case shape.Wrong as e:
+		return Failed{Reason: e.Words()}
+	case Failed as e:
+		return e
+	}
+}
+
+// Value is the page's JSON.
+func Value(page Page) shape.Value fails Failed {
+	shape.Parse(javascript.Decoded(page.Body)) catch {
+	case shape.NotJSON as e:
+		return Failed{Reason: "Decode error (\(page.Status) GET \(page.Address)): JSON Parse error: \(e.Reason)"}
+	}
+}
+
+let curl = "/usr/bin/curl"
+
+let told = "%{stderr}%{http_code}\n%{header_json}"
+
+type headers { Coding json.Optional[[]string] "content-encoding" }
+
+// Form is a text as a form's body, or an address after its ?, writes it.
+func Form(text string) string {
+	let mut out = javascript.EncodeURIComponent(text)
+	for each in [][]string{[]string{"%20", "+"}, []string{"!", "%21"}, []string{"'", "%27"}, []string{"(", "%28"}, []string{")", "%29"}, []string{"~", "%7E"}} { out = strings.ReplaceAll(out, each[0], each[1]) }
+	out
+}
+
+// quoted is a text in curl's config.
+func quoted(text string) string {
+	let mut out = text
+	for each in [][]string{[]string{"\\", "\\\\"}, []string{"\"", "\\\""}, []string{"\r", "\\r"}, []string{"\n", "\\n"}, []string{"\t", "\\t"}} { out = strings.ReplaceAll(out, each[0], each[1]) }
+	"\"" + out + "\""
+}
+
+// line is curl's arguments: it reads no curlrc, follows redirects to http and
+// https alone, gives an answer that stands still up, and reads the rest from
+// its standard input.
+func line(address string) []string {
+	[]string{
+		"--disable", "--silent", "--globoff", "--location", "--max-redirs", "126", "--proto", "=http,https", "--proto-redir", "=http,https",
+		"--speed-time", strconv.Itoa(web.Idle), "--speed-limit", "1", "--write-out", told, "--config", "-", "--url", address,
+	}
+}
+
+func asked(c Client, method string, address string, heads []string, body Option[string]) Page fails Failed needs io.Stdout | io.Stderr {
+	let mut config = ""
+	for head in heads.Append("Accept: application/json").Append("Accept-Encoding: gzip") { config += "header = " + quoted(head) + "\n" }
+	match body {
+	case Some as text:
+		config += "data-raw = " + quoted(text.Value) + "\n"
+	case None:
+	}
+	let ran = c.programs.Run(web.Proxied(exec.New(curl, line(address)).WithStdin(config), c.environment).WithEnvFrom(c.environment)) catch {
+	case exec.NotFound, exec.Denied, exec.Failed:
+		return noAnswer(method, address, curl+" does not run")
+	}
+	let (written, rest) = match strings.Cut(ran.Stderr, "\n") {
+	case Some as parted:
+		(parted.Value.Before, parted.Value.After)
+	case None:
+		(ran.Stderr, "")
+	}
+	let status = javascript.Natural(written).GetOr(0)
+	if status == 0 { return noAnswer(method, address, why(ran.Status, address)) }
+	if method == "POST" { io.Stdout.Print("[info] <- res \(status) POST \(address)\n") }
+	let text = if ran.Status == 0 { unpacked(ran.Stdout, rest) } else { None }
+	if status < 200 || status >= 300 {
+		match text {
+		case Some as said:
+			io.Stderr.Eprint("[error] Error response body: " + javascript.Decoded(said.Value) + "\n")
+		case None:
+		}
+		return Failed{Reason: "StatusCode: non 2xx status code (\(status) \(method) \(address))"}
+	}
+	match text {
+	case Some as whole:
+		Page{Address: address, Status: status, Body: whole.Value}
+	case None:
+		return Failed{Reason: "Decode error (\(status) \(method) \(address)): " + broke}
+	}
+}
+
+func unpacked(body string, rest string) Option[string] {
+	let said = json.Decode(json.Codec[headers]{MaxBytes: 0, MaxDepth: 0}, strings.ToValidUTF8(rest, "\ufffd")) catch {
+	case _:
+		return None
+	}
+	let codings = match said.Coding {
+	case json.Present as all:
+		all.Value
+	case json.Absent:
+		[]string{}
+	}
+	let whole = web.Decoded(body, codings) catch {
+	case web.Broken:
+		return None
+	}
+	Some[string]{Value: whole}
+}
+
+// broke, and why, are what Bun's fetch says.
+let broke = "ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+
+func why(status int, address string) string {
+	match status {
+	case 6:
+		"getaddrinfo ENOTFOUND " + hostOf(address)
+	case 7:
+		"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"
+	case 18, 52, 56:
+		broke
+	case 28:
+		"The operation timed out."
+	case _:
+		"curl ended with \(status)"
+	}
+}
+
+func hostOf(address string) string {
+	let mut host = strings.TrimPrefix(strings.TrimPrefix(address, "https://"), "http://")
+	for end in []string{"/", "?", ":"} {
+		match strings.Cut(host, end) {
+		case Some as parted:
+			host = parted.Value.Before
+		case None:
+		}
+	}
+	host
+}
+
+func noAnswer(method string, address string, reason string) Failed needs io.Stderr {
+	io.Stderr.Eprint("[error] ✗ res \(method) \(address) \(reason)\n")
+	Failed{Reason: "Transport error (\(method) \(address)): \(reason)"}
+}

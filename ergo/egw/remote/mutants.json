@@ -1,0 +1,18 @@
+{
+  "mutants": [
+    {
+      "name": "an-empty-account-falls-back-to-the-built-one",
+      "file": "remote.ergo",
+      "from": "\t\tcase Some as set:\n\t\t\tset.Value\n",
+      "to": "\t\tcase Some as set:\n\t\t\tif set.Value == \"\" { kept.Get(name).GetOr(usual) } else { set.Value }\n",
+      "killers": ["SettingsAreTheEnvironmentsFirst"]
+    },
+    {
+      "name": "a-token-may-start-an-option-of-curl",
+      "file": "remote.ergo",
+      "from": "[]string{\"\\n\", \"\\\\n\"}, ",
+      "to": "",
+      "killers": ["AConfigValueStaysOnItsLine"]
+    }
+  ]
+}

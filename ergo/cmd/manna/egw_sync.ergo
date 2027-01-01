@@ -1,4 +1,49 @@
+import io
+import manna/arguments
 import manna/command
+import manna/egw/links
+import manna/egw/remote
+import manna/egw/supply
+import manna/store
+import os
+import time
 
 // `manna egw sync`.
-let egwSyncCommand = command.Command{Words: []string{"egw", "sync"}, Answer: command.Unported}
+let egwSyncCommand = command.Command{Words: []string{"egw", "sync"}, Answer: command.Ported{Run: func(call) { try egwAs("sync", call) }}}
+
+let egwSyncForm = arguments.Form{
+	Name:      "sync",
+	About:     "Mirror the remote EGW catalog into the local corpus",
+	Arguments: []arguments.Argument{},
+	Flags:     []arguments.Flag{
+		egwLangFlag,
+		arguments.Flag{Name: "concurrency", Kind: arguments.Short{Letter: "c", Kind: arguments.Whole}, About: "Concurrent book downloads (default: 2)"},
+		arguments.Flag{Name: "refresh", Kind: arguments.Switch, About: "Download every remote book again"},
+		arguments.Flag{Name: "recheck", Kind: arguments.Whole, About: "Installed books whose catalog revision moved to download again and compare (default: 0)"},
+		arguments.Flag{Name: "json", Kind: arguments.Switch, About: "Output the final report as JSON"},
+	},
+	Commands: []arguments.Form{},
+}
+
+func egwSync(values arguments.Values) fails os.Exit needs os.Ambient | go.Foreign {
+	let file = try egwShelf()
+	with context { time.Clock: time.NewHost(), time.Scheduler: NewLiveScheduler(), io.Stdout: io.NewHost(), io.Stderr: io.NewErrors() } {
+		let library = supply.New(try egwRemote(), file)
+		let concurrency = values.Number("concurrency").GetOr(2)
+		if concurrency < 1 { return os.Exit{Code: 1, Message: "manna: Concurrency must be at least 1."} }
+		let report = library.Sync(supply.Options{Lang: egwLang(values), Concurrency: concurrency, Refresh: values.On("refresh"), Recheck: values.Number("recheck").GetOr(0)}) catch {
+		case remote.Failed as e:
+			return noRemote(e)
+		case store.Unavailable as e:
+			return noShelf(e)
+		}
+		if values.On("json") {
+			io.Stdout.Print(report.JSON())
+		} else {
+			io.Stdout.Print(report.Text())
+			io.Stderr.Eprint(report.Complaints())
+		}
+		io.Stderr.Eprint(links.WaitingText(library.Waiting()))
+		if len(report.Missing) > 0 { return os.Exit{Code: 1, Message: ""} }
+	}
+}

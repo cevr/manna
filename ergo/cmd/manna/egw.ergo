@@ -6,7 +6,6 @@ import manna/javascript
 import manna/writings
 import manna/writings/sqlite
 import os
-import slices
 import strings
 
 // `manna egw`.
@@ -19,13 +18,13 @@ let egwForm = arguments.Form{
 	Flags:     []arguments.Flag{},
 	Commands:  []arguments.Form{
 		egwBooksForm,
-		egwNamed("catalog", ""),
-		egwNamed("download", ""),
+		egwCatalogForm,
+		egwDownloadForm,
 		egwStudyForm,
 		egwSearchForm,
 		egwLookupForm,
 		egwCommentaryForm,
-		egwNamed("sync", "Mirror the remote EGW catalog into the local corpus"),
+		egwSyncForm,
 		egwRelinkForm,
 		egwReportForm,
 		egwDaemonForm,
@@ -35,21 +34,7 @@ let egwForm = arguments.Form{
 	},
 }
 
-// egwNamed is a command that the original answers, as the group's help lists
-// it.
-func egwNamed(name string, about string) arguments.Form { arguments.Form{Name: name, About: about, Arguments: []arguments.Argument{}, Flags: []arguments.Flag{}, Commands: []arguments.Form{}} }
-
-let egwTheirs = []string{"catalog", "download", "sync"}
-
 func egwGroup(call command.Call) fails os.Exit needs os.Ambient | go.Foreign | command.Original {
-	for arg in call.Args {
-		if strings.HasPrefix(arg, "-") { continue }
-		if slices.Contains(egwTheirs, arg) {
-			try command.Original.Answer(call.Line)
-			return
-		}
-		break
-	}
 	try readEgw(call.Args, call)
 }
 
@@ -91,6 +76,12 @@ func egwAnswer(name string, values arguments.Values, call command.Call) fails os
 		try egwDaemon(values)
 	} else if name == "search" {
 		try egwSearch(values, call)
+	} else if name == "catalog" {
+		try egwCatalog(values)
+	} else if name == "download" {
+		try egwDownload(values)
+	} else if name == "sync" {
+		try egwSync(values)
 	} else if name == "add" {
 		try egwAdd(values)
 	} else if name == "remove" {

@@ -1,0 +1,93 @@
+import slices
+import strconv
+import strings
+import zlib
+
+// entry is a file of a zip: where its bytes are, and how long they are as
+// they lie there and when they are unpacked.
+type entry { Name string, Method int, Packed int, Size int, At int }
+
+// badZip is a zip whose list of files cannot be read, in the words of the
+// original's reader.
+type badZip {}
+
+func le(data []byte, at int, width int) int {
+	let mut n = 0
+	for i in 0..width { if at+i >= 0 && at+i < len(data) { n += int(data[at+i]) << (8 * i) } }
+	n
+}
+
+// entriesOf is the list at the end of a zip. One of more than 4 GB is not
+// read: no book comes near it.
+func entriesOf(data []byte) []entry fails badZip {
+	let mut end = len(data) - 22
+	for end >= 0 && le(data, end, 4) != 0x06054b50 {
+		if len(data)-end > 65558 { return badZip }
+		end -= 1
+	}
+	if end < 0 { return badZip }
+	let mut at = le(data, end+16, 4)
+	let mut out = []entry{}
+	for _ in 0..le(data, end+8, 2) {
+		if at+46 > len(data) { return badZip }
+		let named = at + 46
+		let rest = named + le(data, at+28, 2)
+		if rest > len(data) { return badZip }
+		let head = le(data, at+42, 4)
+		out = out.Append(entry{
+			Name:   data[named:rest].Text(),
+			Method: le(data, at+10, 2),
+			Packed: le(data, at+20, 4),
+			Size:   le(data, at+24, 4),
+			At:     head + 30 + le(data, head+26, 2) + le(data, head+28, 2),
+		})
+		at = rest + le(data, at+30, 2) + le(data, at+32, 2)
+	}
+	out
+}
+
+// unpacked is the bytes of a file, None for one that is damaged.
+func unpacked(data []byte, file entry) Option[string] {
+	let end = file.At + file.Packed
+	if file.At > len(data) || end > len(data) { return None }
+	let packed = data[file.At:end]
+	match file.Method {
+	case 0:
+		Some[string]{Value: packed.Text()}
+	case 8:
+		let whole = zlib.InflateRawPrefix(packed, file.Size) catch {
+		case _:
+			return None
+		}
+		Some[string]{Value: whole.Data.Text()}
+	case _:
+		None
+	}
+}
+
+// chaptersOf is the files that hold the chapters of the book, in their order.
+func chaptersOf(data []byte, book int) []entry fails badZip {
+	let head = "\(book)."
+	let mut out = []entry{}
+	for file in try entriesOf(data) { if strings.HasPrefix(file.Name, head) && strings.HasSuffix(file.Name, ".json") { out = out.Append(file) } }
+	slices.SortStableFunc(out, func(a, b) {
+		let (left, right) = (orderOf(a.Name, head), orderOf(b.Name, head))
+		if left < right { -1 } else if left > right { 1 } else { 0 }
+	})
+}
+
+// orderOf is the number that a chapter's file is named by, as parseFloat reads
+// it.
+func orderOf(name string, head string) float64 {
+	let text = strings.Slice(name, len(head), len(name))
+	let mut end = 0
+	let mut points = 0
+	for end < len(text) && (text[end] >= '0' && text[end] <= '9' || text[end] == '.' && points == 0) {
+		if text[end] == '.' { points = 1 }
+		end += 1
+	}
+	strconv.ParseFloat(strings.TrimSuffix(strings.Slice(text, 0, end), ".")) catch {
+	case _:
+		0.0
+	}
+}

@@ -1,0 +1,51 @@
+import json
+
+// SettingsAreTheEnvironmentsFirst: the environment wins even where it is empty, then a kept value that
+// is not empty.
+test SettingsAreTheEnvironmentsFirst {
+	let kept = Map[string, string]{"EGW_CLIENT_ID": "built", "EGW_CLIENT_SECRET": "hidden", "EGW_SCOPE": ""}
+	let s = SettingsOf(Map[string, string]{"EGW_CLIENT_ID": "", "EGW_TOKEN_FILE": ""}, kept)
+	assert s.ID == "" && s.Secret == "hidden"
+	assert s.Scope == "writings search studycenter subscriptions user_info"
+	assert s.TokenFile == "data/tokens.json" && s.API == "https://a.egwwritings.org"
+	assert SettingsOf(Map[string, string]{"EGW_TOKEN_FILE": "x"}, kept).TokenFile == "x"
+}
+
+// TheAddressIsTheLastArgument, and what is secret comes by curl's standard input.
+law TheAddressIsTheLastArgument(address string) {
+	let args = line(address)
+	args[len(args)-1] == address && args[len(args)-2] == "--url" && args[len(args)-3] == "-" && args[0] == "--disable"
+}
+
+// AConfigValueStaysOnItsLine, so a token cannot start an option of curl.
+test AConfigValueStaysOnItsLine {
+	assert quoted("a\"b\\c\nurl = x\r\t") == "\"a\\\"b\\\\c\\nurl = x\\r\\t\""
+}
+
+// FormIsAsURLSearchParamsWrites.
+test FormIsAsURLSearchParamsWrites {
+	assert Form("a b+c/é!'()*~-._&=") == "a+b%2Bc%2F%C3%A9%21%27%28%29*%7E-._%26%3D"
+}
+
+// AFailureIsInBunsWords.
+test AFailureIsInBunsWords {
+	assert why(6, "https://a.b:80/c") == "getaddrinfo ENOTFOUND a.b"
+	assert why(7, "") == "ECONNREFUSED: Unable to connect. Is the computer able to access the url?"
+	assert why(52, "") == broke && why(18, "") == broke
+}
+
+// ATokenFileIsReadWhole, or not at all.
+test ATokenFileIsReadWhole {
+	let held = tokenOf("{\"accessToken\":\"a\",\"expiresAt\":5,\"scope\":\"s\"}") catch {
+	case _:
+		token{Access: "", Refresh: json.Absent, ExpiresAt: 0, Scope: ""}
+	}
+	assert held == token{Access: "a", Refresh: json.Absent, ExpiresAt: 5, Scope: "s"}
+	for text in []string{"", "{}", "{\"accessToken\":\"\",\"expiresAt\":5,\"scope\":\"s\"}", "{\"accessToken\":\"a\",\"expiresAt\":5.5,\"scope\":\"s\"}"} {
+		let refused = tokenOf(text) catch {
+		case _:
+			continue
+		}
+		assert refused.Access == "(refused)"
+	}
+}

@@ -50,5 +50,11 @@ export const commands: ReadonlyArray<Command> = [
     says: '"paragraphs"',
     corpus: 'built',
   },
+  {
+    name: 'egw-add',
+    program: 'manna',
+    args: ['egw', 'add', '../book', '--dry-run'],
+    says: '600 paragraphs',
+  },
   { name: 'vector-scan', program: 'vector-scan', args: [], says: String(961_253) },
 ];

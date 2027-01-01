@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/* oxlint-disable no-restricted-imports, effect/noGlobals, effect/noTryCatch -- it records what the language's own JSON.parse throws. */
+/* oxlint-disable effect/noGlobals, effect/noTryCatch -- it records what the language's own JSON.parse throws. */
 
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';

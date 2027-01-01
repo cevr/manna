@@ -64,6 +64,9 @@ func Start(s Shelf, book Publication) Stage fails store.Unavailable needs time.C
 	Stage{shelf: s, book: book, at: at, refcodes: Map[string, bool]{}, rows: []incomingRow{}, bytes: 0, links: []incomingLink{}, Count: 0}
 }
 
+// ID is the id of the book that is on its way in.
+func ID(stage Stage) int { stage.book.ID }
+
 // forget empties the tables that books wait in of one book.
 func forget(_ Shelf, file store.Writer, id int) fails store.Unavailable {
 	let _ = try file.Write("DELETE FROM paragraphs_incoming WHERE book_id = ?", []sql.Value{number(id)})
