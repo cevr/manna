@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 431" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">Nazareth in the north and Bethlehem in the south, near Jerusalem</title>
+<rect x="0.0" y="0.0" width="640.0" height="430.6" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="616.0" height="406.6" fill="#dce6ea"/>
+<path d="M628 12 628 419 74 419 116 396 120 392 155 358 171 336 172 335 207 270 230 205 251 116 267 71 280 40 285 15 287 12Z" fill="#efe4c8" stroke="#8d8570" stroke-width="1.2"/>
+<path d="M374 55 374 59 374 64 374 76 373 83 373 88 370 93M342 392 343 388 344 384 348 376 348 371 349 356 349 356 349 356 349 356 349 356 349 356 350 340 353 324 361 304 367 301 367 298M371 34 374 50 374 55M370 93 368 95 368 96 368 97 369 98 367 99 367 102 367 104 368 107 368 108 368 108 368 109 367 110 367 112 368 114 369 114 369 116 368 116 368 117 369 119 370 125 371 127 370 129 370 129 370 128 369 127 369 128 368 130 367 129 368 133 368 135 366 135 366 136 367 136 367 136 369 138 369 139 371 141 371 142 369 143 368 144 367 145 367 147 368 147 368 148 368 148 369 148 369 150 368 150 367 151 368 152 366 154 366 154 366 154 367 154 367 155 366 155 366 157 367 158 367 159 366 159 364 160 365 162 366 163 366 164 367 165 368 167 368 169 367 169 367 167 366 167 366 169 367 171 366 177 368 180 367 183 367 187 368 191 369 193 368 194 368 195 367 195 367 196 369 196 366 210 367 213 367 214 365 215 365 216 365 217 366 218 363 224 362 226 364 229 361 231 360 235 361 245 363 250 363 252 363 255 363 257 364 259 364 261 364 262 362 262 361 263 361 265 365 282 363 284 363 286 367 298M342 392 342 396 340 401 337 406 338 412" fill="none" stroke="#54708a" stroke-width="3"/>
+<path d="M314.6 119.0 L283.8 183.2 L287.4 251.7 L283.8 300.9" fill="none" stroke="#8a4322" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292.3 286.2 L283.8 300.9 L277.5 285.1" fill="none" stroke="#8a4322" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175.1" y="140.4" font-size="22" fill="#2b2a26" text-anchor="middle" stroke="#dce6ea" stroke-width="5" paint-order="stroke" stroke-linejoin="round" style="fill:#3c5a72" font-style="italic">sea</text>
+<circle cx="320.0" cy="97.6" r="6.6" fill="#2b2a26"/>
+<text x="333.2" y="105.3" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" >Nazareth</text>
+<circle cx="301.9" cy="311.6" r="6.6" fill="#2b2a26"/>
+<text x="315.1" y="319.3" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" >Bethlehem</text>
+<circle cx="305.5" cy="290.2" r="6.6" fill="#2b2a26"/>
+<text x="318.7" y="297.9" font-size="22" fill="#2b2a26" font-weight="700" stroke="#efe4c8" stroke-width="5" paint-order="stroke" stroke-linejoin="round" >Jerusalem</text>
+</svg>

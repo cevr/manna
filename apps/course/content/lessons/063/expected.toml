@@ -1,0 +1,30 @@
+chapter = "The Jews had a name for the One they waited for"
+key = "We teach no dates here"
+outline = "Looking for the Messiah"
+source = "AA 222.1"
+slides = "Slides 63. Looking for the Messiah"
+pictures = 20
+wide = 12
+marks = [1, 5, 3, 3, 3, 3, 3]
+lookBack = 3
+notes = []
+
+[[deeper]]
+chapter = "pk-58"
+at = "pk-681-1"
+
+[[deeper]]
+chapter = "da-3"
+at = "da-31-2"
+
+[[deeper]]
+chapter = "da-4"
+at = "da-44-2"
+
+[[deeper]]
+chapter = "aa-22"
+at = "aa-222-1"
+
+[[deeper]]
+chapter = "pk-47"
+at = "pk-585-1"

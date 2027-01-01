@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The old books, and a question: who is He?</title>
+<rect x="0.0" y="0.0" width="640.0" height="360.0" fill="#000"/>
+<rect x="25.0" y="22.0" width="270.0" height="205.0" fill="#f7f2e7"/>
+<g transform="translate(160.0 124.5) scale(1.8)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6 Q-16 -18 -38 -12 V22 Q-16 16 0 28 Q16 16 38 22 V-12 Q16 -18 0 -6 Z" fill="#f6ecd2" /><path d="M0 -6 V28 M-30 -2 Q-18 -5 -8 1 M-30 8 Q-18 5 -8 11 M30 -2 Q18 -5 8 1 M30 8 Q18 5 8 11" fill="none" stroke="#2b2a26" stroke-width="2"/></g>
+<text x="160.0" y="264.5" font-size="25" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle" >The promises</text>
+<text x="160.0" y="294.5" font-size="21.25" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle" >Isaiah, Micah, Zechariah,</text>
+<text x="160.0" y="320.8" font-size="21.25" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle" >David</text>
+<rect x="345.0" y="22.0" width="270.0" height="205.0" fill="#f7f2e7"/>
+<g transform="translate(480.0 124.5) scale(1.8)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle r="46" fill="#fffdf7"/><text x="0" y="22" font-size="64" text-anchor="middle" font-weight="700" stroke="none" fill="#8a4322" >?</text></g>
+<text x="480.0" y="264.5" font-size="25" fill="#2b2a26" style="fill:#fff" font-weight="700" text-anchor="middle" >Who is He?</text>
+<text x="480.0" y="294.5" font-size="21.25" fill="#2b2a26" style="fill:#b9b9b9" text-anchor="middle" >Luke 2:11</text>
+</svg>

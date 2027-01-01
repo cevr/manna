@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 270" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">He was wounded, and we are healed</title>
+<rect x="0.0" y="0.0" width="350.0" height="270.0" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 71.0) scale(0.8580000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-7 -46 H7 V-22 H32 V-8 H7 V46 H-7 V-8 H-32 V-22 H-7 Z" fill="#a9835a" /></g>
+<text x="132.0" y="65.9" font-size="17" fill="#2b2a26" font-weight="700" >He was wounded</text>
+<text x="132.0" y="87.2" font-size="17" fill="#2b2a26" >Isaiah 53:5</text>
+<rect x="12.0" y="140.0" width="326.0" height="118.0" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(70.0 199.0) scale(0.8580000000000001)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 40 C-60 0 -46 -40 -18 -36 C-6 -34 0 -24 0 -18 C0 -24 6 -34 18 -36 C46 -40 60 0 0 40 Z" fill="#8a4322" /></g>
+<text x="132.0" y="193.9" font-size="17" fill="#2b2a26" font-weight="700" >We are healed</text>
+<text x="132.0" y="215.2" font-size="17" fill="#2b2a26" >Isaiah 53:5</text>
+</svg>

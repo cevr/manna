@@ -158,5 +158,32 @@
         "text": "But he spake of the temple of his body."
       }
     ]
+  },
+  "matthew-27-14": {
+    "ref": "Matthew 27:14",
+    "verses": [
+      {
+        "n": 14,
+        "text": "And he answered him to never a word; insomuch that the governor marvelled greatly."
+      }
+    ]
+  },
+  "john-19-24": {
+    "ref": "John 19:24",
+    "verses": [
+      {
+        "n": 24,
+        "text": "They said therefore among themselves, Let us not rend it, but cast lots for it, whose it shall be: that the scripture might be fulfilled, which saith, They parted my raiment among them, and for my vesture they did cast lots. These things therefore the soldiers did."
+      }
+    ]
+  },
+  "john-20-25": {
+    "ref": "John 20:25",
+    "verses": [
+      {
+        "n": 25,
+        "text": "The other disciples therefore said unto him, We have seen the Lord. But he said unto them, Except I shall see in his hands the print of the nails, and put my finger into the print of the nails, and thrust my hand into his side, I will not believe."
+      }
+    ]
   }
 }

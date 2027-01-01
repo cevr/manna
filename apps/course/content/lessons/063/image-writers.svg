@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 271" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t"><title id="t">The four writers of the eight promises</title>
+<rect x="0.0" y="0.0" width="640.0" height="270.5" fill="#f7f2e7"/>
+<rect x="12.0" y="12.0" width="145.0" height="246.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(84.5 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 40 V6 H6 V40 Z" fill="#a9835a" /><path d="M6 24 C26 20 28 0 26 -40" fill="none" stroke="#5f7a63" stroke-width="6"/><path d="M26 -12 C44 -16 50 -30 50 -38 C34 -38 26 -26 26 -12 Z" fill="#5f7a63" /><path d="M26 -22 C10 -26 4 -38 4 -46 C18 -46 26 -36 26 -22 Z" fill="#5f7a63" /></g>
+<text x="84.5" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >Isaiah</text>
+<text x="84.5" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle" >four</text>
+<text x="84.5" y="236.8" font-size="22" fill="#2b2a26" text-anchor="middle" >promises</text>
+<rect x="169.0" y="12.0" width="145.0" height="246.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(241.5 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-50 36 V0 L-30 -18 L-10 0 V36 Z" fill="#a9835a" /><path d="M-14 36 V-16 L10 -38 L34 -16 V36 Z" fill="#d9a93f" /><path d="M4 36 V14 H18 V36 Z" fill="#4a3a2a" /></g>
+<text x="241.5" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >Micah</text>
+<text x="241.5" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle" >one promise</text>
+<rect x="326.0" y="12.0" width="145.0" height="246.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(398.5 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-44 30 L-50 -24 L-22 2 L0 -36 L22 2 L50 -24 L44 30 Z" fill="#d9a93f" /><path d="M-44 18 H44" fill="none" stroke="#2b2a26" stroke-width="3"/></g>
+<text x="398.5" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >Zechariah</text>
+<text x="398.5" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle" >one promise</text>
+<rect x="483.0" y="12.0" width="145.0" height="246.5" fill="#fffdf7" stroke="#5b574c" stroke-width="1.5"/>
+<g transform="translate(555.5 93.0) scale(1.25)" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-30 40 L-30 -40 C0 -44 34 -30 40 4 L-30 40 Z" fill="none" stroke="#a9835a" stroke-width="9" stroke-linejoin="round"/><path d="M-16 -34 V30 M-2 -33 V23 M12 -28 V16 M26 -16 V9" fill="none" stroke="#2b2a26" stroke-width="2.5"/></g>
+<text x="555.5" y="181.8" font-size="22" fill="#2b2a26" font-weight="700" text-anchor="middle" >King David</text>
+<text x="555.5" y="209.3" font-size="22" fill="#2b2a26" text-anchor="middle" >two</text>
+<text x="555.5" y="236.8" font-size="22" fill="#2b2a26" text-anchor="middle" >promises</text>
+</svg>
